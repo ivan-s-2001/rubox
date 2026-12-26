@@ -46,18 +46,19 @@ test("таймауты: пустые ответы не создаются; од�
  let s=warm(E.init(ps(4),3,0),ps(4).map(p=>p.id));const t=E.view(s,"p0").me.tasks[0];
  assert(t.tokens.some(t=>t.kind==="stock"));assert(!t.tokens.some(t=>t.kind==="donated"));
  s=fill(s,"p0",t,"draft");s=next(s);assert.equal(s.answers.length,1);assert(s.answers[0].automatic);
- while(s.ballots[s.duel].entries.length===0){s=next(s);assert.equal(s.duelResults.at(-1).answers.length,0);s=next(s);}
+ while(s.phase==="duelReveal"&&s.ballots[s.duel].entries.length===0){assert.equal(s.duelResults.at(-1).answers.length,0);s=next(s);}
  const b=s.ballots[s.duel],id=s.players.find(p=>!b.pair.includes(p.id)).id;s=step(s,id,"vote",{key:b.entries[0].key});s=next(s);assert.equal(s.duelResults.at(-1).answers[0].points,100);
 });
 test("нейтральные связки, точное использование слов запроса, клиентские три слова",()=>{
- const s=warm(E.init(ps(10),4,0));for(const p of s.players)for(const t of E.view(s,p.id).me.tasks){assert(t.tokens.some(t=>t.kind==="basic"&&t.text==="и"));assert(t.tokens.some(t=>t.kind==="prompt"));assert(t.tokens.length<=80);const xs=U.suggestThree(t.tokens,[t.tokens[0].id],()=>.2);assert.equal(xs.length,3);assert(!xs.some(x=>x.id===t.tokens[0].id));assert.equal(U.sortTokens(t.tokens).length,t.tokens.length);assert.equal(U.shuffleTokens(t.tokens,()=>.5).length,t.tokens.length);}
+ const s=warm(E.init(ps(10),4,0));for(const p of s.players)for(const t of E.view(s,p.id).me.tasks){assert(t.tokens.some(t=>t.kind==="basic"&&t.text==="и"));assert(t.tokens.some(t=>t.kind==="prompt"));assert(t.tokens.length<=80);const same=E.view(s,p.id).me.tasks.find(x=>x.slot!==t.slot);assert.deepEqual(t.tokens.filter(x=>x.kind!=="prompt").map(x=>x.text).sort(),same.tokens.filter(x=>x.kind!=="prompt").map(x=>x.text).sort());const xs=U.suggestThree(t.tokens,[t.tokens[0].id],()=>.2);assert.equal(xs.length,3);assert(!xs.some(x=>x.id===t.tokens[0].id));assert.equal(U.sortTokens(t.tokens).length,t.tokens.length);assert.equal(U.shuffleTokens(t.tokens,()=>.5).length,t.tokens.length);}
 });
 test("полное равенство: единственная победа по открытому жребию",()=>{const s=E.tick(E.init(ps(10),5,0),1e9);assert.equal(s.winner.id,s.priority[0]);assert.equal(s.winner.reason,"Объявленный заранее жребий");});
 test("350 партий со случайными пропусками, 4–10, no deadlock, 3 раунда, 2 дуэли на игрока",()=>{
  for(let n=4;n<=10;n++)for(let seed=0;seed<50;seed++){
   let s=E.init(ps(n),seed,0),guard=0;
-  while(s.phase!=="complete"&&++guard<500){const now=Math.min(s.deadline,s.clock+3000);s=E.tick(s,now);if(s.phase==="complete")break;
-   for(const p of s.players){if(seed%7===0&&p.id==="p1")continue;const action=E.botAction(s,p.id,now);if(action)s=E.act(s,p.id,action.action,action.payload,now);}
+  while(s.phase!=="complete"&&++guard<500){const before=s.phaseId,now=Math.min(s.deadline,s.startedAt+3000);s=E.tick(s,Math.max(s.clock,now));if(s.phase==="complete")break;
+   for(let pass=0;pass<2;pass++)for(const p of s.players){if(seed%7===0&&p.id==="p1")continue;const action=E.botAction(s,p.id,s.clock);if(action)s=E.act(s,p.id,action.action,action.payload,s.clock);}
+   if(s.phaseId===before&&s.deadline!==null)s=E.tick(s,s.deadline);
   }
   assert.equal(s.phase,"complete");assert.equal(s.journal.length,3);assert(s.winner);assert.equal(E.view(s).ranking[0].id,s.winner.id);
   for(const p of s.players){let sum=0;for(const j of s.journal){assert.equal(j.duels.length,n);assert(j.duels.reduce((k,d)=>k+d.answers.filter(a=>a.id===p.id).length,0)<=2);const bonus=j.duels.flatMap(d=>d.bonuses).filter(b=>b.id===p.id).reduce((a,b)=>a+b.points,0);assert(bonus<=30);sum+=bonus+j.duels.flatMap(d=>d.answers).filter(a=>a.id===p.id).reduce((a,b)=>a+b.points,0);}
