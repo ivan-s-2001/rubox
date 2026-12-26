@@ -235,3 +235,8 @@
 .wr-host .cartoon-tv .c-briefing-note{top:18.5%;font-size:clamp(14px,1.5vw,25px)}
 .wr-host .cartoon-tv .c-answer-paper.victorious{filter:drop-shadow(5px 6px 0 #34735d) drop-shadow(2px 3px 0 #292018);animation:none}
 .wr-host .cartoon-tv .c-tutorial-note{bottom:15%;font-size:clamp(14px,1.48vw,25px)}
+
+/* Safe zones: at 720p keep title, subtitle, cat silhouette and player captions separate. */
+.wr-host .cartoon-tv .c-briefing-note{top:22%;z-index:4}
+.wr-host .cartoon-tv[data-phase=briefing] #bayun-rig{top:28%;height:40%}
+.wr-host .cartoon-tv .c-briefing .c-staff-floor{bottom:7.5%;height:15%}
