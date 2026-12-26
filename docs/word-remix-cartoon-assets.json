@@ -257,8 +257,8 @@
       "source_file": "chair.svg"
     },
     "cover.svg": {
-      "sha256": "430638ec8599c6890e8c5892662bb31826e64ca9fecce6b4cb4a309bf7336473",
-      "bytes": 31762,
+      "sha256": "cc107a883ef60ed709329bb872562c2d7acc8a9f007eae6d00d6c6507bfe2359",
+      "bytes": 11647,
       "source": "native-svg-authoring",
       "source_file": "cover.svg"
     },
@@ -304,8 +304,8 @@
       "source_file": "host-body.svg"
     },
     "host-eyes-blink.svg": {
-      "sha256": "ebea4c3a914aba3ebaafa43f532c050353ff0466c9c2577021264acaee7bff62",
-      "bytes": 1923,
+      "sha256": "282c1c9b6d0fd25bd86853a5974ebcb2819b27164f26f2162e4c91cfb652c2a4",
+      "bytes": 3327,
       "source": "native-svg-authoring",
       "source_file": "host-eyes-blink.svg"
     },
@@ -316,98 +316,98 @@
       "source_file": "host-forearm.svg"
     },
     "host-head-0.svg": {
-      "sha256": "0cb30b866fec4d7450484df6ca82d1bdea6c9e024d76ec5d0b81719d05634169",
-      "bytes": 2687,
+      "sha256": "0789c8d2bcabd2b1730915e5c6cdcbf34f85b23933163ef3d75b82a6c53ae180",
+      "bytes": 4368,
       "source": "native-svg-authoring",
       "source_file": "host-head-0.svg"
     },
     "host-head-1.svg": {
-      "sha256": "1b84c27d5ebb9e013c6c2232caaa0c1a3fed3bf4e76848614f56d0a3badd12a7",
-      "bytes": 2825,
+      "sha256": "fce63c917ce7779488f0e92fe38139803fa584b4f2be7d87f7dfba2412370432",
+      "bytes": 4554,
       "source": "native-svg-authoring",
       "source_file": "host-head-1.svg"
     },
     "host-head-2.svg": {
-      "sha256": "fb84afe80317513a7338e00767d8fc5f18bcc8fa53e33f0626ec297a543fd3e4",
-      "bytes": 2906,
+      "sha256": "59d48d1acd1b333b750d4cc741d56331d027b22e6d41763e8987164967ad7e48",
+      "bytes": 4699,
       "source": "native-svg-authoring",
       "source_file": "host-head-2.svg"
     },
     "host-head-3.svg": {
-      "sha256": "7d4292ac18b3659e7db4c2f298d67549bb8b81af5845ae01e4175d3c0c302fca",
-      "bytes": 2768,
+      "sha256": "b6da7335b071633b0fa9d965d7ef1fce0cd985d6c13b96f0a3ae17f4134ca4b6",
+      "bytes": 4403,
       "source": "native-svg-authoring",
       "source_file": "host-head-3.svg"
     },
     "host-head-4.svg": {
-      "sha256": "fa4b657ecbc5e2bb3f07385bc82ead69a4858a8bc980759e4e93ca9c74a2b2ae",
-      "bytes": 2817,
+      "sha256": "b4f9151586440e691dbb21e50347f58c36f46c16787cebf5b561ea60e9f9a4d3",
+      "bytes": 4546,
       "source": "native-svg-authoring",
       "source_file": "host-head-4.svg"
     },
     "host-head-blink.svg": {
-      "sha256": "377fd0965b1d475e8fecb0bdef8775faacef9f34990191bc73380dd5b3fd7c4a",
-      "bytes": 2007,
+      "sha256": "f14ac974318eaa35f8662d40d228997faac253cb4c90c07da24e3d0e89fc33b9",
+      "bytes": 3474,
       "source": "native-svg-authoring",
       "source_file": "host-head-blink.svg"
     },
     "host-head-excited.svg": {
-      "sha256": "3dbf4df8f8bb6e782b8338db6e24217c4113914d3d25b9b6e788a024615cd8d9",
-      "bytes": 2459,
+      "sha256": "5bb6d4e74d1c91056bfb64c6cb6dd099e644f0976ea84fb5d3621ffe281d6cde",
+      "bytes": 4221,
       "source": "native-svg-authoring",
       "source_file": "host-head-excited.svg"
     },
     "host-head-grumpy.svg": {
-      "sha256": "7c997de27fc166a62a893a15fe6928052c660a2732c3afc45f78cbddcb5e26cd",
-      "bytes": 2445,
+      "sha256": "7788af8cb166134629e10bac3e6ca8e366af1d37e86fe265587b7be6d79d6ec7",
+      "bytes": 4221,
       "source": "native-svg-authoring",
       "source_file": "host-head-grumpy.svg"
     },
     "host-head-sly.svg": {
-      "sha256": "6538ace74577f01b2839bf2f787b835c5c62db9718b9c0d661f240ef8d987612",
-      "bytes": 2461,
+      "sha256": "37b3a87757ad5036132768bd78ce6b2cbddded027fe601eddc56ff800216dba5",
+      "bytes": 4221,
       "source": "native-svg-authoring",
       "source_file": "host-head-sly.svg"
     },
     "host-head.svg": {
-      "sha256": "a678109072ae59fa86f7965da5cf3333237d110c9765c82ee8daf489f0a06e69",
-      "bytes": 2603,
+      "sha256": "6b5d999451db41ca5a2af6e4dc03c0e2fbde27a070916c72781031e3a17b411e",
+      "bytes": 4221,
       "source": "native-svg-authoring",
       "source_file": "host-head.svg"
     },
     "host-mouth-0.svg": {
-      "sha256": "7802010f076c881452a24b5729ebc0e3138d497c6d88f4445e19f10abcb124eb",
-      "bytes": 266,
+      "sha256": "78dfae683c7db45f2fa9d9d4f7dbd8523098180b3be2d1a86f50e6dd52722530",
+      "bytes": 241,
       "source": "native-svg-authoring",
       "source_file": "host-mouth-0.svg"
     },
     "host-mouth-1.svg": {
-      "sha256": "f7aa2f339c76aa3b29d394225a13bbf6ea0006d6072aee0aae8b84e94ceb1f24",
-      "bytes": 404,
+      "sha256": "8764982bd23736d20b4707c848a8ffccb8721c83bcec49defe28397a4a961609",
+      "bytes": 427,
       "source": "native-svg-authoring",
       "source_file": "host-mouth-1.svg"
     },
     "host-mouth-2.svg": {
-      "sha256": "7392f07c01b808f5f554e2fc6c978bcbd88154096316c22cfa211c4d808e2e61",
-      "bytes": 485,
+      "sha256": "3f203ee3087c5b2aeeb38335ed3a7c8175cf3028e243f9d2effbce7bbab0e917",
+      "bytes": 572,
       "source": "native-svg-authoring",
       "source_file": "host-mouth-2.svg"
     },
     "host-mouth-3.svg": {
-      "sha256": "c20c95d94157db73752907ce49a2676e5a0b423b7380a0c6674f6a73f87ed20c",
-      "bytes": 347,
+      "sha256": "e9a6a8f1b3886baee5a970405293b8925a28f9181fb5678dc7f8667dc1083b04",
+      "bytes": 276,
       "source": "native-svg-authoring",
       "source_file": "host-mouth-3.svg"
     },
     "host-mouth-4.svg": {
-      "sha256": "b720fe304c539e83b64c484f2ec6e7baddcf29c1e90ebe9e3c458b23c5def068",
-      "bytes": 396,
+      "sha256": "8c10b8ce1a74a43fa54e26800d74d9cfd418e12d50ba5a7f228443ba96345a81",
+      "bytes": 419,
       "source": "native-svg-authoring",
       "source_file": "host-mouth-4.svg"
     },
     "host-preview.svg": {
-      "sha256": "062ea28798ac1f48a23c32733213430a99543ba9d27eaf6dfe3f169c72674f31",
-      "bytes": 4568,
+      "sha256": "aea893cd41a1d6ea83194e4f809b79a3805699b792061f9b222f80254f02cecb",
+      "bytes": 6608,
       "source_file": "host-preview.svg"
     },
     "host-upper-arm.svg": {
