@@ -60,7 +60,7 @@ function act(s,id,action,payload={},now=Date.now()){now=time(now,s.now);tick(s,n
  if(action!=='submit')return fail('unknown_action');if(s.phase!=='question')return fail('wrong_phase');if(own(s.answers,id))return fail('already_answered');
  const x=submission(current(s),payload);if(!x)return fail('invalid_answer');Object.defineProperty(s.answers,id,{value:x,enumerable:true,writable:true,configurable:true});tick(s,now);return{ok:true}
 }
-function publicQuestion(q,show=false){if(!q)return null;const v={id:q.id,kind:q.kind,images:q.images.slice()};for(const k of ['left','right','between','prompt','choices','labels'])if(q[k]!==undefined)v[k]=clone(q[k]);if(show){v.imageLabels=q.images.map(k=>cards[k]);v.answer=q.answer;v.explain=q.explain;if(q.match)v.correctMatch=q.match.slice()}return v}
+function publicQuestion(q,show=false){if(!q)return null;const v={kind:q.kind,images:q.images.map(k=>'v'+(Object.keys(cards).indexOf(k)+1))};if(show)v.id=q.id;for(const k of ['left','right','between','prompt','choices','labels'])if(q[k]!==undefined)v[k]=clone(q[k]);if(show){v.imageLabels=q.images.map(k=>cards[k]);v.answer=q.answer;v.explain=q.explain;if(q.match)v.correctMatch=q.match.slice()}return v}
 function view(s,id=null){
  const p=id===null?null:s.players.find(x=>x.id===id);if(id!==null&&!p)return null;
  const v={game:'visual',phase:s.phase,phaseId:s.phaseId,round:s.round+1,rounds:s.questions.length,deadline:s.deadline,host:s.host,tieCommit:s.tieCommit,players:s.players.map(x=>({...x})),scores:s.scores.map(x=>({...x})),me:p?{id:p.id,name:p.name,host:p.id===s.host}:null};
