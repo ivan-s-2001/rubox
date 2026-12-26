@@ -8,7 +8,7 @@ for(const config of experiments)for(let n=4;n<=10;n++)for(const policy of polici
  const stat={...config,n,policy,runs:runs*2,wins:0,losses:0,cityWins:0,syndicateWins:0,smallWins:0,largeWins:0,rounds:0,seconds:0,comebacks:0,down2:0,deadRounds:0,tiePriority:0,acted:0,useful:0,starved:0,specialRequests:0,specialEffects:0,requested:0,allocated:0};
  for(let seed=0;seed<runs;seed++)for(const swap of [false,true]){
   const side=swap?"syndicate":"city",opponent=side==="city"?"syndicate":"city";
-  const start=1000+seed*1000,salt=":"+seed;let s=C.init(roster(n),seed+32,start,{...config,swapTeams:swap}),steps=0;
+  const start=1000+seed*1000,salt=":"+seed;let s=C.init(roster(n),seed+32,start,{...config,swapTeams:swap,specialBudget:2,skillMode:"composite"}),steps=0;
   while(s.phase!=="complete"&&steps++<25){
    if(s.phase==="plan")for(const p of s.players){const action=P.choose(C.view(s,p.id),p.team===side?policy:"react",salt);if(action)s=C.act(s,p.id,action.action,action.payload,s.startedAt+1);}
    s=C.tick(s,s.deadline);
