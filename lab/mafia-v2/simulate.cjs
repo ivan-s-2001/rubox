@@ -25,8 +25,8 @@ for(const mode of ["address","district"])for(let n=4;n<=10;n++)for(const policy 
    for(const e of c.effects){const p=s.players.find(x=>x.id===e.actor);record.roleEffective[p.role]=(record.roleEffective[p.role]||0)+1;}
    if(c.public.kind==="marker")record.opened++;
    if(c.conflict?.kind==="over"||c.conflict?.kind==="under")record.publicConflicts++;
-   if(c.claims.length){record.claims+=c.claims.filter(x=>x.submitted).length;record.lies+=c.claims.filter(x=>{const a=c.visits.find(v=>v.id===x.id);return x.submitted&&(!a.submitted||a.target!==x.target)}).length;}
-   if(c.audit){record.audits++;if(!c.audit.matches)record.caught++;}
+   if(c.claims.length){record.claims+=c.claims.filter(x=>x.submitted).length;record.lies+=c.claims.filter(x=>{const a=c.visits.find(v=>v.id===x.id);return x.submitted&&(!a.recorded||a.target!==x.target)}).length;}
+   if(c.audit){record.audits++;if(c.audit.matches===false)record.caught++;}
   }
  }
  out.push(record);console.log(JSON.stringify(record));
