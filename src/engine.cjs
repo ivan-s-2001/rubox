@@ -1,5 +1,5 @@
 const crypto=require("node:crypto");
-const {ready}=require("./games/registry.cjs");
+const {ready,MIN_PLAYERS,MAX_PLAYERS}=require("./games/registry.cjs");
 const plugins=Object.fromEntries(["spoil","year","wave"].map(id=>[id,require("./games/"+id+".cjs")]));
 const newid=()=>crypto.randomUUID();
 const token=()=>crypto.randomBytes(24).toString("base64url");
@@ -13,7 +13,7 @@ function game(s){return plugins[s.gameId]}
 function manifest(s){return ready.find(g=>g.id===s.gameId)}
 function join(s,name){
  if(s.phase!=="lobby")throw Error("Игра уже началась. Можно только переподключиться.");
- if(s.players.length>=8)throw Error("Комната заполнена.");
+ if(s.players.length>=MAX_PLAYERS)throw Error("Комната заполнена.");
  name=String(name??"").trim().slice(0,24);
  if(!name)throw Error("Напиши имя игрока.");
  if(s.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))throw Error("Это имя уже занято.");
@@ -21,7 +21,7 @@ function join(s,name){
 }
 function authorized(s,t){return s.players.find(p=>p.token===t)}
 function requireHost(s,t){const p=authorized(s,t);if(!p||p.id!==s.hostId)throw Error("Это действие доступно ведущему.");return p}
-function addBot(s,t){requireHost(s,t);if(s.phase!=="lobby"||s.players.length>=8)throw Error("Больше ботов добавить нельзя.");let n=1;while(s.players.some(p=>p.name==="Бот "+n))n++;s.players.push({id:newid(),name:"Бот "+n,token:token(),bot:true});s.rev++}
+function addBot(s,t){requireHost(s,t);if(s.phase!=="lobby"||s.players.length>=MAX_PLAYERS)throw Error("Больше ботов добавить нельзя.");let n=1;while(s.players.some(p=>p.name==="Бот "+n))n++;s.players.push({id:newid(),name:"Бот "+n,token:token(),bot:true});s.rev++}
 function removeBot(s,t,id){requireHost(s,t);if(s.phase!=="lobby")throw Error("Игра уже началась.");const i=s.players.findIndex(p=>p.id===id&&p.bot);if(i<0)throw Error("Бот не найден.");s.players.splice(i,1);s.rev++}
 function beginRound(s,now){
  const p=game(s),i=s.roundIndex;
@@ -115,7 +115,7 @@ function tick(s,now=Date.now()){
 }
 function project(s,t=null){
  const p=authorized(s,t),r=s.round,m=manifest(s),g=game(s);
- const base={rev:s.rev,phaseId:s.phaseId,phase:s.phase,code:s.code,game:m??null,games:ready,players:s.players.map(x=>({id:x.id,name:x.name,bot:x.bot,host:x.id===s.hostId,score:s.scores[x.id]||0,answered:r&&(s.phase==="answer"?own(r.answers,x.id):s.phase==="vote"?own(r.votes,x.id):false)})),roundIndex:s.roundIndex+1,rounds:g?.rounds??0,deadline:s.deadline,serverNow:Date.now(),ranking:s.ranking,winner:s.ranking[0]??null,me:p?{id:p.id,name:p.name,host:p.id===s.hostId}:null};
+ const base={rev:s.rev,phaseId:s.phaseId,phase:s.phase,code:s.code,game:m??null,games:ready,minPlayers:MIN_PLAYERS,maxPlayers:MAX_PLAYERS,players:s.players.map(x=>({id:x.id,name:x.name,bot:x.bot,host:x.id===s.hostId,score:s.scores[x.id]||0,answered:r&&(s.phase==="answer"?own(r.answers,x.id):s.phase==="vote"?own(r.votes,x.id):false)})),roundIndex:s.roundIndex+1,rounds:g?.rounds??0,deadline:s.deadline,serverNow:Date.now(),ranking:s.ranking,winner:s.ranking[0]??null,me:p?{id:p.id,name:p.name,host:p.id===s.hostId}:null};
  if(s.tie){
   const t=s.tie,{correct,...question}=t.prompt;
   base.tie={attempt:t.attempt,contenders:t.contenders,prompt:question,result:s.phase==="tie-reveal"||s.phase==="final"?t.result:null,eligible:!!p&&t.contenders.includes(p.id),done:!!p&&own(t.answers,p.id)};

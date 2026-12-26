@@ -140,7 +140,7 @@
 .host-hint:empty{display:none}
 @media(min-width:851px){
  .tv-shell:has(.art-ready)>header{background:transparent;padding:0;gap:12px}
- .tv-shell:has(.art-ready)>header>.brand,.tv-shell:has(.art-ready)>header>div:not(.sound-panel){text-shadow:1px 2px 0 var(--bg);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:5px 8px;border-radius:4px}
+ 
  .tv-shell:has(.art-ready)>header>.sound-panel{background:color-mix(in srgb,var(--bg) 80%,transparent);padding:6px;border-radius:4px}
  .tv-shell:has(.art-ready)>.players{background:transparent;padding:0;gap:10px}
  .tv-shell:has(.art-ready)>.players .player{background:color-mix(in srgb,var(--bg) 88%,transparent)}
@@ -150,3 +150,70 @@
  .game-stage-layout.art-ready .final-stage .podium div{font-size:clamp(.85rem,1.3vw,1.25rem);padding:7px 12px}
  .game-stage-layout.art-ready .final-stage{gap:12px}
 }
+.game-chrome{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);align-items:center;gap:14px;min-height:44px}
+.game-nameplate{display:grid;gap:2px;line-height:1.04}.game-nameplate small,.game-counter small{display:block;font-weight:500;line-height:1.12}
+.game-counter{text-align:center}
+.game-nick{justify-self:end;text-align:right;max-width:100%;overflow-wrap:anywhere}
+.game-scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,140px));gap:8px;align-items:stretch;justify-content:center;max-width:min(100%,1300px);margin-inline:auto;width:100%;position:relative;z-index:2}
+.game-score{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 6px;padding:8px 10px;overflow-wrap:anywhere;font-size:clamp(.8rem,1.1vw,1.25rem)}
+.game-score b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.game-score strong{grid-column:2;font-variant-numeric:tabular-nums;font-size:clamp(1rem,1.5vw,1.6rem)}
+.game-score small{grid-column:2;font-size:.67em}
+.tv .game-chrome .sound-panel{margin-left:0;justify-self:end}
+.tv-shell:has(.art-ready)>.game-chrome{background:transparent;padding:0;position:relative;z-index:2}
+
+.phone .game-chrome{grid-template-columns:minmax(0,1fr) auto;gap:6px;min-height:56px;align-items:start}
+.phone .game-chrome .game-counter{text-align:right}
+.phone .game-chrome .game-nick{grid-column:1/-1;justify-self:start;text-align:left}
+.phone .game-scoreboard{display:none}
+@media(min-width:851px) and (max-height:750px){
+ .tv #app{padding:16px 24px}.tv-shell{min-height:calc(100dvh - 32px);gap:10px}
+ .game-scoreboard{gap:5px}.game-score{padding:5px 7px;font-size:.85rem}.game-score strong{font-size:1.1rem}
+ .game-chrome{gap:8px;min-height:36px}
+ .game-stage-layout .scene{min-height:0;padding:12px 20px;gap:10px}
+ .game-stage-layout.art-ready .scene h1{font-size:clamp(1.7rem,3.8vw,3.3rem)}
+ .tv-shell:has(.art-ready)>.host-hint:not(:empty){font-size:.85rem;margin:-6px auto 0}
+ .game-stage-layout.art-ready .final-stage .podium div{font-size:.95rem;padding:5px 7px}
+}
+.game-score b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.04;font-size:.86em;overflow-wrap:anywhere}
+@media(min-width:851px) and (max-height:750px){
+ .game-scoreboard{grid-template-columns:repeat(auto-fit,minmax(78px,130px));gap:5px}
+ .game-score b{font-size:.77rem;line-height:1.02}
+ .game-score{padding:5px 7px;gap:2px 4px}.game-score strong{font-size:.95rem;line-height:1.1}
+}
+/* A complete row for all eight players, including narrow archive scoreboards. */
+.game-scoreboard[data-count="1"]{grid-template-columns:repeat(1,minmax(0,140px));max-width:140px}
+.game-scoreboard[data-count="2"]{grid-template-columns:repeat(2,minmax(0,140px));max-width:290px}
+.game-scoreboard[data-count="3"]{grid-template-columns:repeat(3,minmax(0,140px));max-width:440px}
+.game-scoreboard[data-count="4"]{grid-template-columns:repeat(4,minmax(0,140px));max-width:590px}
+.game-scoreboard[data-count="5"]{grid-template-columns:repeat(5,minmax(0,140px));max-width:740px}
+.game-scoreboard[data-count="6"]{grid-template-columns:repeat(6,minmax(0,140px));max-width:890px}
+.game-scoreboard[data-count="7"]{grid-template-columns:repeat(7,minmax(0,140px));max-width:1040px}
+.game-scoreboard[data-count="8"]{grid-template-columns:repeat(8,minmax(0,140px));max-width:min(100%,1190px)}
+@media(min-width:851px){
+ .tv-shell{height:calc(100dvh - clamp(36px,6vw,104px));min-height:0;gap:clamp(10px,1.8vh,22px)}
+ .tv-shell .game-stage-layout{flex:1 1 0;min-height:0}
+ .tv-shell .game-stage-layout .scene{min-height:0;gap:clamp(8px,1.6vh,18px)}
+ .tv-shell .game-scoreboard{flex-shrink:0}
+ .tv-shell .game-chrome{flex-shrink:0}
+ .tv-shell .host-hint:not(:empty){flex-shrink:0}
+}
+@media(min-width:851px) and (max-height:750px){
+ .tv-shell{height:calc(100dvh - 32px);min-height:0;gap:8px}
+ .tv-shell .game-stage-layout .scene{gap:7px;padding:8px 18px}
+}
+.game-scoreboard[data-count="9"]{grid-template-columns:repeat(9,minmax(0,1fr));max-width:min(100%,1340px)}
+.game-scoreboard[data-count="10"]{grid-template-columns:repeat(10,minmax(0,1fr));max-width:min(100%,1490px)}
+.tv .lobby-floor .players{gap:7px}.tv .lobby-floor .player{min-width:76px;max-width:140px;padding:7px 8px;line-height:1.04}
+.tv .game-scoreboard[data-count="10"] .game-score,.tv .game-scoreboard[data-count="9"] .game-score{padding-inline:7px}
+@media(min-width:851px) and (max-height:750px){
+ .tv .game-scoreboard[data-count="10"] .game-score,.tv .game-scoreboard[data-count="9"] .game-score{padding:5px 5px}
+ .tv .game-scoreboard[data-count="10"] .game-score b,.tv .game-scoreboard[data-count="9"] .game-score b{font-size:.7rem}
+}
+@media(min-width:851px) and (max-height:750px){
+ .tv-shell .game-stage-layout .final-stage{gap:5px}
+ .tv-shell .game-stage-layout .final-stage .podium{gap:4px}
+ .tv-shell .game-stage-layout.art-ready .final-stage .podium div{font-size:.85rem;padding:4px 8px;line-height:1.04}
+ .tv-shell .game-stage-layout.art-ready .final-stage h1{font-size:clamp(2rem,4vw,3rem)}
+ .tv-shell .game-stage-layout .final-stage p{font-size:1rem}
+}
+@media(min-width:851px) and (max-height:750px){.brand-lobby::before{inset:auto -24px -16px}}

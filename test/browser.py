@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as d:
    assert tv.evaluate('document.documentElement.scrollHeight<=window.innerHeight+2')
    tv.screenshot(path=str(OUT/'tv-lobby.png'))
    pages=[]
-   for i in range(3):
+   for i in range(4):
     ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
     p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.goto(base+'/play')
     p.get_by_role('textbox',name='Имя').fill(f'Игрок {i+1}');p.get_by_role('button',name='Войти в игру').click()
@@ -67,12 +67,12 @@ with tempfile.TemporaryDirectory() as d:
         p.locator('input[name=value]').wait_for();p.locator('input[name=value]').fill(str(100+i));p.get_by_role('button',name='Зафиксировать ответ').click()
       host.get_by_role('button',name='Далее',exact=True).click()
      elif phase=='tie-reveal':host.get_by_role('button',name='Далее',exact=True).click()
-    tv.get_by_text('Победитель вечера').wait_for();tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/('tv-final-'+str(rnd)+'.png')));host.get_by_role('button',name='В главное меню').click()
+    tv.locator('.final-stage').wait_for();tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/('tv-final-'+str(rnd)+'.png')));host.get_by_role('button',name='В главное меню').click()
     tv.get_by_text('Выбери игру').wait_for()
    tv.wait_for_timeout(650)
    host.reload();host.get_by_text('Управление комнатой').wait_for()
    tv.set_viewport_size({'width':1440,'height':900});tv.wait_for_timeout(450);assert tv.evaluate('document.documentElement.scrollHeight<=window.innerHeight+2');tv.screenshot(path=str(OUT/'tv-16x10.png'))
    assert not errors,errors
-   print('Browser E2E: 3 games, 12 rounds, 3 phones, 1 TV, reconnect passed, screenshots saved')
+   print('Browser E2E: 3 games, 12 rounds, 4 phones, 1 TV, reconnect passed, screenshots saved')
    browser.close()
  finally:proc.terminate();proc.wait()

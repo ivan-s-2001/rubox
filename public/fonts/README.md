@@ -1,0 +1,1 @@
+Локальные шрифты Golos Text, Oswald, Podkova, латиница и кириллица; SIL Open Font License 1.1. Лицензии в fonts/licenses. Источники семейств: https://github.com/google/fonts/tree/main/ofl/golostext, https://github.com/google/fonts/tree/main/ofl/oswald, https://github.com/google/fonts/tree/main/ofl/podkova. В офлайн-режиме не загружаются с внешнего CDN.

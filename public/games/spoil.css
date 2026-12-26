@@ -1,0 +1,95 @@
+/* Ложка дёгтя: печатная редакция. Бумажные вырезки, чернила, настольные штампы. */
+.theme-spoil{--bg:#49203d;--ink:#ffebc5;--accent:#f9b37c;--surface:#6b385e;--muted:#f6d5bd;--line:#ac6996;font-family:Golos,Arial,sans-serif}
+.theme-spoil .game-chrome .game-nameplate{width:max-content;max-width:100%;padding:7px 12px;background:#ffe8b7;box-shadow:4px 5px 0 #442239;transform:rotate(-2deg);color:#542344;clip-path:polygon(0 2%,98% 0,100% 97%,1% 100%)}
+.theme-spoil .game-chrome .game-nameplate b{font-size:clamp(1rem,1.9vw,2rem);font-weight:900;letter-spacing:-.05em;line-height:1}
+.theme-spoil .game-chrome .game-nameplate small{font-size:.72rem;font-weight:700;color:#763a60;letter-spacing:.12em;text-transform:uppercase}
+.theme-spoil .game-counter{padding:8px 12px;background:#ffe8b7;color:#632c4c;transform:rotate(2deg);border:2px solid #632c4c;box-shadow:3px 3px 0 #422337;font-weight:900}
+.theme-spoil .game-counter b{font-size:clamp(.9rem,1.45vw,1.4rem);text-transform:uppercase}
+.theme-spoil .game-counter small{font-size:.7rem;font-weight:700}
+.theme-spoil .game-chrome .sound-panel{background:#ffebc5!important;color:#542344!important;padding:5px 8px;box-shadow:3px 4px 0 #422337;transform:rotate(1deg);border-radius:1px}
+.theme-spoil .sound-panel .secondary{color:#542344;border:2px solid #a34a6c;border-radius:1px;background:#f8d3a3}
+.theme-spoil .sound-panel label{color:#542344}
+.theme-spoil .scene h1{font-family:Golos,Arial,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1.04}
+.theme-spoil .scene .eyebrow{font-family:Golos,Arial,sans-serif;letter-spacing:.12em;font-size:clamp(.9rem,1.3vw,1.4rem);font-weight:900}
+.theme-spoil .paper,.theme-spoil .quote{background:#ffebc5;color:#542344;box-shadow:none}
+.theme-spoil .paper{padding:clamp(18px,3vw,42px);filter:drop-shadow(5px 8px 0 #5e2947);clip-path:polygon(0 1%,17% .3%,30% 1.1%,49% 0,67% 1.1%,82% .2%,99.6% 1%,99% 99.1%,84% 98.2%,67% 99.4%,49% 98.3%,24% 99.3%,0 98.8%)}
+.theme-spoil .paper h1{color:#542344!important;text-shadow:none!important;font-size:clamp(1.7rem,3.8vw,4.4rem)}
+.theme-spoil .paper p{font-size:clamp(1rem,1.55vw,1.6rem)}
+.theme-spoil .quote{text-align:left;font-weight:800;line-height:1.18}
+.theme-spoil .quote span{color:#b13f47;font-weight:900}
+.theme-spoil .quote strong{font-family:Oswald,Golos,sans-serif;color:#a52e44;font-size:1.35em}
+.theme-spoil time{font-family:Oswald,Golos,sans-serif;color:#702d48;background:#ffebc5;border:3px double #a43949;padding:5px 15px;transform:rotate(-3deg);font-size:clamp(1.4rem,2.4vw,2.6rem);line-height:1.03;box-shadow:3px 3px 0 #49203d}
+.theme-spoil .game-scoreboard{max-width:min(100%,1250px);gap:10px}
+.theme-spoil .game-score{background:#ffebc5;color:#542344;border-radius:0;box-shadow:3px 5px 0 #36192f;transform:rotate(-1deg);border-left:6px solid #b2507b}
+.theme-spoil .game-score:nth-child(even){transform:rotate(1deg)}
+.theme-spoil .game-score strong{font-family:Oswald,Golos,sans-serif;color:#a83248;line-height:1.1}
+.theme-spoil .game-score.done{border-left-color:#416035;background:#fff2bf}
+.theme-spoil .game-score small{color:#416035}
+.theme-spoil .score-index{font-family:Oswald,Golos,sans-serif;color:#a83248;font-weight:700}
+.theme-spoil .final-stage .eyebrow,.theme-spoil .tie-stage .eyebrow{background:#ffe8b7;color:#542344!important;text-shadow:none!important;padding:10px 18px;transform:rotate(-2deg);box-shadow:4px 4px 0 #442239;font-weight:900}
+.theme-spoil .final-stage h1{color:#ffebc5;text-shadow:4px 4px 0 #542344!important}
+.theme-spoil .podium div,.theme-spoil .tie-names span,.theme-spoil .year-points div{background:#ffebc5;color:#542344;border-radius:0;box-shadow:3px 4px 0 #542344}
+.theme-spoil .podium strong,.theme-spoil .year-points small{color:#a52e44}
+.theme-spoil .host-hint{background:#ffebc5!important;color:#542344;box-shadow:3px 3px 0 #542344;transform:rotate(-1deg)}
+/* Phone is a printed editorial note rather than a RuBox controller card. */
+.phone.theme-spoil{background:#49203d}
+.phone.theme-spoil #app{max-width:520px;padding:12px 14px 20px}
+.phone.theme-spoil .phone-shell{gap:14px}
+.phone.theme-spoil .game-nameplate{padding:8px 10px}
+.phone.theme-spoil .game-nameplate b{font-size:1.1rem}
+.phone.theme-spoil .game-nick{font-size:.82rem;color:#ffe8b7;letter-spacing:.02em}
+.phone.theme-spoil .game-counter{padding:5px 8px}
+.phone.theme-spoil .phone-scene{background:#ffe8b7;color:#542344;padding:18px 14px;min-height:0;flex:0 1 auto;gap:12px;box-shadow:4px 6px 0 #31152b;clip-path:polygon(0 1%,97% 0,100% 1.5%,99.5% 98.8%,60% 100%,25% 98.5%,0 100%)}
+.phone.theme-spoil h1{font-size:clamp(1.45rem,6.1vw,2rem);font-weight:900;line-height:1.1}
+.phone.theme-spoil input,.phone.theme-spoil textarea{background:#fff5d8;color:#542344;border:2px solid #d5ad95;border-radius:0}
+.phone.theme-spoil input::placeholder,.phone.theme-spoil textarea::placeholder{color:#805b68}
+.phone.theme-spoil label{font-size:.9rem;font-weight:800}
+.phone.theme-spoil .primary,.phone.theme-spoil .vote{background:#833a64;color:#fff4d5;border-radius:1px;border:0;box-shadow:3px 3px 0 #4e2445;text-align:center;min-height:48px}
+.phone.theme-spoil .vote{text-align:left;background:#fff3d4;color:#542344;border:2px solid #a45b83;box-shadow:2px 3px 0 #a45b83}
+.phone.theme-spoil .vote small{color:#6e4969}
+.phone.theme-spoil time{align-self:flex-end;font-size:1.4rem;padding:4px 10px}
+.phone.theme-spoil .sent{background:#f8d6a5;border-left:4px solid #426c36;color:#542344}
+.phone.theme-spoil .host-controls{background:#683053;padding:12px;border-top:0;box-shadow:3px 3px 0 #321629}
+.phone.theme-spoil .host-controls .primary{background:#ffe8b7;color:#542344;box-shadow:3px 3px 0 #321629}
+.phone.theme-spoil .host-controls .secondary{border-radius:0;color:#ffe8b7;border:1px dashed #ffe8b7}
+@media(min-width:851px) and (max-height:750px){
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .scene{gap:7px;padding:8px 18px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .scene h1{font-size:clamp(1.7rem,2.8vw,2.35rem)}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quote{font-size:clamp(.84rem,1.15vw,1.05rem);font-weight:700;line-height:1.11;padding:6px 9px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quote strong{font-size:1.15em}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quote small{font-size:.7em}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) time{font-size:1.15rem;padding:3px 8px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quotes{gap:5px}
+}
+@media(min-width:851px){
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .scene{gap:9px;padding-block:9px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .scene h1{font-size:clamp(1.7rem,3vw,3.8rem)}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quote{font-size:clamp(.88rem,1.17vw,1.3rem);font-weight:700;line-height:1.13;padding:6px 11px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quote strong{font-size:1.1em}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quote small{font-size:.7em}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quotes{gap:6px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) time{font-size:clamp(1.25rem,1.7vw,1.85rem);padding:4px 10px}
+}
+@media(min-width:851px) and (max-height:750px){
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .scene h1{font-size:clamp(1.55rem,2.4vw,2.1rem)}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .quote{font-size:clamp(.78rem,1.03vw,.95rem);line-height:1.1;padding:4px 7px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) .scene{gap:5px;padding-block:5px}
+ .theme-spoil .game-stage-layout:has(.quote:nth-child(6)) time{font-size:1.08rem;padding:3px 8px}
+}
+/* Up to ten full-length creative answers, with all text preserved. */
+@media(min-width:851px){
+ .tv.theme-spoil .game-stage-layout .quotes:has(.quote:nth-child(9)) .quote{font-size:clamp(.85rem,1.02vw,1.18rem);font-weight:650;line-height:1.1;padding:5px 9px}
+ .tv.theme-spoil .game-stage-layout:has(.quote:nth-child(9)) .scene{gap:5px;padding-block:5px}
+ .tv.theme-spoil .game-stage-layout:has(.quote:nth-child(9)) .scene h1{font-size:clamp(1.55rem,2.4vw,2.8rem)}
+ .tv.theme-spoil .game-stage-layout:has(.quote:nth-child(9)) time{font-size:clamp(1rem,1.5vw,1.6rem);padding:3px 8px}
+ .tv.theme-spoil .game-stage-layout .quotes:has(.quote:nth-child(9)){gap:5px}
+}
+@media(min-width:851px) and (max-height:750px){
+ .tv.theme-spoil .game-stage-layout .quotes:has(.quote:nth-child(9)) .quote{font-size:clamp(.7rem,.93vw,.85rem);line-height:1.07;padding:3px 7px}
+ .tv.theme-spoil .game-stage-layout:has(.quote:nth-child(9)) .scene h1{font-size:1.65rem}
+}
+@media(min-width:851px) and (max-height:750px){
+ .tv.theme-spoil .game-stage-layout .quotes:has(.quote:nth-child(9)) .quote{font-size:clamp(.83rem,1.12vw,1rem);line-height:1.09;padding:4px 8px}
+ .tv.theme-spoil .game-stage-layout:has(.quote:nth-child(9)) .scene h1{font-size:2rem}
+ .tv.theme-spoil .game-stage-layout:has(.quote:nth-child(9)) time{font-size:1.25rem}
+}
