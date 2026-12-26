@@ -18,11 +18,13 @@ function suspicions(v){
   if(report.kind==="mutual"){const statement=claims(v,report.target);if(statement?.submitted&&(!report.submitted||(statement.target===me.id)!==report.reciprocal))add(report.target,8)}
   if(report.kind==="reporter"&&report.id)add(report.id,9)
  }
- if(audit&&!audit.matches)add(audit.id,10);
+ if(audit&&audit.matches===false)add(audit.id,10);
  // A true visit to the crime scene is only an opportunity, never proof.
  if(pub?.kind==="marker"||pub?.kind==="missing"){
-  for(const x of c)if(x.submitted&&x.target!==null&&where(v,x.target)===pub.scope)add(x.id,2);
-  if(v.conflict?.kind==="under")for(const x of c)if(x.submitted&&(x.target===null||where(v,x.target)!==pub.scope))add(x.id,1);
+  const onScene=x=>x.target!==null&&(pub.incident!==null?x.target===pub.incident:pub.mode==="district"?String(v.players.find(p=>p.id===x.target)?.district)===pub.scope:where(v,x.target)===pub.scope);
+  const conflict=v.conflict?.incident??v.conflict;
+  for(const x of c)if(x.submitted&&onScene(x))add(x.id,conflict?.kind==="under"?0:2);
+  if(conflict?.kind==="under")for(const x of c)if(x.submitted&&!onScene(x))add(x.id,3);
  }
  return score;
 }
@@ -34,15 +36,15 @@ function choose(v,policy="evidence",salt=""){
  let target=null,decline=false;
  if(a.action==="ready")return {action:a.action,payload:{phaseId:v.phaseId}};
  if(a.action==="visit"){
-  if(policy==="home-city"&&!maf||policy==="home-mafia"&&maf)target=null;
-  else if(maf){const usable=targets.filter(id=>id!==own&&!me.allies.includes(id));target=pick(v.phaseId+":crime"+salt,usable)}
+  if(policy==="home-city"&&!maf||policy==="home-mafia"&&maf)return null;
+  else if(maf){const usable=targets.filter(id=>id!==own&&!me.allies.includes(id));target=pick(v.phaseId+":crime"+salt,usable.length?usable:targets)}
   else target=pick(k+":route",targets);
  }else if(a.action==="claim"){
   const actual=me.lastRoute?.target??null;
-  if(!me.lastRoute?.submitted){decline=true}
-  else if(maf&&policy!=="honest"&&actual!==null&&v.public?.scope===where(v,actual)&&hash(k+":bluff")%3!==0){
-    const plausible=targets.filter(id=>where(v,id)!==v.public.scope);
-    target=pick(k+":lie",[...plausible,null]);
+  if(!me.lastRoute?.recorded){decline=true}
+  else if(maf&&policy!=="honest"&&actual!==null&&v.public?.scope===(v.public.mode==="district"?String(v.players.find(p=>p.id===actual)?.district):actual)&&hash(k+":bluff")%3!==0){
+    const plausible=targets.filter(id=>(v.public.mode==="district"?String(v.players.find(p=>p.id===id)?.district):id)!==v.public.scope);
+    target=pick(k+":lie",plausible.length?plausible:targets);
   }else target=actual;
  }else if(a.action==="audit"||a.action==="vote"){
   const eligible=targets.filter(id=>id!==own&&(!maf||!me.allies.includes(id)));
