@@ -1,0 +1,780 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "models": {
+    "design": {
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "revision": "adb6d71dada2ab59e5f54add4140dd0605e8a5cf",
+      "license": "Apache-2.0"
+    },
+    "clone": {
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "license": "Apache-2.0"
+    }
+  },
+  "model_license": "Apache-2.0",
+  "model_license_file": "licenses/Qwen-Apache-2.0.txt",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "audio_provenance": "Original synthesized fictional voices, Russian text and synthetic references; no human voice recordings.",
+  "references": [
+    {
+      "speaker": "nadya",
+      "file": "references/nadya.wav",
+      "sha256": "54cea363ac3b431875b4c8f7570677e9b2321e6172fac89c75e84801fa9cb1bb",
+      "text": "О, все собрались. Прекрасно. Значит, испортить настроение теперь можно сразу всей компании. Ну что ж, продолжим.",
+      "text_sha256": "8c1c7b8c877b7a2ec88626737fa822368143bbc0c55a410974dce0bd59fbc1ea",
+      "design_sha256": "430a6ec3f7839d8c878f4e97a2a18791e1be164d6248cadf40a0dd1115e58eea",
+      "source": "Synthetic VoiceDesign; no real person recording."
+    },
+    {
+      "speaker": "radio-boy",
+      "file": "references/radio-boy.wav",
+      "sha256": "fada2bf9b90075e9877ec16038e513b224b5020ee5999e2020f5c6f3e7c938f1",
+      "text": "Отличный приём. Мы поймали сигнал. Или это у соседей снова чайник? Проверим по совпадениям.",
+      "text_sha256": "76c0ff8908c777ef9435f45c388b6c41d7cdd14a12d46fb6b44e797834fac045",
+      "design_sha256": "427c06e54a5951afbfda1f2f13c9c49541243b169f0ebe3c4926007592bc96ec",
+      "source": "Synthetic VoiceDesign; no real person recording."
+    },
+    {
+      "speaker": "radio-girl",
+      "file": "references/radio-girl.wav",
+      "sha256": "eec0627e09cc38b0d3f4a6c0068e38cb8813aedd825e09a48b42bf820f75aab0",
+      "text": "Нет, дорогой, это всё-таки люди. И если они опять на одной волне, значит, антенну мы направили правильно.",
+      "text_sha256": "8f99fe49c24bb8dcea72f5df70798ca89f3250dfb95e4b92a1162ed8869761a6",
+      "design_sha256": "274b8b54f5ecebaf7a51e95251a86351b73484551d273252dfd35170a99d4200",
+      "source": "Synthetic VoiceDesign; no real person recording."
+    },
+    {
+      "speaker": "semen",
+      "file": "references/semen.wav",
+      "sha256": "b8b919ed03c65ac29f11f20fc7de5ca11811c03a9dd9f3f2e38fc26bab0faa8f",
+      "text": "Позвольте свериться с календарём. Память вещь удивительная. Особенно если она упорно настаивает на другом столетии.",
+      "text_sha256": "dbaa213c7468f0a6eef5e3a58ad7b797eb5dac7bf51403e019ab21d873268e37",
+      "design_sha256": "858ec69c5e1ed26007d25f3b12b7f6128e7cc480cd16f66257ac1e45018ee4ba",
+      "source": "Synthetic VoiceDesign; no real person recording."
+    }
+  ],
+  "clips": [
+    {
+      "id": "spoil-lobby",
+      "game": "spoil",
+      "cue": "lobby",
+      "speaker": "nadya",
+      "text": "О, собрались. А я уже думала, у нас случилось что-то хорошее.",
+      "part": 1,
+      "file": "spoil-lobby.ogg",
+      "seconds": 4.9,
+      "sha256": "cc824422dc42a987fb99c6fa4da11c3613bf9337f23ad744a66b95aa499dec58",
+      "text_sha256": "68e6a4601e418134351fae4902c4e50036fbc6e849de9835cb7813573ddd247a"
+    },
+    {
+      "id": "spoil-intro",
+      "game": "spoil",
+      "cue": "intro",
+      "speaker": "nadya",
+      "text": "Я начну с хорошей новости. Вы добавите один нюанс, после которого праздновать уже не хочется. Потом голосуем. За себя нельзя.",
+      "part": 1,
+      "file": "spoil-intro.ogg",
+      "seconds": 9.1,
+      "sha256": "5787902064d24e2b17f97f59abd925ae0e642dd56682bf3c7d310c015272ac06",
+      "text_sha256": "62a75b89e71c697de86f0be50891d00988bbdc5e2bbdcba9cd8b652c48a3af27"
+    },
+    {
+      "id": "spoil-prompt",
+      "game": "spoil",
+      "cue": "prompt",
+      "speaker": "nadya",
+      "text": "Что могло пойти не так? Пишите. У вас на это целых сорок секунд.",
+      "part": 1,
+      "file": "spoil-prompt.ogg",
+      "seconds": 4.9,
+      "sha256": "d267afa8d83e24a77396ada6e1e9a7fa5cf6d0d77ab941961a8fc59eb45f0abd",
+      "text_sha256": "c6767a3851cded84b9486e16dcb76f6f535bd9f0a57fcc4e80753075b39fc088"
+    },
+    {
+      "id": "spoil-five",
+      "game": "spoil",
+      "cue": "answer-five",
+      "speaker": "nadya",
+      "text": "Пять секунд. Даже в заявление об увольнении успели бы уложиться.",
+      "part": 1,
+      "file": "spoil-five.ogg",
+      "seconds": 4.4,
+      "sha256": "2ec0248040fc6e10937b6c1302a544bc6e7fb2b3c2de8a3fc36aa2e8c25814e6",
+      "text_sha256": "26522bb80478d8b41383f05e47bc058ca35bfa63686241e6210bffce396de215"
+    },
+    {
+      "id": "spoil-vote",
+      "game": "spoil",
+      "cue": "vote",
+      "speaker": "nadya",
+      "text": "Авторы засекречены. Выберите тот ответ, после которого стало особенно неловко смеяться.",
+      "part": 1,
+      "file": "spoil-vote.ogg",
+      "seconds": 6.1,
+      "sha256": "8a6d7e3e129c31c05c88ead7600855b6fc233db32d539a3e795067d5b0a37527",
+      "text_sha256": "aa83f4d768cadc8a654b8dd7492af50245a5d739056c2b78d39fc953d737fca3"
+    },
+    {
+      "id": "spoil-vote-five",
+      "game": "spoil",
+      "cue": "vote-five",
+      "speaker": "nadya",
+      "text": "Пять секунд до общественного порицания.",
+      "part": 1,
+      "file": "spoil-vote-five.ogg",
+      "seconds": 2.64,
+      "sha256": "d3e16e891766d211558a0828c521965c4c44d230811d080a32c2c653f62c0be2",
+      "text_sha256": "ebe1c878778de37a315f7205b7b49f9f6d34a3a43bcc78cfd12e358cbf9a4695"
+    },
+    {
+      "id": "spoil-reveal",
+      "game": "spoil",
+      "cue": "reveal",
+      "speaker": "nadya",
+      "text": "А теперь подпишем этих талантливых разрушителей счастья.",
+      "part": 1,
+      "file": "spoil-reveal.ogg",
+      "seconds": 3.851,
+      "sha256": "27caa2b44ff0061257f30a1b311af6c62cfb8e700a64f817d9a64604542cb796",
+      "text_sha256": "0303d4b302840f96f16f81bc03e3a5c31f0f3b83aafb68ec352a22b99f357854"
+    },
+    {
+      "id": "spoil-no-votes",
+      "game": "spoil",
+      "cue": "no-votes",
+      "speaker": "nadya",
+      "text": "Ни одного голоса. Какая трогательная коллективная апатия.",
+      "part": 1,
+      "file": "spoil-no-votes.ogg",
+      "seconds": 4.4,
+      "sha256": "d7c2400a0013abbf36435a68840f77f6e60203b881aed112cb947dc690ce5d46",
+      "text_sha256": "ebb8eb5aff2f9ff2e710bd6a2580cfda388c12a5559f5814b4025d0df598b350"
+    },
+    {
+      "id": "spoil-tie",
+      "game": "spoil",
+      "cue": "tie",
+      "speaker": "nadya",
+      "text": "Ничья. Испортили жизнь окружающим примерно одинаково талантливо.",
+      "part": 1,
+      "file": "spoil-tie.ogg",
+      "seconds": 4.6,
+      "sha256": "6acd22bc186e7136cce1a7f2e7e086e44e6ec047f048f0afe4d5fc5de33f54eb",
+      "text_sha256": "be39adffb84d5544b59e6b172f127ce9824b2721da03b64305fb4afec825de54"
+    },
+    {
+      "id": "spoil-next",
+      "game": "spoil",
+      "cue": "round-next",
+      "speaker": "nadya",
+      "text": "Следующая хорошая новость. Не успевайте радоваться.",
+      "part": 1,
+      "file": "spoil-next.ogg",
+      "seconds": 3.6,
+      "sha256": "0ed7c1dea7a94d9d6783e4a1290f237bb36661ee19d3bee0145af962a4110cc9",
+      "text_sha256": "396de9a34866b095b3cc7be3c5f112cb5be7f4b017a76880e3375af04daed993"
+    },
+    {
+      "id": "spoil-final",
+      "game": "spoil",
+      "cue": "final",
+      "speaker": "nadya",
+      "text": "Поздравляю! Официально лучший поставщик плохих новостей. Почти призвание.",
+      "part": 1,
+      "file": "spoil-final.ogg",
+      "seconds": 5.7,
+      "sha256": "c18b099a3c8edce2f05b7aba3a124736625722eb31d0f0a8e2a0fd80afbfe960",
+      "text_sha256": "e6cd951ae5e637dbfea99133accf5e88a451e7dcb333d4bec819490781450c2f"
+    },
+    {
+      "id": "spoil-return",
+      "game": "spoil",
+      "cue": "return",
+      "speaker": "nadya",
+      "text": "Печатная машинка отдыхает. Вы, надеюсь, тоже.",
+      "part": 1,
+      "file": "spoil-return.ogg",
+      "seconds": 3.371,
+      "sha256": "88a27343e263ee942a391e15002dc153174a685b8e2323114951f224a5f65bc0",
+      "text_sha256": "2b253b40a33a1b2e83d33c9207704912904b0f150cfc76ceeb737f1ee913166e"
+    },
+    {
+      "id": "year-lobby",
+      "game": "year",
+      "cue": "lobby",
+      "speaker": "semen",
+      "text": "Садитесь удобнее. Часы идут даже без вашего разрешения.",
+      "part": 1,
+      "file": "year-lobby.ogg",
+      "seconds": 4.5,
+      "sha256": "30675d1c9a1f853c8f3af4bfd74f62b2df3c686929fa30ef7466c5cc546505bf",
+      "text_sha256": "56d088d862b670e1381ca44ad057b9bedac1b38374ed5891f4adc0566678f214"
+    },
+    {
+      "id": "year-intro",
+      "game": "year",
+      "cue": "intro",
+      "speaker": "semen",
+      "text": "Называю событие, вы указываете год. Чем ближе к правильной дате, тем больше очков. Точные даты особенно ценятся.",
+      "part": 1,
+      "file": "year-intro.ogg",
+      "seconds": 8.8,
+      "sha256": "f427b76a5af06c85b9e0230fea558dc01ceff7d7770c4c0c3a52ea93f91cd382",
+      "text_sha256": "5b0b72cbfaeafa696d2296cd88f1b82a3f9cb0560a0c37b5308511bbaa85e42f"
+    },
+    {
+      "id": "year-prompt",
+      "game": "year",
+      "cue": "prompt",
+      "speaker": "semen",
+      "text": "Вспоминаем. Введите год на телефоне. Кнопка машины времени, увы, не предусмотрена.",
+      "part": 1,
+      "file": "year-prompt.ogg",
+      "seconds": 6.3,
+      "sha256": "68dbc0fcc1cb75a8bd4a0afb11963bbaa0446b7b7c5a94aa68a23fd1d0adf13f",
+      "text_sha256": "c550e41c0b48254d715a65644980adcb90a497ceabee56dd9fa1821bf113ca27"
+    },
+    {
+      "id": "year-five",
+      "game": "year",
+      "cue": "answer-five",
+      "speaker": "semen",
+      "text": "Пять секунд. Извините, календарь ждать не будет.",
+      "part": 1,
+      "file": "year-five.ogg",
+      "seconds": 3.451,
+      "sha256": "42c78d70d8080aaef10b13b3a9c3e5798cf25bee3a780815f9ee02160171a848",
+      "text_sha256": "c7221980e94db63d3a61c39bb4d4b0d5bbc4f04acaf79e1a28b0527afd61c20d"
+    },
+    {
+      "id": "year-reveal",
+      "game": "year",
+      "cue": "reveal",
+      "speaker": "semen",
+      "text": "Сверяемся с летописью. Посмотрим, куда нас занесло.",
+      "part": 1,
+      "file": "year-reveal.ogg",
+      "seconds": 4.1,
+      "sha256": "9017a73120b16adbe45be30f281e1b49d0ebf0f23f6759d648e6ed1216003ace",
+      "text_sha256": "7401d12477cbdc4a7341b87ecbe2ec7eae189ba2a5c4c2b9651d73733e56b733"
+    },
+    {
+      "id": "year-exact",
+      "game": "year",
+      "cue": "exact",
+      "speaker": "semen",
+      "text": "Есть попадание точно в год. Моё почтение.",
+      "part": 1,
+      "file": "year-exact.ogg",
+      "seconds": 4.0,
+      "sha256": "14002f30c91a7f38864883766e4acbcc233f42e15ff1c51b22b7d726fdcc7b9c",
+      "text_sha256": "5b2b0eeaae0e330130024cb578ab3034e688bcfd7a0295129e39d902015ff124"
+    },
+    {
+      "id": "year-close",
+      "game": "year",
+      "cue": "close",
+      "speaker": "semen",
+      "text": "И всё-таки промах не отменяет старательного путешествия во времени.",
+      "part": 1,
+      "file": "year-close.ogg",
+      "seconds": 4.1,
+      "sha256": "16608003200d96efa177a6d284c2edb3173c804375a0510eb6ca9370a7fa4bd5",
+      "text_sha256": "4f59ae6bfef01351fc806c512a486abc04c80600d9a9513ab316fec35e7f1c38"
+    },
+    {
+      "id": "year-no-answers",
+      "game": "year",
+      "cue": "no-answers",
+      "speaker": "semen",
+      "text": "В исторический архив поступило ровно ничего.",
+      "part": 1,
+      "file": "year-no-answers.ogg",
+      "seconds": 2.88,
+      "sha256": "d45417f059dcc9832133a37b0b5edc276fe6dd6ec917614903bc4c6302be2a2f",
+      "text_sha256": "805e2b50a288d86925b3c857a146baa77042b9d789e9785cb44b58a023a7280b"
+    },
+    {
+      "id": "year-tie",
+      "game": "year",
+      "cue": "tie",
+      "speaker": "semen",
+      "text": "Равный счёт. Даже время не смогло нас рассудить.",
+      "part": 1,
+      "file": "year-tie.ogg",
+      "seconds": 3.691,
+      "sha256": "f89328c266abb998451504d62b28fde5e659c6b2101fa56d8138f70f4c6630e6",
+      "text_sha256": "43e9fa2b7acbc48ad8876d3228cbd7c3853e8f164bf65275f57d706082321d2b"
+    },
+    {
+      "id": "year-next",
+      "game": "year",
+      "cue": "round-next",
+      "speaker": "semen",
+      "text": "Переворачиваем страницу. Следующее событие.",
+      "part": 1,
+      "file": "year-next.ogg",
+      "seconds": 3.291,
+      "sha256": "05d736077d5b49fe1959f7385c47fa1de0781472986933289dc47631dac5fc78",
+      "text_sha256": "6023bfacbfdf6ddb2b57860d11247ebc54409611c21e058c695cddd8aee25aa1"
+    },
+    {
+      "id": "year-final",
+      "game": "year",
+      "cue": "final",
+      "speaker": "semen",
+      "text": "Наш победитель. Удивительно, как иногда хорошо работает человеческая память.",
+      "part": 1,
+      "file": "year-final.ogg",
+      "seconds": 5.1,
+      "sha256": "42f56afffd8aee632d7661136f86b036942f4da50f5ffa73ffc36a7b0a091b12",
+      "text_sha256": "ed60c460ec9c05567d2ebd7fa1b68d16b02e7e3c600f40e4ea9a0a215fdfd751"
+    },
+    {
+      "id": "year-return",
+      "game": "year",
+      "cue": "return",
+      "speaker": "semen",
+      "text": "До новых встреч. В каком году, пока не скажу.",
+      "part": 1,
+      "file": "year-return.ogg",
+      "seconds": 4.4,
+      "sha256": "2e9c25ba288e79353d51dbe4844367758f8e9d7361b52aebe99346c32cd72bf0",
+      "text_sha256": "d66bd606436bdb53cbc162c04110e459b16d93ed5456d0717bf1a80731abe1d8"
+    },
+    {
+      "id": "wave-lobby-a",
+      "game": "wave",
+      "cue": "lobby",
+      "speaker": "radio-boy",
+      "part": 1,
+      "text": "Алло, алло. Кто-нибудь нас слышит?",
+      "file": "wave-lobby-a.ogg",
+      "seconds": 3.371,
+      "sha256": "1dc6a7b95b06108ca4cfb3984825eaf66c07d1ac142a3ffa1ebaf2ef873bbba3",
+      "text_sha256": "175414655da5160736e7a538c3c715cc6e7d5e2576d0c1dfa48b16554a19e09d"
+    },
+    {
+      "id": "wave-lobby-b",
+      "game": "wave",
+      "cue": "lobby",
+      "speaker": "radio-girl",
+      "part": 2,
+      "text": "Слышат. Некоторые даже телефона не выпустили.",
+      "file": "wave-lobby-b.ogg",
+      "seconds": 3.6,
+      "sha256": "d00dca38755032b9041455843e984f4d6ab818b3cfb7746981b4b40d78ada10d",
+      "text_sha256": "ed7e08d7c964408ae45a4b64d14fee6835d3d6240d76b35e648f48c558979f5c"
+    },
+    {
+      "id": "wave-intro-a",
+      "game": "wave",
+      "cue": "intro",
+      "speaker": "radio-girl",
+      "part": 1,
+      "text": "Назовите до трёх ассоциаций. За каждое слово, совпавшее с ответами других игроков, получаете очки.",
+      "file": "wave-intro-a.ogg",
+      "seconds": 7.9,
+      "sha256": "6cfddba2fee666fa9303ca07287e27262d221b3e50b6244dcbcbb10cc7434bc1",
+      "text_sha256": "e20c9bf39d7c8671a2840240562cf5f4ca620e1ba60fe39681b5f18b176a2b80"
+    },
+    {
+      "id": "wave-intro-b",
+      "game": "wave",
+      "cue": "intro",
+      "speaker": "radio-boy",
+      "part": 2,
+      "text": "То есть хорошо думать вместе?",
+      "file": "wave-intro-b.ogg",
+      "seconds": 2.32,
+      "sha256": "f04a81bc0a2c575c840ba497d9256b7e6ea34b77b6517b6c2ee79b3442511337",
+      "text_sha256": "a7d5cd83ef0d498b53d0819c2c0a90e1da55ab351eebbe75005bda48598ea193"
+    },
+    {
+      "id": "wave-intro-c",
+      "game": "wave",
+      "cue": "intro",
+      "speaker": "radio-girl",
+      "part": 3,
+      "text": "Думать одинаково. Но не подсматривать.",
+      "file": "wave-intro-c.ogg",
+      "seconds": 5.8,
+      "sha256": "ef4d73ea561e17d8ee7f403640881547ad9c9f0154b309365ced83b23110a691",
+      "text_sha256": "07e3c38eca7f46e840ea0cef48414a7d3175e3f1531b58b0cdc7624a3ea21054"
+    },
+    {
+      "id": "wave-prompt",
+      "game": "wave",
+      "cue": "prompt",
+      "speaker": "radio-boy",
+      "text": "Настраиваем антенну. Пишите первое, что пришло в голову.",
+      "part": 1,
+      "file": "wave-prompt.ogg",
+      "seconds": 4.3,
+      "sha256": "d36645c74e675e89ddc5cd7d3b242e743392302b708bb88c2b5e0afebe898af0",
+      "text_sha256": "6be348ec3f098de7e0561bb5cc5b4eee938aceda025489fac41a8b63c32e8380"
+    },
+    {
+      "id": "wave-five",
+      "game": "wave",
+      "cue": "answer-five",
+      "speaker": "radio-girl",
+      "text": "Пять секунд до конца эфира.",
+      "part": 1,
+      "file": "wave-five.ogg",
+      "seconds": 2.4,
+      "sha256": "f382ed3e536b53ac4712ec48fba95bb0b0b142a40163558336b2fb9ac61a3046",
+      "text_sha256": "9127d255f5acbc9ea91b8c2829d8f64eca3814492edfe3dbc03cfbe213b3b1bb"
+    },
+    {
+      "id": "wave-reveal-a",
+      "game": "wave",
+      "cue": "reveal",
+      "speaker": "radio-boy",
+      "part": 1,
+      "text": "Итак, что мы поймали?",
+      "file": "wave-reveal-a.ogg",
+      "seconds": 2.0,
+      "sha256": "9fb222c1429a5f0da05b23dd0d827b08545e4d4bf4e516475645b211e495941d",
+      "text_sha256": "dbb995d5ccd5da5aa271a9a08d7972726e7a43cce1424c8eb5ec07c8f2677495"
+    },
+    {
+      "id": "wave-reveal-b",
+      "game": "wave",
+      "cue": "reveal",
+      "speaker": "radio-girl",
+      "part": 2,
+      "text": "Смотрим, у кого поехала крыша в одну и ту же сторону.",
+      "file": "wave-reveal-b.ogg",
+      "seconds": 4.0,
+      "sha256": "68b8d6908e59f1cee474711b94381456e74a82541392b4efd3e6d4838dafcc15",
+      "text_sha256": "e15dc927ec8e648f3e8a6d6b3fdeaad013b7f77bef3ee9dcfc6bf0437a263a8a"
+    },
+    {
+      "id": "wave-none",
+      "game": "wave",
+      "cue": "no-matches",
+      "speaker": "radio-boy",
+      "text": "Ни одного совпадения. Кажется, каждый слушал свою станцию.",
+      "part": 1,
+      "file": "wave-none.ogg",
+      "seconds": 6.0,
+      "sha256": "c2f043a0b990400e25feff60035b53db567e9aa4ed2fbf34152658f05bebdbe7",
+      "text_sha256": "196950e19c32a8208ce6ebee58b8d9273f6ac9d1d84c058cccfd13a5ff793178"
+    },
+    {
+      "id": "wave-tie",
+      "game": "wave",
+      "cue": "tie",
+      "speaker": "radio-girl",
+      "text": "Одинаковые баллы. Вот и синхронизировались.",
+      "part": 1,
+      "file": "wave-tie.ogg",
+      "seconds": 3.771,
+      "sha256": "1d5eba8a8528ed513e93e641ae0b0be44afc8d8548dee4be247f792ef397b285",
+      "text_sha256": "f020d9a84dbe9b2a8596b407376c7f8996009e628b13840d3c00575789a9be70"
+    },
+    {
+      "id": "wave-final",
+      "game": "wave",
+      "cue": "final",
+      "speaker": "radio-boy",
+      "text": "Наш победитель! Занимаем его частоту до следующей встречи.",
+      "part": 1,
+      "file": "wave-final.ogg",
+      "seconds": 4.3,
+      "sha256": "3e92106d5f02e6184e79e6b22c6c27eb8091b15403fed6aca0486c5f19f6c254",
+      "text_sha256": "fe4e9824878e5f90151040e3d3c2d874a4417cf7048052d15836fc2426099a84"
+    }
+  ],
+  "cues": {
+    "spoil": {
+      "lobby": [
+        {
+          "file": "spoil-lobby.ogg",
+          "seconds": 4.9,
+          "part": 1,
+          "id": "spoil-lobby"
+        }
+      ],
+      "intro": [
+        {
+          "file": "spoil-intro.ogg",
+          "seconds": 9.1,
+          "part": 1,
+          "id": "spoil-intro"
+        }
+      ],
+      "prompt": [
+        {
+          "file": "spoil-prompt.ogg",
+          "seconds": 4.9,
+          "part": 1,
+          "id": "spoil-prompt"
+        }
+      ],
+      "answer-five": [
+        {
+          "file": "spoil-five.ogg",
+          "seconds": 4.4,
+          "part": 1,
+          "id": "spoil-five"
+        }
+      ],
+      "vote": [
+        {
+          "file": "spoil-vote.ogg",
+          "seconds": 6.1,
+          "part": 1,
+          "id": "spoil-vote"
+        }
+      ],
+      "vote-five": [
+        {
+          "file": "spoil-vote-five.ogg",
+          "seconds": 2.64,
+          "part": 1,
+          "id": "spoil-vote-five"
+        }
+      ],
+      "reveal": [
+        {
+          "file": "spoil-reveal.ogg",
+          "seconds": 3.851,
+          "part": 1,
+          "id": "spoil-reveal"
+        }
+      ],
+      "no-votes": [
+        {
+          "file": "spoil-no-votes.ogg",
+          "seconds": 4.4,
+          "part": 1,
+          "id": "spoil-no-votes"
+        }
+      ],
+      "tie": [
+        {
+          "file": "spoil-tie.ogg",
+          "seconds": 4.6,
+          "part": 1,
+          "id": "spoil-tie"
+        }
+      ],
+      "round-next": [
+        {
+          "file": "spoil-next.ogg",
+          "seconds": 3.6,
+          "part": 1,
+          "id": "spoil-next"
+        }
+      ],
+      "final": [
+        {
+          "file": "spoil-final.ogg",
+          "seconds": 5.7,
+          "part": 1,
+          "id": "spoil-final"
+        }
+      ],
+      "return": [
+        {
+          "file": "spoil-return.ogg",
+          "seconds": 3.371,
+          "part": 1,
+          "id": "spoil-return"
+        }
+      ]
+    },
+    "year": {
+      "lobby": [
+        {
+          "file": "year-lobby.ogg",
+          "seconds": 4.5,
+          "part": 1,
+          "id": "year-lobby"
+        }
+      ],
+      "intro": [
+        {
+          "file": "year-intro.ogg",
+          "seconds": 8.8,
+          "part": 1,
+          "id": "year-intro"
+        }
+      ],
+      "prompt": [
+        {
+          "file": "year-prompt.ogg",
+          "seconds": 6.3,
+          "part": 1,
+          "id": "year-prompt"
+        }
+      ],
+      "answer-five": [
+        {
+          "file": "year-five.ogg",
+          "seconds": 3.451,
+          "part": 1,
+          "id": "year-five"
+        }
+      ],
+      "reveal": [
+        {
+          "file": "year-reveal.ogg",
+          "seconds": 4.1,
+          "part": 1,
+          "id": "year-reveal"
+        }
+      ],
+      "exact": [
+        {
+          "file": "year-exact.ogg",
+          "seconds": 4.0,
+          "part": 1,
+          "id": "year-exact"
+        }
+      ],
+      "close": [
+        {
+          "file": "year-close.ogg",
+          "seconds": 4.1,
+          "part": 1,
+          "id": "year-close"
+        }
+      ],
+      "no-answers": [
+        {
+          "file": "year-no-answers.ogg",
+          "seconds": 2.88,
+          "part": 1,
+          "id": "year-no-answers"
+        }
+      ],
+      "tie": [
+        {
+          "file": "year-tie.ogg",
+          "seconds": 3.691,
+          "part": 1,
+          "id": "year-tie"
+        }
+      ],
+      "round-next": [
+        {
+          "file": "year-next.ogg",
+          "seconds": 3.291,
+          "part": 1,
+          "id": "year-next"
+        }
+      ],
+      "final": [
+        {
+          "file": "year-final.ogg",
+          "seconds": 5.1,
+          "part": 1,
+          "id": "year-final"
+        }
+      ],
+      "return": [
+        {
+          "file": "year-return.ogg",
+          "seconds": 4.4,
+          "part": 1,
+          "id": "year-return"
+        }
+      ]
+    },
+    "wave": {
+      "lobby": [
+        {
+          "file": "wave-lobby-a.ogg",
+          "seconds": 3.371,
+          "part": 1,
+          "id": "wave-lobby-a"
+        },
+        {
+          "file": "wave-lobby-b.ogg",
+          "seconds": 3.6,
+          "part": 2,
+          "id": "wave-lobby-b"
+        }
+      ],
+      "intro": [
+        {
+          "file": "wave-intro-a.ogg",
+          "seconds": 7.9,
+          "part": 1,
+          "id": "wave-intro-a"
+        },
+        {
+          "file": "wave-intro-b.ogg",
+          "seconds": 2.32,
+          "part": 2,
+          "id": "wave-intro-b"
+        },
+        {
+          "file": "wave-intro-c.ogg",
+          "seconds": 5.8,
+          "part": 3,
+          "id": "wave-intro-c"
+        }
+      ],
+      "prompt": [
+        {
+          "file": "wave-prompt.ogg",
+          "seconds": 4.3,
+          "part": 1,
+          "id": "wave-prompt"
+        }
+      ],
+      "answer-five": [
+        {
+          "file": "wave-five.ogg",
+          "seconds": 2.4,
+          "part": 1,
+          "id": "wave-five"
+        }
+      ],
+      "reveal": [
+        {
+          "file": "wave-reveal-a.ogg",
+          "seconds": 2.0,
+          "part": 1,
+          "id": "wave-reveal-a"
+        },
+        {
+          "file": "wave-reveal-b.ogg",
+          "seconds": 4.0,
+          "part": 2,
+          "id": "wave-reveal-b"
+        }
+      ],
+      "no-matches": [
+        {
+          "file": "wave-none.ogg",
+          "seconds": 6.0,
+          "part": 1,
+          "id": "wave-none"
+        }
+      ],
+      "tie": [
+        {
+          "file": "wave-tie.ogg",
+          "seconds": 3.771,
+          "part": 1,
+          "id": "wave-tie"
+        }
+      ],
+      "final": [
+        {
+          "file": "wave-final.ogg",
+          "seconds": 4.3,
+          "part": 1,
+          "id": "wave-final"
+        }
+      ]
+    }
+  }
+}

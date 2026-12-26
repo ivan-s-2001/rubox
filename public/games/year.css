@@ -1,0 +1,60 @@
+/* Это когда было? Исторический архив: латунь, чернильный синий, архивные карточки. */
+.theme-year{--bg:#131c2c;--ink:#f7e6bf;--accent:#f6bc4f;--surface:#253044;--muted:#e0c58f;--line:#a57936;font-family:Podkova,Georgia,serif}
+.theme-year .game-nameplate{color:#f6bc4f;background:#131c2c!important;border-left:4px solid #f6bc4f;padding:5px 14px}
+.theme-year .game-nameplate b{font-family:Podkova,Georgia,serif;font-weight:800;letter-spacing:.01em;font-size:clamp(1.05rem,2vw,2rem);line-height:1}
+.theme-year .game-nameplate small{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#e3c991}
+.theme-year .game-counter{color:#f6bc4f;font-family:Oswald,Golos,sans-serif;border:1px solid #a57936;padding:5px 14px;background:#131c2c!important;letter-spacing:.08em}
+.theme-year .game-counter b{font-size:clamp(.9rem,1.4vw,1.5rem);text-transform:uppercase}
+.theme-year .game-counter small{font-family:Golos,Arial,sans-serif;color:#e0c58f;font-size:.7rem}
+.theme-year .sound-panel{font-family:Golos,Arial,sans-serif;background:#131c2c!important;border:1px solid #a57936;border-radius:0;color:#f6bc4f}
+.theme-year .sound-panel .secondary{color:#e0c58f;border:1px solid #a57936;border-radius:0;background:#131c2c}
+.theme-year .sound-panel label{color:#e0c58f}
+.theme-year .scene h1{font-family:Podkova,Georgia,serif;font-weight:800;letter-spacing:-.015em;line-height:1.04;color:#f7e6bf}
+.theme-year .scene .eyebrow{font-family:Oswald,Golos,sans-serif;letter-spacing:.2em;color:#f6bc4f;font-weight:500}
+.theme-year .scene p{font-family:Golos,Arial,sans-serif;color:#f7e6bf}
+.theme-year .timeline{border:0;border-bottom:4px solid #f6bc4f;background:#131c2c;box-shadow:0 4px 0 #a57936;font-family:Oswald,Golos,sans-serif;padding:8px 15px;color:#f6bc4f;max-width:760px}
+.theme-year .timeline b{color:#f7e6bf;line-height:1.1}
+.theme-year time{font-family:Oswald,Golos,sans-serif;font-weight:600;letter-spacing:.03em;color:#f6bc4f;background:#131c2c;border:2px solid #f6bc4f;border-radius:50%;aspect-ratio:1;min-width:100px;display:grid;place-items:center;padding:10px;font-size:clamp(1.2rem,2vw,2.2rem);box-shadow:0 0 0 4px #131c2c,0 0 0 5px #a57936}
+.theme-year .year-result{font-family:Oswald,Golos,sans-serif;color:#f6bc4f;letter-spacing:.02em;text-shadow:3px 4px 0 #131c2c;font-weight:700}
+.theme-year .year-points div,.theme-year .podium div,.theme-year .tie-names span{background:#f3dfb2;color:#253044;border-radius:1px;border-left:5px solid #a57936;box-shadow:2px 4px 0 #131c2c;font-family:Golos,Arial,sans-serif}
+.theme-year .year-points strong,.theme-year .podium strong{font-family:Oswald,Golos,sans-serif;color:#80531d;font-weight:700}
+.theme-year .year-points small{color:#755222}
+.theme-year .game-scoreboard{max-width:min(100%,1150px);gap:9px}
+.theme-year .game-score{background:#e8c994;color:#253044;border-radius:0;border-bottom:3px solid #a57936;box-shadow:3px 3px 0 #131c2c;font-family:Golos,Arial,sans-serif}
+.theme-year .game-score strong{font-family:Oswald,Golos,sans-serif;color:#80531d;line-height:1.15}
+.theme-year .game-score.done{background:#f6bc4f;border-bottom-color:#446c61}
+.theme-year .game-score small{color:#37584d}
+.theme-year .score-index{font-family:Oswald,Golos,sans-serif;color:#80531d;font-weight:700}
+.theme-year .final-stage .eyebrow,.theme-year .tie-stage .eyebrow{border-top:1px solid #f6bc4f;border-bottom:1px solid #f6bc4f;padding:5px 12px;color:#f6bc4f}
+.theme-year .final-stage h1{color:#f6bc4f!important;font-family:Podkova,Georgia,serif!important}
+.theme-year .host-hint{background:#131c2c!important;border-top:1px solid #a57936;color:#e0c58f;border-radius:0!important;font-family:Golos,Arial,sans-serif}
+/* Архивная карточка на телефоне. */
+.phone.theme-year{background:#131c2c;color:#f7e6bf;font-family:Golos,Arial,sans-serif}
+.phone.theme-year #app{padding:14px 14px 22px;max-width:520px}
+.phone.theme-year .phone-shell{gap:16px}
+.phone.theme-year .game-chrome .game-nameplate{border-left-width:3px;padding:5px 9px}
+.phone.theme-year .game-nameplate b{font-size:1.2rem}
+.phone.theme-year .game-nick{font-size:.8rem;color:#d8b87a}
+.phone.theme-year .phone-scene{border:1px solid #a57936;border-radius:0;padding:16px 13px;background:#18253a;box-shadow:0 0 0 3px #131c2c,0 0 0 4px #5f5137;gap:12px;flex:0 1 auto}
+.phone.theme-year h1{font-family:Podkova,Georgia,serif;font-size:clamp(1.5rem,6.5vw,2.25rem);font-weight:800;line-height:1.1;letter-spacing:0}
+.phone.theme-year input{background:#f3dfb2;color:#253044;font-family:Oswald,Golos,sans-serif;font-size:1.7rem;border:2px solid #a57936;border-radius:0;min-height:55px;letter-spacing:.08em;font-weight:600}
+.phone.theme-year input::placeholder{color:#74654e;font-family:Golos,Arial,sans-serif;font-size:1rem;letter-spacing:0}
+.phone.theme-year label{font-size:.88rem;color:#e0c58f}
+.phone.theme-year .primary{background:#f6bc4f;color:#131c2c;border:1px solid #f6bc4f;border-radius:0;text-align:center;min-height:50px;font-weight:900}
+.phone.theme-year time{align-self:center;min-width:84px;font-size:1.35rem}
+.phone.theme-year .sent{background:#182f39;color:#e0c58f;border:1px solid #699174;border-radius:0}
+.phone.theme-year .host-controls{border-top:1px solid #a57936;padding-top:12px;background:transparent}
+.phone.theme-year .host-controls .secondary{border-radius:0;color:#e0c58f;border:1px solid #a57936}
+@media(min-width:851px) and (max-height:750px){
+ .theme-year time{min-width:76px;font-size:1.25rem;padding:5px}
+ .theme-year .year-result{font-size:clamp(4rem,9vw,7.5rem)}
+ .theme-year .year-points{gap:7px}.theme-year .year-points div{padding:8px 12px;gap:3px}
+ .theme-year .year-points strong{font-size:1.35rem}
+}
+@media(min-width:851px){
+ .theme-year .year-points:has(>div:nth-child(9)){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}
+ .theme-year .year-points:has(>div:nth-child(9)) div{gap:3px;padding:7px 9px;min-width:0}
+ .theme-year .year-points:has(>div:nth-child(9)) b{font-size:clamp(.72rem,.95vw,1rem);overflow-wrap:anywhere;line-height:1.05}
+ .theme-year .year-points:has(>div:nth-child(9)) strong{font-size:clamp(1.1rem,1.5vw,1.7rem)}
+}
+.theme-year .game-nameplate{width:max-content;max-width:100%}

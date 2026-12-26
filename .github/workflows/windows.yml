@@ -1,0 +1,70 @@
+name: RuBox — тесты и Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, studio-v001, studio-v002]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python test/browser.py
+      - run: python test/layout.py
+      - run: python test/voice-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RuBox-browser-screens
+          path: test-artifacts/
+  windows:
+    needs: browser
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run dist:win -- --publish never
+      - shell: pwsh
+        run: Get-FileHash dist/RuBox-*.exe -Algorithm SHA256 | Format-List | Out-File dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RuBox-Windows
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
+  release:
+    needs: [browser, windows]
+    if: github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Выпуск ')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: RuBox-Windows
+          path: release
+      - name: Опубликовать проверенную сборку
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "Версия уже существует"; exit 1; fi
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "RuBox $VERSION" --notes "Познакомьтесь с Шуршем и тремя самостоятельными играми. Локальная сеть, телефонные пульты, тестовые боты, оригинальные голоса и иллюстрации; справедливый тай-брейк и безопасное возвращение в лобби. Открытый исходный код." release/*.exe release/SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
