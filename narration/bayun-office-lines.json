@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "bayun": {
+      "name": "Кот Баюн",
+      "description": "Original fictional elderly magical cat storyteller, Russian native male voice. Deep warm baritone with a gentle grain and very slight feline purr on sustained vowels, but intelligible natural human speech. Clever, sly and cozy, knowingly ironic yet never cruel; a slow deliberate start and flexible conversational pacing, expressive melodic inflection, brief dramatic pauses before a joke and a quiet conspiratorial ending. Natural breath, clear Russian diction. Not a real actor, no celebrity imitation, no cartoon falsetto, no synthetic monotone, no slurring or shouting.",
+      "reference": "Вот и собрались, чародеи мои. Слова, говорят, дороже золота. Хм. Посмотрим, чего стоит ваше серебро, когда заклинание придётся складывать из чужих слов."
+    }
+  },
+  "lines": [
+    {
+      "id": "bayun-office-lobby",
+      "game": "word-remix",
+      "cue": "lobby",
+      "speaker": "bayun",
+      "text": "Мур-р. Приёмная открыта. Кто последний в очереди? Не толпитесь, у меня лапы короткие."
+    },
+    {
+      "id": "bayun-office-story-intro",
+      "game": "word-remix",
+      "cue": "story-intro",
+      "speaker": "bayun",
+      "text": "Ох, письма, письма. Царь велел разобрать жалобы, а у меня обед. Садитесь, помощники."
+    },
+    {
+      "id": "bayun-office-intro",
+      "game": "word-remix",
+      "cue": "intro",
+      "speaker": "bayun",
+      "text": "Сначала ответьте на два вопроса. Потом из чужих слов составите ответы на жалобы. Голосуем за самые удачные."
+    },
+    {
+      "id": "bayun-office-compose",
+      "game": "word-remix",
+      "cue": "compose",
+      "speaker": "bayun",
+      "text": "Вот две жалобы. Ответьте на каждую словами из чужих анкет. Ничего от себя. Даже если очень хочется."
+    },
+    {
+      "id": "bayun-office-compose-five",
+      "game": "word-remix",
+      "cue": "compose-five",
+      "speaker": "bayun",
+      "text": "Пять секунд. Ставлю печать."
+    },
+    {
+      "id": "bayun-office-duel",
+      "game": "word-remix",
+      "cue": "duel",
+      "speaker": "bayun",
+      "text": "Новое письмо. Два ответа на столе."
+    },
+    {
+      "id": "bayun-office-vote",
+      "game": "word-remix",
+      "cue": "vote",
+      "speaker": "bayun",
+      "text": "Какой ответ достоин царской печати? Выбирайте."
+    },
+    {
+      "id": "bayun-office-duel-reveal",
+      "game": "word-remix",
+      "cue": "duel-reveal",
+      "speaker": "bayun",
+      "text": "Решение принято. Печать сюда!"
+    },
+    {
+      "id": "bayun-office-round-next",
+      "game": "word-remix",
+      "cue": "round-next",
+      "speaker": "bayun",
+      "text": "Следующая стопка. Сначала новые слова, потом жалобы посложнее. Царь не торопится... А я тороплюсь."
+    },
+    {
+      "id": "bayun-office-round-final",
+      "game": "word-remix",
+      "cue": "round-final",
+      "speaker": "bayun",
+      "text": "Жалобы разобраны. Остался отчёт царю. Тут уж не отвертишься."
+    },
+    {
+      "id": "bayun-office-report-compose",
+      "game": "word-remix",
+      "cue": "report-compose",
+      "speaker": "bayun",
+      "text": "Допишите два начала отчёта. Используйте чужие слова. Царь любит краткость. И лесть."
+    },
+    {
+      "id": "bayun-office-final",
+      "game": "word-remix",
+      "cue": "final",
+      "speaker": "bayun",
+      "text": "Вот лучший писарь приёмной! Отчёт готов. А остальные... пусть пока не увольняются."
+    },
+    {
+      "id": "bayun-office-tie",
+      "game": "word-remix",
+      "cue": "tie",
+      "speaker": "bayun",
+      "text": "Набрали поровну. Жребий назначен заранее. Даже царь не вправе передумать."
+    }
+  ]
+}
