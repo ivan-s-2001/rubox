@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "bayun": {
+      "name": "Кот Баюн",
+      "description": "Original fictional elderly magical cat storyteller, Russian native male voice. Deep warm baritone with a gentle grain and very slight feline purr on sustained vowels, but intelligible natural human speech. Clever, sly and cozy, knowingly ironic yet never cruel; a slow deliberate start and flexible conversational pacing, expressive melodic inflection, brief dramatic pauses before a joke and a quiet conspiratorial ending. Natural breath, clear Russian diction. Not a real actor, no celebrity imitation, no cartoon falsetto, no synthetic monotone, no slurring or shouting.",
+      "reference": "Вот и собрались, чародеи мои. Слова, говорят, дороже золота. Хм. Посмотрим, чего стоит ваше серебро, когда заклинание придётся складывать из чужих слов."
+    }
+  },
+  "lines": [
+    {
+      "id": "bayun-lobby",
+      "cue": "lobby",
+      "text": "Мур-р. Чародеи собрались. Коль пришли за мудростью, не перепутайте её с самоуверенностью.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-intro",
+      "cue": "intro",
+      "text": "Ответьте на два вопроса своими словами. Потом соберёте заклинания из слов соседей. Чьи словеса смешнее, за того и голос.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-warmup",
+      "cue": "warmup",
+      "text": "Первые две фразы. Пишите по пять — двенадцать слов. Не скучайте, я всё слышу.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-warmup-five",
+      "cue": "warmup-five",
+      "text": "Пять секунд. Слова сами себя не напишут.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-compose",
+      "cue": "compose",
+      "text": "Чужие слова у вас в мешке. Соберите два заклинания. Смешнее, страннее, но чтоб читалось.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-compose-five",
+      "cue": "compose-five",
+      "text": "Пять секунд до свершения чуда.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-duel",
+      "cue": "duel",
+      "text": "Два заклятия. Кто кого переоколдует?",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-vote",
+      "cue": "vote",
+      "text": "Голосуйте за самое славное заклятие.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-vote-five",
+      "cue": "vote-five",
+      "text": "Пять секунд, решайтесь.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-duel-reveal",
+      "cue": "duel-reveal",
+      "text": "Вот оно, колдовство!",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-duel-tie",
+      "cue": "duel-tie",
+      "text": "Равная магия. Хм.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-reveal",
+      "cue": "reveal",
+      "text": "Так, считаем добытые очки. Даже хозяева удачных слов получат свою долю.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-round-next",
+      "cue": "round-next",
+      "text": "Новая сказка. И слова у нас теперь другие.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-final",
+      "cue": "final",
+      "text": "Вот и волхв вечера! Не силой взял, а языком. Берегите этот дар... и соседей.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-tie",
+      "cue": "tie",
+      "text": "Словесная сила равна. Жребий был назначен ещё до первого заклятия.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-return",
+      "cue": "return",
+      "text": "А коту пора на печку. Сказка окончена, но слова ещё пригодятся.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-no-votes",
+      "cue": "no-votes",
+      "text": "Тишина. И это тоже ответ.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-no-answer",
+      "cue": "no-answer",
+      "text": "Пустой свиток. Бывает.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    },
+    {
+      "id": "bayun-bonus",
+      "cue": "bonus",
+      "text": "Чужое слово принесло удачу. Вот и вам награда.",
+      "game": "word-remix",
+      "speaker": "bayun"
+    }
+  ]
+}
