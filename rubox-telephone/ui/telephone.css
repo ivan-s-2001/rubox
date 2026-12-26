@@ -1,0 +1,98 @@
+.game-telephone{--tel-ink:#2a2037;--tel-paper:#fff1cf;--tel-base:#eee1c5;--tel-orange:#ec6c44;--tel-teal:#76b9ad;--tel-yellow:#f2c23f;--tel-shadow:6px 6px 0 var(--tel-ink);box-sizing:border-box;position:relative;isolation:isolate;color:var(--tel-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:650;line-height:1.26}
+.game-telephone *,.game-telephone *::before,.game-telephone *::after{box-sizing:border-box}
+.game-telephone :where(h1,h2,p,ol){margin:0}.game-telephone :where(button,textarea){font:inherit;color:inherit}.game-telephone button{cursor:pointer;min-height:44px}.game-telephone :where(button,textarea,summary):focus-visible{outline:3px solid #236f80;outline-offset:3px}.game-telephone button:disabled{opacity:.5;cursor:default}.game-telephone canvas{display:block;max-width:100%}
+.game-telephone.tel-tv{container-type:size;width:100%;height:100%;min-height:0;min-width:0;padding:clamp(12px,2.4vmin,44px) clamp(18px,3vw,60px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2vmin,30px);overflow:hidden;background:var(--tel-teal)}
+.game-telephone.tel-tv::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(86deg,transparent 0 29px,#2a203707 30px 31px);opacity:.7;pointer-events:none}
+.game-telephone.tel-tv::after{content:"";position:absolute;left:-6%;bottom:-27%;width:116%;height:42%;transform:rotate(-4deg);background:var(--tel-orange);border-top:5px solid var(--tel-ink);z-index:-1;pointer-events:none}
+.game-telephone .tel-stage-head{display:grid;grid-template-columns:1fr auto auto;gap:clamp(10px,2vw,32px);align-items:center;min-height:0}
+.game-telephone .tel-wordmark{justify-self:start;display:inline-block;font-size:clamp(25px,4.2cqw,76px);font-weight:1000;line-height:.95;letter-spacing:-.07em;transform:rotate(-3deg);color:var(--tel-paper);text-shadow:3px 4px var(--tel-ink);white-space:nowrap;filter:drop-shadow(1px 3px 0 var(--tel-ink));-webkit-text-stroke:1px var(--tel-ink)}
+.game-telephone .tel-wordmark span{display:inline-block;color:var(--tel-yellow);transform:rotate(8deg) translateX(.03em)}
+.game-telephone .tel-stage-meta{font-size:clamp(12px,1.8cqw,32px);padding:.5em 1em;color:var(--tel-paper);background:var(--tel-ink);clip-path:polygon(0 9%,97% 0,100% 89%,2% 100%);white-space:nowrap;letter-spacing:.03em}
+.game-telephone .tel-clock{display:flex;align-items:baseline;gap:.22em;padding:.1em .45em;justify-self:end;transform:rotate(3deg);border-bottom:.13em solid var(--tel-ink);background:var(--tel-yellow);font-weight:1000}
+.game-telephone.tel-tv .tel-clock time{font-size:clamp(22px,3.8cqw,76px);font-variant-numeric:tabular-nums;line-height:1}.game-telephone .tel-clock span{font-size:clamp(12px,1.5cqw,24px)}
+.game-telephone .tel-tv-task{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);align-items:center;gap:clamp(12px,2cqw,35px);min-height:0}
+.game-telephone .tel-host{width:100%;height:100%;min-height:0;background:url("./assets/host.svg") center/contain no-repeat;filter:drop-shadow(0 10px 0 #2a20371c)}
+.game-telephone .tel-message{min-width:0;padding:clamp(20px,4cqw,72px);position:relative;background:var(--tel-paper);clip-path:polygon(1% 4%,98% 0,100% 96%,0 100%);transform:rotate(1.2deg);filter:drop-shadow(7px 7px var(--tel-ink));display:flex;flex-direction:column;justify-content:center;gap:1.4cqh}
+.game-telephone .tel-kicker{display:inline-flex;align-self:start;padding:.3em .65em;transform:rotate(-4deg);background:var(--tel-orange);font-size:clamp(13px,1.65cqw,32px);font-weight:950;text-transform:uppercase}
+.game-telephone .tel-message h1{font-size:clamp(40px,7cqw,130px);letter-spacing:-.07em;font-weight:1000;line-height:.91}
+.game-telephone .tel-message p{font-size:clamp(20px,3cqw,54px);max-width:19ch;font-weight:850;line-height:1.12}
+.game-telephone .tel-message small{font-size:clamp(12px,1.55cqw,27px);max-width:37ch;margin-top:1.5cqh}
+.game-telephone .tel-ready{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(6px,1cqw,16px);min-height:0}
+.game-telephone .tel-ready:has(span:nth-child(9)){grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 12px}
+.game-telephone .tel-ready span{min-width:0;display:flex;align-items:center;gap:.42em;background:#fff0d0;border:2px solid var(--tel-ink);box-shadow:3px 3px var(--tel-ink);padding:.5em .65em;transform:rotate(-1.5deg);font-size:clamp(13px,1.65cqw,28px)}
+.game-telephone .tel-ready:has(span:nth-child(9)) span{padding:.32em .55em;font-size:clamp(12px,1.35cqw,26px)}
+.game-telephone .tel-ready span:nth-child(even){transform:rotate(1.5deg)}.game-telephone .tel-ready span i{flex:0 0 .65em;height:.65em;border:2px solid var(--tel-ink);border-radius:50%;background:#c9b797}
+.game-telephone .tel-ready span.is-ready i{background:#236e57}.game-telephone .tel-ready span.is-ready{background:#e2f0cf}.game-telephone .tel-ready span b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-telephone .tel-reveal{min-height:0;display:grid;grid-template-columns:minmax(120px,20%) minmax(0,1fr);gap:2cqw}
+.game-telephone .tel-history{min-height:0;background:#2a2037;color:var(--tel-paper);padding:clamp(8px,1.5cqw,25px);transform:rotate(-1deg);box-shadow:var(--tel-shadow);align-self:stretch}
+.game-telephone .tel-label{font-size:clamp(11px,1.35cqw,24px);text-transform:uppercase;font-weight:950;letter-spacing:.045em}
+.game-telephone .tel-history ol{list-style:none;padding:0;display:grid;gap:.5cqh;margin-top:1.3cqh}
+.game-telephone .tel-history li{display:grid;grid-template-columns:1.1em minmax(0,1fr);gap:.12em .4em;align-items:baseline;font-size:clamp(12px,1.5cqw,25px);border-bottom:1px dashed #fff1cf64;min-height:0;padding:.24em 0}
+.game-telephone .tel-history li.current{color:var(--tel-yellow)}.game-telephone .tel-history li small{grid-column:2;font-size:.75em}.game-telephone .tel-history li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-telephone .tel-reveal-papers{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.1cqw;align-items:center;padding:1.4cqw .6cqw}
+.game-telephone .tel-reveal-papers.with-prev{grid-template-columns:minmax(0,.84fr) auto minmax(0,1fr)}
+.game-telephone .tel-paper{min-width:0;background:#fff7e2;border:none;color:var(--tel-ink);box-shadow:var(--tel-shadow);position:relative}
+.game-telephone .tel-reveal-papers .tel-paper{display:flex;flex-direction:column;justify-content:center;min-height:72%;max-height:100%;padding:clamp(12px,2.2cqw,40px);gap:1.4cqh}
+.game-telephone .tel-reveal-papers .previous{transform:rotate(-3deg);background:#f6dfa6}.game-telephone .tel-reveal-papers .current{transform:rotate(2deg)}
+.game-telephone .tel-reveal-papers .tel-label{display:block;color:#624757}.game-telephone .tel-reveal-papers .tel-caption{font-size:clamp(19px,3.5cqw,68px);font-weight:900;letter-spacing:-.04em;line-height:1.12;overflow-wrap:anywhere;white-space:pre-wrap}
+.game-telephone .tel-reveal-papers .tel-thumb{min-height:0;width:100%;height:auto;max-height:43cqh;object-fit:contain;aspect-ratio:4/3;background:#fff9e9}
+.game-telephone .tel-arrow{font-size:clamp(25px,4.5cqw,88px);font-weight:1000;color:var(--tel-ink);transform:rotate(-10deg)}
+.game-telephone .tel-tv-foot{text-align:center;font-size:clamp(13px,1.6cqw,28px);font-weight:800}
+.game-telephone .tel-empty{font-weight:750;color:#6b5263;font-size:clamp(12px,1.6cqw,26px)}
+.game-telephone .tel-result{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3cqw;min-height:0;align-items:center}
+.game-telephone .tel-winner{padding:clamp(18px,3cqw,58px);background:var(--tel-yellow);transform:rotate(-2deg);box-shadow:var(--tel-shadow);min-width:0}
+.game-telephone .tel-winner>span{display:block;font-size:clamp(13px,1.3cqw,24px);letter-spacing:.04em}
+.game-telephone .tel-winner h2{font-size:clamp(29px,5.2cqw,100px);font-weight:950;letter-spacing:-.055em;overflow-wrap:anywhere}
+.game-telephone .tel-winner strong{font-size:clamp(38px,7cqw,130px);line-height:1;display:block}.game-telephone .tel-winner strong small{font-size:.4em}.game-telephone .tel-winner p{font-size:clamp(14px,1.8cqw,27px)}
+.game-telephone .tel-rank{min-width:0;display:grid;gap:.7cqh}.game-telephone .tel-rank>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6em;align-items:center;background:var(--tel-paper);padding:.45em .7em;box-shadow:3px 3px var(--tel-ink);font-size:clamp(15px,2cqw,35px);transform:rotate(1deg)}
+.game-telephone .tel-rank>div:nth-child(even){transform:rotate(-.8deg)}.game-telephone .tel-rank b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-telephone .tel-proof{font-size:clamp(12px,1.2cqw,22px);max-height:20cqh;overflow:auto;background:var(--tel-paper);padding:.5em}.game-telephone .tel-proof code{overflow-wrap:anywhere}.game-telephone .tel-proof summary{cursor:pointer}
+.game-telephone.tel-phone{container-type:inline-size;display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;max-width:100%;margin:0 auto;padding:16px 14px 22px;background:#f8eaca;border-radius:4px;overflow-wrap:anywhere}
+.game-telephone.tel-phone .tel-phone-head{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:2px;align-items:center;border-bottom:3px solid var(--tel-ink);padding-bottom:10px}
+.game-telephone.tel-phone .tel-phone-head small{grid-column:1/-1;font-weight:1000;letter-spacing:.02em;color:#a33d2b;font-size:11px}
+.game-telephone.tel-phone .tel-phone-head h1{font-size:clamp(27px,8cqw,42px);line-height:1.02;letter-spacing:-.05em;font-weight:950;min-width:0}
+.game-telephone.tel-phone .tel-clock{font-size:16px;padding:4px 8px;align-self:center;gap:3px}.game-telephone.tel-phone .tel-clock time{font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.game-telephone.tel-phone .tel-clock span{font-size:12px}
+.game-telephone.tel-phone .tel-label{font-size:12px;font-weight:900;letter-spacing:.055em}
+.game-telephone.tel-phone .tel-paper,.game-telephone.tel-phone .tel-topic{padding:13px 15px;border:1px solid var(--tel-ink);box-shadow:3px 3px var(--tel-ink)}
+.game-telephone.tel-phone .tel-topic{background:var(--tel-teal);transform:rotate(-.7deg);margin:2px 3px}.game-telephone.tel-phone .tel-topic small{font-size:11px;font-weight:950}.game-telephone.tel-phone .tel-topic p{font-size:clamp(17px,5.7cqw,23px);font-weight:850}
+.game-telephone.tel-phone .tel-source .tel-caption{font-size:19px;font-weight:850;line-height:1.18}
+.game-telephone.tel-phone .tel-source .tel-thumb{width:100%;height:auto;max-height:220px;object-fit:contain;aspect-ratio:4/3}
+.game-telephone.tel-phone .tel-empty{font-size:15px}.game-telephone.tel-phone form[data-tel-form]{display:flex;flex-direction:column;gap:10px;min-width:0;margin:0}
+.game-telephone.tel-phone textarea{display:block;max-width:100%;width:100%;min-height:110px;resize:vertical;border:2px solid var(--tel-ink);box-shadow:3px 3px var(--tel-ink);background:#fffaf0;border-radius:0;padding:12px;font-size:18px;line-height:1.3;color:var(--tel-ink);letter-spacing:normal}
+.game-telephone .tel-counter{align-self:flex-end;font-size:12px;margin-top:-3px}.game-telephone .tel-status{min-height:0;color:#a33d2b;font-size:13px;font-weight:800}.game-telephone .tel-status:empty{display:none}
+.game-telephone .tel-submit{min-height:52px;padding:10px 14px;font-size:18px;font-weight:900;background:var(--tel-orange);border:2px solid var(--tel-ink);box-shadow:4px 4px var(--tel-ink);color:var(--tel-ink);width:100%;border-radius:3px}
+.game-telephone .tel-submit:not(:disabled):active{transform:translate(2px,2px);box-shadow:2px 2px var(--tel-ink)}
+.game-telephone .tel-drawing{width:100%;height:auto;aspect-ratio:4/3;touch-action:none;border:2px solid var(--tel-ink);box-shadow:3px 3px var(--tel-ink);background:#fff9e9;cursor:crosshair}
+.game-telephone .tel-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.game-telephone .tel-swatch{height:44px;min-height:44px;width:100%;padding:0;border:2px solid #2a2037;border-radius:50px;background:#fff;box-shadow:none}
+.game-telephone .tel-swatch.ink-0{background:#17202a}.game-telephone .tel-swatch.ink-1{background:#b72b78}.game-telephone .tel-swatch.ink-2{background:#e84b48}.game-telephone .tel-swatch.ink-3{background:#edaf42}.game-telephone .tel-swatch.ink-4{background:#3e8865}.game-telephone .tel-swatch.ink-5{background:#2877bf}.game-telephone .tel-swatch.ink-6{background:#795ab3}.game-telephone .tel-swatch.ink-7{background:#a26446}
+.game-telephone .tel-swatch[aria-pressed=true]{outline:3px solid var(--tel-ink);outline-offset:2px;box-shadow:inset 0 0 0 4px var(--tel-paper)}
+.game-telephone .tel-tools{display:flex;flex-wrap:wrap;gap:6px}.game-telephone .tel-tools>button{flex:1;background:transparent;border:1px solid var(--tel-ink);font-size:12px;border-radius:3px;padding:4px;min-width:70px}
+.game-telephone .tel-widths{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}.game-telephone .tel-widths button{width:100%;padding:0;display:grid;place-items:center;background:#fff7e2;border:1px solid var(--tel-ink);border-radius:3px}
+.game-telephone .tel-widths i{display:block;background:var(--tel-ink);border-radius:50%}.game-telephone .pen-0 i{width:5px;height:5px}.game-telephone .pen-1 i{width:8px;height:8px}.game-telephone .pen-2 i{width:15px;height:15px}.game-telephone .pen-3 i{width:23px;height:23px}.game-telephone .tel-widths button[aria-pressed=true]{background:var(--tel-yellow);box-shadow:2px 2px var(--tel-ink)}
+.game-telephone .tel-wait{text-align:center;display:flex;flex-direction:column;align-items:center;padding:24px 12px;gap:15px}.game-telephone .tel-stamp{display:inline-block;color:#246246;border:4px double #246246;padding:7px 12px;font-weight:1000;font-size:28px;transform:rotate(-9deg)}
+.game-telephone .tel-wait small,.game-telephone .tel-small{font-size:13px}.game-telephone .tel-reveal-phone{background:var(--tel-teal);padding:18px;box-shadow:3px 3px var(--tel-ink);transform:rotate(-1deg)}.game-telephone .tel-reveal-phone p{font-size:19px;margin-top:8px}
+.game-telephone.tel-phone .tel-options{display:grid;gap:12px;min-width:0}.game-telephone .tel-vote-hint{font-size:13px}
+.game-telephone .tel-vote-option{position:relative;display:block;text-align:left;width:100%;min-width:0;padding:10px;background:#fff8e4;border:2px solid var(--tel-ink);box-shadow:3px 3px var(--tel-ink);border-radius:2px}
+.game-telephone .tel-vote-option[aria-pressed=true]{background:#e1f1dc;outline:3px solid #246246;outline-offset:1px}
+.game-telephone .tel-option-author{display:block;font-weight:900;padding:0 0 6px;font-size:15px}.game-telephone .tel-rank-marker{float:right;display:block;font-size:20px;font-weight:1000;color:#246246}
+.game-telephone .tel-option-art{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.game-telephone .tel-option-art>span{display:block;min-width:0;background:#eaddbc;padding:7px}.game-telephone .tel-option-art small{display:block;font-size:10px;color:#684e54;text-transform:uppercase;letter-spacing:.04em;font-weight:950;margin-bottom:3px}.game-telephone .tel-option-art .tel-caption{font-size:14px;font-weight:800;overflow-wrap:anywhere}.game-telephone .tel-option-art canvas{width:100%;aspect-ratio:4/3;object-fit:contain}
+.game-telephone .tel-vote-foot{position:sticky;bottom:0;background:#f8eaca;padding:11px 1px 6px;display:grid;gap:6px;border-top:2px solid var(--tel-ink)}.game-telephone .tel-vote-foot p{font-size:12px}
+.game-telephone.tel-phone .tel-result{grid-template-columns:1fr;gap:17px}.game-telephone.tel-phone .tel-winner h2{font-size:32px}.game-telephone.tel-phone .tel-winner strong{font-size:66px}.game-telephone.tel-phone .tel-rank{gap:7px}.game-telephone.tel-phone .tel-rank>div{font-size:16px}.game-telephone.tel-phone .tel-proof{max-height:180px;font-size:12px}
+.game-telephone .tel-secondary{min-height:44px;background:transparent;border:2px solid var(--tel-ink);color:var(--tel-ink);font-weight:850;font-size:15px;padding:8px 12px;border-radius:3px;box-shadow:none}
+.game-telephone .tel-archive{display:grid;gap:8px}.game-telephone .tel-archive h2{font-size:21px}.game-telephone .tel-archive details{background:var(--tel-paper);border-bottom:1px solid var(--tel-ink);padding:10px}.game-telephone .tel-archive details summary{cursor:pointer;min-height:32px;font-size:14px;font-weight:900}.game-telephone .tel-archive article{background:#fffaf0;margin:6px 0;padding:10px;font-size:16px}.game-telephone .tel-archive article canvas{width:100%;aspect-ratio:4/3;max-height:210px;object-fit:contain}
+.game-telephone .tel-vote-group{background:#eee0bf;border:2px solid var(--tel-ink);padding:8px;min-width:0}.game-telephone .tel-vote-group summary{cursor:pointer;min-height:44px;padding:8px 4px;font-size:16px;font-weight:900}.game-telephone .tel-vote-group summary span{font-size:12px;margin-left:5px;font-weight:700}.game-telephone .tel-vote-group .tel-vote-option{margin:8px 0}
+@container(max-height:700px){.game-telephone .tel-message{padding:2.55cqw}.game-telephone .tel-message h1{font-size:6.5cqw}.game-telephone .tel-message p{font-size:2.6cqw}.game-telephone .tel-history{padding:1cqw}.game-telephone .tel-history li{font-size:1.35cqw}}
+@media(prefers-reduced-motion:no-preference){
+ .game-telephone.tel-new-turn .tel-reveal-papers .current{animation:tel-open .36s .15s cubic-bezier(.15,.8,.2,1.15) both}
+ .game-telephone.tel-new-turn.tel-stage-reveal .tel-reveal-papers .previous{animation:tel-slide-left .32s ease-out both}
+ .game-telephone.tel-new-turn.tel-stage-reveal .tel-arrow{animation:tel-signal .45s .08s cubic-bezier(.15,.8,.2,1.15) both}
+ .game-telephone.tel-new-turn.tel-stage-reveal .tel-history li.current{animation:tel-stamp-in .38s .19s ease-out both}
+ .game-telephone.tel-new-turn.tel-stage-input .tel-host,.game-telephone.tel-new-turn.tel-stage-vote .tel-host{animation:tel-host-in .5s cubic-bezier(.15,.8,.2,1.15) both}
+ .game-telephone.tel-new-turn.tel-stage-input .tel-message,.game-telephone.tel-new-turn.tel-stage-vote .tel-message{animation:tel-stamp-in .42s .13s ease-out both}
+ @keyframes tel-open{from{opacity:0;translate:0 14%;rotate:-5deg}to{opacity:1;translate:0 0;rotate:0deg}}
+ @keyframes tel-slide-left{from{opacity:.6;translate:15% 0;rotate:4deg}to{opacity:1;translate:0 0;rotate:0deg}}
+ @keyframes tel-signal{from{opacity:0;translate:-30% 0;scale:.7}to{opacity:1;translate:0;scale:1}}
+ @keyframes tel-stamp-in{from{opacity:0;scale:1.04;translate:0 5px}to{opacity:1;scale:1;translate:0}}
+ @keyframes tel-host-in{from{opacity:0;translate:-9% 0;rotate:-5deg}to{opacity:1;translate:0;rotate:0deg}}
+}
