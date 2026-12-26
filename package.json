@@ -1,5 +1,5 @@
 {
-  "name":"rubox","version":"0.1.0","private":true,"description":"RuBox — домашний игровой вечер","main":"electron.cjs","license":"MIT",
+  "name":"rubox","version":"0.1.1","private":true,"description":"RuBox — домашний игровой вечер","main":"electron.cjs","license":"MIT",
   "scripts":{"start":"node src/server.cjs","desktop":"electron .","test":"node --test test/*.test.cjs","dist:win":"electron-builder --win portable --x64"},
   "dependencies":{"qrcode":"^1.5.4"},
   "devDependencies":{"electron":"^39.0.0","electron-builder":"^26.0.12"},

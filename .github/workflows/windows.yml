@@ -41,9 +41,8 @@ jobs:
             test-artifacts/
             screens-word-remix/
   windows:
-    needs: browser
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,6 +51,39 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run dist:win -- --publish never
+      - name: Проверка запуска portable EXE
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist -Filter "RuBox-*.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Portable EXE не найден" }
+          $process = Start-Process -FilePath $exe.FullName -PassThru
+          try {
+            $state = $null
+            for ($i = 0; $i -lt 100; $i++) {
+              try {
+                $state = Invoke-RestMethod -Uri "http://127.0.0.1:8765/api/state" -TimeoutSec 2
+                if ($state.games.Count -ge 4) { break }
+              } catch {}
+              Start-Sleep -Seconds 2
+            }
+            if (-not $state -or $state.phase -ne "lobby" -or $state.games.id -notcontains "word-remix") { throw "Не запустилось лобби с четырьмя играми" }
+            foreach ($path in @("/", "/play", "/api/network", "/games/word-remix/show.js", "/assets/voice/manifest.json", "/assets/voice/bayun-intro.ogg")) {
+              $response = Invoke-WebRequest -UseBasicParsing -Uri ("http://127.0.0.1:8765" + $path) -TimeoutSec 10
+              if ($response.StatusCode -ne 200) { throw "Недоступен путь $path" }
+            }
+            $api = "http://127.0.0.1:8765/api/action"
+            $joined = Invoke-RestMethod -Uri $api -Method Post -ContentType "application/json" -Body (@{action="join";code=$state.code;name="Проверка EXE"} | ConvertTo-Json -Compress)
+            if (-not $joined.token -or -not $joined.state.me.host) { throw "Первый телефон не стал хостом" }
+            $headers = @{Authorization=("Bearer " + $joined.token)}
+            for ($i = 0; $i -lt 3; $i++) {
+              Invoke-RestMethod -Uri $api -Method Post -ContentType "application/json" -Headers $headers -Body '{"action":"bot"}' | Out-Null
+            }
+            $started = Invoke-RestMethod -Uri $api -Method Post -ContentType "application/json" -Headers $headers -Body '{"action":"start","gameId":"word-remix"}'
+            if ($started.game.id -ne "word-remix" -or $started.wordRemix.phase -ne "briefing" -or $started.players.Count -ne 4) { throw "Новая игра не запустилась из portable EXE" }
+            Write-Host "Portable EXE: лобби, ТВ, телефон, хост, три бота и новая игра доступны"
+          } finally {
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+          }
       - shell: pwsh
         run: Get-FileHash dist/RuBox-*.exe -Algorithm SHA256 | Format-List | Out-File dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
@@ -76,6 +108,6 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           if gh release view "v$VERSION" >/dev/null 2>&1; then echo "Версия уже существует"; exit 1; fi
-          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "RuBox $VERSION" --notes "Познакомьтесь с Шуршем и тремя самостоятельными играми. Локальная сеть, телефонные пульты, тестовые боты, оригинальные голоса и иллюстрации; справедливый тай-брейк и безопасное возвращение в лобби. Открытый исходный код." release/*.exe release/SHA256SUMS.txt
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "RuBox $VERSION" --notes-file RELEASE_NOTES.md release/*.exe release/SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
