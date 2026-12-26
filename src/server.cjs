@@ -1,7 +1,7 @@
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),crypto=require("node:crypto");
 const E=require("./engine.cjs");const publicDir=path.resolve(__dirname,"../public");
 function addresses(){let ips=[];try{ips=Object.values(os.networkInterfaces()).flat().filter(x=>x.family==="IPv4"&&!x.internal).map(x=>x.address)}catch{} if(process.env.RUBOX_LAN_IP&&/^\d{1,3}(?:\.\d{1,3}){3}$/.test(process.env.RUBOX_LAN_IP))ips.unshift(process.env.RUBOX_LAN_IP);return [...new Set(ips)].sort((a,b)=>Number(!a.startsWith("192.168."))-Number(!b.startsWith("192.168.")))}
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".ogg":"audio/ogg"};
 function createServer({file=path.join(process.cwd(),"data/session.json"),port=Number(process.env.PORT)||8765}={}){
  let state=E.initial();try{const loaded=JSON.parse(fs.readFileSync(file,"utf8"));if(loaded.schema===1&&loaded.players&&loaded.phaseId)state=loaded}catch{}
  let persistedRev=-1;
@@ -33,6 +33,7 @@ function createServer({file=path.join(process.cwd(),"data/session.json"),port=Nu
      case "removeBot":E.removeBot(state,t,v.id);break;
      case "start":E.start(state,t,v.gameId,n);break;
      case "advance":E.advance(state,t,v.phaseId,n);break;
+     case "returnLobby":E.returnLobby(state,t,v.phaseId);break;
      case "submit":E.submit(state,t,v.phaseId,v.value,n);break;
      case "vote":E.vote(state,t,v.phaseId,v.key,n);break;
      default:throw Error("Неизвестная команда.")
