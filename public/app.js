@@ -1,3 +1,4 @@
+import {mount as mountWordRemix} from "./games/word-remix/integration.js";
 import {esc,scores} from "./games/common.js";
 import * as spoil from "./games/spoil.js";
 import * as year from "./games/year.js";
@@ -7,8 +8,8 @@ import {Narration} from "./narration.js";
 import {identity,gameHeader,gameScores} from "./games/chrome.js";
 const modules={spoil,year,wave};const root=document.querySelector("#app"),phone=location.pathname==="/play";
 let token=phone?localStorage.getItem("rubox-token")||"":"",state=null,network=null,networkIndex=0,lastKey="",lastTVPhase="",busy=false,connected=true;
-const search=new URLSearchParams(location.search);
-const narration=phone?null:new Narration({onStatus:()=>{const el=document.querySelector(".sound-toggle");if(el){el.textContent=soundText();el.setAttribute("aria-pressed",String(narration.enabled));el.disabled=narration.available===false}}});
+const search=new URLSearchParams(location.search);let wordRemix=null;
+const narration=phone?null:new Narration({onClip:(audio,part,manifest)=>window.wordRemixPlayVoice?.(audio,manifest.mouthCues?.[part.id||part.file]??[]),onStatus:()=>{const el=document.querySelector(".sound-toggle");if(el){el.textContent=soundText();el.setAttribute("aria-pressed",String(narration.enabled));el.disabled=narration.available===false}}});
 if(narration)narration.init();
 function soundText(){if(narration.available===false)return "Голос не установлен";const label=state&&identity(state)?.sound;if(!label)return narration.enabled?"Звук включён":"Включить звук";return label+(narration.enabled?": вкл.":": выкл.");}
 function soundPanel(){return `<div class="sound-panel"><button class="secondary sound-toggle" data-action="sound" aria-pressed="${narration.enabled}" ${narration.available===false?"disabled":""}>${soundText()}</button><label>Громкость<input aria-label="Громкость ведущего" type="range" min="0" max="100" value="${Math.round(narration.volume*100)}" data-volume></label></div>`}
@@ -42,7 +43,15 @@ function hostControls(s){if(!s.me?.host)return"";let content="";if(s.phase==="lo
 function phoneLobby(s){return `<h1>Комната ${esc(s.code)}</h1><p class="muted">Выбери игру на телефоне ведущего.</p><div class="phone-players">${s.players.map(p=>`<div><b>${esc(p.name)}</b><span>${p.host?"Ведущий":p.bot?"Бот":"Игрок"}</span>${p.bot&&s.me.host?actionButton("removeBot","Убрать",`data-id="${p.id}"`,"secondary"):""}</div>`).join("")}</div>`}
 function joinView(s){return `<section class="join-phone">${brand()}<h1>Заходи!</h1><p>Комната <b>${esc(s.code)}</b></p>${search.get("room")&&search.get("room")!==s.code?'<p class="notice">Код в ссылке устарел. Проверь новый код на телевизоре.</p>':""}<form data-act="join"><label>Имя<input name="name" maxlength="24" autocomplete="nickname" required placeholder="Как тебя зовут?"></label><button class="primary" type="submit">Войти в игру</button></form></section>`}
 function render(force=false){
- if(!state)return;const s=state;if(narration)narration.transition(s);
+ if(!state)return;const s=state;
+ if(s.game?.id==="word-remix"&&s.wordRemix&&(!phone||s.me)){
+  document.body.className=(phone?"phone":"tv")+" theme-word-remix";
+  if(!wordRemix)wordRemix=mountWordRemix(root,phone,async(action,payload,phaseId)=>{
+   const res=await fetch("/api/action",{method:"POST",headers:headers(),body:JSON.stringify({action:"submit",phaseId,value:{action,payload}})}),v=await res.json();if(!res.ok)throw Error(v.error||"Ошибка связи");if(!state||v.rev>=state.rev){state=v;render();}
+  },action=>{if(action==="returnLobby"&&!confirm("Завершить игру и вернуться в комнату?"))return;call({action,phaseId:state.phaseId});});
+  wordRemix.update(s.wordRemix);if(narration)narration.transition(s);return;
+ }
+ if(wordRemix){wordRemix.destroy();wordRemix=null;lastKey="";}if(narration)narration.transition(s);
  // Do not tear down phone forms on other players' submissions. Preserve text/focus.
  const key=phone?(!s.me?"join:"+s.code:s.phase==="lobby"?"lobby:"+s.rev:[s.phaseId,s.done,s.tie?.done].join(":")):[s.rev,networkIndex,!!network].join(":");
  if(!force&&key===lastKey)return;lastKey=key;

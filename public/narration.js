@@ -4,6 +4,9 @@ export function cueFor(s,previous){
  if(s.phase==="lobby")return previous.phase==="final"&&previous.game?{game:previous.game.id,event:"return"}:null;
  const game=s.game?.id;if(!game)return null;
  let event=null;
+ if(game==="word-remix"){
+ const w=s.wordRemix;if(!w)return null;if(s.phase==="vote"&&w.duel%3!==1)return null;event=({briefing:"intro",warmup:"warmup",compose:"compose",vote:"vote",duelReveal:w.duelResult?.answers?.some(a=>a.won)?"duel-reveal":w.duelResult?.cast?"duel-tie":"no-votes",reveal:"reveal",final:"final"})[s.phase];return event?{game,event}:null;
+ }
  if(s.phase==="instructions")event=s.roundIndex===1?"intro":game==="wave"?null:"round-next";
  else if(s.phase==="answer")event="prompt";
  else if(s.phase==="vote")event="vote";
@@ -23,8 +26,8 @@ export function cueFor(s,previous){
  return event?{game,event}:null;
 }
 export class Narration{
- constructor({makeAudio=()=>new Audio(),load=()=>fetch("/assets/voice/manifest.json",{cache:"no-cache"}),onStatus=()=>{}}={}){
-  this.makeAudio=makeAudio;this.load=load;this.onStatus=onStatus;this.enabled=false;this.volume=.7;this.available=null;this.manifest=null;this.previous=null;this.phase=null;this.serial=0;this.last=null;this.warned=null;this.audio=null;this.wait=null;this.playing=false;
+ constructor({makeAudio=()=>new Audio(),load=()=>fetch("/assets/voice/manifest.json",{cache:"no-cache"}),onStatus=()=>{},onClip=()=>{}}={}){
+  this.makeAudio=makeAudio;this.load=load;this.onStatus=onStatus;this.onClip=onClip;this.enabled=false;this.volume=.7;this.available=null;this.manifest=null;this.previous=null;this.phase=null;this.serial=0;this.last=null;this.warned=null;this.audio=null;this.wait=null;this.playing=false;
  }
  async init(){try{const r=await this.load();if(!r.ok)throw Error("no manifest");const m=await r.json();if(m.schema!==1||!m.cues)throw Error("invalid manifest");this.manifest=m;this.available=true}catch{this.available=false}this.onStatus()}
  setEnabled(v){this.enabled=!!v;if(!this.enabled)this.cancel();else if(!this.audio){try{this.audio=this.makeAudio();this.audio.volume=this.volume}catch{}}this.onStatus()}
@@ -41,12 +44,12 @@ export class Narration{
   }else this.last=null;
  }
  timer(s,now=Date.now()){
-  if(!this.enabled||!this.manifest||!s?.deadline||this.warned===s.phaseId||!["answer","vote"].includes(s.phase))return;
+  if(!this.enabled||!this.manifest||!s?.deadline||this.warned===s.phaseId||!["answer","vote","warmup","compose"].includes(s.phase))return;
   const second=(s.deadline-now)/1000;if(second>5||second<=1)return;
   if(!s.players.some(p=>!p.answered))return;
   this.warned=s.phaseId;
   // Do not speak over previous prompt. A missed warning is better than disrupting a phase.
-  if(!this.playing)this.play({game:s.game.id,event:s.phase==="vote"?"vote-five":"answer-five"});
+  if(!this.playing)this.play({game:s.game.id,event:s.phase==="vote"?"vote-five":s.game?.id==="word-remix"?s.phase+"-five":"answer-five"});
  }
  play({game,event}){
   if(!this.enabled||!this.manifest)return;
@@ -66,6 +69,7 @@ export class Narration{
     audio.onended=finish;audio.onerror=finish;audio.src="/assets/voice/"+part.file;
     // Clip load errors/timeouts cannot impede the game or stack multiple voices.
     this.wait=setTimeout(finish,(Math.max(0,Math.min(30,Number(part.seconds)||0))+3)*1000);
+    if(game==="word-remix")this.onClip(audio,part,this.manifest);
     const playing=audio.play();if(playing?.catch)playing.catch(finish);
    }catch{this.playing=false}
   };next();
