@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "bayun": {
+      "name": "Кот Баюн",
+      "description": "Original fictional elderly magical cat storyteller, Russian native male voice. Deep warm baritone with a gentle grain and very slight feline purr on sustained vowels, but intelligible natural human speech. Clever, sly and cozy, knowingly ironic yet never cruel; a slow deliberate start and flexible conversational pacing, expressive melodic inflection, brief dramatic pauses before a joke and a quiet conspiratorial ending. Natural breath, clear Russian diction. Not a real actor, no celebrity imitation, no cartoon falsetto, no synthetic monotone, no slurring or shouting.",
+      "reference": "Вот и собрались, чародеи мои. Слова, говорят, дороже золота. Хм. Посмотрим, чего стоит ваше серебро, когда заклинание придётся складывать из чужих слов."
+    }
+  },
+  "lines": [
+    {
+      "id": "bayun-prompt-8404216ff407",
+      "game": "word-remix",
+      "cue": "prompt-8404216ff407",
+      "speaker": "bayun",
+      "sender": "Баба-яга",
+      "prompt_text": "Избушка на курьих ножках сбежала. Как вернуть её домой?",
+      "kind": "headline",
+      "text": "Пишет Баба-яга. Избушка на курьих ножках сбежала. Как вернуть её домой?"
+    },
+    {
+      "id": "bayun-prompt-f97645059457",
+      "game": "word-remix",
+      "cue": "prompt-f97645059457",
+      "speaker": "bayun",
+      "sender": "Домовой",
+      "prompt_text": "Печь весь день просит отпуск. Что с ней делать?",
+      "kind": "headline",
+      "text": "Пишет Домовой. Печь весь день просит отпуск. Что с ней делать?"
+    },
+    {
+      "id": "bayun-prompt-9dcd2eb8e4f3",
+      "game": "word-remix",
+      "cue": "prompt-9dcd2eb8e4f3",
+      "speaker": "bayun",
+      "sender": "Леший",
+      "prompt_text": "Грибы разбегаются от корзины. Как их уговорить?",
+      "kind": "headline",
+      "text": "Пишет Леший. Грибы разбегаются от корзины. Как их уговорить?"
+    },
+    {
+      "id": "bayun-prompt-c682a1587e2f",
+      "game": "word-remix",
+      "cue": "prompt-c682a1587e2f",
+      "speaker": "bayun",
+      "sender": "Кикимора",
+      "prompt_text": "Соседние лягушки поют всю ночь. Как добиться тишины?",
+      "kind": "headline",
+      "text": "Пишет Кикимора. Соседние лягушки поют всю ночь. Как добиться тишины?"
+    },
+    {
+      "id": "bayun-prompt-e0a448eb4fa3",
+      "game": "word-remix",
+      "cue": "prompt-e0a448eb4fa3",
+      "speaker": "bayun",
+      "sender": "Водяной",
+      "prompt_text": "Кто-то бросает в омут волшебные сапоги. Как прекратить это?",
+      "kind": "headline",
+      "text": "Пишет Водяной. Кто-то бросает в омут волшебные сапоги. Как прекратить это?"
+    },
+    {
+      "id": "bayun-prompt-774e3fd9d7a6",
+      "game": "word-remix",
+      "cue": "prompt-774e3fd9d7a6",
+      "speaker": "bayun",
+      "sender": "Василиса",
+      "prompt_text": "Зеркало отвечает на каждый вопрос загадкой. Как его успокоить?",
+      "kind": "headline",
+      "text": "Пишет Василиса. Зеркало отвечает на каждый вопрос загадкой. Как его успокоить?"
+    },
+    {
+      "id": "bayun-prompt-0fbed91549e8",
+      "game": "word-remix",
+      "cue": "prompt-0fbed91549e8",
+      "speaker": "bayun",
+      "sender": "Купец",
+      "prompt_text": "Ковёр-самолёт требует билет на собственный рейс. Что предложить?",
+      "kind": "headline",
+      "text": "Пишет Купец. Ковёр-самолёт требует билет на собственный рейс. Что предложить?"
+    },
+    {
+      "id": "bayun-prompt-0378463e845b",
+      "game": "word-remix",
+      "cue": "prompt-0378463e845b",
+      "speaker": "bayun",
+      "sender": "Трое богатырей",
+      "prompt_text": "Один меч прилип к потолку. Как снять его без скандала?",
+      "kind": "headline",
+      "text": "Пишут Трое богатырей. Один меч прилип к потолку. Как снять его без скандала?"
+    },
+    {
+      "id": "bayun-prompt-cf09a18b8276",
+      "game": "word-remix",
+      "cue": "prompt-cf09a18b8276",
+      "speaker": "bayun",
+      "sender": "Русалка",
+      "prompt_text": "Сушильная верёвка ожила и ворует бельё. Что предпринять?",
+      "kind": "headline",
+      "text": "Пишет Русалка. Сушильная верёвка ожила и ворует бельё. Что предпринять?"
+    },
+    {
+      "id": "bayun-prompt-4910ff46f3e2",
+      "game": "word-remix",
+      "cue": "prompt-4910ff46f3e2",
+      "speaker": "bayun",
+      "sender": "Старый волк",
+      "prompt_text": "Волшебный горшок варит только горох. Как изменить меню?",
+      "kind": "headline",
+      "text": "Пишет Старый волк. Волшебный горшок варит только горох. Как изменить меню?"
+    },
+    {
+      "id": "bayun-prompt-8f45c90f81c7",
+      "game": "word-remix",
+      "cue": "prompt-8f45c90f81c7",
+      "speaker": "bayun",
+      "sender": "Житель слободы",
+      "prompt_text": "Сундук обижается, если в него кладут вещи. Что ему сказать?",
+      "kind": "headline",
+      "text": "Пишет Житель слободы. Сундук обижается, если в него кладут вещи. Что ему сказать?"
+    },
+    {
+      "id": "bayun-prompt-44a4ce13849a",
+      "game": "word-remix",
+      "cue": "prompt-44a4ce13849a",
+      "speaker": "bayun",
+      "sender": "Знахарка",
+      "prompt_text": "Зелье от бессонницы усыпило все часы. Как исправить?",
+      "kind": "headline",
+      "text": "Пишет Знахарка. Зелье от бессонницы усыпило все часы. Как исправить?"
+    },
+    {
+      "id": "bayun-prompt-c50a4913f422",
+      "game": "word-remix",
+      "cue": "prompt-c50a4913f422",
+      "speaker": "bayun",
+      "sender": "Кощей",
+      "prompt_text": "Игла потерялась среди сотни яиц. Как провести поиски?",
+      "kind": "statement",
+      "text": "Пишет Кощей. Игла потерялась среди сотни яиц. Как провести поиски?"
+    },
+    {
+      "id": "bayun-prompt-c968ee74c004",
+      "game": "word-remix",
+      "cue": "prompt-c968ee74c004",
+      "speaker": "bayun",
+      "sender": "Воевода",
+      "prompt_text": "Дракон сорвал ярмарку. Как решить спор между ним и торговцами?",
+      "kind": "statement",
+      "text": "Пишет Воевода. Дракон сорвал ярмарку. Как решить спор между ним и торговцами?"
+    },
+    {
+      "id": "bayun-prompt-a67c75f4988b",
+      "game": "word-remix",
+      "cue": "prompt-a67c75f4988b",
+      "speaker": "bayun",
+      "sender": "Царь",
+      "prompt_text": "На бал вместо музыкантов явились говорящие козы. Что делать?",
+      "kind": "statement",
+      "text": "Пишет Царь. На бал вместо музыкантов явились говорящие козы. Что делать?"
+    },
+    {
+      "id": "bayun-prompt-dfd16ba6816a",
+      "game": "word-remix",
+      "cue": "prompt-dfd16ba6816a",
+      "speaker": "bayun",
+      "sender": "Леший",
+      "prompt_text": "Все тропинки поменялись местами. Как вернуть путников домой?",
+      "kind": "statement",
+      "text": "Пишет Леший. Все тропинки поменялись местами. Как вернуть путников домой?"
+    },
+    {
+      "id": "bayun-prompt-f918fbb66650",
+      "game": "word-remix",
+      "cue": "prompt-f918fbb66650",
+      "speaker": "bayun",
+      "sender": "Богатырь",
+      "prompt_text": "Меч случайно оказался сделан из теста. Чем заменить его в походе?",
+      "kind": "statement",
+      "text": "Пишет Богатырь. Меч случайно оказался сделан из теста. Чем заменить его в походе?"
+    },
+    {
+      "id": "bayun-prompt-e98c3522e857",
+      "game": "word-remix",
+      "cue": "prompt-e98c3522e857",
+      "speaker": "bayun",
+      "sender": "Водяной",
+      "prompt_text": "Щука отказывается исполнять желания по выходным. Как договориться?",
+      "kind": "statement",
+      "text": "Пишет Водяной. Щука отказывается исполнять желания по выходным. Как договориться?"
+    },
+    {
+      "id": "bayun-prompt-12c6ee08dd0e",
+      "game": "word-remix",
+      "cue": "prompt-12c6ee08dd0e",
+      "speaker": "bayun",
+      "sender": "Царевна",
+      "prompt_text": "Свадебный каравай вырвался из печи и убежал. Как его поймать?",
+      "kind": "statement",
+      "text": "Пишет Царевна. Свадебный каравай вырвался из печи и убежал. Как его поймать?"
+    },
+    {
+      "id": "bayun-prompt-daa4dcdbe469",
+      "game": "word-remix",
+      "cue": "prompt-daa4dcdbe469",
+      "speaker": "bayun",
+      "sender": "Почтальон",
+      "prompt_text": "Гуси-лебеди потеряли всю царскую переписку. Что написать царю?",
+      "kind": "statement",
+      "text": "Пишет Почтальон. Гуси-лебеди потеряли всю царскую переписку. Что написать царю?"
+    },
+    {
+      "id": "bayun-prompt-790d2bd8cfbb",
+      "game": "word-remix",
+      "cue": "prompt-790d2bd8cfbb",
+      "speaker": "bayun",
+      "sender": "Сказочный трактирщик",
+      "prompt_text": "Завелись гости, которые платят загадками. Что делать с долгами?",
+      "kind": "statement",
+      "text": "Пишет Сказочный трактирщик. Завелись гости, которые платят загадками. Что делать с долгами?"
+    },
+    {
+      "id": "bayun-prompt-6ee519901ac1",
+      "game": "word-remix",
+      "cue": "prompt-6ee519901ac1",
+      "speaker": "bayun",
+      "sender": "Скоморох",
+      "prompt_text": "Весь оркестр внезапно превратился в петухов. Как спасти концерт?",
+      "kind": "statement",
+      "text": "Пишет Скоморох. Весь оркестр внезапно превратился в петухов. Как спасти концерт?"
+    },
+    {
+      "id": "bayun-prompt-b9ad5fbae7e4",
+      "game": "word-remix",
+      "cue": "prompt-b9ad5fbae7e4",
+      "speaker": "bayun",
+      "sender": "Городской староста",
+      "prompt_text": "В полночь статуя начала раздавать советы. Как вернуть порядок?",
+      "kind": "statement",
+      "text": "Пишет Городской староста. В полночь статуя начала раздавать советы. Как вернуть порядок?"
+    },
+    {
+      "id": "bayun-prompt-66f52a2ac8c9",
+      "game": "word-remix",
+      "cue": "prompt-66f52a2ac8c9",
+      "speaker": "bayun",
+      "sender": "Гонец",
+      "prompt_text": "Царская грамота отправилась в соседнее царство сама. Как её вернуть?",
+      "kind": "statement",
+      "text": "Пишет Гонец. Царская грамота отправилась в соседнее царство сама. Как её вернуть?"
+    },
+    {
+      "id": "bayun-prompt-ca2397fc9fbd",
+      "game": "word-remix",
+      "cue": "prompt-ca2397fc9fbd",
+      "speaker": "bayun",
+      "sender": "Бланк № 1",
+      "prompt_text": "Мы гарантируем, что в следующем году…",
+      "kind": "slogan",
+      "text": "Мы гарантируем, что в следующем году…"
+    },
+    {
+      "id": "bayun-prompt-7b2406b86e4b",
+      "game": "word-remix",
+      "cue": "prompt-7b2406b86e4b",
+      "speaker": "bayun",
+      "sender": "Бланк № 2",
+      "prompt_text": "Для улучшения жизни жителей Лукоморья необходимо…",
+      "kind": "slogan",
+      "text": "Для улучшения жизни жителей Лукоморья необходимо…"
+    }
+  ]
+}
