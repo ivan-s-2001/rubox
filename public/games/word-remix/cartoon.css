@@ -244,3 +244,86 @@
 /* Keep long revealed player names readable without a clipped final glyph on TV. */
 .wr-host .cartoon-tv .c-guest figcaption{max-width:calc(100% + 8px);padding-inline:6px;gap:4px}
 .wr-host .cartoon-tv .c-guest figcaption .actor-name.name-long{font-size:clamp(11px,1.02vw,18px)}
+
+/* Broadcast art direction v3 — editorial paper, calm studio colour fields.
+   References: official Job Job gameplay cards and presentation tutorial (Steam/PlayStation).
+   The room is reserved for the introduction in the legacy art; actual game phases
+   use an uninterrupted colour field, with only the objects necessary to the action. */
+.wr-host .cartoon-tv{--c-ink:#26332f;--c-paper:#fffaf0;--c-stage:#55796d;--c-stage-deep:#3e6157;--c-accent:#a83e30;--c-moss:#3d775e;background:var(--c-stage)}
+.wr-host .cartoon-tv .scene-back,.wr-host .cartoon-tv:is([data-phase=letter],[data-phase=vote],[data-phase=duelReveal],[data-phase=roundIntro],[data-phase=composeIntro],[data-phase=voteIntro],[data-phase=reveal],[data-phase=complete]) .scene-back{background:linear-gradient(to bottom,#55796d 0 84%,#4c6e63 84% 100%);background-image:linear-gradient(to bottom,#55796d 0 84%,#4c6e63 84% 100%);transform:none;filter:none}
+.wr-host .cartoon-tv:is([data-phase=roundIntro],[data-phase=composeIntro],[data-phase=voteIntro]) .scene-back{background:#e8d9bc}
+.wr-host .cartoon-tv:is([data-phase=vote],[data-phase=duelReveal]) .scene-back{background:#53776d}
+.wr-host .cartoon-tv:is([data-phase=reveal],[data-phase=complete]) .scene-back{background:#66877a}
+.wr-host .cartoon-tv .c-chapter{background:#243e36;color:#fff4d9;border:0;box-shadow:none;padding:9px 18px;font-weight:750;font-size:clamp(15px,1.55vw,25px);transform:none;left:3%;translate:none;top:3%;max-width:70%;border-radius:2px;letter-spacing:.025em}
+.wr-host .cartoon-tv .world-timer{top:3%;right:3%;border:0;box-shadow:none;background:#fff2d6;padding:8px 11px;border-radius:4px;transform:none;width:auto;color:#26332f}
+.wr-host .cartoon-tv .world-timer b{font-weight:850;font-variant-numeric:tabular-nums;color:#26332f;font-size:clamp(28px,3.2vw,52px)}
+.wr-host .cartoon-tv .world-timer span{color:#26332f;font-weight:650}
+/* Paper is real semantic text backing, not a decorative wavy frame. */
+.wr-host .cartoon-tv .c-work-board,.wr-host .cartoon-tv .c-answer-paper,.wr-host .cartoon-tv .c-letter-paper,.wr-host .cartoon-tv .c-demo-answer,.wr-host .cartoon-tv .c-word-stack{background:#fffaf0;border:2px solid #26332f;filter:none;box-shadow:4px 5px 0 #283e3654;border-radius:2px;clip-path:none}
+.wr-host .cartoon-tv .c-work-board{left:40%;right:9%;top:20%;bottom:28%;padding:clamp(20px,3vw,56px);transform:rotate(.8deg);border-width:2px;text-align:center}
+.wr-host .cartoon-tv .c-work-board h1{font-weight:850;line-height:1.04;letter-spacing:-.04em;margin:10px 0 12px;color:#26332f}
+.wr-host .cartoon-tv .c-work-board p{font-weight:550;color:#42574e}
+.wr-host .cartoon-tv .c-board-tab{font-weight:750;color:#a83e30;font-size:clamp(13px,1.34vw,23px)}
+.wr-host .cartoon-tv .meter-text{font-weight:650;color:#42574e}.wr-host .cartoon-tv .meter-text b{font-weight:850;color:#397455;font-variant-numeric:tabular-nums}.wr-host .cartoon-tv .meter-text small{color:#42574e}
+.wr-host .cartoon-tv .c-workroom .c-main-desk{left:6%;width:32%;bottom:21%;height:24%}.wr-host .cartoon-tv .c-workroom .c-desk-paper{left:14%;bottom:39%;height:11%;width:11%}.wr-host .cartoon-tv .c-workroom .c-desk-stamp{left:29%;bottom:39%;height:9%;width:5%}
+.wr-host .cartoon-tv .c-staff-floor{left:9%;right:9%;height:17%;bottom:4%;border:0;background:transparent}.wr-host .cartoon-tv .c-staff-person img{filter:none}
+.wr-host .cartoon-tv .c-staff-person figcaption{background:#263f36;border:0;border-radius:2px;box-shadow:none;color:#fffaf0;padding:5px 6px;min-height:25px}
+.wr-host .cartoon-tv .c-staff-person .actor-name{color:#fffaf0;font-weight:650}.wr-host .cartoon-tv .c-staff-person figcaption b{border-left:1px solid #a1b4a1;color:#f6d69d;font-weight:800}
+.wr-host .cartoon-tv .c-ready-stamp{background:#e5efcc;color:#315d41;border:1px solid #315d41;box-shadow:none}
+.wr-host .cartoon-tv .c-title-sign{background:#fffaf0;border:0;border-radius:2px;box-shadow:4px 5px #283e3654;transform:rotate(-.7deg);padding:11px 26px 13px}.wr-host .cartoon-tv .c-title-sign small{color:#a83e30;font-weight:750}.wr-host .cartoon-tv .c-title-sign h1{color:#26332f;font-weight:900}
+.wr-host .cartoon-tv .c-briefing-note{background:#263f36;border:0;box-shadow:none;color:#fff8df;border-radius:2px;padding:7px 12px;font-weight:650}
+.wr-host .cartoon-tv .c-instruction{background:transparent;border:0;color:#fffaf0;padding:6px 12px;font-weight:650;text-shadow:none}
+/* Tutorial: one white canvas; device and example are the only separate surfaces. */
+.wr-host .cartoon-tv .c-tutorial{background:#e8d9bc}.wr-host .cartoon-tv .c-tutorial::before{inset:2% 2% 2% 10%;background:#fffaf0;border:2px solid #26332f;border-radius:3px;box-shadow:4px 5px #344c4355;animation:c-drop-screen .6s both}
+.wr-host .cartoon-tv .c-tutorial .c-chapter{top:7%;left:55%;translate:-50% 0;font-weight:700;color:#fffaf0;background:#263f36}
+.wr-host .cartoon-tv .c-tutorial h1{font-weight:850;color:#26332f}.wr-host .cartoon-tv .c-tutorial-sub,.wr-host .cartoon-tv .c-tutorial-note{font-weight:600;color:#42574e}
+.wr-host .cartoon-tv .c-demo-phone{background:#355f51;border:3px solid #26332f;box-shadow:3px 4px #26332f55;transform:rotate(-1.5deg);border-radius:19px}
+.wr-host .cartoon-tv .c-device-top,.wr-host .cartoon-tv .c-device-top b,.wr-host .cartoon-tv .c-device-top span{color:#f5d399;font-weight:700}.wr-host .cartoon-tv .c-device-question{font-weight:700;color:#fffaf0}
+.wr-host .cartoon-tv .c-chip,.wr-host .cartoon-tv .c-input-example{background:#fffaf0;border:1px solid #26332f;box-shadow:none;border-radius:2px;font-weight:650;color:#26332f}.wr-host .cartoon-tv .c-device-button{background:#f2d394;border:1px solid #26332f;box-shadow:none;border-radius:2px;font-weight:750}.wr-host .cartoon-tv .c-device-tabs>*{border:0}
+.wr-host .cartoon-tv .c-demo-answer{transform:rotate(1deg);padding:clamp(20px,2.4vw,36px)}.wr-host .cartoon-tv .c-demo-answer p{font-weight:800;color:#26332f}.wr-host .cartoon-tv .c-demo-answer small{color:#a83e30;font-weight:750}
+.wr-host .cartoon-tv .c-word-stack h2{color:#26332f;font-weight:800}.wr-host .cartoon-tv .c-demo-paper{background:#fffaf0;border:2px solid #26332f;box-shadow:3px 4px #26332f40}.wr-host .cartoon-tv .c-demo-paper p{font-weight:750;color:#26332f}.wr-host .cartoon-tv .c-demo-selected{background:#f2e8cc;border-color:#42765e}
+/* Letter close-up and anonymous comparison. All text is contained on clear paper. */
+.wr-host .cartoon-tv .c-letter-label{background:#263f36;border:0;box-shadow:none;color:#fffaf0;font-weight:700;border-radius:2px}.wr-host .cartoon-tv .c-letter-paper{background:#fffaf0;padding:clamp(24px,3vw,54px);transform:rotate(.5deg)}.wr-host .cartoon-tv .c-letter-paper h1{font-weight:800;color:#26332f}.wr-host .cartoon-tv .c-letter-paper small{font-weight:700;color:#a83e30}
+.wr-host .cartoon-tv .c-question{left:13%;right:13%;top:12%;min-height:12%;background:#263f36;border:0;border-radius:2px;filter:none;box-shadow:none;color:#fffaf0;font-size:clamp(22px,2.6vw,43px);font-weight:750;line-height:1.1;padding:clamp(12px,1.5vh,20px) clamp(20px,2.2vw,40px);gap:5px}
+.wr-host .cartoon-tv .c-question small{color:#f7d39a;font-weight:650;font-size:clamp(13px,1.3vw,22px)}
+.wr-host .cartoon-tv .c-pair-papers{top:29%;bottom:16%;left:16%;right:16%;gap:clamp(19px,3.1vw,52px)}
+.wr-host .cartoon-tv .c-report .report-pages{top:29%;bottom:16%;left:16%;right:16%}
+.wr-host .cartoon-tv .c-answer-paper{padding:clamp(20px,2.9vw,44px);--angle:-1.25deg}.wr-host .cartoon-tv .c-answer-paper.side-1{--angle:1.25deg}
+.wr-host .cartoon-tv .c-answer-paper p{color:#26332f;font-weight:750;letter-spacing:-.015em;line-height:1.13;text-wrap:pretty}
+.wr-host .cartoon-tv .c-answer-paper.short p{font-size:clamp(28px,3.4vw,57px)}.wr-host .cartoon-tv .c-answer-paper.medium p{font-size:clamp(23px,2.45vw,42px)}.wr-host .cartoon-tv .c-answer-paper.long p{font-size:clamp(19px,2.05vw,34px)}.wr-host .cartoon-tv .c-answer-paper.very-long p{font-size:clamp(17px,1.7vw,28px);line-height:1.1}
+.wr-host .cartoon-tv .c-answer-marker{top:7%;left:6%;right:auto;width:clamp(34px,4vw,63px);height:clamp(34px,4vw,63px);background:#a83e30;border:0;box-shadow:none;border-radius:3px;color:#fffaf0;font-weight:800;font-size:clamp(23px,2.65vw,42px);transform:rotate(-4deg)}
+.wr-host .cartoon-tv .side-1 .c-answer-marker,.wr-host .cartoon-tv .c-report .report-card:nth-child(2) .report-letter{top:7%;right:6%;left:auto;background:#397455;transform:rotate(4deg)}
+.wr-host .cartoon-tv .c-answer-paper.victorious{filter:none;border:3px solid #397455;box-shadow:5px 6px #29463c}
+.wr-host .cartoon-tv .stamp-score{font-weight:650;color:#526357}.wr-host .cartoon-tv .stamp-score strong{font-weight:850;color:#397455}
+.wr-host .cartoon-tv .accepted-mark{border:2px solid #a83e30;color:#a83e30;background:#fffaf0;box-shadow:none;bottom:-3%;right:-2%;font-weight:800}
+.wr-host .cartoon-tv .c-guest{width:13%;height:28%;bottom:17%}.wr-host .cartoon-tv .c-guest img{filter:none}.wr-host .cartoon-tv .c-guest.anonymous{opacity:.62;height:20%;bottom:21%}
+.wr-host .cartoon-tv .c-guest.anonymous .actor-letter{display:none}
+.wr-host .cartoon-tv .c-guest figcaption{background:#263f36;color:#fffaf0;border:0;box-shadow:none;padding:5px 6px;max-width:calc(100% + 13px);border-radius:2px}
+.wr-host .cartoon-tv .c-guest figcaption .actor-name{color:#fffaf0;font-weight:650}.wr-host .cartoon-tv .c-guest .actor-marker{border:0;width:18px;min-width:18px;height:18px;border-radius:2px;font-weight:650}
+.wr-host .cartoon-tv .c-caption{background:transparent;border:0;box-shadow:none;color:#fffaf0;font-weight:650;bottom:3.2%;padding:7px 15px}
+.wr-host .cartoon-tv .duel-caption.c-bonus{background:#263f36;border:0;box-shadow:none;border-radius:2px}.wr-host .cartoon-tv .c-bonus-person figcaption{background:#fffaf0;color:#397455;border:0;box-shadow:none;border-radius:2px;font-weight:800}.wr-host .cartoon-tv .c-bonus-name{font-weight:650}
+.wr-host .cartoon-tv .c-report .report-page-label,.wr-host .cartoon-tv .c-report:has(.bonus-event) .report-page-label{background:#263f36;color:#fffaf0;border:0;box-shadow:none;right:3%;top:23%;border-radius:2px;font-weight:650}
+.wr-host .cartoon-tv .c-report .report-author{font-weight:650;color:#526357}
+/* Final board and summary. */
+.wr-host .cartoon-tv .c-recap h1,.wr-host .cartoon-tv .c-final h1{color:#fffaf0;font-weight:850}.wr-host .cartoon-tv .c-recap>p{color:#e5eddb;font-weight:650}
+.wr-host .cartoon-tv .c-score-board,.wr-host .cartoon-tv .c-final-board{background:#fffaf0;border:2px solid #26332f;box-shadow:4px 5px #283e3654;transform:rotate(.4deg);color:#26332f}.wr-host .cartoon-tv .c-ranking-row{border-bottom:1px solid #d5d9c9;font-weight:650}.wr-host .cartoon-tv .c-final-board h2{font-weight:850;color:#26332f}.wr-host .cartoon-tv .c-final-board .ranking{font-weight:650}
+.wr-host .cartoon-tv .c-final .c-winner-sign{background:#263f36;border:0;box-shadow:none;border-radius:2px;color:#fffaf0;font-weight:750}.wr-host .cartoon-tv .c-winner-score strong{background:#a83e30;border:0;box-shadow:none;color:#fffaf0;font-weight:850}.wr-host .cartoon-tv .c-winner-score span{color:#fffaf0;font-weight:650}
+/* Controller: same calm palette, no thick borders around every widget. */
+.wr-host .cartoon-phone,.wr-host .cartoon-phone .phone-phase,.wr-host .cartoon-phone .submit-strip{background:#f0e9d8;color:#26332f}.wr-host .cartoon-phone .phone-header{background:#355f51;color:#fffaf0;border-bottom:0;box-shadow:none}
+.wr-host .cartoon-phone input,.wr-host .cartoon-phone textarea,.wr-host .cartoon-phone .warm-question,.wr-host .cartoon-phone .arrangement,.wr-host .cartoon-phone .result-row,.wr-host .cartoon-phone .vote-answer{background:#fffaf0;border:1px solid #89998a;box-shadow:none;color:#26332f}
+.wr-host .cartoon-phone .primary{background:#355f51;color:#fffaf0;border:0;box-shadow:none;font-weight:750}.wr-host .cartoon-phone .quiet,.wr-host .cartoon-phone .tiny{background:#d8e1cd;color:#26332f;border:0;box-shadow:none}
+.wr-host .cartoon-phone .word-bank,.wr-host .cartoon-phone .phrase{background:#e5dbc6;border:0;box-shadow:none}.wr-host .cartoon-phone .chip{background:#fffaf0;border:1px solid #a9ad99;box-shadow:none;font-weight:650}.wr-host .cartoon-phone .chip.donated{background:#fffaf0}.wr-host .cartoon-phone .chip.basic{background:#d8e1cd}.wr-host .cartoon-phone .chip.prompt{background:#f0d7a9}.wr-host .cartoon-phone .chip.selected{background:#bbcfb5}
+.wr-host .cartoon-phone .tasks button,.wr-host .cartoon-phone .avatar-pick{background:#fffaf0;border:1px solid #9fa792;box-shadow:none}.wr-host .cartoon-phone .tasks button.active,.wr-host .cartoon-phone .avatar-pick.active{background:#bbcfb5;border-color:#355f51;outline:0}.wr-host .cartoon-phone .submit-strip{border-top:1px solid #b0b8a5}
+/* Name contrast also overrides the long-name legacy selector at 8–10 players. */
+.wr-host .cartoon-tv .c-staff-person .actor-name,.wr-host .cartoon-tv .c-guest figcaption .actor-name{color:#fffaf0!important}
+/* Reserve a visible gutter between the question and the papers, including 2-line prompts. */
+.wr-host .cartoon-tv .c-pair-papers,.wr-host .cartoon-tv .c-report .report-pages{top:32%;left:16%;right:16%;bottom:16%}
+.wr-host .cartoon-tv .c-answer-marker,.wr-host .cartoon-tv .side-1 .c-answer-marker,.wr-host .cartoon-tv .c-report .report-card:nth-child(2) .report-letter{top:-3%}
+.wr-host .cartoon-tv .c-guest{width:15%;bottom:17%}.wr-host .cartoon-tv .c-guest figcaption{max-width:calc(100% + 6px);padding-inline:6px;gap:4px}
+.wr-host .cartoon-tv:is([data-phase=vote],[data-phase=duelReveal]) #bayun-rig{left:0;top:15%;width:12.5%;height:27%}
+.wr-host .cartoon-tv .c-tutorial-note{bottom:7.5%;font-weight:650}
+.wr-host .cartoon-tv .c-briefing .c-main-desk{bottom:24%;height:28%}
+.wr-host .cartoon-tv .c-briefing .c-desk-paper,.wr-host .cartoon-tv .c-briefing .c-desk-stamp,.wr-host .cartoon-tv .c-briefing .c-incoming{bottom:44%}
+.wr-host .cartoon-phone .phone-header>span,.wr-host .cartoon-phone .phone-header .timer{color:#fffaf0!important}
+.wr-host .cartoon-phone .phone-header small{color:#f5d399!important}.wr-host .cartoon-phone .submit-strip small{color:#4d5d52;font-weight:650}
+.wr-host .cartoon-phone .wr-exit,.wr-host:has(.cartoon-phone) .wr-exit{background:#355f51;color:#fffaf0;border:1px solid #fffaf0;box-shadow:none;border-radius:4px}
