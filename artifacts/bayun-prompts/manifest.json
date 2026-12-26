@@ -1,0 +1,5388 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "models": {
+    "design": {
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "revision": "adb6d71dada2ab59e5f54add4140dd0605e8a5cf",
+      "license": "Apache-2.0"
+    },
+    "clone": {
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "license": "Apache-2.0"
+    }
+  },
+  "software": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.8.0+cpu"
+  },
+  "model_license": "Apache-2.0",
+  "model_license_file": "licenses/Qwen-Apache-2.0.txt",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "audio_provenance": "Original synthesized fictional voices and original Russian text; no human voice recordings.",
+  "references": [
+    {
+      "speaker": "bayun",
+      "file": "references/bayun.wav",
+      "sha256": "c00e78d263d2f7753cb39039e6fa695659413847195dec7754b72d129a23d964",
+      "text": "Вот и собрались, чародеи мои. Слова, говорят, дороже золота. Хм. Посмотрим, чего стоит ваше серебро, когда заклинание придётся складывать из чужих слов.",
+      "text_sha256": "1f2bcc0bb8aa5ebbda2dc3c570dd074ef752285f656683a8d83b7162592ec286",
+      "design_sha256": "f951baf40e66e6900702fda4b214b04073507b24caa571eee0c538e3600aa791",
+      "source": "Synthetic VoiceDesign; no real person recording."
+    }
+  ],
+  "clips": [
+    {
+      "id": "bayun-prompt-0378463e845b",
+      "game": "word-remix",
+      "cue": "prompt-0378463e845b",
+      "speaker": "bayun",
+      "sender": "Трое богатырей",
+      "prompt_text": "Один меч прилип к потолку. Как снять его без скандала?",
+      "kind": "headline",
+      "text": "Пишут Трое богатырей. Один меч прилип к потолку. Как снять его без скандала?",
+      "part": 1,
+      "file": "bayun-prompt-0378463e845b.ogg",
+      "seconds": 6.7,
+      "sha256": "4b46743985d6daeb251ee47f54189d209b2576dc5362b12976653147ba1cfa41",
+      "text_sha256": "2e8df29c5199d0fad8c9db8a4c320806a507a2b19a65bf4e9267bf959cd4aa47"
+    },
+    {
+      "id": "bayun-prompt-0fbed91549e8",
+      "game": "word-remix",
+      "cue": "prompt-0fbed91549e8",
+      "speaker": "bayun",
+      "sender": "Купец",
+      "prompt_text": "Ковёр-самолёт требует билет на собственный рейс. Что предложить?",
+      "kind": "headline",
+      "text": "Пишет Купец. Ковёр-самолёт требует билет на собственный рейс. Что предложить?",
+      "part": 1,
+      "file": "bayun-prompt-0fbed91549e8.ogg",
+      "seconds": 6.0,
+      "sha256": "ae242b6ed1da53ae660ad02eded852e99f9cdb26cd2ee80be2852221159f4f02",
+      "text_sha256": "bd73de0b12da59acd5dac0152d296640102eab9e5c98202915e422e20b30440f"
+    },
+    {
+      "id": "bayun-prompt-12c6ee08dd0e",
+      "game": "word-remix",
+      "cue": "prompt-12c6ee08dd0e",
+      "speaker": "bayun",
+      "sender": "Царевна",
+      "prompt_text": "Свадебный каравай вырвался из печи и убежал. Как его поймать?",
+      "kind": "statement",
+      "text": "Пишет Царевна. Свадебный каравай вырвался из печи и убежал. Как его поймать?",
+      "part": 1,
+      "file": "bayun-prompt-12c6ee08dd0e.ogg",
+      "seconds": 7.0,
+      "sha256": "bb7ba64e6b0ca647fdfd97747e8be441eb7b51948f23a944b01f8ca16b9737e0",
+      "text_sha256": "e7ffa6b6b6a015e3b297c89cad24504c899b21e20caddcf3c6f4a76896ce7d4d"
+    },
+    {
+      "id": "bayun-prompt-44a4ce13849a",
+      "game": "word-remix",
+      "cue": "prompt-44a4ce13849a",
+      "speaker": "bayun",
+      "sender": "Знахарка",
+      "prompt_text": "Зелье от бессонницы усыпило все часы. Как исправить?",
+      "kind": "headline",
+      "text": "Пишет Знахарка. Зелье от бессонницы усыпило все часы. Как исправить?",
+      "part": 1,
+      "file": "bayun-prompt-44a4ce13849a.ogg",
+      "seconds": 6.5,
+      "sha256": "9e0d8f1f0dbfeb852cd1baf91d25131c091e5f6f320d0b60fefdb5f7bd297bf1",
+      "text_sha256": "9e0360501bfa4a4e9dfadeb131cbf431c2867d802b106b637791982c699ba151"
+    },
+    {
+      "id": "bayun-prompt-4910ff46f3e2",
+      "game": "word-remix",
+      "cue": "prompt-4910ff46f3e2",
+      "speaker": "bayun",
+      "sender": "Старый волк",
+      "prompt_text": "Волшебный горшок варит только горох. Как изменить меню?",
+      "kind": "headline",
+      "text": "Пишет Старый волк. Волшебный горшок варит только горох. Как изменить меню?",
+      "part": 1,
+      "file": "bayun-prompt-4910ff46f3e2.ogg",
+      "seconds": 6.6,
+      "sha256": "30569672d7241c0495307131c3dafc0826b4ff393dd119f750aaeaaa2adfabce",
+      "text_sha256": "bb96ba3bbdd7fd0ff1b221954d03b7792c289535333f4f34585ad904fd3983f8"
+    },
+    {
+      "id": "bayun-prompt-66f52a2ac8c9",
+      "game": "word-remix",
+      "cue": "prompt-66f52a2ac8c9",
+      "speaker": "bayun",
+      "sender": "Гонец",
+      "prompt_text": "Царская грамота отправилась в соседнее царство сама. Как её вернуть?",
+      "kind": "statement",
+      "text": "Пишет Гонец. Царская грамота отправилась в соседнее царство сама. Как её вернуть?",
+      "part": 1,
+      "file": "bayun-prompt-66f52a2ac8c9.ogg",
+      "seconds": 6.4,
+      "sha256": "6c13f42b20e01faefa79032e9e5fe6220a775961c030c9f265cd4d1acb83b502",
+      "text_sha256": "f6047a3cb2a0aed22cf0a46b57fbffe713dfd1fdcb4cca9bd48b09b9f20cd061"
+    },
+    {
+      "id": "bayun-prompt-6ee519901ac1",
+      "game": "word-remix",
+      "cue": "prompt-6ee519901ac1",
+      "speaker": "bayun",
+      "sender": "Скоморох",
+      "prompt_text": "Весь оркестр внезапно превратился в петухов. Как спасти концерт?",
+      "kind": "statement",
+      "text": "Пишет Скоморох. Весь оркестр внезапно превратился в петухов. Как спасти концерт?",
+      "part": 1,
+      "file": "bayun-prompt-6ee519901ac1.ogg",
+      "seconds": 6.2,
+      "sha256": "5830a400e2c2db18f981b9507fab998de6607c7b9c7e233aea0cb6628bff762b",
+      "text_sha256": "e8c567bcc57a9317028acadb89585fc4af10ebbd11fb27bf5883762bbc3a9c18"
+    },
+    {
+      "id": "bayun-prompt-774e3fd9d7a6",
+      "game": "word-remix",
+      "cue": "prompt-774e3fd9d7a6",
+      "speaker": "bayun",
+      "sender": "Василиса",
+      "prompt_text": "Зеркало отвечает на каждый вопрос загадкой. Как его успокоить?",
+      "kind": "headline",
+      "text": "Пишет Василиса. Зеркало отвечает на каждый вопрос загадкой. Как его успокоить?",
+      "part": 1,
+      "file": "bayun-prompt-774e3fd9d7a6.ogg",
+      "seconds": 6.2,
+      "sha256": "7b52c345c2de33e60ee110e91879e11a63cf80f473fbea87fd9483977f0da3e9",
+      "text_sha256": "4cf04febc2597e5aa869cc4d684d0235613fbedab032da76b06eed3ab0d34552"
+    },
+    {
+      "id": "bayun-prompt-790d2bd8cfbb",
+      "game": "word-remix",
+      "cue": "prompt-790d2bd8cfbb",
+      "speaker": "bayun",
+      "sender": "Сказочный трактирщик",
+      "prompt_text": "Завелись гости, которые платят загадками. Что делать с долгами?",
+      "kind": "statement",
+      "text": "Пишет Сказочный трактирщик. Завелись гости, которые платят загадками. Что делать с долгами?",
+      "part": 1,
+      "file": "bayun-prompt-790d2bd8cfbb.ogg",
+      "seconds": 6.8,
+      "sha256": "bb536c07d48e3a96ebeb0011fe7340832b6ed519e570f93856361f510ae5b18a",
+      "text_sha256": "b7fadfbf55dec4fd2e80b166fddd78b5c0f2991409ba9e464bb299011d03ce9c"
+    },
+    {
+      "id": "bayun-prompt-7b2406b86e4b",
+      "game": "word-remix",
+      "cue": "prompt-7b2406b86e4b",
+      "speaker": "bayun",
+      "sender": "Бланк № 2",
+      "prompt_text": "Для улучшения жизни жителей Лукоморья необходимо…",
+      "kind": "slogan",
+      "text": "Для улучшения жизни жителей Лукоморья необходимо…",
+      "part": 1,
+      "file": "bayun-prompt-7b2406b86e4b.ogg",
+      "seconds": 4.1,
+      "sha256": "d2bc8acc96e9f5c2c977a0fe4f5178bd20cc484b1130a9ce92c75c7db3a44fdf",
+      "text_sha256": "d16a452b8bfb2060034c377a86a78eab301a5291c1aa20789d34d7aa554dee43"
+    },
+    {
+      "id": "bayun-prompt-8404216ff407",
+      "game": "word-remix",
+      "cue": "prompt-8404216ff407",
+      "speaker": "bayun",
+      "sender": "Баба-яга",
+      "prompt_text": "Избушка на курьих ножках сбежала. Как вернуть её домой?",
+      "kind": "headline",
+      "text": "Пишет Баба-яга. Избушка на курьих ножках сбежала. Как вернуть её домой?",
+      "part": 1,
+      "file": "bayun-prompt-8404216ff407.ogg",
+      "seconds": 6.6,
+      "sha256": "2bca2682d7069d83513e126c88f2e792c9fa0516b9d15f6cd490afdc93992634",
+      "text_sha256": "f5a5089f202e462bbbe8a2969b15d9db8030a89935425e5c86a7b3111f60380e"
+    },
+    {
+      "id": "bayun-prompt-8f45c90f81c7",
+      "game": "word-remix",
+      "cue": "prompt-8f45c90f81c7",
+      "speaker": "bayun",
+      "sender": "Житель слободы",
+      "prompt_text": "Сундук обижается, если в него кладут вещи. Что ему сказать?",
+      "kind": "headline",
+      "text": "Пишет Житель слободы. Сундук обижается, если в него кладут вещи. Что ему сказать?",
+      "part": 1,
+      "file": "bayun-prompt-8f45c90f81c7.ogg",
+      "seconds": 7.2,
+      "sha256": "0581ef5a2930e6e1eaaf72fca7e0e7805cf83123bd949d1bae6b61c5fcb1ab2d",
+      "text_sha256": "26ddd330cd52db43333d038263cdb8df950786bf56b165f2bbce095ebf1a8440"
+    },
+    {
+      "id": "bayun-prompt-9dcd2eb8e4f3",
+      "game": "word-remix",
+      "cue": "prompt-9dcd2eb8e4f3",
+      "speaker": "bayun",
+      "sender": "Леший",
+      "prompt_text": "Грибы разбегаются от корзины. Как их уговорить?",
+      "kind": "headline",
+      "text": "Пишет Леший. Грибы разбегаются от корзины. Как их уговорить?",
+      "part": 1,
+      "file": "bayun-prompt-9dcd2eb8e4f3.ogg",
+      "seconds": 4.8,
+      "sha256": "deadfd4953f199917128e3a616beb39baa49b17c6c5263c6e6bb863ac7b6911e",
+      "text_sha256": "6f0aef07172ccdaa2795371f92d4e46c860d465b17841a6d569131c3034497fa"
+    },
+    {
+      "id": "bayun-prompt-a67c75f4988b",
+      "game": "word-remix",
+      "cue": "prompt-a67c75f4988b",
+      "speaker": "bayun",
+      "sender": "Царь",
+      "prompt_text": "На бал вместо музыкантов явились говорящие козы. Что делать?",
+      "kind": "statement",
+      "text": "Пишет Царь. На бал вместо музыкантов явились говорящие козы. Что делать?",
+      "part": 1,
+      "file": "bayun-prompt-a67c75f4988b.ogg",
+      "seconds": 6.9,
+      "sha256": "5060a2c7a334aa2b3e069c857e29655ca1d63458d05050b4554d8071f01325a2",
+      "text_sha256": "5b793a93a9d7786d10c51664d2390949a314d4e28e4b6429b52a17359d6d0e15"
+    },
+    {
+      "id": "bayun-prompt-b9ad5fbae7e4",
+      "game": "word-remix",
+      "cue": "prompt-b9ad5fbae7e4",
+      "speaker": "bayun",
+      "sender": "Городской староста",
+      "prompt_text": "В полночь статуя начала раздавать советы. Как вернуть порядок?",
+      "kind": "statement",
+      "text": "Пишет Городской староста. В полночь статуя начала раздавать советы. Как вернуть порядок?",
+      "part": 1,
+      "file": "bayun-prompt-b9ad5fbae7e4.ogg",
+      "seconds": 6.1,
+      "sha256": "70a641d16365a8adf1ac539a17ce3d2c9dd44cec8f6fac20b5b498f907c4e302",
+      "text_sha256": "ff45e222ad764a10fa71b48e1b47a10eb5ad6918640c0635d9daa5e498f8b663"
+    },
+    {
+      "id": "bayun-prompt-c50a4913f422",
+      "game": "word-remix",
+      "cue": "prompt-c50a4913f422",
+      "speaker": "bayun",
+      "sender": "Кощей",
+      "prompt_text": "Игла потерялась среди сотни яиц. Как провести поиски?",
+      "kind": "statement",
+      "text": "Пишет Кощей. Игла потерялась среди сотни яиц. Как провести поиски?",
+      "part": 1,
+      "file": "bayun-prompt-c50a4913f422.ogg",
+      "seconds": 6.8,
+      "sha256": "7b996291551e6e6b291b8ff18baa1f0f47527269463f71c197a1fe1d99b813b8",
+      "text_sha256": "92eed0c0e543f4c1dc8588f07ef45a0f8e6a4cc24948f48fae373cf81e0d33a6"
+    },
+    {
+      "id": "bayun-prompt-c682a1587e2f",
+      "game": "word-remix",
+      "cue": "prompt-c682a1587e2f",
+      "speaker": "bayun",
+      "sender": "Кикимора",
+      "prompt_text": "Соседние лягушки поют всю ночь. Как добиться тишины?",
+      "kind": "headline",
+      "text": "Пишет Кикимора. Соседние лягушки поют всю ночь. Как добиться тишины?",
+      "part": 1,
+      "file": "bayun-prompt-c682a1587e2f.ogg",
+      "seconds": 6.0,
+      "sha256": "46ea5e4831b7d9a7dd03446ef6a00661e9668ceaa325bceeb3dfdc85a2b8e068",
+      "text_sha256": "cccb10e80be7809620926f66b682dbe462a96a8f1bf3e153b70d9eacca8a0e5d"
+    },
+    {
+      "id": "bayun-prompt-c968ee74c004",
+      "game": "word-remix",
+      "cue": "prompt-c968ee74c004",
+      "speaker": "bayun",
+      "sender": "Воевода",
+      "prompt_text": "Дракон сорвал ярмарку. Как решить спор между ним и торговцами?",
+      "kind": "statement",
+      "text": "Пишет Воевода. Дракон сорвал ярмарку. Как решить спор между ним и торговцами?",
+      "part": 1,
+      "file": "bayun-prompt-c968ee74c004.ogg",
+      "seconds": 6.5,
+      "sha256": "bcd792aada3f82fff7492e74193eadc3d3034c32d262e8750fbf78c8111bc98b",
+      "text_sha256": "38e1ce33b01aad1a7355a83e8a60bfec1a8654b6ce4d802f57d744a76b2b8145"
+    },
+    {
+      "id": "bayun-prompt-ca2397fc9fbd",
+      "game": "word-remix",
+      "cue": "prompt-ca2397fc9fbd",
+      "speaker": "bayun",
+      "sender": "Бланк № 1",
+      "prompt_text": "Мы гарантируем, что в следующем году…",
+      "kind": "slogan",
+      "text": "Мы гарантируем, что в следующем году…",
+      "part": 1,
+      "file": "bayun-prompt-ca2397fc9fbd.ogg",
+      "seconds": 3.2,
+      "sha256": "cf41e64e234951a00d0de599d7bbedd704b886a3c0d2730e157ba8a948dd473f",
+      "text_sha256": "d428c7a75aee25cd080a0fb560700057a6231691a20af4b1695e9ec8e6ec2b56"
+    },
+    {
+      "id": "bayun-prompt-cf09a18b8276",
+      "game": "word-remix",
+      "cue": "prompt-cf09a18b8276",
+      "speaker": "bayun",
+      "sender": "Русалка",
+      "prompt_text": "Сушильная верёвка ожила и ворует бельё. Что предпринять?",
+      "kind": "headline",
+      "text": "Пишет Русалка. Сушильная верёвка ожила и ворует бельё. Что предпринять?",
+      "part": 1,
+      "file": "bayun-prompt-cf09a18b8276.ogg",
+      "seconds": 6.8,
+      "sha256": "a59f3c5ee5a8475de2272b18dcb65324ba623de22be5959c13f4383d02fc545e",
+      "text_sha256": "d6a6fad0c52c5573fa3236ae8b9d3162d88f66a2fa9352fd0b13b2e75513dff0"
+    },
+    {
+      "id": "bayun-prompt-daa4dcdbe469",
+      "game": "word-remix",
+      "cue": "prompt-daa4dcdbe469",
+      "speaker": "bayun",
+      "sender": "Почтальон",
+      "prompt_text": "Гуси-лебеди потеряли всю царскую переписку. Что написать царю?",
+      "kind": "statement",
+      "text": "Пишет Почтальон. Гуси-лебеди потеряли всю царскую переписку. Что написать царю?",
+      "part": 1,
+      "file": "bayun-prompt-daa4dcdbe469.ogg",
+      "seconds": 7.2,
+      "sha256": "6c1bb2acefc50e526f2637f7948f1c77573663a7d056a39fcd83c014a4ffcdac",
+      "text_sha256": "37edc1223abead55482eeac036a29d9e75f691d58d6f5bdfd0598df84fc89cdf"
+    },
+    {
+      "id": "bayun-prompt-dfd16ba6816a",
+      "game": "word-remix",
+      "cue": "prompt-dfd16ba6816a",
+      "speaker": "bayun",
+      "sender": "Леший",
+      "prompt_text": "Все тропинки поменялись местами. Как вернуть путников домой?",
+      "kind": "statement",
+      "text": "Пишет Леший. Все тропинки поменялись местами. Как вернуть путников домой?",
+      "part": 1,
+      "file": "bayun-prompt-dfd16ba6816a.ogg",
+      "seconds": 6.2,
+      "sha256": "507e347209be35859ea13aaa29590fa844cddcbebaf7721524fa1f51e5f41a2a",
+      "text_sha256": "c94a5dc3101d1fa0579a0f2e41689bdc31d60229db8d5bb0f7b9f18a4838050b"
+    },
+    {
+      "id": "bayun-prompt-e0a448eb4fa3",
+      "game": "word-remix",
+      "cue": "prompt-e0a448eb4fa3",
+      "speaker": "bayun",
+      "sender": "Водяной",
+      "prompt_text": "Кто-то бросает в омут волшебные сапоги. Как прекратить это?",
+      "kind": "headline",
+      "text": "Пишет Водяной. Кто-то бросает в омут волшебные сапоги. Как прекратить это?",
+      "part": 1,
+      "file": "bayun-prompt-e0a448eb4fa3.ogg",
+      "seconds": 6.0,
+      "sha256": "6a3b8f0f5bb86e27fc30c874c8e39024618d73431f8f7338a9b9f54be816fcdd",
+      "text_sha256": "4ccd3894585ec317532900288605ccbc45317af3f638731c542a95e17e225331"
+    },
+    {
+      "id": "bayun-prompt-e98c3522e857",
+      "game": "word-remix",
+      "cue": "prompt-e98c3522e857",
+      "speaker": "bayun",
+      "sender": "Водяной",
+      "prompt_text": "Щука отказывается исполнять желания по выходным. Как договориться?",
+      "kind": "statement",
+      "text": "Пишет Водяной. Щука отказывается исполнять желания по выходным. Как договориться?",
+      "part": 1,
+      "file": "bayun-prompt-e98c3522e857.ogg",
+      "seconds": 6.5,
+      "sha256": "ea393f0a7432b6718ee8bdda0a079157a1319930ba180422e5af94738ef1b67b",
+      "text_sha256": "be5f63303769e0a89545fbe7a8689d45ca195e4e3780bb99d080e581102c46bb"
+    },
+    {
+      "id": "bayun-prompt-f918fbb66650",
+      "game": "word-remix",
+      "cue": "prompt-f918fbb66650",
+      "speaker": "bayun",
+      "sender": "Богатырь",
+      "prompt_text": "Меч случайно оказался сделан из теста. Чем заменить его в походе?",
+      "kind": "statement",
+      "text": "Пишет Богатырь. Меч случайно оказался сделан из теста. Чем заменить его в походе?",
+      "part": 1,
+      "file": "bayun-prompt-f918fbb66650.ogg",
+      "seconds": 6.4,
+      "sha256": "074553f13c731cb193b0e286f72532f331cb99c8a365e6663e524a9e75b6e963",
+      "text_sha256": "d21a59c7f45736e1017d3b14546e44fb21a26555d915c2bca41f09024b5fa27a"
+    },
+    {
+      "id": "bayun-prompt-f97645059457",
+      "game": "word-remix",
+      "cue": "prompt-f97645059457",
+      "speaker": "bayun",
+      "sender": "Домовой",
+      "prompt_text": "Печь весь день просит отпуск. Что с ней делать?",
+      "kind": "headline",
+      "text": "Пишет Домовой. Печь весь день просит отпуск. Что с ней делать?",
+      "part": 1,
+      "file": "bayun-prompt-f97645059457.ogg",
+      "seconds": 5.5,
+      "sha256": "ee22f5d0da412a3a0f7116d9cfdc32b45a9d12089397ec2beaf5e1d2e7c788c3",
+      "text_sha256": "d89f393564dfc3124a8ea47eb443426c9423e210490a636ce5c00a2376a5a46d"
+    }
+  ],
+  "cues": {
+    "word-remix": {
+      "prompt-8404216ff407": [
+        {
+          "file": "bayun-prompt-8404216ff407.ogg",
+          "seconds": 6.6,
+          "part": 1,
+          "id": "bayun-prompt-8404216ff407"
+        }
+      ],
+      "prompt-e0a448eb4fa3": [
+        {
+          "file": "bayun-prompt-e0a448eb4fa3.ogg",
+          "seconds": 6.0,
+          "part": 1,
+          "id": "bayun-prompt-e0a448eb4fa3"
+        }
+      ],
+      "prompt-cf09a18b8276": [
+        {
+          "file": "bayun-prompt-cf09a18b8276.ogg",
+          "seconds": 6.8,
+          "part": 1,
+          "id": "bayun-prompt-cf09a18b8276"
+        }
+      ],
+      "prompt-c50a4913f422": [
+        {
+          "file": "bayun-prompt-c50a4913f422.ogg",
+          "seconds": 6.8,
+          "part": 1,
+          "id": "bayun-prompt-c50a4913f422"
+        }
+      ],
+      "prompt-f918fbb66650": [
+        {
+          "file": "bayun-prompt-f918fbb66650.ogg",
+          "seconds": 6.4,
+          "part": 1,
+          "id": "bayun-prompt-f918fbb66650"
+        }
+      ],
+      "prompt-790d2bd8cfbb": [
+        {
+          "file": "bayun-prompt-790d2bd8cfbb.ogg",
+          "seconds": 6.8,
+          "part": 1,
+          "id": "bayun-prompt-790d2bd8cfbb"
+        }
+      ],
+      "prompt-ca2397fc9fbd": [
+        {
+          "file": "bayun-prompt-ca2397fc9fbd.ogg",
+          "seconds": 3.2,
+          "part": 1,
+          "id": "bayun-prompt-ca2397fc9fbd"
+        }
+      ],
+      "prompt-f97645059457": [
+        {
+          "file": "bayun-prompt-f97645059457.ogg",
+          "seconds": 5.5,
+          "part": 1,
+          "id": "bayun-prompt-f97645059457"
+        }
+      ],
+      "prompt-774e3fd9d7a6": [
+        {
+          "file": "bayun-prompt-774e3fd9d7a6.ogg",
+          "seconds": 6.2,
+          "part": 1,
+          "id": "bayun-prompt-774e3fd9d7a6"
+        }
+      ],
+      "prompt-4910ff46f3e2": [
+        {
+          "file": "bayun-prompt-4910ff46f3e2.ogg",
+          "seconds": 6.6,
+          "part": 1,
+          "id": "bayun-prompt-4910ff46f3e2"
+        }
+      ],
+      "prompt-c968ee74c004": [
+        {
+          "file": "bayun-prompt-c968ee74c004.ogg",
+          "seconds": 6.5,
+          "part": 1,
+          "id": "bayun-prompt-c968ee74c004"
+        }
+      ],
+      "prompt-e98c3522e857": [
+        {
+          "file": "bayun-prompt-e98c3522e857.ogg",
+          "seconds": 6.5,
+          "part": 1,
+          "id": "bayun-prompt-e98c3522e857"
+        }
+      ],
+      "prompt-6ee519901ac1": [
+        {
+          "file": "bayun-prompt-6ee519901ac1.ogg",
+          "seconds": 6.2,
+          "part": 1,
+          "id": "bayun-prompt-6ee519901ac1"
+        }
+      ],
+      "prompt-7b2406b86e4b": [
+        {
+          "file": "bayun-prompt-7b2406b86e4b.ogg",
+          "seconds": 4.1,
+          "part": 1,
+          "id": "bayun-prompt-7b2406b86e4b"
+        }
+      ],
+      "prompt-9dcd2eb8e4f3": [
+        {
+          "file": "bayun-prompt-9dcd2eb8e4f3.ogg",
+          "seconds": 4.8,
+          "part": 1,
+          "id": "bayun-prompt-9dcd2eb8e4f3"
+        }
+      ],
+      "prompt-0fbed91549e8": [
+        {
+          "file": "bayun-prompt-0fbed91549e8.ogg",
+          "seconds": 6.0,
+          "part": 1,
+          "id": "bayun-prompt-0fbed91549e8"
+        }
+      ],
+      "prompt-8f45c90f81c7": [
+        {
+          "file": "bayun-prompt-8f45c90f81c7.ogg",
+          "seconds": 7.2,
+          "part": 1,
+          "id": "bayun-prompt-8f45c90f81c7"
+        }
+      ],
+      "prompt-a67c75f4988b": [
+        {
+          "file": "bayun-prompt-a67c75f4988b.ogg",
+          "seconds": 6.9,
+          "part": 1,
+          "id": "bayun-prompt-a67c75f4988b"
+        }
+      ],
+      "prompt-12c6ee08dd0e": [
+        {
+          "file": "bayun-prompt-12c6ee08dd0e.ogg",
+          "seconds": 7.0,
+          "part": 1,
+          "id": "bayun-prompt-12c6ee08dd0e"
+        }
+      ],
+      "prompt-b9ad5fbae7e4": [
+        {
+          "file": "bayun-prompt-b9ad5fbae7e4.ogg",
+          "seconds": 6.1,
+          "part": 1,
+          "id": "bayun-prompt-b9ad5fbae7e4"
+        }
+      ],
+      "prompt-c682a1587e2f": [
+        {
+          "file": "bayun-prompt-c682a1587e2f.ogg",
+          "seconds": 6.0,
+          "part": 1,
+          "id": "bayun-prompt-c682a1587e2f"
+        }
+      ],
+      "prompt-0378463e845b": [
+        {
+          "file": "bayun-prompt-0378463e845b.ogg",
+          "seconds": 6.7,
+          "part": 1,
+          "id": "bayun-prompt-0378463e845b"
+        }
+      ],
+      "prompt-44a4ce13849a": [
+        {
+          "file": "bayun-prompt-44a4ce13849a.ogg",
+          "seconds": 6.5,
+          "part": 1,
+          "id": "bayun-prompt-44a4ce13849a"
+        }
+      ],
+      "prompt-dfd16ba6816a": [
+        {
+          "file": "bayun-prompt-dfd16ba6816a.ogg",
+          "seconds": 6.2,
+          "part": 1,
+          "id": "bayun-prompt-dfd16ba6816a"
+        }
+      ],
+      "prompt-daa4dcdbe469": [
+        {
+          "file": "bayun-prompt-daa4dcdbe469.ogg",
+          "seconds": 7.2,
+          "part": 1,
+          "id": "bayun-prompt-daa4dcdbe469"
+        }
+      ],
+      "prompt-66f52a2ac8c9": [
+        {
+          "file": "bayun-prompt-66f52a2ac8c9.ogg",
+          "seconds": 6.4,
+          "part": 1,
+          "id": "bayun-prompt-66f52a2ac8c9"
+        }
+      ]
+    }
+  },
+  "mouthCues": {
+    "bayun-prompt-8404216ff407": [
+      {
+        "start": 0,
+        "end": 0.16,
+        "frame": 0
+      },
+      {
+        "start": 0.16,
+        "end": 0.37,
+        "frame": 1
+      },
+      {
+        "start": 0.37,
+        "end": 0.51,
+        "frame": 3
+      },
+      {
+        "start": 0.51,
+        "end": 0.59,
+        "frame": 0
+      },
+      {
+        "start": 0.59,
+        "end": 0.73,
+        "frame": 2
+      },
+      {
+        "start": 0.73,
+        "end": 0.8,
+        "frame": 4
+      },
+      {
+        "start": 0.8,
+        "end": 0.95,
+        "frame": 0
+      },
+      {
+        "start": 0.95,
+        "end": 1.16,
+        "frame": 1
+      },
+      {
+        "start": 1.16,
+        "end": 1.46,
+        "frame": 0
+      },
+      {
+        "start": 1.46,
+        "end": 1.63,
+        "frame": 1
+      },
+      {
+        "start": 1.63,
+        "end": 1.77,
+        "frame": 4
+      },
+      {
+        "start": 1.77,
+        "end": 2.18,
+        "frame": 1
+      },
+      {
+        "start": 2.18,
+        "end": 2.3,
+        "frame": 4
+      },
+      {
+        "start": 2.3,
+        "end": 2.51,
+        "frame": 1
+      },
+      {
+        "start": 2.51,
+        "end": 2.59,
+        "frame": 0
+      },
+      {
+        "start": 2.59,
+        "end": 2.74,
+        "frame": 3
+      },
+      {
+        "start": 2.74,
+        "end": 3.0,
+        "frame": 4
+      },
+      {
+        "start": 3.0,
+        "end": 3.23,
+        "frame": 3
+      },
+      {
+        "start": 3.23,
+        "end": 3.51,
+        "frame": 1
+      },
+      {
+        "start": 3.51,
+        "end": 3.58,
+        "frame": 4
+      },
+      {
+        "start": 3.58,
+        "end": 3.86,
+        "frame": 3
+      },
+      {
+        "start": 3.86,
+        "end": 4.0,
+        "frame": 1
+      },
+      {
+        "start": 4.0,
+        "end": 4.08,
+        "frame": 0
+      },
+      {
+        "start": 4.08,
+        "end": 4.26,
+        "frame": 1
+      },
+      {
+        "start": 4.26,
+        "end": 4.4,
+        "frame": 4
+      },
+      {
+        "start": 4.4,
+        "end": 4.47,
+        "frame": 3
+      },
+      {
+        "start": 4.47,
+        "end": 4.82,
+        "frame": 1
+      },
+      {
+        "start": 4.82,
+        "end": 5.17,
+        "frame": 4
+      },
+      {
+        "start": 5.17,
+        "end": 5.45,
+        "frame": 1
+      },
+      {
+        "start": 5.45,
+        "end": 5.52,
+        "frame": 3
+      },
+      {
+        "start": 5.52,
+        "end": 5.87,
+        "frame": 1
+      },
+      {
+        "start": 5.87,
+        "end": 5.94,
+        "frame": 3
+      },
+      {
+        "start": 5.94,
+        "end": 6.02,
+        "frame": 0
+      },
+      {
+        "start": 6.02,
+        "end": 6.15,
+        "frame": 3
+      },
+      {
+        "start": 6.15,
+        "end": 6.23,
+        "frame": 0
+      },
+      {
+        "start": 6.23,
+        "end": 6.35,
+        "frame": 3
+      },
+      {
+        "start": 6.35,
+        "end": 6.49,
+        "frame": 1
+      },
+      {
+        "start": 6.49,
+        "end": 6.6,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-e0a448eb4fa3": [
+      {
+        "start": 0,
+        "end": 0.08,
+        "frame": 0
+      },
+      {
+        "start": 0.08,
+        "end": 0.33,
+        "frame": 1
+      },
+      {
+        "start": 0.33,
+        "end": 0.4,
+        "frame": 4
+      },
+      {
+        "start": 0.4,
+        "end": 0.54,
+        "frame": 3
+      },
+      {
+        "start": 0.54,
+        "end": 0.68,
+        "frame": 1
+      },
+      {
+        "start": 0.68,
+        "end": 0.75,
+        "frame": 4
+      },
+      {
+        "start": 0.75,
+        "end": 0.89,
+        "frame": 3
+      },
+      {
+        "start": 0.89,
+        "end": 1.1,
+        "frame": 1
+      },
+      {
+        "start": 1.1,
+        "end": 1.3,
+        "frame": 0
+      },
+      {
+        "start": 1.3,
+        "end": 1.49,
+        "frame": 1
+      },
+      {
+        "start": 1.49,
+        "end": 1.56,
+        "frame": 3
+      },
+      {
+        "start": 1.56,
+        "end": 1.63,
+        "frame": 1
+      },
+      {
+        "start": 1.63,
+        "end": 1.7,
+        "frame": 3
+      },
+      {
+        "start": 1.7,
+        "end": 1.84,
+        "frame": 4
+      },
+      {
+        "start": 1.84,
+        "end": 1.98,
+        "frame": 1
+      },
+      {
+        "start": 1.98,
+        "end": 2.06,
+        "frame": 0
+      },
+      {
+        "start": 2.06,
+        "end": 2.24,
+        "frame": 4
+      },
+      {
+        "start": 2.24,
+        "end": 2.45,
+        "frame": 1
+      },
+      {
+        "start": 2.45,
+        "end": 2.52,
+        "frame": 4
+      },
+      {
+        "start": 2.52,
+        "end": 2.59,
+        "frame": 1
+      },
+      {
+        "start": 2.59,
+        "end": 2.73,
+        "frame": 3
+      },
+      {
+        "start": 2.73,
+        "end": 2.81,
+        "frame": 0
+      },
+      {
+        "start": 2.81,
+        "end": 2.86,
+        "frame": 3
+      },
+      {
+        "start": 2.86,
+        "end": 2.91,
+        "frame": 1
+      },
+      {
+        "start": 2.91,
+        "end": 2.99,
+        "frame": 0
+      },
+      {
+        "start": 2.99,
+        "end": 3.04,
+        "frame": 3
+      },
+      {
+        "start": 3.04,
+        "end": 3.29,
+        "frame": 1
+      },
+      {
+        "start": 3.29,
+        "end": 3.41,
+        "frame": 0
+      },
+      {
+        "start": 3.41,
+        "end": 3.6,
+        "frame": 1
+      },
+      {
+        "start": 3.6,
+        "end": 3.68,
+        "frame": 0
+      },
+      {
+        "start": 3.68,
+        "end": 3.78,
+        "frame": 4
+      },
+      {
+        "start": 3.78,
+        "end": 4.13,
+        "frame": 1
+      },
+      {
+        "start": 4.13,
+        "end": 4.42,
+        "frame": 0
+      },
+      {
+        "start": 4.42,
+        "end": 4.48,
+        "frame": 1
+      },
+      {
+        "start": 4.48,
+        "end": 4.6,
+        "frame": 4
+      },
+      {
+        "start": 4.6,
+        "end": 4.67,
+        "frame": 1
+      },
+      {
+        "start": 4.67,
+        "end": 4.81,
+        "frame": 4
+      },
+      {
+        "start": 4.81,
+        "end": 4.89,
+        "frame": 0
+      },
+      {
+        "start": 4.89,
+        "end": 5.22,
+        "frame": 4
+      },
+      {
+        "start": 5.22,
+        "end": 5.78,
+        "frame": 1
+      },
+      {
+        "start": 5.78,
+        "end": 6.0,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-cf09a18b8276": [
+      {
+        "start": 0,
+        "end": 0.17,
+        "frame": 0
+      },
+      {
+        "start": 0.17,
+        "end": 0.34,
+        "frame": 1
+      },
+      {
+        "start": 0.34,
+        "end": 0.55,
+        "frame": 3
+      },
+      {
+        "start": 0.55,
+        "end": 0.83,
+        "frame": 1
+      },
+      {
+        "start": 0.83,
+        "end": 0.94,
+        "frame": 0
+      },
+      {
+        "start": 0.94,
+        "end": 1.01,
+        "frame": 4
+      },
+      {
+        "start": 1.01,
+        "end": 1.08,
+        "frame": 3
+      },
+      {
+        "start": 1.08,
+        "end": 1.22,
+        "frame": 1
+      },
+      {
+        "start": 1.22,
+        "end": 1.57,
+        "frame": 3
+      },
+      {
+        "start": 1.57,
+        "end": 1.71,
+        "frame": 1
+      },
+      {
+        "start": 1.71,
+        "end": 1.92,
+        "frame": 4
+      },
+      {
+        "start": 1.92,
+        "end": 1.99,
+        "frame": 1
+      },
+      {
+        "start": 1.99,
+        "end": 2.2,
+        "frame": 3
+      },
+      {
+        "start": 2.2,
+        "end": 2.34,
+        "frame": 1
+      },
+      {
+        "start": 2.34,
+        "end": 2.48,
+        "frame": 4
+      },
+      {
+        "start": 2.48,
+        "end": 2.62,
+        "frame": 1
+      },
+      {
+        "start": 2.62,
+        "end": 2.69,
+        "frame": 4
+      },
+      {
+        "start": 2.69,
+        "end": 2.76,
+        "frame": 3
+      },
+      {
+        "start": 2.76,
+        "end": 2.83,
+        "frame": 1
+      },
+      {
+        "start": 2.83,
+        "end": 2.97,
+        "frame": 4
+      },
+      {
+        "start": 2.97,
+        "end": 3.05,
+        "frame": 0
+      },
+      {
+        "start": 3.05,
+        "end": 3.19,
+        "frame": 4
+      },
+      {
+        "start": 3.19,
+        "end": 4.0,
+        "frame": 1
+      },
+      {
+        "start": 4.0,
+        "end": 4.11,
+        "frame": 4
+      },
+      {
+        "start": 4.11,
+        "end": 4.18,
+        "frame": 1
+      },
+      {
+        "start": 4.18,
+        "end": 4.25,
+        "frame": 4
+      },
+      {
+        "start": 4.25,
+        "end": 4.32,
+        "frame": 1
+      },
+      {
+        "start": 4.32,
+        "end": 4.39,
+        "frame": 3
+      },
+      {
+        "start": 4.39,
+        "end": 4.67,
+        "frame": 1
+      },
+      {
+        "start": 4.67,
+        "end": 4.75,
+        "frame": 0
+      },
+      {
+        "start": 4.75,
+        "end": 5.0,
+        "frame": 1
+      },
+      {
+        "start": 5.0,
+        "end": 5.14,
+        "frame": 4
+      },
+      {
+        "start": 5.14,
+        "end": 5.21,
+        "frame": 3
+      },
+      {
+        "start": 5.21,
+        "end": 5.35,
+        "frame": 1
+      },
+      {
+        "start": 5.35,
+        "end": 5.5,
+        "frame": 0
+      },
+      {
+        "start": 5.5,
+        "end": 5.86,
+        "frame": 1
+      },
+      {
+        "start": 5.86,
+        "end": 5.94,
+        "frame": 0
+      },
+      {
+        "start": 5.94,
+        "end": 6.34,
+        "frame": 1
+      },
+      {
+        "start": 6.34,
+        "end": 6.48,
+        "frame": 4
+      },
+      {
+        "start": 6.48,
+        "end": 6.69,
+        "frame": 1
+      },
+      {
+        "start": 6.69,
+        "end": 6.8,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-c50a4913f422": [
+      {
+        "start": 0,
+        "end": 0.16,
+        "frame": 0
+      },
+      {
+        "start": 0.16,
+        "end": 0.26,
+        "frame": 1
+      },
+      {
+        "start": 0.26,
+        "end": 0.82,
+        "frame": 3
+      },
+      {
+        "start": 0.82,
+        "end": 1.38,
+        "frame": 1
+      },
+      {
+        "start": 1.38,
+        "end": 1.79,
+        "frame": 0
+      },
+      {
+        "start": 1.79,
+        "end": 2.18,
+        "frame": 1
+      },
+      {
+        "start": 2.18,
+        "end": 2.25,
+        "frame": 4
+      },
+      {
+        "start": 2.25,
+        "end": 2.33,
+        "frame": 0
+      },
+      {
+        "start": 2.33,
+        "end": 2.62,
+        "frame": 1
+      },
+      {
+        "start": 2.62,
+        "end": 2.69,
+        "frame": 4
+      },
+      {
+        "start": 2.69,
+        "end": 2.83,
+        "frame": 3
+      },
+      {
+        "start": 2.83,
+        "end": 3.11,
+        "frame": 1
+      },
+      {
+        "start": 3.11,
+        "end": 3.39,
+        "frame": 3
+      },
+      {
+        "start": 3.39,
+        "end": 3.53,
+        "frame": 1
+      },
+      {
+        "start": 3.53,
+        "end": 3.6,
+        "frame": 3
+      },
+      {
+        "start": 3.6,
+        "end": 3.78,
+        "frame": 0
+      },
+      {
+        "start": 3.78,
+        "end": 4.09,
+        "frame": 4
+      },
+      {
+        "start": 4.09,
+        "end": 4.77,
+        "frame": 1
+      },
+      {
+        "start": 4.77,
+        "end": 5.12,
+        "frame": 4
+      },
+      {
+        "start": 5.12,
+        "end": 5.2,
+        "frame": 0
+      },
+      {
+        "start": 5.2,
+        "end": 5.68,
+        "frame": 1
+      },
+      {
+        "start": 5.68,
+        "end": 5.76,
+        "frame": 0
+      },
+      {
+        "start": 5.76,
+        "end": 5.96,
+        "frame": 3
+      },
+      {
+        "start": 5.96,
+        "end": 6.52,
+        "frame": 1
+      },
+      {
+        "start": 6.52,
+        "end": 6.59,
+        "frame": 4
+      },
+      {
+        "start": 6.59,
+        "end": 6.8,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-f918fbb66650": [
+      {
+        "start": 0,
+        "end": 0.13,
+        "frame": 0
+      },
+      {
+        "start": 0.13,
+        "end": 0.31,
+        "frame": 1
+      },
+      {
+        "start": 0.31,
+        "end": 0.45,
+        "frame": 3
+      },
+      {
+        "start": 0.45,
+        "end": 0.53,
+        "frame": 0
+      },
+      {
+        "start": 0.53,
+        "end": 0.63,
+        "frame": 3
+      },
+      {
+        "start": 0.63,
+        "end": 0.77,
+        "frame": 4
+      },
+      {
+        "start": 0.77,
+        "end": 1.52,
+        "frame": 1
+      },
+      {
+        "start": 1.52,
+        "end": 1.66,
+        "frame": 0
+      },
+      {
+        "start": 1.66,
+        "end": 1.73,
+        "frame": 4
+      },
+      {
+        "start": 1.73,
+        "end": 1.87,
+        "frame": 1
+      },
+      {
+        "start": 1.87,
+        "end": 2.08,
+        "frame": 3
+      },
+      {
+        "start": 2.08,
+        "end": 2.22,
+        "frame": 1
+      },
+      {
+        "start": 2.22,
+        "end": 2.29,
+        "frame": 4
+      },
+      {
+        "start": 2.29,
+        "end": 2.57,
+        "frame": 1
+      },
+      {
+        "start": 2.57,
+        "end": 2.78,
+        "frame": 4
+      },
+      {
+        "start": 2.78,
+        "end": 2.85,
+        "frame": 1
+      },
+      {
+        "start": 2.85,
+        "end": 2.92,
+        "frame": 4
+      },
+      {
+        "start": 2.92,
+        "end": 3.27,
+        "frame": 1
+      },
+      {
+        "start": 3.27,
+        "end": 3.34,
+        "frame": 4
+      },
+      {
+        "start": 3.34,
+        "end": 3.48,
+        "frame": 3
+      },
+      {
+        "start": 3.48,
+        "end": 3.83,
+        "frame": 1
+      },
+      {
+        "start": 3.83,
+        "end": 3.97,
+        "frame": 4
+      },
+      {
+        "start": 3.97,
+        "end": 4.39,
+        "frame": 1
+      },
+      {
+        "start": 4.39,
+        "end": 4.52,
+        "frame": 4
+      },
+      {
+        "start": 4.52,
+        "end": 4.73,
+        "frame": 1
+      },
+      {
+        "start": 4.73,
+        "end": 4.87,
+        "frame": 4
+      },
+      {
+        "start": 4.87,
+        "end": 4.95,
+        "frame": 0
+      },
+      {
+        "start": 4.95,
+        "end": 5.05,
+        "frame": 1
+      },
+      {
+        "start": 5.05,
+        "end": 5.13,
+        "frame": 0
+      },
+      {
+        "start": 5.13,
+        "end": 5.3,
+        "frame": 1
+      },
+      {
+        "start": 5.3,
+        "end": 5.58,
+        "frame": 3
+      },
+      {
+        "start": 5.58,
+        "end": 5.66,
+        "frame": 0
+      },
+      {
+        "start": 5.66,
+        "end": 5.77,
+        "frame": 2
+      },
+      {
+        "start": 5.77,
+        "end": 5.91,
+        "frame": 3
+      },
+      {
+        "start": 5.91,
+        "end": 6.19,
+        "frame": 1
+      },
+      {
+        "start": 6.19,
+        "end": 6.4,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-790d2bd8cfbb": [
+      {
+        "start": 0,
+        "end": 0.17,
+        "frame": 1
+      },
+      {
+        "start": 0.17,
+        "end": 0.31,
+        "frame": 3
+      },
+      {
+        "start": 0.31,
+        "end": 0.45,
+        "frame": 1
+      },
+      {
+        "start": 0.45,
+        "end": 0.64,
+        "frame": 2
+      },
+      {
+        "start": 0.64,
+        "end": 0.69,
+        "frame": 4
+      },
+      {
+        "start": 0.69,
+        "end": 0.94,
+        "frame": 1
+      },
+      {
+        "start": 0.94,
+        "end": 1.08,
+        "frame": 4
+      },
+      {
+        "start": 1.08,
+        "end": 1.5,
+        "frame": 1
+      },
+      {
+        "start": 1.5,
+        "end": 1.71,
+        "frame": 3
+      },
+      {
+        "start": 1.71,
+        "end": 1.92,
+        "frame": 1
+      },
+      {
+        "start": 1.92,
+        "end": 2.45,
+        "frame": 0
+      },
+      {
+        "start": 2.45,
+        "end": 2.92,
+        "frame": 1
+      },
+      {
+        "start": 2.92,
+        "end": 3.13,
+        "frame": 3
+      },
+      {
+        "start": 3.13,
+        "end": 3.41,
+        "frame": 1
+      },
+      {
+        "start": 3.41,
+        "end": 3.55,
+        "frame": 4
+      },
+      {
+        "start": 3.55,
+        "end": 3.62,
+        "frame": 3
+      },
+      {
+        "start": 3.62,
+        "end": 3.69,
+        "frame": 4
+      },
+      {
+        "start": 3.69,
+        "end": 3.77,
+        "frame": 0
+      },
+      {
+        "start": 3.77,
+        "end": 3.96,
+        "frame": 1
+      },
+      {
+        "start": 3.96,
+        "end": 4.03,
+        "frame": 4
+      },
+      {
+        "start": 4.03,
+        "end": 4.31,
+        "frame": 1
+      },
+      {
+        "start": 4.31,
+        "end": 4.45,
+        "frame": 4
+      },
+      {
+        "start": 4.45,
+        "end": 4.53,
+        "frame": 0
+      },
+      {
+        "start": 4.53,
+        "end": 4.69,
+        "frame": 1
+      },
+      {
+        "start": 4.69,
+        "end": 4.77,
+        "frame": 0
+      },
+      {
+        "start": 4.77,
+        "end": 4.94,
+        "frame": 1
+      },
+      {
+        "start": 4.94,
+        "end": 5.22,
+        "frame": 0
+      },
+      {
+        "start": 5.22,
+        "end": 5.61,
+        "frame": 1
+      },
+      {
+        "start": 5.61,
+        "end": 5.68,
+        "frame": 3
+      },
+      {
+        "start": 5.68,
+        "end": 6.17,
+        "frame": 1
+      },
+      {
+        "start": 6.17,
+        "end": 6.31,
+        "frame": 3
+      },
+      {
+        "start": 6.31,
+        "end": 6.59,
+        "frame": 4
+      },
+      {
+        "start": 6.59,
+        "end": 6.67,
+        "frame": 0
+      },
+      {
+        "start": 6.67,
+        "end": 6.73,
+        "frame": 4
+      },
+      {
+        "start": 6.73,
+        "end": 6.79,
+        "frame": 1
+      },
+      {
+        "start": 6.79,
+        "end": 6.8,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-ca2397fc9fbd": [
+      {
+        "start": 0,
+        "end": 0.06,
+        "frame": 0
+      },
+      {
+        "start": 0.06,
+        "end": 0.14,
+        "frame": 1
+      },
+      {
+        "start": 0.14,
+        "end": 0.28,
+        "frame": 0
+      },
+      {
+        "start": 0.28,
+        "end": 0.34,
+        "frame": 3
+      },
+      {
+        "start": 0.34,
+        "end": 0.67,
+        "frame": 4
+      },
+      {
+        "start": 0.67,
+        "end": 0.95,
+        "frame": 1
+      },
+      {
+        "start": 0.95,
+        "end": 1.09,
+        "frame": 3
+      },
+      {
+        "start": 1.09,
+        "end": 1.16,
+        "frame": 1
+      },
+      {
+        "start": 1.16,
+        "end": 1.32,
+        "frame": 0
+      },
+      {
+        "start": 1.32,
+        "end": 1.43,
+        "frame": 1
+      },
+      {
+        "start": 1.43,
+        "end": 1.61,
+        "frame": 0
+      },
+      {
+        "start": 1.61,
+        "end": 1.69,
+        "frame": 1
+      },
+      {
+        "start": 1.69,
+        "end": 1.97,
+        "frame": 3
+      },
+      {
+        "start": 1.97,
+        "end": 2.18,
+        "frame": 1
+      },
+      {
+        "start": 2.18,
+        "end": 2.53,
+        "frame": 3
+      },
+      {
+        "start": 2.53,
+        "end": 2.67,
+        "frame": 4
+      },
+      {
+        "start": 2.67,
+        "end": 2.75,
+        "frame": 0
+      },
+      {
+        "start": 2.75,
+        "end": 3.12,
+        "frame": 3
+      },
+      {
+        "start": 3.12,
+        "end": 3.2,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-f97645059457": [
+      {
+        "start": 0,
+        "end": 0.01,
+        "frame": 0
+      },
+      {
+        "start": 0.01,
+        "end": 0.17,
+        "frame": 1
+      },
+      {
+        "start": 0.17,
+        "end": 0.31,
+        "frame": 3
+      },
+      {
+        "start": 0.31,
+        "end": 0.49,
+        "frame": 0
+      },
+      {
+        "start": 0.49,
+        "end": 0.57,
+        "frame": 1
+      },
+      {
+        "start": 0.57,
+        "end": 0.66,
+        "frame": 0
+      },
+      {
+        "start": 0.66,
+        "end": 0.72,
+        "frame": 4
+      },
+      {
+        "start": 0.72,
+        "end": 0.91,
+        "frame": 3
+      },
+      {
+        "start": 0.91,
+        "end": 0.98,
+        "frame": 1
+      },
+      {
+        "start": 0.98,
+        "end": 1.05,
+        "frame": 4
+      },
+      {
+        "start": 1.05,
+        "end": 1.12,
+        "frame": 1
+      },
+      {
+        "start": 1.12,
+        "end": 1.55,
+        "frame": 0
+      },
+      {
+        "start": 1.55,
+        "end": 1.67,
+        "frame": 1
+      },
+      {
+        "start": 1.67,
+        "end": 1.74,
+        "frame": 4
+      },
+      {
+        "start": 1.74,
+        "end": 2.23,
+        "frame": 1
+      },
+      {
+        "start": 2.23,
+        "end": 2.37,
+        "frame": 4
+      },
+      {
+        "start": 2.37,
+        "end": 2.44,
+        "frame": 1
+      },
+      {
+        "start": 2.44,
+        "end": 2.52,
+        "frame": 0
+      },
+      {
+        "start": 2.52,
+        "end": 2.86,
+        "frame": 3
+      },
+      {
+        "start": 2.86,
+        "end": 3.07,
+        "frame": 1
+      },
+      {
+        "start": 3.07,
+        "end": 3.14,
+        "frame": 3
+      },
+      {
+        "start": 3.14,
+        "end": 3.22,
+        "frame": 0
+      },
+      {
+        "start": 3.22,
+        "end": 3.43,
+        "frame": 3
+      },
+      {
+        "start": 3.43,
+        "end": 3.71,
+        "frame": 1
+      },
+      {
+        "start": 3.71,
+        "end": 3.9,
+        "frame": 0
+      },
+      {
+        "start": 3.9,
+        "end": 3.97,
+        "frame": 1
+      },
+      {
+        "start": 3.97,
+        "end": 4.04,
+        "frame": 4
+      },
+      {
+        "start": 4.04,
+        "end": 4.18,
+        "frame": 1
+      },
+      {
+        "start": 4.18,
+        "end": 4.53,
+        "frame": 3
+      },
+      {
+        "start": 4.53,
+        "end": 4.67,
+        "frame": 4
+      },
+      {
+        "start": 4.67,
+        "end": 4.95,
+        "frame": 1
+      },
+      {
+        "start": 4.95,
+        "end": 5.02,
+        "frame": 3
+      },
+      {
+        "start": 5.02,
+        "end": 5.3,
+        "frame": 1
+      },
+      {
+        "start": 5.3,
+        "end": 5.5,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-774e3fd9d7a6": [
+      {
+        "start": 0,
+        "end": 0.02,
+        "frame": 0
+      },
+      {
+        "start": 0.02,
+        "end": 0.19,
+        "frame": 1
+      },
+      {
+        "start": 0.19,
+        "end": 0.54,
+        "frame": 3
+      },
+      {
+        "start": 0.54,
+        "end": 0.61,
+        "frame": 1
+      },
+      {
+        "start": 0.61,
+        "end": 0.75,
+        "frame": 3
+      },
+      {
+        "start": 0.75,
+        "end": 1.76,
+        "frame": 1
+      },
+      {
+        "start": 1.76,
+        "end": 1.9,
+        "frame": 4
+      },
+      {
+        "start": 1.9,
+        "end": 2.46,
+        "frame": 1
+      },
+      {
+        "start": 2.46,
+        "end": 2.53,
+        "frame": 4
+      },
+      {
+        "start": 2.53,
+        "end": 2.71,
+        "frame": 0
+      },
+      {
+        "start": 2.71,
+        "end": 2.77,
+        "frame": 4
+      },
+      {
+        "start": 2.77,
+        "end": 2.82,
+        "frame": 0
+      },
+      {
+        "start": 2.82,
+        "end": 3.12,
+        "frame": 4
+      },
+      {
+        "start": 3.12,
+        "end": 3.26,
+        "frame": 1
+      },
+      {
+        "start": 3.26,
+        "end": 3.33,
+        "frame": 3
+      },
+      {
+        "start": 3.33,
+        "end": 3.45,
+        "frame": 0
+      },
+      {
+        "start": 3.45,
+        "end": 3.5,
+        "frame": 4
+      },
+      {
+        "start": 3.5,
+        "end": 3.61,
+        "frame": 3
+      },
+      {
+        "start": 3.61,
+        "end": 3.75,
+        "frame": 1
+      },
+      {
+        "start": 3.75,
+        "end": 4.03,
+        "frame": 4
+      },
+      {
+        "start": 4.03,
+        "end": 4.19,
+        "frame": 0
+      },
+      {
+        "start": 4.19,
+        "end": 4.26,
+        "frame": 1
+      },
+      {
+        "start": 4.26,
+        "end": 4.33,
+        "frame": 4
+      },
+      {
+        "start": 4.33,
+        "end": 4.47,
+        "frame": 1
+      },
+      {
+        "start": 4.47,
+        "end": 4.61,
+        "frame": 4
+      },
+      {
+        "start": 4.61,
+        "end": 4.73,
+        "frame": 1
+      },
+      {
+        "start": 4.73,
+        "end": 4.88,
+        "frame": 4
+      },
+      {
+        "start": 4.88,
+        "end": 5.09,
+        "frame": 1
+      },
+      {
+        "start": 5.09,
+        "end": 5.37,
+        "frame": 3
+      },
+      {
+        "start": 5.37,
+        "end": 5.45,
+        "frame": 0
+      },
+      {
+        "start": 5.45,
+        "end": 5.77,
+        "frame": 3
+      },
+      {
+        "start": 5.77,
+        "end": 6.12,
+        "frame": 1
+      },
+      {
+        "start": 6.12,
+        "end": 6.2,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-4910ff46f3e2": [
+      {
+        "start": 0,
+        "end": 0.17,
+        "frame": 0
+      },
+      {
+        "start": 0.17,
+        "end": 0.34,
+        "frame": 1
+      },
+      {
+        "start": 0.34,
+        "end": 0.62,
+        "frame": 3
+      },
+      {
+        "start": 0.62,
+        "end": 0.75,
+        "frame": 0
+      },
+      {
+        "start": 0.75,
+        "end": 0.99,
+        "frame": 1
+      },
+      {
+        "start": 0.99,
+        "end": 1.06,
+        "frame": 4
+      },
+      {
+        "start": 1.06,
+        "end": 1.13,
+        "frame": 3
+      },
+      {
+        "start": 1.13,
+        "end": 1.2,
+        "frame": 4
+      },
+      {
+        "start": 1.2,
+        "end": 1.27,
+        "frame": 1
+      },
+      {
+        "start": 1.27,
+        "end": 1.55,
+        "frame": 3
+      },
+      {
+        "start": 1.55,
+        "end": 1.76,
+        "frame": 1
+      },
+      {
+        "start": 1.76,
+        "end": 1.97,
+        "frame": 0
+      },
+      {
+        "start": 1.97,
+        "end": 2.09,
+        "frame": 1
+      },
+      {
+        "start": 2.09,
+        "end": 2.23,
+        "frame": 4
+      },
+      {
+        "start": 2.23,
+        "end": 2.3,
+        "frame": 1
+      },
+      {
+        "start": 2.3,
+        "end": 2.37,
+        "frame": 3
+      },
+      {
+        "start": 2.37,
+        "end": 2.44,
+        "frame": 2
+      },
+      {
+        "start": 2.44,
+        "end": 2.72,
+        "frame": 3
+      },
+      {
+        "start": 2.72,
+        "end": 2.84,
+        "frame": 0
+      },
+      {
+        "start": 2.84,
+        "end": 2.88,
+        "frame": 1
+      },
+      {
+        "start": 2.88,
+        "end": 3.13,
+        "frame": 4
+      },
+      {
+        "start": 3.13,
+        "end": 3.27,
+        "frame": 1
+      },
+      {
+        "start": 3.27,
+        "end": 3.41,
+        "frame": 3
+      },
+      {
+        "start": 3.41,
+        "end": 3.48,
+        "frame": 1
+      },
+      {
+        "start": 3.48,
+        "end": 3.62,
+        "frame": 3
+      },
+      {
+        "start": 3.62,
+        "end": 3.83,
+        "frame": 1
+      },
+      {
+        "start": 3.83,
+        "end": 4.28,
+        "frame": 3
+      },
+      {
+        "start": 4.28,
+        "end": 4.46,
+        "frame": 4
+      },
+      {
+        "start": 4.46,
+        "end": 4.74,
+        "frame": 3
+      },
+      {
+        "start": 4.74,
+        "end": 5.16,
+        "frame": 1
+      },
+      {
+        "start": 5.16,
+        "end": 5.31,
+        "frame": 4
+      },
+      {
+        "start": 5.31,
+        "end": 6.01,
+        "frame": 1
+      },
+      {
+        "start": 6.01,
+        "end": 6.09,
+        "frame": 0
+      },
+      {
+        "start": 6.09,
+        "end": 6.14,
+        "frame": 1
+      },
+      {
+        "start": 6.14,
+        "end": 6.47,
+        "frame": 3
+      },
+      {
+        "start": 6.47,
+        "end": 6.6,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-c968ee74c004": [
+      {
+        "start": 0,
+        "end": 0.16,
+        "frame": 0
+      },
+      {
+        "start": 0.16,
+        "end": 0.43,
+        "frame": 1
+      },
+      {
+        "start": 0.43,
+        "end": 0.5,
+        "frame": 4
+      },
+      {
+        "start": 0.5,
+        "end": 0.57,
+        "frame": 1
+      },
+      {
+        "start": 0.57,
+        "end": 0.71,
+        "frame": 3
+      },
+      {
+        "start": 0.71,
+        "end": 0.85,
+        "frame": 1
+      },
+      {
+        "start": 0.85,
+        "end": 0.99,
+        "frame": 3
+      },
+      {
+        "start": 0.99,
+        "end": 1.14,
+        "frame": 0
+      },
+      {
+        "start": 1.14,
+        "end": 1.53,
+        "frame": 1
+      },
+      {
+        "start": 1.53,
+        "end": 1.6,
+        "frame": 4
+      },
+      {
+        "start": 1.6,
+        "end": 1.68,
+        "frame": 0
+      },
+      {
+        "start": 1.68,
+        "end": 1.87,
+        "frame": 4
+      },
+      {
+        "start": 1.87,
+        "end": 2.24,
+        "frame": 3
+      },
+      {
+        "start": 2.24,
+        "end": 2.31,
+        "frame": 1
+      },
+      {
+        "start": 2.31,
+        "end": 2.38,
+        "frame": 4
+      },
+      {
+        "start": 2.38,
+        "end": 2.52,
+        "frame": 1
+      },
+      {
+        "start": 2.52,
+        "end": 2.66,
+        "frame": 2
+      },
+      {
+        "start": 2.66,
+        "end": 2.73,
+        "frame": 1
+      },
+      {
+        "start": 2.73,
+        "end": 2.87,
+        "frame": 4
+      },
+      {
+        "start": 2.87,
+        "end": 2.94,
+        "frame": 3
+      },
+      {
+        "start": 2.94,
+        "end": 3.04,
+        "frame": 0
+      },
+      {
+        "start": 3.04,
+        "end": 3.1,
+        "frame": 4
+      },
+      {
+        "start": 3.1,
+        "end": 3.36,
+        "frame": 3
+      },
+      {
+        "start": 3.36,
+        "end": 3.71,
+        "frame": 1
+      },
+      {
+        "start": 3.71,
+        "end": 3.78,
+        "frame": 4
+      },
+      {
+        "start": 3.78,
+        "end": 3.99,
+        "frame": 3
+      },
+      {
+        "start": 3.99,
+        "end": 4.06,
+        "frame": 4
+      },
+      {
+        "start": 4.06,
+        "end": 4.41,
+        "frame": 1
+      },
+      {
+        "start": 4.41,
+        "end": 4.49,
+        "frame": 0
+      },
+      {
+        "start": 4.49,
+        "end": 4.76,
+        "frame": 3
+      },
+      {
+        "start": 4.76,
+        "end": 4.86,
+        "frame": 0
+      },
+      {
+        "start": 4.86,
+        "end": 5.16,
+        "frame": 1
+      },
+      {
+        "start": 5.16,
+        "end": 5.37,
+        "frame": 3
+      },
+      {
+        "start": 5.37,
+        "end": 5.65,
+        "frame": 1
+      },
+      {
+        "start": 5.65,
+        "end": 5.72,
+        "frame": 4
+      },
+      {
+        "start": 5.72,
+        "end": 5.86,
+        "frame": 3
+      },
+      {
+        "start": 5.86,
+        "end": 6.49,
+        "frame": 1
+      },
+      {
+        "start": 6.49,
+        "end": 6.5,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-e98c3522e857": [
+      {
+        "start": 0,
+        "end": 0.13,
+        "frame": 0
+      },
+      {
+        "start": 0.13,
+        "end": 0.32,
+        "frame": 1
+      },
+      {
+        "start": 0.32,
+        "end": 0.39,
+        "frame": 3
+      },
+      {
+        "start": 0.39,
+        "end": 0.47,
+        "frame": 0
+      },
+      {
+        "start": 0.47,
+        "end": 0.69,
+        "frame": 3
+      },
+      {
+        "start": 0.69,
+        "end": 0.83,
+        "frame": 1
+      },
+      {
+        "start": 0.83,
+        "end": 0.9,
+        "frame": 4
+      },
+      {
+        "start": 0.9,
+        "end": 0.97,
+        "frame": 3
+      },
+      {
+        "start": 0.97,
+        "end": 1.04,
+        "frame": 1
+      },
+      {
+        "start": 1.04,
+        "end": 1.11,
+        "frame": 4
+      },
+      {
+        "start": 1.11,
+        "end": 1.18,
+        "frame": 1
+      },
+      {
+        "start": 1.18,
+        "end": 1.41,
+        "frame": 0
+      },
+      {
+        "start": 1.41,
+        "end": 1.63,
+        "frame": 1
+      },
+      {
+        "start": 1.63,
+        "end": 1.94,
+        "frame": 3
+      },
+      {
+        "start": 1.94,
+        "end": 2.14,
+        "frame": 4
+      },
+      {
+        "start": 2.14,
+        "end": 2.2,
+        "frame": 0
+      },
+      {
+        "start": 2.2,
+        "end": 2.26,
+        "frame": 2
+      },
+      {
+        "start": 2.26,
+        "end": 2.34,
+        "frame": 0
+      },
+      {
+        "start": 2.34,
+        "end": 2.6,
+        "frame": 4
+      },
+      {
+        "start": 2.6,
+        "end": 2.74,
+        "frame": 1
+      },
+      {
+        "start": 2.74,
+        "end": 2.81,
+        "frame": 3
+      },
+      {
+        "start": 2.81,
+        "end": 2.88,
+        "frame": 4
+      },
+      {
+        "start": 2.88,
+        "end": 3.02,
+        "frame": 1
+      },
+      {
+        "start": 3.02,
+        "end": 3.09,
+        "frame": 4
+      },
+      {
+        "start": 3.09,
+        "end": 3.16,
+        "frame": 1
+      },
+      {
+        "start": 3.16,
+        "end": 3.24,
+        "frame": 0
+      },
+      {
+        "start": 3.24,
+        "end": 3.4,
+        "frame": 3
+      },
+      {
+        "start": 3.4,
+        "end": 3.61,
+        "frame": 4
+      },
+      {
+        "start": 3.61,
+        "end": 3.75,
+        "frame": 1
+      },
+      {
+        "start": 3.75,
+        "end": 3.82,
+        "frame": 3
+      },
+      {
+        "start": 3.82,
+        "end": 3.89,
+        "frame": 1
+      },
+      {
+        "start": 3.89,
+        "end": 4.1,
+        "frame": 4
+      },
+      {
+        "start": 4.1,
+        "end": 4.18,
+        "frame": 0
+      },
+      {
+        "start": 4.18,
+        "end": 4.33,
+        "frame": 3
+      },
+      {
+        "start": 4.33,
+        "end": 4.47,
+        "frame": 4
+      },
+      {
+        "start": 4.47,
+        "end": 4.55,
+        "frame": 0
+      },
+      {
+        "start": 4.55,
+        "end": 4.76,
+        "frame": 1
+      },
+      {
+        "start": 4.76,
+        "end": 4.87,
+        "frame": 0
+      },
+      {
+        "start": 4.87,
+        "end": 4.95,
+        "frame": 1
+      },
+      {
+        "start": 4.95,
+        "end": 5.15,
+        "frame": 0
+      },
+      {
+        "start": 5.15,
+        "end": 5.23,
+        "frame": 1
+      },
+      {
+        "start": 5.23,
+        "end": 5.31,
+        "frame": 0
+      },
+      {
+        "start": 5.31,
+        "end": 5.54,
+        "frame": 4
+      },
+      {
+        "start": 5.54,
+        "end": 5.82,
+        "frame": 1
+      },
+      {
+        "start": 5.82,
+        "end": 5.89,
+        "frame": 4
+      },
+      {
+        "start": 5.89,
+        "end": 6.17,
+        "frame": 1
+      },
+      {
+        "start": 6.17,
+        "end": 6.31,
+        "frame": 4
+      },
+      {
+        "start": 6.31,
+        "end": 6.38,
+        "frame": 1
+      },
+      {
+        "start": 6.38,
+        "end": 6.5,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-6ee519901ac1": [
+      {
+        "start": 0,
+        "end": 0.01,
+        "frame": 0
+      },
+      {
+        "start": 0.01,
+        "end": 0.13,
+        "frame": 1
+      },
+      {
+        "start": 0.13,
+        "end": 0.34,
+        "frame": 3
+      },
+      {
+        "start": 0.34,
+        "end": 0.41,
+        "frame": 1
+      },
+      {
+        "start": 0.41,
+        "end": 0.62,
+        "frame": 3
+      },
+      {
+        "start": 0.62,
+        "end": 0.7,
+        "frame": 0
+      },
+      {
+        "start": 0.7,
+        "end": 0.76,
+        "frame": 3
+      },
+      {
+        "start": 0.76,
+        "end": 0.82,
+        "frame": 4
+      },
+      {
+        "start": 0.82,
+        "end": 0.96,
+        "frame": 3
+      },
+      {
+        "start": 0.96,
+        "end": 1.17,
+        "frame": 1
+      },
+      {
+        "start": 1.17,
+        "end": 1.45,
+        "frame": 4
+      },
+      {
+        "start": 1.45,
+        "end": 1.52,
+        "frame": 1
+      },
+      {
+        "start": 1.52,
+        "end": 1.59,
+        "frame": 4
+      },
+      {
+        "start": 1.59,
+        "end": 1.73,
+        "frame": 1
+      },
+      {
+        "start": 1.73,
+        "end": 1.8,
+        "frame": 4
+      },
+      {
+        "start": 1.8,
+        "end": 2.01,
+        "frame": 1
+      },
+      {
+        "start": 2.01,
+        "end": 2.08,
+        "frame": 4
+      },
+      {
+        "start": 2.08,
+        "end": 2.57,
+        "frame": 1
+      },
+      {
+        "start": 2.57,
+        "end": 2.64,
+        "frame": 4
+      },
+      {
+        "start": 2.64,
+        "end": 2.78,
+        "frame": 0
+      },
+      {
+        "start": 2.78,
+        "end": 2.88,
+        "frame": 1
+      },
+      {
+        "start": 2.88,
+        "end": 3.09,
+        "frame": 3
+      },
+      {
+        "start": 3.09,
+        "end": 3.16,
+        "frame": 4
+      },
+      {
+        "start": 3.16,
+        "end": 3.37,
+        "frame": 3
+      },
+      {
+        "start": 3.37,
+        "end": 3.72,
+        "frame": 1
+      },
+      {
+        "start": 3.72,
+        "end": 4.14,
+        "frame": 3
+      },
+      {
+        "start": 4.14,
+        "end": 4.7,
+        "frame": 1
+      },
+      {
+        "start": 4.7,
+        "end": 4.82,
+        "frame": 4
+      },
+      {
+        "start": 4.82,
+        "end": 4.89,
+        "frame": 1
+      },
+      {
+        "start": 4.89,
+        "end": 4.97,
+        "frame": 0
+      },
+      {
+        "start": 4.97,
+        "end": 5.04,
+        "frame": 3
+      },
+      {
+        "start": 5.04,
+        "end": 5.31,
+        "frame": 1
+      },
+      {
+        "start": 5.31,
+        "end": 5.45,
+        "frame": 4
+      },
+      {
+        "start": 5.45,
+        "end": 5.54,
+        "frame": 0
+      },
+      {
+        "start": 5.54,
+        "end": 5.67,
+        "frame": 1
+      },
+      {
+        "start": 5.67,
+        "end": 5.74,
+        "frame": 4
+      },
+      {
+        "start": 5.74,
+        "end": 6.02,
+        "frame": 1
+      },
+      {
+        "start": 6.02,
+        "end": 6.2,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-7b2406b86e4b": [
+      {
+        "start": 0,
+        "end": 0.08,
+        "frame": 0
+      },
+      {
+        "start": 0.08,
+        "end": 0.13,
+        "frame": 1
+      },
+      {
+        "start": 0.13,
+        "end": 0.31,
+        "frame": 4
+      },
+      {
+        "start": 0.31,
+        "end": 0.59,
+        "frame": 3
+      },
+      {
+        "start": 0.59,
+        "end": 0.73,
+        "frame": 1
+      },
+      {
+        "start": 0.73,
+        "end": 0.8,
+        "frame": 4
+      },
+      {
+        "start": 0.8,
+        "end": 0.87,
+        "frame": 1
+      },
+      {
+        "start": 0.87,
+        "end": 1.08,
+        "frame": 4
+      },
+      {
+        "start": 1.08,
+        "end": 1.64,
+        "frame": 1
+      },
+      {
+        "start": 1.64,
+        "end": 2.09,
+        "frame": 3
+      },
+      {
+        "start": 2.09,
+        "end": 2.27,
+        "frame": 4
+      },
+      {
+        "start": 2.27,
+        "end": 2.35,
+        "frame": 0
+      },
+      {
+        "start": 2.35,
+        "end": 2.42,
+        "frame": 3
+      },
+      {
+        "start": 2.42,
+        "end": 2.63,
+        "frame": 1
+      },
+      {
+        "start": 2.63,
+        "end": 2.7,
+        "frame": 4
+      },
+      {
+        "start": 2.7,
+        "end": 2.81,
+        "frame": 0
+      },
+      {
+        "start": 2.81,
+        "end": 2.93,
+        "frame": 4
+      },
+      {
+        "start": 2.93,
+        "end": 3.01,
+        "frame": 0
+      },
+      {
+        "start": 3.01,
+        "end": 3.17,
+        "frame": 4
+      },
+      {
+        "start": 3.17,
+        "end": 3.52,
+        "frame": 1
+      },
+      {
+        "start": 3.52,
+        "end": 3.61,
+        "frame": 0
+      },
+      {
+        "start": 3.61,
+        "end": 3.68,
+        "frame": 4
+      },
+      {
+        "start": 3.68,
+        "end": 3.88,
+        "frame": 1
+      },
+      {
+        "start": 3.88,
+        "end": 4.1,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-9dcd2eb8e4f3": [
+      {
+        "start": 0,
+        "end": 0.32,
+        "frame": 1
+      },
+      {
+        "start": 0.32,
+        "end": 0.4,
+        "frame": 0
+      },
+      {
+        "start": 0.4,
+        "end": 0.62,
+        "frame": 1
+      },
+      {
+        "start": 0.62,
+        "end": 0.75,
+        "frame": 0
+      },
+      {
+        "start": 0.75,
+        "end": 1.27,
+        "frame": 1
+      },
+      {
+        "start": 1.27,
+        "end": 1.49,
+        "frame": 0
+      },
+      {
+        "start": 1.49,
+        "end": 1.64,
+        "frame": 1
+      },
+      {
+        "start": 1.64,
+        "end": 1.72,
+        "frame": 0
+      },
+      {
+        "start": 1.72,
+        "end": 1.89,
+        "frame": 3
+      },
+      {
+        "start": 1.89,
+        "end": 2.03,
+        "frame": 4
+      },
+      {
+        "start": 2.03,
+        "end": 2.11,
+        "frame": 0
+      },
+      {
+        "start": 2.11,
+        "end": 2.39,
+        "frame": 4
+      },
+      {
+        "start": 2.39,
+        "end": 2.6,
+        "frame": 1
+      },
+      {
+        "start": 2.6,
+        "end": 2.68,
+        "frame": 0
+      },
+      {
+        "start": 2.68,
+        "end": 2.87,
+        "frame": 4
+      },
+      {
+        "start": 2.87,
+        "end": 3.08,
+        "frame": 1
+      },
+      {
+        "start": 3.08,
+        "end": 3.22,
+        "frame": 4
+      },
+      {
+        "start": 3.22,
+        "end": 3.43,
+        "frame": 1
+      },
+      {
+        "start": 3.43,
+        "end": 3.85,
+        "frame": 4
+      },
+      {
+        "start": 3.85,
+        "end": 3.92,
+        "frame": 1
+      },
+      {
+        "start": 3.92,
+        "end": 4.34,
+        "frame": 3
+      },
+      {
+        "start": 4.34,
+        "end": 4.69,
+        "frame": 1
+      },
+      {
+        "start": 4.69,
+        "end": 4.8,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-0fbed91549e8": [
+      {
+        "start": 0,
+        "end": 0.02,
+        "frame": 0
+      },
+      {
+        "start": 0.02,
+        "end": 0.16,
+        "frame": 1
+      },
+      {
+        "start": 0.16,
+        "end": 0.51,
+        "frame": 3
+      },
+      {
+        "start": 0.51,
+        "end": 0.59,
+        "frame": 0
+      },
+      {
+        "start": 0.59,
+        "end": 1.31,
+        "frame": 1
+      },
+      {
+        "start": 1.31,
+        "end": 1.47,
+        "frame": 4
+      },
+      {
+        "start": 1.47,
+        "end": 1.54,
+        "frame": 1
+      },
+      {
+        "start": 1.54,
+        "end": 1.75,
+        "frame": 3
+      },
+      {
+        "start": 1.75,
+        "end": 1.89,
+        "frame": 1
+      },
+      {
+        "start": 1.89,
+        "end": 1.97,
+        "frame": 0
+      },
+      {
+        "start": 1.97,
+        "end": 2.03,
+        "frame": 1
+      },
+      {
+        "start": 2.03,
+        "end": 2.22,
+        "frame": 3
+      },
+      {
+        "start": 2.22,
+        "end": 2.5,
+        "frame": 1
+      },
+      {
+        "start": 2.5,
+        "end": 2.58,
+        "frame": 0
+      },
+      {
+        "start": 2.58,
+        "end": 2.7,
+        "frame": 3
+      },
+      {
+        "start": 2.7,
+        "end": 2.77,
+        "frame": 1
+      },
+      {
+        "start": 2.77,
+        "end": 2.85,
+        "frame": 0
+      },
+      {
+        "start": 2.85,
+        "end": 3.01,
+        "frame": 1
+      },
+      {
+        "start": 3.01,
+        "end": 3.08,
+        "frame": 4
+      },
+      {
+        "start": 3.08,
+        "end": 3.16,
+        "frame": 0
+      },
+      {
+        "start": 3.16,
+        "end": 3.38,
+        "frame": 4
+      },
+      {
+        "start": 3.38,
+        "end": 3.52,
+        "frame": 1
+      },
+      {
+        "start": 3.52,
+        "end": 3.59,
+        "frame": 3
+      },
+      {
+        "start": 3.59,
+        "end": 4.01,
+        "frame": 1
+      },
+      {
+        "start": 4.01,
+        "end": 4.09,
+        "frame": 0
+      },
+      {
+        "start": 4.09,
+        "end": 4.22,
+        "frame": 4
+      },
+      {
+        "start": 4.22,
+        "end": 4.77,
+        "frame": 1
+      },
+      {
+        "start": 4.77,
+        "end": 4.92,
+        "frame": 0
+      },
+      {
+        "start": 4.92,
+        "end": 5.09,
+        "frame": 1
+      },
+      {
+        "start": 5.09,
+        "end": 5.17,
+        "frame": 0
+      },
+      {
+        "start": 5.17,
+        "end": 5.46,
+        "frame": 1
+      },
+      {
+        "start": 5.46,
+        "end": 5.53,
+        "frame": 4
+      },
+      {
+        "start": 5.53,
+        "end": 5.88,
+        "frame": 1
+      },
+      {
+        "start": 5.88,
+        "end": 6.0,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-8f45c90f81c7": [
+      {
+        "start": 0,
+        "end": 0.17,
+        "frame": 0
+      },
+      {
+        "start": 0.17,
+        "end": 0.32,
+        "frame": 1
+      },
+      {
+        "start": 0.32,
+        "end": 0.53,
+        "frame": 3
+      },
+      {
+        "start": 0.53,
+        "end": 1.16,
+        "frame": 1
+      },
+      {
+        "start": 1.16,
+        "end": 1.23,
+        "frame": 3
+      },
+      {
+        "start": 1.23,
+        "end": 1.31,
+        "frame": 0
+      },
+      {
+        "start": 1.31,
+        "end": 1.48,
+        "frame": 4
+      },
+      {
+        "start": 1.48,
+        "end": 1.69,
+        "frame": 1
+      },
+      {
+        "start": 1.69,
+        "end": 1.83,
+        "frame": 4
+      },
+      {
+        "start": 1.83,
+        "end": 2.09,
+        "frame": 0
+      },
+      {
+        "start": 2.09,
+        "end": 2.43,
+        "frame": 1
+      },
+      {
+        "start": 2.43,
+        "end": 2.71,
+        "frame": 3
+      },
+      {
+        "start": 2.71,
+        "end": 2.85,
+        "frame": 4
+      },
+      {
+        "start": 2.85,
+        "end": 2.93,
+        "frame": 0
+      },
+      {
+        "start": 2.93,
+        "end": 3.19,
+        "frame": 1
+      },
+      {
+        "start": 3.19,
+        "end": 3.33,
+        "frame": 4
+      },
+      {
+        "start": 3.33,
+        "end": 4.1,
+        "frame": 1
+      },
+      {
+        "start": 4.1,
+        "end": 4.31,
+        "frame": 3
+      },
+      {
+        "start": 4.31,
+        "end": 4.45,
+        "frame": 1
+      },
+      {
+        "start": 4.45,
+        "end": 4.53,
+        "frame": 0
+      },
+      {
+        "start": 4.53,
+        "end": 4.66,
+        "frame": 3
+      },
+      {
+        "start": 4.66,
+        "end": 4.73,
+        "frame": 1
+      },
+      {
+        "start": 4.73,
+        "end": 4.81,
+        "frame": 0
+      },
+      {
+        "start": 4.81,
+        "end": 5.16,
+        "frame": 1
+      },
+      {
+        "start": 5.16,
+        "end": 5.3,
+        "frame": 4
+      },
+      {
+        "start": 5.3,
+        "end": 5.37,
+        "frame": 1
+      },
+      {
+        "start": 5.37,
+        "end": 5.54,
+        "frame": 0
+      },
+      {
+        "start": 5.54,
+        "end": 5.59,
+        "frame": 1
+      },
+      {
+        "start": 5.59,
+        "end": 5.63,
+        "frame": 4
+      },
+      {
+        "start": 5.63,
+        "end": 5.98,
+        "frame": 1
+      },
+      {
+        "start": 5.98,
+        "end": 6.05,
+        "frame": 3
+      },
+      {
+        "start": 6.05,
+        "end": 6.12,
+        "frame": 1
+      },
+      {
+        "start": 6.12,
+        "end": 6.2,
+        "frame": 0
+      },
+      {
+        "start": 6.2,
+        "end": 6.24,
+        "frame": 3
+      },
+      {
+        "start": 6.24,
+        "end": 6.28,
+        "frame": 1
+      },
+      {
+        "start": 6.28,
+        "end": 6.49,
+        "frame": 4
+      },
+      {
+        "start": 6.49,
+        "end": 6.56,
+        "frame": 1
+      },
+      {
+        "start": 6.56,
+        "end": 6.63,
+        "frame": 4
+      },
+      {
+        "start": 6.63,
+        "end": 6.91,
+        "frame": 1
+      },
+      {
+        "start": 6.91,
+        "end": 7.2,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-a67c75f4988b": [
+      {
+        "start": 0,
+        "end": 0.16,
+        "frame": 0
+      },
+      {
+        "start": 0.16,
+        "end": 0.45,
+        "frame": 1
+      },
+      {
+        "start": 0.45,
+        "end": 0.67,
+        "frame": 4
+      },
+      {
+        "start": 0.67,
+        "end": 0.85,
+        "frame": 1
+      },
+      {
+        "start": 0.85,
+        "end": 1.13,
+        "frame": 4
+      },
+      {
+        "start": 1.13,
+        "end": 1.2,
+        "frame": 1
+      },
+      {
+        "start": 1.2,
+        "end": 1.54,
+        "frame": 0
+      },
+      {
+        "start": 1.54,
+        "end": 1.8,
+        "frame": 1
+      },
+      {
+        "start": 1.8,
+        "end": 1.94,
+        "frame": 4
+      },
+      {
+        "start": 1.94,
+        "end": 2.02,
+        "frame": 0
+      },
+      {
+        "start": 2.02,
+        "end": 2.24,
+        "frame": 2
+      },
+      {
+        "start": 2.24,
+        "end": 2.45,
+        "frame": 1
+      },
+      {
+        "start": 2.45,
+        "end": 2.54,
+        "frame": 0
+      },
+      {
+        "start": 2.54,
+        "end": 2.82,
+        "frame": 1
+      },
+      {
+        "start": 2.82,
+        "end": 2.9,
+        "frame": 0
+      },
+      {
+        "start": 2.9,
+        "end": 2.96,
+        "frame": 3
+      },
+      {
+        "start": 2.96,
+        "end": 3.01,
+        "frame": 1
+      },
+      {
+        "start": 3.01,
+        "end": 3.43,
+        "frame": 4
+      },
+      {
+        "start": 3.43,
+        "end": 3.57,
+        "frame": 1
+      },
+      {
+        "start": 3.57,
+        "end": 3.66,
+        "frame": 0
+      },
+      {
+        "start": 3.66,
+        "end": 3.7,
+        "frame": 4
+      },
+      {
+        "start": 3.7,
+        "end": 4.3,
+        "frame": 1
+      },
+      {
+        "start": 4.3,
+        "end": 4.58,
+        "frame": 3
+      },
+      {
+        "start": 4.58,
+        "end": 4.72,
+        "frame": 4
+      },
+      {
+        "start": 4.72,
+        "end": 5.07,
+        "frame": 1
+      },
+      {
+        "start": 5.07,
+        "end": 5.28,
+        "frame": 3
+      },
+      {
+        "start": 5.28,
+        "end": 5.49,
+        "frame": 1
+      },
+      {
+        "start": 5.49,
+        "end": 5.56,
+        "frame": 4
+      },
+      {
+        "start": 5.56,
+        "end": 5.63,
+        "frame": 1
+      },
+      {
+        "start": 5.63,
+        "end": 5.8,
+        "frame": 0
+      },
+      {
+        "start": 5.8,
+        "end": 5.85,
+        "frame": 1
+      },
+      {
+        "start": 5.85,
+        "end": 5.97,
+        "frame": 4
+      },
+      {
+        "start": 5.97,
+        "end": 6.04,
+        "frame": 1
+      },
+      {
+        "start": 6.04,
+        "end": 6.32,
+        "frame": 3
+      },
+      {
+        "start": 6.32,
+        "end": 6.46,
+        "frame": 1
+      },
+      {
+        "start": 6.46,
+        "end": 6.6,
+        "frame": 3
+      },
+      {
+        "start": 6.6,
+        "end": 6.81,
+        "frame": 1
+      },
+      {
+        "start": 6.81,
+        "end": 6.9,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-12c6ee08dd0e": [
+      {
+        "start": 0,
+        "end": 0.13,
+        "frame": 0
+      },
+      {
+        "start": 0.13,
+        "end": 0.29,
+        "frame": 1
+      },
+      {
+        "start": 0.29,
+        "end": 0.43,
+        "frame": 3
+      },
+      {
+        "start": 0.43,
+        "end": 0.55,
+        "frame": 0
+      },
+      {
+        "start": 0.55,
+        "end": 0.76,
+        "frame": 1
+      },
+      {
+        "start": 0.76,
+        "end": 0.9,
+        "frame": 4
+      },
+      {
+        "start": 0.9,
+        "end": 1.25,
+        "frame": 1
+      },
+      {
+        "start": 1.25,
+        "end": 1.43,
+        "frame": 0
+      },
+      {
+        "start": 1.43,
+        "end": 2.07,
+        "frame": 1
+      },
+      {
+        "start": 2.07,
+        "end": 2.16,
+        "frame": 0
+      },
+      {
+        "start": 2.16,
+        "end": 2.22,
+        "frame": 1
+      },
+      {
+        "start": 2.22,
+        "end": 2.27,
+        "frame": 4
+      },
+      {
+        "start": 2.27,
+        "end": 2.69,
+        "frame": 3
+      },
+      {
+        "start": 2.69,
+        "end": 2.9,
+        "frame": 1
+      },
+      {
+        "start": 2.9,
+        "end": 3.25,
+        "frame": 3
+      },
+      {
+        "start": 3.25,
+        "end": 3.67,
+        "frame": 1
+      },
+      {
+        "start": 3.67,
+        "end": 3.74,
+        "frame": 4
+      },
+      {
+        "start": 3.74,
+        "end": 4.09,
+        "frame": 1
+      },
+      {
+        "start": 4.09,
+        "end": 4.23,
+        "frame": 3
+      },
+      {
+        "start": 4.23,
+        "end": 4.31,
+        "frame": 0
+      },
+      {
+        "start": 4.31,
+        "end": 4.44,
+        "frame": 3
+      },
+      {
+        "start": 4.44,
+        "end": 4.51,
+        "frame": 1
+      },
+      {
+        "start": 4.51,
+        "end": 4.65,
+        "frame": 4
+      },
+      {
+        "start": 4.65,
+        "end": 4.86,
+        "frame": 1
+      },
+      {
+        "start": 4.86,
+        "end": 5.13,
+        "frame": 0
+      },
+      {
+        "start": 5.13,
+        "end": 5.19,
+        "frame": 1
+      },
+      {
+        "start": 5.19,
+        "end": 5.46,
+        "frame": 4
+      },
+      {
+        "start": 5.46,
+        "end": 5.53,
+        "frame": 1
+      },
+      {
+        "start": 5.53,
+        "end": 5.74,
+        "frame": 4
+      },
+      {
+        "start": 5.74,
+        "end": 5.81,
+        "frame": 1
+      },
+      {
+        "start": 5.81,
+        "end": 6.02,
+        "frame": 3
+      },
+      {
+        "start": 6.02,
+        "end": 6.1,
+        "frame": 0
+      },
+      {
+        "start": 6.1,
+        "end": 6.25,
+        "frame": 4
+      },
+      {
+        "start": 6.25,
+        "end": 6.32,
+        "frame": 1
+      },
+      {
+        "start": 6.32,
+        "end": 6.42,
+        "frame": 0
+      },
+      {
+        "start": 6.42,
+        "end": 6.47,
+        "frame": 4
+      },
+      {
+        "start": 6.47,
+        "end": 6.73,
+        "frame": 1
+      },
+      {
+        "start": 6.73,
+        "end": 7.0,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-b9ad5fbae7e4": [
+      {
+        "start": 0,
+        "end": 0.22,
+        "frame": 1
+      },
+      {
+        "start": 0.22,
+        "end": 0.36,
+        "frame": 3
+      },
+      {
+        "start": 0.36,
+        "end": 0.57,
+        "frame": 1
+      },
+      {
+        "start": 0.57,
+        "end": 0.64,
+        "frame": 4
+      },
+      {
+        "start": 0.64,
+        "end": 0.71,
+        "frame": 1
+      },
+      {
+        "start": 0.71,
+        "end": 0.92,
+        "frame": 3
+      },
+      {
+        "start": 0.92,
+        "end": 1.13,
+        "frame": 1
+      },
+      {
+        "start": 1.13,
+        "end": 1.2,
+        "frame": 4
+      },
+      {
+        "start": 1.2,
+        "end": 1.27,
+        "frame": 3
+      },
+      {
+        "start": 1.27,
+        "end": 1.34,
+        "frame": 4
+      },
+      {
+        "start": 1.34,
+        "end": 1.97,
+        "frame": 1
+      },
+      {
+        "start": 1.97,
+        "end": 2.05,
+        "frame": 0
+      },
+      {
+        "start": 2.05,
+        "end": 2.28,
+        "frame": 3
+      },
+      {
+        "start": 2.28,
+        "end": 2.36,
+        "frame": 0
+      },
+      {
+        "start": 2.36,
+        "end": 2.5,
+        "frame": 3
+      },
+      {
+        "start": 2.5,
+        "end": 2.64,
+        "frame": 1
+      },
+      {
+        "start": 2.64,
+        "end": 2.78,
+        "frame": 4
+      },
+      {
+        "start": 2.78,
+        "end": 2.92,
+        "frame": 3
+      },
+      {
+        "start": 2.92,
+        "end": 3.06,
+        "frame": 1
+      },
+      {
+        "start": 3.06,
+        "end": 3.2,
+        "frame": 3
+      },
+      {
+        "start": 3.2,
+        "end": 3.34,
+        "frame": 1
+      },
+      {
+        "start": 3.34,
+        "end": 3.48,
+        "frame": 4
+      },
+      {
+        "start": 3.48,
+        "end": 3.56,
+        "frame": 0
+      },
+      {
+        "start": 3.56,
+        "end": 3.65,
+        "frame": 4
+      },
+      {
+        "start": 3.65,
+        "end": 3.72,
+        "frame": 3
+      },
+      {
+        "start": 3.72,
+        "end": 3.93,
+        "frame": 1
+      },
+      {
+        "start": 3.93,
+        "end": 4.07,
+        "frame": 4
+      },
+      {
+        "start": 4.07,
+        "end": 4.14,
+        "frame": 1
+      },
+      {
+        "start": 4.14,
+        "end": 4.21,
+        "frame": 3
+      },
+      {
+        "start": 4.21,
+        "end": 4.28,
+        "frame": 1
+      },
+      {
+        "start": 4.28,
+        "end": 4.35,
+        "frame": 4
+      },
+      {
+        "start": 4.35,
+        "end": 4.42,
+        "frame": 1
+      },
+      {
+        "start": 4.42,
+        "end": 4.59,
+        "frame": 0
+      },
+      {
+        "start": 4.59,
+        "end": 4.63,
+        "frame": 1
+      },
+      {
+        "start": 4.63,
+        "end": 4.99,
+        "frame": 4
+      },
+      {
+        "start": 4.99,
+        "end": 5.3,
+        "frame": 3
+      },
+      {
+        "start": 5.3,
+        "end": 5.36,
+        "frame": 0
+      },
+      {
+        "start": 5.36,
+        "end": 5.42,
+        "frame": 3
+      },
+      {
+        "start": 5.42,
+        "end": 5.5,
+        "frame": 0
+      },
+      {
+        "start": 5.5,
+        "end": 5.8,
+        "frame": 4
+      },
+      {
+        "start": 5.8,
+        "end": 6.08,
+        "frame": 1
+      },
+      {
+        "start": 6.08,
+        "end": 6.1,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-c682a1587e2f": [
+      {
+        "start": 0,
+        "end": 0.17,
+        "frame": 1
+      },
+      {
+        "start": 0.17,
+        "end": 0.38,
+        "frame": 3
+      },
+      {
+        "start": 0.38,
+        "end": 0.73,
+        "frame": 1
+      },
+      {
+        "start": 0.73,
+        "end": 0.83,
+        "frame": 0
+      },
+      {
+        "start": 0.83,
+        "end": 0.98,
+        "frame": 3
+      },
+      {
+        "start": 0.98,
+        "end": 1.05,
+        "frame": 4
+      },
+      {
+        "start": 1.05,
+        "end": 1.12,
+        "frame": 3
+      },
+      {
+        "start": 1.12,
+        "end": 1.19,
+        "frame": 1
+      },
+      {
+        "start": 1.19,
+        "end": 1.53,
+        "frame": 0
+      },
+      {
+        "start": 1.53,
+        "end": 1.84,
+        "frame": 1
+      },
+      {
+        "start": 1.84,
+        "end": 1.91,
+        "frame": 4
+      },
+      {
+        "start": 1.91,
+        "end": 2.19,
+        "frame": 1
+      },
+      {
+        "start": 2.19,
+        "end": 2.27,
+        "frame": 0
+      },
+      {
+        "start": 2.27,
+        "end": 2.45,
+        "frame": 1
+      },
+      {
+        "start": 2.45,
+        "end": 2.53,
+        "frame": 0
+      },
+      {
+        "start": 2.53,
+        "end": 2.69,
+        "frame": 3
+      },
+      {
+        "start": 2.69,
+        "end": 2.83,
+        "frame": 1
+      },
+      {
+        "start": 2.83,
+        "end": 2.91,
+        "frame": 0
+      },
+      {
+        "start": 2.91,
+        "end": 3.08,
+        "frame": 4
+      },
+      {
+        "start": 3.08,
+        "end": 3.22,
+        "frame": 3
+      },
+      {
+        "start": 3.22,
+        "end": 3.36,
+        "frame": 1
+      },
+      {
+        "start": 3.36,
+        "end": 3.64,
+        "frame": 3
+      },
+      {
+        "start": 3.64,
+        "end": 3.75,
+        "frame": 0
+      },
+      {
+        "start": 3.75,
+        "end": 4.08,
+        "frame": 3
+      },
+      {
+        "start": 4.08,
+        "end": 4.5,
+        "frame": 1
+      },
+      {
+        "start": 4.5,
+        "end": 4.57,
+        "frame": 4
+      },
+      {
+        "start": 4.57,
+        "end": 4.64,
+        "frame": 1
+      },
+      {
+        "start": 4.64,
+        "end": 4.71,
+        "frame": 4
+      },
+      {
+        "start": 4.71,
+        "end": 4.79,
+        "frame": 0
+      },
+      {
+        "start": 4.79,
+        "end": 4.92,
+        "frame": 1
+      },
+      {
+        "start": 4.92,
+        "end": 5.27,
+        "frame": 3
+      },
+      {
+        "start": 5.27,
+        "end": 5.62,
+        "frame": 1
+      },
+      {
+        "start": 5.62,
+        "end": 5.76,
+        "frame": 4
+      },
+      {
+        "start": 5.76,
+        "end": 5.83,
+        "frame": 1
+      },
+      {
+        "start": 5.83,
+        "end": 6.0,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-0378463e845b": [
+      {
+        "start": 0,
+        "end": 0.02,
+        "frame": 0
+      },
+      {
+        "start": 0.02,
+        "end": 0.32,
+        "frame": 1
+      },
+      {
+        "start": 0.32,
+        "end": 0.39,
+        "frame": 4
+      },
+      {
+        "start": 0.39,
+        "end": 0.6,
+        "frame": 1
+      },
+      {
+        "start": 0.6,
+        "end": 0.8,
+        "frame": 3
+      },
+      {
+        "start": 0.8,
+        "end": 0.87,
+        "frame": 1
+      },
+      {
+        "start": 0.87,
+        "end": 0.93,
+        "frame": 0
+      },
+      {
+        "start": 0.93,
+        "end": 0.99,
+        "frame": 3
+      },
+      {
+        "start": 0.99,
+        "end": 1.07,
+        "frame": 0
+      },
+      {
+        "start": 1.07,
+        "end": 1.73,
+        "frame": 1
+      },
+      {
+        "start": 1.73,
+        "end": 2.12,
+        "frame": 0
+      },
+      {
+        "start": 2.12,
+        "end": 2.16,
+        "frame": 1
+      },
+      {
+        "start": 2.16,
+        "end": 2.41,
+        "frame": 4
+      },
+      {
+        "start": 2.41,
+        "end": 2.69,
+        "frame": 1
+      },
+      {
+        "start": 2.69,
+        "end": 2.83,
+        "frame": 0
+      },
+      {
+        "start": 2.83,
+        "end": 2.9,
+        "frame": 4
+      },
+      {
+        "start": 2.9,
+        "end": 3.17,
+        "frame": 1
+      },
+      {
+        "start": 3.17,
+        "end": 3.24,
+        "frame": 4
+      },
+      {
+        "start": 3.24,
+        "end": 3.38,
+        "frame": 1
+      },
+      {
+        "start": 3.38,
+        "end": 3.46,
+        "frame": 0
+      },
+      {
+        "start": 3.46,
+        "end": 3.59,
+        "frame": 1
+      },
+      {
+        "start": 3.59,
+        "end": 3.61,
+        "frame": 0
+      },
+      {
+        "start": 3.61,
+        "end": 3.67,
+        "frame": 1
+      },
+      {
+        "start": 3.67,
+        "end": 3.72,
+        "frame": 0
+      },
+      {
+        "start": 3.72,
+        "end": 3.84,
+        "frame": 3
+      },
+      {
+        "start": 3.84,
+        "end": 3.91,
+        "frame": 1
+      },
+      {
+        "start": 3.91,
+        "end": 4.44,
+        "frame": 3
+      },
+      {
+        "start": 4.44,
+        "end": 4.5,
+        "frame": 1
+      },
+      {
+        "start": 4.5,
+        "end": 4.84,
+        "frame": 4
+      },
+      {
+        "start": 4.84,
+        "end": 5.12,
+        "frame": 1
+      },
+      {
+        "start": 5.12,
+        "end": 5.31,
+        "frame": 4
+      },
+      {
+        "start": 5.31,
+        "end": 5.54,
+        "frame": 3
+      },
+      {
+        "start": 5.54,
+        "end": 5.62,
+        "frame": 0
+      },
+      {
+        "start": 5.62,
+        "end": 6.17,
+        "frame": 1
+      },
+      {
+        "start": 6.17,
+        "end": 6.38,
+        "frame": 4
+      },
+      {
+        "start": 6.38,
+        "end": 6.59,
+        "frame": 1
+      },
+      {
+        "start": 6.59,
+        "end": 6.7,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-44a4ce13849a": [
+      {
+        "start": 0,
+        "end": 0.17,
+        "frame": 0
+      },
+      {
+        "start": 0.17,
+        "end": 0.33,
+        "frame": 1
+      },
+      {
+        "start": 0.33,
+        "end": 0.54,
+        "frame": 3
+      },
+      {
+        "start": 0.54,
+        "end": 0.68,
+        "frame": 1
+      },
+      {
+        "start": 0.68,
+        "end": 0.77,
+        "frame": 0
+      },
+      {
+        "start": 0.77,
+        "end": 0.85,
+        "frame": 2
+      },
+      {
+        "start": 0.85,
+        "end": 0.89,
+        "frame": 4
+      },
+      {
+        "start": 0.89,
+        "end": 0.96,
+        "frame": 1
+      },
+      {
+        "start": 0.96,
+        "end": 1.04,
+        "frame": 0
+      },
+      {
+        "start": 1.04,
+        "end": 1.25,
+        "frame": 3
+      },
+      {
+        "start": 1.25,
+        "end": 1.39,
+        "frame": 1
+      },
+      {
+        "start": 1.39,
+        "end": 1.68,
+        "frame": 0
+      },
+      {
+        "start": 1.68,
+        "end": 1.76,
+        "frame": 1
+      },
+      {
+        "start": 1.76,
+        "end": 1.97,
+        "frame": 4
+      },
+      {
+        "start": 1.97,
+        "end": 2.53,
+        "frame": 1
+      },
+      {
+        "start": 2.53,
+        "end": 2.6,
+        "frame": 4
+      },
+      {
+        "start": 2.6,
+        "end": 2.68,
+        "frame": 0
+      },
+      {
+        "start": 2.68,
+        "end": 3.19,
+        "frame": 1
+      },
+      {
+        "start": 3.19,
+        "end": 3.27,
+        "frame": 0
+      },
+      {
+        "start": 3.27,
+        "end": 3.36,
+        "frame": 1
+      },
+      {
+        "start": 3.36,
+        "end": 3.64,
+        "frame": 3
+      },
+      {
+        "start": 3.64,
+        "end": 3.92,
+        "frame": 1
+      },
+      {
+        "start": 3.92,
+        "end": 4.13,
+        "frame": 3
+      },
+      {
+        "start": 4.13,
+        "end": 4.9,
+        "frame": 1
+      },
+      {
+        "start": 4.9,
+        "end": 5.02,
+        "frame": 0
+      },
+      {
+        "start": 5.02,
+        "end": 5.25,
+        "frame": 1
+      },
+      {
+        "start": 5.25,
+        "end": 5.42,
+        "frame": 4
+      },
+      {
+        "start": 5.42,
+        "end": 5.77,
+        "frame": 1
+      },
+      {
+        "start": 5.77,
+        "end": 5.89,
+        "frame": 0
+      },
+      {
+        "start": 5.89,
+        "end": 6.32,
+        "frame": 1
+      },
+      {
+        "start": 6.32,
+        "end": 6.5,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-dfd16ba6816a": [
+      {
+        "start": 0,
+        "end": 0.16,
+        "frame": 0
+      },
+      {
+        "start": 0.16,
+        "end": 0.34,
+        "frame": 1
+      },
+      {
+        "start": 0.34,
+        "end": 0.69,
+        "frame": 3
+      },
+      {
+        "start": 0.69,
+        "end": 0.76,
+        "frame": 1
+      },
+      {
+        "start": 0.76,
+        "end": 0.85,
+        "frame": 0
+      },
+      {
+        "start": 0.85,
+        "end": 1.13,
+        "frame": 4
+      },
+      {
+        "start": 1.13,
+        "end": 2.21,
+        "frame": 1
+      },
+      {
+        "start": 2.21,
+        "end": 2.35,
+        "frame": 4
+      },
+      {
+        "start": 2.35,
+        "end": 2.43,
+        "frame": 0
+      },
+      {
+        "start": 2.43,
+        "end": 2.75,
+        "frame": 1
+      },
+      {
+        "start": 2.75,
+        "end": 2.83,
+        "frame": 0
+      },
+      {
+        "start": 2.83,
+        "end": 2.92,
+        "frame": 3
+      },
+      {
+        "start": 2.92,
+        "end": 3.0,
+        "frame": 0
+      },
+      {
+        "start": 3.0,
+        "end": 3.07,
+        "frame": 1
+      },
+      {
+        "start": 3.07,
+        "end": 3.14,
+        "frame": 4
+      },
+      {
+        "start": 3.14,
+        "end": 3.56,
+        "frame": 1
+      },
+      {
+        "start": 3.56,
+        "end": 3.64,
+        "frame": 0
+      },
+      {
+        "start": 3.64,
+        "end": 3.8,
+        "frame": 4
+      },
+      {
+        "start": 3.8,
+        "end": 3.88,
+        "frame": 0
+      },
+      {
+        "start": 3.88,
+        "end": 4.04,
+        "frame": 4
+      },
+      {
+        "start": 4.04,
+        "end": 4.11,
+        "frame": 1
+      },
+      {
+        "start": 4.11,
+        "end": 4.32,
+        "frame": 4
+      },
+      {
+        "start": 4.32,
+        "end": 4.46,
+        "frame": 1
+      },
+      {
+        "start": 4.46,
+        "end": 4.81,
+        "frame": 4
+      },
+      {
+        "start": 4.81,
+        "end": 4.92,
+        "frame": 0
+      },
+      {
+        "start": 4.92,
+        "end": 4.96,
+        "frame": 3
+      },
+      {
+        "start": 4.96,
+        "end": 5.04,
+        "frame": 0
+      },
+      {
+        "start": 5.04,
+        "end": 5.24,
+        "frame": 3
+      },
+      {
+        "start": 5.24,
+        "end": 5.66,
+        "frame": 1
+      },
+      {
+        "start": 5.66,
+        "end": 5.73,
+        "frame": 4
+      },
+      {
+        "start": 5.73,
+        "end": 5.81,
+        "frame": 0
+      },
+      {
+        "start": 5.81,
+        "end": 5.86,
+        "frame": 3
+      },
+      {
+        "start": 5.86,
+        "end": 6.11,
+        "frame": 1
+      },
+      {
+        "start": 6.11,
+        "end": 6.2,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-daa4dcdbe469": [
+      {
+        "start": 0,
+        "end": 0.13,
+        "frame": 0
+      },
+      {
+        "start": 0.13,
+        "end": 0.31,
+        "frame": 1
+      },
+      {
+        "start": 0.31,
+        "end": 0.45,
+        "frame": 3
+      },
+      {
+        "start": 0.45,
+        "end": 0.53,
+        "frame": 0
+      },
+      {
+        "start": 0.53,
+        "end": 0.76,
+        "frame": 3
+      },
+      {
+        "start": 0.76,
+        "end": 0.83,
+        "frame": 1
+      },
+      {
+        "start": 0.83,
+        "end": 1.04,
+        "frame": 4
+      },
+      {
+        "start": 1.04,
+        "end": 1.11,
+        "frame": 3
+      },
+      {
+        "start": 1.11,
+        "end": 1.21,
+        "frame": 0
+      },
+      {
+        "start": 1.21,
+        "end": 1.33,
+        "frame": 1
+      },
+      {
+        "start": 1.33,
+        "end": 1.61,
+        "frame": 0
+      },
+      {
+        "start": 1.61,
+        "end": 1.67,
+        "frame": 1
+      },
+      {
+        "start": 1.67,
+        "end": 1.87,
+        "frame": 4
+      },
+      {
+        "start": 1.87,
+        "end": 1.95,
+        "frame": 0
+      },
+      {
+        "start": 1.95,
+        "end": 2.15,
+        "frame": 3
+      },
+      {
+        "start": 2.15,
+        "end": 2.78,
+        "frame": 1
+      },
+      {
+        "start": 2.78,
+        "end": 2.9,
+        "frame": 4
+      },
+      {
+        "start": 2.9,
+        "end": 2.98,
+        "frame": 0
+      },
+      {
+        "start": 2.98,
+        "end": 3.18,
+        "frame": 1
+      },
+      {
+        "start": 3.18,
+        "end": 3.26,
+        "frame": 0
+      },
+      {
+        "start": 3.26,
+        "end": 3.5,
+        "frame": 1
+      },
+      {
+        "start": 3.5,
+        "end": 3.64,
+        "frame": 4
+      },
+      {
+        "start": 3.64,
+        "end": 3.78,
+        "frame": 1
+      },
+      {
+        "start": 3.78,
+        "end": 4.06,
+        "frame": 3
+      },
+      {
+        "start": 4.06,
+        "end": 4.2,
+        "frame": 1
+      },
+      {
+        "start": 4.2,
+        "end": 4.41,
+        "frame": 4
+      },
+      {
+        "start": 4.41,
+        "end": 4.55,
+        "frame": 3
+      },
+      {
+        "start": 4.55,
+        "end": 4.63,
+        "frame": 0
+      },
+      {
+        "start": 4.63,
+        "end": 4.69,
+        "frame": 3
+      },
+      {
+        "start": 4.69,
+        "end": 4.75,
+        "frame": 1
+      },
+      {
+        "start": 4.75,
+        "end": 4.83,
+        "frame": 0
+      },
+      {
+        "start": 4.83,
+        "end": 5.12,
+        "frame": 1
+      },
+      {
+        "start": 5.12,
+        "end": 5.47,
+        "frame": 3
+      },
+      {
+        "start": 5.47,
+        "end": 5.62,
+        "frame": 0
+      },
+      {
+        "start": 5.62,
+        "end": 5.69,
+        "frame": 1
+      },
+      {
+        "start": 5.69,
+        "end": 5.76,
+        "frame": 4
+      },
+      {
+        "start": 5.76,
+        "end": 5.92,
+        "frame": 0
+      },
+      {
+        "start": 5.92,
+        "end": 6.18,
+        "frame": 3
+      },
+      {
+        "start": 6.18,
+        "end": 6.26,
+        "frame": 0
+      },
+      {
+        "start": 6.26,
+        "end": 6.47,
+        "frame": 1
+      },
+      {
+        "start": 6.47,
+        "end": 6.54,
+        "frame": 4
+      },
+      {
+        "start": 6.54,
+        "end": 6.68,
+        "frame": 1
+      },
+      {
+        "start": 6.68,
+        "end": 6.75,
+        "frame": 4
+      },
+      {
+        "start": 6.75,
+        "end": 7.03,
+        "frame": 3
+      },
+      {
+        "start": 7.03,
+        "end": 7.2,
+        "frame": 0
+      }
+    ],
+    "bayun-prompt-66f52a2ac8c9": [
+      {
+        "start": 0,
+        "end": 0.01,
+        "frame": 0
+      },
+      {
+        "start": 0.01,
+        "end": 0.14,
+        "frame": 1
+      },
+      {
+        "start": 0.14,
+        "end": 0.28,
+        "frame": 3
+      },
+      {
+        "start": 0.28,
+        "end": 0.36,
+        "frame": 0
+      },
+      {
+        "start": 0.36,
+        "end": 0.65,
+        "frame": 4
+      },
+      {
+        "start": 0.65,
+        "end": 1.07,
+        "frame": 1
+      },
+      {
+        "start": 1.07,
+        "end": 1.31,
+        "frame": 0
+      },
+      {
+        "start": 1.31,
+        "end": 1.45,
+        "frame": 1
+      },
+      {
+        "start": 1.45,
+        "end": 1.52,
+        "frame": 4
+      },
+      {
+        "start": 1.52,
+        "end": 1.59,
+        "frame": 3
+      },
+      {
+        "start": 1.59,
+        "end": 1.94,
+        "frame": 4
+      },
+      {
+        "start": 1.94,
+        "end": 2.08,
+        "frame": 1
+      },
+      {
+        "start": 2.08,
+        "end": 2.15,
+        "frame": 3
+      },
+      {
+        "start": 2.15,
+        "end": 2.23,
+        "frame": 0
+      },
+      {
+        "start": 2.23,
+        "end": 2.28,
+        "frame": 4
+      },
+      {
+        "start": 2.28,
+        "end": 2.47,
+        "frame": 1
+      },
+      {
+        "start": 2.47,
+        "end": 2.54,
+        "frame": 4
+      },
+      {
+        "start": 2.54,
+        "end": 2.75,
+        "frame": 1
+      },
+      {
+        "start": 2.75,
+        "end": 2.89,
+        "frame": 4
+      },
+      {
+        "start": 2.89,
+        "end": 3.38,
+        "frame": 1
+      },
+      {
+        "start": 3.38,
+        "end": 3.45,
+        "frame": 4
+      },
+      {
+        "start": 3.45,
+        "end": 3.73,
+        "frame": 1
+      },
+      {
+        "start": 3.73,
+        "end": 3.81,
+        "frame": 0
+      },
+      {
+        "start": 3.81,
+        "end": 4.1,
+        "frame": 1
+      },
+      {
+        "start": 4.1,
+        "end": 4.24,
+        "frame": 4
+      },
+      {
+        "start": 4.24,
+        "end": 4.45,
+        "frame": 3
+      },
+      {
+        "start": 4.45,
+        "end": 4.59,
+        "frame": 1
+      },
+      {
+        "start": 4.59,
+        "end": 4.66,
+        "frame": 3
+      },
+      {
+        "start": 4.66,
+        "end": 4.75,
+        "frame": 0
+      },
+      {
+        "start": 4.75,
+        "end": 4.82,
+        "frame": 2
+      },
+      {
+        "start": 4.82,
+        "end": 5.22,
+        "frame": 1
+      },
+      {
+        "start": 5.22,
+        "end": 5.38,
+        "frame": 4
+      },
+      {
+        "start": 5.38,
+        "end": 5.8,
+        "frame": 1
+      },
+      {
+        "start": 5.8,
+        "end": 6.01,
+        "frame": 4
+      },
+      {
+        "start": 6.01,
+        "end": 6.08,
+        "frame": 3
+      },
+      {
+        "start": 6.08,
+        "end": 6.29,
+        "frame": 1
+      },
+      {
+        "start": 6.29,
+        "end": 6.4,
+        "frame": 0
+      }
+    ]
+  },
+  "lip_sync": {
+    "schema": 1,
+    "method": "rhubarb-phonetic",
+    "rhubarb_version": "Rhubarb Lip Sync version 1.14.0",
+    "release_url": "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip",
+    "archive_sha256": "a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667",
+    "license_file": "licenses/Rhubarb-LICENSE.md",
+    "license_sha256": "c9a10d99959990ec6802c5e2d519fb23665affa7ba32abbdea5b251ee5f93af6",
+    "frame_map": {
+      "X": 0,
+      "A": 0,
+      "B": 1,
+      "C": 4,
+      "D": 2,
+      "E": 3,
+      "F": 3,
+      "G": 1,
+      "H": 1
+    },
+    "mapping_note": "0 closed/idle, 1 small consonant opening, 2 wide A, 3 O, 4 open E; blink frame 5 is independent of audio. Language-independent phonetic approximation, not exact Russian word alignment.",
+    "methods": {
+      "bayun-prompt-8404216ff407": "rhubarb-phonetic",
+      "bayun-prompt-e0a448eb4fa3": "rhubarb-phonetic",
+      "bayun-prompt-cf09a18b8276": "rhubarb-phonetic",
+      "bayun-prompt-c50a4913f422": "rhubarb-phonetic",
+      "bayun-prompt-f918fbb66650": "rhubarb-phonetic",
+      "bayun-prompt-790d2bd8cfbb": "rhubarb-phonetic",
+      "bayun-prompt-ca2397fc9fbd": "rhubarb-phonetic",
+      "bayun-prompt-f97645059457": "rhubarb-phonetic",
+      "bayun-prompt-774e3fd9d7a6": "rhubarb-phonetic",
+      "bayun-prompt-4910ff46f3e2": "rhubarb-phonetic",
+      "bayun-prompt-c968ee74c004": "rhubarb-phonetic",
+      "bayun-prompt-e98c3522e857": "rhubarb-phonetic",
+      "bayun-prompt-6ee519901ac1": "rhubarb-phonetic",
+      "bayun-prompt-7b2406b86e4b": "rhubarb-phonetic",
+      "bayun-prompt-9dcd2eb8e4f3": "rhubarb-phonetic",
+      "bayun-prompt-0fbed91549e8": "rhubarb-phonetic",
+      "bayun-prompt-8f45c90f81c7": "rhubarb-phonetic",
+      "bayun-prompt-a67c75f4988b": "rhubarb-phonetic",
+      "bayun-prompt-12c6ee08dd0e": "rhubarb-phonetic",
+      "bayun-prompt-b9ad5fbae7e4": "rhubarb-phonetic",
+      "bayun-prompt-c682a1587e2f": "rhubarb-phonetic",
+      "bayun-prompt-0378463e845b": "rhubarb-phonetic",
+      "bayun-prompt-44a4ce13849a": "rhubarb-phonetic",
+      "bayun-prompt-dfd16ba6816a": "rhubarb-phonetic",
+      "bayun-prompt-daa4dcdbe469": "rhubarb-phonetic",
+      "bayun-prompt-66f52a2ac8c9": "rhubarb-phonetic"
+    },
+    "file": "lip-sync.json",
+    "raw_dir": "lip-sync/raw",
+    "sha256": "7078a2693c62a7fa543ec4e455aa8e10cb09f3467f4cadf520e7f5635b2d9540"
+  },
+  "promptLookup": {
+    "Баба-яга\nИзбушка на курьих ножках сбежала. Как вернуть её домой?": "prompt-8404216ff407",
+    "Домовой\nПечь весь день просит отпуск. Что с ней делать?": "prompt-f97645059457",
+    "Леший\nГрибы разбегаются от корзины. Как их уговорить?": "prompt-9dcd2eb8e4f3",
+    "Кикимора\nСоседние лягушки поют всю ночь. Как добиться тишины?": "prompt-c682a1587e2f",
+    "Водяной\nКто-то бросает в омут волшебные сапоги. Как прекратить это?": "prompt-e0a448eb4fa3",
+    "Василиса\nЗеркало отвечает на каждый вопрос загадкой. Как его успокоить?": "prompt-774e3fd9d7a6",
+    "Купец\nКовёр-самолёт требует билет на собственный рейс. Что предложить?": "prompt-0fbed91549e8",
+    "Трое богатырей\nОдин меч прилип к потолку. Как снять его без скандала?": "prompt-0378463e845b",
+    "Русалка\nСушильная верёвка ожила и ворует бельё. Что предпринять?": "prompt-cf09a18b8276",
+    "Старый волк\nВолшебный горшок варит только горох. Как изменить меню?": "prompt-4910ff46f3e2",
+    "Житель слободы\nСундук обижается, если в него кладут вещи. Что ему сказать?": "prompt-8f45c90f81c7",
+    "Знахарка\nЗелье от бессонницы усыпило все часы. Как исправить?": "prompt-44a4ce13849a",
+    "Кощей\nИгла потерялась среди сотни яиц. Как провести поиски?": "prompt-c50a4913f422",
+    "Воевода\nДракон сорвал ярмарку. Как решить спор между ним и торговцами?": "prompt-c968ee74c004",
+    "Царь\nНа бал вместо музыкантов явились говорящие козы. Что делать?": "prompt-a67c75f4988b",
+    "Леший\nВсе тропинки поменялись местами. Как вернуть путников домой?": "prompt-dfd16ba6816a",
+    "Богатырь\nМеч случайно оказался сделан из теста. Чем заменить его в походе?": "prompt-f918fbb66650",
+    "Водяной\nЩука отказывается исполнять желания по выходным. Как договориться?": "prompt-e98c3522e857",
+    "Царевна\nСвадебный каравай вырвался из печи и убежал. Как его поймать?": "prompt-12c6ee08dd0e",
+    "Почтальон\nГуси-лебеди потеряли всю царскую переписку. Что написать царю?": "prompt-daa4dcdbe469",
+    "Сказочный трактирщик\nЗавелись гости, которые платят загадками. Что делать с долгами?": "prompt-790d2bd8cfbb",
+    "Скоморох\nВесь оркестр внезапно превратился в петухов. Как спасти концерт?": "prompt-6ee519901ac1",
+    "Городской староста\nВ полночь статуя начала раздавать советы. Как вернуть порядок?": "prompt-b9ad5fbae7e4",
+    "Гонец\nЦарская грамота отправилась в соседнее царство сама. Как её вернуть?": "prompt-66f52a2ac8c9",
+    "Бланк № 1\nМы гарантируем, что в следующем году…": "prompt-ca2397fc9fbd",
+    "Бланк № 2\nДля улучшения жизни жителей Лукоморья необходимо…": "prompt-7b2406b86e4b"
+  }
+}
