@@ -5,11 +5,13 @@ import * as year from "./games/year.js";
 import * as wave from "./games/wave.js";
 import {tieTV,tiePhone} from "./games/tiebreak.js";
 import {Narration} from "./narration.js";
+import {WordRemixSound} from "./games/word-remix/sound.js";
 import {identity,gameHeader,gameScores} from "./games/chrome.js";
 const modules={spoil,year,wave};const root=document.querySelector("#app"),phone=location.pathname==="/play";
 let token=phone?localStorage.getItem("rubox-token")||"":"",state=null,network=null,networkIndex=0,lastKey="",lastTVPhase="",busy=false,connected=true;
 const search=new URLSearchParams(location.search);let wordRemix=null;
 const narration=phone?null:new Narration({onClip:(audio,part,manifest)=>window.wordRemixPlayVoice?.(audio,manifest.mouthCues?.[part.id||part.file]??[]),onStatus:()=>{const el=document.querySelector(".sound-toggle");if(el){el.textContent=soundText();el.setAttribute("aria-pressed",String(narration.enabled));el.disabled=narration.available===false}}});
+const wordSound=phone?null:new WordRemixSound();
 if(narration)narration.init();
 function soundText(){if(narration.available===false)return "Голос не установлен";const label=state&&identity(state)?.sound;if(!label)return narration.enabled?"Звук включён":"Включить звук";return label+(narration.enabled?": вкл.":": выкл.");}
 function soundPanel(){return `<div class="sound-panel"><button class="secondary sound-toggle" data-action="sound" aria-pressed="${narration.enabled}" ${narration.available===false?"disabled":""}>${soundText()}</button><label>Громкость<input aria-label="Громкость ведущего" type="range" min="0" max="100" value="${Math.round(narration.volume*100)}" data-volume></label></div>`}
@@ -49,9 +51,9 @@ function render(force=false){
   if(!wordRemix)wordRemix=mountWordRemix(root,phone,async(action,payload,phaseId)=>{
    const res=await fetch("/api/action",{method:"POST",headers:headers(),body:JSON.stringify({action:"submit",phaseId,value:{action,payload}})}),v=await res.json();if(!res.ok)throw Error(v.error||"Ошибка связи");if(!state||v.rev>=state.rev){state=v;render();}
   },action=>{if(action==="returnLobby"&&!confirm("Завершить игру и вернуться в комнату?"))return;call({action,phaseId:state.phaseId});});
-  wordRemix.update(s.wordRemix);if(narration)narration.transition(s);return;
+  wordRemix.update(s.wordRemix);if(narration){narration.transition(s);wordSound.transition(s);};return;
  }
- if(wordRemix){wordRemix.destroy();wordRemix=null;lastKey="";}if(narration)narration.transition(s);
+ if(wordRemix){wordRemix.destroy();wordRemix=null;lastKey="";}if(narration){narration.transition(s);wordSound.transition(s);};
  // Do not tear down phone forms on other players' submissions. Preserve text/focus.
  const key=phone?(!s.me?"join:"+s.code:s.phase==="lobby"?"lobby:"+s.rev:[s.phaseId,s.done,s.tie?.done].join(":")):[s.rev,networkIndex,!!network].join(":");
  if(!force&&key===lastKey)return;lastKey=key;
@@ -63,11 +65,11 @@ function render(force=false){
 function showError(message){const el=root.querySelector(".error");if(el)el.textContent=message;else console.warn(message)}
 async function call(data){if(busy)return;busy=true;const btns=[...root.querySelectorAll("button:not(:disabled)")];btns.forEach(b=>b.disabled=true);try{const res=await fetch("/api/action",{method:"POST",headers:headers(),body:JSON.stringify(data)});const v=await res.json();if(!res.ok)throw Error(v.error||"Ошибка подключения");if(v.token){token=v.token;localStorage.setItem("rubox-token",token);state=v.state}else if(!state||v.rev>=state.rev)state=v;render(true)}catch(e){showError(e.message)}finally{busy=false;btns.forEach(b=>{if(b.isConnected)b.disabled=false})}}
 root.addEventListener("submit",e=>{e.preventDefault();const f=e.target,d=new FormData(f);if(f.dataset.act==="join")call({action:"join",code:state.code,name:d.get("name")});else call({action:"submit",phaseId:state.phaseId,value:f.dataset.act==="words"?d.getAll("word"):d.get("value")})});
-root.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.vote)return call({action:"vote",key:b.dataset.vote,phaseId:state.phaseId});let a=b.dataset.action;if(!a)return;if(a==="sound"){narration.setEnabled(!narration.enabled);return;}if(a==="returnLobby"&&!confirm("Завершить текущую игру и вернуться в комнату? Игроки останутся подключёнными."))return;if(a==="network"){networkIndex=(networkIndex+1)%network.urls.length;render();return}call({action:a,id:b.dataset.id,gameId:b.dataset.game,phaseId:state.phaseId})});
+root.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.vote)return call({action:"vote",key:b.dataset.vote,phaseId:state.phaseId});let a=b.dataset.action;if(!a)return;if(a==="sound"){narration.setEnabled(!narration.enabled);wordSound.setEnabled(narration.enabled);return;}if(a==="returnLobby"&&!confirm("Завершить текущую игру и вернуться в комнату? Игроки останутся подключёнными."))return;if(a==="network"){networkIndex=(networkIndex+1)%network.urls.length;render();return}call({action:a,id:b.dataset.id,gameId:b.dataset.game,phaseId:state.phaseId})});
 root.addEventListener("input",e=>{if(e.target.matches("[data-volume]"))narration?.setVolume(Number(e.target.value)/100)});
 let polling=false;let clockOffset=0;
 async function poll(){if(polling)return;polling=true;const observedToken=token;try{const r=await fetch("/api/state",{headers:headers(),cache:"no-store"});const fresh=await r.json();if(observedToken!==token)return;if(state&&fresh.rev<state.rev)return;if(state&&observedToken&&!fresh.me){token="";localStorage.removeItem("rubox-token")}clockOffset=fresh.serverNow-Date.now();state=fresh;connected=true;render();}catch(e){connected=false}finally{polling=false}}
 async function loadNetwork(){try{const r=await fetch("/api/network");network=await r.json();render()}catch{}}
-setInterval(()=>{let el=document.querySelector("#countdown");if(el&&state?.deadline){let n=Math.max(0,Math.ceil((state.deadline-Date.now()-clockOffset)/1000));el.textContent=n+" сек."}if(narration)narration.timer(state,Date.now()+clockOffset);document.body.classList.toggle("offline",!connected)},200);
+setInterval(()=>{let el=document.querySelector("#countdown");if(el&&state?.deadline){let n=Math.max(0,Math.ceil((state.deadline-Date.now()-clockOffset)/1000));el.textContent=n+" сек."}if(narration){narration.timer(state,Date.now()+clockOffset);wordSound.setVolume(narration.volume);wordSound.setSpeaking(narration.playing);}document.body.classList.toggle("offline",!connected)},200);
 await poll();if(!phone)loadNetwork();setInterval(poll,500);
 if(phone&&window.isSecureContext&&"serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});

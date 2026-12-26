@@ -1,7 +1,7 @@
 import {esc} from "./common.js";
 // Shared structural contract, original diegetic copy and styles scoped by each game.
 const identities={
- "word-remix":{title:"СЛОВО ВОЛХВА",subtitle:"Турнир чародеев",round:"Круг",sound:"Голос Баюна",winner:"Великий волхв",next:"Далее",tie:"Жребий",score:"баллов",phone:"Твои чары"},
+ "word-remix":{title:"ЖАЛОБНАЯ КНИГА",subtitle:"Сказочная приёмная",round:"Выпуск",sound:"Голос Баюна",winner:"Лучший решала",next:"Далее",tie:"Жребий",score:"баллов",phone:"Твои чары"},
  spoil:{title:"ЛОЖКА ДЁГТЯ",subtitle:"Редакция",round:"Выпуск",sound:"Голос редакции",winner:"Главный разрушитель",next:"Следующий выпуск",tie:"Число на полосе",score:"баллов",phone:"Твой черновик"},
  year:{title:"ЭТО КОГДА БЫЛО?",subtitle:"Архив событий",round:"Дело",sound:"Голос архивариуса",winner:"Лучший хронограф",next:"Следующее дело",tie:"Контрольное число",score:"очков",phone:"Твоя карточка"},
  wave:{title:"НА ОДНОЙ ВОЛНЕ",subtitle:"Радиостудия",round:"Эфир",sound:"Голоса в эфире",winner:"Главная частота",next:"Следующая передача",tie:"Частота на бис",score:"очков",phone:"Твой сигнал"}

@@ -1,0 +1,25 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),E=require("../src/games/word-remix/engine.cjs");
+const ps=n=>Array.from({length:n},(_,i)=>({id:"p"+i,name:"Игрок "+i,bot:true}));
+const step=(s,id,action,payload={},now=s.clock+1)=>E.act(s,id,action,{phaseId:s.phaseId,...payload},now);
+function reach(s,phase,round=0){for(let i=0;i<120&&(s.phase!==phase||s.round!==round);i++)s=E.tick(s,s.deadline);assert.equal(s.phase,phase);assert.equal(s.round,round);return s}
+test("every round has a hidden instruction before each timed stage, exactly two report tasks for everybody",()=>{
+ let s=E.init(ps(5),1,0);s=step(s,"p0","start");assert.equal(s.phase,"roundIntro");assert(E.view(s).tutorial);assert.throws(()=>step(s,"p1","next"));s=step(s,"p0","next");assert.equal(s.deadline-s.startedAt,45000);s=reach(s,"composeIntro");assert(E.view(s).tutorial);assert.equal(E.view(s,"p0").me.tasks.length,0);s=reach(s,"compose");assert.equal(s.deadline-s.startedAt,65000);s=reach(s,"voteIntro");assert(E.view(s).tutorial);s=reach(s,"letter");assert.equal(E.view(s).ballot.length,0);assert(E.view(s).prompt.sender);
+ s=reach(s,"compose",2);const a=E.view(s,"p0").me.tasks,b=E.view(s,"p1").me.tasks;assert.deepEqual(a.map(x=>x.prompt.text),b.map(x=>x.prompt.text));assert.equal(a.length,2);assert.equal(s.pairSets[2].length,2);assert(s.pairSets[2].every(e=>e.pair.length===5));
+});
+test("report ballot own card rejected, anonymous until reveal, one vote each, capped pool",()=>{
+ let s=reach(E.init(ps(10),"report",0),"compose",2);
+ for(const p of s.players)for(const task of E.view(s,p.id).me.tasks)s=step(s,p.id,"compose",{slot:task.slot,items:task.tokens.slice(0,3).map(t=>t.id),seq:0});
+ s=reach(s,"vote",2);const v=E.view(s),first=s.ballots[0].entries[0],author=s.players.find(p=>p.id===first.id);
+ assert.equal(v.ballot.length,10);assert(v.ballot.every(a=>Object.keys(a).sort().join(",")==="key,text"));assert.equal(E.view(s,author.id).me.ownKey,first.key);assert.throws(()=>step(s,author.id,"vote",{key:first.key}));
+ for(const p of s.players){const choices=v.ballot.filter(x=>x.key!==E.view(s,p.id).me.ownKey);s=step(s,p.id,"vote",{key:choices[0].key});assert.throws(()=>step(s,p.id,"vote",{key:choices[0].key}));}
+ s=E.tick(s,s.deadline);const r=E.view(s).duelResult;assert.equal(r.cast,10);assert.equal(r.pool,1800);assert(r.answers.every(a=>a.share<=420));assert.equal(r.answers.find(a=>a.id===first.id).votes,9);assert.equal(r.answers.find(a=>a.id===first.id).share,420);
+});
+test("empty, tied and abstained sessions finish with exactly one winner",()=>{
+ for(let n=4;n<=10;n++){const s=E.tick(E.init(ps(n),"empty",0),1e9);assert.equal(s.phase,"complete");assert.equal(s.winner.id,s.priority[0]);assert.equal(s.journal[0].duels.length,n);assert.equal(s.journal[1].duels.length,n);assert.equal(s.journal[2].duels.length,2);assert(s.players.every(p=>p.score===0));}
+});
+test("early duel pool and majority points; no winner bonus with one answer",()=>{
+ let s=reach(E.init(ps(5),7,0),"compose");const e=s.pairSets[0][0];for(const id of e.pair){const t=E.view(s,id).me.tasks.find(t=>t.slot===e.slot);s=step(s,id,"compose",{slot:t.slot,items:t.tokens.slice(0,3).map(t=>t.id),seq:0});}
+ s=reach(s,"vote");const key=E.view(s).ballot[0].key,eligible=s.players.filter(p=>!s.ballots[0].pair.includes(p.id));for(let i=0;i<eligible.length;i++)s=step(s,eligible[i].id,"vote",{key:i===2?E.view(s).ballot[1].key:key});
+ s=E.tick(s,s.deadline);const r=E.view(s).duelResult,a=r.answers.find(a=>a.key===key);assert.equal(r.pool,300);assert.equal(a.share,200);assert.equal(a.victory,40);assert.equal(a.unanimity,0);assert.equal(r.answers.reduce((n,a)=>n+a.share,0),300);
+});

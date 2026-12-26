@@ -65,7 +65,7 @@ export class BayunRig{
  }
  glow(tip,amount,t){if(amount<=0)return;const ctx=this.ctx,[x,y]=tip,r=30+20*amount,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(255,235,135,"+.65*amount+")");g.addColorStop(.4,"rgba(255,170,55,"+.45*amount+")");g.addColorStop(1,"rgba(255,150,30,0)");ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);for(let i=0;i<14;i++){const f=(t*1.3+i/14)%1,a=i*2.39996+t*2,d=(8+f*58)*amount;ctx.beginPath();ctx.fillStyle="#ffdb83";ctx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,1+1.5*Math.sin(f*Math.PI),0,Math.PI*2);ctx.fill();}}
  draw(now){const c=this.canvas,ctx=this.ctx,w=c.width,h=c.height;if(!w||!h)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const {width:lw,height:lh,offset}=this.layout.logical,ratio=Math.min(w/lw,h/lh);ctx.translate((w-lw*ratio)/2,(h-lh*ratio)/2);ctx.scale(ratio,ratio);ctx.translate(...offset);
- const actual=this.voiceFrame(),t=(now-this.started)/1000,tm=this.reduced?0:t;this.frame=actual??((!this.reduced&&Math.floor(tm/4.5)%2===1&&tm%4.5<.13)?5:0);const pose=motion(actual!==null?"talk":this.state,tm);
+ const actual=this.voiceFrame(),t=(now-this.started)/1000,tm=this.reduced?0:t;this.frame=actual??((!this.reduced&&Math.floor(tm/4.5)%2===1&&tm%4.5<.13)?5:0);const performing=this.state==="cast"&&tm<=4.8||this.state==="react"&&tm<=2.8,layer=performing?this.state:actual!==null?"talk":"idle",pose=motion(layer,tm);
  const layout=this.layout,lean=pose.lean,bounce=pose.bounce+Math.sin(tm*3)*1.1,hip=[layout.hip[0],layout.hip[1]+bounce],torso=layout.torso,tex=this.parts[torso.part],tw=tex.naturalWidth*torso.scale,th=tex.naturalHeight*torso.scale;
  const joint=([nx,ny])=>pt(hip,[(nx-torso.pivot[0])*tw,(ny-torso.pivot[1])*th],lean),neck=joint(layout.joints.neck),shL=joint(layout.joints.left),shR=joint(layout.joints.right),tail=joint(layout.joints.tail);
  const arm=layout.arms.right,upper=lean+pose.upper,elbow=this.endpoint(arm.upper.part,shR,arm.upper.scale,upper,arm.upper.pivot,arm.upper.end),fore=upper+pose.fore,wrist=this.endpoint(arm.forearm.part,elbow,arm.forearm.scale,fore,arm.forearm.pivot,arm.forearm.end),hand=fore+pose.hand,tip=this.endpoint(arm.palm.part,wrist,arm.palm.scale,hand,arm.palm.pivot,arm.palm.end);
@@ -77,7 +77,7 @@ export class BayunRig{
  const l=layout.arms.left.legacy;this.bone(l.part,shL,l.scale,lean+pose.left,l.pivot);
  this.bone(layout.head.part,neck,layout.head.scale,lean*.65+pose.head,layout.head.pivot);this.glow([tip[0]+10,tip[1]-7],pose.flare,tm);
  this.joints={hip,neck,shL,shR,elbow,wrist,tip};
- c.dataset.rigState=actual!==null?"talk":this.state;c.dataset.frame=String(this.frame);c.dataset.rigReady="true";
+ c.dataset.rigState=actual!==null?"talk":layer;c.dataset.animationLayer=layer;c.dataset.frame=String(this.frame);c.dataset.rigReady="true";
  }
  loop(now){if(this.closed)return;if(now-this.last>=1000/this.fps){this.last=now;this.draw(now);}this.raf=requestAnimationFrame(t=>this.loop(t));}
  destroy(){this.closed=true;cancelAnimationFrame(this.raf);this.resize.disconnect();this.speech=null;}

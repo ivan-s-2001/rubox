@@ -21,3 +21,44 @@ export function skinSleeve({shoulder,elbow,wrist},spec={width:550,height:184,sho
  for(let j=0;j<spec.rows;j++)for(let i=0;i<spec.columns;i++)for(const ix of [[[j,i],[j,i+1],[j+1,i+1]],[[j,i],[j+1,i+1],[j+1,i]]])triangles.push({src:ix.map(([y,x])=>uv[y][x]),dst:ix.map(([y,x])=>dst[y][x].point)});
  return {uv,dst,triangles,deform};
 }
+/** Corrective skin for wide cloth at a sharp elbow.
+ * A smooth quadratic centreline rounds the bend, inner fibres compress according
+ * to local curvature, outer fibres stay full-width. The real bones remain fixed.
+ * Unlike a raw two-bone weight blend, this avoids folded triangles on the tested
+ * anatomical range. The artist still approves appearance and overlap in the final pose.
+ */
+export function correctiveSleeve({shoulder,elbow,wrist},spec={width:550,height:184,shoulder:.09,elbow:.51,wrist:.91,centerY:.53,blend:42,thickness:1.08,columns:22,rows:4}){
+ const d1=sub(elbow,shoulder),d2=sub(wrist,elbow),L1=length(d1),L2=length(d2);if(!(L1>0&&L2>0))throw Error("Zero-length bone");
+ const U=[d1[0]/L1,d1[1]/L1],V=[d2[0]/L2,d2[1]/L2],xS=spec.shoulder*(spec.width-1),xE=spec.elbow*(spec.width-1),xW=spec.wrist*(spec.width-1),cy=spec.centerY*(spec.height-1),hs=(L1+L2)/(xW-xS)*spec.thickness;
+ const flex=Math.acos(clamp(U[0]*V[0]+U[1]*V[1],-1,1))/DEG,span=Math.min((xE-xS)*.44,(xW-xE)*.44,spec.blend*(1+flex/100)),fade=Math.max(8,span*.7),lo=xE-span,hi=xE+span;
+ const p0=[elbow[0]-d1[0]*span/(xE-xS),elbow[1]-d1[1]*span/(xE-xS)],p1=elbow,p2=[elbow[0]+d2[0]*span/(xW-xE),elbow[1]+d2[1]*span/(xW-xE)],dd=[2*(p2[0]-2*p1[0]+p0[0]),2*(p2[1]-2*p1[1]+p0[1])];
+ function curve(t){const q=1-t,P=[q*q*p0[0]+2*q*t*p1[0]+t*t*p2[0],q*q*p0[1]+2*q*t*p1[1]+t*t*p2[1]],D=[2*(q*(p1[0]-p0[0])+t*(p2[0]-p1[0])),2*(q*(p1[1]-p0[1])+t*(p2[1]-p1[1]))],L=length(D),T=[D[0]/L,D[1]/L],curvature=(D[0]*dd[1]-D[1]*dd[0])/(L*L*L);return{P,T,curvature};}
+ function deform(x,y){
+  const t=clamp((x-lo)/(hi-lo),0,1),c=curve(t);let P=c.P,T=c.T,fadeWeight=1;
+  if(x<lo){const a=(x-xS)/(xE-xS);P=[shoulder[0]+d1[0]*a,shoulder[1]+d1[1]*a];T=U;fadeWeight=ease((x-(lo-fade))/fade);}
+  else if(x>hi){const b=(x-xE)/(xW-xE);P=[elbow[0]+d2[0]*b,elbow[1]+d2[1]*b];T=V;fadeWeight=ease(((hi+fade)-x)/fade);}
+  const raw=(y-cy)*hs;let off=raw;
+  if(raw*c.curvature>0&&Math.abs(c.curvature)>1e-7){
+   // Inner fibres shorten without reversing order. Saturation is smooth (not a hard clamp).
+   const limit=.62/Math.abs(c.curvature),compressed=Math.sign(raw)*limit*Math.tanh(Math.abs(raw)/limit);
+   off=raw+(compressed-raw)*fadeWeight;
+  }
+  const weights=[1-ease(t),ease(t)],point=[P[0]-T[1]*off,P[1]+T[0]*off];
+  return {point,weights,curvature:c.curvature,innerCompressed:off!==raw};
+ }
+ const uv=Array.from({length:spec.rows+1},(_,j)=>Array.from({length:spec.columns+1},(_,i)=>[i*(spec.width-1)/spec.columns,j*(spec.height-1)/spec.rows])),dst=uv.map(row=>row.map(([x,y])=>deform(x,y))),triangles=[];
+ for(let j=0;j<spec.rows;j++)for(let i=0;i<spec.columns;i++)for(const ix of [[[j,i],[j,i+1],[j+1,i+1]],[[j,i],[j+1,i+1],[j+1,i]]])triangles.push({src:ix.map(([y,x])=>uv[y][x]),dst:ix.map(([y,x])=>dst[y][x].point)});
+ return {uv,dst,triangles,deform};
+}
+/** Build independent painter slots for a calibrated arm atlas.
+ * Required textures: full sleeve, cuff inner/back, hand or grip, cuff front.
+ * Each cuff uses the same solved wrist and forearm orientation; the hand uses its
+ * own limited relative wrist angle. The shoulder section is drawn before torso.
+ */
+export function prepareArm(spec,pose){
+ const joint=solveArm({shoulder:pose.shoulder,upperLength:spec.upperLength,foreLength:spec.foreLength,shoulderAngle:pose.shoulderAngle,elbowFlex:pose.elbowFlex,wristFlex:pose.wristFlex,bendSign:spec.bendSign,limits:spec.limits});
+ const mesh=correctiveSleeve(joint,spec.fabric),cut=(spec.shoulderColumns??4)*(spec.fabric.width-1)/spec.fabric.columns;
+ const split=tri=>Math.max(...tri.src.map(p=>p[0]))<=cut+1e-8,back=mesh.triangles.filter(split),front=mesh.triangles.filter(t=>!split(t));
+ const attach=(slot,config,degrees)=>config?{slot,part:config.part,anchor:[...joint.wrist],scale:config.scale,pivot:config.pivot,angle:degrees-(config.bindAngle??0)}:null;
+ return {joint,slots:[{slot:"shoulder-back",part:spec.fabric.part,triangles:back}, {slot:"sleeve-front",part:spec.fabric.part,triangles:front},attach("cuff-inner",spec.cuffBack,joint.angles.forearm),attach("palm",spec.palm,joint.angles.palm),attach("cuff-front",spec.cuffFront,joint.angles.forearm)].filter(Boolean)};
+}

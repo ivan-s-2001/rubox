@@ -16,24 +16,24 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),{cre
  const capture=async(p,name)=>{await p.bringToFront();await p.waitForTimeout(1400);await p.screenshot({path:path.join(out,name+".png"),timeout:15000});const d=await p.evaluate(()=>({w:innerWidth,sw:document.documentElement.scrollWidth,h:innerHeight,sh:document.documentElement.scrollHeight}));assert(d.sw<=d.w+1,name+" horizontal");return d;};
  for(const [p,name] of [[phone,"Ваня"],[phone2,"Наташа"]]){await p.locator('input[name=name]').fill(name);await p.getByRole("button",{name:"Войти в игру"}).click();await wait(p,"Комната");}
  for(let i=0;i<3;i++){await phone.getByRole("button",{name:"Добавить бота"}).click();await phone.waitForTimeout(400)}
- await phone.getByRole("button",{name:"Слово волхва",exact:true}).click();
- await wait(phone,"Твой чародей");await phone.getByRole("button",{name:"Лис",exact:true}).click();await phone.waitForTimeout(500);await phone2.getByRole("button",{name:"Колдунья",exact:true}).click();await phone2.waitForTimeout(500);
+ await phone.getByRole("button",{name:"Жалобная книга",exact:true}).click();
+ await wait(phone,"Твой помощник");await phone.getByRole("button",{name:"Лис",exact:true}).click();await phone.waitForTimeout(500);await phone2.getByRole("button",{name:"Колдунья",exact:true}).click();await phone2.waitForTimeout(500);
  await capture(phone,"01-avatars-320");await capture(tv2,"02-initiation-16x10");await phone.getByRole("button",{name:"Начать",exact:true}).click();
- await wait(phone,"Посиделки");
+ await wait(phone,"Пропустить объяснение");await phone.getByRole("button",{name:"Пропустить объяснение"}).click();await wait(phone,"Книга регистрации");
  for(const [p,text] of [[phone,"Домовой ночью варил гороховый суп в огромном горшке"],[phone2,"Леший спрятал пироги в сапоги и уснул под дубом"]])for(const i of [0,1]){await p.locator(`textarea[data-warm="${i}"]`).fill(text);await p.locator(`button[data-action="warmup"][data-index="${i}"]`).click();await p.waitForTimeout(600);}
- now+=4000;await get();await capture(tv3,"03-warmup-1080");await advance();await wait(phone,"Чары 1");
+ now+=4000;await get();await capture(tv3,"03-warmup-1080");await advance();await wait(phone,"Пропустить объяснение");await phone.getByRole("button",{name:"Пропустить объяснение"}).click();await wait(phone,"Ответ 1");
  for(const p of [phone,phone2]){await p.getByRole("button",{name:"А–Я",exact:true}).click();await p.getByRole("button",{name:"3 слова",exact:true}).click();for(const name of ["пусть","и","в"]){const b=p.locator(".word-bank").getByRole("button",{name,exact:true});if(await b.count())await b.first().click();}
  for(let j=0;j<2;j++)await p.locator(".word-bank .chip").first().click();await p.locator(".phrase .chip").first().click();await p.getByRole("button",{name:"→",exact:true}).click();await p.locator(".punct").getByRole("button",{name:"!",exact:true}).click();}
  await capture(phone,"04-compose-320");await capture(phone2,"05-compose-390");await capture(tv,"06-compose-720");
- for(const p of [phone,phone2]){await p.getByRole("button",{name:"Отправить чары"}).click();await p.waitForTimeout(650);for(let j=0;j<4;j++)await p.locator(".word-bank .chip").first().click();await p.getByRole("button",{name:"Отправить чары"}).click();await p.waitForTimeout(650);}
- now+=4000;await get();await advance();await wait(tv,"Дуэль");
+ for(const p of [phone,phone2]){await p.getByRole("button",{name:"Отправить ответ"}).click();await p.waitForTimeout(650);for(let j=0;j<4;j++)await p.locator(".word-bank .chip").first().click();await p.getByRole("button",{name:"Отправить ответ"}).click();await p.waitForTimeout(650);}
+ now+=4000;await get();await advance();await wait(phone,"Пропустить объяснение");await phone.getByRole("button",{name:"Пропустить объяснение"}).click();await phone.waitForTimeout(500);await advance();await wait(tv,"Дуэль");
  const publicV=await get();assert.equal(publicV.phase,"vote");assert.equal(publicV.wordRemix.ballot.length,2);assert(publicV.wordRemix.ballot.every(a=>Object.keys(a).sort().join(",")==="key,text"));
  await capture(tv,"07-duel-720");await capture(tv2,"08-duel-16x10");await capture(tv3,"09-duel-1080");
  for(const p of [phone,phone2])if(await p.locator(".vote-answer").count()){await p.locator(".vote-answer").first().click();await wait(p,"Голос принят");}
  now+=3000;await get();await advance();await tv.locator(".duel-actor.witch-player").first().waitFor({timeout:8000});await capture(tv,"10-reveal-720");await capture(tv2,"11-reveal-16x10");
  assert.equal(await tv.locator(".duel-actor img").count(),2);assert.equal(await phone2.getByRole("button",{name:"Далее",exact:true}).count(),0);
  now+=3000;await get();await phone.waitForTimeout(500);await phone.getByRole("button",{name:"Далее",exact:true}).click();await phone.waitForTimeout(500);assert.equal((await get()).wordRemix.duel,2);
- now=1e9;await get();await tv.waitForTimeout(800);await wait(tv,"ВЕЛИКИЙ ЧАРОДЕЙ");await capture(tv2,"12-final-16x10");
+ now=1e9;await get();await tv.waitForTimeout(800);await wait(tv,"ЛУЧШИЙ РЕШАЛА");await capture(tv2,"12-final-16x10");
  assert.equal(errors.length,0,errors.join("\n"));console.log("PASS: реальный основной / + /play RuBox, 5 участников, 2 телефона, 3 ТВ, host/avatar/compose/vote/reveal/next/complete, 320/390, 720p/16:10/1080p, без JS ошибок, горизонтальных переполнений");
  }finally{if(browser)await browser.close();await new Promise(r=>service.server.close(r));Date.now=realNow;fs.rmSync(tmp,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});

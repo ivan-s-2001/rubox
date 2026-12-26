@@ -9,16 +9,16 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),{cre
  try{
  const code=(await request()).code,tokens=[];for(let i=0;i<10;i++)tokens.push((await request(null,{action:"join",code,name:"Чародей "+(i+1)})).token);
  await request(tokens[0],{action:"start",gameId:"word-remix"});for(let i=0;i<10;i++){let v=await request(tokens[i]);await send(tokens[i],"avatar",{avatar:v.wordRemix.me.avatarOptions.find(a=>a.available).avatar});}
- await send(tokens[0],"start",{});
+ await send(tokens[0],"start",{});await send(tokens[0],"next",{});
  const text="Непредсказуемый волшебник великолепнейший самовар необыкновенный электрифицированный самосовершенствование";
- for(const token of tokens)for(let i=0;i<2;i++)await send(token,"warmup",{index:i,text});await advance();
+ for(const token of tokens)for(let i=0;i<2;i++)await send(token,"warmup",{index:i,text});await advance();await send(tokens[0],"next",{});
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||"/tmp/chromium",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
  const errors=[];
  async function page(w,h,route,token=null){const p=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1});p.on("pageerror",e=>errors.push(String(e)));if(token)await p.addInitScript(t=>localStorage.setItem("rubox-token",t),token);await p.goto(base+route);return p;}
  const tv=await page(1280,720,"/"),wide=await page(1440,900,"/"),phone=await page(320,640,"/play",tokens[0]);
  const capture=async(p,name)=>{await p.bringToFront();await p.waitForTimeout(1200);await p.screenshot({path:path.join(out,name+".png"),timeout:15000});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+" horizontal overflow")};
  await phone.locator(".word-bank").waitFor();await capture(phone,"13-long-bank-320");
- await tv.locator("#bayun-canvas[data-rig-ready=true][data-head-atlas=true]").waitFor({timeout:10000});
+ await tv.locator("#bayun-canvas[data-rig-ready=true]").waitFor({timeout:10000});
  await tv.locator("#bayun-canvas").evaluate(c=>c.dataset.persist="rig");
  const pose1=await tv.locator("#bayun-canvas").evaluate(c=>c.toDataURL());await tv.waitForTimeout(300);const pose2=await tv.locator("#bayun-canvas").evaluate(c=>c.toDataURL());
  assert.notEqual(pose1,pose2,"real rig frames must change");assert(await tv.locator("#bayun-canvas").evaluate(c=>{const x=c.getContext("2d").getImageData(0,0,c.width,c.height).data;return x.some((v,i)=>i%4===3&&v>240);}),"rig is non-transparent");
@@ -30,7 +30,7 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),{cre
  assert(size>=140&&size<=178);await send(token,"compose",{slot:task.slot,items:[...ids,"p:!"],seq:0});
  }
  }
- await advance();await tv.locator(".duel-world").waitFor();await capture(tv,"14-long-vote-720");await capture(wide,"15-long-vote-16x10");
+ await advance();await send(tokens[0],"next",{});await advance();await tv.locator(".duel-world").waitFor();await capture(tv,"14-long-vote-720");await capture(wide,"15-long-vote-16x10");
  const v=await request();assert.equal(v.wordRemix.ballot.length,2);assert(v.wordRemix.ballot.every(a=>a.text.length>=140&&!Object.hasOwn(a,"author")));
  assert.equal(await tv.locator(".anonymous .concealed-figure").count(),2);assert.equal(await tv.locator(".duel-actor .actor-name").count(),0);
  await tv.locator(".duel-words .story-scroll").first().evaluate(el=>el.dataset.keep="sentinel");

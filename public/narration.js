@@ -5,8 +5,18 @@ export function cueFor(s,previous){
  const game=s.game?.id;if(!game)return null;
  let event=null;
  if(game==="word-remix"){
- const w=s.wordRemix;if(!w)return null;if(s.phase==="vote"&&w.duel%3!==1)return null;event=({briefing:"story-intro",warmup:"warmup",compose:"compose",vote:"vote",duelReveal:w.duelResult?.answers?.some(a=>a.won)?"duel-reveal":w.duelResult?.cast?"duel-tie":"no-votes",reveal:"reveal",final:"title-final"})[s.phase];return event?{game,event}:null;
+ const w=s.wordRemix;if(!w)return null;
+ if(s.phase==="briefing")event="story-intro";
+ else if(s.phase==="roundIntro")event=w.round===3?"round-final":w.round===2?"round-next":"warmup";
+ else if(s.phase==="composeIntro")event=w.isReport?"report-compose":"compose";
+ else if(s.phase==="voteIntro")event=w.isReport?"report-duel":"vote";
+ else if(s.phase==="vote"&&w.duel>1&&w.duel%3===1)event="duel";
+ else if(s.phase==="duelReveal")event=w.duelResult?.answers?.some(a=>a.won)?"decision":w.duelResult?.cast?"duel-tie":"no-votes";
+ else if(s.phase==="reveal")event="reveal";
+ else if(s.phase==="final")event="title-final";
+ return event?{game,event}:null;
  }
+
  if(s.phase==="instructions")event=s.roundIndex===1?"intro":game==="wave"?null:"round-next";
  else if(s.phase==="answer")event="prompt";
  else if(s.phase==="vote")event="vote";
@@ -46,7 +56,7 @@ export class Narration{
  timer(s,now=Date.now()){
   if(!this.enabled||!this.manifest||!s?.deadline||this.warned===s.phaseId||!["answer","vote","warmup","compose"].includes(s.phase))return;
   const second=(s.deadline-now)/1000;if(second>5||second<=1)return;
-  if(!s.players.some(p=>!p.answered))return;
+  if(s.game?.id==="word-remix"&&s.wordRemix){const w=s.wordRemix;if(w.submitted>=(s.phase==="vote"?w.eligible:s.players.length*2))return;}else if(!s.players.some(p=>!p.answered))return;
   this.warned=s.phaseId;
   // Do not speak over previous prompt. A missed warning is better than disrupting a phase.
   if(!this.playing)this.play({game:s.game.id,event:s.phase==="vote"?"vote-five":s.game?.id==="word-remix"?s.phase+"-five":"answer-five"});
