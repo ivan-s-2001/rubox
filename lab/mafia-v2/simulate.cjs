@@ -6,7 +6,7 @@ const runs=Number(process.argv[2]||25),which=process.argv[3]||"all";
 const combos=which==="all"?policies:which.split(",");
 let out=[];
 for(const mode of ["address","district"])for(let n=4;n<=10;n++)for(const policy of combos){
- const record={mode,n,policy,runs,city:0,syndicate:0,nights:0,visits:0,coVisits:0,known:0,roleEligible:{},roleEffective:{},publicConflicts:0,audits:0,caught:0,claims:0,lies:0,opened:0,allQuiet:0};
+ const record={mode,n,policy,runs,city:0,syndicate:0,nights:0,visits:0,manualVisits:0,autoVisits:0,coVisits:0,known:0,roleEligible:{},roleEffective:{},publicConflicts:0,audits:0,caught:0,claims:0,lies:0,opened:0,allQuiet:0};
  for(let seed=0;seed<runs;seed++){
   const now=1000+seed*1701,salt=":"+seed;let s=M.init(P(n),seed+32,now,{mode}),steps=0;
   while(s.phase!=="complete"&&steps++<90){
@@ -17,7 +17,7 @@ for(const mode of ["address","district"])for(let n=4;n<=10;n++)for(const policy 
   record[s.winner]++;record.nights+=s.privateLog.length;
   if(s.privateLog.slice(1).length>0&&s.privateLog.slice(1).every(x=>!x.removed))record.allQuiet++;
   for(const c of s.privateLog){
-   const visits=c.visits.filter(x=>x.submitted&&x.target!==null);record.visits+=visits.length;
+   const visits=c.visits.filter(x=>x.recorded&&x.target!==null);record.visits+=visits.length;record.manualVisits+=visits.filter(x=>x.source==="choice").length;record.autoVisits+=visits.filter(x=>x.source==="default").length;
    for(const v of visits){const p=s.players.find(x=>x.id===v.id);const sc=id=>mode==="district"?s.players.find(x=>x.id===id).district:id;
     if(v.alive)record.roleEligible[p.role]=(record.roleEligible[p.role]||0)+1;
     if(visits.some(q=>q.id!==v.id&&sc(q.target)===sc(v.target)))record.coVisits++;
