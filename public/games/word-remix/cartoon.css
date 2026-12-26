@@ -495,3 +495,26 @@
 /* Keep the portrait row clear of foreground desk and task paper at 720p. */
 .wr-host .cartoon-tv .c-workroom .c-main-desk{bottom:27%;height:23%}
 .wr-host .cartoon-tv .c-workroom .c-work-board{bottom:29.5%}
+
+/* The host now belongs to the same illustrated portrait cast. A large hand-
+   inked frame, not a geometric mannequin behind a giant presentation desk. */
+.wr-host .cartoon-tv #bayun-rig{isolation:isolate;overflow:visible}
+.wr-host .cartoon-tv #bayun-rig::before{content:"";position:absolute;inset:2% 5%;z-index:-1;background:#e6cfa7;clip-path:polygon(2% 2%,98% 0,100% 97%,1% 99%);transform:rotate(-1.6deg);box-shadow:none}
+.wr-host .cartoon-tv #bayun-rig::after{content:"";position:absolute;inset:2% 5%;z-index:2;pointer-events:none;transform:rotate(-1.6deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 116' preserveAspectRatio='none'%3E%3Cpath d='M3 5 Q46 2 117 3 L115 111 Q57 114 4 113 Z' fill='none' stroke='%2326332b' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 7 L113 5 M116 9 L113 109 L7 111 M4 17 L6 105' fill='none' stroke='%2326332b' stroke-width='.75' opacity='.55'/%3E%3Cpath d='M4 23 l2 -10 M8 8 l9 -3 M11 7 l8 -3 M109 108 l-6 4 M115 99 l-4 9' fill='none' stroke='%2326332b' stroke-width='1.5' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wr-host .cartoon-tv #bayun-rig canvas{position:relative;z-index:1;display:block;width:90%;height:94%;margin:2% -0% 0 5%;object-fit:contain;clip-path:polygon(1% 1%,99% 0,100% 98%,0 100%)}
+.wr-host .cartoon-tv:is([data-phase=warmup],[data-phase=compose]) #bayun-rig{left:8%;top:23%;width:29%;height:48%;z-index:2}
+.wr-host .cartoon-tv[data-phase=briefing] #bayun-rig{left:36%;top:31%;width:28%;height:38%;z-index:1}
+.wr-host .cartoon-tv .c-workroom .c-main-desk,.wr-host .cartoon-tv .c-workroom .c-desk-paper,.wr-host .cartoon-tv .c-workroom .c-desk-stamp,.wr-host .cartoon-tv .c-briefing .c-main-desk,.wr-host .cartoon-tv .c-briefing .c-desk-paper,.wr-host .cartoon-tv .c-briefing .c-desk-stamp{display:none}
+.wr-host .cartoon-tv .c-briefing .c-incoming{width:9%;height:10%;left:30%;bottom:32%;z-index:3}.wr-host .cartoon-tv .c-briefing .c-incoming-b{left:60%;bottom:32%;transform:rotate(-7deg);animation-delay:.75s}
+.wr-host .cartoon-tv:is([data-phase=roundIntro],[data-phase=composeIntro],[data-phase=voteIntro]) #bayun-rig{width:17%;height:30%;left:1.5%;bottom:6%;z-index:2}
+.wr-host .cartoon-tv[data-phase=letter] #bayun-rig{left:6%;top:28%;width:27%;height:45%;z-index:1}
+.wr-host .cartoon-tv:is([data-phase=vote],[data-phase=duelReveal]) #bayun-rig{left:1%;top:18%;width:12%;height:20%;z-index:2}
+.wr-host .cartoon-tv:is([data-phase=reveal],[data-phase=complete]) #bayun-rig{left:1%;bottom:8%;height:36%;width:22%;z-index:2}
+/* Three discrete drawn writing beats, rather than a continuous wiggling effect. */
+.wr-host .cartoon-tv .c-written-lines{animation:c-ink-three 1.8s steps(1,end) infinite}
+.wr-host .cartoon-tv .c-quill{animation:c-quill-three 1.8s steps(1,end) infinite}
+@keyframes c-ink-three{0%,100%{stroke-dashoffset:53}33.333%{stroke-dashoffset:34}66.666%{stroke-dashoffset:0}}
+@keyframes c-quill-three{0%,100%{translate:-6px -3px;rotate:-4deg}33.333%{translate:2px 0;rotate:4deg}66.666%{translate:6px 5px;rotate:8deg}}
+.wr-host .cartoon-tv .c-staff-person:not(.charged):has(.c-writing-mark) .c-portrait{animation:c-write-portrait-three 1.8s steps(1,end) infinite}
+@keyframes c-write-portrait-three{0%,100%{rotate:0deg;translate:0 0}33.333%{rotate:-.5deg;translate:0 1px}66.666%{rotate:.5deg;translate:0 0}}
+/* Portrait statuses remain attached to server state, and the symbols are inked assets. */
