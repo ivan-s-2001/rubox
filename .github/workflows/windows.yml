@@ -32,6 +32,7 @@ jobs:
           node test/word-remix-report-browser.cjs
           node test/word-remix-rig-browser.cjs
           node test/word-remix-sound-browser.cjs
+          node test/word-remix-bonus-browser.cjs
           node test/rig-v4-poses.cjs
       - uses: actions/upload-artifact@v4
         if: always()
