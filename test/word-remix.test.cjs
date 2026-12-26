@@ -20,3 +20,8 @@ test("4–10 with real outer adapter, simulated bot play, unique winner, no stal
  }assert.equal(s.phase,"final");assert.equal(new Set(s.ranking).size,n);assert.equal(E.project(s).winner,s.ranking[0]);E.advance(s,players[0].token,s.phaseId,s.wordRemix.clock+1);assert.equal(s.phase,"lobby");
  }
 });
+test("all ready shortens only the countdown, preserving a soft transition; incomplete waits full time",()=>{
+ const {s,players}=setup(4);send(s,players[0],"start");const full=s.deadline;
+ for(let i=0;i<players.length;i++)for(let index=0;index<2;index++){send(s,players[i],"warmup",{index,text:"Вчера домовой громко спорил с печкой"},101);if(i<3||index===0)assert.equal(s.deadline,full);}
+ assert.equal(s.phase,"warmup");assert.equal(s.deadline,3101);E.tick(s,3100);assert.equal(s.phase,"warmup");E.tick(s,3101);assert.equal(s.phase,"compose");
+});

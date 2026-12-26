@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "soundFile": "/home/runner/work/rubox/rubox/output/synthetic/bayun-vote-five.ogg",
+    "duration": 2.32
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.01, "value": "X" },
+    { "start": 0.01, "end": 0.08, "value": "B" },
+    { "start": 0.08, "end": 0.21, "value": "C" },
+    { "start": 0.21, "end": 0.56, "value": "B" },
+    { "start": 0.56, "end": 0.98, "value": "F" },
+    { "start": 0.98, "end": 1.37, "value": "B" },
+    { "start": 1.37, "end": 1.45, "value": "A" },
+    { "start": 1.45, "end": 1.68, "value": "B" },
+    { "start": 1.68, "end": 1.89, "value": "C" },
+    { "start": 1.89, "end": 2.31, "value": "B" },
+    { "start": 2.31, "end": 2.32, "value": "X" }
+  ]
+}

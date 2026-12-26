@@ -1,8 +1,9 @@
+import {BayunRig} from "./bayun-rig.js";
 import {tv,phone,bind} from "./show.js";
 export function mount(root,isPhone,dispatch,exit){
- root.innerHTML=`<div class="wr-host"><div class="game-word-remix ${isPhone?"phone-shell":"tv-shell"}">${isPhone?"":`<div class="scene-back"></div><div class="scene-lights"></div><div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="bayun-rig" data-frame="0"><img class="bayun-full" src="/assets/word-remix/bayun.webp" alt=""><div class="bayun-bust" aria-hidden="true"></div></div>`}<div id="scene-content"></div></div><div id="wr-error" role="alert"></div><div id="wr-host-controls"></div></div>`;
+ root.innerHTML=`<div class="wr-host"><div class="game-word-remix ${isPhone?"phone-shell":"tv-shell"}">${isPhone?"":`<div class="scene-back"></div><div class="scene-lights"></div><div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="bayun-rig"><canvas id="bayun-canvas" aria-label="Кот Баюн"></canvas></div>`}<div id="scene-content"></div></div><div id="wr-error" role="alert"></div><div id="wr-host-controls"></div></div>`;
  const shell=root.querySelector(".game-word-remix"),stage=root.querySelector("#scene-content"),rig=root.querySelector("#bayun-rig"),error=root.querySelector("#wr-error"),controls=root.querySelector("#wr-host-controls");
- let view=null,signature="",local={warmTexts:{},drafts:{}},lastClock=Date.now(),speaking=false,voiceEpoch=0,errorTimer;
+ const actor=rig?new BayunRig(rig.querySelector("canvas")):null;let view=null,signature="",local={warmTexts:{},drafts:{}},lastClock=Date.now(),speaking=false,voiceEpoch=0,errorTimer;
  stage.addEventListener("click",e=>e.stopPropagation());
  controls.addEventListener("click",e=>{const b=e.target.closest("button");if(b){e.stopPropagation();exit(b.dataset.exit);}});
  function clock(){if(!view||view.deadline==null)return;const now=(view.serverNow??lastClock)+Date.now()-lastClock;for(const el of stage.querySelectorAll("[data-clock]"))el.textContent=Math.max(0,Math.ceil((view.deadline-now)/1000));const next=stage.querySelector("[data-action=next]");if(next)next.disabled=now<view.startedAt+3000;}
@@ -31,12 +32,12 @@ export function mount(root,isPhone,dispatch,exit){
  if(isPhone&&view.me?.host)controls.innerHTML=`<button class="wr-exit" data-exit="${view.phase==="complete"?"advance":"returnLobby"}">${view.phase==="complete"?"В меню":"Выход"}</button>`;else controls.innerHTML="";
  }
  if(!isPhone){const meter=stage.querySelector(".meter-text b");if(meter)meter.textContent=view.submitted??0;for(const figure of stage.querySelectorAll("[data-player]")){const ready=!!view.players.find(p=>p.id===figure.dataset.player)?.ready;if(ready&&!figure.classList.contains("charged")){figure.classList.add("charge-arrival");setTimeout(()=>figure.classList.remove("charge-arrival"),850);}figure.classList.toggle("charged",ready);}}clock();}
- function update(v){const next=view?.phaseId!==v.phaseId;view=v;lastClock=Date.now();if(next){local={warmTexts:{},drafts:{}};if(rig){voiceEpoch++;speaking=false;rig.classList.remove("speaking");rig.dataset.frame="0";}}
+ function update(v){const next=view?.phaseId!==v.phaseId;view=v;lastClock=Date.now();if(next){local={warmTexts:{},drafts:{}};actor?.setPhase(v.phase,v.phaseId);}
  if(v.phase==="compose"&&v.me){for(const t of v.me.tasks){const d=local.drafts[t.slot];if(!d||t.draft&&t.draft.seq>d.seq)local.drafts[t.slot]={items:[...(t.draft?.items??[])],seq:t.draft?.seq??-1};}const t=v.me.tasks[local.taskIndex??0];if(t?.done&&v.me.tasks.some(t=>!t.done)){local.taskIndex=v.me.tasks.findIndex(t=>!t.done);delete local.chosen;}}
  paint();}
  // Integration hook for verified, time-coded voice clips. Idle never imitates speaking.
- function playVoice(audio,cues=[]){if(!rig)return;const epoch=++voiceEpoch;speaking=true;rig.classList.add("speaking");const frame=()=>{if(epoch!==voiceEpoch)return;if(audio.ended||audio.paused){speaking=false;rig.classList.remove("speaking");rig.dataset.frame="0";return;}const t=audio.currentTime,c=cues.find(x=>t>=x.start&&t<x.end);rig.dataset.frame=String(c?.frame??0);requestAnimationFrame(frame);};if(audio.paused)audio.addEventListener("playing",frame,{once:true});else frame();audio.addEventListener("ended",()=>{if(epoch===voiceEpoch){speaking=false;rig.classList.remove("speaking");rig.dataset.frame="0";}},{once:true});}
+ function playVoice(audio,cues=[]){actor?.setVoice(audio,cues);}
  window.wordRemixPlayVoice=playVoice;
- const timer=setInterval(clock,100),blink=setInterval(()=>{if(rig&&!speaking){rig.dataset.frame="5";setTimeout(()=>{if(!speaking)rig.dataset.frame="0"},140);}},4500);
- return {update,destroy(){clearInterval(timer);clearInterval(blink);clearTimeout(errorTimer);voiceEpoch++;delete window.wordRemixPlayVoice;}};
+ const timer=setInterval(clock,100);
+ return {update,destroy(){clearInterval(timer);clearTimeout(errorTimer);actor?.destroy();delete window.wordRemixPlayVoice;}};
 }

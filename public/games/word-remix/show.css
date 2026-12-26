@@ -316,3 +316,13 @@
 .wr-host .tv-shell[data-phase=vote] #bayun-rig.speaking .bayun-full,.wr-host .tv-shell[data-phase=duelReveal] #bayun-rig.speaking .bayun-full,.wr-host .tv-shell[data-phase=briefing] #bayun-rig.speaking .bayun-full{display:none}
 .wr-host .tv-shell[data-phase=vote] #bayun-rig.speaking .bayun-bust,.wr-host .tv-shell[data-phase=duelReveal] #bayun-rig.speaking .bayun-bust,.wr-host .tv-shell[data-phase=briefing] #bayun-rig.speaking .bayun-bust{display:block}
 @media(max-height:760px) and (min-width:800px){.wr-host .duel-words .very-long p{font-size:clamp(16px,1.65vw,25px)}}
+/* Physical paper interior, not the transparent edge / rolled ornament, is the text-safe area. */
+.wr-host .duel-words .very-long p{font-size:clamp(16px,1.5vw,27px);line-height:1.04}
+.wr-host .duel-words .very-long .stamp-score{font-size:clamp(13px,1.1vw,20px)}
+.wr-host .duel-words .very-long .stamp-score strong{font-size:1.3em}
+.wr-host .duel-caption{left:25%;right:25%;font-size:clamp(13px,1.25vw,21px)}
+@media(max-height:760px) and (min-width:800px){.wr-host .duel-words .very-long p{font-size:clamp(15px,1.45vw,22px)}}
+.wr-host #bayun-canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.wr-host .tv-shell[data-phase=warmup] #bayun-rig,.wr-host .tv-shell[data-phase=compose] #bayun-rig,.wr-host .tv-shell[data-phase=reveal] #bayun-rig{top:0;bottom:auto;left:0;width:24%;height:32%;transform:none;opacity:1}
+.wr-host .tv-shell[data-phase=briefing] #bayun-rig{width:26%;height:34%;top:0;bottom:auto;left:0}
+.wr-host .tv-shell[data-phase=vote] #bayun-rig,.wr-host .tv-shell[data-phase=duelReveal] #bayun-rig{width:24%;height:29%;top:0;bottom:auto;left:0}

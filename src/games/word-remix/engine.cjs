@@ -122,18 +122,18 @@ function act(old,id,action,payload,now){
  if(s.phase==="duelReveal"&&action==="next"&&id===s.players[0].id){if(now<s.startedAt+3000)bad("Дождись раскрытия");advance(s,now);return s;}
  if(s.phase==="briefing"&&action==="start"&&id===s.players[0].id){advance(s,now);return s;}
  if(s.phase==="warmup"&&action==="warmup"&&Number.isInteger(payload.index)&&payload.index>=0&&payload.index<=1&&!s.warmups.some(x=>x.id===id&&x.index===payload.index)){
-  const words=validateWarmup(payload.text);s.warmups.push({id,index:payload.index,words});return s;
+  const words=validateWarmup(payload.text);s.warmups.push({id,index:payload.index,words});if(s.warmups.length===s.players.length*2)s.deadline=Math.min(s.deadline,now+3000);return s;
  }
  if(s.phase==="compose"&&["draft","compose"].includes(action)&&!s.answers.some(x=>x.id===id&&x.slot===payload.slot)){
   const {items,seq,slot}=payload,existing=s.drafts.find(x=>x.id===id&&x.slot===slot);
   if(!Number.isInteger(seq)||seq<0||seq>10000||existing&&seq<=existing.seq)bad("Черновик уже обновлён");
   const b=build(s,id,slot,items,{draft:action==="draft"});
   s.drafts=s.drafts.filter(x=>x.id!==id||x.slot!==slot);s.drafts.push({id,slot,items:[...items],seq});
-  if(action==="compose")s.answers.push({id,slot,items:[...items],...b,automatic:false});return s;
+  if(action==="compose"){s.answers.push({id,slot,items:[...items],...b,automatic:false});if(s.answers.length===s.players.length*2)s.deadline=Math.min(s.deadline,now+3000);}return s;
  }
  if(s.phase==="vote"&&action==="vote"&&!current(s).pair.includes(id)&&!s.votes.some(x=>x.id===id)){
   const {key}=payload;if(key!==null&&!current(s).entries.some(a=>a.key===key))bad("Ответ не в этой дуэли");
-  s.votes.push({id,key});return s;
+  s.votes.push({id,key});if(s.votes.length===s.players.length-2)s.deadline=Math.min(s.deadline,Math.max(s.startedAt+5000,now+1000));return s;
  }
  bad("Действие недоступно");
 }
