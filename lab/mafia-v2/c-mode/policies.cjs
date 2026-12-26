@@ -13,16 +13,20 @@ function choose(v,policy="react",salt=""){
   return rank(b)-rank(a)||a.id-b.id;
  }).map(d=>d.id);
  let district,amount,secondary=null,secondaryAmount=0;
+ // Same intended team spend in deterministic policies, regardless of team size.
+ const share=desired=>Math.min(3,Math.floor(desired/n)+((((me.seat-(v.round-1)%n+n)%n)<desired%n)?1:0));
  if(policy==="hold"){district=v.crisis;amount=0}
  else if(policy==="random"){district=pick(k+":zone",map.map(d=>d.id));amount=hash(k+":amount")%4;}
- else if(policy==="focus"){district=v.crisis;amount=3}
- else if(policy==="spread"){district=map[(me.seat+v.round-1)%map.length].id;amount=2+(late?1:0)}
- else if(policy==="risk"){district=late||behind?ranked[me.seat%ranked.length]:ranked[(me.seat+1)%ranked.length];amount=late||behind?3:1}
- else {district=ranked[me.seat%ranked.length];amount=behind||late?3:2}
+ else if(policy==="focus"){district=v.crisis;amount=share(6)}
+ else if(policy==="spread"){district=map[(me.seat+v.round-1)%map.length].id;amount=share(late?6:4)}
+ else if(policy==="risk"){district=late||behind?ranked[me.seat%ranked.length]:ranked[(me.seat+1)%ranked.length];amount=share(late||behind?6:2)}
+ else {district=ranked[me.seat%ranked.length];amount=share(behind||late?6:4)}
  if(available===0)amount=0;
  // Rotate split opportunity to match the other side's number of independent orders.
  if(me.action.extraSlot&&amount>=2&&!["focus","hold"].includes(policy)){
-   const remaining=ranked.filter(x=>x!==district);secondary=remaining[(me.seat+n-1)%remaining.length];secondaryAmount=1;
+   const remaining=ranked.filter(x=>x!==district),candidate=remaining[(me.seat+n-1)%remaining.length];
+   // Split only to sustain an already favorable primary and seed a plausible second district, not blindly.
+   if(map[district].control*sign>=1&&map[candidate].control*sign>=0){secondary=candidate;secondaryAmount=1;}
  }
  let skill=null;if(amount>0&&own.specialLeft&&policy!=="hold"){
   const viable=me.skills.filter(x=>x.available).map(x=>x.id);
