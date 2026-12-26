@@ -188,10 +188,127 @@
       "frames": 48,
       "closed": 9,
       "reason": null
+    },
+    {
+      "id": "bayun-office-lobby",
+      "seconds": 7.7,
+      "sha256": "46ebf61fb38398920119c2c79e3188127933b5c6e73c16168fb62edd73dd8d43",
+      "method": "rhubarb-phonetic",
+      "frames": 43,
+      "closed": 12,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-story-intro",
+      "seconds": 8.6,
+      "sha256": "57ba93f2028557a4810180617c6ae6336d50eb749a5cf1550c82cc610259d450",
+      "method": "rhubarb-phonetic",
+      "frames": 48,
+      "closed": 15,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-intro",
+      "seconds": 8.1,
+      "sha256": "48f33d122d658f1ae8cbea0f92ab24d09bffb4564427d57f0832ac340ac012a1",
+      "method": "rhubarb-phonetic",
+      "frames": 57,
+      "closed": 11,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-compose",
+      "seconds": 9.2,
+      "sha256": "29ebb51f90a8618a67052912f99d6f77b736445d92c33b73a67144cf1fbba3a6",
+      "method": "rhubarb-phonetic",
+      "frames": 51,
+      "closed": 9,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-compose-five",
+      "seconds": 2.8,
+      "sha256": "6802dc43a89a869900a48738d90587c749befd9f70478abb26bd2c94723a6ce6",
+      "method": "rhubarb-phonetic",
+      "frames": 15,
+      "closed": 4,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-duel",
+      "seconds": 3.2,
+      "sha256": "bc5284b0622931684e1794525f2ffbe4f4bc97b2859d0a5c8f17e1baf08116cd",
+      "method": "rhubarb-phonetic",
+      "frames": 19,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-vote",
+      "seconds": 4.0,
+      "sha256": "334bb70da5e53fba8eabf1955dd13692f9a3884a5877fd98b8bbf1bd7347aabf",
+      "method": "rhubarb-phonetic",
+      "frames": 25,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-duel-reveal",
+      "seconds": 3.451,
+      "sha256": "ac3566bd2771d5daaef104bdb5b9c6d1b776291fb0349b7800435ac65f13e1b6",
+      "method": "rhubarb-phonetic",
+      "frames": 20,
+      "closed": 3,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-round-next",
+      "seconds": 9.1,
+      "sha256": "b0129d2ba19d9f9202ffd7af71b4ced86253aef20ee49f881833f802f8259cd5",
+      "method": "rhubarb-phonetic",
+      "frames": 58,
+      "closed": 16,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-round-final",
+      "seconds": 6.3,
+      "sha256": "4adc36aa5ef4e5512ede437deed1962f8193910e188bce9b22dbbce3bf901d12",
+      "method": "rhubarb-phonetic",
+      "frames": 40,
+      "closed": 10,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-report-compose",
+      "seconds": 7.3,
+      "sha256": "2357912878b9a6d67baaee8f380b1855ac44f0a70166b22bfaf1c1084651481f",
+      "method": "rhubarb-phonetic",
+      "frames": 38,
+      "closed": 10,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-final",
+      "seconds": 7.9,
+      "sha256": "b569cc9bc749c5cfaeebb33422405f21e04615803ebd1de044bb9e732f0a6625",
+      "method": "rhubarb-phonetic",
+      "frames": 48,
+      "closed": 9,
+      "reason": null
+    },
+    {
+      "id": "bayun-office-tie",
+      "seconds": 7.0,
+      "sha256": "9b62f6075dc57151765565ae265d05b1fe4e1401db81adb5e67fd6590bf395a7",
+      "method": "rhubarb-phonetic",
+      "frames": 46,
+      "closed": 10,
+      "reason": null
     }
   ],
   "reference_sha256": "c00e78d263d2f7753cb39039e6fa695659413847195dec7754b72d129a23d964",
-  "manifest_sha256": "d861a8f80c18517b0e56e75dcb2a04f7991b7f7c7d4471feba5f085e1d59b4a9",
-  "rhubarb_clips": 21,
+  "manifest_sha256": "49017492c9584ca25fd33e2696d0bbaf84ec5908cf0ff3a5d648fc12f1a5aae3",
+  "rhubarb_clips": 34,
   "fallback_clips": 0
 }

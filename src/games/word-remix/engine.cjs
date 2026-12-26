@@ -1,6 +1,6 @@
 "use strict";
 const {WARMUPS,PROMPTS,BASIC,STOCK,FALLBACK}=require("./content.cjs");
-const DURATION={briefing:15,roundIntro:9,warmup:45,composeIntro:13,compose:65,voteIntro:9,letter:1.8,vote:9,duelReveal:12,reveal:7};
+const DURATION={briefing:15,roundIntro:11,warmup:55,composeIntro:13,compose:80,voteIntro:9,letter:3,vote:15,duelReveal:18,reveal:7};
 const AVATARS=["fox","leshy","witch","bear","domovoy","raven","vasilisa","frog","mermaid","hare"];
 const PUNCT=[".",",","?","!","…",":",";","—"],ROUNDS=3,MAX_WORDS=16;
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -82,8 +82,10 @@ function beginVote(s,at){
 function report(s){return s.round===2;}
 function canVote(s,id){const b=current(s);return report(s)?b.entries.some(a=>a.id!==id):!b.pair.includes(id);}
 function eligible(s){return s.players.filter(p=>canVote(s,p.id)).length;}
-function openDuel(s,at){phase(s,"letter",at);}
-function openBallot(s,at){if(!current(s).entries.length||!eligible(s))finishDuel(s,at);else{phase(s,"vote",at);if(report(s))s.deadline=at+30000;}}
+const VOICE=(()=>{try{return require('../../../public/assets/voice/manifest.json')}catch{return {}}})();
+function openDuel(s,at){phase(s,"letter",at);const prompt=current(s).prompt,event=VOICE.promptLookup?.[(prompt.sender||"")+"\n"+prompt.text],part=event&&VOICE.cues?.['word-remix']?.[event]?.[0];if(part&&Number.isFinite(part.seconds))s.deadline=at+Math.ceil((Math.max(3,part.seconds+1.6))*1000);}
+
+function openBallot(s,at){if(!current(s).entries.length||!eligible(s))finishDuel(s,at);else{phase(s,"vote",at);if(report(s))s.deadline=at+36000;}}
 function current(s){return s.ballots[s.duel]}
 function distribute(pool,total,entries,count){
  if(!total)return new Map(entries.map(a=>[a.key,0]));
@@ -106,7 +108,7 @@ function finishDuel(s,at){
  }
  const missed=ballot.pair.filter(id=>!ballot.entries.some(e=>e.id===id)).map(id=>({id,name:s.players.find(p=>p.id===id).name}));
  s.duelResults.push({slot:ballot.slot,prompt:clone(ballot.prompt),answers:results,bonuses:awarded,missed,cast,pool,isReport});
- phase(s,"duelReveal",at);if(isReport)s.deadline=at+18000;
+ phase(s,"duelReveal",at);if(isReport)s.deadline=at+24000;
 }
 function ranking(s){return [...s.players].sort((a,b)=>b.score-a.score||b.received-a.received||b.wins-a.wins||s.priority.indexOf(a.id)-s.priority.indexOf(b.id));}
 function advance(s,at){
@@ -147,7 +149,7 @@ function act(old,id,action,payload,now){
  }
  if(s.phase==="vote"&&action==="vote"&&canVote(s,id)&&!s.votes.some(x=>x.id===id)){
   const {key}=payload;if(key!==null&&!current(s).entries.some(a=>a.key===key&&a.id!==id))bad("Ответ не в этой дуэли");
-  s.votes.push({id,key});if(!report(s)&&s.votes.length===eligible(s))s.deadline=Math.min(s.deadline,Math.max(s.startedAt+5000,now+1000));return s;
+  s.votes.push({id,key});if(!report(s)&&s.votes.length===eligible(s))s.deadline=Math.min(s.deadline,Math.max(s.startedAt+6000,now+1000));return s;
  }
  bad("Действие недоступно");
 }
@@ -159,7 +161,7 @@ function view(s,id=null){
  tasks:s.phase==="compose"?mine(s,id).map(e=>{const draft=s.drafts.find(d=>d.id===id&&d.slot===e.slot),answer=s.answers.find(a=>a.id===id&&a.slot===e.slot);return {slot:e.slot,prompt:clone(e.prompt),done:!!answer,tokens:s.hands.find(h=>h.id===id&&h.slot===e.slot).tokens.map(({id,text,kind})=>({id,text,kind})),draft:draft?{items:[...draft.items],seq:draft.seq}:null};}):[],
  punct:s.phase==="compose"?[...PUNCT]:[],canVote:s.phase==="vote"&&canVote(s,id),ownKey:s.phase==="vote"?current(s).entries.find(a=>a.id===id)?.key??null:null,vote:s.phase==="vote"&&vote?{key:vote.key}:null,done:s.phase==="warmup"?s.warmups.filter(x=>x.id===id).length===2:s.phase==="compose"?s.answers.filter(x=>x.id===id).length===2:s.phase==="vote"?!canVote(s,id)||!!vote:false};
  }
- if(s.phase==="complete"){v.ranking=ranking(s).map(({id,name,score,received,bonus,wins})=>({id,name,score,received,bonus,wins}));v.history=clone(s.journal);}
+ if(s.phase==="complete"){v.ranking=ranking(s).map(({id,name,score,received,bonus,wins,avatar})=>({id,name,score,received,bonus,wins,avatar}));v.history=clone(s.journal);}
  return v;
 }
 function botAction(s,id,now){

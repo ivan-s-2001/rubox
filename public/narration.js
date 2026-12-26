@@ -7,10 +7,11 @@ export function cueFor(s,previous){
  if(game==="word-remix"){
  const w=s.wordRemix;if(!w)return null;
  if(s.phase==="briefing")event="story-intro";
- else if(s.phase==="roundIntro")event=w.round===3?"round-final":w.round===2?"round-next":"warmup";
+ else if(s.phase==="roundIntro")event=w.round===3?"round-final":w.round===2?"round-next":"intro";
  else if(s.phase==="composeIntro")event=w.isReport?"report-compose":"compose";
- else if(s.phase==="voteIntro")event=w.isReport?"report-duel":"vote";
- else if(s.phase==="vote"&&w.duel>1&&w.duel%3===1)event="duel";
+ else if(s.phase==="voteIntro")event="vote";
+ else if(s.phase==="letter")return {game,event:"prompt",prompt:w.prompt};
+ else if(s.phase==="vote"&&!w.isReport&&w.duel>1&&w.duel%3===1)event="duel";
  else if(s.phase==="duelReveal")event=w.duelResult?.answers?.some(a=>a.won)?"decision":w.duelResult?.cast?"duel-tie":"no-votes";
  else if(s.phase==="reveal")event="reveal";
  else if(s.phase==="final")event="title-final";
@@ -48,7 +49,7 @@ export class Narration{
   const previous=this.previous;this.previous=s;this.phase=s.phaseId;this.warned=null;
   this.cancel();const next=cueFor(s,previous);
   if(next){
-    const same=this.last&&this.last.game===next.game&&this.last.event===next.event;
+    const same=!(next.game==="word-remix"&&next.event==="prompt")&&this.last&&this.last.game===next.game&&this.last.event===next.event;
     if(!same)this.play(next);
     this.last=next;
   }else this.last=null;
@@ -61,8 +62,9 @@ export class Narration{
   // Do not speak over previous prompt. A missed warning is better than disrupting a phase.
   if(!this.playing)this.play({game:s.game.id,event:s.phase==="vote"?"vote-five":s.game?.id==="word-remix"?s.phase+"-five":"answer-five"});
  }
- play({game,event}){
+ play({game,event,prompt}){
   if(!this.enabled||!this.manifest)return;
+  if(game==="word-remix"&&event==="prompt"){event=this.manifest.promptLookup?.[(prompt?.sender||"")+"\n"+prompt?.text];if(!event)return;}
   const cue=this.manifest.cues?.[game]?.[event];
   if(!Array.isArray(cue)||!cue.length)return;
   const files=cue.filter(p=>typeof p.file==="string"&&/^[a-z0-9][a-z0-9-]*\.ogg$/i.test(p.file)).sort((a,b)=>(a.part||0)-(b.part||0));

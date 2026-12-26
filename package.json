@@ -3,5 +3,5 @@
   "scripts":{"start":"node src/server.cjs","desktop":"electron .","test":"node --test test/*.test.cjs","dist:win":"electron-builder --win portable --x64"},
   "dependencies":{"qrcode":"^1.5.4"},
   "devDependencies":{"electron":"^39.0.0","electron-builder":"^26.0.12"},
-  "build":{"appId":"ru.rubox.party","productName":"RuBox","artifactName":"RuBox-${version}.${ext}","files":["src/**/*","public/**/*","electron.cjs","package.json"],"win":{"target":"portable","signAndEditExecutable":false},"directories":{"output":"dist"}}
+  "build":{"appId":"ru.rubox.party","productName":"RuBox","artifactName":"RuBox-${version}.${ext}","files":["src/**/*","public/**/*","!public/assets/voice/references/**","!public/assets/voice/lip-sync/raw/**","electron.cjs","package.json"],"win":{"target":"portable","signAndEditExecutable":false},"directories":{"output":"dist"}}
 }

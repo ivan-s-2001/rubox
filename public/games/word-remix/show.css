@@ -386,3 +386,41 @@
 .wr-host .tv-shell[data-phase=roundIntro] #bayun-hands-front{display:block;left:29%;top:30%;width:36%;height:50%}
 .wr-host .tv-shell[data-phase=roundIntro] .sample-words{top:42%;left:17%;right:17%}
 .wr-host .tv-shell[data-phase=roundIntro] .sample-word{z-index:5}
+
+/* Keep the illustrated world physically coherent at all screen ratios. */
+.wr-host .book-world.initiation>p{top:21%;left:18%;right:18%;font-size:clamp(18px,1.8vw,31px)}
+.wr-host .desk-main{bottom:11%;width:43%;left:28.5%;height:25%;object-fit:fill}
+.wr-host .inbox-main{bottom:32%;left:50%;width:16%;height:15%}
+.wr-host .letter-stack-main{bottom:32%;left:36%;width:12%;height:19%}
+.wr-host .incoming-a,.wr-host .incoming-b,.wr-host .incoming-c{bottom:35%;left:53%}
+.wr-host .desk-tutorial{bottom:10%;width:44%;left:28%;height:24%;object-fit:fill}
+.wr-host .tutorial-book,.wr-host .tutorial-pen{bottom:31%}
+.wr-host .host-branch{display:none;position:absolute;pointer-events:none;left:-1%;top:19%;width:25%;height:auto;z-index:1;filter:drop-shadow(0 5px 5px #0007)}
+.wr-host .tv-shell:is([data-phase=vote],[data-phase=duelReveal],[data-phase=composeIntro],[data-phase=voteIntro],[data-phase=letter],[data-phase=warmup],[data-phase=compose],[data-phase=reveal]) .host-branch{display:block}
+.wr-host .tv-shell:is([data-phase=warmup],[data-phase=compose],[data-phase=reveal]) .host-branch{top:23%}
+.wr-host .tv-shell:is([data-phase=warmup],[data-phase=compose],[data-phase=reveal],[data-phase=composeIntro],[data-phase=voteIntro],[data-phase=letter]) #bayun-rig{z-index:2}
+.wr-host .report-world .world-kicker{top:1%;z-index:5;font-size:clamp(15px,1.35vw,23px)}
+.wr-host .report-world .world-question{top:6.5%;font-size:clamp(21px,2.7vw,44px)}
+.wr-host .report-pages{top:27%;bottom:12%}
+.wr-host .report-card p{max-width:92%;margin-inline:auto}
+.wr-host .report-card.very-long p{max-width:86%;font-size:clamp(13px,1.3vw,23px)}
+.wr-host .duel-words .very-long p{max-width:94%;margin-inline:auto}
+
+.wr-host .personal-reaction{display:flex;align-items:center;gap:12px;padding:4px 10px 12px;min-height:110px}.wr-host .personal-reaction img{width:88px;height:110px;object-fit:contain;animation:prop-appear .6s both}.wr-host .personal-reaction b{font-size:30px;color:#ffd47d}.wr-host .personal-reaction p{margin:4px 0}.wr-host .ranking-actor{height:clamp(22px,3.8vh,38px);width:clamp(17px,3vw,32px);object-fit:contain;flex-shrink:0}.wr-host .final-list .ranking>div{display:flex;gap:6px;align-items:center}.wr-host .final-list .ranking>div b{margin-left:auto}
+
+.wr-host .inbox-main,.wr-host .letter-stack-main{bottom:29%}.wr-host .incoming-a,.wr-host .incoming-b,.wr-host .incoming-c{bottom:32%}
+.wr-host .report-card.very-long p{max-width:90%;font-size:clamp(15px,1.56vw,26px)}
+.wr-host .final-list{top:22%;bottom:9%;max-height:none;overflow:hidden;padding:0 6px;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.wr-host .final-list h2{margin:0 0 3px}.wr-host .final-list .ranking{grid-auto-rows:minmax(0,1fr);gap:0;min-height:0;font-size:clamp(12px,1.2vw,20px)}
+.wr-host .final-list .ranking>div{padding:1px 0;min-height:0;overflow:hidden}.wr-host .final-list .ranking-actor{height:100%;max-height:34px;width:28px;display:block}
+.wr-host .tv-shell[data-phase=complete] .host-branch{display:block;top:56%;width:26%}
+/* Desk source 1224×600: the usable tabletop lies at y≈186/600=.31.
+   Contact plane = bottom of desk box + 69% of its height. Bottom-aligned
+   props therefore land at precisely the tabletop plane at every TV aspect. */
+.wr-host .book-world.initiation{--desk-bottom:11%;--desk-height:25%;--desk-contact:calc(var(--desk-bottom) + var(--desk-height) * .69)}
+.wr-host .desk-main{bottom:var(--desk-bottom);height:var(--desk-height)}
+.wr-host .inbox-main,.wr-host .letter-stack-main{bottom:var(--desk-contact);object-position:center bottom;transform-origin:center bottom}
+.wr-host .incoming-a,.wr-host .incoming-b,.wr-host .incoming-c{bottom:calc(var(--desk-contact) + 3%);object-position:center bottom;transform-origin:center bottom}
+.wr-host .tutorial-world{--desk-bottom:10%;--desk-height:24%;--desk-contact:calc(var(--desk-bottom) + var(--desk-height) * .69)}
+.wr-host .desk-tutorial{bottom:var(--desk-bottom);height:var(--desk-height)}
+.wr-host .tutorial-book,.wr-host .tutorial-pen{bottom:var(--desk-contact);object-position:center bottom;transform-origin:center bottom}

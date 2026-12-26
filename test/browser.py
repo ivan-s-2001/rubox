@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as d:
    tv.on('pageerror',lambda e: errors.append(str(e)))
    tv.goto(base);tv.get_by_text('Выбери игру').wait_for()
    tv.wait_for_timeout(650)
-   assert tv.locator('.poster-art').count()==3
+   assert tv.locator('.poster-art').count()==4
    assert tv.evaluate('Array.from(document.querySelectorAll(".poster-art")).every(i=>i.complete&&i.naturalWidth>0)')
    assert tv.evaluate('document.documentElement.scrollHeight<=window.innerHeight+2')
    tv.screenshot(path=str(OUT/'tv-lobby.png'))

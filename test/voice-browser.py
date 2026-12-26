@@ -5,7 +5,9 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 voice=ROOT/'public/assets/voice'
 manifest=json.loads((voice/'manifest.json').read_text())
-assert len(manifest['clips'])==36
+assert len([c for c in manifest['clips'] if c['game']!='word-remix'])==36
+assert len([c for c in manifest['clips'] if c['game']=='word-remix'])>=34
+assert all(c['id'] in manifest['mouthCues'] for c in manifest['clips'] if c['game']=='word-remix')
 for item in manifest['clips']+manifest['references']:
  assert hashlib.sha256((voice/item['file']).read_bytes()).hexdigest()==item['sha256']
 assert hashlib.sha256((voice/manifest['model_license_file']).read_bytes()).hexdigest()==manifest['license_sha256']
@@ -69,6 +71,6 @@ with tempfile.TemporaryDirectory() as d:
    tv.locator('.sound-toggle').click();tv.wait_for_timeout(300)
    assert count('wave-prompt.ogg','pause-call')>=1
    assert req()['phase']=='answer'
-   print('VOICES: 36 Ogg + 4 reference hashes + license verified; actual HTMLMediaElement playing events for intro/prompt/vote/reveal, multipart duo ordered, polling no duplicates, old cue paused, manual off leaves game active.',flush=True)
+   print('VOICES: all Ogg and reference hashes + license verified; actual HTMLMediaElement playing events for intro/prompt/vote/reveal, multipart duo ordered, polling no duplicates, old cue paused, manual off leaves game active.',flush=True)
    br.close()
  finally:proc.terminate();proc.wait()

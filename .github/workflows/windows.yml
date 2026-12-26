@@ -8,7 +8,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,11 +24,22 @@ jobs:
       - run: python test/browser.py
       - run: python test/layout.py
       - run: python test/voice-browser.py
+      - run: npm install --no-save --package-lock=false playwright
+      - run: |
+          export CHROMIUM_PATH=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          node test/word-remix-browser.cjs
+          node test/word-remix-long-browser.cjs
+          node test/word-remix-report-browser.cjs
+          node test/word-remix-rig-browser.cjs
+          node test/word-remix-sound-browser.cjs
+          node test/rig-v4-poses.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: RuBox-browser-screens
-          path: test-artifacts/
+          path: |
+            test-artifacts/
+            screens-word-remix/
   windows:
     needs: browser
     runs-on: windows-latest
