@@ -90,8 +90,9 @@ function resolveRound(s,at){
  function used(x,extra){const t=s.teams[x.team];t.specialLeft--;t.used.push(x.skill);effects.push({team:x.team,id:x.id,skill:x.skill,...extra});}
  for(const t of TEAMS){const x=chosen[t];if(x?.skill==="courier"&&x.primaryAllocated>=2){const next=(x.district+(s.asymmetric&&t==="syndicate"?s.map.length-1:1))%s.map.length;amounts[x.district][t]--;amounts[next][t]++;amounts[next].players[t].add(x.id);x.redirect=next;used(x,{from:x.district,to:next});}}
  const shieldByDistrict={},boostByDistrict={};
- for(const t of TEAMS){const x=chosen[t];if(x?.skill==="shield"){const a=amounts[x.district];const net=a.city-a.syndicate;if(s.asymmetric&&t==="syndicate"){if(Math.abs(net)===2&&Math.sign(net)===teamSign(t)){boostByDistrict[x.district]=t;used(x,{district:x.district,boost:true});}}
- else if(Math.abs(net)>=(x.district===s.crisis&&CRISES[x.district].id==="signal"?4:3)&&Math.sign(net)!==teamSign(t)){shieldByDistrict[x.district]=t;used(x,{district:x.district});}}}
+ for(const t of TEAMS){const x=chosen[t];if(x?.skill==="shield"){const a=amounts[x.district];const net=a.city-a.syndicate;const crisis=x.district===s.crisis?CRISES[x.district].id:null,old=s.map[x.district].control,base=influence(old,a.city,a.syndicate,null,s.variant,crisis);
+ if(s.asymmetric&&t==="syndicate"){if(influence(old,a.city,a.syndicate,null,s.variant,crisis,t)!==base){boostByDistrict[x.district]=t;used(x,{district:x.district,boost:true});}}
+ else if(influence(old,a.city,a.syndicate,t,s.variant,crisis)!==base){shieldByDistrict[x.district]=t;used(x,{district:x.district});}}}
  const transitions=[];
  for(const d of s.map){const a=amounts[d.id],old=d.control,crisis=d.id===s.crisis?CRISES[d.id]:null,next=influence(old,a.city,a.syndicate,shieldByDistrict[d.id]??null,s.variant,crisis?.id??null,boostByDistrict[d.id]??null),g=award(old,next,crisis,s.variant);
   transitions.push({id:d.id,old,next,points:g,city:a.city,syndicate:a.syndicate,shield:shieldByDistrict[d.id]??null,boost:boostByDistrict[d.id]??null,crisis:crisis?.id??null});d.control=next;
