@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),C=require("./engine.cjs"),P=require("./policies.cjs");
 const players=n=>Array.from({length:n},(_,i)=>({id:"p"+i,name:"Игрок "+i,bot:true}));
 const next=s=>C.tick(s,s.deadline);
-const start=(n,seed=1,config={})=>next(C.init(players(n),seed,1000,config));
+const start=(n,seed=1,config={})=>next(C.init(players(n),seed,1000,{specialBudget:2,skillMode:"composite",...config}));
 const send=(s,p,district,amount,skill=null,secondary=null,secondaryAmount=0)=>C.act(s,p.id,"plan",{phaseId:s.phaseId,district,amount,skill,secondary,secondaryAmount},s.startedAt+1);
 test("4–10: balanced teams, equal shared budgets, skill suite and total order slots",()=>{
  for(let n=4;n<=10;n++)for(let seed=0;seed<8;seed++){
@@ -52,7 +52,7 @@ test("symmetric input permutation produces identical resolution, mirrored factio
 });
 test("role counters, crisis threshold, control decay, capture scoring",()=>{
  assert.equal(C.influence(0,0,3,null,"sticky"),-2);
- assert.equal(C.influence(0,0,3,"city","sticky"),-1);
+ assert.equal(C.influence(0,0,3,"city","sticky"),-1);assert.equal(C.influence(0,0,1,"city","sticky"),0);assert.equal(C.influence(0,2,2,"city","sticky"),1);assert.equal(C.influence(0,2,2,"both","sticky"),0);
  assert.equal(C.influence(0,0,3,null,"sticky","signal"),-1);
  assert.equal(C.influence(0,0,4,null,"sticky","signal"),-2);
  assert.equal(C.influence(0,0,2,null,"sticky",null,"syndicate"),-2);
@@ -73,14 +73,46 @@ test("timeouts preserve reserve, all-pass tie has exactly one winner, final-only
  const t=C.act(s,s.players[0].id,"replay",{phaseId:s.phaseId,index:0},s.clock+1);assert.equal(C.view(t).replayIndex,0);assert.equal(t.winner.team,s.winner.team);
  assert.throws(()=>C.act(s,s.players[1].id,"replay",{phaseId:s.phaseId,index:0},s.clock+1));
 });
+test("optional five-skill budget: one successful skill per faction per round, no skill repeated or token minting",()=>{
+ for(let n=4;n<=10;n++){
+  let s=C.init(players(n),77,1000,{variant:"supply",specialBudget:5}),steps=0;
+  while(s.phase!=="complete"&&steps++<25){
+   if(s.phase==="plan")for(const p of s.players){const a=P.choose(C.view(s,p.id),"counter");if(a)s=C.act(s,p.id,a.action,a.payload,s.startedAt+1)}
+   s=next(s);
+  }
+  assert.equal(s.phase,"complete");assert.equal(C.view(s).rules.specialBudget,5);
+  for(const team of ["city","syndicate"]){
+   const effects=s.journal.flatMap(r=>r.effects.filter(e=>e.team===team));
+   assert.ok(effects.length<=5);assert.equal(new Set(effects.map(e=>e.skill)).size,effects.length);
+   for(const r of s.journal){assert.ok(r.effects.filter(e=>e.team===team).length<=1);assert.ok(r.refunds[team]<=r.spent[team]);}
+  }
+ }
+});
+test("recommended defaults shared+5: every persona has one personal skill, shared options equal without overload",()=>{
+ for(let n=4;n<=10;n++){
+  let s=next(C.init(players(n),87,1000));assert.equal(s.specialBudget,5);assert.equal(s.skillMode,"shared");
+  for(const team of ["city","syndicate"]){
+   const ps=s.players.filter(p=>p.team===team);
+   assert.ok(ps.every(p=>p.skills.length===1));
+   assert.deepEqual([...ps.flatMap(x=>x.skills),...s.teams[team].shared].sort(),C.SKILLS.map(x=>x.id).sort());
+   const visible=ps.map(p=>C.view(s,p.id).me.skills);assert.ok(visible.every(x=>x.length<=2));assert.equal(new Set(visible.map(x=>x.length)).size,1);
+   const p=ps[0],choices=visible[0],shared=choices.find(x=>x.source==="shared");
+   if(shared){
+    const impossible=s.teams[team].shared.find(x=>x!==shared.id);
+    if(impossible)assert.throws(()=>send(s,p,0,2,impossible));
+    assert.ok(visible.every(x=>x.some(k=>k.id===shared.id)));
+   }
+  }
+ }
+});
 test("504 strategy matches across every size and variant stay bounded; team chips, control, winner invariants",()=>{
  const policies=["random","focus","spread","react","risk","timeout","hold"];
  for(const variant of Object.keys(C.VARIANTS))for(let n=4;n<=10;n++)for(let seed=0;seed<12;seed++)for(const equalSlots of [true,false]){
-  let s=C.init(players(n),seed+321,1000,{variant,equalSlots,asymmetric:seed%2===0}),steps=0;
+  let s=C.init(players(n),seed+321,1000,{variant,equalSlots,asymmetric:seed%2===0,specialBudget:seed%2?2:5,skillMode:seed%2?"composite":"shared"}),steps=0;
   while(s.phase!=="complete"&&steps++<25){
    if(s.phase==="plan")for(const p of s.players){const policy=policies[(seed+(p.team==="city"?0:2))%policies.length],action=P.choose(C.view(s,p.id),policy,":"+seed);if(action)s=C.act(s,p.id,action.action,action.payload,s.startedAt+1);}
    s=next(s);
-   for(const t of ["city","syndicate"])assert.ok(s.teams[t].reserve>=0&&s.teams[t].reserve<=22&&s.teams[t].specialLeft>=0&&s.teams[t].specialLeft<=2);
+   for(const t of ["city","syndicate"])assert.ok(s.teams[t].reserve>=0&&s.teams[t].reserve<=22&&s.teams[t].specialLeft>=0&&s.teams[t].specialLeft<=s.specialBudget);
    assert.ok(s.map.every(d=>Number.isInteger(d.control)&&Math.abs(d.control)<=2));
   }
   assert.equal(s.phase,"complete");assert.ok(["city","syndicate"].includes(s.winner.team));assert.ok(s.journal.length<=6);
