@@ -240,3 +240,7 @@
 .wr-host .cartoon-tv .c-briefing-note{top:22%;z-index:4}
 .wr-host .cartoon-tv[data-phase=briefing] #bayun-rig{top:28%;height:40%}
 .wr-host .cartoon-tv .c-briefing .c-staff-floor{bottom:7.5%;height:15%}
+
+/* Keep long revealed player names readable without a clipped final glyph on TV. */
+.wr-host .cartoon-tv .c-guest figcaption{max-width:calc(100% + 8px);padding-inline:6px;gap:4px}
+.wr-host .cartoon-tv .c-guest figcaption .actor-name.name-long{font-size:clamp(11px,1.02vw,18px)}
