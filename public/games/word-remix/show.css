@@ -483,3 +483,106 @@
 .wr-host .duel-caption.has-bonus{font-size:clamp(14px,1.4vw,23px);color:#ffe8b7;background:linear-gradient(100deg,#35220ff0,#5f3b1cf7 50%,#35220ff0);animation:bonus-label .48s .42s both ease-out}
 @keyframes bonus-label{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.wr-host .duel-caption.has-bonus{animation:none}}
+
+/* Demonstration: illustrated controller, word bank and real destination. */
+.wr-host .compose-tutorial .tutorial-note{top:6%;min-height:23%}
+.wr-host .compose-demo{position:absolute;left:18%;right:14%;top:36%;bottom:13%;display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center;z-index:4;font-family:Podkova,Georgia,serif}
+.wr-host .demo-phone{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1vh,12px);padding:clamp(10px,1.4vw,23px);color:#fae3b2;background:linear-gradient(125deg,#4b321f,#21160f 42%,#46301f);border:4px solid #ae8050;border-radius:22px;box-shadow:0 10px 16px #0f0908b9,inset 0 0 0 3px #24170d;transform:rotate(-1.5deg);min-width:0}
+.wr-host .demo-phone-top{display:flex;align-items:center;justify-content:space-between;font:700 clamp(13px,1.5vw,25px)/1.04 Golos,system-ui,sans-serif}.wr-host .demo-phone-top b{color:#ffd27a}
+.wr-host .demo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#edcf98;font:700 clamp(14px,1.3vw,23px)/1.1 Golos,system-ui,sans-serif}.wr-host .demo-tabs span{padding:7px 5px;text-align:center;border-bottom:1px solid #a87b4a75}.wr-host .demo-tabs .demo-tab-current{color:#fff3c9;border-color:#ffc975;background:#76502c77;box-shadow:0 3px #b3834d}
+.wr-host .demo-bank-title{font:700 clamp(13px,1.3vw,22px)/1 Golos,system-ui,sans-serif;margin:7px 0 0;color:#eac48b}
+.wr-host .demo-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.wr-host .demo-word,.wr-host .demo-moving-word{display:grid;place-items:center;min-height:clamp(32px,5.1vh,50px);padding:4px 8px;border:solid transparent;border-width:7px 10px;border-image:url('/assets/word-remix/scroll-open.webp') 80 46 80 46 fill stretch;color:#432a16;font:bold clamp(18px,2vw,33px)/1 Podkova,Georgia,serif;box-shadow:0 3px 4px #0a050650;white-space:nowrap;min-width:0}
+.wr-host .demo-source{animation:demo-word-select 3.4s both ease}
+@keyframes demo-word-select{0%,30%{filter:none;opacity:1}38%,52%{filter:drop-shadow(0 0 12px #ffd978);transform:scale(1.05)}58%,100%{opacity:.42;transform:none;filter:none}}
+.wr-host .demo-phone-foot{font:600 clamp(12px,1.05vw,19px)/1.1 Golos,system-ui,sans-serif;color:#d9b786;text-align:center}
+.wr-host .demo-answer{align-self:center;display:grid;align-content:center;justify-items:center;text-align:center;min-height:53%;padding:0 12px;transform:rotate(1.25deg)}
+.wr-host .demo-answer small{font:700 clamp(15px,1.4vw,23px)/1.1 Golos,system-ui,sans-serif;color:#805229;margin-bottom:8px}.wr-host .demo-answer p{font-size:clamp(28px,3.8vw,65px);line-height:1.04;margin:7px 0 11px;color:#382214}
+.wr-host .demo-answer-note{font:700 clamp(13px,1.2vw,21px)/1.15 Golos,system-ui,sans-serif;color:#78512f}.wr-host .demo-target{display:inline-block;color:#466238;animation:demo-target-arrive 3.4s both ease}.wr-host .demo-moving-word{position:absolute;z-index:7;left:25%;top:61%;font-size:clamp(19px,2.1vw,34px);width:clamp(80px,11vw,170px);filter:drop-shadow(0 5px 10px #0008);animation:demo-hop 3.4s both cubic-bezier(.33,.05,.22,.99)}
+.wr-host .demo-arrow{position:absolute;left:45.7%;top:47%;color:#e5b469;font:bold clamp(24px,3vw,50px)/1 Podkova,Georgia,serif;filter:drop-shadow(0 2px 3px #0008)}
+@keyframes demo-hop{0%,34%{opacity:0;left:25%;top:61%;transform:rotate(-2deg)}35%,42%{opacity:1;left:25%;top:61%;transform:rotate(-2deg)}70%{opacity:1;left:68%;top:45%;transform:rotate(4deg) scale(1.05)}77%,100%{opacity:0;left:68%;top:45%;transform:scale(.7)}}
+@keyframes demo-target-arrive{0%,68%{opacity:.16}78%,100%{opacity:1}}
+/* A timed bonus event: no new points calculated in the view. The main scrolls
+   and their award remain in place; donor portraits occupy only the lower strip. */
+.wr-host .duel-caption.bonus-event{bottom:.7%;left:50%;right:auto;translate:-50% 0;width:min(87%,1250px);max-width:87%;height:clamp(59px,9.3vh,89px);padding:4px clamp(9px,1.1vw,18px);clip-path:none;display:flex;align-items:center;gap:clamp(8px,1vw,16px);background:linear-gradient(100deg,#291909f5,#694221f6 50%,#291909f4);border-top:1px solid #c99851;border-bottom:1px solid #ad7940;box-shadow:0 4px 16px #0d0707aa;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .42s ease,transform .42s ease}
+.wr-host .duel-caption.bonus-event.is-visible{opacity:1;transform:translateY(0)}
+.wr-host .bonus-title{display:grid;gap:3px;flex:0 0 auto;text-align:left;white-space:nowrap;color:#ffe4a3}.wr-host .bonus-title strong{font:bold clamp(16px,1.65vw,28px)/1 Podkova,Georgia,serif}.wr-host .bonus-title small{font:700 clamp(10px,.92vw,16px)/1 Golos,system-ui,sans-serif;color:#d9b17c}
+.wr-host .bonus-players{flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(3px,.5vw,9px);min-width:0;height:100%}.wr-host .bonus-donor{display:flex;align-items:center;justify-content:center;gap:3px;flex:0 1 124px;height:100%;margin:0;min-width:0;position:relative;color:#ffe3ab;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .4s ease}
+.wr-host .bonus-event.is-visible .bonus-donor{opacity:1;transform:none}.wr-host .bonus-donor:nth-child(2n){transition-delay:.08s}.wr-host .bonus-donor:nth-child(3n){transition-delay:.16s}
+.wr-host .bonus-donor img{height:100%;max-width:46%;object-fit:contain;filter:drop-shadow(0 3px 3px #1a100b)}
+.wr-host .bonus-donor figcaption{min-width:0;max-width:66%;display:grid;justify-items:center;align-content:center;gap:1px;padding:3px 5px;border:solid transparent;border-width:5px 7px;border-image:url('/assets/word-remix/scroll-open.webp') 80 46 80 46 fill stretch;color:#3b5f38;text-shadow:none}
+.wr-host .bonus-donor b{font:bold clamp(17px,2vw,33px)/.95 Podkova,Georgia,serif;white-space:nowrap}.wr-host .bonus-donor figcaption span{font:700 clamp(10px,.9vw,15px)/1 Golos,system-ui,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5e3a1c}
+.wr-host .bonus-event[data-count="1"],.wr-host .bonus-event[data-count="2"],.wr-host .bonus-event[data-count="3"]{width:max-content;max-width:80%;gap:20px;padding-inline:20px}.wr-host .bonus-event:is([data-count="1"],[data-count="2"],[data-count="3"]) .bonus-players{gap:16px}.wr-host .bonus-event:is([data-count="1"],[data-count="2"],[data-count="3"]) .bonus-donor{flex:0 0 clamp(114px,12vw,185px)}
+.wr-host .bonus-event:is([data-count="8"],[data-count="9"],[data-count="10"]){width:94%;max-width:94%;gap:6px}.wr-host .bonus-event:is([data-count="8"],[data-count="9"],[data-count="10"]) .bonus-title small{display:none}.wr-host .bonus-event:is([data-count="8"],[data-count="9"],[data-count="10"]) .bonus-donor{flex:1;gap:0}.wr-host .bonus-event:is([data-count="8"],[data-count="9"],[data-count="10"]) .bonus-donor figcaption{padding:2px 2px;border-width:5px 5px}.wr-host .bonus-event:is([data-count="8"],[data-count="9"],[data-count="10"]) .bonus-donor b{font-size:clamp(15px,1.6vw,27px)}
+.wr-host .report-world:has(.bonus-event) .report-page-label{top:23%;bottom:auto;left:auto;right:3%;text-align:right}
+@media(prefers-reduced-motion:reduce){.wr-host .demo-moving-word{display:none}.wr-host .demo-source,.wr-host .demo-target{animation:none}.wr-host .bonus-event,.wr-host .bonus-donor{transition:none!important}}
+
+/* The registration/workroom is a single central object, not a header over an empty scene. */
+.wr-host .book-world:is(.writing,.spell) .feature-desk{left:23%;width:54%;height:33%;bottom:3%;object-fit:fill;z-index:0}
+.wr-host .feature-book{position:absolute;left:50%;bottom:13%;translate:-50% 0;height:60%;max-width:57%;aspect-ratio:560/427;z-index:3;filter:drop-shadow(0 11px 13px #0e0906a0);font-family:Podkova,Georgia,serif;animation:feature-book-in .75s both ease-out}
+.wr-host .feature-book>img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.wr-host .feature-page{position:absolute;top:11%;height:55%;width:31%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#392315;gap:clamp(7px,1.3vh,16px);min-width:0;overflow:hidden}
+.wr-host .feature-left{left:15%}.wr-host .feature-right{left:54%}
+.wr-host .feature-page small{font:800 clamp(12px,1.2vw,22px)/1.04 Golos,system-ui,sans-serif;color:#83532b;text-transform:uppercase;letter-spacing:.04em}
+.wr-host .feature-book .feature-page h1{font-size:clamp(22px,2.7vw,50px);line-height:1.04;text-shadow:none;color:#382214;overflow-wrap:normal;word-break:normal;margin:0;font-weight:900}
+.wr-host .feature-page p{font:bold clamp(18px,2.05vw,38px)/1.09 Podkova,Georgia,serif;margin:0;color:#402919}
+.wr-host .feature-page .meter-text{font:800 clamp(13px,1.3vw,23px)/1 Golos,system-ui,sans-serif;color:#70502d;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;text-align:center}.wr-host .feature-page .meter-text b{font:bold clamp(30px,3.8vw,65px)/1 Podkova,Georgia,serif;color:#42623a;display:block;width:100%}
+@keyframes feature-book-in{from{opacity:0;transform:scale(.85) translateY(28px)}to{opacity:1;transform:none}}
+/* Workers are staged in depth at the two margins. The main book owns the middle. */
+.wr-host .book-world:is(.writing,.spell) .witch-player{width:13%;height:33%}
+.wr-host .book-world:is(.writing,.spell) .position-0{left:5%;bottom:3%}.wr-host .book-world:is(.writing,.spell) .position-1{right:5%;bottom:3%}
+.wr-host .book-world:is(.writing,.spell) .position-2{left:18%;bottom:2%}.wr-host .book-world:is(.writing,.spell) .position-3{right:18%;bottom:2%}
+.wr-host .book-world:is(.writing,.spell) .position-4{left:.6%;bottom:19%;height:28%}.wr-host .book-world:is(.writing,.spell) .position-5{right:.6%;bottom:19%;height:28%}
+.wr-host .book-world:is(.writing,.spell) .position-6{left:8%;bottom:35%;height:27%}.wr-host .book-world:is(.writing,.spell) .position-7{right:8%;bottom:35%;height:27%}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-8{left:17%;bottom:20%;height:25%;width:12%}.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-9{right:17%;bottom:20%;height:25%;width:12%}
+/* A pair is a face-to-face tabletop comparison: two equal papers, no redundant stacking. */
+.wr-host .duel-words{left:17.5%;right:17.5%;top:25%;bottom:13%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(12px,1.55vw,28px)}
+.wr-host .duel-words:has(> :only-child){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);left:25%;right:25%}
+.wr-host .duel-words .story-scroll{border-width:clamp(25px,4.1vh,42px) clamp(18px,2.1vw,38px);padding:4px 10px;justify-content:center;min-width:0}
+.wr-host .duel-words .story-scroll p{font-size:clamp(26px,3.0vw,50px);line-height:1.09;max-width:100%;margin:7px 0;overflow-wrap:anywhere;word-break:normal}
+.wr-host .duel-words .story-scroll.long p{font-size:clamp(21px,2.35vw,39px);line-height:1.07}.wr-host .duel-words .story-scroll.very-long p{font-size:clamp(18px,1.85vw,31px);line-height:1.05;max-width:100%}
+.wr-host .duel-words .wax-letter{top:-5%;left:-6%}.wr-host .duel-words .side-1 .wax-letter{left:auto;right:-6%}
+.wr-host .duel-words .victory-wax{right:-8%;bottom:-10%;width:clamp(58px,7vw,120px)}.wr-host .duel-words .stamp-hit{right:-6%;bottom:-7%;width:clamp(50px,6.6vw,112px)}.wr-host .duel-words .accepted-mark{bottom:-2%;right:-7%}
+.wr-host .duel-actor{height:52%;width:20%;bottom:15%;z-index:1}.wr-host .duel-actor.actor-0{left:-.5%}.wr-host .duel-actor.actor-1{right:-.5%}
+.wr-host .duel-actor.witch-player:not(.champion) figcaption{max-width:90%;bottom:-3%}
+.wr-host .duel-world .world-question{left:21%;right:21%;top:5%;font-size:clamp(23px,2.55vw,43px)}
+@media(max-height:760px) and (min-width:800px){.wr-host .feature-book .feature-page h1{font-size:clamp(21px,2.45vw,38px)}.wr-host .feature-page p{font-size:clamp(18px,1.9vw,28px)}.wr-host .duel-words .story-scroll.very-long p{font-size:clamp(17px,1.7vw,27px)}}
+@media(prefers-reduced-motion:reduce){.wr-host .feature-book{animation:none}}
+/* Leave room for the foreground faces in the crowd's second row. */
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-8,.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-9{bottom:25%}
+/* The answers are actual unfolded letters, different material from the question scroll. */
+.wr-host .duel-words .story-scroll{border-image:url('/assets/word-remix/letter-open.webp') 30 30 30 30 fill stretch;border-width:clamp(24px,3.8vh,38px) clamp(20px,2.2vw,38px);--angle:-1.6deg}
+.wr-host .duel-words .side-1{--angle:1.6deg}
+/* Ten workers: two explicit depth planes per side, not ten full-height figures
+   stacked vertically. The book remains unobstructed; perspective shrinks back row. */
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .witch-player{width:11.8%;height:31%;bottom:3%;z-index:1}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-0{left:.5%}.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-1{right:.5%}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-2{left:11%}.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-3{right:11%}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-8{left:21.5%;bottom:3%;height:29%;width:11.8%}.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-9{right:21.5%;bottom:3%;height:29%;width:11.8%}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) :is(.position-4,.position-5,.position-6,.position-7){bottom:34%;height:24%;width:11%;z-index:0}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-4{left:4%}.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-5{right:4%}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-6{left:14.5%}.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .position-7{right:14.5%}
+.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .witch-player figcaption{max-width:10.35vw}.wr-host .book-world:is(.writing,.spell) .witch-cast:has(.position-9) .actor-name.name-long{font-size:clamp(11px,.94vw,18px)}
+.wr-host .book-world:is(.writing,.spell) .witch-player::after{content:"";position:absolute;z-index:-1;left:10%;right:10%;bottom:0;height:7%;background:radial-gradient(ellipse,#0d0906c9,transparent 71%);pointer-events:none}
+/* Short answers use the letter like a large spoken line, rather than tiny body copy. */
+.wr-host .duel-words .story-scroll.short p{font-size:clamp(30px,3.8vw,60px);line-height:1.04}
+
+.wr-host .demo-answer{padding:10px 12px 17px}.wr-host .demo-answer p{font-size:clamp(27px,3.2vw,56px);line-height:1.04}
+.wr-host .demo-moving-word{left:0;top:0;opacity:0;animation:none}
+@media(prefers-reduced-motion:reduce){.wr-host .demo-moving-word{display:none}}
+/* The hidden motion origin stays INSIDE the safe band, even in a background TV tab. */
+.wr-host .duel-caption.bonus-event{bottom:1.2%;transform:translateY(-6px)}
+.wr-host .duel-caption.bonus-event.is-visible{transform:translateY(0)}
+
+/* A short answer is at most forty characters. Mid-length phrases sometimes
+   have many short words: keep the full points line within the paper. */
+.wr-host .duel-words .story-scroll.short p{font-size:clamp(28px,3.35vw,54px);line-height:1.04}
+.wr-host .duel-words .story-scroll.medium p{font-size:clamp(23px,2.7vw,43px);line-height:1.06}
+.wr-host .bonus-name{display:none}
+.wr-host .bonus-event:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"]) .bonus-donor{display:grid;grid-template-columns:45% 55%;grid-template-rows:minmax(0,1fr) auto;gap:0;align-items:center;justify-items:center;min-width:0}
+.wr-host .bonus-event:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"]) .bonus-donor img{grid-column:1;grid-row:1;max-width:100%;height:100%;min-height:0}
+.wr-host .bonus-event:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"]) .bonus-donor figcaption{grid-column:2;grid-row:1;max-width:100%;padding:2px 3px;border-width:5px}
+.wr-host .bonus-event:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"]) .bonus-donor figcaption span{display:none}
+.wr-host .bonus-event:is([data-count="6"],[data-count="7"],[data-count="8"],[data-count="9"],[data-count="10"]) .bonus-name{grid-row:2;grid-column:1/-1;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 clamp(10px,.95vw,16px)/1.05 Golos,system-ui,sans-serif;color:#ffe1a0;text-align:center;padding:1px 2px}
+/* «регистрации» is wider than the other book titles; reserve a real page gutter. */
+.wr-host .book-world.writing .feature-book .feature-page h1{font-size:clamp(20px,2.1vw,39px)}
