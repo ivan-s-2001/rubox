@@ -27,3 +27,14 @@ test("early duel pool and majority points; no winner bonus with one answer",()=>
 test("single answer from three different donors cannot earn more than 150, even on report",()=>{
  for(const round of [0,2]){let s=reach(E.init(ps(5),"single",0),"warmup",round);for(const p of s.players)for(let i=0;i<2;i++)s=step(s,p.id,"warmup",{index:i,text:"Домовой варит прекрасный чай в лесном доме"});s=reach(s,"compose",round);const pair=s.pairSets[round][0],id=pair.pair[0],hand=s.hands.find(h=>h.id===id&&h.slot===pair.slot),seen=new Set(),items=[];for(const t of hand.tokens)if(t.owner&&!seen.has(t.owner)&&items.length<3){seen.add(t.owner);items.push(t.id)}assert.equal(items.length,3);s=step(s,id,"compose",{slot:pair.slot,items,seq:0});s=reach(s,"vote",round);const key=E.view(s).ballot[0].key;for(const p of s.players)if(E.view(s,p.id).me.canVote)s=step(s,p.id,"vote",{key});s=E.tick(s,s.deadline);const r=E.view(s).duelResult,a=r.answers[0];assert.equal(a.sourceIds.length,3);assert.equal(r.pool,150);assert.equal(a.points,150);assert.equal(a.diversity,0);assert.equal(a.victory,0);assert.equal(a.won,false);assert.equal(r.bonuses.length,3);}
 });
+
+// The countdown must cover the real narration file plus the TV polling/decoder reserve.
+test("all voiced letters preserve a playback and reaction reserve",()=>{
+ const voice=require("../public/assets/voice/manifest.json"),seen=new Set();
+ for(let seed=0;seed<12;seed++){let s=E.init(ps(10),"audio-reserve-"+seed,0);let guard=0;
+  while(s.phase!=="complete"&&guard++<200){
+   if(s.phase==="letter"){const {prompt}=E.view(s),event=voice.promptLookup[(prompt.sender||"")+"\n"+prompt.text],part=voice.cues["word-remix"][event][0];assert(part.seconds>0);seen.add(event);assert(s.deadline-s.startedAt>=Math.ceil((part.seconds+3.2)*1000));assert.equal(E.tick(s,s.deadline-1).phase,"letter");}
+   s=E.tick(s,s.deadline);
+  }assert.equal(s.phase,"complete");
+ }assert.equal(seen.size,Object.keys(voice.promptLookup).length);
+});

@@ -83,7 +83,9 @@ function report(s){return s.round===2;}
 function canVote(s,id){const b=current(s);return report(s)?b.entries.some(a=>a.id!==id):!b.pair.includes(id);}
 function eligible(s){return s.players.filter(p=>canVote(s,p.id)).length;}
 const VOICE=(()=>{try{return require('../../../public/assets/voice/manifest.json')}catch{return {}}})();
-function openDuel(s,at){phase(s,"letter",at);const prompt=current(s).prompt,event=VOICE.promptLookup?.[(prompt.sender||"")+"\n"+prompt.text],part=event&&VOICE.cues?.['word-remix']?.[event]?.[0];if(part&&Number.isFinite(part.seconds))s.deadline=at+Math.ceil((Math.max(3,part.seconds+1.6))*1000);}
+// Allow the TV polling interval, decoder startup and brief reaction pause before voting.
+const PROMPT_VOICE_RESERVE_SECONDS=3.2;
+function openDuel(s,at){phase(s,"letter",at);const prompt=current(s).prompt,event=VOICE.promptLookup?.[(prompt.sender||"")+"\n"+prompt.text],part=event&&VOICE.cues?.['word-remix']?.[event]?.[0];if(part&&Number.isFinite(part.seconds))s.deadline=at+Math.ceil((Math.max(3,part.seconds+PROMPT_VOICE_RESERVE_SECONDS))*1000);}
 
 function openBallot(s,at){if(!current(s).entries.length||!eligible(s))finishDuel(s,at);else{phase(s,"vote",at);if(report(s))s.deadline=at+36000;}}
 function current(s){return s.ballots[s.duel]}
