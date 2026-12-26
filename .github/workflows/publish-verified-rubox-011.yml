@@ -1,0 +1,53 @@
+name: Проверенный релиз RuBox 0.1.1
+on:
+  push:
+    branches: [publish-verified-rubox-011]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Проверить точный кандидат и опубликовать
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CANDIDATE: fe55aca2c7f76261e7d731663e139153deb0170d
+          CANDIDATE_RUN: '51992373477'
+        run: |
+          set -euo pipefail
+          REPO="$GITHUB_REPOSITORY"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          gh api "repos/$REPO/actions/runs/$CANDIDATE_RUN" > tested-run.json
+          jq -e --arg sha "$CANDIDATE" '.head_sha==$sha and .conclusion=="success" and .status=="completed"' tested-run.json
+          test "$(node -p "require('./package.json').version")" = 0.1.1
+          mkdir -p release verify
+          gh run download "$CANDIDATE_RUN" --repo "$REPO" --name RuBox-Windows --dir release
+          EXE=release/RuBox-0.1.1.exe
+          test -s "$EXE"
+          EXPECTED=$(grep -Eo "[[:xdigit:]]{64}" release/SHA256SUMS.txt | head -1 | tr A-F a-f)
+          ACTUAL=$(sha256sum "$EXE" | cut -d" " -f1)
+          test "$EXPECTED" = "$ACTUAL"
+          SIZE=$(stat -c%s "$EXE")
+          if gh release view v0.1.1 --repo "$REPO" >/dev/null 2>&1; then echo "Версия уже существует"; exit 1; fi
+          gh release create v0.1.1 --repo "$REPO" --target "$CANDIDATE" --title "RuBox 0.1.1" --notes-file RELEASE_NOTES.md "$EXE" release/SHA256SUMS.txt
+          gh release download v0.1.1 --repo "$REPO" --pattern RuBox-0.1.1.exe --dir verify
+          test "$(sha256sum verify/RuBox-0.1.1.exe | cut -d" " -f1)" = "$ACTUAL"
+          test "$(stat -c%s verify/RuBox-0.1.1.exe)" = "$SIZE"
+          gh api "repos/$REPO/releases/tags/v0.1.1" > release.json
+          jq -e --arg sha "$CANDIDATE" --argjson bytes "$SIZE" '(.assets | any(.name=="RuBox-0.1.1.exe" and .size==$bytes))' release.json
+          git ls-remote --tags origin "refs/tags/v0.1.1" "refs/tags/v0.1.1^{}" | cut -f1 | grep -Fx "$CANDIDATE"
+          printf "EXE SHA256: %s\nBytes: %s\n" "$ACTUAL" "$SIZE" | tee verification.txt
+          jq -r '.html_url, (.assets[] | select(.name=="RuBox-0.1.1.exe") | .browser_download_url)' release.json | tee -a verification.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-release-rubox-011
+          path: |
+            release.json
+            verification.txt
+            tested-run.json
