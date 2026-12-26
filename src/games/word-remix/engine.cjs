@@ -60,23 +60,23 @@ function makeHands(s){
 function build(s,id,slot,items,{draft=false}={}){
  if(!Array.isArray(items)||items.length>26||items.some(x=>typeof x!=="string"))bad("Некорректная стопка слов");
  const hand=s.hands.find(h=>h.id===id&&h.slot===slot);if(!hand)bad("Стопка недоступна");
- let words=0,donated=0,lastP=false,text="",used=new Set(),owners=new Set();
+ let words=0,donated=0,lastP=false,text="",used=new Set(),owners=new Set(),parts=[];
  for(const item of items){
-  if(item.startsWith("p:")){const p=item.slice(2);if(!PUNCT.includes(p)||words===0||lastP)bad("Знак ставится после слова");text+=p==="—"?" —":p;lastP=true;continue;}
+  if(item.startsWith("p:")){const p=item.slice(2);if(!PUNCT.includes(p)||words===0||lastP)bad("Знак ставится после слова");const piece=p==="—"?" —":p;text+=piece;parts.push({text:piece,sourceId:null});lastP=true;continue;}
   const t=hand.tokens.find(x=>x.id===item);if(!t||used.has(item))bad("Это слово уже использовано или не из твоей стопки");
   used.add(item);words++;if(t.owner){donated++;owners.add(t.owner);}
-  text+=(text?" ":"")+t.text;lastP=false;
+  const piece=(text?" ":"")+t.text;text+=piece;parts.push({text:piece,sourceId:t.owner??null});lastP=false;
  }
  if(words>MAX_WORDS||text.length>180)bad("До 16 слов и 180 символов");
  // Creative constraint is vocabulary ownership, not a requirement to use somebody else's specific token.
  // Any displayed word can be used; even if all donors timed out, neutral stock keeps the round playable.
  const valid=words>=3;
  if(!draft&&!valid)bad("Добавь хотя бы три слова.");
- return {text,words,donated,owners:[...owners],valid};
+ return {text,words,donated,owners:[...owners],parts,valid};
 }
 function beginVote(s,at){
  for(const d of s.drafts){if(!s.answers.some(a=>a.id===d.id&&a.slot===d.slot)){const b=build(s,d.id,d.slot,d.items,{draft:true});if(b.valid)s.answers.push({id:d.id,slot:d.slot,items:d.items,...b,automatic:true});}}
- s.ballots=edges(s).map(e=>({slot:e.slot,pair:e.pair,prompt:e.prompt,entries:shuffle(s,s.answers.filter(a=>a.slot===e.slot)).map((a,i)=>({key:"a"+Math.floor(rng(s)*4294967296).toString(36)+"-"+i.toString(36),id:a.id,text:a.text,owners:a.owners,automatic:a.automatic}))}));
+ s.ballots=edges(s).map(e=>({slot:e.slot,pair:e.pair,prompt:e.prompt,entries:shuffle(s,s.answers.filter(a=>a.slot===e.slot)).map((a,i)=>({key:"a"+Math.floor(rng(s)*4294967296).toString(36)+"-"+i.toString(36),id:a.id,text:a.text,owners:a.owners,parts:a.parts??[{text:a.text,sourceId:null}],automatic:a.automatic}))}));
  phase(s,"voteIntro",at);
 }
 function report(s){return s.round===2;}
@@ -101,7 +101,7 @@ function finishDuel(s,at){
  const results=ballot.entries.map(a=>{
  const votes=count.get(a.key),p=s.players.find(x=>x.id===a.id),top=votes>0&&votes===max,won=uniqueWinner&&competitive,share=Math.min(isReport?Math.min(420,pool):pool,base.get(a.key)||0),victory=won&&top?(isReport?60:40):0,unanimity=won&&top&&!isReport&&cast>=3&&cast===eligible(s)&&votes===cast?30:0,diversity=competitive&&top&&a.owners.length>=3?20:0,points=share+victory+unanimity+diversity;
  p.score+=points;p.received+=votes;if(won&&top)p.wins++;
- return {key:a.key,id:a.id,name:p.name,text:a.text,votes,points,share,victory,unanimity,diversity,won:won&&top,sourceIds:[...a.owners],automatic:a.automatic};
+ return {key:a.key,id:a.id,name:p.name,text:a.text,votes,points,share,victory,unanimity,diversity,won:won&&top,sourceIds:[...a.owners],parts:a.parts??[{text:a.text,sourceId:null}],automatic:a.automatic};
  });
  const awarded=[];
  for(const a of results.filter(x=>x.votes>0&&x.votes===max))for(const id of a.sourceIds){

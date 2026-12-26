@@ -2,7 +2,7 @@ name: RuBox — тесты и Windows
 on:
   workflow_dispatch:
   push:
-    branches: [main, studio-v001, studio-v002]
+    branches: [main, studio-v001, studio-v002, word-remix-quality]
 permissions:
   contents: read
 jobs:

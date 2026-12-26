@@ -518,3 +518,31 @@
 .wr-host .cartoon-tv .c-staff-person:not(.charged):has(.c-writing-mark) .c-portrait{animation:c-write-portrait-three 1.8s steps(1,end) infinite}
 @keyframes c-write-portrait-three{0%,100%{rotate:0deg;translate:0 0}33.333%{rotate:-.5deg;translate:0 1px}66.666%{rotate:.5deg;translate:0 0}}
 /* Portrait statuses remain attached to server state, and the symbols are inked assets. */
+
+/* The answer is a physical sheet, not a series of unrelated cards. Acts progress
+   from the author reveal to the verdict, then the social reveal of actual words. */
+.wr-host .cartoon-tv [data-ink="0"]{--source-ink:#f6cb8d;--source-edge:#a65b22}
+.wr-host .cartoon-tv [data-ink="1"]{--source-ink:#d7e9a1;--source-edge:#6b832d}
+.wr-host .cartoon-tv [data-ink="2"]{--source-ink:#e7c7f1;--source-edge:#84559a}
+.wr-host .cartoon-tv [data-ink="3"]{--source-ink:#f4c9a9;--source-edge:#b15c39}
+.wr-host .cartoon-tv [data-ink="4"]{--source-ink:#cce2f3;--source-edge:#4279a2}
+.wr-host .cartoon-tv [data-ink="5"]{--source-ink:#f5d1e1;--source-edge:#a4557b}
+.wr-host .cartoon-tv [data-ink="6"]{--source-ink:#f1e2a2;--source-edge:#997f26}
+.wr-host .cartoon-tv [data-ink="7"]{--source-ink:#b8e4d7;--source-edge:#247a69}
+.wr-host .cartoon-tv [data-ink="8"]{--source-ink:#e8d2bd;--source-edge:#8b644e}
+.wr-host .cartoon-tv [data-ink="9"]{--source-ink:#d8d1f6;--source-edge:#66559f}
+.wr-host .cartoon-tv .c-source-word{background:transparent;box-shadow:none;border-radius:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .22s ease,box-shadow .22s ease}
+.wr-host .cartoon-tv .source-beat .c-source-word{background:var(--source-ink);box-shadow:inset 0 -2px 0 var(--source-edge);color:#26332f}
+.wr-host .cartoon-tv .c-bonus-person[data-ink] figcaption{background:var(--source-ink);box-shadow:inset 0 -2px 0 var(--source-edge);color:#26332f}
+.wr-host .cartoon-tv .c-bonus-person[data-ink] .c-bonus-portrait::before{background:var(--source-ink)}
+.wr-host .cartoon-tv .world-phase[data-phase=duelReveal] .stamp-score{visibility:visible;opacity:1;transform:none}
+.wr-host .cartoon-tv .world-phase[data-phase=duelReveal] .stamp-score strong{opacity:0;transform:translateY(7px) rotate(-4deg);transition:transform .28s cubic-bezier(.15,.83,.3,1),opacity .24s}
+.wr-host .cartoon-tv .world-phase[data-phase=duelReveal].verdict-beat .stamp-score strong{opacity:1;transform:translateY(0) rotate(-4deg)}
+.wr-host .cartoon-tv .world-phase[data-phase=duelReveal] .stamp-hit{animation-delay:.75s}
+.wr-host .cartoon-tv .world-phase[data-phase=duelReveal] .accepted-mark{animation-delay:1.02s}
+.wr-host .cartoon-tv .world-phase[data-phase=duelReveal] .c-guest:not(.anonymous){animation:c-author-arrive .6s both cubic-bezier(.16,.88,.25,1)}
+@keyframes c-author-arrive{0%{opacity:0;transform:translateY(23px) scale(.93)}70%{opacity:1;transform:translateY(-3px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.wr-host .cartoon-tv .world-phase[data-phase=vote] .c-answer-paper{animation:c-answer-unfold .64s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+.wr-host .cartoon-tv .world-phase[data-phase=vote] .c-answer-paper.side-1{animation-delay:.12s}
+@keyframes c-answer-unfold{0%{opacity:0;transform:translateY(-16px) rotate(var(--angle,0deg)) scale(.97,.08)}50%{opacity:1;transform:translateY(1px) rotate(var(--angle,0deg)) scale(1,1.02)}100%{opacity:1;transform:translateY(0) rotate(var(--angle,0deg)) scale(1,1)}}
+@media(prefers-reduced-motion:reduce){.wr-host .cartoon-tv .c-source-word,.wr-host .cartoon-tv .stamp-score strong{transition:none!important}}
