@@ -1,0 +1,39 @@
+"use strict";
+function hash(v){let h=2166136261;for(const c of String(v)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function pick(k,a){return a[hash(k)%a.length]}
+function choose(v,policy="react",salt=""){
+ if(!v.me?.action||v.me.action.done)return null;
+ const me=v.me,side=me.team,opponent=side==="city"?"syndicate":"city",sign=side==="city"?1:-1,k=v.round+":"+me.id+":"+salt;
+ const own=v.teams[side],other=v.teams[opponent],n=own.size;
+ if(policy==="timeout"&&hash(k+":miss")%3===0)return null;
+ const map=v.map,available=own.reserve;
+ const late=v.round>=4,behind=own.score+2<other.score;
+ const ranked=[...map].sort((a,b)=>{
+  const rank=d=> (d.id===v.crisis?4:0)+Math.max(0,2-Math.abs(2-d.control*sign))+(d.control*sign<0?2:0)+(d.control*sign===2&&v.variant==="supply"?1:0);
+  return rank(b)-rank(a)||a.id-b.id;
+ }).map(d=>d.id);
+ let district,amount,secondary=null,secondaryAmount=0;
+ if(policy==="hold"){district=v.crisis;amount=0}
+ else if(policy==="random"){district=pick(k+":zone",map.map(d=>d.id));amount=hash(k+":amount")%4;}
+ else if(policy==="focus"){district=v.crisis;amount=3}
+ else if(policy==="spread"){district=map[(me.seat+v.round-1)%map.length].id;amount=2+(late?1:0)}
+ else if(policy==="risk"){district=late||behind?ranked[me.seat%ranked.length]:ranked[(me.seat+1)%ranked.length];amount=late||behind?3:1}
+ else {district=ranked[me.seat%ranked.length];amount=behind||late?3:2}
+ if(available===0)amount=0;
+ // Rotate split opportunity to match the other side's number of independent orders.
+ if(me.action.extraSlot&&amount>=2&&!["focus","hold"].includes(policy)){
+   const remaining=ranked.filter(x=>x!==district);secondary=remaining[(me.seat+n-1)%remaining.length];secondaryAmount=1;
+ }
+ let skill=null;if(amount>0&&own.specialLeft&&policy!=="hold"){
+  const viable=me.skills.filter(x=>x.available).map(x=>x.id);
+  if(["react","timeout","risk"].includes(policy)){
+   if(viable.includes("shield")&&sign*map[district].control<=0&&behind)skill="shield";
+   else if(viable.includes("courier")&&amount-secondaryAmount>=2&&map.length>2)skill="courier";
+   else if(viable.includes("refund")&&district===v.crisis)skill="refund";
+   else if(viable.includes("scan")&&v.round<=3)skill="scan";
+   else if(viable.includes("intel")&&v.round<=3)skill="intel";
+  }else if(viable.length&&hash(k+":special")%3===0)skill=pick(k+":skill",viable);
+ }
+ return {action:"plan",payload:{phaseId:v.phaseId,district,amount,skill,secondary,secondaryAmount}};
+}
+module.exports={choose};
