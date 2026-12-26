@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "bayun": {
+      "name": "Кот Баюн",
+      "description": "Original fictional elderly magical cat storyteller, Russian native male voice. Deep warm baritone with a gentle grain and very slight feline purr on sustained vowels, but intelligible natural human speech. Clever, sly and cozy, knowingly ironic yet never cruel; a slow deliberate start and flexible conversational pacing, expressive melodic inflection, brief dramatic pauses before a joke and a quiet conspiratorial ending. Natural breath, clear Russian diction. Not a real actor, no celebrity imitation, no cartoon falsetto, no synthetic monotone, no slurring or shouting.",
+      "reference": "Вот и собрались, чародеи мои. Слова, говорят, дороже золота. Хм. Посмотрим, чего стоит ваше серебро, когда заклинание придётся складывать из чужих слов."
+    }
+  },
+  "lines": [
+    {
+      "id": "bayun-story-intro",
+      "game": "word-remix",
+      "cue": "story-intro",
+      "speaker": "bayun",
+      "text": "Ай-ай. Книга растеряла слова. Соберите их, чародеи, и я выберу Великого."
+    },
+    {
+      "id": "bayun-title-final",
+      "game": "word-remix",
+      "cue": "title-final",
+      "speaker": "bayun",
+      "text": "Слова вернулись в книгу. Титул Великого Чародея достаётся победителю. Мур-р, неплохо."
+    }
+  ]
+}
