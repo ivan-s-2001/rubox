@@ -1,0 +1,18 @@
+✔ 4–10: balanced teams, equal shared budgets, skill suite and total order slots (66.157104ms)
+✔ sealed plans, immutable, no early resolve, stale/repeated and validation (10.988917ms)
+✔ deterministic pro rata, order independent, rotating allocation ties (3.431644ms)
+✔ equal slots split validated and preserves finite team budget (6.40001ms)
+✔ symmetric input permutation produces identical resolution, mirrored factions invert it (67.02818ms)
+✔ role counters, crisis threshold, control decay, capture scoring (10.911929ms)
+✔ timeouts preserve reserve, all-pass tie has exactly one winner, final-only replay (10.308438ms)
+✔ optional five-skill budget: one successful skill per faction per round, no skill repeated or token minting (347.172556ms)
+✔ recommended defaults shared+5: every persona has one personal skill, shared options equal without overload (6.058337ms)
+✔ 504 strategy matches across every size and variant stay bounded; team chips, control, winner invariants (7819.813147ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8931.823829
