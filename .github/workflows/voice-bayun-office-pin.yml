@@ -1,0 +1,51 @@
+name: RuBox — закрепление проверенного голоса Баюна
+on:
+  push:
+    branches: [voice-bayun-v1]
+    paths: ['.github/workflows/voice-bayun-office-pin.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-bayun-v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: rubox-bayun-office-complete
+          run-id: 51973175503
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: output/verified-office
+      - name: Validate exact manifest, reference, licenses and clips
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          r=pathlib.Path('output/verified-office')
+          sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          assert sha(r/'manifest.json')=='49017492c9584ca25fd33e2696d0bbaf84ec5908cf0ff3a5d648fc12f1a5aae3'
+          m=json.loads((r/'manifest.json').read_text())
+          assert len(m['clips'])==34 and len(m['mouthCues'])==34
+          assert set(m['lip_sync']['methods'].values())=={'rhubarb-phonetic'}
+          assert sha(r/'references/bayun.wav')==m['references'][0]['sha256']=='c00e78d263d2f7753cb39039e6fa695659413847195dec7754b72d129a23d964'
+          assert sha(r/'lip-sync.json')==m['lip_sync']['sha256']
+          assert sha(r/'licenses/Qwen-Apache-2.0.txt')==m['license_sha256']
+          assert sha(r/'licenses/Rhubarb-LICENSE.md')==m['lip_sync']['license_sha256']
+          for c in m['clips']:
+            assert c['file']==c['id']+'.ogg' and sha(r/c['file'])==c['sha256']
+            assert (r/'lip-sync/raw'/f"{c['id']}.json").is_file()
+          PY
+      - name: Commit only audited voice package to its own branch
+        run: |
+          set -eu
+          test "$(git branch --show-current)" = "voice-bayun-v1"
+          mkdir -p artifacts/bayun-office
+          cp -a output/verified-office/. artifacts/bayun-office/
+          git add -- artifacts/bayun-office/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Закрепить 34 проверенных Ogg и синхронизацию рта Баюна" 
+          git push origin HEAD:refs/heads/voice-bayun-v1
