@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [voice-bayun-v1]
+    paths:
+      - 'narration/bayun-lines.json'
+      - 'scripts/generate-bayun-voice.py'
+      - 'scripts/pack-bayun-voice.py'
 permissions:
   contents: read
 jobs:
