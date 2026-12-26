@@ -1,0 +1,52 @@
+name: RuBox — голос Кота Баюна и синхронизация рта
+on:
+  workflow_dispatch:
+  push:
+    branches: [voice-bayun-v1]
+permissions:
+  contents: read
+jobs:
+  bayun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверка оригинальных реплик
+        run: python scripts/generate-bayun-voice.py --validate-only
+      - name: Движок речи на CPU
+        run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 soundfile librosa scipy huggingface_hub
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg sox unzip
+      - name: Проверка официального Rhubarb 1.14.0
+        run: |
+          mkdir -p output/tools
+          curl -fL --retry 2 --max-time 180 https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip -o output/tools/rhubarb.zip
+          echo "a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667  output/tools/rhubarb.zip" | sha256sum -c
+          unzip -q output/tools/rhubarb.zip -d output/tools
+          echo "c9a10d99959990ec6802c5e2d519fb23665affa7ba32abbdea5b251ee5f93af6  output/tools/Rhubarb-Lip-Sync-1.14.0-Linux/LICENSE.md" | sha256sum -c
+          output/tools/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb --version
+      - name: Синтез оригинального тембра и 19 реплик
+        run: python scripts/generate-bayun-voice.py --voice bayun --threads 4 --out output/synthetic
+      - name: Сохранение промежуточного оригинального голоса
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayun-synthetic-voice
+          path: output/synthetic/
+          if-no-files-found: error
+      - name: Фонетические mouth cues по реальному Ogg
+        run: |
+          python scripts/pack-bayun-voice.py --input output/synthetic --out output/bayun-voice --rhubarb output/tools/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb --rhubarb-archive output/tools/rhubarb.zip --allow-fallback
+          cat output/bayun-voice/validation-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubox-bayun-voice
+          path: output/bayun-voice/
+          if-no-files-found: error
