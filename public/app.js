@@ -36,7 +36,7 @@ function tvLobby(s){
     <img class="mascot" src="/assets/shursh.webp" alt="Шурш, маскот RuBox">
     <div class="connect"><div class="qrcode">${url?`<img src="/api/qr?ip=${esc(ip)}" alt="QR подключения телефона" width="160" height="160">`:"Подготовка адреса"}</div><div class="connect-copy"><h2>Подключайся!</h2><p>Сканируй QR на телефоне.</p><code>${esc(s.code)}</code><a href="${esc(url)}">${esc(url||"Определяем адрес…")}</a>${network?.urls.length>1?actionButton("network","Другой адрес","","secondary"):""}</div></div>
   </div>
-  <div class="library poster-library"><h2>Выбери игру</h2><div class="poster-deck">${s.games.map(g=>`<article class="cover poster ${g.theme}"><div class="poster-face"><img src="/assets/${g.id}-cover.webp" alt="" class="poster-art"><div class="poster-fallback" aria-hidden="true">${esc(g.name)}</div></div><div class="poster-detail"><h3>${esc(g.name)}</h3><span>${g.min}–${g.max} игроков · ${g.minutes} мин</span></div></article>`).join("")}</div></div>
+  <div class="library poster-library"><h2>Выбери игру</h2><div class="poster-deck">${s.games.map(g=>`<article class="cover poster ${g.theme}"><div class="poster-face"><img src="${g.id==='word-remix'?'/assets/word-remix/cartoon/cover.svg':'/assets/'+g.id+'-cover.webp'}" alt="" class="poster-art"><div class="poster-fallback" aria-hidden="true">${esc(g.name)}</div></div><div class="poster-detail"><h3>${esc(g.name)}</h3><span>${g.min}–${g.max} игроков · ${g.minutes} мин</span></div></article>`).join("")}</div></div>
  </div>
  <div class="lobby-floor">${scores(s)}<p>${s.players.length?"Выберите игру на телефоне ведущего.":"Одна сеть Wi-Fi. Первый подключившийся выбирает игру на телефоне."}</p></div>
  </section>`;

@@ -6,7 +6,7 @@ try{
  const code=(await get()).code,tokens=[];for(let i=0;i<4;i++)tokens.push((await get(null,{action:"join",code,name:"Риг "+i})).token);
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||"/tmp/chromium",headless:true,args:["--no-sandbox","--disable-dev-shm-usage","--autoplay-policy=no-user-gesture-required"]});
  const p=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];p.on("pageerror",e=>errors.push(String(e)));await p.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this.src.includes("/assets/voice/"))window.qaAudio=this;return play.call(this);};});await p.goto(base);await p.getByRole("button",{name:"Включить звук"}).click();await get(tokens[0],{action:"start",gameId:"word-remix"});
- await p.locator('#bayun-canvas[data-rig-ready=true][data-head-atlas=true][data-mesh="22x4"]').waitFor({timeout:10000});
+ await p.locator('#bayun-canvas[data-rig-ready=true][data-head-atlas=true][data-rig-version="cartoon-vector"][data-bones="shoulder-elbow-wrist"]').waitFor({timeout:10000});
  const cues=JSON.parse(fs.readFileSync(path.resolve(__dirname,"../public/assets/voice/manifest.json"),"utf8")).mouthCues["bayun-office-story-intro"];
  await p.evaluate(cues=>{window.qaCues=cues;},cues);await p.waitForFunction(()=>window.qaAudio?.src.endsWith("bayun-office-story-intro.ogg")&&!window.qaAudio.paused,{timeout:10000});
  const observed=[];for(let i=0;i<36;i++){await p.waitForTimeout(85);observed.push(await p.evaluate(()=>{const t=window.qaAudio.currentTime,c=document.querySelector("#bayun-canvas"),v=window.qaCues.find(x=>t>=x.start&&t<x.end);return {t,frame:Number(c.dataset.frame),expected:v?.frame??0,state:c.dataset.rigState};}));}
