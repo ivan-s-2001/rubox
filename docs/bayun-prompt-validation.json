@@ -1,0 +1,243 @@
+{
+  "clips": [
+    {
+      "id": "bayun-prompt-8404216ff407",
+      "seconds": 6.6,
+      "sha256": "2bca2682d7069d83513e126c88f2e792c9fa0516b9d15f6cd490afdc93992634",
+      "method": "rhubarb-phonetic",
+      "frames": 38,
+      "closed": 9,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-e0a448eb4fa3",
+      "seconds": 6.0,
+      "sha256": "6a3b8f0f5bb86e27fc30c874c8e39024618d73431f8f7338a9b9f54be816fcdd",
+      "method": "rhubarb-phonetic",
+      "frames": 41,
+      "closed": 10,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-cf09a18b8276",
+      "seconds": 6.8,
+      "sha256": "a59f3c5ee5a8475de2272b18dcb65324ba623de22be5959c13f4383d02fc545e",
+      "method": "rhubarb-phonetic",
+      "frames": 41,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-c50a4913f422",
+      "seconds": 6.8,
+      "sha256": "7b996291551e6e6b291b8ff18baa1f0f47527269463f71c197a1fe1d99b813b8",
+      "method": "rhubarb-phonetic",
+      "frames": 26,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-f918fbb66650",
+      "seconds": 6.4,
+      "sha256": "074553f13c731cb193b0e286f72532f331cb99c8a365e6663e524a9e75b6e963",
+      "method": "rhubarb-phonetic",
+      "frames": 36,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-790d2bd8cfbb",
+      "seconds": 6.8,
+      "sha256": "bb536c07d48e3a96ebeb0011fe7340832b6ed519e570f93856361f510ae5b18a",
+      "method": "rhubarb-phonetic",
+      "frames": 36,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-ca2397fc9fbd",
+      "seconds": 3.2,
+      "sha256": "cf41e64e234951a00d0de599d7bbedd704b886a3c0d2730e157ba8a948dd473f",
+      "method": "rhubarb-phonetic",
+      "frames": 19,
+      "closed": 6,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-f97645059457",
+      "seconds": 5.5,
+      "sha256": "ee22f5d0da412a3a0f7116d9cfdc32b45a9d12089397ec2beaf5e1d2e7c788c3",
+      "method": "rhubarb-phonetic",
+      "frames": 34,
+      "closed": 8,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-774e3fd9d7a6",
+      "seconds": 6.2,
+      "sha256": "7b52c345c2de33e60ee110e91879e11a63cf80f473fbea87fd9483977f0da3e9",
+      "method": "rhubarb-phonetic",
+      "frames": 33,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-4910ff46f3e2",
+      "seconds": 6.6,
+      "sha256": "30569672d7241c0495307131c3dafc0826b4ff393dd119f750aaeaaa2adfabce",
+      "method": "rhubarb-phonetic",
+      "frames": 36,
+      "closed": 6,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-c968ee74c004",
+      "seconds": 6.5,
+      "sha256": "bcd792aada3f82fff7492e74193eadc3d3034c32d262e8750fbf78c8111bc98b",
+      "method": "rhubarb-phonetic",
+      "frames": 38,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-e98c3522e857",
+      "seconds": 6.5,
+      "sha256": "ea393f0a7432b6718ee8bdda0a079157a1319930ba180422e5af94738ef1b67b",
+      "method": "rhubarb-phonetic",
+      "frames": 49,
+      "closed": 12,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-6ee519901ac1",
+      "seconds": 6.2,
+      "sha256": "5830a400e2c2db18f981b9507fab998de6607c7b9c7e233aea0cb6628bff762b",
+      "method": "rhubarb-phonetic",
+      "frames": 38,
+      "closed": 6,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-7b2406b86e4b",
+      "seconds": 4.1,
+      "sha256": "d2bc8acc96e9f5c2c977a0fe4f5178bd20cc484b1130a9ce92c75c7db3a44fdf",
+      "method": "rhubarb-phonetic",
+      "frames": 24,
+      "closed": 6,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-9dcd2eb8e4f3",
+      "seconds": 4.8,
+      "sha256": "deadfd4953f199917128e3a616beb39baa49b17c6c5263c6e6bb863ac7b6911e",
+      "method": "rhubarb-phonetic",
+      "frames": 23,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-0fbed91549e8",
+      "seconds": 6.0,
+      "sha256": "ae242b6ed1da53ae660ad02eded852e99f9cdb26cd2ee80be2852221159f4f02",
+      "method": "rhubarb-phonetic",
+      "frames": 34,
+      "closed": 10,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-8f45c90f81c7",
+      "seconds": 7.2,
+      "sha256": "0581ef5a2930e6e1eaaf72fca7e0e7805cf83123bd949d1bae6b61c5fcb1ab2d",
+      "method": "rhubarb-phonetic",
+      "frames": 40,
+      "closed": 9,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-a67c75f4988b",
+      "seconds": 6.9,
+      "sha256": "5060a2c7a334aa2b3e069c857e29655ca1d63458d05050b4554d8071f01325a2",
+      "method": "rhubarb-phonetic",
+      "frames": 38,
+      "closed": 8,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-12c6ee08dd0e",
+      "seconds": 7.0,
+      "sha256": "bb7ba64e6b0ca647fdfd97747e8be441eb7b51948f23a944b01f8ca16b9737e0",
+      "method": "rhubarb-phonetic",
+      "frames": 38,
+      "closed": 9,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-b9ad5fbae7e4",
+      "seconds": 6.1,
+      "sha256": "70a641d16365a8adf1ac539a17ce3d2c9dd44cec8f6fac20b5b498f907c4e302",
+      "method": "rhubarb-phonetic",
+      "frames": 42,
+      "closed": 7,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-c682a1587e2f",
+      "seconds": 6.0,
+      "sha256": "46ea5e4831b7d9a7dd03446ef6a00661e9668ceaa325bceeb3dfdc85a2b8e068",
+      "method": "rhubarb-phonetic",
+      "frames": 35,
+      "closed": 8,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-0378463e845b",
+      "seconds": 6.7,
+      "sha256": "4b46743985d6daeb251ee47f54189d209b2576dc5362b12976653147ba1cfa41",
+      "method": "rhubarb-phonetic",
+      "frames": 37,
+      "closed": 10,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-44a4ce13849a",
+      "seconds": 6.5,
+      "sha256": "9e0d8f1f0dbfeb852cd1baf91d25131c091e5f6f320d0b60fefdb5f7bd297bf1",
+      "method": "rhubarb-phonetic",
+      "frames": 31,
+      "closed": 9,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-dfd16ba6816a",
+      "seconds": 6.2,
+      "sha256": "507e347209be35859ea13aaa29590fa844cddcbebaf7721524fa1f51e5f41a2a",
+      "method": "rhubarb-phonetic",
+      "frames": 34,
+      "closed": 11,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-daa4dcdbe469",
+      "seconds": 7.2,
+      "sha256": "6c1bb2acefc50e526f2637f7948f1c77573663a7d056a39fcd83c014a4ffcdac",
+      "method": "rhubarb-phonetic",
+      "frames": 45,
+      "closed": 13,
+      "reason": null
+    },
+    {
+      "id": "bayun-prompt-66f52a2ac8c9",
+      "seconds": 6.4,
+      "sha256": "6c13f42b20e01faefa79032e9e5fe6220a775961c030c9f265cd4d1acb83b502",
+      "method": "rhubarb-phonetic",
+      "frames": 37,
+      "closed": 7,
+      "reason": null
+    }
+  ],
+  "manifest_sha256": "352a7e7d831da1b8d2bef1ff158bf1654818a46545fbfc481c18231c0d25f272",
+  "rhubarb_clips": 26,
+  "fallback_clips": 0,
+  "reference_sha256": "c00e78d263d2f7753cb39039e6fa695659413847195dec7754b72d129a23d964",
+  "total_seconds": 161.2
+}

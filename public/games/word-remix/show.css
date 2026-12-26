@@ -424,3 +424,25 @@
 .wr-host .tutorial-world{--desk-bottom:10%;--desk-height:24%;--desk-contact:calc(var(--desk-bottom) + var(--desk-height) * .69)}
 .wr-host .desk-tutorial{bottom:var(--desk-bottom);height:var(--desk-height)}
 .wr-host .tutorial-book,.wr-host .tutorial-pen{bottom:var(--desk-contact);object-position:center bottom;transform-origin:center bottom}
+
+/* TV-safe composition and bounded, non-wrapping names. */
+.wr-host .duel-world .world-kicker{top:1.2%;font-size:clamp(15px,1.3vw,23px)}
+.wr-host .duel-world .world-question{top:5%}.wr-host .duel-words{top:25%;bottom:11%}
+.wr-host .duel-actor{bottom:11%}.wr-host .duel-actor figcaption{bottom:-5%;left:0;right:0;min-width:0;gap:4px}
+.wr-host .witch-player figcaption{bottom:2%;left:0;right:0;padding-inline:4px}.wr-host .witch-player figcaption .actor-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%;margin-inline:auto;font-size:clamp(14px,1.25vw,23px)}
+.wr-host .duel-actor figcaption .actor-name{display:block;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-width:7px 8px;padding:1px 5px;color:#2f2111;max-width:74%;font-size:clamp(16px,1.5vw,25px)}
+.wr-host .witch-player figcaption .actor-name.name-long{font-size:clamp(12px,1.15vw,20px)}.wr-host .witch-player figcaption .actor-name.name-very-long{font-size:clamp(11px,.95vw,18px)}
+.wr-host .witch-cast .position-2,.wr-host .witch-cast .position-3,.wr-host .witch-cast .position-8,.wr-host .witch-cast .position-9{bottom:3%}
+.wr-host .book-world:is(.writing,.spell,.interlude){--book-desk-bottom:2%;--book-desk-height:23%;--book-contact:calc(var(--book-desk-bottom) + var(--book-desk-height) * .69)}
+.wr-host .book-desk{width:37%;height:var(--book-desk-height);left:31.5%;bottom:var(--book-desk-bottom);object-fit:fill;z-index:0}
+.wr-host .book-world:is(.writing,.spell,.interlude) .book-main{bottom:var(--book-contact);height:22%;object-position:center bottom;z-index:1}
+.wr-host .book-world.writing .pen-main{bottom:calc(var(--book-contact) + 2%);height:18%;object-position:center bottom;z-index:1}
+
+/* Brief report responses benefit from the full scroll area; the long thresholds retain their tested sizes. */
+.wr-host .report-card.short p{font-size:clamp(25px,2.7vw,46px);line-height:1.12;max-width:90%}
+@media(max-height:760px) and (min-width:800px){.wr-host .report-card.short p{font-size:clamp(24px,2.5vw,36px)}}
+
+.wr-host .report-author{font-size:clamp(16px,1.52vw,24px);gap:8px}.wr-host .report-author img{width:32px;height:40px}
+@media(max-height:760px) and (min-width:800px){.wr-host .report-author{font-size:clamp(15px,1.35vw,22px)}.wr-host .report-author img{width:28px;height:34px}}
+/* Stress-length answers retain compact result rows. */
+.wr-host .report-card.very-long .report-author{font-size:clamp(13px,1.25vw,19px)}.wr-host .report-card.very-long .report-author img{width:25px;height:30px}

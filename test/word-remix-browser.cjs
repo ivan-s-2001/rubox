@@ -14,7 +14,7 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),{cre
  const get=async()=>await (await fetch(base+"/api/state")).json();
  const advance=async()=>{const v=await get();now=v.deadline;await get();await tv.waitForTimeout(650);};
  const capture=async(p,name)=>{await p.bringToFront();await p.waitForTimeout(1400);await p.screenshot({path:path.join(out,name+".png"),timeout:15000});const d=await p.evaluate(()=>({w:innerWidth,sw:document.documentElement.scrollWidth,h:innerHeight,sh:document.documentElement.scrollHeight}));assert(d.sw<=d.w+1,name+" horizontal");return d;};
- for(const [p,name] of [[phone,"Ваня"],[phone2,"Наташа"]]){await p.locator('input[name=name]').fill(name);await p.getByRole("button",{name:"Войти в игру"}).click();await wait(p,"Комната");}
+ for(const [p,name] of [[phone,"ЛисийПисарь"],[phone2,"Наташа"]]){await p.locator('input[name=name]').fill(name);await p.getByRole("button",{name:"Войти в игру"}).click();await wait(p,"Комната");}
  for(let i=0;i<3;i++){await phone.getByRole("button",{name:"Добавить бота"}).click();await phone.waitForTimeout(400)}
  await phone.getByRole("button",{name:"Жалобная книга",exact:true}).click();
  await wait(phone,"Твой помощник");await phone.getByRole("button",{name:"Лис",exact:true}).click();await phone.waitForTimeout(500);await phone2.getByRole("button",{name:"Колдунья",exact:true}).click();await phone2.waitForTimeout(500);

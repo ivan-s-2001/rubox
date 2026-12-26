@@ -50,7 +50,7 @@ export class Narration{
   this.cancel();const next=cueFor(s,previous);
   if(next){
     const same=!(next.game==="word-remix"&&next.event==="prompt")&&this.last&&this.last.game===next.game&&this.last.event===next.event;
-    if(!same)this.play(next);
+    if(!same){if(next.game==="word-remix"&&next.event==="prompt"){const generation=this.serial;this.wait=setTimeout(()=>{if(this.serial===generation)this.play(next)},750);}else this.play(next);}
     this.last=next;
   }else this.last=null;
  }

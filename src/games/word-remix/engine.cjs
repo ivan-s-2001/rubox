@@ -97,7 +97,7 @@ function finishDuel(s,at){
  const max=Math.max(0,...count.values()),cast=s.votes.filter(v=>v.key!==null).length,uniqueWinner=ballot.entries.filter(a=>count.get(a.key)===max).length===1&&max>0,isReport=report(s),competitive=ballot.entries.length>=2;
  const pool=!competitive?150:isReport?180*s.players.length:300,base=distribute(pool,cast,ballot.entries,count);
  const results=ballot.entries.map(a=>{
- const votes=count.get(a.key),p=s.players.find(x=>x.id===a.id),top=votes>0&&votes===max,won=uniqueWinner&&competitive,share=Math.min(isReport?Math.min(420,pool):pool,base.get(a.key)||0),victory=won&&top?(isReport?60:40):0,unanimity=won&&top&&!isReport&&cast>=3&&cast===eligible(s)&&votes===cast?30:0,diversity=top&&a.owners.length>=3?20:0,points=share+victory+unanimity+diversity;
+ const votes=count.get(a.key),p=s.players.find(x=>x.id===a.id),top=votes>0&&votes===max,won=uniqueWinner&&competitive,share=Math.min(isReport?Math.min(420,pool):pool,base.get(a.key)||0),victory=won&&top?(isReport?60:40):0,unanimity=won&&top&&!isReport&&cast>=3&&cast===eligible(s)&&votes===cast?30:0,diversity=competitive&&top&&a.owners.length>=3?20:0,points=share+victory+unanimity+diversity;
  p.score+=points;p.received+=votes;if(won&&top)p.wins++;
  return {key:a.key,id:a.id,name:p.name,text:a.text,votes,points,share,victory,unanimity,diversity,won:won&&top,sourceIds:[...a.owners],automatic:a.automatic};
  });

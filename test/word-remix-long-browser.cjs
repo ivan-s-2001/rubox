@@ -7,7 +7,7 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),{cre
  const advance=async()=>{const v=await request();now=v.deadline;await request();};
  const send=async(token,action,payload)=>{const v=await request(token);return request(token,{action:"submit",phaseId:v.phaseId,value:{action,payload}});};
  try{
- const code=(await request()).code,tokens=[];for(let i=0;i<10;i++)tokens.push((await request(null,{action:"join",code,name:"Чародей "+(i+1)})).token);
+ const code=(await request()).code,tokens=[];for(let i=0;i<10;i++)tokens.push((await request(null,{action:"join",code,name:"ЛисийПисарь"+(i+1)})).token);
  await request(tokens[0],{action:"start",gameId:"word-remix"});for(let i=0;i<10;i++){let v=await request(tokens[i]);await send(tokens[i],"avatar",{avatar:v.wordRemix.me.avatarOptions.find(a=>a.available).avatar});}
  await send(tokens[0],"start",{});await send(tokens[0],"next",{});
  const text="Непредсказуемый волшебник великолепнейший самовар необыкновенный электрифицированный самосовершенствование";
@@ -39,7 +39,7 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),{cre
  for(const token of tokens){const p=await request(token);if(p.wordRemix.me.canVote)await send(token,"vote",{key:v.wordRemix.ballot[0].key});}
  await tv.waitForTimeout(700);assert.equal(await tv.locator("[data-keep=sentinel]").count(),1,"poll should preserve scroll");
  await advance();await tv.locator(".duel-actor.witch-player").first().waitFor();await capture(tv,"16-long-reveal-720");await capture(wide,"17-long-reveal-16x10");
- assert.equal(await tv.locator("[data-keep=sentinel]").count(),1,"reveal should preserve scroll");assert.equal(await tv.locator("#bayun-canvas[data-persist=rig]").count(),1,"rig persists across phases");assert.equal(await tv.locator(".anonymous").count(),0);assert.equal(await tv.locator(".duel-actor.witch-player").count(),2);
+ assert.equal(await tv.locator("[data-keep=sentinel]").count(),1,"reveal should preserve scroll");assert.equal(await tv.locator("#bayun-canvas[data-persist=rig]").count(),1,"rig persists across phases");assert.equal(await tv.locator(".anonymous").count(),0);assert.equal(await tv.locator(".duel-actor.witch-player").count(),2);for(const p of [tv,wide]){const rows=await p.locator(".duel-actor .actor-name").evaluateAll(nodes=>nodes.map(el=>({text:el.textContent,scroll:el.scrollWidth,client:el.clientWidth,whiteSpace:getComputedStyle(el).whiteSpace,top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom})));assert(rows.every(r=>r.whiteSpace==="nowrap"&&r.scroll<=r.client+1&&r.bottom<=p.viewportSize().height-8),JSON.stringify(rows));}
  for(const p of [tv,wide]){const rows=await layout(p);assert(rows.every(r=>r.ok),JSON.stringify(rows));}
  assert.equal(errors.length,0,errors.join("\n"));console.log("PASS: 10 реальных сессий через /api/action, 20 ответов 140–178 символов, 320px телефон, 720p/16:10, masked до reveal, морф сохраняет DOM свитка при poll и reveal, без JS ошибок, горизонтальных переполнений и обрезки текста/очков.");
  }finally{if(browser)await browser.close();await new Promise(r=>service.server.close(r));Date.now=realNow;fs.rmSync(tmp,{recursive:true,force:true});}
