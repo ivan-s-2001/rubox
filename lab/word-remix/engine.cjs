@@ -39,20 +39,22 @@ function beginRound(s,at){s.warmups=[];s.hands=[];s.drafts=[];s.answers=[];s.bal
 function questions(s,id){const i=s.players.findIndex(p=>p.id===id)*2;return [s.questions[s.round][i],s.questions[s.round][i+1]]}
 function makeHands(s){
  const quota=Math.max(3,Math.floor(30/(s.players.length-1)));
- for(const p of s.players)for(const e of mine(s,p.id)){
-  const pool=[];
+ for(const p of s.players){
+  const base=[];
   for(const donor of s.players.filter(x=>x.id!==p.id)){
    const raw=s.warmups.filter(x=>x.id===donor.id).flatMap(x=>x.words),submitted=raw.length>0;
    const source=submitted?raw:tokenize(FALLBACK[s.players.indexOf(donor)]).filter(isWord);
    const count=new Map(),words=shuffle(s,source).filter(w=>{const k=fold(w),n=count.get(k)||0;count.set(k,n+1);return n<2;}).slice(0,quota);
-   for(const text of words)pool.push({text,owner:submitted?donor.id:null,kind:submitted?"donated":"stock"});
+   for(const text of words)base.push({text,owner:submitted?donor.id:null,kind:submitted?"donated":"stock"});
   }
-  for(const text of BASIC)pool.push({text,owner:null,kind:"basic"});
-  for(const text of shuffle(s,STOCK).slice(0,6))pool.push({text,owner:null,kind:"stock"});
+  for(const text of BASIC)base.push({text,owner:null,kind:"basic"});
+  for(const text of shuffle(s,STOCK).slice(0,6))base.push({text,owner:null,kind:"stock"});
+  for(const e of mine(s,p.id)){
+  const pool=[...base];
   for(const text of [...new Set(tokenize(e.prompt.text).filter(isWord))])pool.push({text,owner:null,kind:"prompt"});
   const tokens=shuffle(s,pool).map((token,i)=>({...token,id:"t"+Math.floor(rng(s)*4294967296).toString(36)+"-"+i.toString(36)}));
   s.hands.push({id:p.id,slot:e.slot,tokens});
- }
+ }}
 }
 function build(s,id,slot,items,{draft=false}={}){
  if(!Array.isArray(items)||items.length>26||items.some(x=>typeof x!=="string"))bad("Некорректная стопка слов");
@@ -74,8 +76,9 @@ function build(s,id,slot,items,{draft=false}={}){
 function beginVote(s,at){
  for(const d of s.drafts){if(!s.answers.some(a=>a.id===d.id&&a.slot===d.slot)){const b=build(s,d.id,d.slot,d.items,{draft:true});if(b.valid)s.answers.push({id:d.id,slot:d.slot,items:d.items,...b,automatic:true});}}
  s.ballots=edges(s).map(e=>({slot:e.slot,pair:e.pair,prompt:e.prompt,entries:shuffle(s,s.answers.filter(a=>a.slot===e.slot)).map((a,i)=>({key:"a"+Math.floor(rng(s)*4294967296).toString(36)+"-"+i.toString(36),id:a.id,text:a.text,owners:a.owners,automatic:a.automatic}))}));
- phase(s,"vote",at);
+ openDuel(s,at);
 }
+function openDuel(s,at){if(!current(s).entries.length)finishDuel(s,at);else phase(s,"vote",at);}
 function current(s){return s.ballots[s.duel]}
 function finishDuel(s,at){
  const ballot=current(s),count=new Map(ballot.entries.map(a=>[a.key,0]));for(const vote of s.votes)if(vote.key!==null)count.set(vote.key,count.get(vote.key)+1);
@@ -102,7 +105,7 @@ function advance(s,at){
  else if(s.phase==="compose")beginVote(s,at);
  else if(s.phase==="vote")finishDuel(s,at);
  else if(s.phase==="duelReveal"){
-  if(s.duel+1<s.ballots.length){s.duel++;s.votes=[];phase(s,"vote",at);}
+  if(s.duel+1<s.ballots.length){s.duel++;s.votes=[];openDuel(s,at);}
   else{s.journal.push({round:s.round+1,duels:clone(s.duelResults),score:s.players.map(p=>({id:p.id,score:p.score}))});phase(s,"reveal",at);}
  }else if(s.phase==="reveal"){
   if(s.round+1<ROUNDS){s.round++;beginRound(s,at);}else{
