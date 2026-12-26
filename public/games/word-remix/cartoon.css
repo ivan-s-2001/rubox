@@ -327,3 +327,43 @@
 .wr-host .cartoon-phone .phone-header>span,.wr-host .cartoon-phone .phone-header .timer{color:#fffaf0!important}
 .wr-host .cartoon-phone .phone-header small{color:#f5d399!important}.wr-host .cartoon-phone .submit-strip small{color:#4d5d52;font-weight:650}
 .wr-host .cartoon-phone .wr-exit,.wr-host:has(.cartoon-phone) .wr-exit{background:#355f51;color:#fffaf0;border:1px solid #fffaf0;box-shadow:none;border-radius:4px}
+
+/* Shared character strip: every participant shares one playing surface and
+   one optical baseline; names and scores are labels, not independent cards. */
+.wr-host .cartoon-tv:is([data-phase=briefing],[data-phase=warmup],[data-phase=compose]) .scene-back{background:linear-gradient(to bottom,#55796d 0 75%,#9fb398 75% 100%)}
+.wr-host .cartoon-tv:is([data-phase=vote],[data-phase=duelReveal]) .scene-back{background:linear-gradient(to bottom,#53776d 0 54%,#9fb398 54% 100%)}
+.wr-host .cartoon-tv[data-phase=complete] .scene-back{background:linear-gradient(to bottom,#66877a 0 75%,#9fb398 75% 100%)}
+.wr-host .cartoon-tv .c-staff-floor{bottom:4%;height:19%;padding:0 12px 0;align-items:end;isolation:isolate}
+.wr-host .cartoon-tv .c-briefing .c-staff-floor{bottom:7.5%;height:15%}
+.wr-host .cartoon-tv .c-staff-person{grid-template-rows:minmax(0,1fr) clamp(27px,4vh,43px);align-items:end}
+.wr-host .cartoon-tv .c-staff-face{align-items:end;isolation:isolate}
+.wr-host .cartoon-tv .c-staff-face:before{content:"";position:absolute;bottom:1px;left:15%;right:15%;height:clamp(7px,1.3vh,14px);border-radius:50%;background:#405b4642;z-index:-1}
+.wr-host .cartoon-tv .c-staff-person .c-staff-img{z-index:1;display:block;position:relative;height:100%;width:100%;object-position:center bottom;filter:none;padding:0 2px 3px}
+.wr-host .cartoon-tv .c-staff-person figcaption{height:100%;min-height:0;background:transparent;border:0;box-shadow:none;padding:5px 3px;color:#213e34;gap:6px;max-width:100%;align-items:center;justify-content:center}
+.wr-host .cartoon-tv .c-staff-person .actor-name{color:#243e36!important;font-weight:750}
+.wr-host .cartoon-tv .c-staff-person figcaption b{color:#213e34;border:0;background:#e3ead7;padding:3px 8px;border-radius:20px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-person{grid-template-rows:minmax(0,1fr) clamp(34px,5vh,44px)}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-person figcaption{gap:3px;min-height:0;padding:2px 1px;flex-direction:column}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-person figcaption b{padding:2px 8px}
+.wr-host .cartoon-tv .c-staff-person .c-ready-stamp{right:4%;top:5%;border-radius:12px;padding:4px 5px}
+.wr-host .cartoon-tv .c-guest{bottom:16%;height:31%;grid-template-rows:minmax(0,1fr) clamp(28px,4.2vh,40px);width:15%;isolation:isolate;align-items:end}
+.wr-host .cartoon-tv .c-guest:before{content:"";position:absolute;left:9%;right:9%;bottom:clamp(28px,4.2vh,40px);height:clamp(7px,1.25vh,14px);border-radius:50%;background:#405b4642;z-index:-1}
+.wr-host .cartoon-tv .c-guest img{position:relative;z-index:1;object-position:center bottom;padding-bottom:3px;filter:none}
+.wr-host .cartoon-tv .c-guest.anonymous{bottom:16%;height:29%;align-items:end;opacity:.75}.wr-host .cartoon-tv .c-guest.anonymous img{grid-row:1;align-self:end}
+.wr-host .cartoon-tv .c-guest figcaption{height:100%;min-height:0;background:transparent;color:#243e36;border:0;box-shadow:none;justify-content:center;align-items:center;padding:4px 3px;max-width:100%;gap:5px}
+.wr-host .cartoon-tv .c-guest figcaption .actor-name{color:#243e36!important;font-weight:750}
+.wr-host .cartoon-tv .c-guest .actor-marker{color:#fffaf0;width:20px;min-width:20px;height:20px;border-radius:3px}
+.wr-host .cartoon-tv .c-caption,.wr-host .cartoon-tv .c-instruction{color:#243e36;font-weight:700}
+.wr-host .cartoon-tv .c-winner-score span{color:#243e36}
+/* Keep anonymous authors hidden; the equal staging only appears when the
+   server publishes the result. Long labels may not obscure neighbouring art. */
+.wr-host .cartoon-tv .c-guest figcaption .actor-name.name-long{font-size:clamp(11px,.98vw,17px)}
+/* One quiet horizon instead of a hard mid-screen split. Avatar silhouettes,
+   including unselected slots, fit the same row without covering their labels. */
+.wr-host .cartoon-tv:is([data-phase=briefing],[data-phase=warmup],[data-phase=compose]) .scene-back{background:linear-gradient(to bottom,#55796d 0 74%,#8fa793 74% 100%)}
+.wr-host .cartoon-tv:is([data-phase=vote],[data-phase=duelReveal]) .scene-back{background:linear-gradient(to bottom,#53776d 0 74%,#8fa793 74% 100%)}
+.wr-host .cartoon-tv[data-phase=complete] .scene-back{background:linear-gradient(to bottom,#66877a 0 74%,#8fa793 74% 100%)}
+.wr-host .cartoon-tv .c-staff-person .actor-name,.wr-host .cartoon-tv .c-guest figcaption .actor-name{color:#142c23!important}
+.wr-host .cartoon-tv .c-caption,.wr-host .cartoon-tv .c-instruction,.wr-host .cartoon-tv .c-winner-score span{color:#142c23}
+.wr-host .cartoon-tv .c-empty-portrait{width:min(60%,11vh);max-height:100%;height:auto;align-self:end;aspect-ratio:1;border:2px dashed #334e40;background:#c7d2b9;color:#334e40;font-size:clamp(22px,3vw,42px)}
+.wr-host .cartoon-tv .c-briefing .c-desk-paper{bottom:40%;height:12%}.wr-host .cartoon-tv .c-briefing .c-incoming{bottom:39%;height:10%}.wr-host .cartoon-tv .c-briefing .c-desk-stamp{bottom:40%;height:11%}
