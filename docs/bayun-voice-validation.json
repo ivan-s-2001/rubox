@@ -1,5 +1,4 @@
 {
-  "schema": 1,
   "clips": [
     {
       "id": "bayun-lobby",
@@ -171,22 +170,28 @@
       "frames": 28,
       "closed": 6,
       "reason": null
-    }
-  ],
-  "references": [
+    },
     {
-      "speaker": "bayun",
-      "file": "references/bayun.wav",
-      "sha256": "c00e78d263d2f7753cb39039e6fa695659413847195dec7754b72d129a23d964",
-      "text": "Вот и собрались, чародеи мои. Слова, говорят, дороже золота. Хм. Посмотрим, чего стоит ваше серебро, когда заклинание придётся складывать из чужих слов.",
-      "text_sha256": "1f2bcc0bb8aa5ebbda2dc3c570dd074ef752285f656683a8d83b7162592ec286",
-      "design_sha256": "f951baf40e66e6900702fda4b214b04073507b24caa571eee0c538e3600aa791",
-      "source": "Synthetic VoiceDesign; no real person recording."
+      "id": "bayun-story-intro",
+      "seconds": 6.8,
+      "sha256": "365d39c5784c8314a033e824256e9799cd342a90ec5cbb1193b633993037ad24",
+      "method": "rhubarb-phonetic",
+      "frames": 34,
+      "closed": 6,
+      "reason": null
+    },
+    {
+      "id": "bayun-title-final",
+      "seconds": 8.6,
+      "sha256": "4d77bcbd6df1ac83363893f17bc5c77188f5a3a808736fce7617023aefbf60d8",
+      "method": "rhubarb-phonetic",
+      "frames": 48,
+      "closed": 9,
+      "reason": null
     }
   ],
-  "voices": 1,
-  "total_seconds": 92.924,
-  "rhubarb_clips": 19,
-  "fallback_clips": 0,
-  "manifest_sha256": "4ef82a660a4876d0edcdbe61bd1163880767f4fa4b0af518b79c383e0a645933"
+  "reference_sha256": "c00e78d263d2f7753cb39039e6fa695659413847195dec7754b72d129a23d964",
+  "manifest_sha256": "d861a8f80c18517b0e56e75dcb2a04f7991b7f7c7d4471feba5f085e1d59b4a9",
+  "rhubarb_clips": 21,
+  "fallback_clips": 0
 }

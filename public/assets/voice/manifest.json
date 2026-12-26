@@ -724,6 +724,30 @@
       "seconds": 4.4,
       "sha256": "e5c277af6b6817312d7d9a954b891ee1d73c0bd0aeca0d7aa35c7b4fe70aba9b",
       "text_sha256": "27f63daaa3432536f26fda806aba6160118cb7f7459ca4222d034c6c6a2736d8"
+    },
+    {
+      "id": "bayun-story-intro",
+      "game": "word-remix",
+      "cue": "story-intro",
+      "speaker": "bayun",
+      "text": "Ай-ай. Книга растеряла слова. Соберите их, чародеи, и я выберу Великого.",
+      "part": 1,
+      "file": "bayun-story-intro.ogg",
+      "seconds": 6.8,
+      "sha256": "365d39c5784c8314a033e824256e9799cd342a90ec5cbb1193b633993037ad24",
+      "text_sha256": "b2364e5f6ddc035d3a182f4ec805e5b1c279b2ab944bb6a246db3a440932b41c"
+    },
+    {
+      "id": "bayun-title-final",
+      "game": "word-remix",
+      "cue": "title-final",
+      "speaker": "bayun",
+      "text": "Слова вернулись в книгу. Титул Великого Чародея достаётся победителю. Мур-р, неплохо.",
+      "part": 1,
+      "file": "bayun-title-final.ogg",
+      "seconds": 8.6,
+      "sha256": "4d77bcbd6df1ac83363893f17bc5c77188f5a3a808736fce7617023aefbf60d8",
+      "text_sha256": "bbef7e219b9b7f099762bed5dec16197f75f6a27440d569a8b1e6c0c5b3aa6aa"
     }
   ],
   "cues": {
@@ -1164,6 +1188,22 @@
           "seconds": 4.4,
           "part": 1,
           "id": "bayun-bonus"
+        }
+      ],
+      "story-intro": [
+        {
+          "file": "bayun-story-intro.ogg",
+          "seconds": 6.8,
+          "part": 1,
+          "id": "bayun-story-intro"
+        }
+      ],
+      "title-final": [
+        {
+          "file": "bayun-title-final.ogg",
+          "seconds": 8.6,
+          "part": 1,
+          "id": "bayun-title-final"
         }
       ]
     }
@@ -3876,6 +3916,420 @@
         "end": 4.4,
         "frame": 0
       }
+    ],
+    "bayun-story-intro": [
+      {
+        "start": 0,
+        "end": 0.18,
+        "frame": 0
+      },
+      {
+        "start": 0.18,
+        "end": 0.24,
+        "frame": 1
+      },
+      {
+        "start": 0.24,
+        "end": 0.37,
+        "frame": 2
+      },
+      {
+        "start": 0.37,
+        "end": 0.51,
+        "frame": 1
+      },
+      {
+        "start": 0.51,
+        "end": 0.72,
+        "frame": 4
+      },
+      {
+        "start": 0.72,
+        "end": 0.93,
+        "frame": 1
+      },
+      {
+        "start": 0.93,
+        "end": 1.23,
+        "frame": 0
+      },
+      {
+        "start": 1.23,
+        "end": 1.49,
+        "frame": 1
+      },
+      {
+        "start": 1.49,
+        "end": 1.63,
+        "frame": 4
+      },
+      {
+        "start": 1.63,
+        "end": 1.98,
+        "frame": 1
+      },
+      {
+        "start": 1.98,
+        "end": 2.12,
+        "frame": 4
+      },
+      {
+        "start": 2.12,
+        "end": 2.47,
+        "frame": 1
+      },
+      {
+        "start": 2.47,
+        "end": 2.54,
+        "frame": 2
+      },
+      {
+        "start": 2.54,
+        "end": 2.82,
+        "frame": 1
+      },
+      {
+        "start": 2.82,
+        "end": 3.01,
+        "frame": 0
+      },
+      {
+        "start": 3.01,
+        "end": 3.39,
+        "frame": 1
+      },
+      {
+        "start": 3.39,
+        "end": 3.47,
+        "frame": 0
+      },
+      {
+        "start": 3.47,
+        "end": 3.63,
+        "frame": 1
+      },
+      {
+        "start": 3.63,
+        "end": 3.7,
+        "frame": 4
+      },
+      {
+        "start": 3.7,
+        "end": 4.33,
+        "frame": 1
+      },
+      {
+        "start": 4.33,
+        "end": 4.4,
+        "frame": 4
+      },
+      {
+        "start": 4.4,
+        "end": 4.54,
+        "frame": 1
+      },
+      {
+        "start": 4.54,
+        "end": 5.04,
+        "frame": 4
+      },
+      {
+        "start": 5.04,
+        "end": 5.37,
+        "frame": 1
+      },
+      {
+        "start": 5.37,
+        "end": 5.58,
+        "frame": 4
+      },
+      {
+        "start": 5.58,
+        "end": 5.65,
+        "frame": 1
+      },
+      {
+        "start": 5.65,
+        "end": 5.73,
+        "frame": 0
+      },
+      {
+        "start": 5.73,
+        "end": 5.98,
+        "frame": 3
+      },
+      {
+        "start": 5.98,
+        "end": 6.05,
+        "frame": 1
+      },
+      {
+        "start": 6.05,
+        "end": 6.12,
+        "frame": 3
+      },
+      {
+        "start": 6.12,
+        "end": 6.19,
+        "frame": 1
+      },
+      {
+        "start": 6.19,
+        "end": 6.47,
+        "frame": 3
+      },
+      {
+        "start": 6.47,
+        "end": 6.61,
+        "frame": 1
+      },
+      {
+        "start": 6.61,
+        "end": 6.8,
+        "frame": 0
+      }
+    ],
+    "bayun-title-final": [
+      {
+        "start": 0,
+        "end": 0.14,
+        "frame": 0
+      },
+      {
+        "start": 0.14,
+        "end": 0.3,
+        "frame": 1
+      },
+      {
+        "start": 0.3,
+        "end": 0.51,
+        "frame": 3
+      },
+      {
+        "start": 0.51,
+        "end": 0.58,
+        "frame": 1
+      },
+      {
+        "start": 0.58,
+        "end": 0.72,
+        "frame": 4
+      },
+      {
+        "start": 0.72,
+        "end": 1.0,
+        "frame": 1
+      },
+      {
+        "start": 1.0,
+        "end": 1.07,
+        "frame": 4
+      },
+      {
+        "start": 1.07,
+        "end": 1.42,
+        "frame": 3
+      },
+      {
+        "start": 1.42,
+        "end": 1.56,
+        "frame": 1
+      },
+      {
+        "start": 1.56,
+        "end": 1.77,
+        "frame": 3
+      },
+      {
+        "start": 1.77,
+        "end": 2.05,
+        "frame": 1
+      },
+      {
+        "start": 2.05,
+        "end": 2.32,
+        "frame": 0
+      },
+      {
+        "start": 2.32,
+        "end": 2.87,
+        "frame": 1
+      },
+      {
+        "start": 2.87,
+        "end": 3.22,
+        "frame": 3
+      },
+      {
+        "start": 3.22,
+        "end": 3.5,
+        "frame": 1
+      },
+      {
+        "start": 3.5,
+        "end": 3.71,
+        "frame": 3
+      },
+      {
+        "start": 3.71,
+        "end": 3.92,
+        "frame": 1
+      },
+      {
+        "start": 3.92,
+        "end": 3.99,
+        "frame": 4
+      },
+      {
+        "start": 3.99,
+        "end": 4.41,
+        "frame": 1
+      },
+      {
+        "start": 4.41,
+        "end": 4.48,
+        "frame": 4
+      },
+      {
+        "start": 4.48,
+        "end": 4.56,
+        "frame": 0
+      },
+      {
+        "start": 4.56,
+        "end": 4.85,
+        "frame": 1
+      },
+      {
+        "start": 4.85,
+        "end": 4.92,
+        "frame": 4
+      },
+      {
+        "start": 4.92,
+        "end": 5.13,
+        "frame": 3
+      },
+      {
+        "start": 5.13,
+        "end": 5.27,
+        "frame": 1
+      },
+      {
+        "start": 5.27,
+        "end": 5.33,
+        "frame": 0
+      },
+      {
+        "start": 5.33,
+        "end": 5.39,
+        "frame": 3
+      },
+      {
+        "start": 5.39,
+        "end": 5.47,
+        "frame": 0
+      },
+      {
+        "start": 5.47,
+        "end": 5.79,
+        "frame": 1
+      },
+      {
+        "start": 5.79,
+        "end": 6.21,
+        "frame": 3
+      },
+      {
+        "start": 6.21,
+        "end": 6.54,
+        "frame": 0
+      },
+      {
+        "start": 6.54,
+        "end": 6.58,
+        "frame": 1
+      },
+      {
+        "start": 6.58,
+        "end": 6.69,
+        "frame": 4
+      },
+      {
+        "start": 6.69,
+        "end": 6.76,
+        "frame": 1
+      },
+      {
+        "start": 6.76,
+        "end": 6.97,
+        "frame": 3
+      },
+      {
+        "start": 6.97,
+        "end": 7.16,
+        "frame": 4
+      },
+      {
+        "start": 7.16,
+        "end": 7.22,
+        "frame": 1
+      },
+      {
+        "start": 7.22,
+        "end": 7.27,
+        "frame": 4
+      },
+      {
+        "start": 7.27,
+        "end": 7.34,
+        "frame": 1
+      },
+      {
+        "start": 7.34,
+        "end": 7.58,
+        "frame": 3
+      },
+      {
+        "start": 7.58,
+        "end": 7.6,
+        "frame": 0
+      },
+      {
+        "start": 7.6,
+        "end": 7.67,
+        "frame": 1
+      },
+      {
+        "start": 7.67,
+        "end": 7.74,
+        "frame": 0
+      },
+      {
+        "start": 7.74,
+        "end": 8.17,
+        "frame": 3
+      },
+      {
+        "start": 8.17,
+        "end": 8.24,
+        "frame": 1
+      },
+      {
+        "start": 8.24,
+        "end": 8.52,
+        "frame": 4
+      },
+      {
+        "start": 8.52,
+        "end": 8.59,
+        "frame": 1
+      },
+      {
+        "start": 8.59,
+        "end": 8.6,
+        "frame": 0
+      }
     ]
   },
   "lip_sync": {
@@ -3917,11 +4371,13 @@
       "bayun-return": "rhubarb-phonetic",
       "bayun-no-votes": "rhubarb-phonetic",
       "bayun-no-answer": "rhubarb-phonetic",
-      "bayun-bonus": "rhubarb-phonetic"
+      "bayun-bonus": "rhubarb-phonetic",
+      "bayun-story-intro": "rhubarb-phonetic",
+      "bayun-title-final": "rhubarb-phonetic"
     },
     "file": "lip-sync.json",
     "raw_dir": "lip-sync/raw",
-    "sha256": "2bb660864ae2662cc7ab3a15c24922e13b94cf773dd76d84c42d46eda72b2216"
+    "sha256": "064d98112ec535bbd7d30fa2340be2885007351d31de7e42dc242d837fa1c55c"
   },
   "software": {
     "qwen-tts": "0.1.1",

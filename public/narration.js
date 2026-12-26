@@ -5,7 +5,7 @@ export function cueFor(s,previous){
  const game=s.game?.id;if(!game)return null;
  let event=null;
  if(game==="word-remix"){
- const w=s.wordRemix;if(!w)return null;if(s.phase==="vote"&&w.duel%3!==1)return null;event=({briefing:"intro",warmup:"warmup",compose:"compose",vote:"vote",duelReveal:w.duelResult?.answers?.some(a=>a.won)?"duel-reveal":w.duelResult?.cast?"duel-tie":"no-votes",reveal:"reveal",final:"final"})[s.phase];return event?{game,event}:null;
+ const w=s.wordRemix;if(!w)return null;if(s.phase==="vote"&&w.duel%3!==1)return null;event=({briefing:"story-intro",warmup:"warmup",compose:"compose",vote:"vote",duelReveal:w.duelResult?.answers?.some(a=>a.won)?"duel-reveal":w.duelResult?.cast?"duel-tie":"no-votes",reveal:"reveal",final:"title-final"})[s.phase];return event?{game,event}:null;
  }
  if(s.phase==="instructions")event=s.roundIndex===1?"intro":game==="wave"?null:"round-next";
  else if(s.phase==="answer")event="prompt";
