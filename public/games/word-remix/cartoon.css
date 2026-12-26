@@ -367,3 +367,97 @@
 .wr-host .cartoon-tv .c-caption,.wr-host .cartoon-tv .c-instruction,.wr-host .cartoon-tv .c-winner-score span{color:#142c23}
 .wr-host .cartoon-tv .c-empty-portrait{width:min(60%,11vh);max-height:100%;height:auto;align-self:end;aspect-ratio:1;border:2px dashed #334e40;background:#c7d2b9;color:#334e40;font-size:clamp(22px,3vw,42px)}
 .wr-host .cartoon-tv .c-briefing .c-desk-paper{bottom:40%;height:12%}.wr-host .cartoon-tv .c-briefing .c-incoming{bottom:39%;height:10%}.wr-host .cartoon-tv .c-briefing .c-desk-stamp{bottom:40%;height:11%}
+
+/* Folklore portrait gallery. A hand-drawn double ink contour, dry pen hatching
+   and individually canted mounts echo an illustrated paper dossier. All art is
+   the original vector character; cropped at the chest, never a stretched face. */
+.wr-host .c-portrait{--portrait-bg:#ead7b3;--portrait-ink:#26342b;--portrait-zoom:148%;--portrait-pos:50%;--portrait-tilt:-2deg;display:block;position:relative;isolation:isolate;min-width:0;min-height:0;aspect-ratio:1.04;transform:rotate(var(--portrait-tilt));padding:5px;margin:0;color:#26342b;background:transparent;overflow:visible}
+.wr-host .c-portrait::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--portrait-bg);clip-path:polygon(2% 2%,98% 0,100% 97%,1% 99%);box-shadow:none}
+.wr-host .c-portrait::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 116' preserveAspectRatio='none'%3E%3Cpath d='M3 5 Q46 2 117 3 L115 111 Q57 114 4 113 Z' fill='none' stroke='%2326332b' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 7 L113 5 M116 9 L113 109 L7 111 M4 17 L6 105' fill='none' stroke='%2326332b' stroke-width='.75' opacity='.55'/%3E%3Cpath d='M4 23 l2 -10 M8 8 l9 -3 M11 7 l8 -3 M109 108 l-6 4 M115 99 l-4 9 M115 104 l-3 6' fill='none' stroke='%2326332b' stroke-width='1.5' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wr-host .c-portrait-crop{display:block;position:absolute;inset:5px;overflow:hidden;background:var(--portrait-bg);clip-path:polygon(1% 1%,99% 0,100% 98%,0 100%)}
+.wr-host .c-portrait .c-portrait-crop img{position:absolute!important;left:var(--portrait-pos);top:1%;width:var(--portrait-zoom)!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;object-fit:initial!important;object-position:center top!important;transform:translateX(-50%)!important;translate:none!important;padding:0!important;margin:0!important;filter:none!important;display:block;opacity:1;z-index:1}
+.wr-host .c-portrait[data-portrait=hare]{--portrait-zoom:105%;--portrait-bg:#e1caa3}
+.wr-host .c-portrait[data-portrait=domovoy]{--portrait-zoom:132%;--portrait-bg:#dbe0b8}
+.wr-host .c-portrait[data-portrait=fox]{--portrait-bg:#efd7a7;--portrait-pos:53%;--portrait-zoom:150%}
+.wr-host .c-portrait[data-portrait=leshy]{--portrait-bg:#dce1b6;--portrait-zoom:150%}
+.wr-host .c-portrait[data-portrait=witch]{--portrait-bg:#e5ccd9;--portrait-zoom:142%}
+.wr-host .c-portrait[data-portrait=bear]{--portrait-bg:#edcfad;--portrait-zoom:150%}
+.wr-host .c-portrait[data-portrait=raven]{--portrait-bg:#d0dccc;--portrait-zoom:148%}
+.wr-host .c-portrait[data-portrait=vasilisa]{--portrait-bg:#e9d8bd;--portrait-zoom:143%}
+.wr-host .c-portrait[data-portrait=frog]{--portrait-bg:#d8e0b5;--portrait-zoom:142%}
+.wr-host .c-portrait[data-portrait=mermaid]{--portrait-bg:#cfe0d3;--portrait-zoom:148%}
+/* Vary ink silhouette and rotation deliberately without shifting baseline. */
+.wr-host .c-staff-person:nth-child(3n+2) .c-portrait,.wr-host .c-guest.actor-1 .c-portrait{--portrait-tilt:2.5deg}
+.wr-host .c-staff-person:nth-child(3n+3) .c-portrait{--portrait-tilt:-.8deg}
+.wr-host .c-staff-person:nth-child(4n+4) .c-portrait{--portrait-tilt:1.3deg}
+.wr-host .c-staff-person:nth-child(2n) .c-portrait::after,.wr-host .c-guest.actor-1 .c-portrait::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 116' preserveAspectRatio='none'%3E%3Cpath d='M4 4 L116 5 118 111 Q49 113 3 114 L5 49Z' fill='none' stroke='%2326332b' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M7 6 L114 8 M114 12 L115 108 M7 111 L61 110' fill='none' stroke='%2326332b' stroke-width='.8' opacity='.5'/%3E%3Cpath d='M4 23 l3 -12 M6 29 l2 -9 M107 110 l11 -5 M103 110 l11 -4 M112 9 l5 12' fill='none' stroke='%2326332b' stroke-width='1.3' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E")}
+.wr-host .cartoon-tv .c-staff-floor{bottom:3.5%;height:22%;left:5%;right:5%;padding:0 12px}
+.wr-host .cartoon-tv .c-briefing .c-staff-floor{height:17%;bottom:6.5%}
+.wr-host .cartoon-tv .c-staff-person{grid-template-rows:minmax(0,1fr) clamp(28px,4.1vh,43px);align-items:end;overflow:visible}
+.wr-host .cartoon-tv .c-staff-face{display:flex;align-items:end;justify-content:center;min-height:0;height:100%;width:100%;padding:2px 3px 4px;overflow:visible}
+.wr-host .cartoon-tv .c-staff-face:before,.wr-host .cartoon-tv .c-guest:before{display:none}
+.wr-host .cartoon-tv .c-staff-portrait{height:100%;width:auto;max-width:97%;aspect-ratio:1.12;box-shadow:2px 3px #334e4040;align-self:end}
+.wr-host .cartoon-tv .c-staff-portrait .c-portrait-crop{inset:4px}
+.wr-host .cartoon-tv .c-staff-person figcaption{font-weight:750;min-height:0;align-content:center;overflow:visible;color:#142c23}
+.wr-host .cartoon-tv .c-staff-person .actor-name{font-weight:750;font-size:clamp(14px,1.35vw,23px)}
+.wr-host .cartoon-tv .c-staff-person figcaption b{font-size:clamp(13px,1.36vw,22px);background:#e8e6d4;color:#26342b;border-radius:4px;padding:2px 6px}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-person .actor-name{font-size:clamp(11px,.94vw,16px)}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-person figcaption b{font-size:clamp(12px,1.1vw,18px)}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-portrait{height:auto;max-height:100%;width:90%;max-width:112px}
+.wr-host .cartoon-tv .c-staff-person.charged .c-portrait{--portrait-tilt:0deg;transition:transform .35s ease}
+.wr-host .cartoon-tv .c-staff-person.charge-arrival .c-portrait{animation:c-portrait-bounce .45s both}
+@keyframes c-portrait-bounce{0%{scale:1}50%{scale:1.12;rotate:-2deg}100%{scale:1;rotate:0deg}}
+.wr-host .cartoon-tv .c-empty-portrait{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#e5d7b6;color:#677865;font-size:clamp(25px,4vw,47px)}
+.wr-host .cartoon-tv .c-workroom .c-main-desk{bottom:24%;height:27%}.wr-host .cartoon-tv .c-workroom .c-desk-paper,.wr-host .cartoon-tv .c-workroom .c-desk-stamp{bottom:42%}
+/* The two portraits are placed at the same optical level on each flank. */
+.wr-host .cartoon-tv .c-guest,.wr-host .cartoon-tv .c-guest.anonymous{height:29%;bottom:16%;width:15%;grid-template-rows:minmax(0,1fr) clamp(27px,4vh,42px);align-items:end;opacity:1}
+.wr-host .cartoon-tv .c-guest .c-duel-portrait{width:92%;height:auto;max-height:100%;aspect-ratio:1.05;align-self:end;box-shadow:2px 3px #334e4040}
+.wr-host .cartoon-tv .c-guest .c-portrait-crop{inset:5px}
+.wr-host .cartoon-tv .c-guest.anonymous .c-portrait{--portrait-bg:#d8d1b3;--portrait-zoom:120%}
+.wr-host .cartoon-tv .c-guest figcaption{color:#142c23;max-width:calc(100% + 7px);padding:3px 1px;gap:4px}
+.wr-host .cartoon-tv .c-guest.winner .c-portrait{--portrait-bg:#dce8b9;animation:c-portrait-bounce .5s .1s both}.wr-host .cartoon-tv .c-guest.defeated .c-portrait{--portrait-bg:#e9cfb8}
+/* Small variants retain the same frame and face framing, not full figures. */
+.wr-host .cartoon-tv .c-bonus-person .c-bonus-portrait{grid-row:1;grid-column:1;width:min(100%,48px);height:auto;aspect-ratio:1;max-height:100%;padding:2px;--portrait-tilt:-2deg}
+.wr-host .cartoon-tv .c-bonus-portrait .c-portrait-crop,.wr-host .cartoon-tv .c-ranking-portrait .c-portrait-crop,.wr-host .cartoon-tv .c-report-portrait .c-portrait-crop{inset:2px}
+.wr-host .cartoon-tv .c-bonus-portrait::after,.wr-host .cartoon-tv .c-ranking-portrait::after,.wr-host .cartoon-tv .c-report-portrait::after{inset:0}
+.wr-host .cartoon-tv .c-report-portrait{width:clamp(30px,3vw,49px);height:auto;aspect-ratio:1;flex:0 0 auto;--portrait-tilt:-1deg}
+.wr-host .cartoon-tv .c-ranking-portrait,.wr-host .cartoon-tv .c-final-row .c-ranking-portrait{height:100%;max-height:46px;width:auto;aspect-ratio:1;flex-shrink:0;--portrait-tilt:0deg}
+.wr-host .cartoon-tv .c-winner-portrait{display:grid;place-items:center;left:25%;width:33%;top:30%;bottom:15%;animation:none}
+.wr-host .cartoon-tv .c-champion-portrait{width:90%;height:auto;max-height:100%;aspect-ratio:1.08;--portrait-tilt:-3deg;animation:c-pop .65s .2s both;box-shadow:6px 7px #334e4066}
+.wr-host .cartoon-tv .c-champion-portrait .c-portrait-crop{inset:8px}.wr-host .cartoon-tv .c-prize{right:0;top:3%;z-index:4;animation-delay:.75s}
+/* No different background system: portraits sit on the same muted surface. */
+.wr-host .cartoon-tv:is([data-phase=briefing],[data-phase=warmup],[data-phase=compose]) .scene-back,.wr-host .cartoon-tv:is([data-phase=vote],[data-phase=duelReveal]) .scene-back{background:#55796d}
+.wr-host .cartoon-tv .c-staff-person .actor-name,.wr-host .cartoon-tv .c-guest figcaption .actor-name{color:#fffaf0!important}
+.wr-host .cartoon-tv .c-caption,.wr-host .cartoon-tv .c-instruction{color:#fffaf0}
+.wr-host .cartoon-tv .c-winner-score span{color:#142c23}
+.wr-host .cartoon-phone .c-phone-portrait{display:block;width:74px;height:auto;aspect-ratio:1;max-height:80px;flex-shrink:0;--portrait-tilt:-1deg}
+.wr-host .cartoon-phone .avatar-pick .c-phone-portrait{width:100%;max-height:none;aspect-ratio:1;--portrait-tilt:0deg}
+.wr-host .cartoon-phone .c-phone-portrait .c-portrait-crop{inset:3px}
+/* Portrait aspect is slightly vertical. Protect faces under broad hats and ears. */
+.wr-host .c-portrait{--portrait-zoom:126%;aspect-ratio:.9}
+.wr-host .c-portrait[data-portrait=hare]{--portrait-zoom:95%}
+.wr-host .c-portrait[data-portrait=domovoy]{--portrait-zoom:116%}
+.wr-host .c-portrait[data-portrait=fox]{--portrait-zoom:128%}
+.wr-host .c-portrait[data-portrait=leshy]{--portrait-zoom:124%}
+.wr-host .c-portrait[data-portrait=witch]{--portrait-zoom:123%}
+.wr-host .c-portrait[data-portrait=bear]{--portrait-zoom:129%}
+.wr-host .c-portrait[data-portrait=raven]{--portrait-zoom:126%}
+.wr-host .c-portrait[data-portrait=vasilisa]{--portrait-zoom:116%}
+.wr-host .c-portrait[data-portrait=frog]{--portrait-zoom:126%}
+.wr-host .c-portrait[data-portrait=mermaid]{--portrait-zoom:125%}
+.wr-host .cartoon-tv .c-staff-floor{height:23%;bottom:3.5%}
+.wr-host .cartoon-tv .c-staff-portrait{aspect-ratio:.9;max-width:92%}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-portrait{width:80%;max-width:100px;max-height:100%}
+.wr-host .cartoon-tv .c-guest .c-duel-portrait{width:84%;aspect-ratio:.9}
+.wr-host .cartoon-tv .c-champion-portrait{width:85%;aspect-ratio:.98}
+.wr-host .cartoon-tv .c-workroom .c-main-desk{bottom:25%;height:26%}
+.wr-host .cartoon-tv .c-workroom .c-desk-paper,.wr-host .cartoon-tv .c-workroom .c-desk-stamp{bottom:42%}
+/* The original workroom selector was narrower; explicitly allocate portrait space. */
+.wr-host .cartoon-tv .c-workroom .c-staff-floor{height:23%;bottom:3.5%}
+.wr-host .cartoon-tv .c-briefing .c-staff-floor{height:18.5%;bottom:6.5%}
+.wr-host .cartoon-tv .c-staff-portrait{aspect-ratio:1}
+.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-portrait{aspect-ratio:.86;width:81%}
+.wr-host .cartoon-tv .c-ranking-row>.c-ranking-portrait,.wr-host .cartoon-tv .c-final-row>.c-ranking-portrait{flex:0 0 auto!important;aspect-ratio:1!important;width:clamp(23px,3.2vw,43px)!important;height:auto!important;max-height:100%!important;overflow:visible}
+.wr-host .cartoon-tv .c-final-row>.c-ranking-portrait{width:clamp(23px,2.4vw,36px)!important}
+.wr-host .cartoon-tv .c-final-row>.c-ranking-portrait .c-portrait-crop{display:block;position:absolute;inset:2px;max-width:none;overflow:hidden}
+.wr-host .cartoon-tv .c-final-row>.c-ranking-portrait .c-portrait-crop img{width:var(--portrait-zoom)!important;height:auto!important;max-width:none!important;max-height:none!important}
