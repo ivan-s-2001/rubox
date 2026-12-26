@@ -448,3 +448,38 @@
 .wr-host .report-card.very-long .report-author{font-size:clamp(13px,1.25vw,19px)}.wr-host .report-card.very-long .report-author img{width:25px;height:30px}
 /* Keep the tenth ranking line above the illustrated lower curl, not just the DOM border. */
 .wr-host .final-list{padding-bottom:14px}
+
+/* Physical presentation of small labels, distinct from the main answer scrolls. */
+.wr-host .world-kicker{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:76%;padding:4px clamp(15px,1.5vw,25px);background:linear-gradient(100deg,#241a11ee,#543924f7 47%,#241a11ee);box-shadow:0 3px 6px #0008,inset 0 1px #b3824477,inset 0 -1px #ad814877;clip-path:polygon(0 11%,97% 0,100% 20%,98% 90%,2% 100%,0 80%);letter-spacing:.025em;line-height:1.04}
+.wr-host .duel-world .world-kicker,.wr-host .report-world .world-kicker{left:50%;right:auto;top:1%;font-size:clamp(15px,1.3vw,23px)}
+.wr-host .world-timer{width:clamp(88px,9vw,142px);right:2%;top:2.2%}
+.wr-host .world-timer>div{justify-content:center;align-items:baseline;gap:4px;background:radial-gradient(ellipse at 38% 30%,#715035,#3b2518 65%,#21170f);border:2px solid #bc925d;border-radius:46% 43% 42% 45% / 25% 28% 22% 25%;box-shadow:inset 0 0 0 2px #352215,0 4px 8px #0009;padding:5px 5px 6px;color:#ffe1a0;white-space:nowrap}
+.wr-host .world-timer b{font-size:clamp(30px,3.8vw,60px)}
+.wr-host .world-instruction,.wr-host .duel-caption{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:64%;padding:5px clamp(14px,1.8vw,28px);background:linear-gradient(100deg,#20180ee8,#4b321ff4 45%,#21170ee8);box-shadow:inset 0 1px #b3824470,inset 0 -1px #b3824470,0 4px 8px #0008;clip-path:polygon(0 12%,98% 0,100% 22%,99% 86%,1% 100%,0 76%);color:#ffe7b0;line-height:1.12}
+.wr-host .duel-caption{max-width:58%;bottom:1.4%;font-size:clamp(13px,1.25vw,21px)}
+.wr-host .world-instruction{max-width:60%;bottom:2.4%;font-size:clamp(17px,1.7vw,28px)}
+.wr-host .witch-player:not(.champion) figcaption{bottom:1%;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:97%;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;min-width:0;background:none;border:solid transparent;border-width:7px 10px;border-image:url('/assets/word-remix/scroll-open.webp') 80 46 80 46 fill stretch;padding:0 3px;color:#362211;box-shadow:none;filter:drop-shadow(0 3px 3px #100a05aa);text-shadow:none;white-space:nowrap}
+.wr-host .witch-player:not(.champion) figcaption .actor-name{flex:0 1 auto;min-width:0;max-width:100%;margin:0;border:0;border-image:none;padding:0;font-size:clamp(13px,1.25vw,23px);line-height:1.05;color:#362211;text-shadow:none;background:none;transform:none;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.wr-host .witch-player:not(.champion) figcaption .actor-name.name-long{font-size:clamp(12px,1.1vw,20px)}.wr-host .witch-player:not(.champion) figcaption .actor-name.name-very-long{font-size:clamp(11px,.95vw,18px)}
+.wr-host .witch-player:not(.champion) figcaption b{flex:0 0 auto;color:#60411f;min-width:12px;border-left:1px solid #88643c80;padding-left:4px;margin:0;font:bold clamp(12px,1.15vw,20px)/1 Podkova,Georgia,serif;text-shadow:none;white-space:nowrap}
+.wr-host .duel-actor.witch-player:not(.champion) figcaption{bottom:-3%;max-width:82%;gap:6px;padding:1px 5px}
+.wr-host .duel-actor.witch-player:not(.champion) figcaption .actor-name{font-size:clamp(16px,1.6vw,27px)}
+.wr-host .duel-actor.witch-player:not(.champion) figcaption .actor-name.name-long{font-size:clamp(14px,1.3vw,22px)}
+.wr-host .duel-actor.witch-player:not(.champion) figcaption .actor-name.name-very-long{font-size:clamp(12px,1.15vw,18px)}
+.wr-host .duel-actor figcaption .actor-marker{flex:0 0 24px;min-width:24px;height:24px;font-size:15px;margin-left:0}
+.wr-host .anonymous .actor-letter{bottom:-3%;padding:2px 6px;border:solid transparent;border-width:7px 12px;border-image:url('/assets/word-remix/scroll-open.webp') 80 46 80 46 fill stretch;color:#67411d;font-size:clamp(20px,2.1vw,35px);text-shadow:none}
+/* The illustrated book's hanging bookmark extends below its actual block.
+   Align the book block to the table plane and let the bookmark hang over the rim. */
+.wr-host .book-world:is(.writing,.spell,.interlude) .book-main[src$="/book-open.webp"]{bottom:calc(var(--book-contact) - 2.8vh)}
+/* Ten-person crowd is staged in depth; the innermost two step back slightly,
+   separating the labels that otherwise collided with the front row. */
+.wr-host .witch-cast:has(.position-9) .position-8,.wr-host .witch-cast:has(.position-9) .position-9{bottom:11%;height:25%}
+.wr-host .witch-cast:has(.position-9) .witch-player:not(.champion) figcaption{max-width:10.6vw;border-width:7px 7px;padding:0 2px;gap:3px}
+.wr-host .witch-cast:has(.position-9) .witch-player figcaption .actor-name.name-long{font-size:clamp(11px,1.05vw,18px)}
+.wr-host .witch-cast:has(.position-9) .witch-player figcaption b{font-size:clamp(11px,1.05vw,19px)}
+.wr-host .witch-cast:has(.position-9) .witch-player:not(.champion) figcaption{max-width:10.8vw}
+.wr-host .witch-cast:has(.position-9) .witch-player figcaption .actor-name.name-long{font-size:clamp(11px,.96vw,18px)}
+
+.wr-host .duel-caption.has-bonus{font-size:clamp(14px,1.4vw,23px);color:#ffe8b7;background:linear-gradient(100deg,#35220ff0,#5f3b1cf7 50%,#35220ff0);animation:bonus-label .48s .42s both ease-out}
+@keyframes bonus-label{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.wr-host .duel-caption.has-bonus{animation:none}}
