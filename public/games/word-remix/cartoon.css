@@ -546,3 +546,103 @@
 .wr-host .cartoon-tv .world-phase[data-phase=vote] .c-answer-paper.side-1{animation-delay:.12s}
 @keyframes c-answer-unfold{0%{opacity:0;transform:translateY(-16px) rotate(var(--angle,0deg)) scale(.97,.08)}50%{opacity:1;transform:translateY(1px) rotate(var(--angle,0deg)) scale(1,1.02)}100%{opacity:1;transform:translateY(0) rotate(var(--angle,0deg)) scale(1,1)}}
 @media(prefers-reduced-motion:reduce){.wr-host .cartoon-tv .c-source-word,.wr-host .cartoon-tv .stamp-score strong{transition:none!important}}
+/* First-round hook / real interactive postal demonstration. Keep the approved calm
+   green studio, illustrated portrait system and cream paper; no new skin. */
+.wr-host .cartoon-tv .c-hook-mail{position:absolute;left:15%;top:38%;width:18%;height:26%;display:grid;place-items:center;transform:rotate(-8deg);z-index:3;animation:c-hook-arrive .9s .4s both;isolation:isolate;color:#26332f}
+.wr-host .cartoon-tv .c-hook-mail .c-hook-envelope{width:100%;height:100%;inset:0;object-position:center}
+.wr-host .cartoon-tv .c-hook-mail span{position:relative;margin-top:12%;text-align:center;line-height:1.04;transform:rotate(8deg);font:800 clamp(12px,1.4vw,25px)/1.07 Golos,system-ui,sans-serif;background:#fff2d6;padding:4px 8px;max-width:85%;color:#26332f;box-shadow:2px 2px #26332f60}
+@keyframes c-hook-arrive{0%{translate:-60vw -30vh;rotate:-20deg;opacity:0}70%{translate:3vw 1vh;rotate:4deg;opacity:1}100%{translate:0 0;rotate:0;opacity:1}}
+.wr-host .cartoon-tv[data-phase=roundIntro][data-round="1"] .scene-back{background:#55796d}
+.wr-host .cartoon-tv[data-phase=roundIntro][data-round="1"] #bayun-rig{left:2%;top:27%;bottom:auto;width:23%;height:42%;z-index:2}
+.wr-host .cartoon-tv .c-opening{background:transparent;overflow:hidden}
+.wr-host .cartoon-tv .c-opening h1{position:absolute;top:11.5%;left:25%;right:5%;font:850 clamp(28px,3.55vw,58px)/1.04 Golos,system-ui,sans-serif;letter-spacing:-.04em;color:#fff4d9;text-wrap:balance;text-align:left;max-width:72%;margin:0}
+.wr-host .cartoon-tv .c-opening-mail{position:absolute;left:27%;width:34%;top:26%;bottom:34%;display:grid;place-items:center;isolation:isolate;z-index:3}
+.wr-host .cartoon-tv .c-opening-envelope{inset:0;width:100%;height:100%;object-position:center;filter:none;opacity:1;transform:rotate(-4deg);transition:opacity .35s ease,transform .6s cubic-bezier(.15,.83,.3,1)}
+.wr-host .cartoon-tv .c-opening-letter{position:absolute;inset:2% 1%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:clamp(7px,1.5vh,16px);background:#fffaf0;border:2px solid #26332f;padding:clamp(16px,2.1vw,36px);box-shadow:4px 5px #283e3654;opacity:0;transform-origin:top;transform:translateY(12px) scale(.92,.08) rotate(-1.3deg);transition:opacity .28s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.wr-host .cartoon-tv .c-opening-letter small{font:750 clamp(13px,1.4vw,22px)/1.05 Golos,system-ui,sans-serif;letter-spacing:.04em;color:#a83e30}
+.wr-host .cartoon-tv .c-opening-letter p{font:800 clamp(25px,3.15vw,52px)/1.08 Golos,system-ui,sans-serif;letter-spacing:-.04em;text-wrap:balance;color:#26332f}
+.wr-host .cartoon-tv .c-opening-letter>span{font:650 clamp(14px,1.35vw,22px)/1.2 Golos,system-ui,sans-serif;color:#42634f}
+.wr-host .cartoon-tv .c-opening-destination{position:absolute;right:4%;width:32%;top:27%;bottom:34%;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,20px);color:#fff4d9;text-align:left;padding-left:clamp(12px,2vw,28px);opacity:0;transform:translateX(-20px);transition:opacity .32s,transform .5s ease}
+.wr-host .cartoon-tv .c-opening-destination>small{font:750 clamp(15px,1.8vw,28px)/1.05 Golos,system-ui,sans-serif;color:#fff4d9}
+.wr-host .cartoon-tv .c-opening-tokens{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wr-host .cartoon-tv .c-opening-token{display:inline-block;background:#fffaf0;color:#26332f;border:1px solid #26332f;box-shadow:2px 2px #283e3654;font:750 clamp(15px,1.75vw,28px)/1.1 Golos,system-ui,sans-serif;padding:7px 9px;white-space:nowrap;transform:translateX(-20px) rotate(-3deg) scale(.9);opacity:0;transition:opacity .28s,transform .48s cubic-bezier(.15,.83,.3,1)}
+.wr-host .cartoon-tv .c-opening-token:nth-child(2){transition-delay:.07s}.wr-host .cartoon-tv .c-opening-token:nth-child(3){transition-delay:.14s}.wr-host .cartoon-tv .c-opening-token:nth-child(4){transition-delay:.21s}.wr-host .cartoon-tv .c-opening-token:nth-child(5){transition-delay:.28s}.wr-host .cartoon-tv .c-opening-token:nth-child(6){transition-delay:.35s}
+.wr-host .cartoon-tv .c-opening-next{display:grid;gap:6px;border-left:3px solid #f3d09b;padding-left:12px;opacity:0;transform:translateY(10px);transition:opacity .32s,transform .4s}
+.wr-host .cartoon-tv .c-opening-next b{font:800 clamp(16px,2vw,32px)/1.08 Golos,system-ui,sans-serif;color:#fff4d9}.wr-host .cartoon-tv .c-opening-next span{font:650 clamp(13px,1.45vw,22px)/1.12 Golos,system-ui,sans-serif;color:#e3ead7}
+.wr-host .cartoon-tv :is([data-intro-beat="1"],[data-intro-beat="2"],[data-intro-beat="3"]) .c-opening-envelope{opacity:0;transform:translateY(-15px) rotate(-4deg) scale(.87)}
+.wr-host .cartoon-tv :is([data-intro-beat="1"],[data-intro-beat="2"],[data-intro-beat="3"]) .c-opening-letter{opacity:1;transform:translateY(0) scale(1) rotate(-1deg)}
+.wr-host .cartoon-tv :is([data-intro-beat="2"],[data-intro-beat="3"]) .c-opening-destination,.wr-host .cartoon-tv :is([data-intro-beat="2"],[data-intro-beat="3"]) .c-opening-token,.wr-host .cartoon-tv [data-intro-beat="3"] .c-opening-next{opacity:1;transform:none}
+.wr-host .cartoon-tv .c-opening-call{position:absolute;bottom:27%;left:27%;right:4%;display:flex;justify-content:flex-start;align-items:baseline;gap:8px;white-space:nowrap;text-align:left;color:#fff4d9;font:650 clamp(13px,1.45vw,23px)/1.1 Golos,system-ui,sans-serif}
+.wr-host .cartoon-tv .c-opening-call b{font:850 clamp(16px,1.8vw,30px)/1 Golos,system-ui,sans-serif;color:#f5d399;margin-left:auto}
+.wr-host .cartoon-tv .c-intro-staff{height:22%;bottom:3.5%;left:5%;right:5%}
+.wr-host .cartoon-tv .c-mail-status{position:absolute;right:6%;bottom:3%;z-index:5;width:34%;height:30%;opacity:.58;transition:opacity .25s,transform .28s;transform:rotate(-8deg) scale(.88)}
+.wr-host .cartoon-tv .c-mail-status img{width:100%;height:100%;object-fit:contain;filter:none}
+.wr-host .cartoon-tv .c-got-mail .c-mail-status{opacity:1;transform:rotate(0) scale(1.05)}
+.wr-host .cartoon-tv .c-intro-status{font:650 clamp(10px,.95vw,16px)/1 Golos,system-ui,sans-serif;color:#fff4d8;white-space:nowrap}.wr-host .cartoon-tv .c-got-mail .c-intro-status{color:#d9f0b5;font-weight:800}
+.wr-host .cartoon-tv .c-event-mail{position:absolute;top:0;left:0;object-fit:contain;width:clamp(38px,5vw,85px);height:auto;aspect-ratio:1.3;z-index:12;pointer-events:none;will-change:transform,opacity}
+.wr-host .cartoon-tv .c-receipt-arrival .c-portrait{animation:c-receipt-reaction .66s cubic-bezier(.16,.88,.25,1) both!important}
+@keyframes c-receipt-reaction{0%,100%{scale:1;rotate:0deg;translate:0 0}40%{scale:1.06;rotate:-2deg;translate:0 -4px}72%{scale:.98;rotate:1deg;translate:0 1px}}
+.wr-host .cartoon-tv .c-warm-progress{display:flex;gap:3px;flex-shrink:0;align-items:center}.wr-host .cartoon-tv .c-warm-progress i{width:clamp(7px,.65vw,11px);height:clamp(7px,.65vw,11px);border:1px solid #fff4d8;border-radius:1px;background:transparent}.wr-host .cartoon-tv .c-warm-progress[data-progress="1"] i:first-child,.wr-host .cartoon-tv .c-warm-progress[data-progress="2"] i{background:#d9f0b5;border-color:#d9f0b5}
+.wr-host .cartoon-tv .c-registration .c-work-board{padding:clamp(13px,2vw,32px);gap:0}
+.wr-host .cartoon-tv .c-registration .meter-text{margin-top:7px}
+.wr-host .cartoon-tv .c-mail-drop{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:clamp(40px,7vh,65px);margin-top:10px;color:#42574e;font:650 clamp(13px,1.3vw,21px)/1.1 Golos,system-ui,sans-serif}
+.wr-host .cartoon-tv .c-mail-drop .c-mail-tray{position:static;width:clamp(72px,8vw,125px);height:100%;object-fit:contain;object-position:center}
+@media (max-width:1500px){.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-warm-progress{gap:2px}.wr-host .cartoon-tv .c-staff:is([data-count="8"],[data-count="9"],[data-count="10"]) .c-staff-meta{gap:3px}.wr-host .cartoon-tv .c-opening-call{gap:5px}}
+/* Controller: one private task at a time; send only when valid. Never expose a
+   personal answer in the shared screen. Acknowledge the no-score sample once. */
+.wr-host .cartoon-phone .intro-mail-phone,.wr-host .cartoon-phone .warm-sequence{display:flex;flex-direction:column;gap:13px;width:100%;max-width:520px;margin:0 auto;text-align:left;padding:8px 0 16px}
+.wr-host .cartoon-phone .intro-mail-mark{display:grid;place-items:center;height:clamp(75px,18vh,130px)}.wr-host .cartoon-phone .intro-mail-mark img{width:46%;height:100%;object-fit:contain}
+.wr-host .cartoon-phone .intro-mail-phone h1{font-size:clamp(23px,6.6vw,33px);line-height:1.05;margin:0;text-wrap:balance}.wr-host .cartoon-phone .intro-mail-phone p{font-size:15px;margin:0;line-height:1.25;color:#40584c}
+.wr-host .cartoon-phone .intro-small,.wr-host .cartoon-phone .warm-help{font-size:13px!important;color:#40584c;line-height:1.35}
+.wr-host .cartoon-phone .intro-receive{width:100%;min-height:48px}.wr-host .cartoon-phone .host-intro-skip{width:100%;min-height:42px;font-size:13px;margin-top:4px}
+.wr-host .cartoon-phone .intro-sample{display:grid;gap:9px;padding:13px;border:1px solid #768b76;background:#fffaf0;border-radius:6px}.wr-host .cartoon-phone .intro-sample>small{font-size:12px;color:#a83e30;font-weight:700}.wr-host .cartoon-phone .intro-sample>p:first-of-type{font-size:18px;font-weight:750;color:#26332f;line-height:1.15}
+.wr-host .cartoon-phone .intro-token-line{display:flex;gap:5px;flex-wrap:wrap}.wr-host .cartoon-phone .intro-token-line span{background:#e8e4cf;border:1px solid #7f8e73;padding:5px 7px;border-radius:3px;font-size:14px;font-weight:650;line-height:1.1;color:#26332f}
+.wr-host .cartoon-phone .warm-sequence h1{font-size:clamp(22px,6vw,31px);line-height:1.05;margin:0}.wr-host .cartoon-phone .warm-steps{display:flex;gap:8px}.wr-host .cartoon-phone .warm-step{flex:1;background:#e5ddc8;padding:8px 9px;text-align:center;border-radius:3px;font-size:14px;font-weight:750;color:#4f6454;border:1px solid #b1b9a2}.wr-host .cartoon-phone .warm-step.is-current{background:#305d50;color:#fffaf0;border-color:#305d50}.wr-host .cartoon-phone .warm-step.is-done{background:#d9edbd;color:#315d41;border-color:#8ba480}
+.wr-host .cartoon-phone .warm-sequence .warm-question{display:grid;gap:9px;padding:12px;margin:0;background:#fffaf0;border:1px solid #8a9b82;border-radius:4px;box-shadow:2px 3px #344c4326}
+.wr-host .cartoon-phone .warm-letter-kicker{display:flex;align-items:center;gap:8px;color:#a83e30;font-size:13px;font-weight:750}.wr-host .cartoon-phone .warm-letter-kicker img{width:37px;height:27px;object-fit:contain}.wr-host .cartoon-phone .warm-sequence .warm-question h2{font-size:clamp(19px,5.6vw,25px);line-height:1.15;letter-spacing:-.025em;margin:0;color:#26332f}
+.wr-host .cartoon-phone .warm-label{font-size:12px;font-weight:650;color:#42574e}.wr-host .cartoon-phone .warm-sequence textarea{width:100%;min-height:90px;max-height:210px;font-size:16px;line-height:1.35;padding:9px;border:1px solid #879b83;background:#fffdf5;border-radius:4px;box-shadow:none;resize:vertical;color:#26332f}
+.wr-host .cartoon-phone .warm-counter{display:flex;gap:7px;align-items:baseline;min-height:22px;font-size:12px;line-height:1.2;color:#8f493c}.wr-host .cartoon-phone .warm-counter b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.wr-host .cartoon-phone .warm-counter span{margin-left:auto;text-align:right}.wr-host .cartoon-phone .warm-counter[data-valid="true"]{color:#315d41}
+.wr-host .cartoon-phone .warm-submit{height:48px;min-height:48px;width:100%}.wr-host .cartoon-phone .warm-submit:disabled{opacity:.55;cursor:not-allowed}.wr-host .cartoon-phone .warm-finished{display:grid;place-items:center;text-align:center;padding:20px 10px;gap:10px;background:#fffaf0;border:1px solid #9db18d;border-radius:4px}.wr-host .cartoon-phone .warm-finished img{width:85px;height:85px;object-fit:contain}.wr-host .cartoon-phone .warm-finished h2,.wr-host .cartoon-phone .warm-finished p{margin:0}
+@media(prefers-reduced-motion:reduce){.wr-host .cartoon-tv .c-opening-envelope,.wr-host .cartoon-tv .c-opening-letter,.wr-host .cartoon-tv .c-opening-destination,.wr-host .cartoon-tv .c-opening-token,.wr-host .cartoon-tv .c-opening-next{transition:none!important}.wr-host .cartoon-tv .c-receipt-arrival .c-portrait{animation:none!important}}
+/* The TV is a show, not a dashboard. A single unobtrusive sound control
+   stays available even mid-game; it opens only on an explicit PC click. */
+.tv.theme-word-remix .wr-audio-controls{position:fixed;bottom:2.5%;right:1.55%;z-index:20;color:#fff4d9;isolation:isolate}
+.tv.theme-word-remix .wr-audio-controls summary{list-style:none;display:grid;place-items:center;width:34px;height:34px;cursor:pointer;background:#263f36d0;border-radius:4px;box-shadow:2px 3px #29463c70;opacity:.72}
+.tv.theme-word-remix .wr-audio-controls summary::-webkit-details-marker{display:none}
+.tv.theme-word-remix .wr-audio-controls summary:hover,.tv.theme-word-remix .wr-audio-controls summary:focus-visible,.tv.theme-word-remix .wr-audio-controls[open] summary{opacity:1;outline-color:#fff4d9}
+.tv.theme-word-remix .wr-audio-controls summary svg{width:20px;height:20px}
+.tv.theme-word-remix .wr-audio-controls .sound-panel{position:absolute;bottom:42px;right:0;display:grid;gap:12px;width:210px;max-width:none;padding:15px;background:#fffaf0;color:#26332f;box-shadow:3px 4px #29463c;border:1px solid #26332f}
+.tv.theme-word-remix .wr-audio-controls .sound-panel label{max-width:none;color:#42574e;font-size:13px}
+.tv.theme-word-remix .wr-audio-controls .sound-panel .secondary{color:#26332f;background:#e6cfa7;border:1px solid #789082;font-weight:700}
+.wr-host .cartoon-tv .c-ballot-progress{white-space:nowrap;color:#f8da9f;font-variant-numeric:tabular-nums}
+.wr-host .cartoon-tv .c-composing .c-work-board{padding:clamp(13px,2vw,32px);gap:0}
+/* One visual world, three changing sets of paperwork. The chapter changes the
+   ink and props rather than changing the whole design or making a slideshow. */
+.wr-host .cartoon-tv .c-chapter{display:flex;align-items:center;gap:12px;padding:7px 13px}
+.wr-host .cartoon-tv .c-chapter-number{display:inline-flex;align-items:baseline;color:#f5d399;font-weight:900;font-size:1.28em;line-height:1}
+.wr-host .cartoon-tv .c-chapter-number i{font-style:normal;font-weight:600;font-size:.57em;color:#e5e5ce;margin-left:2px}
+.wr-host .cartoon-tv[data-round="2"]:is([data-phase=briefing],[data-phase=warmup],[data-phase=compose],[data-phase=letter],[data-phase=vote],[data-phase=duelReveal],[data-phase=reveal]) .scene-back{background:#465f69}
+.wr-host .cartoon-tv[data-round="3"]:is([data-phase=warmup],[data-phase=compose],[data-phase=letter],[data-phase=vote],[data-phase=duelReveal],[data-phase=reveal],[data-phase=complete]) .scene-back{background:#75684c}
+.wr-host .cartoon-tv[data-round="2"] .c-chapter{background:#344a53}.wr-host .cartoon-tv[data-round="3"] .c-chapter{background:#4b442f}
+.wr-host .cartoon-tv[data-phase=roundIntro]:is([data-round="2"],[data-round="3"]) .scene-back{background:#465f69}
+.wr-host .cartoon-tv[data-phase=roundIntro][data-round="3"] .scene-back{background:#75684c}
+.wr-host .cartoon-tv .c-chapter-intro{overflow:hidden;background:transparent;position:absolute;inset:0}
+.wr-host .cartoon-tv .c-chapter-intro .c-chapter{left:3%;top:3%;translate:none}
+.wr-host .cartoon-tv[data-phase=roundIntro]:is([data-round="2"],[data-round="3"]) #bayun-rig{left:6%;top:22%;bottom:auto;width:27%;height:43%;z-index:2}
+.wr-host .cartoon-tv .c-intro-prop{position:absolute;left:11%;bottom:8%;width:26%;height:26%;z-index:4;animation:c-chapter-prop .65s .25s both}
+.wr-host .cartoon-tv .c-intro-prop .c-intro-main{inset:0;width:88%;height:100%;object-fit:contain;filter:drop-shadow(3px 4px #293b3480);transform:rotate(-8deg)}
+.wr-host .cartoon-tv .c-intro-prop .c-intro-stamp{position:absolute;right:2%;bottom:5%;width:37%;height:55%;object-fit:contain;transform:rotate(12deg);filter:none;animation:c-chapter-stamp .45s .9s both}
+.wr-host .cartoon-tv .c-intro-paper{position:absolute;left:36%;right:7%;top:14%;bottom:22%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:clamp(8px,2vh,21px);padding:clamp(20px,3vw,54px);color:#26332f;background:#fffaf0;border:2px solid #26332f;box-shadow:4px 5px #273a354f;transform:rotate(.8deg);animation:c-chapter-paper .6s .35s both}
+.wr-host .cartoon-tv .c-intro-paper>small{font:800 clamp(12px,1.3vw,23px)/1.1 Golos,system-ui,sans-serif;letter-spacing:.08em;color:#a83e30}
+.wr-host .cartoon-tv .c-intro-paper h1{font:900 clamp(35px,4.4vw,75px)/.98 Golos,system-ui,sans-serif;letter-spacing:-.05em;margin:0;text-wrap:balance;color:#26332f}
+.wr-host .cartoon-tv .c-intro-paper p{font:650 clamp(20px,2.1vw,36px)/1.16 Golos,system-ui,sans-serif;color:#42574e;margin:0;text-wrap:pretty}
+.wr-host .cartoon-tv .c-intro-todo{border-top:1px solid #c3cdbf;padding-top:clamp(9px,1.5vh,20px);display:grid;grid-template-columns:clamp(28px,4vw,62px) 1fr;grid-template-rows:auto auto;gap:2px 12px;width:100%;align-items:center}
+.wr-host .cartoon-tv .c-intro-todo span{grid-row:span 2;display:grid;place-items:center;aspect-ratio:1;background:#294a3d;border:1px solid #26332f;color:#fff4d9;font:850 clamp(20px,3vw,42px)/1 Golos,system-ui,sans-serif;transform:rotate(-4deg);box-shadow:2px 2px #31443c50}
+.wr-host .cartoon-tv .c-intro-todo strong{font:800 clamp(18px,2.05vw,34px)/1.1 Golos,system-ui,sans-serif}.wr-host .cartoon-tv .c-intro-todo small{font:650 clamp(13px,1.35vw,22px)/1.15 Golos,system-ui,sans-serif;color:#536456}
+.wr-host .cartoon-tv .c-intro-foot{position:absolute;bottom:10%;left:40%;right:6%;color:#fff4d9;text-align:center;font:700 clamp(16px,1.8vw,30px)/1.18 Golos,system-ui,sans-serif;text-wrap:balance;animation:c-chapter-prop .5s .8s both}
+@keyframes c-chapter-prop{0%{transform:translateY(25px) rotate(-5deg);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes c-chapter-paper{0%{transform:translate(24px,45px) rotate(4deg) scale(.96,.75);opacity:0}100%{transform:rotate(.8deg);opacity:1}}
+@keyframes c-chapter-stamp{0%{transform:translateY(-28px) rotate(-10deg) scale(1.25);opacity:0}65%{transform:translateY(3px) rotate(13deg) scale(.95);opacity:1}100%{transform:rotate(12deg) scale(1);opacity:1}}
+.wr-host .cartoon-tv .c-briefing .c-staff-floor:has(.c-staff:is([data-count="4"],[data-count="5"],[data-count="6"])){height:22%;bottom:5.5%}
+.wr-host .cartoon-tv .c-briefing .c-instruction{bottom:1.8%}
+@media (prefers-reduced-motion:reduce){.wr-host .cartoon-tv .c-intro-prop,.wr-host .cartoon-tv .c-intro-paper,.wr-host .cartoon-tv .c-intro-stamp,.wr-host .cartoon-tv .c-intro-foot{animation:none}}

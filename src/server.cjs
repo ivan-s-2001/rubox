@@ -2,7 +2,7 @@ const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),
 const E=require("./engine.cjs");const publicDir=path.resolve(__dirname,"../public");
 function addresses(){let ips=[];try{ips=Object.values(os.networkInterfaces()).flat().filter(x=>x.family==="IPv4"&&!x.internal).map(x=>x.address)}catch{} if(process.env.RUBOX_LAN_IP&&/^\d{1,3}(?:\.\d{1,3}){3}$/.test(process.env.RUBOX_LAN_IP))ips.unshift(process.env.RUBOX_LAN_IP);return [...new Set(ips)].sort((a,b)=>Number(!a.startsWith("192.168."))-Number(!b.startsWith("192.168.")))}
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".ogg":"audio/ogg",".wav":"audio/wav"};
-function createServer({file=path.join(process.cwd(),"data/session.json"),port=Number(process.env.PORT)||8765}={}){
+function createServer({file=path.join(process.cwd(),"data/session.json"),port=Number(process.env.PORT)||8765,networkAddresses=addresses}={}){
  let state=E.initial();try{const loaded=JSON.parse(fs.readFileSync(file,"utf8"));if(loaded.schema===1&&loaded.players&&loaded.phaseId)state=loaded}catch{}
  let persistedRev=-1;
  function save(){if(state.rev===persistedRev)return;fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file+".tmp",JSON.stringify(state),{mode:0o600});fs.renameSync(file+".tmp",file);persistedRev=state.rev}
@@ -17,9 +17,9 @@ function createServer({file=path.join(process.cwd(),"data/session.json"),port=Nu
   try{
    u=new URL(req.url,"http://127.0.0.1");const p=u.pathname;
    if(p==="/api/state"&&req.method==="GET"){if(E.tick(state))save();return json(res,E.project(state,auth(req)))}
-   if(p==="/api/network"&&req.method==="GET"){const ips=addresses();let actual=server.address().port;return json(res,{code:state.code,urls:[...ips,"127.0.0.1"].map(ip=>"http://"+ip+":"+actual+"/play?room="+state.code)})}
+   if(p==="/api/network"&&req.method==="GET"){const ips=networkAddresses().filter(ip=>!ip.startsWith("127."));let actual=server.address().port;return json(res,{code:state.code,urls:ips.map(ip=>"http://"+ip+":"+actual+"/play?room="+state.code),localUrl:"http://127.0.0.1:"+actual+"/play?room="+state.code})}
    if(p==="/api/qr"&&req.method==="GET"){
-    let ip=u.searchParams.get("ip");if(![...addresses(),"127.0.0.1"].includes(ip))ip=addresses()[0]||"127.0.0.1";
+    let ip=u.searchParams.get("ip");if(!networkAddresses().filter(value=>!value.startsWith("127.")).includes(ip))return json(res,{error:"Адрес сети изменился. Обновите адрес на телевизоре."},400);
     const text="http://"+ip+":"+server.address().port+"/play?room="+state.code;
     try{const QRCode=require("qrcode");const svg=await QRCode.toString(text,{type:"svg",margin:2,color:{dark:"#17191d",light:"#ffffff"}});res.writeHead(200,{"Content-Type":"image/svg+xml","Cache-Control":"no-store"});res.end(svg)}catch{return json(res,{error:"QR требует установленного пакета qrcode.",url:text},503)}return
    }

@@ -47,3 +47,10 @@ test("borrowed words retain exact punctuation and real authors, revealed only af
  s=reach(s,"vote");const v=E.view(s);assert(v.ballot.every(a=>Object.keys(a).sort().join(",")==="key,text"));assert.equal(v.duelResult,null);for(const p of s.players)if(E.view(s,p.id).me.canVote)s=step(s,p.id,"vote",{key:v.ballot[0].key});
  s=E.tick(s,s.deadline);const reveal=E.view(s).duelResult;assert.equal(reveal.answers.length,2);for(const a of reveal.answers){assert.deepEqual(a.parts,expected.get(a.id));assert.equal(a.parts.map(p=>p.text).join(""),a.text);assert(a.parts.every(p=>p.sourceId===null||a.sourceIds.includes(p.sourceId)));}const winner=reveal.answers.find(a=>a.won);assert(winner);assert(reveal.bonuses.every(b=>winner.parts.some(p=>p.sourceId===b.id)));assert.equal(reveal.bonuses.length,3);
 });
+
+test('public compose progress is count-only and host cannot skip unseen report pages',()=>{
+ let s=reach(E.init(ps(10),'report-read-all',0),'compose',2);
+ const first=E.view(s,'p0').me.tasks[0];s=step(s,'p0','compose',{slot:first.slot,items:first.tokens.slice(0,3).map(t=>t.id),seq:0});let v=E.view(s);assert.equal(v.players.find(p=>p.id==='p0').answerProgress,1);assert.equal(v.players.find(p=>p.id==='p0').ready,false);assert.equal(v.ballot.length,0);assert(!('hands' in v));assert(!('answers' in v));
+ for(const p of s.players)for(const task of E.view(s,p.id).me.tasks.filter(t=>!t.done))s=step(s,p.id,'compose',{slot:task.slot,items:task.tokens.slice(0,3).map(t=>t.id),seq:0});
+ s=reach(s,'vote',2);s=E.tick(s,s.deadline);v=E.view(s);assert.equal(v.duelResult.answers.length,10);assert(v.revealAdvanceAt>=s.startedAt+21400);assert(v.revealAdvanceAt<s.deadline);assert.throws(()=>step(s,'p0','next',{},v.revealAdvanceAt-1));assert.throws(()=>step(s,'p1','next',{},v.revealAdvanceAt));const next=step(s,'p0','next',{},v.revealAdvanceAt);assert.equal(next.phase,'letter');assert.equal(next.duel,1);
+});

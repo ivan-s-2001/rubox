@@ -511,6 +511,13 @@
       "bytes": 116454,
       "sha256": "158529c0af561193816c8b87925859d2a1b724bc685b8372931049201a2ea5c9",
       "source": "Оригинальный эскиз Баюна, trace-bayun-story-sprites.py"
+    },
+    "letter-stack.svg": {
+      "sha256": "73cd1d629bfa77465e5cffd49cece1f412b6b3d1de14926ca4955c082a502d61",
+      "bytes": 937,
+      "source": "native-svg-authoring",
+      "source_file": "letter-stack.svg",
+      "note": "Оригинальные сложенные письма для нового этапа и подтверждений."
     }
   },
   "bayunSource": {
