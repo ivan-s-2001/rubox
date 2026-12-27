@@ -12,7 +12,7 @@ export function cueFor(s,previous){
  else if(s.phase==="voteIntro")event="vote";
  else if(s.phase==="letter")return {game,event:"prompt",prompt:w.prompt};
  else if(s.phase==="vote"&&!w.isReport&&w.duel>1&&w.duel%3===1)event="duel";
- else if(s.phase==="duelReveal")event=w.duelResult?.answers?.some(a=>a.won)?"decision":w.duelResult?.cast?"duel-tie":"no-votes";
+ else if(s.phase==="duelReveal"){const r=w.duelResult,won=r?.answers?.some(a=>a.won);event=!r?.answers?.length?"no-answer":won?(w.duel===1&&r.bonuses?.length?"bonus":"decision"):r?.cast?"duel-tie":"no-votes";}
  else if(s.phase==="reveal")event="reveal";
  else if(s.phase==="final")event="title-final";
  return event?{game,event}:null;
@@ -50,7 +50,7 @@ export class Narration{
   this.cancel();const next=cueFor(s,previous);
   if(next){
     const same=!(next.game==="word-remix"&&next.event==="prompt")&&this.last&&this.last.game===next.game&&this.last.event===next.event;
-    if(!same){if(next.game==="word-remix"&&next.event==="prompt"){const generation=this.serial;this.wait=setTimeout(()=>{if(this.serial===generation)this.play(next)},750);}else this.play(next);}
+    if(!same){const delay=next.game==="word-remix"?(next.event==="prompt"?750:next.event==="bonus"?2400:0):0;if(delay){const generation=this.serial;this.wait=setTimeout(()=>{if(this.serial===generation)this.play(next)},delay);}else this.play(next);}
     this.last=next;
   }else this.last=null;
  }

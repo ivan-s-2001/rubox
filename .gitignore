@@ -7,3 +7,11 @@ test-artifacts/
 .browser-cache/
 
 __pycache__/
+
+# Local screen and gameplay evidence is never shipped as source.
+node_modules
+screens-word-remix/
+evidence-*/
+*.log
+balance-*.jsonl
+exports/

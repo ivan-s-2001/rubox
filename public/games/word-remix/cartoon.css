@@ -665,3 +665,12 @@
 .wr-host .wr-exit-dialog article div{display:grid;gap:8px;margin-top:8px}
 .wr-host .wr-exit-dialog button{min-height:46px;padding:10px 12px;border:1px solid #8a9b82;border-radius:4px;background:#d9e8bf;color:#29483c;font:750 15px/1.1 Golos,system-ui,sans-serif;cursor:pointer}
 .wr-host .wr-exit-dialog button[data-confirm]{background:#fffaf0;color:#a83e30;border-color:#a83e30}
+/* Explicit point receipt on each player's phone, not an unexplained total. */
+.wr-host .cartoon-phone .score-breakdown{background:#fffaf0;border:1px solid #aeb8a1;border-radius:4px;padding:12px;display:grid;gap:8px;color:#26332f}
+.wr-host .cartoon-phone .score-breakdown h3{font:800 16px/1.1 Golos,system-ui,sans-serif;margin:0 0 2px}
+.wr-host .cartoon-phone .score-breakdown>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;font:650 13px/1.2 Golos,system-ui,sans-serif;padding:4px 0;border-top:1px solid #e8e4d7}
+.wr-host .cartoon-phone .score-breakdown b{color:#326b50;font:850 16px/1 Golos,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wr-host .cartoon-phone .vote-accepted{display:grid;gap:8px;align-items:start;text-align:left;padding:14px;overflow-wrap:anywhere}
+.wr-host .cartoon-phone .vote-accepted h3{font:850 18px/1.1 Golos,system-ui,sans-serif;margin:0;color:#315d41}
+.wr-host .cartoon-phone .vote-accepted p{font:650 16px/1.3 Golos,system-ui,sans-serif;margin:0}
+.wr-host .cartoon-phone .vote-accepted small{font:600 13px/1.2 Golos,system-ui,sans-serif;color:#42574e}

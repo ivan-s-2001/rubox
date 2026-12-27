@@ -32,6 +32,7 @@ jobs:
           node test/word-remix-ui-polish.cjs
           node test/word-remix-long-browser.cjs
           node test/word-remix-report-browser.cjs
+          node test/word-remix-ten-live.cjs
           node test/word-remix-rig-browser.cjs
           node test/word-remix-resize-browser.cjs
           node test/word-remix-sound-browser.cjs

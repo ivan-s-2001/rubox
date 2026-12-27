@@ -93,7 +93,7 @@ function openBallot(s,at){if(!current(s).entries.length||!eligible(s))finishDuel
 function current(s){return s.ballots[s.duel]}
 // The last report page must be shown for a readable beat before a host can
 // advance. Conventional two-answer reveals retain their short social pause.
-function revealAdvanceAt(s){if(!report(s))return s.startedAt+4800;const pages=Math.max(1,Math.ceil(current(s).entries.length/2)),duration=s.deadline-s.startedAt;return s.startedAt+Math.max(6000,Math.ceil(duration*(pages-1)/pages)+Math.min(2200,Math.floor(duration/pages*.75)));}
+function revealAdvanceAt(s){const result=s.duelResults.at(-1),bonusCue=s.duel===0&&result?.bonuses.length>0&&result.answers.some(a=>a.won);if(!report(s))return s.startedAt+(bonusCue?8300:4800);const pages=Math.max(1,Math.ceil(current(s).entries.length/2)),duration=s.deadline-s.startedAt;return s.startedAt+Math.max(bonusCue?8300:6000,Math.ceil(duration*(pages-1)/pages)+Math.min(2200,Math.floor(duration/pages*.75)));}
 function distribute(pool,total,entries,count){
  if(!total)return new Map(entries.map(a=>[a.key,0]));
  const rows=entries.map(a=>({key:a.key,votes:count.get(a.key),base:Math.floor(pool*count.get(a.key)/total),rem:(pool*count.get(a.key))%total}));
