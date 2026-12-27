@@ -54,3 +54,7 @@ test('public compose progress is count-only and host cannot skip unseen report p
  for(const p of s.players)for(const task of E.view(s,p.id).me.tasks.filter(t=>!t.done))s=step(s,p.id,'compose',{slot:task.slot,items:task.tokens.slice(0,3).map(t=>t.id),seq:0});
  s=reach(s,'vote',2);s=E.tick(s,s.deadline);v=E.view(s);assert.equal(v.duelResult.answers.length,10);assert(v.revealAdvanceAt>=s.startedAt+21400);assert(v.revealAdvanceAt<s.deadline);assert.throws(()=>step(s,'p0','next',{},v.revealAdvanceAt-1));assert.throws(()=>step(s,'p1','next',{},v.revealAdvanceAt));const next=step(s,'p0','next',{},v.revealAdvanceAt);assert.equal(next.phase,'letter');assert.equal(next.duel,1);
 });
+
+test('all player counts get six distinct warmups and bots use legal helper words',()=>{
+ for(let n=4;n<=10;n++){let s=E.init(ps(n),'six-prompts',0);for(let i=0;i<n;i++){const q=s.questions.flatMap(row=>[row[2*i],row[2*i+1]]);assert.equal(new Set(q).size,6);}s=reach(s,'compose',0);for(const p of s.players){const v=E.view(s,p.id);assert(v.me.tasks.every(t=>t.tokens.filter(x=>x.kind==='stock'&&/(ть|чь|ти)$/.test(x.text)).length>=4));const a=E.botAction(s,p.id,s.startedAt+3000);assert(a);const r=E.build(s,p.id,a.payload.slot,a.payload.items);assert(r.valid&&r.words<=16);}}
+});

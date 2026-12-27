@@ -1,0 +1,19 @@
+{
+  "title": "RuBox: оригинальная музыка меню и звук подключения",
+  "source": "Синтез с нуля, без сэмплов, исходник scripts/generate-menu-audio.py",
+  "license": "MIT (в составе проекта RuBox)",
+  "files": [
+    {
+      "file": "bed-menu.ogg",
+      "bytes": 243434,
+      "sha256": "b044239946b40c83ccb85b2dc15e046dd15239e140cedda99b98a07766551b00",
+      "loop": true
+    },
+    {
+      "file": "fx-join.ogg",
+      "bytes": 5371,
+      "sha256": "e12f243bf9004b9d5cb29fdf3a156c8461cf32632e6394c4b433044c522a8ee7",
+      "loop": false
+    }
+  ]
+}

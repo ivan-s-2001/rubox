@@ -221,3 +221,15 @@
 .poster-deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.35vw,25px)}
 .poster.word-remix .poster-face{background:#79572d;transform:rotate(-1.5deg) translateY(-4px)}
 @media(max-width:850px){.poster-deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+/* RuBox collection: the host picks a recognizable game poster, never chooses
+   from four visually identical action buttons. The controller remains compact. */
+.phone.theme-home .host-game-choices{display:grid;gap:8px}
+.phone.theme-home .host-game-choice{display:grid;grid-template-columns:46px minmax(0,1fr) 22px;gap:12px;align-items:center;text-align:left;width:100%;min-height:71px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font:inherit;transition:background .15s,transform .15s}
+.phone.theme-home .host-game-choice img{width:46px;height:58px;object-fit:cover;border-radius:4px;box-shadow:1px 2px #15172266}
+.phone.theme-home .host-game-choice span{display:grid;gap:5px;min-width:0}.phone.theme-home .host-game-choice b{font-size:15px;line-height:1.15;overflow-wrap:anywhere}.phone.theme-home .host-game-choice small{font-size:12px;color:var(--muted);line-height:1.15}
+.phone.theme-home .host-game-choice svg{width:20px;height:20px;opacity:.7}.phone.theme-home .host-game-choice:active:not(:disabled){transform:scale(.985)}.phone.theme-home .host-game-choice:disabled{opacity:.55}
+.phone.theme-home .host-add-bot{min-height:46px;justify-self:start;margin-top:3px;padding-inline:16px}
+.brand-lobby .qrcode.network-empty{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:#f6e2bb;color:#5f6b6b;border:1px solid #a48a61;text-align:center;padding:8px;font-size:12px;font-weight:700;line-height:1.15}
+.brand-lobby .qrcode.network-empty svg{width:42%;max-width:40px;height:auto}
+.tv.theme-word-remix .wr-poster-transition{position:fixed;left:0;top:0;width:720px;height:1080px;pointer-events:none;transform-origin:top left;z-index:40;will-change:transform,opacity;filter:drop-shadow(6px 6px 0 #17261d80)}
+.phone.theme-home .host-add-bot{justify-self:stretch;text-align:center;margin:0 0 4px;min-height:44px;background:var(--surface)}

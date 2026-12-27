@@ -7,9 +7,9 @@ test("common RuBox entry, first host, avatar uniqueness, private data, same sess
  send(s,players[0],"start");assert.equal(s.phase,"roundIntro");send(s,players[0],"next");assert.equal(s.phase,"warmup");let w=E.project(s,players[0].token).wordRemix;assert.equal(w.me.avatar,"fox");assert.equal(new Set(w.players.map(p=>p.avatar)).size,5);assert.equal(E.project(s).wordRemix.me,undefined);
  assert.equal(E.project(JSON.parse(JSON.stringify(s)),players[1].token).wordRemix.me.avatar,"witch");assert.throws(()=>E.returnLobby(s,players[1].token,s.phaseId));E.returnLobby(s,players[0].token,s.phaseId);assert.equal(s.phase,"lobby");assert.equal(s.players.length,5);assert.equal(s.wordRemix,null);
 });
-test("host pause is bounded, three seconds minimum, nonhost cannot advance",()=>{
+test("host pause preserves narration (4.8 seconds minimum), nonhost cannot advance",()=>{
  const {s,players}=setup(4);send(s,players[0],"start");for(let i=0;i<6&&s.phase!=="duelReveal";i++)E.tick(s,s.deadline);assert.equal(s.phase,"duelReveal");const start=s.wordRemix.startedAt;
- assert.throws(()=>send(s,players[1],"next",{},start+3e3));assert.throws(()=>send(s,players[0],"next",{},start+2999));send(s,players[0],"next",{},start+3000);assert.equal(s.wordRemix.duel,1);assert.equal(s.phase,"letter");E.tick(s,s.deadline);assert.equal(s.phase,"duelReveal");E.tick(s,s.deadline);assert.equal(s.wordRemix.duel,2);
+ assert.throws(()=>send(s,players[1],"next",{},start+4800));assert.throws(()=>send(s,players[0],"next",{},start+4799));send(s,players[0],"next",{},start+4800);assert.equal(s.wordRemix.duel,1);assert.equal(s.phase,"letter");E.tick(s,s.deadline);assert.equal(s.phase,"duelReveal");E.tick(s,s.deadline);assert.equal(s.wordRemix.duel,2);
 });
 test("4–10 with real outer adapter, simulated bot play, unique winner, no stale/secret projection",()=>{
  for(let n=4;n<=10;n++){

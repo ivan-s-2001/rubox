@@ -646,3 +646,22 @@
 .wr-host .cartoon-tv .c-briefing .c-staff-floor:has(.c-staff:is([data-count="4"],[data-count="5"],[data-count="6"])){height:22%;bottom:5.5%}
 .wr-host .cartoon-tv .c-briefing .c-instruction{bottom:1.8%}
 @media (prefers-reduced-motion:reduce){.wr-host .cartoon-tv .c-intro-prop,.wr-host .cartoon-tv .c-intro-paper,.wr-host .cartoon-tv .c-intro-stamp,.wr-host .cartoon-tv .c-intro-foot{animation:none}}
+/* Host controls are deliberately separated from answers. A host should never
+   leave the game while trying to tap the countdown or a word. */
+.wr-host:has(.cartoon-phone) .phone-header{padding-right:clamp(12px,4vw,25px)}
+.wr-host:has(.cartoon-phone):has(.wr-exit) .phone-shell{min-height:calc(100dvh - 67px)!important}
+.wr-host:has(.cartoon-phone) #wr-host-controls{display:flex;justify-content:flex-end;align-items:center;padding:4px max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) 14px;min-height:55px;gap:8px}
+.wr-host:has(.cartoon-phone) #wr-host-controls:empty{display:none}
+.wr-host:has(.cartoon-phone) .wr-exit{position:static;min-height:44px;min-width:100px;padding:8px 14px;background:transparent;color:#355f51;border:1px solid #99a994;font:700 14px/1.1 Golos,system-ui,sans-serif;box-shadow:none;border-radius:4px}
+.wr-host:has(.cartoon-phone) .wr-exit[data-exit=advance]{width:100%;background:#355f51;color:#fffaf0;border-color:#355f51}
+.wr-host:has(.cartoon-phone) #wr-host-controls:has(.wr-next){position:sticky;bottom:0;z-index:9;background:#f1ead8;border-top:1px solid #c2c7af;padding-top:8px;min-height:62px}
+.wr-host:has(.cartoon-phone) .wr-next{flex:1;min-height:46px;color:#fffaf0;background:#355f51;border:1px solid #29483c;font:800 16px/1.1 Golos,system-ui,sans-serif;border-radius:4px;padding:8px 14px;cursor:pointer}
+.wr-host:has(.cartoon-phone) .wr-next:disabled{opacity:.55;cursor:not-allowed}
+.wr-host .wr-exit-dialog{max-width:min(90vw,410px);width:100%;margin:auto;padding:0;background:#fffaf0;border:2px solid #26332f;box-shadow:4px 5px #26332f80;color:#26332f;overflow:visible}
+.wr-host .wr-exit-dialog::backdrop{background:#1c342ec7}
+.wr-host .wr-exit-dialog article{display:grid;gap:14px;padding:20px}
+.wr-host .wr-exit-dialog h2{font:800 25px/1.1 Golos,system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+.wr-host .wr-exit-dialog p{font:600 16px/1.35 Golos,system-ui,sans-serif;margin:0;color:#42574e}
+.wr-host .wr-exit-dialog article div{display:grid;gap:8px;margin-top:8px}
+.wr-host .wr-exit-dialog button{min-height:46px;padding:10px 12px;border:1px solid #8a9b82;border-radius:4px;background:#d9e8bf;color:#29483c;font:750 15px/1.1 Golos,system-ui,sans-serif;cursor:pointer}
+.wr-host .wr-exit-dialog button[data-confirm]{background:#fffaf0;color:#a83e30;border-color:#a83e30}

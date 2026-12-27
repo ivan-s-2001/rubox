@@ -1,5 +1,5 @@
 "use strict";
-const {WARMUPS,PROMPTS,BASIC,STOCK,FALLBACK}=require("./content.cjs");
+const {WARMUPS,PROMPTS,BASIC,STOCK,ACTION_STOCK,FALLBACK}=require("./content.cjs");
 const DURATION={briefing:15,roundIntro:11,warmup:55,composeIntro:13,compose:80,voteIntro:9,letter:3,vote:15,duelReveal:18,reveal:7};
 const AVATARS=["fox","leshy","witch","bear","domovoy","raven","vasilisa","frog","mermaid","hare"];
 const PUNCT=[".",",","?","!","…",":",";","—"],ROUNDS=3,MAX_WORDS=16;
@@ -22,8 +22,10 @@ function init(players,seed,now){
  if(!Array.isArray(players)||players.length<4||players.length>10||new Set(players.map(x=>x.id)).size!==players.length||players.some(x=>typeof x.id!=="string"||!x.id||typeof x.name!=="string"||!x.name.trim())||!Number.isFinite(now)||now<0)bad("Нужно от четырёх до десяти разных игроков");
  const s={game:"word-remix",key:"wr-"+now.toString(36)+"-"+hash(seed).toString(36),rng:hash(seed),round:0,turn:0,clock:now,players:players.map(p=>({id:p.id,name:p.name.trim().slice(0,40),bot:!!p.bot,avatar:null,score:0,received:0,bonus:0,wins:0})),priority:[],questions:[],pairSets:[],introReceipts:[],warmups:[],hands:[],drafts:[],answers:[],ballots:[],duel:0,votes:[],duelResults:[],journal:[],winner:null};
  s.priority=shuffle(s,s.players.map(p=>p.id));
- // Up to 60 warmup assignments. Within each player/round two different questions; repeats across players are allowed.
- s.questions=Array.from({length:ROUNDS},()=>shuffle(s,WARMUPS));
+ // One player never sees the same warmup twice across the three rounds;
+ // other players may see it in a different round (necessary with 10 players).
+ const questionOrder=shuffle(s,WARMUPS);
+ s.questions=Array.from({length:ROUNDS},(_,r)=>{const shift=(r*13)%questionOrder.length;return [...questionOrder.slice(shift),...questionOrder.slice(0,shift)]});
  const ids=s.players.map(p=>p.id),previous=new Set();
  s.pairSets=["headline","statement"].map(kind=>{
   let order=shuffle(s,ids),lowest=Infinity;
@@ -49,7 +51,7 @@ function makeHands(s){
    for(const text of words)base.push({text,owner:submitted?donor.id:null,kind:submitted?"donated":"stock"});
   }
   for(const text of BASIC)base.push({text,owner:null,kind:"basic"});
-  for(const text of shuffle(s,STOCK).slice(0,6))base.push({text,owner:null,kind:"stock"});
+  for(const text of [...shuffle(s,STOCK).slice(0,4),...shuffle(s,ACTION_STOCK).slice(0,4)])base.push({text,owner:null,kind:"stock"});
   for(const e of mine(s,p.id)){
   const pool=[...base];
   for(const text of [...new Set(tokenize((e.prompt.sender||"")+" "+e.prompt.text).filter(isWord))])pool.push({text,owner:null,kind:"prompt"});
@@ -91,7 +93,7 @@ function openBallot(s,at){if(!current(s).entries.length||!eligible(s))finishDuel
 function current(s){return s.ballots[s.duel]}
 // The last report page must be shown for a readable beat before a host can
 // advance. Conventional two-answer reveals retain their short social pause.
-function revealAdvanceAt(s){if(!report(s))return s.startedAt+3000;const pages=Math.max(1,Math.ceil(current(s).entries.length/2)),duration=s.deadline-s.startedAt;return s.startedAt+Math.max(6000,Math.ceil(duration*(pages-1)/pages)+Math.min(2200,Math.floor(duration/pages*.75)));}
+function revealAdvanceAt(s){if(!report(s))return s.startedAt+4800;const pages=Math.max(1,Math.ceil(current(s).entries.length/2)),duration=s.deadline-s.startedAt;return s.startedAt+Math.max(6000,Math.ceil(duration*(pages-1)/pages)+Math.min(2200,Math.floor(duration/pages*.75)));}
 function distribute(pool,total,entries,count){
  if(!total)return new Map(entries.map(a=>[a.key,0]));
  const rows=entries.map(a=>({key:a.key,votes:count.get(a.key),base:Math.floor(pool*count.get(a.key)/total),rem:(pool*count.get(a.key))%total}));
@@ -141,7 +143,7 @@ function act(old,id,action,payload,now){
  if(s.phase==="briefing"&&action==="avatar"){if(!AVATARS.includes(payload.avatar)||s.players.some(p=>p.id!==id&&p.avatar===payload.avatar))bad("Этот персонаж уже занят");s.players.find(p=>p.id===id).avatar=payload.avatar;return s;}
  // An optional rehearsal acknowledgement; not a scored action or timer gate.
  if(s.phase==="roundIntro"&&s.round===0&&action==="receiveIntro"){s.introReceipts??=[];if(!s.introReceipts.includes(id))s.introReceipts.push(id);return s;}
- if(["roundIntro","composeIntro","voteIntro","letter"].includes(s.phase)&&action==="next"&&id===s.players[0].id){advance(s,now);return s;}
+ if(["roundIntro","composeIntro","voteIntro"].includes(s.phase)&&action==="next"&&id===s.players[0].id){advance(s,now);return s;}
  if(s.phase==="duelReveal"&&action==="next"&&id===s.players[0].id){if(now<revealAdvanceAt(s))bad("Дождись раскрытия всех ответов");advance(s,now);return s;}
  if(s.phase==="briefing"&&action==="start"&&id===s.players[0].id){advance(s,now);return s;}
  if(s.phase==="warmup"&&action==="warmup"&&Number.isInteger(payload.index)&&payload.index>=0&&payload.index<=1&&!s.warmups.some(x=>x.id===id&&x.index===payload.index)){
@@ -171,19 +173,30 @@ function view(s,id=null){
  if(s.phase==="complete"){v.ranking=ranking(s).map(({id,name,score,received,bonus,wins,avatar})=>({id,name,score,received,bonus,wins,avatar}));v.history=clone(s.journal);}
  return v;
 }
+// Bots are practice partners, not a random word salad. They may only use
+// the same token IDs a human sees; no dictionary expansion or invented words.
+const botObjects=["пельмени","колбасу","чемодан","чайник","петуха","веник","медведя","телефон","сосиску","горшок","кошку","пироги","сапог","зелье","сосиски","сундук","мешок","подарок","посох","заклинание","стену","грушу","письмо","бабушку","дракона","грибы","бельё","караван","лешего"];
+function botPhrase(task,seed){
+ const tokens=task.tokens,used=new Set(),items=[],norm=t=>fold(t.text),order=[...tokens].sort((a,b)=>Number(b.kind==="donated")-Number(a.kind==="donated")||hash(a.id+seed)-hash(b.id+seed));
+ const take=pred=>{const t=order.find(t=>!used.has(t.id)&&pred(t));if(!t)return false;items.push(t.id);used.add(t.id);return true;};
+ const opener=task.prompt.kind==="slogan"&&task.prompt.text.includes("необходимо")?null:["можно","нужно","надо"][hash(seed)%3];if(opener)take(t=>norm(t)===opener);
+ // Choose a donated or neutral infinitive and an object in its original form.
+ take(t=>ACTION_STOCK.includes(norm(t))||(/(?:ть|чь|ти|ться|тись)$/u.test(norm(t))&&t.text.length>=5));
+ const known=order.filter(t=>botObjects.includes(norm(t))&&(!used.has(t.id)));if(known.length){const preferred=known.filter(t=>t.kind==="donated");const pool=preferred.length?preferred:known;const obj=pool[hash(seed+"object")%pool.length];take(t=>t.id===obj.id)}else take(t=>t.kind==="donated"&&!BASIC.includes(norm(t))&&t.text.length>3&&!/(?:ть|ться|л|ла|ли|но|ный|ная|ное)$/u.test(norm(t)));
+ // Keep the remaining fallback concise, favor selected donor objects.
+ while(items.length<3){if(!take(t=>t.kind==="donated"&&!BASIC.includes(norm(t))&&t.text.length>2)&&!take(t=>t.kind==="stock")&&!take(()=>true))break;}
+ items.push("p:!");return items;
+}
 function botAction(s,id,now){
  const v=view(s,id);if(!v.me||now-v.startedAt<800+hash(id)%1400||v.me.done)return null;
  if(v.phase==="briefing"&&!v.me.avatar)return {action:"avatar",payload:{phaseId:v.phaseId,avatar:v.me.avatarOptions.find(a=>a.available)?.avatar}};
  if(v.phase==="briefing"&&v.me.host)return {action:"start",payload:{phaseId:v.phaseId}};
  if(v.phase==="roundIntro"&&v.round===1&&!v.me.host&&!v.me.introReceived)return {action:"receiveIntro",payload:{phaseId:v.phaseId}};
- if(v.me.host&&["roundIntro","composeIntro","voteIntro","letter"].includes(v.phase))return {action:"next",payload:{phaseId:v.phaseId}};
+ if(v.me.host&&["roundIntro","composeIntro","voteIntro"].includes(v.phase))return {action:"next",payload:{phaseId:v.phaseId}};
  if(v.phase==="duelReveal"&&v.me.host&&now>=v.revealAdvanceAt)return {action:"next",payload:{phaseId:v.phaseId}};
  if(v.phase==="warmup"){const next=v.me.warmups.find(x=>!x.done);return {action:"warmup",payload:{phaseId:v.phaseId,index:next.index,text:FALLBACK[(hash(id)+v.round+next.index)%FALLBACK.length]}};}
  if(v.phase==="compose"){
-  const next=v.me.tasks.find(t=>!t.done),tokens=next.tokens,donated=tokens.filter(t=>t.kind==="donated"),items=donated.slice(0,Math.min(4,donated.length)).map(t=>t.id);
-  for(const t of tokens.filter(t=>t.kind==="basic").slice(0,2))items.push(t.id);
-  if(items.length<3)for(const t of tokens.filter(t=>t.kind==="stock").slice(0,3-items.length))items.push(t.id);
-  items.push("p:.");return {action:"compose",payload:{phaseId:v.phaseId,slot:next.slot,items,seq:(next.draft?.seq??-1)+1}};
+  const next=v.me.tasks.find(t=>!t.done),items=botPhrase(next,id+v.phaseId+next.slot);return {action:"compose",payload:{phaseId:v.phaseId,slot:next.slot,items,seq:(next.draft?.seq??-1)+1}};
  }
  if(v.phase==="vote"&&v.me.canVote){const choices=v.ballot.filter(a=>a.key!==v.me.ownKey);return {action:"vote",payload:{phaseId:v.phaseId,key:choices.length?choices[hash(id+v.phaseId)%choices.length].key:null}};}
  return null;

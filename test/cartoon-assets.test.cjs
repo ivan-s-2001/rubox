@@ -9,3 +9,5 @@ test('native cartoon SVG resources match manifest and include every avatar pose 
  for(const id of ['fox','leshy','witch','bear','domovoy','raven','vasilisa','frog','mermaid','hare'])for(const pose of ['','-work','-win','-loss'])assert(files.includes('avatar-'+id+pose+'.svg'));
  for(const name of ['room.svg','table-close.svg','desk.svg','presentation-screen.svg','cover.svg','host-body.svg','host-head.svg','host-upper-arm.svg','host-forearm.svg','doorframe.svg','door-leaf.svg',...Array.from({length:5},(_,i)=>'host-mouth-'+i+'.svg')])assert(files.includes(name),name);
 });
+
+test('original menu audio source and integrity are present',()=>{const p=path.join(root,'public/assets/menu'),m=JSON.parse(fs.readFileSync(path.join(p,'manifest.json'),'utf8'));assert.equal(m.files.length,2);for(const row of m.files){const d=fs.readFileSync(path.join(p,row.file));assert.equal(row.bytes,d.length);assert.equal(row.sha256,crypto.createHash('sha256').update(d).digest('hex'));assert.equal(d.subarray(0,4).toString(),'OggS')}assert(fs.existsSync(path.join(root,'scripts/generate-menu-audio.py')))});

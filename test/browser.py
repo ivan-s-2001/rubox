@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as d:
     tv.locator('.final-stage').wait_for();tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/('tv-final-'+str(rnd)+'.png')));host.get_by_role('button',name='В главное меню').click()
     tv.get_by_text('Выбери игру').wait_for()
    tv.wait_for_timeout(650)
-   host.reload();host.get_by_text('Управление комнатой').wait_for()
+   host.reload();host.get_by_text('Выбрать игру').wait_for()
    tv.set_viewport_size({'width':1440,'height':900});tv.wait_for_timeout(450);assert tv.evaluate('document.documentElement.scrollHeight<=window.innerHeight+2');tv.screenshot(path=str(OUT/'tv-16x10.png'))
    assert not errors,errors
    print('Browser E2E: 3 games, 12 rounds, 4 phones, 1 TV, reconnect passed, screenshots saved')

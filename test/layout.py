@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as d:
    tv.goto(base);tv.get_by_text('Выбери игру').wait_for()
    players=[act('join',code=s['code'],name=('Участник номер '+str(i+1))) for i in range(10)]
    host=players[0]['token']
-   mob.goto(base+'/play');mob.evaluate('(t)=>localStorage.setItem("rubox-token",t)',host);mob.reload();mob.get_by_text('Управление комнатой').wait_for()
+   mob.goto(base+'/play');mob.evaluate('(t)=>localStorage.setItem("rubox-token",t)',host);mob.reload();mob.get_by_text('Выбрать игру').wait_for()
    findings=[]
    def shot(id,phase,phone=True):
     tv.locator('.art-ready.phase-'+phase).wait_for();tv.wait_for_timeout(600);tv.evaluate('document.fonts.ready')

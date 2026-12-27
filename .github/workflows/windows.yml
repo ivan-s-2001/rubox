@@ -29,6 +29,7 @@ jobs:
           export CHROMIUM_PATH=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
           node test/word-remix-browser.cjs
           node test/word-remix-opening-browser.cjs
+          node test/word-remix-ui-polish.cjs
           node test/word-remix-long-browser.cjs
           node test/word-remix-report-browser.cjs
           node test/word-remix-rig-browser.cjs

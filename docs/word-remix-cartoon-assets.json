@@ -518,6 +518,13 @@
       "source": "native-svg-authoring",
       "source_file": "letter-stack.svg",
       "note": "Оригинальные сложенные письма для нового этапа и подтверждений."
+    },
+    "poster.svg": {
+      "bytes": 189387,
+      "sha256": "4484d4c89db8069d73ab22ae0c584046ace9ce07f54b628b8e8b76197d6dc276",
+      "source": "native-svg-authoring",
+      "source_file": "scripts/make-portrait-poster.py",
+      "note": "Вертикальная обложка, заголовок в контурах Podkova и Golos, оригинальный Баюн."
     }
   },
   "bayunSource": {

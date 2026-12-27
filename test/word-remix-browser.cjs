@@ -32,7 +32,7 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),{cre
  for(const p of [phone,phone2])if(await p.locator(".vote-answer").count()){await p.locator(".vote-answer").first().click();await wait(p,"Голос принят");}
  now+=3000;await get();await advance();await tv.locator(".duel-actor.witch-player").first().waitFor({timeout:8000});await capture(tv,"10-reveal-720");await capture(tv2,"11-reveal-16x10");
  assert.equal(await tv.locator(".duel-actor img").count(),2);assert.equal(await phone2.getByRole("button",{name:"Далее",exact:true}).count(),0);
- now+=3000;await get();await phone.waitForTimeout(500);await phone.getByRole("button",{name:"Далее",exact:true}).click();await phone.waitForTimeout(500);assert.equal((await get()).wordRemix.duel,2);
+ now=(await get()).wordRemix.revealAdvanceAt;await get();await phone.waitForTimeout(500);await phone.getByRole("button",{name:"Далее",exact:true}).click();await phone.waitForTimeout(500);assert.equal((await get()).wordRemix.duel,2);
  now=1e9;await get();await tv.waitForTimeout(800);await wait(tv,"ЛУЧШИЙ РЕШАЛА");await tv2.waitForTimeout(1000);await capture(tv2,"12-final-16x10");
  assert.equal(errors.length,0,errors.join("\n"));console.log("PASS: реальный основной / + /play RuBox, 5 участников, 2 телефона, 3 ТВ, host/avatar/compose/vote/reveal/next/complete, 320/390, 720p/16:10/1080p, без JS ошибок, горизонтальных переполнений");
  }finally{if(browser)await browser.close();await new Promise(r=>service.server.close(r));Date.now=realNow;fs.rmSync(tmp,{recursive:true,force:true});}
