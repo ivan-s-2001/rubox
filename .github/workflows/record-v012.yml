@@ -1,0 +1,46 @@
+name: RuBox — полная запись 0.1.2
+on:
+  push:
+    branches: [record-v012]
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: af2dcfa49fac0e94edeccc6a1fe1120962eed0ba
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Полная партия в реальном времени
+        run: |
+          export CHROMIUM_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          RECORD_OUT="$PWD/evidence-v012-release" node test/record-word-remix-full.cjs
+      - name: Экспорт кадра и фактического звука
+        run: |
+          mkdir -p exports
+          python scripts/export-gameplay.py evidence-v012-release exports/RuBox-0.1.2-gameplay-720p.mp4
+          python scripts/export-gameplay.py evidence-v012-release exports/RuBox-0.1.2-controller-full.mp4 --phone
+          cp evidence-v012-release/full-events.json exports/RuBox-0.1.2-playtest.json
+          ffmpeg -i exports/RuBox-0.1.2-gameplay-720p.mp4 -vn -af 'volumedetect,silencedetect=n=-43dB:d=2' -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RuBox-0.1.2-full-playtest
+          path: exports/
+      - name: Добавить запись к проверенному релизу
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in $(seq 1 36); do
+            if gh release view v0.1.2 >/dev/null 2>&1; then break; fi
+            sleep 15
+          done
+          test "$(gh api repos/ivan-s-2001/rubox/git/ref/tags/v0.1.2 --jq '.object.sha')" = "af2dcfa49fac0e94edeccc6a1fe1120962eed0ba"
+          gh release upload v0.1.2 exports/*
