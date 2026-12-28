@@ -1,5 +1,5 @@
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),crypto=require("node:crypto");
-const E=require("./engine.cjs");const publicDir=path.resolve(__dirname,"../public");
+const E=require("./engine.cjs");const {createClassicRoomHandler}=require("./classic-room.cjs");const publicDir=path.resolve(__dirname,"../public");
 function addresses(){let ips=[];try{ips=Object.values(os.networkInterfaces()).flat().filter(x=>x.family==="IPv4"&&!x.internal).map(x=>x.address)}catch{} if(process.env.RUBOX_LAN_IP&&/^\d{1,3}(?:\.\d{1,3}){3}$/.test(process.env.RUBOX_LAN_IP))ips.unshift(process.env.RUBOX_LAN_IP);return [...new Set(ips)].sort((a,b)=>Number(!a.startsWith("192.168."))-Number(!b.startsWith("192.168.")))}
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".ogg":"audio/ogg",".wav":"audio/wav"};
 function createServer({file=path.join(process.cwd(),"data/session.json"),port=Number(process.env.PORT)||8765,networkAddresses=addresses}={}){
@@ -9,13 +9,14 @@ function createServer({file=path.join(process.cwd(),"data/session.json"),port=Nu
  function json(res,v,status=200){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(v))}
  async function body(req){let chunks=[],size=0;for await(const b of req){size+=b.length;if(size>32768)throw Error("Слишком большой запрос.");chunks.push(b)}return JSON.parse(Buffer.concat(chunks).toString()||"{}")}
  function auth(req){return (req.headers.authorization||"").replace(/^Bearer /,"")}
- let server=http.createServer(async(req,res)=>{
+ let server;const classic=createClassicRoomHandler({networkAddresses,port:()=>server.address().port});
+ server=http.createServer(async(req,res)=>{
   res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Referrer-Policy","no-referrer");
   res.setHeader("Content-Security-Policy","default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'");
   let u;
   try{
-   u=new URL(req.url,"http://127.0.0.1");const p=u.pathname;
+   u=new URL(req.url,"http://127.0.0.1");const p=u.pathname;if(await classic(req,res,u))return;
    if(p==="/api/state"&&req.method==="GET"){if(E.tick(state))save();return json(res,E.project(state,auth(req)))}
    if(p==="/api/network"&&req.method==="GET"){const ips=networkAddresses().filter(ip=>!ip.startsWith("127."));let actual=server.address().port;return json(res,{code:state.code,urls:ips.map(ip=>"http://"+ip+":"+actual+"/play?room="+state.code),localUrl:"http://127.0.0.1:"+actual+"/play?room="+state.code})}
    if(p==="/api/qr"&&req.method==="GET"){
