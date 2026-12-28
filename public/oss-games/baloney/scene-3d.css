@@ -1,0 +1,27 @@
+
+/* Actual 3D desk beneath native accessible content. All styles are reversible. */
+.bn3d-world {position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bn3d-live > .tv-screen {z-index:1;}
+.bn3d-live .bn3d-plate {background:transparent!important;box-shadow:none!important;}
+/* Native reveal had a truth-specific highlight even before the stamped reveal. */
+.bn-rv-card.is-truth:has(.bn-stamp[hidden]) {box-shadow:0 5px 0 rgba(0,0,0,.32);}
+.bn3d-live .bn3d-plate.bn-rv-card.is-truth {box-shadow:none!important;}
+.bn3d-live .bn3d-plate.bn-sum-item {border-color:transparent;}
+.bn3d-live .bn3d-plate.bn-sum-item.is-truth {border-color:var(--accent);}
+.bn3d-live .bn-phase .bn-pick-who,.bn3d-live .bn-phase .bn-instr,.bn3d-live .tv-hints {text-shadow:0 2px 3px #140b06;}
+
+/* Native snowfall must not show through the clear paper backing into text. */
+.bn3d-live .bn-snow {display:none;}
+.bn3d-live .bn3d-plate.bn-tile,.bn3d-live .bn3d-plate.bn-timer,.bn3d-live .bn3d-plate.bn-opt {border-color:var(--line);}
+.bn3d-live .bn3d-plate.bn-tile--main {border-color:var(--accent);}
+.bn3d-live .bn3d-plate.bn-timer.is-urgent {border-color:var(--red);}
+
+.bn3d-live .bn3d-plate[data-focus].is-focus {border-color:var(--accent);box-shadow:0 0 0 var(--focus-gap) var(--bg),0 0 0 calc(var(--focus-gap) + var(--focus-ring)) var(--accent)!important;}
+
+/* Stamps stay entirely on the clipping. Reveal copy has its own dark print backing. */
+.bn-rv-card {padding-bottom:128px;}
+.bn-rv-card .bn-stamp {bottom:22px;right:36px;}
+.bn-rv-q,.bn-rv-why,.bn-rv-author {background:var(--surface);padding:16px 20px;border-radius:3px;}
+.bn-rv-why,.bn-rv-author {margin-top:16px;}
+/* URLs/source identifiers are retained in the editable pack, not a long decorative TV label. */
+.bn-src {display:none;}

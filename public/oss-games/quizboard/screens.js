@@ -17,6 +17,7 @@
     t.addEventListener('click', fn);
     return t;
   }
+  function partySaved() { var s=A.savedGame(); return s && s.mode==='phones' ? s : null; }
   function resumeLine(s) {
     var g = s.G, n = 0;
     for (var k in g.P) { if (g.P.hasOwnProperty(k) && !g.P[k].gone && k !== g.hostId) { n++; } }
@@ -37,11 +38,10 @@
       var links = el('div', 'tv-row sv-home-links', null, hero);
       links.appendChild(btn(L('Как играть', 'How to play'), function () { TV.go('how'); }, '', 'how'));
       links.appendChild(btn(L('Настройки', 'Settings'), function () { TV.go('prefs'); }, '', 'prefs'));
-      links.appendChild(TV.langButton());
       links.appendChild(btn(L('Сборник', 'Collection'), function () { TV.exit(); }, '', 'collection'));
 
       var col = el('div', 'sv-home-tiles', null, wrap);
-      var saved = A.savedGame();
+      var saved = partySaved();
       this.ny = A.nyVisible();
       if (saved) {
         col.appendChild(modeTile('resume', A.ART.board, L('Продолжить игру', 'Continue the game'), resumeLine(saved), function () { resume(saved); }, true, 'sv-tile--resume'));
@@ -53,7 +53,6 @@
         col.appendChild(ny);
       }
       col.appendChild(modeTile('phones', A.ART.buzzer, L('С телефонами', 'With phones'), L('Телефон — твоя кнопка. Можно назначить ведущего с ответами на телефоне', 'Your phone is your buzzer. A host can see the answers on their phone'), function () { openGame('phones', false); }, !saved && !this.ny));
-      col.appendChild(modeTile('remote', A.ART.remote, L('Без телефонов', 'Without phones'), L('Ведущий с пультом, команды поднимают руку', 'A host with the remote, teams raise their hands'), function () { openGame('remote', false); }, false));
       this.warn = el('div', 'sv-home-warn', null, col);
       self.paint();
     },
@@ -62,19 +61,18 @@
       if (c && c.name === 'home') { A.paintHubChips(c.root); }
       if (!this.warn) { return; }
       this.warn.textContent = A.hub.state === 'off' || (A.hub.state === 'on' && !A.phonesUsable() && A.hub.link === 'offline') ?
-        L('Хаб ', 'The hub ') + A.hubHost() + L(' не отвечает — без телефонов играть можно, с телефонами — когда хаб появится.', ' is not answering — you can play without phones; phones work once the hub is back.') : '';
+        L('Хаб ', 'The hub ') + A.hubHost() + L(' не отвечает. Проверь локальное подключение и повтори вход.', ' is not answering. Check the local connection and try again.') : '';
     },
-    onShow: function () { if (A.nyVisible() !== this.ny || (!!A.savedGame()) !== !!TV.current().root.querySelector('[data-id="resume"]')) { TV.refresh(); return; } this.paint(); },
+    onShow: function () { if (A.nyVisible() !== this.ny || (!!partySaved()) !== !!TV.current().root.querySelector('[data-id="resume"]')) { TV.refresh(); return; } this.paint(); },
     onHub: function () { this.paint(); }
   });
 
   function needHub(then) {
     if (A.phonesUsable()) { then(); return; }
     TV.dialog({
-      title: L('Нужны телефоны', 'Phones are needed'), text: L('Хаб ', 'The hub ') + A.hubHost() + L(' не отвечает — проверьте, что он запущен и телевизор в той же сети. Без телефонов можно играть с ведущим и пультом.', ' is not answering — check that it is running and the TV is on the same network. Without phones you can play with a host and the remote.'),
+      title: L('Нужны телефоны', 'Phones are needed'), text: L('Хаб ', 'The hub ') + A.hubHost() + L(' не отвечает — проверьте, что он запущен и телевизор и телефоны в той же сети.', ' is not answering — check that it is running and the TV and phones are on the same network.'),
       buttons: [
         { label: L('Проверить ещё раз', 'Check again'), primary: true, onPick: function () { A.hubCheck(function (ok) { TV.toast(ok ? L('Хаб на связи', 'Hub connected') : L('Хаб не отвечает', 'The hub is not answering')); if (ok) { setTimeout(function () { if (A.phonesUsable()) { then(); } }, 600); } }); } },
-        { label: L('Без телефонов', 'Without phones'), onPick: function () { openGame('remote', A.festiveSetup); } },
         { label: L('Закрыть', 'Close') }
       ]
     });
@@ -84,7 +82,7 @@
       A.festiveSetup = !!festive;
       if (mode === 'phones') { needHub(function () { TV.go('lobby'); }); } else { TV.go('setup'); }
     };
-    if (A.savedGame()) {
+    if (partySaved()) {
       TV.dialog({ title: L('Начать новую игру?', 'Start a new game?'), text: L('Сохранённая игра будет удалена.', 'The saved game will be deleted.'),
         buttons: [{ label: L('Отмена', 'Cancel'), primary: true }, { label: L('Новая игра', 'New game'), onPick: function () { TV.store.remove('game'); go(); } }] });
       return;
@@ -144,7 +142,6 @@
       row(L('Телефоны', 'Phones'), L('проверить хаб', 'check the hub'), 'hub', function () { A.hubCheck(function (ok) { TV.toast(ok ? L('Хаб на связи', 'Hub connected') : L('Хаб не отвечает', 'The hub is not answering')); self.paint(); }); });
       row(L('Новогодний режим', 'Christmas mode'), A.NY_MODES[A.nyMode()], 'nymode', function (b) { TV.store.set('nymode', A.NY_NEXT[A.nyMode()]); b.querySelector('.tv-btn-note').textContent = A.NY_MODES[A.nyMode()]; });
       row(L('Снег', 'Snow'), A.snowOn() ? L('идёт', 'falling') : L('выключен', 'off'), 'snow', function (b) { TV.store.set('snow', !A.snowOn()); b.querySelector('.tv-btn-note').textContent = A.snowOn() ? L('идёт', 'falling') : L('выключен', 'off'); });
-      row(L('Язык', 'Language'), A.EN ? 'English' : 'Русский', 'lang', function () { TV.setLang(A.EN ? 'ru' : 'en'); });
       row(L('Сыгранные темы', 'Played themes'), L('забыть', 'forget'), 'used', function () { TV.store.remove('used'); TV.toast(L('Все темы снова свежие', 'All themes are fresh again')); });
       row(L('Статистика', 'Statistics'), L('сбросить', 'reset'), 'reset', function () {
         TV.dialog({ title: L('Сбросить статистику?', 'Reset the statistics?'), buttons: [{ label: L('Отмена', 'Cancel'), primary: true }, { label: L('Сбросить', 'Reset'), onPick: function () { A.resetStats(); TV.refresh(); } }] });

@@ -12,6 +12,8 @@
       try { var s = w.localStorage.getItem('tv.lang'); lang = /ru/.test(s || '') ? 'ru' : 'en'; } catch (e) { lang = 'en'; }
     }
   }
+  // RuBox party collection is Russian-only; native English strings remain for upstream provenance.
+  lang='ru';if(K)K.lang='ru';
   w.LANG = lang;
   if (K && typeof K.L === 'function') {
     w.L = function (ru, en) { return K.L(ru, en); };

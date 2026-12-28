@@ -127,7 +127,6 @@
       root.classList.add('bn-home-screen');
       var ui = TV.layout(root, { hints: [['◀ ▶ ▲ ▼', L('выбор', 'select')], ['OK', L('открыть', 'open')], [L('Назад', 'Back'), L('выход', 'exit')]] });
       ui.right.appendChild(TV.button(L('← Сборник','← Collection'),function(){TV.back();},'tv-btn--small',{id:'collection'}));
-      ui.right.appendChild(langButton('tv-btn--small bn-lang'));
       this.chipHub = el('div', 'tv-chip bn-hubchip', L('Хаб: проверяем…', 'Hub: checking…'), ui.right);
       var home = el('div', 'bn-home', null, ui.body);
       var left = el('div', 'bn-home-left', null, home);
@@ -147,11 +146,6 @@
       this.bFestPhones = TV.button(L('С телефонами', 'With phones'), null, 'bn-festbtn', { id: 'fest' });
       this.bFestPhones.setAttribute('data-action', 'fest');
       fb.appendChild(this.bFestPhones);
-      var bp = TV.button(L('Газета с пультом', 'Remote only'), null, 'bn-festbtn', { id: 'festpaper' });
-      bp.setAttribute('data-action', 'festpaper');
-      fb.appendChild(bp);
-      this.tPaper = tile('№', L('Газета дня', 'Daily Paper'), '', 'paper', 'tv-tile--row bn-tile--paper tv-anim-rise');
-      menu.appendChild(this.tPaper);
       var row = el('div', 'bn-home-row', null, menu);
       row.appendChild(tile('?', L('Как играть', 'Rules'), '', 'howto', 'tv-tile--row bn-tile--small tv-anim-rise'));
       row.appendChild(tile('≡', L('Настройки', 'Settings'), '', 'settings', 'tv-tile--row bn-tile--small tv-anim-rise'));
@@ -188,14 +182,10 @@
         this.tPlay.sub.textContent = hub.ok === null ? L('Ищем домашний сервер игр…', 'Looking for the home game server…') : L('От 3 до 8 игроков. Каждый врёт со своего телефона', '3 to 8 players. Everyone fibs from their own phone');
       }
       if (!saved) { this.tPlay.ttl.textContent = L('Играть с телефонами', 'Play with phones'); }
-      var today = B.paper.todayResult();
-      this.tPaper.sub.textContent = today ? L('Сегодня: ', 'Today: ') + today.score + L(' из ', ' of ') + today.total + L('. Завтра — новый выпуск', '. New issue tomorrow') : L('Один пульт: найди правду среди брехни', 'One remote: find the truth among the baloney');
       TV.clear(this.stats);
       var n = B.normalCats().length ? B.itemsOf(B.activeCats()).length : 0;
       el('div', 'tv-chip', [L('Фактов в редакции', 'Facts in the newsroom'), el('b', '', String(B.data.items.length))], this.stats);
       if (st.games) { el('div', 'tv-chip', [L('Сыграно игр', 'Games played'), el('b', '', String(st.games))], this.stats); }
-      var ps = TV.store.get('paperStreak', null);
-      if (ps && ps.n > 1) { el('div', 'tv-chip', [L('Газета дня подряд', 'Daily Paper streak'), el('b', '', String(ps.n))], this.stats); }
       return n;
     },
     openLobby: function (fest) {
@@ -214,10 +204,9 @@
         TV.dialog({
           title: L('Хаб не отвечает', 'The hub isn\'t responding'),
           text: L('В «Брехню» играют с телефонами: каждый пишет свою ложь у себя. Для этого нужен домашний сервер игр по адресу ', 'Baloney is played with phones: everyone writes their own lie on their own phone. That needs the home game server at ') +
-                B.hubHost() + L('. Проверь, что он включён и телевизор в той же сети Wi-Fi. А пока можно почитать «Газету дня» с пультом.', '. Check it\'s switched on and the TV is on the same Wi-Fi. Meanwhile you can read the Daily Paper with the remote.'),
+                B.hubHost() + L('. Проверь, что он включён и телевизор в той же сети Wi-Fi. ', '. Check it\'s switched on and the TV is on the same Wi-Fi.'),
           buttons: [
             { label: L('Проверить снова', 'Check again'), primary: true, onPick: function () { self.tryPlay(fest); } },
-            { label: L('Газета дня', 'Daily Paper'), onPick: function () { B.paper.open('daily'); } },
             { label: L('Адрес хаба', 'Hub address'), onPick: function () { TV.go('hubaddr'); } },
             { label: L('Закрыть', 'Close') }
           ]
@@ -227,8 +216,6 @@
     actions: {
       play: function () { this.tryPlay(false); },
       fest: function () { this.tryPlay(true); },
-      festpaper: function () { B.paper.open('fest'); },
-      paper: function () { B.paper.open('daily'); },
       howto: function () { TV.go('howto'); },
       settings: function () { TV.go('settings'); }
     }
@@ -254,7 +241,7 @@
         if (HOWTO[i].ex) { B.headline(L('В Японии есть кафе, где гладят ____.', 'In Japan there are cafés where you can stroke ____.'), c, 'bn-howto-ex'); }
       }
       var bottom = el('div', 'bn-howto-bottom', null, ui.body);
-      el('p', 'bn-howto-note', L('Нужны телефоны (3–8 игроков) и домашний сервер игр. Без них — «Газета дня»: правду среди брехни ищешь с пультом.', 'You need phones (3–8 players) and the home game server. Without them, play the Daily Paper: find the truth among the baloney with the remote.'), bottom);
+      el('p', 'bn-howto-note', L('Нужны телефоны (3–8 игроков) и домашний сервер игр.', 'You need phones (3–8 players) and the home game server.'), bottom);
       bottom.appendChild(TV.button(L('Понятно', 'Got it'), function () { TV.back(); }, 'tv-btn--primary', { autofocus: true }));
     },
     onShow: function () { B.decor('menu'); }
@@ -269,7 +256,6 @@
       var list = el('div', 'bn-settings-list', null, wrap);
       var side = el('div', 'bn-paper bn-settings-side', null, wrap);
       this.rows = {
-        lang: B.optionRow('Language / Язык', function () { setLang(LANG === 'en' ? 'ru' : 'en'); }, 'lang-row'),
         sound: B.optionRow(L('Звук', 'Sound'), function () { TV.sound(!TV.sound()); self.paint(); }, 'sound'),
         fest: B.optionRow(L('Новогодний режим', 'Christmas mode'), function () {
           B.cfg.fest = B.cfg.fest === 'auto' ? 'on' : (B.cfg.fest === 'on' ? 'off' : 'auto');
@@ -285,7 +271,7 @@
           TV.store.remove('recent'); TV.toast(L('Готово: все вопросы снова свежие', 'Done: all questions are fresh again')); self.paint();
         }, 'recent')
       };
-      this.rows.lang.setAttribute('data-autofocus', '');
+      this.rows.sound.setAttribute('data-autofocus', '');
       for (var k in this.rows) { if (this.rows.hasOwnProperty(k)) { list.appendChild(this.rows[k]); } }
       el('div', 'bn-side-kicker', L('Редакция', 'Newsroom'), side);
       this.bigEl = el('div', 'bn-side-big', '', side);
@@ -298,7 +284,6 @@
     onShow: function () { B.decor('menu'); this.paint(); },
     paint: function () {
       var r = this.rows, st = TV.store.get('stats', {}) || {};
-      r.lang.note.textContent = LANG === 'en' ? 'English' : 'Русский';
       r.sound.note.textContent = TV.sound() ? L('включён', 'on') : L('выключен', 'off');
       r.fest.note.textContent = B.cfg.fest === 'on' ? L('всегда', 'always on') : (B.cfg.fest === 'off' ? L('выключен', 'off') : L('авто: 1 дек – 15 янв', 'auto: 1 Dec – 15 Jan'));
       r.snow.note.textContent = B.cfg.snow === false ? L('выключен', 'off') : L('идёт', 'falling');
