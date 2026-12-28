@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "board": {
+      "name": "Аркадий",
+      "description": "Original fictional male Russian-language TV trivia host, Arcady, a dignified learned owl. A warm, resonant mature baritone, confident, unhurried and articulate, with precise native Russian pronunciation, a gentle intelligent smile, subtly dry wit, meaningful dramatic pauses, strong but never overblown emphasis and a welcoming conversational cadence. Natural human speaking, no caricature or shouting; original voice, no real person imitation.",
+      "reference": "Добрый вечер, друзья. Сегодня наш зал открыт для любопытных и смелых. Помните, что даже самый трудный вопрос начинается с маленькой подсказки. Итак, ваша очередь."
+    },
+    "word": {
+      "name": "Лекса",
+      "description": "Original fictional female Russian-language word-game host, Lex, a clever mischievous fox. A nimble light mezzo, slightly airy and sly, precise native Russian vowels, playful conspiratorial sparkle, swift yet clear articulation and beautifully timed short pauses. A friendly half-smile, quick changes in emphasis, never a childish squeak and never a commercial announcer. Natural human speech; original voice, no imitation.",
+      "reference": "Есть вещи, которые прячутся прямо у нас под носом. Например, это слово. Давайте одну букву. Только не спешите, хитрость иногда полезнее удачи."
+    },
+    "popular": {
+      "name": "Граф",
+      "description": "Original fictional female Russian-language family quiz host, Mila, a warm witty raven in a vintage show studio. Mature mid-low contralto, softly textured, intimate and wry, confident native Russian articulation. Lounging conversational delivery with friendly amused inflections, brief expressive pauses and a gentle lowered tone on punchlines, a sort of affectionate knowing smile. A lively real human voice rather than a caricature or shouting; no real person imitation.",
+      "reference": "Сейчас я спрошу, что обычно первым приходит в голову. Пожалуйста, не пытайтесь слишком долго быть оригинальными. Хотя, признаюсь, ваша компания меня ещё может удивить."
+    },
+    "closest": {
+      "name": "Профессор Мерный",
+      "description": "Original fictional male Russian-language game presenter Professor Merny, a charming calculator robot, but with a fully natural expressive human voice. Precise educated mid-low male register, quietly deadpan and curious, slightly clipped deliberate articulation, clear number diction, tiny comic pauses, a subtle dry smile. Warm and nuanced with natural breathing and lively human phrasing, never flat robotic or artificial, never impersonating a real person.",
+      "reference": "Я произвёл необходимые вычисления. Вероятность того, что вы удивите меня, весьма велика. Ваше чутьё тоже считается методом. Начнём эксперимент."
+    },
+    "quiz": {
+      "name": "Рита",
+      "description": "Original fictional female Russian-language quiz show host, Rita, a bright confident squirrel. Young-adult warm clear upper-mid register, intelligent enthusiastic energy, vivid natural inflection, articulate native Russian pronunciation, strong friendly rhythmic accents, a cheeky upbeat smile and brief little pauses. A charming experienced TV performer, not childish, not screaming or advertising; original human-like voice, no real person imitation.",
+      "reference": "Как я рада вас видеть! Сегодня у нас четыре варианта и ровно одна маленькая проблема: только один правильный. Готовы? Тогда скорее начнём."
+    }
+  },
+  "lines": [
+    {
+      "id": "classic-board-rules-1",
+      "runtime_id": "classic-board-rules-1",
+      "host": "board",
+      "kind": "board",
+      "cue": "rules-1",
+      "text": "Введите ответ на телефоне. После раскрытия ведущий подтверждает ответ: верно — плюс очки, неверно — минус.",
+      "spoken": "Введите ответ на телефоне. После раскрытия ведущий подтверждает ответ: верно — плюс очки, неверно — минус.",
+      "segments": [
+        {
+          "text": "Введите ответ на телефоне.",
+          "pause_ms": 240
+        },
+        {
+          "text": "После раскрытия ведущий подтверждает ответ: верно — плюс очки, неверно — минус.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-word-rules-2",
+      "runtime_id": "classic-word-rules-2",
+      "host": "word",
+      "kind": "word",
+      "cue": "rules-2",
+      "text": "Знаете слово? Введите его целиком. Верный ответ приносит 500 очков.",
+      "spoken": "Знаете слово? Введите его целиком. Верный ответ приносит пятьсот очков.",
+      "segments": [
+        {
+          "text": "Знаете слово? Введите его целиком.",
+          "pause_ms": 200
+        },
+        {
+          "text": "Верный ответ приносит пятьсот очков.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-popular-rules-0",
+      "runtime_id": "classic-popular-rules-0",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "rules-0",
+      "text": "Когда ваш ход, введите на телефоне первое, что пришло в голову.",
+      "spoken": "Когда ваш ход, введите на телефоне первое, что пришло в голову.",
+      "segments": [
+        {
+          "text": "Когда ваш ход,",
+          "pause_ms": 160
+        },
+        {
+          "text": "введите на телефоне первое, что пришло в голову.",
+          "pause_ms": 0
+        }
+      ]
+    }
+  ]
+}
