@@ -74,3 +74,26 @@
 @media(max-width:1000px){.bkr-dossiers{gap:7px;padding:2px 1px 5px}.bkr-dossier-column{gap:5px}.bkr-nameplate{grid-template-columns:17px minmax(0,1fr);padding:2px 3px 4px;gap:4px}.bkr-seat-number{font-size:13px}.bkr-player-name{font-size:19px}.bkr-player-state{font-size:10px}.bkr-card-row{grid-template-columns:clamp(20px,3.8vw,32px) minmax(0,1fr);gap:4px;padding:5px 4px;border-left-width:4px;border-radius:5px}.bkr-row-category{font-size:10px}.bkr-row-value{font-size:12px}.bkr-row-value.bkr-long{font-size:11px}.bkr-hidden .bkr-locked{font-size:10px}.bkr-context-card{border-left-width:4px;border-radius:5px}.bkr-context-title{font-size:15px}.bkr-live-reveal{border-radius:5px}.bkr-fact-modal .bkr-hero-card{max-height:78vh;aspect-ratio:63/89;padding:14px}.bkr-fact-modal .bkr-hero-icon{max-height:110px}}
 
 .bkr-hidden{opacity:1}.bkr-hidden .bkr-row-category{color:#f4efe4}
+
+/* Finale: survivors remain the primary outcome. Passive private goals are revealed only in the final, separately. */
+.bkr-final-results{display:grid;gap:clamp(5px,.65vh,9px);min-width:0}
+.bkr-final-winners,.bkr-goal-group{display:grid;grid-template-columns:clamp(92px,10vw,170px) minmax(0,1fr);align-items:center;gap:9px}
+.bkr-final-label{font:700 clamp(13px,1.26vw,22px)/1.02 'Plex Display',sans-serif;color:#f1d6a5;letter-spacing:.045em}
+.bkr-final-winners .bkr-survivor-overview{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.bkr-goal-heading{color:#d8d6ca}.bkr-goal-cards{display:grid;grid-template-columns:repeat(var(--goals,4),minmax(0,1fr));gap:5px;min-width:0}
+.bkr-goal-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 6px;text-align:left;background:#e8e4d7 url('/bunker-art/printed-front.webp') center/100% 100% no-repeat;color:#263539;border:0;border-left:5px solid #879393;border-radius:6px;box-shadow:0 2px 0 #b5b2a1,0 4px 6px #0007;padding:6px 9px;white-space:normal;min-width:0}
+.bkr-goal-card.bkr-goal-achieved{border-left-color:#41837a}.bkr-goal-holder{font:700 clamp(13px,1.35vw,22px)/1.08 'Plex Display',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;grid-column:1/2}
+.bkr-goal-title{font:400 clamp(10px,1.0vw,17px)/1.1 'Plex Body',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;grid-column:1/2}.bkr-goal-outcome{font:700 clamp(10px,1.05vw,17px)/1.08 'Plex Display',sans-serif;color:#536264;grid-column:2/3;grid-row:1/3;align-self:center;white-space:nowrap}
+.bkr-goal-achieved .bkr-goal-outcome{color:#2c6356}
+.bkr-goal-modal{width:min(560px,85vw);padding:16px;background:#282f2e}.bkr-goal-detail{display:grid;gap:clamp(8px,1.1vw,18px);background:#eee9da url('/bunker-art/printed-front.webp') center/100% 100% no-repeat;border-top:9px solid #879393;border-radius:10px;padding:clamp(18px,3vw,34px);color:#243037;margin-bottom:12px}
+.bkr-goal-detail.bkr-goal-achieved{border-top-color:#41837a}.bkr-goal-kicker{font:700 18px/1 'Plex Display',sans-serif;color:#536264;letter-spacing:.08em}.bkr-goal-detail h2{font:700 clamp(26px,3vw,43px)/1.04 'Plex Display',sans-serif;overflow-wrap:anywhere}
+.bkr-goal-detail-name{font:700 clamp(17px,2vw,27px)/1.08 'Plex Display',sans-serif;overflow-wrap:anywhere}.bkr-goal-detail p{font:400 clamp(16px,1.5vw,23px)/1.18 'Plex Body',sans-serif;overflow-wrap:anywhere}.bkr-goal-detail .bkr-goal-detail-outcome{font-weight:700;color:#536264}.bkr-goal-achieved .bkr-goal-detail-outcome{color:#2c6356}.bkr-goal-detail .bkr-goal-note{font-size:clamp(12px,1vw,16px);border-top:1px solid #b9b8ad;padding-top:9px}
+@media(max-width:1000px){.bkr-final-results{gap:4px}.bkr-final-winners,.bkr-goal-group{grid-template-columns:75px minmax(0,1fr);gap:5px}.bkr-final-label{font-size:11px;letter-spacing:0}.bkr-goal-cards{gap:4px}.bkr-goal-card{padding:4px 5px;border-left-width:3px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:1px}.bkr-goal-holder{font-size:12px}.bkr-goal-title{font-size:10px}.bkr-goal-outcome{font-size:10px;grid-column:1/2;grid-row:3/4}.bkr-final-winners .bkr-survivor-overview{gap:3px}}
+
+/* Font descender room and winner-first prominence at every size. */
+.bkr-final-winners .bkr-survivor-overview{grid-template-columns:repeat(var(--winners,5),minmax(0,1fr))}
+.bkr-final-winners .bkr-survivor-name{min-height:clamp(34px,4.2vh,49px);padding:7px 12px}
+.bkr-final-winners .bkr-candidate-name{font-size:clamp(17px,1.65vw,27px);line-height:1.12}
+.bkr-goal-outcome{line-height:1.24}.bkr-goal-holder{line-height:1.14}.bkr-goal-title{line-height:1.18}
+@media(max-width:1000px){.bkr-final-winners .bkr-survivor-name{min-height:27px;padding:4px 5px}.bkr-final-winners .bkr-candidate-name{font-size:13px}}
+
