@@ -171,7 +171,7 @@ test("LAN board: selection, buzz lock, secret answer, judge only host",async t=>
  bad(await send(api,r,outsider,"board-answer","Жульничество",selected.epoch),"answer from non-buzzer");
  good(await send(api,r,buzzer,"board-answer","Ответ игрока",selected.epoch));
  bad(await send(api,r,outsider,"board-judge",{correct:true},selected.epoch),"nonhost judge");
- const answer=await tvState(api,r),judge=await publish(api,r,makeSnapshot(answer,"prompt",{question:"Открытый вопрос",buzzPlayer:winner.playerId,canJudge:true,boardAnswer:SECRET,mayReveal:true}),highestSeq(answer));
+ const answer=await tvState(api,r),judge=await publish(api,r,makeSnapshot(answer,"revealed",{question:"Открытый вопрос",buzzPlayer:winner.playerId,canJudge:true,boardAnswer:SECRET,canNext:false}),highestSeq(answer));
  assert.equal((await phoneState(api,r,buzzer)).snapshot.boardAnswer,SECRET);
  assert.equal((await phoneState(api,r,r.host)).snapshot.boardAnswer,SECRET);
  assertPrivate(await phoneState(api,r,outsider));

@@ -31,3 +31,6 @@ First actual handler run before P1 fixes: 4 pass, 2 fail. Both reproduce lock st
 
 ## Authority clarification
 A passing protocol suite only proves the bridge does not accept unauthorized actions / leak raw values and queues in-order. It does NOT prove game scores because the local trusted TV engine still owns authoritative effects. Browser end-to-end + 14 prior classic engine regressions remain release gate.
+
+## Recheck after bridge fixes
+Actual handler (direct mocked HTTP transport) now passes **6/6**, including underflow/punctuation rejection and LAN TV-token GET/publish denial. Board judgment contract revised by implementation to `revealed` + `canJudge:true`, validated author/host access and outsider privacy in that state.
