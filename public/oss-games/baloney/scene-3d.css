@@ -1,0 +1,11 @@
+
+/* Actual 3D desk beneath native accessible content. All styles are reversible. */
+.bn3d-world {position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bn3d-live > .tv-screen {z-index:1;}
+.bn3d-live .bn3d-plate {background:transparent!important;box-shadow:none!important;}
+/* Native reveal had a truth-specific highlight even before the stamped reveal. */
+.bn-rv-card.is-truth:has(.bn-stamp[hidden]) {box-shadow:0 5px 0 rgba(0,0,0,.32);}
+.bn3d-live .bn3d-plate.bn-rv-card.is-truth {box-shadow:none!important;}
+.bn3d-live .bn3d-plate.bn-sum-item {border-color:transparent;}
+.bn3d-live .bn3d-plate.bn-sum-item.is-truth {border-color:var(--accent);}
+.bn3d-live .bn-phase .bn-pick-who,.bn3d-live .bn-phase .bn-instr,.bn3d-live .tv-hints {text-shadow:0 2px 3px #140b06;}
