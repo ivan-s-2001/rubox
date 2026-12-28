@@ -1,0 +1,94 @@
+{
+  "rest": {
+    "models": [
+      {
+        "model": "01-binokl",
+        "height": 0.3480000205631975,
+        "meshes": 63,
+        "triangles": 2942,
+        "ground": 3.8163916471489756e-17,
+        "required": 16
+      },
+      {
+        "model": "02-metronom",
+        "height": 0.3479999925278472,
+        "meshes": 52,
+        "triangles": 2920,
+        "ground": 2.7755575615628914e-17,
+        "required": 16
+      },
+      {
+        "model": "03-stoyka",
+        "height": 0.34800000497610795,
+        "meshes": 54,
+        "triangles": 2946,
+        "ground": 1.734723475976807e-18,
+        "required": 16
+      },
+      {
+        "model": "04-radio",
+        "height": 0.3479999803832732,
+        "meshes": 67,
+        "triangles": 2944,
+        "ground": 1.734723475976807e-17,
+        "required": 16
+      },
+      {
+        "model": "05-kaska",
+        "height": 0.3479999925278472,
+        "meshes": 61,
+        "triangles": 2956,
+        "ground": -5.551115123125783e-17,
+        "required": 16
+      }
+    ],
+    "triangles": 14710,
+    "calls": 298
+  },
+  "pose": {
+    "models": [
+      {
+        "model": "01-binokl",
+        "height": 0.3480000205631975,
+        "meshes": 63,
+        "triangles": 2942,
+        "ground": 3.8163916471489756e-17,
+        "required": 16
+      },
+      {
+        "model": "02-metronom",
+        "height": 0.3479999925278472,
+        "meshes": 52,
+        "triangles": 2920,
+        "ground": 2.7755575615628914e-17,
+        "required": 16
+      },
+      {
+        "model": "03-stoyka",
+        "height": 0.34800000497610795,
+        "meshes": 54,
+        "triangles": 2946,
+        "ground": 1.734723475976807e-18,
+        "required": 16
+      },
+      {
+        "model": "04-radio",
+        "height": 0.3479999803832732,
+        "meshes": 67,
+        "triangles": 2944,
+        "ground": 1.734723475976807e-17,
+        "required": 16
+      },
+      {
+        "model": "05-kaska",
+        "height": 0.3479999925278472,
+        "meshes": 61,
+        "triangles": 2956,
+        "ground": -5.551115123125783e-17,
+        "required": 16
+      }
+    ],
+    "triangles": 14710,
+    "calls": 298
+  }
+}
