@@ -1,0 +1,67 @@
+name: RuBox — семь новых правил игры на телефонах
+on:
+  push:
+    branches: [classic-voice-phone-rules]
+    paths: ['narration/classic-voice-phone-rules-lines.json', 'scripts/generate-classic-voice-phone-rules.py', '.github/workflows/classic-voice-phone-rules.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  voices:
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [board, word, popular, closest, quiz]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверка плана
+        run: python scripts/generate-classic-voice-phone-rules.py --validate-only
+      - uses: actions/download-artifact@v4
+        with:
+          name: classic-voice-${{ matrix.voice }}
+          path: reference
+          run-id: 52232891279
+          github-token: ${{ github.token }}
+      - run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 soundfile librosa scipy huggingface_hub
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg sox
+      - name: Синтез смысловых фраз и точные паузы с тем же тембром
+        run: |
+          python scripts/generate-classic-voice-phone-rules.py --voice ${{ matrix.voice }} --threads 4 --reference-manifest reference/manifest.json --out "output/${{ matrix.voice }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classic-voice-phone-rules-${{ matrix.voice }}
+          path: output/${{ matrix.voice }}/
+          if-no-files-found: error
+  pack:
+    needs: voices
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: classic-voice-phone-rules-*
+          path: delivery
+      - run: python scripts/merge-classic-voice-phone-rules.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/classic/voice
+          git commit -m 'Семь правил для индивидуальной игры на телефонах'
+          git push origin HEAD:classic-voice-phone-rules
+          echo "VOICE_ASSET_COMMIT=$(git rev-parse HEAD)"
+          echo "VOICE_ASSET_TREE=$(git rev-parse HEAD:public/classic/voice)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classic-phone-final
+          path: public/classic/voice/
