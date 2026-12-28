@@ -40,9 +40,9 @@ with sync_playwright() as pw:
         tc=browser.new_context(viewport={"width":size[0],"height":size[1]});tv=tc.new_page();tv.on("pageerror",lambda e:errors.append(str(e)))
         tv.goto(URL+"/classic.html");tv.evaluate("async pack=>{localStorage.setItem('rubox-classic-voice-enabled','false');const m=await import('/classic/catalog.js');await m.saveCatalog('board',pack)}",PACK)
         tv.reload();tv.locator('[data-action=choose][data-kind=board]').click();tv.locator(".phone-join strong").wait_for(timeout=15000);code=tv.locator(".phone-join strong").inner_text()
-        phones=[];contexts=[]
+        phones=[];contexts=[];closed404=[]
         for i in range(count):
-            ctx=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True);p=ctx.new_page();p.on("pageerror",lambda e:errors.append(str(e)));p.goto(URL+"/classic-play.html?room="+code);p.locator('[data-form=join] input[name=name]').fill(f"Участник {i+1}");p.locator('[data-form=join] button').click();p.locator(".phone-head").wait_for(timeout=10000);phones.append(p);contexts.append(ctx)
+            ctx=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True);p=ctx.new_page();p.on("pageerror",lambda e:errors.append(str(e)));p.on("response",lambda r:closed404.append(r.url) if r.status==404 and "/api/classic/state" in r.url else None);p.goto(URL+"/classic-play.html?room="+code);p.locator('[data-form=join] input[name=name]').fill(f"Участник {i+1}");p.locator('[data-form=join] button').click();p.locator(".phone-head").wait_for(timeout=10000);phones.append(p);contexts.append(ctx)
         expect(tv.locator(".phone-roster>div>span")).to_have_count(count,timeout=10000);action(phones[0],"start");tv.locator(".intro-shell").wait_for();action(phones[0],"intro-skip");phase(phones[0],code,"select");tv.screenshot(path=str(OUT/f"{count}-grid.png"))
         select(phones[0],code,"Тема А",100);phase(phones[0],code,"buzz");action(phones[1],"board-buzz");phase(phones[0],code,"answer");form(phones[1],"board-answer","нет");phase(phones[0],code,"buzz");score(phones[1],-100);assert not state(phones[0],code)["snapshot"]["result"]
         action(phones[2],"board-buzz");phase(phones[0],code,"answer");form(phones[2],"board-answer","1");phase(phones[0],code,"result");score(phones[2],100);tv.screenshot(path=str(OUT/f"{count}-normal-reveal.png"));finish_round(phones[0],code)
@@ -62,6 +62,8 @@ with sync_playwright() as pw:
             if i<count-1:assert not state(phones[-1],code)["snapshot"]["result"]
         phase(phones[0],code,"final-review");tv.wait_for_timeout(2100);tv.screenshot(path=str(OUT/f"final-{count}-sequential.png"));phase(phones[0],code,"result");score(phones[0],300);score(phones[1],-200);assert len(state(phones[0],code)["snapshot"]["boardState"]["outcomes"])==count;tv.screenshot(path=str(OUT/f"{count}-final-reveal.png"))
         tv.reload();tv.locator(".phase-revealed").wait_for();action(phones[0],"next");tv.locator(".phase-final").wait_for(timeout=10000);tv.screenshot(path=str(OUT/f"{count}-ranking.png"));action(phones[0],"next");tv.locator(".home-shell").wait_for()
+        for p in phones:expect(p.locator("form[data-form=join]")).to_be_visible(timeout=12000);expect(p.locator(".error")).to_contain_text("Игра завершена")
+        n=len(closed404);tv.wait_for_timeout(1600);assert len(closed404)==n,(n,closed404);assert n<=count,(count,n)
         for ctx in contexts:ctx.close()
         tc.close();print(f"PASS {count} personal phone sessions: retry/cat/auction/final privacy + score/rejoin",flush=True)
     browser.close()

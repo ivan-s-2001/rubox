@@ -30,6 +30,7 @@ jobs:
       - run: python test/classic-phone-live.py
       - run: python test/classic-board-live.py
       - run: python test/classic-board-visual.py
+      - run: python test/classic-board-fallback.py
       - run: python test/classic-board-av.py
       - run: python test/classic-phone-ten.py
       - run: python test/classic-phone-browser.py

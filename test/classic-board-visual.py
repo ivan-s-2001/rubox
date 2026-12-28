@@ -82,12 +82,12 @@ with sync_playwright() as pw:
         tc.close();print(f"PASS {count} board visual geometry, actual 5x4, cat/auction, compact finale",flush=True)
     # Largest permitted board with ten 24-character names on compact TV.
     themes=["Очень длинное название темы "+str(i) for i in range(1,7)]
-    pack={"title":"Максимальная доска","items":[{"category":theme,"points":(j+1)*100,"question":f"Проверочный вопрос {i+1}-{j+1}?","answer":f"Ответ {i+1}-{j+1}"} for i,theme in enumerate(themes) for j in range(6)],"settings":{"categoryCount":6,"rows":6}}
+    pack={"title":"Максимальная доска","items":[{"category":theme,"points":(j+1)*100,"question":f"Проверочный вопрос {i+1}-{j+1}?","answer":f"Ответ {i+1}-{j+1}","type":"auction" if j==0 else "normal"} for i,theme in enumerate(themes) for j in range(6)],"settings":{"categoryCount":6,"rows":6}}
     tc=browser.new_context(viewport={"width":800,"height":600});tv=tc.new_page();tv.on("pageerror",lambda e:errors.append(str(e)));tv.goto(URL+"/classic.html")
     tv.evaluate("async pack=>{localStorage.setItem('rubox-classic-voice-enabled','false');const m=await import('/classic/catalog.js');await m.saveCatalog('board',pack)}",pack);tv.reload();tv.locator('[data-action=choose][data-kind=board]').click();tv.locator(".phone-join strong").wait_for();code=tv.locator(".phone-join strong").inner_text()
     contexts=[];phones=[]
     for i in range(10):
-        ctx=browser.new_context(viewport={"width":320,"height":568},is_mobile=True,has_touch=True);p=ctx.new_page();p.goto(URL+"/classic-play.html?room="+code);p.locator('[data-form=join] input[name=name]').fill(f"Очень Длинное Имя {i+1}");p.locator('[data-form=join] button').click();p.locator(".phone-head").wait_for();phones.append(p);contexts.append(ctx)
+        ctx=browser.new_context(viewport={"width":320,"height":568},is_mobile=True,has_touch=True);p=ctx.new_page();p.goto(URL+"/classic-play.html?room="+code);p.locator('[data-form=join] input[name=name]').fill(f"ДЛИННОЕИМЯВАНЯ{i+1:02d}ХВОСТИК");p.locator('[data-form=join] button').click();p.locator(".phone-head").wait_for();phones.append(p);contexts.append(ctx)
     expect(tv.locator(".phone-roster>div>span")).to_have_count(10,timeout=10000);action(phones[0],"start");tv.locator(".board-live-intro").wait_for();action(phones[0],"intro-skip");phase(phones[0],code,"select");tv.wait_for_timeout(500)
     for w,h in [(800,600),(1920,1080),(1280,720)]:
         tv.set_viewport_size({"width":w,"height":h});tv.wait_for_timeout(250)
@@ -95,10 +95,14 @@ with sync_playwright() as pw:
         assert len(geom["cells"])==36 and len(geom["names"])==10,geom
         assert geom["board"][3]<=geom["rail"][1]+1 and geom["rail"][3]<=h+1,geom
         assert all(c[0]>=geom["board"][0] and c[2]<=geom["board"][2]+1 and c[1]>=geom["board"][1] and c[3]<=geom["board"][3]+1 and c[4]>10 and c[5]>10 for c in geom["cells"]),geom
-        assert len(set(x[0] for x in geom["names"]))==10 and all(x[2]<=x[3]+1 for x in geom["names"]),geom
+        assert all(x[2]<=x[3]+1 for x in geom["names"]),geom
+        assert tv.locator(".board-seat-number").all_inner_texts()==[f"{i+1:02d}" for i in range(10)]
         assert all(l[0][1]>=l[1][1]-1 and l[0][3]<=l[1][3]+1 and l[2]<=l[3]+1 for l in geom["labels"]),geom
         assert all(geom["cells"][i*6][3]<=geom["cells"][(i+1)*6][1]+1 for i in range(5)),geom
         tv.screenshot(path=str(OUT/f"procedural-max-{w}x{h}.png"));print(f"PASS maximum 6x6 board, 10 long names, {w}x{h}",flush=True)
+    for i,p in enumerate(phones):expect(p.locator('.phone-seat-number')).to_have_text(f"{i+1:02d}")
+    tv.set_viewport_size({"width":800,"height":600});select(phones[0],code,themes[0],100);phase(phones[0],code,"bid");tv.wait_for_timeout(200)
+    form(phones[-1],"board-bid",100);expect(tv.locator('.auction-envelope.sealed .envelope-seat')).to_have_text("10");assert tv.locator('.auction-envelope.sealed').count()==1;assert tv.locator('.envelope-seat').all_inner_texts()==[f"{i+1:02d}" for i in range(10)];tv.wait_for_timeout(350);tv.screenshot(path=str(OUT/"procedural-long-names-one-sealed.png"));print("PASS exact unique seats and one acknowledged sealed envelope",flush=True)
     for ctx in contexts:ctx.close()
     tc.close();browser.close()
 assert not errors,errors
