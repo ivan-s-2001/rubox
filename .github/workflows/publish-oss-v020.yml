@@ -1,0 +1,65 @@
+name: Publish pinned RuBox 0.2.0 artifact
+on:
+  push:
+    branches: [release-oss-v020]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gate exact successful build and main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TARGET=0212cc8ab0764304fa885a6444d0dd9082d8d033
+          REPO="$GITHUB_REPOSITORY"
+          run=$(gh api "repos/$REPO/actions/runs/52278598673")
+          test "$(jq -r .head_sha <<< "$run")" = "$TARGET"
+          test "$(jq -r .conclusion <<< "$run")" = success
+          test "$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          jobs=$(gh api "repos/$REPO/actions/runs/52278598673/jobs")
+          for job in browser windows; do
+            test "$(jq -r --arg job "$job" '.jobs[] | select(.name==$job) | .conclusion' <<< "$jobs")" = success
+          done
+          art=$(gh api "repos/$REPO/actions/artifacts/18044375157")
+          test "$(jq -r .workflow_run.head_sha <<< "$art")" = "$TARGET"
+          test "$(jq -r .workflow_run.id <<< "$art")" = 52278598673
+          test "$(jq -r .digest <<< "$art")" = sha256:61488518c8bd16a1c953552104650743464a054658fd08f77a915e37f8450c9e
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/actions/artifacts/18044375157/zip" -o artifact.zip
+          echo "61488518c8bd16a1c953552104650743464a054658fd08f77a915e37f8450c9e  artifact.zip" | sha256sum -c
+          mkdir artifact
+          unzip -q artifact.zip -d artifact
+          python - <<'PY'
+          import hashlib,pathlib,re
+          folder=pathlib.Path('artifact')
+          exe=list(folder.rglob('RuBox-0.2.0.exe')); sums=list(folder.rglob('SHA256SUMS.txt'))
+          assert len(exe)==len(sums)==1
+          e,s=exe[0],sums[0]
+          b=s.read_bytes()
+          txt=b.decode('utf-16') if b.startswith((b'\xff\xfe',b'\xfe\xff')) else b.decode('utf-8-sig')
+          m=re.search(r'(?im)^\s*Hash\s*:\s*([0-9a-f]{64})\s*$',txt)
+          assert m,txt
+          h=hashlib.file_digest(e.open('rb'),'sha256').hexdigest()
+          assert h==m.group(1).lower(),(h,m.group(1))
+          assert e.stat().st_size>100_000_000
+          e.rename('RuBox-0.2.0.exe')
+          pathlib.Path('SHA256SUMS.txt').write_text(h+'  RuBox-0.2.0.exe\n')
+          print('VERIFIED EXE',h,pathlib.Path('RuBox-0.2.0.exe').stat().st_size)
+          PY
+          cat > notes.md <<'EOF'
+          # RuBox 0.2.0 — пять игр на телефонах
+          Своя игра, Рисовалка, Брехня, Кто я? и Хронология. Локальный хаб встроен в один portable-файл Windows — отдельный Python не нужен. Выберите игру на ПК/ТВ и подключите телефоны по QR в одной сети Wi-Fi. У каждой игры редактор и импорт/экспорт JSON. Старые игры сохранены.
+          
+          Все пять игр проверены с пятью независимыми браузерными контроллерами. Хронология и Рисовалка/Кто я? дополнительно проверены с десятью контекстами. Нативные ограничения: Своя игра — 2–8 игроков, Брехня — 3–8. Физические смартфоны и домашний роутер не проверены независимо.
+          
+          [Руководство для вечера на пятерых](https://github.com/ivan-s-2001/rubox/blob/oss-new-year-five-player-guide/docs/new-year-five-player-guide.md).
+          [Точный проверенный CI](https://github.com/ivan-s-2001/rubox/actions/runs/52278598673).
+          Исходные MIT-лицензии в каждой папке игры и Party Hub.
+          EOF
+          if gh release view v0.2.0 --repo "$REPO" >/dev/null 2>&1; then echo 'Release already exists; refusing overwrite'; exit 1; fi
+          gh release create v0.2.0 --repo "$REPO" --target "$TARGET" --title "RuBox 0.2.0" --notes-file notes.md RuBox-0.2.0.exe SHA256SUMS.txt
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.2.0" --jq .object.sha)" = "$TARGET"
+          gh release view v0.2.0 --repo "$REPO" --json url,tagName,assets,targetCommitish
