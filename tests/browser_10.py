@@ -33,13 +33,16 @@ try:
   for phone in ps:
    assert phone.locator('[data-bp=vote]:enabled').count()==9
    assert phone.locator('details.bp-person').count()==10
+  # Candidate comparison only contains each candidate's public opened facts; switching modes doesn't vote.
+  ps[0].get_by_role('button',name='Сравнить факты',exact=True).click();assert ps[0].locator('.bp-compare-row[data-bp=vote]').count()==9
+  ps[0].get_by_role('button',name='Кандидаты · 9',exact=True).click();ps[0].locator('[data-bp=vote]').first.click();ps[0].locator('details.bp-selected-dossier summary').click();assert ps[0].locator('.bp-selected-dossier .bp-public-cards').is_visible()
   # Every candidate is directly visible without pagination, and opening their dossier is safe.
   overview=host.locator('.bkr-vote-overview .bkr-vote-candidate[data-player-id]');assert overview.count()==10
   assert host.evaluate('()=>[...document.querySelectorAll(".bkr-vote-overview .bkr-vote-candidate")].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1&&r.width>0&&r.height>0})')
   overview.last.click();host.wait_for_function('()=>document.querySelector(".bkr-page-nav button[aria-current=page]")?.textContent==="6–10"')
   # Public reference modal must remain open on an unrelated ballot receipt.
   host.locator('.bkr-context-card.bkr-cat').click();dialog=host.locator('dialog[open]');dialog.wait_for();before=dialog.inner_text()
-  ps[0].locator('[data-bp=vote]:enabled').first.click();ps[0].locator('[data-bp=vote-confirm]').click();host.wait_for_timeout(400);assert dialog.is_visible() and dialog.inner_text()==before
+  ps[0].locator('[data-bp=vote-confirm]').click();host.wait_for_timeout(400);assert dialog.is_visible() and dialog.inner_text()==before
   host.screenshot(path=str(shots/'bunker10-open-context.png'));host.keyboard.press('Escape')
   for phone in ps[1:]:
    if host.locator('.bunker-tv').get_attribute('data-phase')!='vote':break

@@ -24,6 +24,9 @@ jobs:
       - run: python tests/browser.py
         env:
           RUBOX_SHOTS: browser-shots
+      - run: python tests/browser_10.py
+        env:
+          RUBOX_SHOTS: browser-shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

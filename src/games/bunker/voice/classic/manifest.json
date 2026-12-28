@@ -1,0 +1,1202 @@
+{
+  "card:profession:profession-classic-01": {
+    "file": "card-profession-profession-classic-01.mp3",
+    "durationMs": 2978,
+    "text": "Профессия. Врач-терапевт."
+  },
+  "card:profession:profession-classic-02": {
+    "file": "card-profession-profession-classic-02.mp3",
+    "durationMs": 2664,
+    "text": "Профессия. Хирург."
+  },
+  "card:profession:profession-classic-03": {
+    "file": "card-profession-profession-classic-03.mp3",
+    "durationMs": 3291,
+    "text": "Профессия. Медсестра / медбрат."
+  },
+  "card:profession:profession-classic-04": {
+    "file": "card-profession-profession-classic-04.mp3",
+    "durationMs": 2952,
+    "text": "Профессия. Фармацевт."
+  },
+  "card:profession:profession-classic-05": {
+    "file": "card-profession-profession-classic-05.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Электрик."
+  },
+  "card:profession:profession-classic-06": {
+    "file": "card-profession-profession-classic-06.mp3",
+    "durationMs": 2873,
+    "text": "Профессия. Сантехник."
+  },
+  "card:profession:profession-classic-07": {
+    "file": "card-profession-profession-classic-07.mp3",
+    "durationMs": 3030,
+    "text": "Профессия. Автомеханик."
+  },
+  "card:profession:profession-classic-08": {
+    "file": "card-profession-profession-classic-08.mp3",
+    "durationMs": 2873,
+    "text": "Профессия. Строитель."
+  },
+  "card:profession:profession-classic-09": {
+    "file": "card-profession-profession-classic-09.mp3",
+    "durationMs": 2691,
+    "text": "Профессия. Повар."
+  },
+  "card:profession:profession-classic-10": {
+    "file": "card-profession-profession-classic-10.mp3",
+    "durationMs": 2612,
+    "text": "Профессия. Фермер."
+  },
+  "card:profession:profession-classic-11": {
+    "file": "card-profession-profession-classic-11.mp3",
+    "durationMs": 2795,
+    "text": "Профессия. Сварщик."
+  },
+  "card:profession:profession-classic-12": {
+    "file": "card-profession-profession-classic-12.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Ветеринар."
+  },
+  "card:profession:profession-classic-13": {
+    "file": "card-profession-profession-classic-13.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Пожарный."
+  },
+  "card:profession:profession-classic-14": {
+    "file": "card-profession-profession-classic-14.mp3",
+    "durationMs": 2795,
+    "text": "Профессия. Инженер."
+  },
+  "card:profession:profession-classic-15": {
+    "file": "card-profession-profession-classic-15.mp3",
+    "durationMs": 3109,
+    "text": "Профессия. Учёный-биолог."
+  },
+  "card:profession:profession-classic-16": {
+    "file": "card-profession-profession-classic-16.mp3",
+    "durationMs": 2717,
+    "text": "Профессия. Учитель."
+  },
+  "card:profession:profession-classic-17": {
+    "file": "card-profession-profession-classic-17.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Психолог."
+  },
+  "card:profession:profession-classic-18": {
+    "file": "card-profession-profession-classic-18.mp3",
+    "durationMs": 3291,
+    "text": "Профессия. Швея / портной."
+  },
+  "card:profession:profession-classic-19": {
+    "file": "card-profession-profession-classic-19.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Водитель."
+  },
+  "card:profession:profession-classic-20": {
+    "file": "card-profession-profession-classic-20.mp3",
+    "durationMs": 2560,
+    "text": "Профессия. Пекарь."
+  },
+  "card:profession:profession-classic-21": {
+    "file": "card-profession-profession-classic-21.mp3",
+    "durationMs": 2769,
+    "text": "Профессия. Садовник."
+  },
+  "card:profession:profession-classic-22": {
+    "file": "card-profession-profession-classic-22.mp3",
+    "durationMs": 2847,
+    "text": "Профессия. Программист."
+  },
+  "card:profession:profession-classic-23": {
+    "file": "card-profession-profession-classic-23.mp3",
+    "durationMs": 2900,
+    "text": "Профессия. Бухгалтер."
+  },
+  "card:profession:profession-classic-24": {
+    "file": "card-profession-profession-classic-24.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Кладовщик."
+  },
+  "card:profession:profession-classic-25": {
+    "file": "card-profession-profession-classic-25.mp3",
+    "durationMs": 2769,
+    "text": "Профессия. Переводчик."
+  },
+  "card:profession:profession-classic-26": {
+    "file": "card-profession-profession-classic-26.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Парикмахер."
+  },
+  "card:profession:profession-classic-27": {
+    "file": "card-profession-profession-classic-27.mp3",
+    "durationMs": 2664,
+    "text": "Профессия. Рыбак."
+  },
+  "card:profession:profession-classic-28": {
+    "file": "card-profession-profession-classic-28.mp3",
+    "durationMs": 2717,
+    "text": "Профессия. Геолог."
+  },
+  "card:profession:profession-classic-29": {
+    "file": "card-profession-profession-classic-29.mp3",
+    "durationMs": 2717,
+    "text": "Профессия. Столяр."
+  },
+  "card:profession:profession-classic-30": {
+    "file": "card-profession-profession-classic-30.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Фотограф."
+  },
+  "card:profession:profession-classic-31": {
+    "file": "card-profession-profession-classic-31.mp3",
+    "durationMs": 2691,
+    "text": "Профессия. Кассир."
+  },
+  "card:profession:profession-classic-32": {
+    "file": "card-profession-profession-classic-32.mp3",
+    "durationMs": 2691,
+    "text": "Профессия. Юрист."
+  },
+  "card:profession:profession-classic-33": {
+    "file": "card-profession-profession-classic-33.mp3",
+    "durationMs": 2560,
+    "text": "Профессия. Тренер."
+  },
+  "card:profession:profession-classic-34": {
+    "file": "card-profession-profession-classic-34.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Дворник."
+  },
+  "card:profession:profession-classic-35": {
+    "file": "card-profession-profession-classic-35.mp3",
+    "durationMs": 2847,
+    "text": "Профессия. Студент."
+  },
+  "card:profession:profession-classic-36": {
+    "file": "card-profession-profession-classic-36.mp3",
+    "durationMs": 2717,
+    "text": "Профессия. Тамада."
+  },
+  "card:profession:profession-classic-37": {
+    "file": "card-profession-profession-classic-37.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Блогер."
+  },
+  "card:profession:profession-classic-38": {
+    "file": "card-profession-profession-classic-38.mp3",
+    "durationMs": 2638,
+    "text": "Профессия. Актёр."
+  },
+  "card:profession:profession-classic-39": {
+    "file": "card-profession-profession-classic-39.mp3",
+    "durationMs": 2612,
+    "text": "Профессия. Певец."
+  },
+  "card:profession:profession-classic-40": {
+    "file": "card-profession-profession-classic-40.mp3",
+    "durationMs": 2717,
+    "text": "Профессия. Фокусник."
+  },
+  "card:profession:profession-classic-41": {
+    "file": "card-profession-profession-classic-41.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Бариста."
+  },
+  "card:profession:profession-classic-42": {
+    "file": "card-profession-profession-classic-42.mp3",
+    "durationMs": 3082,
+    "text": "Профессия. Критик ресторанов."
+  },
+  "card:profession:profession-classic-43": {
+    "file": "card-profession-profession-classic-43.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Риелтор."
+  },
+  "card:profession:profession-classic-44": {
+    "file": "card-profession-profession-classic-44.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Диджей."
+  },
+  "card:profession:profession-classic-45": {
+    "file": "card-profession-profession-classic-45.mp3",
+    "durationMs": 2612,
+    "text": "Профессия. Комик."
+  },
+  "card:profession:profession-classic-46": {
+    "file": "card-profession-profession-classic-46.mp3",
+    "durationMs": 3082,
+    "text": "Профессия. Продавец обуви."
+  },
+  "card:profession:profession-classic-47": {
+    "file": "card-profession-profession-classic-47.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Модель."
+  },
+  "card:profession:profession-classic-48": {
+    "file": "card-profession-profession-classic-48.mp3",
+    "durationMs": 3135,
+    "text": "Профессия. Игровой стример."
+  },
+  "card:profession:profession-classic-49": {
+    "file": "card-profession-profession-classic-49.mp3",
+    "durationMs": 2978,
+    "text": "Профессия. Экскурсовод."
+  },
+  "card:profession:profession-classic-50": {
+    "file": "card-profession-profession-classic-50.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Художник."
+  },
+  "card:profession:profession-classic-51": {
+    "file": "card-profession-profession-classic-51.mp3",
+    "durationMs": 2612,
+    "text": "Профессия. Флорист."
+  },
+  "card:profession:profession-classic-52": {
+    "file": "card-profession-profession-classic-52.mp3",
+    "durationMs": 3004,
+    "text": "Профессия. Библиотекарь."
+  },
+  "card:biology:biology-classic-01": {
+    "file": "card-biology-biology-classic-01.mp3",
+    "durationMs": 3422,
+    "text": "Биология. Мужчина, 18 лет."
+  },
+  "card:biology:biology-classic-02": {
+    "file": "card-biology-biology-classic-02.mp3",
+    "durationMs": 3527,
+    "text": "Биология. Женщина, 18 лет."
+  },
+  "card:biology:biology-classic-03": {
+    "file": "card-biology-biology-classic-03.mp3",
+    "durationMs": 3631,
+    "text": "Биология. Мужчина, 21 год."
+  },
+  "card:biology:biology-classic-04": {
+    "file": "card-biology-biology-classic-04.mp3",
+    "durationMs": 3657,
+    "text": "Биология. Женщина, 21 год."
+  },
+  "card:biology:biology-classic-05": {
+    "file": "card-biology-biology-classic-05.mp3",
+    "durationMs": 3840,
+    "text": "Биология. Мужчина, 24 года."
+  },
+  "card:biology:biology-classic-06": {
+    "file": "card-biology-biology-classic-06.mp3",
+    "durationMs": 3840,
+    "text": "Биология. Женщина, 24 года."
+  },
+  "card:biology:biology-classic-07": {
+    "file": "card-biology-biology-classic-07.mp3",
+    "durationMs": 3683,
+    "text": "Биология. Мужчина, 28 лет."
+  },
+  "card:biology:biology-classic-08": {
+    "file": "card-biology-biology-classic-08.mp3",
+    "durationMs": 3683,
+    "text": "Биология. Женщина, 28 лет."
+  },
+  "card:biology:biology-classic-09": {
+    "file": "card-biology-biology-classic-09.mp3",
+    "durationMs": 3579,
+    "text": "Биология. Мужчина, 32 года."
+  },
+  "card:biology:biology-classic-10": {
+    "file": "card-biology-biology-classic-10.mp3",
+    "durationMs": 3605,
+    "text": "Биология. Женщина, 32 года."
+  },
+  "card:biology:biology-classic-11": {
+    "file": "card-biology-biology-classic-11.mp3",
+    "durationMs": 3527,
+    "text": "Биология. Мужчина, 36 лет."
+  },
+  "card:biology:biology-classic-12": {
+    "file": "card-biology-biology-classic-12.mp3",
+    "durationMs": 3579,
+    "text": "Биология. Женщина, 36 лет."
+  },
+  "card:biology:biology-classic-13": {
+    "file": "card-biology-biology-classic-13.mp3",
+    "durationMs": 3474,
+    "text": "Биология. Мужчина, 41 год."
+  },
+  "card:biology:biology-classic-14": {
+    "file": "card-biology-biology-classic-14.mp3",
+    "durationMs": 3579,
+    "text": "Биология. Женщина, 41 год."
+  },
+  "card:biology:biology-classic-15": {
+    "file": "card-biology-biology-classic-15.mp3",
+    "durationMs": 3500,
+    "text": "Биология. Мужчина, 46 лет."
+  },
+  "card:biology:biology-classic-16": {
+    "file": "card-biology-biology-classic-16.mp3",
+    "durationMs": 3605,
+    "text": "Биология. Женщина, 46 лет."
+  },
+  "card:biology:biology-classic-17": {
+    "file": "card-biology-biology-classic-17.mp3",
+    "durationMs": 3736,
+    "text": "Биология. Мужчина, 51 год."
+  },
+  "card:biology:biology-classic-18": {
+    "file": "card-biology-biology-classic-18.mp3",
+    "durationMs": 3657,
+    "text": "Биология. Женщина, 51 год."
+  },
+  "card:biology:biology-classic-19": {
+    "file": "card-biology-biology-classic-19.mp3",
+    "durationMs": 3683,
+    "text": "Биология. Мужчина, 56 лет."
+  },
+  "card:biology:biology-classic-20": {
+    "file": "card-biology-biology-classic-20.mp3",
+    "durationMs": 3683,
+    "text": "Биология. Женщина, 56 лет."
+  },
+  "card:biology:biology-classic-21": {
+    "file": "card-biology-biology-classic-21.mp3",
+    "durationMs": 3762,
+    "text": "Биология. Мужчина, 62 года."
+  },
+  "card:biology:biology-classic-22": {
+    "file": "card-biology-biology-classic-22.mp3",
+    "durationMs": 3866,
+    "text": "Биология. Женщина, 62 года."
+  },
+  "card:biology:biology-classic-23": {
+    "file": "card-biology-biology-classic-23.mp3",
+    "durationMs": 3840,
+    "text": "Биология. Мужчина, 69 лет."
+  },
+  "card:biology:biology-classic-24": {
+    "file": "card-biology-biology-classic-24.mp3",
+    "durationMs": 3762,
+    "text": "Биология. Женщина, 69 лет."
+  },
+  "card:biology:biology-classic-25": {
+    "file": "card-biology-biology-classic-25.mp3",
+    "durationMs": 3527,
+    "text": "Биология. Мужчина, 75 лет."
+  },
+  "card:biology:biology-classic-26": {
+    "file": "card-biology-biology-classic-26.mp3",
+    "durationMs": 3631,
+    "text": "Биология. Женщина, 75 лет."
+  },
+  "card:biology:biology-classic-27": {
+    "file": "card-biology-biology-classic-27.mp3",
+    "durationMs": 3762,
+    "text": "Биология. Мужчина, 82 года."
+  },
+  "card:biology:biology-classic-28": {
+    "file": "card-biology-biology-classic-28.mp3",
+    "durationMs": 3814,
+    "text": "Биология. Женщина, 82 года."
+  },
+  "card:health:health-classic-01": {
+    "file": "card-health-health-classic-01.mp3",
+    "durationMs": 3004,
+    "text": "Здоровье. Полностью здоров."
+  },
+  "card:health:health-classic-02": {
+    "file": "card-health-health-classic-02.mp3",
+    "durationMs": 3474,
+    "text": "Здоровье. Близорукость, есть очки."
+  },
+  "card:health:health-classic-03": {
+    "file": "card-health-health-classic-03.mp3",
+    "durationMs": 3840,
+    "text": "Здоровье. Бронхиальная астма, контролируется."
+  },
+  "card:health:health-classic-04": {
+    "file": "card-health-health-classic-04.mp3",
+    "durationMs": 4441,
+    "text": "Здоровье. Сахарный диабет, требуется регулярный контроль."
+  },
+  "card:health:health-classic-05": {
+    "file": "card-health-health-classic-05.mp3",
+    "durationMs": 4153,
+    "text": "Здоровье. Артериальная гипертензия, контролируется."
+  },
+  "card:health:health-classic-06": {
+    "file": "card-health-health-classic-06.mp3",
+    "durationMs": 3527,
+    "text": "Здоровье. Аллергия на шерсть животных."
+  },
+  "card:health:health-classic-07": {
+    "file": "card-health-health-classic-07.mp3",
+    "durationMs": 3135,
+    "text": "Здоровье. Аллергия на орехи."
+  },
+  "card:health:health-classic-08": {
+    "file": "card-health-health-classic-08.mp3",
+    "durationMs": 3422,
+    "text": "Здоровье. Непереносимость лактозы."
+  },
+  "card:health:health-classic-09": {
+    "file": "card-health-health-classic-09.mp3",
+    "durationMs": 3265,
+    "text": "Здоровье. Хроническая мигрень."
+  },
+  "card:health:health-classic-10": {
+    "file": "card-health-health-classic-10.mp3",
+    "durationMs": 3344,
+    "text": "Здоровье. Старая травма колена."
+  },
+  "card:health:health-classic-11": {
+    "file": "card-health-health-classic-11.mp3",
+    "durationMs": 3683,
+    "text": "Здоровье. Хроническая боль в пояснице."
+  },
+  "card:health:health-classic-12": {
+    "file": "card-health-health-classic-12.mp3",
+    "durationMs": 4206,
+    "text": "Здоровье. Снижен слух, есть слуховой аппарат."
+  },
+  "card:health:health-classic-13": {
+    "file": "card-health-health-classic-13.mp3",
+    "durationMs": 3527,
+    "text": "Здоровье. Дальнозоркость, есть очки."
+  },
+  "card:health:health-classic-14": {
+    "file": "card-health-health-classic-14.mp3",
+    "durationMs": 3709,
+    "text": "Здоровье. Нарушение цветового зрения."
+  },
+  "card:health:health-classic-15": {
+    "file": "card-health-health-classic-15.mp3",
+    "durationMs": 2926,
+    "text": "Здоровье. Бессонница."
+  },
+  "card:health:health-classic-16": {
+    "file": "card-health-health-classic-16.mp3",
+    "durationMs": 4545,
+    "text": "Здоровье. Эпилепсия, лечение поддерживает ремиссию."
+  },
+  "card:health:health-classic-17": {
+    "file": "card-health-health-classic-17.mp3",
+    "durationMs": 3448,
+    "text": "Здоровье. Язва желудка, в ремиссии."
+  },
+  "card:health:health-classic-18": {
+    "file": "card-health-health-classic-18.mp3",
+    "durationMs": 4415,
+    "text": "Здоровье. Гипотиреоз, требуется назначенная терапия."
+  },
+  "card:health:health-classic-19": {
+    "file": "card-health-health-classic-19.mp3",
+    "durationMs": 2717,
+    "text": "Здоровье. Экзема."
+  },
+  "card:health:health-classic-20": {
+    "file": "card-health-health-classic-20.mp3",
+    "durationMs": 3736,
+    "text": "Здоровье. Сезонный аллергический ринит."
+  },
+  "card:health:health-classic-21": {
+    "file": "card-health-health-classic-21.mp3",
+    "durationMs": 3892,
+    "text": "Здоровье. Зубная боль, требует осмотра."
+  },
+  "card:health:health-classic-22": {
+    "file": "card-health-health-classic-22.mp3",
+    "durationMs": 3187,
+    "text": "Здоровье. Хронический бронхит."
+  },
+  "card:health:health-classic-23": {
+    "file": "card-health-health-classic-23.mp3",
+    "durationMs": 3971,
+    "text": "Здоровье. Восстановление после перелома руки."
+  },
+  "card:health:health-classic-24": {
+    "file": "card-health-health-classic-24.mp3",
+    "durationMs": 3553,
+    "text": "Здоровье. Варикозное расширение вен."
+  },
+  "card:health:health-classic-25": {
+    "file": "card-health-health-classic-25.mp3",
+    "durationMs": 3814,
+    "text": "Здоровье. Частое укачивание в транспорте."
+  },
+  "card:health:health-classic-26": {
+    "file": "card-health-health-classic-26.mp3",
+    "durationMs": 4467,
+    "text": "Здоровье. Боязнь замкнутых пространств, умеет справляться."
+  },
+  "card:health:health-classic-27": {
+    "file": "card-health-health-classic-27.mp3",
+    "durationMs": 4702,
+    "text": "Здоровье. Панические атаки, освоил способы самопомощи."
+  },
+  "card:health:health-classic-28": {
+    "file": "card-health-health-classic-28.mp3",
+    "durationMs": 4180,
+    "text": "Здоровье. Пониженное зрение, ориентируется с тростью."
+  },
+  "card:health:health-classic-29": {
+    "file": "card-health-health-classic-29.mp3",
+    "durationMs": 4284,
+    "text": "Здоровье. Ампутация голени, пользуется протезом."
+  },
+  "card:health:health-classic-30": {
+    "file": "card-health-health-classic-30.mp3",
+    "durationMs": 5460,
+    "text": "Здоровье. Состояние после успешно завершённого лечения онкологии."
+  },
+  "card:health:health-classic-31": {
+    "file": "card-health-health-classic-31.mp3",
+    "durationMs": 3553,
+    "text": "Здоровье. Непереносимость глютена."
+  },
+  "card:health:health-classic-32": {
+    "file": "card-health-health-classic-32.mp3",
+    "durationMs": 3422,
+    "text": "Здоровье. Нарушение обоняния."
+  },
+  "card:health:health-classic-33": {
+    "file": "card-health-health-classic-33.mp3",
+    "durationMs": 4937,
+    "text": "Здоровье. Здоровье стабильное, ограничена физическая нагрузка."
+  },
+  "card:health:health-classic-34": {
+    "file": "card-health-health-classic-34.mp3",
+    "durationMs": 4493,
+    "text": "Здоровье. Травма плеча, временно нельзя поднимать тяжести."
+  },
+  "card:hobby:hobby-classic-01": {
+    "file": "card-hobby-hobby-classic-01.mp3",
+    "durationMs": 2769,
+    "text": "Хобби. Садоводство."
+  },
+  "card:hobby:hobby-classic-02": {
+    "file": "card-hobby-hobby-classic-02.mp3",
+    "durationMs": 2612,
+    "text": "Хобби. Рыбалка."
+  },
+  "card:hobby:hobby-classic-03": {
+    "file": "card-hobby-hobby-classic-03.mp3",
+    "durationMs": 2664,
+    "text": "Хобби. Кулинария."
+  },
+  "card:hobby:hobby-classic-04": {
+    "file": "card-hobby-hobby-classic-04.mp3",
+    "durationMs": 2638,
+    "text": "Хобби. Вязание."
+  },
+  "card:hobby:hobby-classic-05": {
+    "file": "card-hobby-hobby-classic-05.mp3",
+    "durationMs": 2926,
+    "text": "Хобби. Резьба по дереву."
+  },
+  "card:hobby:hobby-classic-06": {
+    "file": "card-hobby-hobby-classic-06.mp3",
+    "durationMs": 2429,
+    "text": "Хобби. Туризм."
+  },
+  "card:hobby:hobby-classic-07": {
+    "file": "card-hobby-hobby-classic-07.mp3",
+    "durationMs": 3370,
+    "text": "Хобби. Спортивное ориентирование."
+  },
+  "card:hobby:hobby-classic-08": {
+    "file": "card-hobby-hobby-classic-08.mp3",
+    "durationMs": 2743,
+    "text": "Хобби. Велоспорт."
+  },
+  "card:hobby:hobby-classic-09": {
+    "file": "card-hobby-hobby-classic-09.mp3",
+    "durationMs": 2664,
+    "text": "Хобби. Плавание."
+  },
+  "card:hobby:hobby-classic-10": {
+    "file": "card-hobby-hobby-classic-10.mp3",
+    "durationMs": 2612,
+    "text": "Хобби. Шахматы."
+  },
+  "card:hobby:hobby-classic-11": {
+    "file": "card-hobby-hobby-classic-11.mp3",
+    "durationMs": 2952,
+    "text": "Хобби. Настольные игры."
+  },
+  "card:hobby:hobby-classic-12": {
+    "file": "card-hobby-hobby-classic-12.mp3",
+    "durationMs": 2586,
+    "text": "Хобби. Пение."
+  },
+  "card:hobby:hobby-classic-13": {
+    "file": "card-hobby-hobby-classic-13.mp3",
+    "durationMs": 2534,
+    "text": "Хобби. Театр."
+  },
+  "card:hobby:hobby-classic-14": {
+    "file": "card-hobby-hobby-classic-14.mp3",
+    "durationMs": 2743,
+    "text": "Хобби. Фотография."
+  },
+  "card:hobby:hobby-classic-15": {
+    "file": "card-hobby-hobby-classic-15.mp3",
+    "durationMs": 2900,
+    "text": "Хобби. Игра на гитаре."
+  },
+  "card:hobby:hobby-classic-16": {
+    "file": "card-hobby-hobby-classic-16.mp3",
+    "durationMs": 3239,
+    "text": "Хобби. Коллекционирование марок."
+  },
+  "card:hobby:hobby-classic-17": {
+    "file": "card-hobby-hobby-classic-17.mp3",
+    "durationMs": 3135,
+    "text": "Хобби. Ремонт электроники."
+  },
+  "card:hobby:hobby-classic-18": {
+    "file": "card-hobby-hobby-classic-18.mp3",
+    "durationMs": 3161,
+    "text": "Хобби. Домашнее пивоварение."
+  },
+  "card:hobby:hobby-classic-19": {
+    "file": "card-hobby-hobby-classic-19.mp3",
+    "durationMs": 2769,
+    "text": "Хобби. Пчеловодство."
+  },
+  "card:hobby:hobby-classic-20": {
+    "file": "card-hobby-hobby-classic-20.mp3",
+    "durationMs": 2638,
+    "text": "Хобби. Рукоделие."
+  },
+  "card:hobby:hobby-classic-21": {
+    "file": "card-hobby-hobby-classic-21.mp3",
+    "durationMs": 2717,
+    "text": "Хобби. Рисование."
+  },
+  "card:hobby:hobby-classic-22": {
+    "file": "card-hobby-hobby-classic-22.mp3",
+    "durationMs": 2795,
+    "text": "Хобби. Астрономия."
+  },
+  "card:hobby:hobby-classic-23": {
+    "file": "card-hobby-hobby-classic-23.mp3",
+    "durationMs": 2900,
+    "text": "Хобби. Психология."
+  },
+  "card:hobby:hobby-classic-24": {
+    "file": "card-hobby-hobby-classic-24.mp3",
+    "durationMs": 2664,
+    "text": "Хобби. История."
+  },
+  "card:hobby:hobby-classic-25": {
+    "file": "card-hobby-hobby-classic-25.mp3",
+    "durationMs": 3135,
+    "text": "Хобби. Изучение языков."
+  },
+  "card:hobby:hobby-classic-26": {
+    "file": "card-hobby-hobby-classic-26.mp3",
+    "durationMs": 2612,
+    "text": "Хобби. Кроссворды."
+  },
+  "card:hobby:hobby-classic-27": {
+    "file": "card-hobby-hobby-classic-27.mp3",
+    "durationMs": 2952,
+    "text": "Хобби. Сборка моделей."
+  },
+  "card:hobby:hobby-classic-28": {
+    "file": "card-hobby-hobby-classic-28.mp3",
+    "durationMs": 3161,
+    "text": "Хобби. Дрессировка собак."
+  },
+  "card:hobby:hobby-classic-29": {
+    "file": "card-hobby-hobby-classic-29.mp3",
+    "durationMs": 2900,
+    "text": "Хобби. Аквариумистика."
+  },
+  "card:hobby:hobby-classic-30": {
+    "file": "card-hobby-hobby-classic-30.mp3",
+    "durationMs": 2429,
+    "text": "Хобби. Танцы."
+  },
+  "card:hobby:hobby-classic-31": {
+    "file": "card-hobby-hobby-classic-31.mp3",
+    "durationMs": 2743,
+    "text": "Хобби. Каллиграфия."
+  },
+  "card:hobby:hobby-classic-32": {
+    "file": "card-hobby-hobby-classic-32.mp3",
+    "durationMs": 2952,
+    "text": "Хобби. Радиолюбительство."
+  },
+  "card:hobby:hobby-classic-33": {
+    "file": "card-hobby-hobby-classic-33.mp3",
+    "durationMs": 2952,
+    "text": "Хобби. Пешие прогулки."
+  },
+  "card:hobby:hobby-classic-34": {
+    "file": "card-hobby-hobby-classic-34.mp3",
+    "durationMs": 2403,
+    "text": "Хобби. Йога."
+  },
+  "card:hobby:hobby-classic-35": {
+    "file": "card-hobby-hobby-classic-35.mp3",
+    "durationMs": 3135,
+    "text": "Хобби. Реставрация мебели."
+  },
+  "card:hobby:hobby-classic-36": {
+    "file": "card-hobby-hobby-classic-36.mp3",
+    "durationMs": 3161,
+    "text": "Хобби. Приготовление варенья."
+  },
+  "card:hobby:hobby-classic-37": {
+    "file": "card-hobby-hobby-classic-37.mp3",
+    "durationMs": 3135,
+    "text": "Хобби. Фокусы с картами."
+  },
+  "card:hobby:hobby-classic-38": {
+    "file": "card-hobby-hobby-classic-38.mp3",
+    "durationMs": 3265,
+    "text": "Хобби. Организация викторин."
+  },
+  "card:hobby:hobby-classic-39": {
+    "file": "card-hobby-hobby-classic-39.mp3",
+    "durationMs": 2821,
+    "text": "Хобби. Видеоигры."
+  },
+  "card:hobby:hobby-classic-40": {
+    "file": "card-hobby-hobby-classic-40.mp3",
+    "durationMs": 2691,
+    "text": "Хобби. Оригами."
+  },
+  "card:inventory:inventory-classic-01": {
+    "file": "card-inventory-inventory-classic-01.mp3",
+    "durationMs": 3892,
+    "text": "Багаж. Аптечка с перевязочными материалами."
+  },
+  "card:inventory:inventory-classic-02": {
+    "file": "card-inventory-inventory-classic-02.mp3",
+    "durationMs": 3631,
+    "text": "Багаж. Набор отвёрток и пассатижей."
+  },
+  "card:inventory:inventory-classic-03": {
+    "file": "card-inventory-inventory-classic-03.mp3",
+    "durationMs": 4101,
+    "text": "Багаж. Семена овощей в нескольких упаковках."
+  },
+  "card:inventory:inventory-classic-04": {
+    "file": "card-inventory-inventory-classic-04.mp3",
+    "durationMs": 3056,
+    "text": "Багаж. Пять килограммов риса."
+  },
+  "card:inventory:inventory-classic-05": {
+    "file": "card-inventory-inventory-classic-05.mp3",
+    "durationMs": 3814,
+    "text": "Багаж. Два налобных фонаря и батарейки."
+  },
+  "card:inventory:inventory-classic-06": {
+    "file": "card-inventory-inventory-classic-06.mp3",
+    "durationMs": 3553,
+    "text": "Багаж. Радиоприёмник на батарейках."
+  },
+  "card:inventory:inventory-classic-07": {
+    "file": "card-inventory-inventory-classic-07.mp3",
+    "durationMs": 3161,
+    "text": "Багаж. Тёплый спальный мешок."
+  },
+  "card:inventory:inventory-classic-08": {
+    "file": "card-inventory-inventory-classic-08.mp3",
+    "durationMs": 2586,
+    "text": "Багаж. Бинокль."
+  },
+  "card:inventory:inventory-classic-09": {
+    "file": "card-inventory-inventory-classic-09.mp3",
+    "durationMs": 3605,
+    "text": "Багаж. Набор прочных иголок и ниток."
+  },
+  "card:inventory:inventory-classic-10": {
+    "file": "card-inventory-inventory-classic-10.mp3",
+    "durationMs": 3422,
+    "text": "Багаж. Тетрадь семейных рецептов."
+  },
+  "card:inventory:inventory-classic-11": {
+    "file": "card-inventory-inventory-classic-11.mp3",
+    "durationMs": 3474,
+    "text": "Багаж. Ручная кофемолка и кофе."
+  },
+  "card:inventory:inventory-classic-12": {
+    "file": "card-inventory-inventory-classic-12.mp3",
+    "durationMs": 3239,
+    "text": "Багаж. Механический будильник."
+  },
+  "card:inventory:inventory-classic-13": {
+    "file": "card-inventory-inventory-classic-13.mp3",
+    "durationMs": 3396,
+    "text": "Багаж. Одеяло и две простыни."
+  },
+  "card:inventory:inventory-classic-14": {
+    "file": "card-inventory-inventory-classic-14.mp3",
+    "durationMs": 3161,
+    "text": "Багаж. Портативная колонка."
+  },
+  "card:inventory:inventory-classic-15": {
+    "file": "card-inventory-inventory-classic-15.mp3",
+    "durationMs": 3500,
+    "text": "Багаж. Мыло и запас зубных щёток."
+  },
+  "card:inventory:inventory-classic-16": {
+    "file": "card-inventory-inventory-classic-16.mp3",
+    "durationMs": 3866,
+    "text": "Багаж. Швейная машинка с ручным приводом."
+  },
+  "card:inventory:inventory-classic-17": {
+    "file": "card-inventory-inventory-classic-17.mp3",
+    "durationMs": 3474,
+    "text": "Багаж. Пять метров плотной ткани."
+  },
+  "card:inventory:inventory-classic-18": {
+    "file": "card-inventory-inventory-classic-18.mp3",
+    "durationMs": 4206,
+    "text": "Багаж. Солнечная панель и совместимый аккумулятор."
+  },
+  "card:inventory:inventory-classic-19": {
+    "file": "card-inventory-inventory-classic-19.mp3",
+    "durationMs": 2900,
+    "text": "Багаж. Ручной насос."
+  },
+  "card:inventory:inventory-classic-20": {
+    "file": "card-inventory-inventory-classic-20.mp3",
+    "durationMs": 3265,
+    "text": "Багаж. Коробка гаечных ключей."
+  },
+  "card:inventory:inventory-classic-21": {
+    "file": "card-inventory-inventory-classic-21.mp3",
+    "durationMs": 3500,
+    "text": "Багаж. Складная сушилка для белья."
+  },
+  "card:inventory:inventory-classic-22": {
+    "file": "card-inventory-inventory-classic-22.mp3",
+    "durationMs": 3239,
+    "text": "Багаж. Полевой атлас с картами."
+  },
+  "card:inventory:inventory-classic-23": {
+    "file": "card-inventory-inventory-classic-23.mp3",
+    "durationMs": 2873,
+    "text": "Багаж. Два термоса."
+  },
+  "card:inventory:inventory-classic-24": {
+    "file": "card-inventory-inventory-classic-24.mp3",
+    "durationMs": 3344,
+    "text": "Багаж. Набор кухонной посуды."
+  },
+  "card:inventory:inventory-classic-25": {
+    "file": "card-inventory-inventory-classic-25.mp3",
+    "durationMs": 3762,
+    "text": "Багаж. Десять упаковок сухих специй."
+  },
+  "card:inventory:inventory-classic-26": {
+    "file": "card-inventory-inventory-classic-26.mp3",
+    "durationMs": 3239,
+    "text": "Багаж. Мешок сухого гороха."
+  },
+  "card:inventory:inventory-classic-27": {
+    "file": "card-inventory-inventory-classic-27.mp3",
+    "durationMs": 3474,
+    "text": "Багаж. Запас прочных перчаток."
+  },
+  "card:inventory:inventory-classic-28": {
+    "file": "card-inventory-inventory-classic-28.mp3",
+    "durationMs": 3344,
+    "text": "Багаж. Книги по естествознанию."
+  },
+  "card:inventory:inventory-classic-29": {
+    "file": "card-inventory-inventory-classic-29.mp3",
+    "durationMs": 3866,
+    "text": "Багаж. Сборник настольных головоломок."
+  },
+  "card:inventory:inventory-classic-30": {
+    "file": "card-inventory-inventory-classic-30.mp3",
+    "durationMs": 3500,
+    "text": "Багаж. Два набора игральных карт."
+  },
+  "card:inventory:inventory-classic-31": {
+    "file": "card-inventory-inventory-classic-31.mp3",
+    "durationMs": 3344,
+    "text": "Багаж. Коробка цветных мелков."
+  },
+  "card:inventory:inventory-classic-32": {
+    "file": "card-inventory-inventory-classic-32.mp3",
+    "durationMs": 2978,
+    "text": "Багаж. Большое зеркало."
+  },
+  "card:inventory:inventory-classic-33": {
+    "file": "card-inventory-inventory-classic-33.mp3",
+    "durationMs": 2586,
+    "text": "Багаж. Гитара."
+  },
+  "card:inventory:inventory-classic-34": {
+    "file": "card-inventory-inventory-classic-34.mp3",
+    "durationMs": 3318,
+    "text": "Багаж. Катушка прочной верёвки."
+  },
+  "card:inventory:inventory-classic-35": {
+    "file": "card-inventory-inventory-classic-35.mp3",
+    "durationMs": 4206,
+    "text": "Багаж. Холодильная сумка без источника холода."
+  },
+  "card:inventory:inventory-classic-36": {
+    "file": "card-inventory-inventory-classic-36.mp3",
+    "durationMs": 3918,
+    "text": "Багаж. Коробка из 48 одинаковых кружек."
+  },
+  "card:inventory:inventory-classic-37": {
+    "file": "card-inventory-inventory-classic-37.mp3",
+    "durationMs": 3422,
+    "text": "Багаж. Сумка театральных костюмов."
+  },
+  "card:inventory:inventory-classic-38": {
+    "file": "card-inventory-inventory-classic-38.mp3",
+    "durationMs": 3683,
+    "text": "Багаж. Пять пустых пластиковых канистр."
+  },
+  "card:inventory:inventory-classic-39": {
+    "file": "card-inventory-inventory-classic-39.mp3",
+    "durationMs": 3736,
+    "text": "Багаж. Большая стопка чистой бумаги."
+  },
+  "card:inventory:inventory-classic-40": {
+    "file": "card-inventory-inventory-classic-40.mp3",
+    "durationMs": 3683,
+    "text": "Багаж. Мешок разноцветных пуговиц."
+  },
+  "card:inventory:inventory-classic-41": {
+    "file": "card-inventory-inventory-classic-41.mp3",
+    "durationMs": 3396,
+    "text": "Багаж. Набор кухонных формочек."
+  },
+  "card:inventory:inventory-classic-42": {
+    "file": "card-inventory-inventory-classic-42.mp3",
+    "durationMs": 3657,
+    "text": "Багаж. Пачка одноразовых стаканчиков."
+  },
+  "card:fact:fact-classic-01": {
+    "file": "card-fact-fact-classic-01.mp3",
+    "durationMs": 3553,
+    "text": "Факт. Умеет оказывать первую помощь."
+  },
+  "card:fact:fact-classic-02": {
+    "file": "card-fact-fact-classic-02.mp3",
+    "durationMs": 3709,
+    "text": "Факт. Год работал в волонтёрской столовой."
+  },
+  "card:fact:fact-classic-03": {
+    "file": "card-fact-fact-classic-03.mp3",
+    "durationMs": 3553,
+    "text": "Факт. Умеет вести общий бюджет."
+  },
+  "card:fact:fact-classic-04": {
+    "file": "card-fact-fact-classic-04.mp3",
+    "durationMs": 4310,
+    "text": "Факт. Служил инструктором по технике безопасности."
+  },
+  "card:fact:fact-classic-05": {
+    "file": "card-fact-fact-classic-05.mp3",
+    "durationMs": 4180,
+    "text": "Факт. Помогал восстанавливать дом после затопления."
+  },
+  "card:fact:fact-classic-06": {
+    "file": "card-fact-fact-classic-06.mp3",
+    "durationMs": 3814,
+    "text": "Факт. Выступал перед большой аудиторией."
+  },
+  "card:fact:fact-classic-07": {
+    "file": "card-fact-fact-classic-07.mp3",
+    "durationMs": 4075,
+    "text": "Факт. Хорошо запоминает лица, но забывает имена."
+  },
+  "card:fact:fact-classic-08": {
+    "file": "card-fact-fact-classic-08.mp3",
+    "durationMs": 4232,
+    "text": "Факт. Путает право и лево, если сильно торопится."
+  },
+  "card:fact:fact-classic-09": {
+    "file": "card-fact-fact-classic-09.mp3",
+    "durationMs": 3866,
+    "text": "Факт. Однажды прожил месяц без интернета."
+  },
+  "card:fact:fact-classic-10": {
+    "file": "card-fact-fact-classic-10.mp3",
+    "durationMs": 3918,
+    "text": "Факт. Всегда читает инструкции до конца."
+  },
+  "card:fact:fact-classic-11": {
+    "file": "card-fact-fact-classic-11.mp3",
+    "durationMs": 3866,
+    "text": "Факт. Не умеет хранить сюрприз дольше суток."
+  },
+  "card:fact:fact-classic-12": {
+    "file": "card-fact-fact-classic-12.mp3",
+    "durationMs": 3213,
+    "text": "Факт. Вёл кружок для детей."
+  },
+  "card:fact:fact-classic-13": {
+    "file": "card-fact-fact-classic-13.mp3",
+    "durationMs": 3762,
+    "text": "Факт. Три года работал ночными сменами."
+  },
+  "card:fact:fact-classic-14": {
+    "file": "card-fact-fact-classic-14.mp3",
+    "durationMs": 4441,
+    "text": "Факт. В свободное время помогает соседям с ремонтом."
+  },
+  "card:fact:fact-classic-15": {
+    "file": "card-fact-fact-classic-15.mp3",
+    "durationMs": 3448,
+    "text": "Факт. Умеет мирить спорящих людей."
+  },
+  "card:fact:fact-classic-16": {
+    "file": "card-fact-fact-classic-16.mp3",
+    "durationMs": 3762,
+    "text": "Факт. Привык есть по строгому расписанию."
+  },
+  "card:fact:fact-classic-17": {
+    "file": "card-fact-fact-classic-17.mp3",
+    "durationMs": 3971,
+    "text": "Факт. Два года жил в небольшой деревне."
+  },
+  "card:fact:fact-classic-18": {
+    "file": "card-fact-fact-classic-18.mp3",
+    "durationMs": 4180,
+    "text": "Факт. Может два часа объяснять правила новой игры."
+  },
+  "card:fact:fact-classic-19": {
+    "file": "card-fact-fact-classic-19.mp3",
+    "durationMs": 4206,
+    "text": "Факт. Ставит пять будильников и не слышит ни одного."
+  },
+  "card:fact:fact-classic-20": {
+    "file": "card-fact-fact-classic-20.mp3",
+    "durationMs": 4206,
+    "text": "Факт. Умеет составлять справедливые графики дежурств."
+  },
+  "card:fact:fact-classic-21": {
+    "file": "card-fact-fact-classic-21.mp3",
+    "durationMs": 4075,
+    "text": "Факт. Постоянно забывает, где оставил телефон."
+  },
+  "card:fact:fact-classic-22": {
+    "file": "card-fact-fact-classic-22.mp3",
+    "durationMs": 3814,
+    "text": "Факт. Хранит все коробки от бытовой техники."
+  },
+  "card:fact:fact-classic-23": {
+    "file": "card-fact-fact-classic-23.mp3",
+    "durationMs": 3866,
+    "text": "Факт. Не может уснуть, когда днём был конфликт."
+  },
+  "card:fact:fact-classic-24": {
+    "file": "card-fact-fact-classic-24.mp3",
+    "durationMs": 3683,
+    "text": "Факт. Ведёт бумажный дневник погоды."
+  },
+  "card:fact:fact-classic-25": {
+    "file": "card-fact-fact-classic-25.mp3",
+    "durationMs": 4180,
+    "text": "Факт. Любит выступать, но боится вопросов из зала."
+  },
+  "card:fact:fact-classic-26": {
+    "file": "card-fact-fact-classic-26.mp3",
+    "durationMs": 3866,
+    "text": "Факт. Часто берётся за несколько дел сразу."
+  },
+  "card:fact:fact-classic-27": {
+    "file": "card-fact-fact-classic-27.mp3",
+    "durationMs": 3918,
+    "text": "Факт. Умеет считать в уме быстрее калькулятора."
+  },
+  "card:fact:fact-classic-28": {
+    "file": "card-fact-fact-classic-28.mp3",
+    "durationMs": 4258,
+    "text": "Факт. Был капитаном любительской спортивной команды."
+  },
+  "card:fact:fact-classic-29": {
+    "file": "card-fact-fact-classic-29.mp3",
+    "durationMs": 4127,
+    "text": "Факт. Восстановил старый велосипед из запчастей."
+  },
+  "card:fact:fact-classic-30": {
+    "file": "card-fact-fact-classic-30.mp3",
+    "durationMs": 4075,
+    "text": "Факт. Легко знакомится с незнакомыми людьми."
+  },
+  "card:fact:fact-classic-31": {
+    "file": "card-fact-fact-classic-31.mp3",
+    "durationMs": 4545,
+    "text": "Факт. Соблюдает неделю тишины, если проигрывает спор."
+  },
+  "card:fact:fact-classic-32": {
+    "file": "card-fact-fact-classic-32.mp3",
+    "durationMs": 4258,
+    "text": "Факт. Умеет приготовить ужин из остатков продуктов."
+  },
+  "card:fact:fact-classic-33": {
+    "file": "card-fact-fact-classic-33.mp3",
+    "durationMs": 5251,
+    "text": "Факт. Соблюдает семейное правило: никто не ест в одиночку."
+  },
+  "card:fact:fact-classic-34": {
+    "file": "card-fact-fact-classic-34.mp3",
+    "durationMs": 4389,
+    "text": "Факт. Семь лет выращивает одно комнатное растение."
+  },
+  "card:fact:fact-classic-35": {
+    "file": "card-fact-fact-classic-35.mp3",
+    "durationMs": 4336,
+    "text": "Факт. Часто забывает про время, когда увлечён делом."
+  },
+  "card:fact:fact-classic-36": {
+    "file": "card-fact-fact-classic-36.mp3",
+    "durationMs": 4075,
+    "text": "Факт. Однажды устроил праздник без электричества."
+  },
+  "card:fact:fact-classic-37": {
+    "file": "card-fact-fact-classic-37.mp3",
+    "durationMs": 4075,
+    "text": "Факт. В споре первым предлагает проголосовать."
+  },
+  "card:fact:fact-classic-38": {
+    "file": "card-fact-fact-classic-38.mp3",
+    "durationMs": 4284,
+    "text": "Факт. Записывает все расходы до последнего рубля."
+  },
+  "card:fact:fact-classic-39": {
+    "file": "card-fact-fact-classic-39.mp3",
+    "durationMs": 4258,
+    "text": "Факт. Умеет распознавать распространённые созвездия."
+  },
+  "card:fact:fact-classic-40": {
+    "file": "card-fact-fact-classic-40.mp3",
+    "durationMs": 3709,
+    "text": "Факт. Владеет базовым жестовым языком."
+  },
+  "card:fact:fact-classic-41": {
+    "file": "card-fact-fact-classic-41.mp3",
+    "durationMs": 4441,
+    "text": "Факт. Доверяет письменным договорам больше обещаний."
+  },
+  "card:fact:fact-classic-42": {
+    "file": "card-fact-fact-classic-42.mp3",
+    "durationMs": 4258,
+    "text": "Факт. Может рассмешить человека без единого слова."
+  },
+  "card:fact:fact-classic-43": {
+    "file": "card-fact-fact-classic-43.mp3",
+    "durationMs": 4598,
+    "text": "Факт. Не выносит беспорядок и постоянно всё сортирует."
+  },
+  "card:fact:fact-classic-44": {
+    "file": "card-fact-fact-classic-44.mp3",
+    "durationMs": 3474,
+    "text": "Факт. Умеет чинить одежду вручную."
+  }
+}
