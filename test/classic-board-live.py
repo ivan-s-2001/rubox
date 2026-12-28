@@ -32,7 +32,10 @@ def select(p,code,cat,cost):
 def score(p,n):expect(p.locator(".score-pill b")).to_have_text(str(n),timeout=12000)
 def finish_round(p,code):
     phase(p,code,"result");action(p,"next")
-PACK={"title":"QA board full","items":[{"category":"Тема А","points":100,"question":"Обычный секрет А?","answer":"Один","aliases":["1"]},{"category":"Тема А","points":200,"question":"Тайна кота","answer":"Кот","type":"cat","catCategory":"Скрытая тема"},{"category":"Тема Б","points":100,"question":"Секрет аукциона","answer":"Ставка","type":"auction"},{"category":"Тема Б","points":200,"question":"Еще один вопрос","answer":"Два","aliases":["2"]}],"settings":{"categoryCount":2,"rows":2},"finalQuestion":{"category":"Финал тайна","question":"Финальное задание","answer":"Финал"}}
+FINAL_ANSWER="Зимнее солнце освещает замёрзшую реку, старинные дома и заснеженные улицы, где друзья встречают Новый год и вместе вспоминают добрые истории своего родного города."
+WRONG_LONG=("Очень длинный ответ участника: " + "сказочное новогоднее приключение продолжается "*6)[:250].rstrip()
+assert len(FINAL_ANSWER)>=150 and len(WRONG_LONG)>=240
+PACK={"title":"QA board full","items":[{"category":"Тема А","points":100,"question":"Обычный секрет А?","answer":"Один","aliases":["1"]},{"category":"Тема А","points":200,"question":"Тайна кота","answer":"Кот","type":"cat","catCategory":"Скрытая тема"},{"category":"Тема Б","points":100,"question":"Секрет аукциона","answer":"Ставка","type":"auction"},{"category":"Тема Б","points":200,"question":"Еще один вопрос","answer":"Два","aliases":["2"]}],"settings":{"categoryCount":2,"rows":2},"finalQuestion":{"category":"Финал тайна","question":"Финальное задание","answer":FINAL_ANSWER}}
 errors=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,executable_path=os.environ.get("CHROME_EXECUTABLE") or None)
@@ -44,7 +47,7 @@ with sync_playwright() as pw:
         for i in range(count):
             ctx=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True);p=ctx.new_page();p.on("pageerror",lambda e:errors.append(str(e)));p.on("response",lambda r:closed404.append(r.url) if r.status==404 and "/api/classic/state" in r.url else None);p.goto(URL+"/classic-play.html?room="+code);p.locator('[data-form=join] input[name=name]').fill(f"Участник {i+1}");p.locator('[data-form=join] button').click();p.locator(".phone-head").wait_for(timeout=10000);phones.append(p);contexts.append(ctx)
         expect(tv.locator(".phone-roster>div>span")).to_have_count(count,timeout=10000);action(phones[0],"start");tv.locator(".intro-shell").wait_for();action(phones[0],"intro-skip");phase(phones[0],code,"select");tv.screenshot(path=str(OUT/f"{count}-grid.png"))
-        select(phones[0],code,"Тема А",100);phase(phones[0],code,"buzz");action(phones[1],"board-buzz");phase(phones[0],code,"answer");form(phones[1],"board-answer","нет");phase(phones[0],code,"buzz");score(phones[1],-100);assert not state(phones[0],code)["snapshot"]["result"]
+        select(phones[0],code,"Тема А",100);phase(phones[0],code,"buzz");action(phones[1],"board-buzz");phase(phones[0],code,"answer");assert tv.evaluate("()=>{const p=document.querySelector('.board-question-register'),v=p?.querySelector('.question-value-plate>b');return !!v&&getComputedStyle(p).backgroundImage==='none'&&getComputedStyle(v).color==='rgb(255, 226, 165)'}");tv.screenshot(path=str(OUT/f"{count}-active-question.png"));form(phones[1],"board-answer","нет");phase(phones[0],code,"buzz");score(phones[1],-100);assert not state(phones[0],code)["snapshot"]["result"]
         action(phones[2],"board-buzz");phase(phones[0],code,"answer");form(phones[2],"board-answer","1");phase(phones[0],code,"result");score(phones[2],100);tv.screenshot(path=str(OUT/f"{count}-normal-reveal.png"));finish_round(phones[0],code)
         select(phones[2],code,"Тема А",200);s=phase(phones[2],code,"transfer");assert s["snapshot"]["question"]=="" and s["snapshot"]["boardState"]["category"]=="";tv.screenshot(path=str(OUT/f"{count}-cat.png"))
         target=state(phones[3],code)["me"]["id"];action(phones[2],"board-transfer",f'[data-value="{target}"]');phase(phones[3],code,"answer");form(phones[3],"board-answer","Кот");phase(phones[0],code,"result");score(phones[3],200);finish_round(phones[0],code)
@@ -62,9 +65,16 @@ with sync_playwright() as pw:
             form(p,"board-bid",100 if i<2 else 0)
         phase(phones[0],code,"final-answer");old=state(phones[1],code)["me"]["id"];phones[1].reload();phones[1].locator(".phone-head").wait_for();assert state(phones[1],code)["me"]["id"]==old
         for i,p in enumerate(phones):
-            form(p,"board-answer","Финал" if i%2==0 else "Не знаю")
+            form(p,"board-answer",FINAL_ANSWER if i%2==0 else WRONG_LONG)
             if i<count-1:assert not state(phones[-1],code)["snapshot"]["result"]
-        phase(phones[0],code,"final-review");tv.wait_for_timeout(2100);tv.screenshot(path=str(OUT/f"final-{count}-sequential.png"));phase(phones[0],code,"result");score(phones[0],300);score(phones[1],-200);assert len(state(phones[0],code)["snapshot"]["boardState"]["outcomes"])==count;tv.screenshot(path=str(OUT/f"{count}-final-reveal.png"))
+        phase(phones[0],code,"final-review")
+        def safe_review():
+            v=tv.evaluate("""()=>{const p=document.querySelector('.board-review-player'),q=document.querySelector('.board-answer-paper');if(!p||!q)return null;const r=p.getBoundingClientRect(),a=q.getBoundingClientRect(),style=getComputedStyle(q),bounds=e=>{let b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom,b.width,b.height,e.scrollHeight,e.clientHeight]};return {plate:[r.left,r.top,r.right,r.bottom,r.width,r.height],paper:[a.left,a.top,a.right,a.bottom],border:parseFloat(style.borderTopWidth)||0,txt:[...p.querySelectorAll('.review-person h2,.review-person p,:scope>strong')].map(bounds),answer:[...q.querySelectorAll('small,strong,p')].map(bounds)}}""")
+            assert v,v
+            x,y,r,b,w,h=v['plate'];assert all(t[0]>=x+.06*w-1 and t[2]<=r-.06*w+1 and t[1]>=y+.10*h-1 and t[3]<=b-.10*h+1 and t[6]<=t[7]+3 for t in v['txt']),v
+            a=v['paper'];edge=v['border'];assert all(t[1]>=a[1]+edge-1 and t[3]<=a[3]-edge+1 for t in v['answer']),v
+        expect(tv.locator('.review-person h2')).to_contain_text('01 ·');expect(tv.locator('.review-person p')).to_have_text(FINAL_ANSWER);safe_review();tv.screenshot(path=str(OUT/f"final-{count}-sequential.png"))
+        expect(tv.locator('.review-person h2')).to_contain_text('02 ·',timeout=8000);expect(tv.locator('.review-person p')).to_have_text(WRONG_LONG);safe_review();tv.screenshot(path=str(OUT/f"final-{count}-sequential-long-wrong.png"));phase(phones[0],code,"result");score(phones[0],300);score(phones[1],-200);assert len(state(phones[0],code)["snapshot"]["boardState"]["outcomes"])==count;tv.screenshot(path=str(OUT/f"{count}-final-reveal.png"))
         tv.reload();tv.locator(".phase-revealed").wait_for();action(phones[0],"next");tv.locator(".phase-final").wait_for(timeout=10000);tv.screenshot(path=str(OUT/f"{count}-ranking.png"));action(phones[0],"next");tv.locator(".home-shell").wait_for()
         for p in phones:expect(p.locator("form[data-form=join]")).to_be_visible(timeout=12000);expect(p.locator(".error")).to_contain_text("Игра завершена")
         n=len(closed404);tv.wait_for_timeout(1600);assert len(closed404)==n,(n,closed404);assert n<=count,(count,n)

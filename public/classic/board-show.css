@@ -515,3 +515,27 @@
 .final-wager-v2 .final-category-register>h2{position:relative;top:auto;width:100%;color:#14373c;font:800 clamp(.9rem,2.4cqw,3rem)/1.08 Oswald,Golos,sans-serif;overflow-wrap:anywhere;}
 .final-wager-v2 .auction-register.final-wager-register{left:55%;top:38.2%;width:39%;grid-template-columns:1fr;text-align:center;justify-items:center;}
 .final-wager-v2 .final-wager-register .register-count{justify-items:center;}
+/* Do not inherit the obsolete yellow quiz plaque around the two new physical
+   theme/value registers. Explicit foreground contrast works with or without art. */
+.broadcast.theme-blue.board-live-show .board-question>.stage-label.board-question-register{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;transform:none!important;padding:0!important;}
+.broadcast.theme-blue.board-live-show .board-question>.stage-label.board-question-register::before,.broadcast.theme-blue.board-live-show .board-question>.stage-label.board-question-register::after{display:none!important;}
+.broadcast.theme-blue.board-live-show .board-question-register .question-category-plate>p{color:#13363b!important;text-shadow:none!important;}
+.broadcast.theme-blue.board-live-show .board-question-register .question-value-plate>b{color:#ffe2a5!important;text-shadow:none!important;font:800 clamp(1rem,2.4vw,2.4rem)/1 Oswald,Golos,sans-serif!important;}
+@media(max-height:700px){.broadcast.theme-blue.board-live-show .board-question-register .question-value-plate>b{font-size:1.15rem!important;}}
+/* Dense final responses are never clipped or hidden by the gold art. Reduce
+   the independently sized correct-answer heading before squeezing the user's
+   answer, and reserve safe inner margins on the mechanically assembled plate. */
+.board-live-show .board-final-review.dense-review,.board-live-show .board-reveal-scene.dense-reveal{gap:clamp(6px,1.3vh,16px);}
+.board-live-show .board-final-review.dense-review .board-answer-paper,.board-live-show .board-reveal-scene.dense-reveal .board-answer-paper{min-height:0;padding:clamp(8px,1.5vh,19px) clamp(12px,2vw,36px)!important;}
+.board-live-show :is(.dense-review,.dense-reveal) .board-answer-paper>strong{font-size:clamp(1.3rem,3.0vw,3.7rem);line-height:1.08;overflow-wrap:anywhere;}
+.board-live-show :is(.dense-review,.dense-reveal) .board-answer-paper>p{line-height:1.25;padding-bottom:3px;}
+.board-live-show .board-final-review.dense-review .board-review-player{width:min(94%,1220px);padding:clamp(22px,3.2vh,36px) 9%;gap:clamp(10px,1.8vw,25px);}
+.board-live-show .board-final-review.dense-review .review-person>h2{font-size:clamp(1rem,2.1vw,2.5rem);line-height:1.15;overflow-wrap:anywhere;}
+.board-live-show .board-final-review.dense-review .review-person>p{font-size:clamp(.8rem,1.35vw,1.55rem);line-height:1.22;overflow-wrap:anywhere;}
+@media(max-height:700px){
+ .board-live-show .board-final-review.dense-review,.board-live-show .board-reveal-scene.dense-reveal{gap:6px;}
+ .board-live-show :is(.dense-review,.dense-reveal) .board-answer-paper>strong{font-size:clamp(1.1rem,2.45vw,1.65rem);line-height:1.12;}
+ .board-live-show .board-final-review.dense-review .board-review-player{width:94%;padding:18px 9%;gap:8px;}
+ .board-live-show .board-final-review.dense-review .review-person>h2{font-size:1rem;line-height:1.16;}
+ .board-live-show .board-final-review.dense-review .review-person>p{font-size:.8rem;line-height:1.24;}
+}
