@@ -520,3 +520,16 @@ body.bn-fest .bn-burst::before { background:var(--paper); }
 .bn-opts { flex:1 1 auto; align-content:center; min-height:0; gap:18px 26px; margin-top:20px; }
 .bn-opts--n4 .bn-clip,.bn-opts--n6 .bn-clip { min-height:124px; }
 .bn-opts--n9 .bn-clip { min-height:96px; }
+
+/* Offline Cyrillic print typography; game-choice colors continue to match phones. */
+:root { --font: Golos, Arial, sans-serif; --accent:#d9af66; }
+.bn-mast-name { font-family: Podkova, Georgia, serif; font-weight:800; font-size:184px; letter-spacing:-.04em; line-height:.98; }
+.bn-headline,.bn-mast-lead,.bn-front-head,.bn-tip-t,.bn-res-note { font-family:Podkova, Georgia, serif; }
+.bn-headline { line-height:1.18; }
+.bn-front-head { font-size:72px; line-height:1.08; font-weight:800; }
+.bn-mast-lead,.bn-tip-t { line-height:1.25; }
+.bn-timer-n,.bn-letter,.bn-pod-score { font-family:Oswald,Golos,sans-serif; font-weight:700; font-variant-numeric:tabular-nums; }
+.bn-clip,.bn-score-row { font-variant-numeric:tabular-nums; }
+.bn-garland { border-top-color:#6b563d; }
+.bn-garland i.bn-g1 { background:#eee2c6; }
+body.bn-fest .tv-title::before { background:var(--red); }
