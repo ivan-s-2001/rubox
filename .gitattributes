@@ -1,3 +1,0 @@
-# Контрольные суммы SVG манифеста должны совпадать на Linux и Windows.
-# Git не превращает LF в CRLF при checkout на Windows.
-public/assets/word-remix/cartoon/*.svg text eol=lf

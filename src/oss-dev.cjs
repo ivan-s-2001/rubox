@@ -1,2 +1,0 @@
-const {startOssHub}=require('./oss-hub.cjs'),{createServer}=require('./server.cjs');
-(async()=>{let hub,server;try{hub=await startOssHub();server=createServer();const a=await server.start();console.log('RuBox: http://127.0.0.1:'+a.port+'/oss-games/');function quit(){server.server.close();hub.close();process.exit()}process.on('SIGINT',quit);process.on('SIGTERM',quit)}catch(e){hub?.close();console.error(e.message);process.exit(1)}})();

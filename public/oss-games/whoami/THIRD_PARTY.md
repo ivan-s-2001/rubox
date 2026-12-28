@@ -1,6 +1,0 @@
-# Upstream and credits
-- https://github.com/duntik/tizen_game_whoami at 9963b917ef88c85cbf0615211e0db7ad4b8a7f07, MIT, Copyright (c) 2026 duntik. Complete license in LICENSE.txt.
-- `cards.js`: bundled 715 Russian and 612 English authored cards released under CC0 (see [upstream README](https://github.com/duntik/tizen_game_whoami/blob/9963b917ef88c85cbf0615211e0db7ad4b8a7f07/README.md#content-and-credits)). Source deck locations `whoami/tools/cards/`, `whoami/tools/cards_en/`. Character names are textual trivia references; no third-party images/music bundled.
-- QR code generator © 2009 Kazuhiko Arase, MIT (embedded in party.js), QR Code trademark DENSO WAVE INCORPORATED.
-- Upstream graphics are original SVG/CSS/game code; no proprietary app-store binaries. RuBox changes: browser launch (local PC hub), Russian default language, JSON content editor adapter, optional external content disabled, hide Tizen-only key legend. Native rules and three modes kept.
-- Local editor uses schema `rubox-oss-pack` v1, game `whoami`, 2–1000 rows with set/t/h/s/c. A saved valid deck replaces the Russian default deck; English retains original. For classic/free start the chosen combined set needs at least twice as many cards as players (native game rule).

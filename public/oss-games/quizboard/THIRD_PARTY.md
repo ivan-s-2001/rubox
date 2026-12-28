@@ -1,7 +1,0 @@
-# Сторонний код / Quiz Board
-
-Original: [duntik/tizen_game_quizboard](https://github.com/duntik/tizen_game_quizboard), commit [3dda89c](https://github.com/duntik/tizen_game_quizboard/commit/3dda89c387ad3dc100f8a3834a95bfaa8b7c9986), v1.1.0. MIT, copyright 2026 duntik: LICENSE.txt. Original scripts contain QR implementation by Kazuhiko Arase (MIT). Bundled RU/EN questions are original CC0 according to upstream generated data header. No external paid/ChGK/SIQ/media packs are included or fetched. The independent Python Party Hub is bundled separately by RuBox.
-
-RuBox changes: browser query/default Russian and hub setup (boot.js), shared editor schema + mapping to original native format; content-load.js selects saved content; adapter.js disables third-party sources and validates eligible round length. No changes to original game rules, scoring, rendering or audio code. Upstream limit 2–8 actual players; appointed phone host does not play, or use TV/PC host with all five participants active.
-
-Editor: minimum five ordinary themes with at least five questions each and one ordinary final. Larger banks are stored intact; the adapter randomly samples up to ten questions per theme at TV startup because the upstream normalizer accepts at most ten, then original game chooses five. Reload TV before another session to resample a large bank. Original test_party.py Russian full flow passed 191/191 in Desktop Chromium before adapter changes. User-authored custom questions are local; no cloud transfer.
