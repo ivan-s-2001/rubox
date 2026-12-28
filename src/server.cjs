@@ -1,7 +1,7 @@
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),crypto=require("node:crypto");
 const E=require("./engine.cjs");const publicDir=path.resolve(__dirname,"../public");
 function addresses(){let ips=[];try{ips=Object.values(os.networkInterfaces()).flat().filter(x=>x.family==="IPv4"&&!x.internal).map(x=>x.address)}catch{} if(process.env.RUBOX_LAN_IP&&/^\d{1,3}(?:\.\d{1,3}){3}$/.test(process.env.RUBOX_LAN_IP))ips.unshift(process.env.RUBOX_LAN_IP);return [...new Set(ips)].sort((a,b)=>Number(!a.startsWith("192.168."))-Number(!b.startsWith("192.168.")))}
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".ogg":"audio/ogg",".wav":"audio/wav"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2",".ogg":"audio/ogg",".wav":"audio/wav",".glb":"model/gltf-binary"};
 function createServer({file=path.join(process.cwd(),"data/session.json"),port=Number(process.env.PORT)||8765,networkAddresses=addresses}={}){
  let state=E.initial();try{const loaded=JSON.parse(fs.readFileSync(file,"utf8"));if(loaded.schema===1&&loaded.players&&loaded.phaseId)state=loaded}catch{}
  let persistedRev=-1;
@@ -42,7 +42,7 @@ function createServer({file=path.join(process.cwd(),"data/session.json"),port=Nu
    }
    if(req.method!=="GET"&&req.method!=="HEAD")return json(res,{error:"Не поддерживается."},405);
    const request=p==="/"||p==="/play"?"/index.html":p==="/oss-games/"?"/oss-games/index.html":p;
-   if(request.startsWith("/oss-games/"))res.setHeader("Content-Security-Policy","default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http:; object-src 'none'; frame-ancestors 'none'");
+   if(request.startsWith("/oss-games/"))res.setHeader("Content-Security-Policy","default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http: blob:; object-src 'none'; frame-ancestors 'none'");
    const abs=path.resolve(publicDir,"."+decodeURIComponent(request));if(!abs.startsWith(publicDir+path.sep))return json(res,{error:"Не найдено."},404);
    const stat=fs.statSync(abs);if(!stat.isFile())return json(res,{error:"Не найдено."},404);
    res.writeHead(200,{"Content-Type":mime[path.extname(abs)]||"application/octet-stream","Cache-Control":"no-cache"});if(req.method==="HEAD")return res.end();fs.createReadStream(abs).pipe(res)
