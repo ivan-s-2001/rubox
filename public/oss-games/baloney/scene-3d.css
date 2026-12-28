@@ -25,3 +25,56 @@
 .bn-rv-why,.bn-rv-author {margin-top:16px;}
 /* URLs/source identifiers are retained in the editable pack, not a long decorative TV label. */
 .bn-src {display:none;}
+
+
+/* Editorial world composition. Only live WebGL receives the staged layout;
+   fallback retains the native controls and all phases. */
+.bn3d-live .tv-title:before{display:none}
+.bn3d-live .tv-title {font-family:Podkova,Georgia,serif;letter-spacing:.025em;font-size:43px;color:#f8e9d1;text-shadow:0 2px 3px #301c21}
+.bn3d-live .tv-header-right,.bn3d-live .tv-title-sub{color:#eed9c7}
+.bn3d-live .bn-vote:not(.bn-final-side *){display:grid;grid-template-columns: minmax(0, .45fr) minmax(0,.55fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"front options" "status status";gap:22px 48px;text-align:left;}
+.bn3d-live .bn-vote-top{grid-area:front;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:15px;}
+.bn3d-live .bn-vote-top .bn-qpaper--small{flex:0 1 auto;padding:32px 38px;min-height:290px;transform:rotate(-1.8deg);}
+.bn3d-live .bn-vote-top .bn-headline{font-size:57px;line-height:1.13}
+.bn3d-live .bn-vote-top .bn-headline.is-long{font-size:43px}
+.bn3d-live .bn-vote-top .bn-side--row{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;width:auto;margin:0;}
+.bn3d-live .bn-vote-top .bn-timer{background:#332329;border:0;height:82px;width:160px;box-shadow:none;}
+.bn3d-live .bn-vote-top .bn-timer-n{font-size:55px}
+.bn3d-live .bn-vote-top .bn-hurry{margin:0;height:65px}
+.bn3d-live .bn-opts{grid-area:options;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin-top:0;}
+.bn3d-live .bn-opts .bn-clip{min-height:104px;padding:12px 16px}
+.bn3d-live .bn-opts--n9 .bn-clip{min-height:87px}
+.bn3d-live .bn-opts .bn-clip-text{font-size:35px;line-height:1.12}
+.bn3d-live .bn-opts--n9 .bn-clip-text{font-size:31px}
+.bn3d-live .bn-vote-foot{grid-area:status;margin:0;padding:14px 0 0;background:none;color:#fff4df;}
+.bn3d-live .bn-instr,.bn3d-live .bn-status{color:#fff3dc}
+.bn3d-live .bn-rv {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:15px;}
+.bn3d-live .bn-rv-left{display:flex;flex:none;width:1100px;align-items:center;margin:0;}
+.bn3d-live .bn-rv-q{background:none;color:#fff1d9;text-align:center;padding:0 20px;max-width:1080px;text-shadow:0 2px 4px #2c1720;}
+.bn3d-live .bn-rv-q .bn-headline{font-size:42px;line-height:1.15;}
+.bn3d-live .bn-rv-card{width:1030px;min-height:275px;margin-top:23px;padding:35px 48px 80px;transform:rotate(-1.25deg);justify-content:center;}
+.bn3d-live .bn-rv-card .bn-letter{width:66px;height:66px;font-size:34px}
+.bn3d-live .bn-rv-text{font-size:77px;line-height:1.09;margin-left:28px;max-width:820px;text-align:center;}
+.bn3d-live .bn-rv-card .bn-stamp{right:36px;bottom:15px;font-size:52px;color:var(--red);border-color:var(--red);}
+.bn3d-live .bn-rv-right{flex:0 1 auto;min-height:0;width:1090px;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;color:#fff2db}
+.bn3d-live .bn-rv-label,.bn3d-live .bn-rv-points{color:#fff0d6;text-shadow:0 2px 4px #301c20;font-size:30px}
+.bn3d-live .bn-names{justify-content:center;margin:0;gap:5px}
+.bn3d-live .bn-name{height:53px;font-size:27px;margin:2px;background:#3c292d}
+.bn3d-live .bn-name i{height:43px;width:43px;margin-right:8px}
+.bn3d-live .bn-rv-why,.bn3d-live .bn-rv-author{background:#36282b;color:#fff0d6;padding:12px 24px;margin:0;border-radius:0;font-size:30px;line-height:1.18}
+.bn3d-live .bn-rv-author .bn-rv-who{font-size:48px;color:#fff0d6}
+.bn3d-live .bn-rv-author .bn-rv-label{font-size:25px}
+.bn3d-live .bn-rv-author .bn-rv-points,.bn3d-live .bn-rv-author .bn-rv-likes{font-size:28px;}
+.bn3d-live .bn-rows{padding:10px 24px;color:#3a2729;transform:rotate(-.6deg)}
+.bn3d-live .bn-row,.bn3d-live .bn-row.is-first{background:transparent!important;color:#371e25;border-bottom:1px solid #bca587;border-radius:0}
+.bn3d-live .bn-row:last-child{border-bottom:0}
+.bn3d-live .bn-row-place,.bn3d-live .bn-row-gain,.bn3d-live .bn-row-score{color:#5f2329}
+.bn3d-live .bn-row-bar{background:#d4be9e}
+/* No prop may paint through a paper or a live label. The answer's semantic
+   state remains visually unknown until the native stamp cue. */
+.bn3d-live .bn-rv:has(.bn-stamp[hidden]) .bn-rv-right{visibility:hidden}
+.bn3d-live .bn-vote-foot .bn-status--inline .bn-rep{background:#33272d;border:1px solid #806456}
+.bn3d-live .bn-vote-foot .bn-status--inline .bn-rep.is-done{border-color:#e5b969}
+.bn3d-live .bn-vote-foot .bn-instr{font-size:29px;line-height:1.18}
+.bn3d-live .bn-rv-why,.bn3d-live .bn-rv-author{background:none;text-shadow:0 2px 6px #21171b,0 1px 3px #21171b}
+.bn3d-live .bn-rv-right{margin-top:5px}
