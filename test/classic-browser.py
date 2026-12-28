@@ -146,7 +146,7 @@ def play_one(p,k,full=False,players=5,tag=''):
         click(p,'reveal');assert score(p,0)=="100";geometry(p,k+' reveal')
         if full:shot(p,tag+'closest-reveal')
         assert p.locator('.guesses-grid .near').count()==1
-        assert p.locator('.score-card.active').count()==1 and p.locator('.score-card.active .score-name').inner_text()=='Игрок 1'
+        assert p.locator('.score-card.active').count()==1 and p.locator('.score-card.active .score-name').inner_text()==p.locator('.guesses-grid .near b').inner_text()
         assert p.locator('.score-card.active').get_attribute('aria-disabled')=='true';click(p,'next')
     else:
         click(p,'reveal');geometry(p,k+' reveal')
