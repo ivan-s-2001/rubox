@@ -581,3 +581,6 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
    placeholder. Fit long revealed copy to the row's actual line capacity. */
 .broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.85rem,1.38vw,1.65rem);line-height:1.13}
 @media(max-width:999px){.broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.78rem,1.6vw,1.1rem)}}
+/* Long-answer sizing wins over the six-row compact rule's :has specificity. */
+.broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.85rem,1.38vw,1.65rem)!important}
+@media(max-width:999px){.broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.78rem,1.6vw,1.1rem)!important}}
