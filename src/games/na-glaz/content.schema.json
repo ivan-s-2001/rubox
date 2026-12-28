@@ -15,7 +15,10 @@
       "const": "na-glaz-pack"
     },
     "version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "game": {
       "const": "na-glaz"
@@ -80,6 +83,60 @@
           }
         }
       }
+    },
+    "comparisons": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "leftId",
+          "rightId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "leftId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "rightId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "comparisons"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "comparisons"
+          ]
+        }
+      }
+    }
+  ]
 }
