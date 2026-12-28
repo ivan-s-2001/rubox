@@ -32,9 +32,10 @@
     for (i = 0; i < cats.length; i++) { if (cats[i].id === cat) { return cat; } }
     return 'all';
   }
+  function maxRounds(cat) { var n=T.uniqueYears(T.pool(cat)).length; return Math.max(1,Math.min(8,n < 8 ? Math.floor(n/4) : 2+Math.floor((n-8)/5))); }
   function fresh(code) {
     var pr = prefs();
-    return { code: code, phase: 'lobby', round: 0, rounds: pr.rounds || 6, cat: okCat(pr.cat || 'all'), used: [], cur: null, answers: {}, scores: {}, last: {} };
+    return { code: code, phase: 'lobby', round: 0, rounds: Math.min(pr.rounds || 6,maxRounds(okCat(pr.cat || 'all'))), cat: okCat(pr.cat || 'all'), used: [], cur: null, answers: {}, scores: {}, last: {} };
   }
   function save() { if (P) { TV.store.set('party', P); } }
   function now() { return new Date().getTime(); }
@@ -166,10 +167,7 @@
     for (i = 0; i < P.used.length; i++) { used[P.used[i]] = true; }
     list = T.pool(P.cat).filter(function (it) { return !used[it.id]; });
     got = T.uniqueYears(TV.shuffle(list), n);
-    if (got.length < n) {
-      P.used = [];
-      got = T.uniqueYears(TV.shuffle(T.pool(P.cat)), n);
-    }
+
     return got;
   }
 
@@ -201,8 +199,9 @@
   function ask() {
     if (!scr || !P) { return; }
     if (P.round >= P.rounds) { finale(); return; }
+    var items = pickRound(P.round < 2 ? 4 : 5);
+    if(items.length < (P.round < 2 ? 4 : 5)){P.rounds=P.round;finale();return;}
     P.round++;
-    var items = pickRound(P.round <= 2 ? 4 : 5);
     for (var i = 0; i < items.length; i++) { P.used.push(items[i].id); }
     startRound(items);
   }
@@ -422,12 +421,13 @@
           if (T.uniqueYears(T.pool(cats[i].id)).length >= 12) { P.cat = cats[i].id; break; }
         }
         P.used = [];
+        P.rounds=Math.min(P.rounds,maxRounds(P.cat)); rounds.textContent=L('Раундов: ', 'Rounds: ')+P.rounds;
         hall.textContent = L('Зал: ', 'Hall: ') + T.catName(P.cat);
         TV.store.set('partyPrefs', { cat: P.cat, rounds: P.rounds }); save();
       }, '', { id: 'hall' });
       act.appendChild(hall);
       var rounds = TV.button(L('Раундов: ', 'Rounds: ') + P.rounds, function () {
-        P.rounds = P.rounds >= 8 ? 6 : P.rounds + 1;
+        P.rounds = P.rounds >= maxRounds(P.cat) ? Math.min(2,maxRounds(P.cat)) : P.rounds + 1;
         rounds.textContent = L('Раундов: ', 'Rounds: ') + P.rounds;
         TV.store.set('partyPrefs', { cat: P.cat, rounds: P.rounds }); save();
       }, '', { id: 'rounds' });
@@ -532,7 +532,7 @@
     },
 
     board: function (board) {
-      var rank = ranking(), max = 8, i, r, l, a, delta;
+      var rank = ranking(), max = 10, i, r, l, a, delta;
       for (i = 0; i < rank.length && i < (rank.length > max ? max - 1 : max); i++) {
         r = rank[i];
         a = P.last[r.id];
@@ -564,14 +564,14 @@
       TV.el('div', 'tv-eyebrow', L('Итоги · ', 'Results · ') + P.rounds + ' ' + T.plural(P.rounds, 'раунд', 'раунда', 'раундов', 'round', 'rounds'), side);
       TV.el('h1', 'pt-h1', rank.length ? (rank.length > 1 && rank[1].place === 1 ? L('Ничья наверху!', 'A tie at the top!') : L('Победа: ', 'Winner: ') + rank[0].name) : L('Игра окончена', 'Game over'), side);
       var rest = TV.el('div', 'pt-rest', null, side);
-      for (i = 3; i < rank.length && i < 8; i++) {
+      for (i = 3; i < rank.length && i < 10; i++) {
         r = rank[i];
         var l = TV.el('div', 'pt-line' + (r.online ? '' : ' is-off'), null, rest);
         TV.el('div', 'pt-line-place', String(r.place), l);
         TV.el('div', 'pt-line-name', r.name, l);
         TV.el('div', 'pt-line-score', String(r.score), l);
       }
-      if (rank.length > 8) { TV.el('div', 'pt-more', L('и ещё ', 'and ') + (rank.length - 8), rest); }
+      if (rank.length > 10) { TV.el('div', 'pt-more', L('и ещё ', 'and ') + (rank.length - 10), rest); }
       side.appendChild(TV.button(L('Сыграть ещё раз', 'Play again'), function () { again(); }, 'tv-btn--primary tv-btn--wide', { autofocus: true, id: 'main' }));
       side.appendChild(TV.button(L('Закрыть комнату', 'Close the room'), function () { closeRoom(); }, 'tv-btn--wide', { id: 'close' }));
       /* 1.1.0: both choices on the phones too; the first to get a majority wins */

@@ -389,3 +389,18 @@
 /* 1.1.0: the TV buttons on the phones too — the vote line (party.js nextVote) */
 .pt-actions .pt-vote { flex: none; align-self: center; margin-left: 24px; }
 .pt-final-side .pt-vote { margin-top: 16px; }
+
+/* RuBox museum labels: restrained corners and matte typography, original staged rail remains. */
+:root{--accent:#8bd5c5;--accent-ink:#102823;--glow:.035;--r-s:7px;--r-m:10px;--r-l:16px;--r-pill:14px;--paper:#182623;--rail:#46635b}
+.pt-join,.pt-card,.pt-line,.pt-pod-block{border-radius:8px}
+.pt-chip{border-radius:10px;font-weight:700;max-width:48%;overflow:hidden;text-overflow:ellipsis}
+.pt-card{border-top-width:5px}
+.pt-qr{border-radius:9px}
+.pt-board{grid-template-rows:repeat(5,57px);grid-auto-rows:57px;grid-row-gap:7px}
+.pt-board .pt-line{height:57px;font-size:30px}
+.pt-rest .pt-line{height:48px;font-size:26px;margin-bottom:4px;padding:0 12px}
+.pt-rest .pt-line-score{font-size:34px}
+.pt-rest .pt-line-place{width:42px}
+.pt-final-side .tv-btn{margin-top:12px}
+.pt-final-side .pt-h1{font-size:58px;line-height:1.04}
+.tv-btn.is-focus{color:var(--accent-ink)}

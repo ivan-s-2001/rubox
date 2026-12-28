@@ -1,0 +1,27 @@
+/* Run from repository root: node public/oss-games/baloney/test-pack.cjs */
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const adapter=require('./pack.js');
+const pack=vm.runInThisContext(fs.readFileSync(path.join(__dirname,'facts.js'),'utf8')+';BREK_DATA');
+const clean=adapter.validate(adapter.defaultItems(pack));
+assert.equal(clean.length,55);
+assert.equal(adapter.toNative(clean,pack).items.length,55);
+assert.equal(new Set(adapter.toNative(clean,pack).items.map(x=>x.id)).size,55);
+assert.equal(adapter.toNative(clean.filter(x=>x.season==='normal'),pack).items.length,55);
+assert.equal(adapter.toNative([clean[0]],pack).items.length,11);
+assert.throws(()=>adapter.validate([]),/1–1000/);
+assert.throws(()=>adapter.validate([...clean,clean[0]]),/повтор/);
+assert.throws(()=>adapter.validate([{...clean[0],lies:['a','b',clean[0].a]},...clean.slice(1)]),/отличаться/);
+assert.throws(()=>adapter.validate([{...clean[0],q:'Нет пропуска'}]),/пропуск/);
+const giant=Array.from({length:1000},(_,i)=>({...clean[0],q:'Оригинальная запись '+i+' ____.'}));
+assert.equal(adapter.validate(giant).length,1000);
+assert.equal(adapter.toNative(giant,pack).items.length,1010);
+assert.throws(()=>adapter.validate([...giant,{...giant[0],q:'еще ____'}]),/1–1000/);
+assert.equal(adapter.parse(JSON.stringify({schema:'rubox-oss-pack',version:1,game:'baloney',items:clean}),pack).items.length,55);
+assert.throws(()=>adapter.parse(JSON.stringify({schema:'rubox-oss-pack',version:1,game:'other',items:clean}),pack));
+let cx={module:{exports:{}},LANG:'ru',Array,Object,Math,TV:{pick:a=>a[0],shuffle:a=>a}};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'core.js'),'utf8'),cx);
+const B=cx.module.exports; B.setData(pack);
+const all=B.itemsOf(['animals']).map(q=>q.id);
+assert.equal(B.pickQuestion(['animals'],all,null,all.slice(0,8)).id,all[8]);
+console.log('PASS Baloney native pack validation, import/export roundtrip, 1000 questions, seasonal fallback and no repeat on recent-history fallback');
