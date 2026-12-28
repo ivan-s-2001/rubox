@@ -100,3 +100,22 @@ test("closest: exact displayed distances distinguish near-adjacent large numbers
  assert.equal(normalized(E.displayDistance(1e12,-1e12)),"2000000000000");
  assert.equal(normalized(E.displayDistance(999999999999.9999,-1e12)),"1999999999999.9999");
 });
+
+test("closest: compact printed distances remain bounded even for subnormal mixed magnitudes",async t=>{
+ const [E]=await modules;if(typeof E.compactDistance!=="function")return t.skip("No compact distance formatter in baseline");
+ for(const [a,b] of [[1000,5e-324],[1,5e-324],[1e-8,5e-324],[1e-20,5e-324],[1e-100,5e-324],[1e-200,5e-324]]){
+   const d=E.compactDistance(a,b);
+   assert.equal(d.exact,E.displayDistance(a,b));
+   assert(d.text.length<=24,`visible distance ${d.text.length} chars for ${a} vs ${b}`);
+   if(d.exact.length>24)assert(d.text.startsWith("≈"),"Any abbreviation must identify approximation");
+ }
+ const adjacent=E.compactDistance(999999999999.9999,-1e12);assert.equal(adjacent.text,adjacent.exact);
+});
+test("closest: clusters preserve exact points but bound labels at ten identical answers",async t=>{
+ const [E]=await modules;if(typeof E.numericAxis!=="function")return t.skip("No axis in baseline");
+ const s=E.setup("closest",{title:"Шкала",items:[{question:"Число",answer:0}]},Array.from({length:10},(_,i)=>"Игрок "+i));
+ for(let i=0;i<10;i++)assert(E.numericGuess(s,i,"0"));assert(E.reveal(s));const a=E.numericAxis(s);
+ if(!a.groups)return t.skip("No clustering implementation");
+ assert.equal(a.groups.length,1);assert.equal(a.groups[0].marks.length,10);assert.equal(a.groups[0].ratio,.5);
+ assert.equal(a.groups[0].marks.filter(m=>m.winner).length,10);assert.deepEqual(a.groups[0].marks.map(m=>m.ratio),Array(10).fill(.5));
+});
