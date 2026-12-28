@@ -847,6 +847,7 @@
       var right = el('div', 'tv-row');
       right.appendChild(hubChip());
       right.appendChild(TV.langButton('tv-btn--small home-lang'));
+      right.appendChild(TV.button(L('Сборник', 'Collection'), function () { TV.back(); }, 'tv-btn--small home-collection', { id: 'collection' }));
       var ui = TV.layout(root, { right: right, hints: [['◀ ▶ ▲ ▼', L('выбор', 'choose')], ['OK', L('открыть', 'open')], [L('Назад', 'Back'), L('выход', 'exit')]] });
       var home = el('div', 'home', null, ui.body);
       var left = el('div', 'home-left', null, home);
@@ -1200,7 +1201,7 @@
       self.timer = el('div', 'clock', null, side);
       self.mask = el('div', 'mask', null, side);
       self.feed = el('div', 'feed', null, side);
-      self.board = el('div', 'board', null, side);
+      self.board = el('div', 'board', null, wrap);
       var ctl = el('div', 'play-ctl', null, side);
       self.hintBtn = TV.button(L('Подсказка', 'Hint'), function () { if (!revealHint()) { TV.toast(L('Подсказок хватит', 'That’s enough hints')); } }, 'tv-btn--small', { id: 'hint', autofocus: true });
       self.skipBtn = TV.button(L('Пропустить ход', 'Skip the turn'), function () {
@@ -1580,6 +1581,15 @@
     state: function () { return G; }, live: function () { return live; }, ink: function () { return INK; },
     hub: function () { return hub; }, sent: function () { return sent; }, tick: tick,
     newYear: function () { return { mode: nyMode(), visible: nyVisible(), snow: snowOn(), festive: lobbyFestive() }; }
+  };
+  /* RuBox browser: close the live room before returning to the collection. */
+  var leavingCollection = false;
+  TV.exit = function () {
+    if (leavingCollection) { return; }
+    leavingCollection = true;
+    dropGame();
+    var done = function () { window.location.href = '/oss-games/'; };
+    if (hub.room) { hub.room.close(done); } else { done(); }
   };
   TV.go('home');
   hubCheck();
