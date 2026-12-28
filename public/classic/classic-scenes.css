@@ -159,3 +159,8 @@
  .broadcast.theme-gold .phase-revealed .number-result{background-color:transparent;border:0;box-shadow:none}
  .broadcast.theme-gold .phase-revealed .number-result::before{display:none}
 }
+@media(min-width:1450px) and (min-height:780px){
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set{grid-template-rows:minmax(0,1fr) auto;gap:4px}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set .hero-portrait{grid-column:1;grid-row:1;width:min(100%,320px,32vh)}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set .intro-host-name{grid-column:1;grid-row:2;justify-self:center;align-self:end;margin:0}
+}
