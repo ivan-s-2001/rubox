@@ -36,7 +36,7 @@ def finish_round(p,code):
 errors=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,executable_path=os.environ.get("CHROME_EXECUTABLE") or None)
-    for count,size in [(5,(1920,1080)),(10,(800,600))]:
+    for count,size in [(4,(1920,1200)),(5,(1920,1080)),(10,(800,600))]:
         tc=browser.new_context(viewport={"width":size[0],"height":size[1]});tv=tc.new_page();tv.on("pageerror",lambda e:errors.append(str(e)))
         tv.goto(URL+"/classic.html");tv.evaluate("()=>localStorage.setItem('rubox-classic-voice-enabled','false')");tv.reload()
         tv.locator('[data-action=choose][data-kind=board]').click();tv.locator(".phone-join strong").wait_for();code=tv.locator(".phone-join strong").inner_text()
@@ -50,6 +50,9 @@ with sync_playwright() as pw:
         assert all(max(x[1] for x in row)-min(x[1] for x in row)<=1 and all(row[i][0]>row[i-1][0] for i in range(1,len(row))) for row in rects),rects
         assert all(x[0]>=0 and x[2]<=size[0]+1 and x[1]>=0 and x[3]<=size[1]+1 for row in rects for x in row),rects
         assert tv.evaluate("()=>[...document.querySelectorAll('.board-score-rail .score-card')].every(e=>{let r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1})")
+        alignment=tv.evaluate("""()=>[...document.querySelectorAll('.board-score-rail .score-card')].map(e=>{const r=e.getBoundingClientRect(),c=e.querySelector('.coin-rim').getBoundingClientRect(),n=e.querySelector('.score-name').getBoundingClientRect(),s=e.querySelector(':scope>strong').getBoundingClientRect();return {active:e.classList.contains('active'),offset:Math.abs((s.left+s.right-r.left-r.right)/2),ordered:c.bottom<=n.top+2&&n.bottom<=s.top+2}})""")
+        assert all(x["offset"]<3 and x["ordered"] for x in alignment),alignment
+        print("Aligned all medallions",size,alignment,flush=True)
         select(phones[0],code,"Новый год",300);phase(phones[0],code,"transfer");tv.wait_for_timeout(600);tv.screenshot(path=str(OUT/f"final-{count}-cat.png"))
         target=state(phones[1],code)["me"]["id"];action(phones[0],"board-transfer",f'[data-value="{target}"]');phase(phones[1],code,"cat-open");tv.wait_for_timeout(350);tv.screenshot(path=str(OUT/f"final-{count}-cat-open.png"))
         phase(phones[1],code,"answer");form(phones[1],"board-answer","январь и февраль");phase(phones[0],code,"result");tv.wait_for_timeout(700);tv.screenshot(path=str(OUT/f"final-{count}-reveal.png"));finish_round(phones[0],code)

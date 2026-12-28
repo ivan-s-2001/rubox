@@ -204,3 +204,9 @@
 @media(min-height:701px){.board-live-show.board-phase-final .board-winner-stage .coin-rim{width:clamp(100px,13vw,230px)}.board-live-show.board-phase-final .board-final-ranking{font-size:clamp(.8rem,1.3vw,1.4rem)}}
 @media(max-height:700px){.board-live-show.board-phase-final .board-winner-stage .coin-rim{width:82px}.board-live-show.board-phase-final .board-winner-stage>.board-title-art{height:80px}}
 
+/* The shared legacy :has(small) rule must not turn a medallion into a side-by-side card. */
+.broadcast.theme-blue.board-live-show .board-score-rail .score-card>.coin-rim{grid-column:1;grid-row:1}
+.broadcast.theme-blue.board-live-show .board-score-rail .score-card>.score-name{grid-column:1;grid-row:2}
+.broadcast.theme-blue.board-live-show .board-score-rail .score-card>strong,
+.broadcast.theme-blue.board-live-show .board-score-rail .score-card:has(small)>strong{grid-column:1;grid-row:3;justify-self:center}
+.broadcast.theme-blue.board-live-show .board-score-rail .score-card>small{position:absolute;grid-column:auto;grid-row:auto;top:3px;right:4px;color:#14383b}
