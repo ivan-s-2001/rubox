@@ -41,7 +41,8 @@ function createServer({file=path.join(process.cwd(),"data/session.json"),port=Nu
     save();return json(res,E.project(state,t));
    }
    if(req.method!=="GET"&&req.method!=="HEAD")return json(res,{error:"Не поддерживается."},405);
-   const request=p==="/"||p==="/play"?"/index.html":p;
+   const request=p==="/"||p==="/play"?"/index.html":p==="/oss-games/"?"/oss-games/index.html":p;
+   if(request.startsWith("/oss-games/"))res.setHeader("Content-Security-Policy","default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http:; object-src 'none'; frame-ancestors 'none'");
    const abs=path.resolve(publicDir,"."+decodeURIComponent(request));if(!abs.startsWith(publicDir+path.sep))return json(res,{error:"Не найдено."},404);
    const stat=fs.statSync(abs);if(!stat.isFile())return json(res,{error:"Не найдено."},404);
    res.writeHead(200,{"Content-Type":mime[path.extname(abs)]||"application/octet-stream","Cache-Control":"no-cache"});if(req.method==="HEAD")return res.end();fs.createReadStream(abs).pipe(res)
