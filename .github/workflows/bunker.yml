@@ -27,6 +27,9 @@ jobs:
       - run: python tests/browser_10.py
         env:
           RUBOX_SHOTS: browser-shots
+      - run: python tests/browser_abilities.py
+        env:
+          RUBOX_SHOTS: browser-shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,6 +65,12 @@ jobs:
       - run: python -m playwright install chromium
       - name: Check packaged real nonloopback LAN
         run: python tests/browser.py
+        env:
+          RUBOX_LIVE_BASE: http://127.0.0.1:8787
+          RUBOX_REAL_LAN: '1'
+          RUBOX_SHOTS: windows-shots
+      - name: Check packaged ability cards and private phone choices
+        run: python tests/browser_abilities.py
         env:
           RUBOX_LIVE_BASE: http://127.0.0.1:8787
           RUBOX_REAL_LAN: '1'
