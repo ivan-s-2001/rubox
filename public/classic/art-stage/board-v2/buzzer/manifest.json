@@ -1,0 +1,14 @@
+{
+  "source": "Original generated RuBox art, matched to approved design",
+  "canvas": [
+    640,
+    494
+  ],
+  "baseBottom": 483,
+  "states": {
+    "locked": "muted cap, inactive",
+    "ready": "raised cap, gold status ring; valid buzz window",
+    "accepted": "pressed cap, mint ring; server has acknowledged claim only"
+  },
+  "render": "Use inside semantic button (aria-label dynamic); never set accepted until authoritative ACK, separate state text below. On locked state disabled. Same base contact and transparent padding. Preserve aspect ratio."
+}
