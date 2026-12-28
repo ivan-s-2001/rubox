@@ -478,3 +478,5 @@ html,body,.tv-stage{overflow:clip}
 .pt-timer .tv-num,.pt-line-score{font-family:Golos,Arial,sans-serif;font-variant-numeric:tabular-nums}
 
 .home-menu .tv-grid{grid-template-columns:1fr}.home-menu .tv-tile{min-height:290px}.home-menu .tv-tile-title{font-size:58px}.home-menu .tv-tile-sub{font-size:30px}
+
+.pt-chip .pt-seat{font-size:.64em;color:var(--text-faint);margin-right:7px}.pt-chip .pt-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

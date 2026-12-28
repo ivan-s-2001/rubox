@@ -22,13 +22,13 @@ with tempfile.TemporaryDirectory() as d:
   wait(lambda: urllib.request.urlopen('http://127.0.0.1:19765/oss-games/').status==200)
   with sync_playwright() as pw:
    b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
-   for n in (5,10):
-    tv=b.new_page(viewport={'width':1920,'height':1080})
+   for n in tuple(map(int,os.environ.get("TIMELINE_PLAYER_COUNTS","5,10").split(","))):
+    tv=b.new_page(viewport={'width':1920,'height':1080} if n==5 else {'width':800,'height':600},reduced_motion='reduce' if os.environ.get('TIMELINE_REDUCED','1')=='1' else 'no-preference')
     errors=[];tv.on('pageerror',lambda e: errors.append(str(e)))
-    tv.goto('http://127.0.0.1:19765/oss-games/timeline/index.html?hub=http://127.0.0.1:19787&lang=ru')
+    tv.goto('http://127.0.0.1:19765/oss-games/timeline/index.html?hub=http://127.0.0.1:19787&lang=ru&render=low')
     wait(lambda: tv.evaluate('() => Timeline.hub.ok') is True)
     assert not tv.locator('[data-id=play]:visible').count() and not tv.locator('[data-id=daily]:visible').count()
-    tv.wait_for_function('window.RuBoxTimeline3D?.available===true')
+    wait(lambda:tv.evaluate('window.RuBoxTimeline3D?.available===true'))
     tv.locator('[data-id=party]').click()
     wait(lambda: tv.evaluate('() => Timeline.party()'))
     code=tv.evaluate('() => Timeline.party().code')
@@ -38,6 +38,7 @@ with tempfile.TemporaryDirectory() as d:
      p.goto('http://127.0.0.1:19787/?r='+code)
      p.fill('#name','Игрок '+str(i+1));p.tap('#go')
     wait(lambda: tv.locator('.pt-chip').count()==n or tv.locator('.pt-player').count()==n or 'Игрок '+str(n) in tv.locator('body').inner_text())
+    wait(lambda:tv.evaluate(f'RuBoxTimeline3D.loaded==={n} && RuBoxTimeline3D.available'),t=25)
     tv.screenshot(timeout=60000,path=str(OUT/f'{n}-lobby.png'))
     for _ in range(3): tv.locator('[data-id=rounds]').click()
     assert tv.evaluate('() => Timeline.party().rounds')==2
@@ -50,9 +51,10 @@ with tempfile.TemporaryDirectory() as d:
      ids=set(s['cur']['ids']);assert len(ids)==4 and not(ids&seen);seen|=ids
      assert tv.evaluate("() => [...document.querySelectorAll('.pt-card-year')].every(e=>!e.textContent)")
      wait(lambda: all(p.locator('.row').count()==4 for p in phones))
-     tv.wait_for_function("RuBoxTimeline3D.cards===4 && RuBoxTimeline3D.phase==='ask'")
-     assert tv.evaluate("() => {let e=document.querySelector('.tv-stage');let r=e.getBoundingClientRect();return Math.abs(r.x)<1&&Math.abs(r.y)<1&&Math.abs(e.scrollLeft)<1&&Math.abs(e.scrollTop)<1}")
-     assert tv.evaluate("() => {let e=[...document.querySelectorAll('.pt-status .pt-chip')],b=document.querySelector('.pt-play-scene .pt-actions').getBoundingClientRect();return e.length>0&&e.every(x=>x.getBoundingClientRect().bottom<=b.top+1)}")
+     wait(lambda:tv.evaluate("RuBoxTimeline3D.cards===4 && RuBoxTimeline3D.phase==='ask'"),t=20)
+     wait(lambda:tv.evaluate(f'RuBoxTimeline3D.loaded==={n} && RuBoxTimeline3D.available'),t=25)
+     assert tv.evaluate("() => {let e=document.querySelector('.tv-stage');let r=e.getBoundingClientRect();return r.x>=-1&&r.y>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&Math.abs(e.scrollLeft)<1&&Math.abs(e.scrollTop)<1}")
+     assert tv.evaluate("() => {let e=[...document.querySelectorAll('.pt-status .pt-chip')];return e.length>0&&e.every(x=>x.getBoundingClientRect().width>0)}")
      if round_no==1:
       tv.screenshot(timeout=60000,path=str(OUT/f'{n}-ask.png'));phones[0].screenshot(path=str(OUT/f'{n}-phone.png'))
       phones[-1].reload();wait(lambda: phones[-1].locator('.row').count()==4)

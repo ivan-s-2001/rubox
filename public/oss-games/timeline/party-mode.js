@@ -49,6 +49,7 @@
     if (!P.scores[p.id]) { P.scores[p.id] = { name: p.name, score: 0, ms: 0, at: now() }; }
     else { P.scores[p.id].name = p.name; }
   }
+  function seatFor(id){var list=players();for(var i=0;i<list.length;i++)if(list[i].id===id)return i+1;return 0;}
   function points(id) { return P && P.scores[id] ? P.scores[id].score : 0; }
   function header() { return P && P.round ? L('Раунд ', 'Round ') + P.round + L(' из ', ' of ') + P.rounds : L('Хронология', 'Timeline'); }
 
@@ -516,7 +517,7 @@
       if (quiet) { return; }
       var correct = P.cur.correct, w = self.cardW, els = self.cardEls;
       TV.after(700, function () {
-        var screen=box.closest('.tl-3d-active');if(screen)screen.dataset.timelineReorder='moving';
+        var screen=box.closest('.museum-world');if(screen)screen.dataset.museumMoving='1';
         for (var i = 0; i < correct.length; i++) { if (els[correct[i]]) { els[correct[i]].style.transform = 'translateX(' + i * (w + ROW_GAP) + 'px)'; } }
         var rail=box.querySelector('.pt-row');if(rail){rail.setAttribute('data-timeline-state','ordered');rail.querySelector('.pt-track-start').textContent='Раньше';rail.querySelector('.pt-track-end').textContent='Позже →';}
         TV.sfx('move');
@@ -545,7 +546,7 @@
         r = rank[i];
         a = P.last[r.id];
         l = TV.el('div', 'pt-line' + (r.place === 1 && r.score > 0 ? ' is-top' : '') + (r.online ? '' : ' is-off'), null, board);
-        TV.el('div', 'pt-line-place', String(r.place), l);
+        l.dataset.playerId=r.id;l.dataset.seat=seatFor(r.id);TV.el('div', 'pt-line-place', String(r.place), l);
         TV.el('div', 'pt-line-name', r.name, l);
         delta = !a ? '' : a.none ? L('нет ответа', 'no answer') : a.perfect ? '★ +' + a.pts : '+' + a.pts;
         TV.el('div', 'pt-line-delta' + (!a || !a.pts ? ' is-zero' : ''), delta, l);
@@ -563,7 +564,7 @@
       for (i = 0; i < 3; i++) {
         r = slots[i];
         var col = TV.el('div', 'pt-pod ' + cls[i] + (r ? '' : ' is-hidden'), null, pod);
-        TV.el('div', 'pt-pod-name', r ? r.name : '', col);
+        if(r){col.dataset.playerId=r.id;col.dataset.seat=seatFor(r.id)}TV.el('div', 'pt-pod-name', r ? r.name : '', col);
         var sc = TV.el('div', 'pt-pod-score', r ? String(r.score) : '', col);
         if (r) { TV.el('small', '', T.plural(r.score, 'очко', 'очка', 'очков', 'point', 'points'), sc); }
         TV.el('div', 'pt-pod-block', num[i], col);
@@ -575,7 +576,7 @@
       for (i = 3; i < rank.length && i < 10; i++) {
         r = rank[i];
         var l = TV.el('div', 'pt-line' + (r.online ? '' : ' is-off'), null, rest);
-        TV.el('div', 'pt-line-place', String(r.place), l);
+        l.dataset.playerId=r.id;l.dataset.seat=seatFor(r.id);TV.el('div', 'pt-line-place', String(r.place), l);
         TV.el('div', 'pt-line-name', r.name, l);
         TV.el('div', 'pt-line-score', String(r.score), l);
       }
@@ -597,7 +598,7 @@
         p = list[i];
         if (p.gone) { continue; }
         n++;
-        c = TV.el('div', 'pt-chip' + (active(p) ? '' : ' is-off'), [TV.el('i'), p.name], box);
+        c = TV.el('div', 'pt-chip' + (active(p) ? '' : ' is-off'), [TV.el('i'), TV.el('span','pt-seat',String(i+1)),TV.el('span','pt-name',p.name)], box);c.dataset.playerId=p.id;c.dataset.seat=i+1;c.title=p.name;
         if (P.phase === 'ask' && P.cur) {
           if (P.answers[p.id]) { c.classList.add('is-done'); TV.el('b', '', '✓', c); done++; need++; }
           else if (P.cur.sent[p.id] && expected(p)) { need++; }

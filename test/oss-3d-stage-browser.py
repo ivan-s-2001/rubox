@@ -21,6 +21,7 @@ try:
   page.goto(url);page.wait_for_function('window.qa?.available===true')
   page.wait_for_timeout(300)
   assert page.evaluate('qa.canvas.width*qa.canvas.height<=1280*720+2000')
+  assert page.evaluate('projectTest()')
   out=ROOT/'test-artifacts'/'oss-3d';out.mkdir(parents=True,exist_ok=True)
   page.screenshot(path=str(out/'real-stage.png'))
   page.evaluate('animate()');page.wait_for_function('Math.abs(qa.camera.position.y-7)<.02')
@@ -31,6 +32,8 @@ try:
   page.evaluate('breakContext()');page.wait_for_function('qa.available===false')
   assert page.locator('#fallback').is_visible()
   page.evaluate('qa.dispose()');assert page.locator('canvas').count()==0
+  page.goto(url+'?render=2d');page.wait_for_function('window.qa!==undefined');assert page.evaluate('qa.available===false') and page.locator('#fallback').is_visible()
+  page.goto(url+'?render=low');page.wait_for_function('window.qa?.available===true');page.evaluate('simulateSlow()');page.wait_for_timeout(6000);print('slow stats',page.evaluate('qa.diagnostics'),flush=True);page.wait_for_function('qa.available===false',timeout=30000);assert page.locator('#fallback').is_visible()
   b.close()
   opt2=dict(args=['--no-sandbox','--disable-webgl'])
   if os.environ.get('CHROMIUM_PATH'):opt2['executable_path']=os.environ['CHROMIUM_PATH']
