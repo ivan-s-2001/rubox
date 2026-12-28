@@ -439,6 +439,10 @@
     cards: function (box, open) {
       var ids = P.cur.ids, n = ids.length, w = Math.floor((ROW_W - (n - 1) * ROW_GAP) / n), i, it, c;
       var row = TV.el('div', 'pt-row', null, box);
+      row.setAttribute('data-timeline-state', open ? 'ordered' : 'shuffled');
+      var track=TV.el('div','pt-track',null,row);
+      TV.el('span','pt-track-start',open ? 'Раньше' : 'Карты перемешаны',track);
+      TV.el('span','pt-track-end',open ? 'Позже →' : 'Расставьте на телефоне',track);
       this.cardEls = {};
       for (i = 0; i < n; i++) {
         it = T.byId(ids[i]) || { t: '…', y: 0 };
@@ -454,11 +458,12 @@
 
     ask: function (box) {
       var self = this;
+      box.classList.add('pt-play-scene');
       var head = TV.el('div', 'pt-head', null, box);
       var text = TV.el('div', 'pt-head-text', null, head);
       TV.el('div', 'tv-eyebrow', L('Раунд ', 'Round ') + P.round + L(' из ', ' of ') + P.rounds + ' · ' + T.catName(P.cat), text);
       TV.el('h1', 'pt-h2', L('Расставьте события от раннего к позднему', 'Put the events in order, earliest first'), text);
-      TV.el('p', 'pt-lead', L('Отвечайте на телефонах. Очко за каждое событие на своём месте, +', 'Answer on your phones. A point for every event in its place, +') + BONUS + L(' за точный порядок.', ' for a perfect order.'), text).style.marginTop = '10px';
+      TV.el('p', 'pt-lead', L('Расположите карточки на телефоне. +2 за идеальный порядок.', 'Arrange cards on your phone. +2 for perfect order.'), text).style.marginTop = '10px';
       var timer = TV.el('div', 'pt-timer', null, head);
       var num = TV.el('div', 'tv-num tv-num--m', '', timer);
       var unit = TV.el('div', 'tv-small tv-dim', L('секунд', 'seconds'), timer);
@@ -493,6 +498,7 @@
     /* --- ответ и таблица --- */
     reveal: function (box, quiet) {
       var self = this, last = P.round >= P.rounds;
+      box.classList.add('pt-reveal-scene');
       var head = TV.el('div', 'pt-head', null, box);
       var text = TV.el('div', 'pt-head-text', null, head);
       TV.el('div', 'tv-eyebrow', L('Раунд ', 'Round ') + P.round + L(' из ', ' of ') + P.rounds + L(' · правильный порядок', ' · the right order'), text);
@@ -511,6 +517,7 @@
       var correct = P.cur.correct, w = self.cardW, els = self.cardEls;
       TV.after(700, function () {
         for (var i = 0; i < correct.length; i++) { if (els[correct[i]]) { els[correct[i]].style.transform = 'translateX(' + i * (w + ROW_GAP) + 'px)'; } }
+        var rail=box.querySelector('.pt-row');if(rail){rail.setAttribute('data-timeline-state','ordered');rail.querySelector('.pt-track-start').textContent='Раньше';rail.querySelector('.pt-track-end').textContent='Позже →';}
         TV.sfx('move');
       });
       function open(i) {

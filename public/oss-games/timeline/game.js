@@ -451,7 +451,7 @@
       var sb = TV.button(L('Настройки', 'Settings'), null, '', { id: 'settings' });
       sb.setAttribute('data-action', 'settings');
       more.appendChild(sb);
-      more.appendChild(langBtn());
+      more.appendChild(TV.button('Сборник', function(){ TV.exit(); }, '', {id:'collection'}));
       this.paintDyn();
     },
     paintParty: function () {

@@ -404,3 +404,43 @@
 .pt-final-side .tv-btn{margin-top:12px}
 .pt-final-side .pt-h1{font-size:58px;line-height:1.04}
 .tv-btn.is-focus{color:var(--accent-ink)}
+
+/* Native exhibit stage: cards are connected to one chronology instrument. */
+.tv-screen:has(.pt-play-scene) .tv-hints,.tv-screen:has(.pt-reveal-scene) .tv-hints{display:none}
+.pt-play-scene,.pt-reveal-scene{position:relative}
+.pt-play-scene .pt-head,.pt-reveal-scene .pt-head{align-items:center}
+.pt-play-scene .pt-lead{font-size:30px}
+.pt-play-scene .pt-timer .tv-num{font-size:88px}
+.pt-play-scene .pt-row,.pt-reveal-scene .pt-row{height:365px;margin-top:24px}
+.pt-play-scene .pt-card,.pt-reveal-scene .pt-card{height:280px;top:10px;padding:20px 24px;overflow:visible;background:#1a2a27;border:1px solid #536e64;border-top:5px solid #729687}
+.pt-card::after{content:'';position:absolute;left:50%;bottom:-32px;height:31px;border-left:2px solid #73968b;pointer-events:none}
+.pt-card::before{content:'';position:absolute;left:calc(50% - 7px);bottom:-39px;width:14px;height:14px;border:3px solid #b1dbcf;background:#1d302d;border-radius:100%;z-index:3;pointer-events:none}
+.pt-card.is-open{border-top-color:#a9dfd0}
+.pt-card.is-open::after{border-color:#a9dfd0}
+.pt-card.is-open::before{background:#a9dfd0}
+.pt-card-head{height:72px}
+.pt-card-letter{font-size:40px;color:#81998e}
+.pt-card-year{font-size:68px}
+.pt-card-text{font-size:37px;line-height:1.13;-webkit-line-clamp:4;max-height:168px}
+.pt-card-text.is-long{font-size:32px;line-height:1.15;-webkit-line-clamp:5;max-height:177px}
+.pt-card-sub{font-size:24px;-webkit-line-clamp:1;max-height:30px}
+.pt-track{position:absolute;left:0;right:0;top:320px;height:2px;background:#77988e;pointer-events:none}
+.pt-track span{position:absolute;top:17px;color:#b9c9c4;font-size:23px;letter-spacing:.04em}
+.pt-track-start{left:0}.pt-track-end{right:0}
+.pt-row[data-timeline-state=shuffled] .pt-track{background:repeating-linear-gradient(90deg,#526b63 0,#526b63 18px,transparent 18px,transparent 27px)}
+.pt-reveal-scene .pt-head .pt-actions{align-items:center;gap:12px;margin:0 0 0 28px}
+.pt-reveal-scene .pt-head .pt-actions .tv-btn,.pt-play-scene .pt-actions .tv-btn{height:64px;min-width:0;padding:0 20px;font-size:26px;--focus-scale:1;--focus-lift:0}
+.pt-reveal-scene .pt-head .pt-actions .pt-vote{font-size:19px}
+.pt-play-scene .pt-status{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:55px;gap:10px;overflow:visible;flex:0 0 auto;margin-top:18px}
+.pt-play-scene .pt-status .pt-chip{max-width:none;min-width:0;height:55px;margin:0;padding:0 14px;font-size:25px;overflow:hidden}
+.pt-play-scene .pt-actions{margin-top:auto;justify-content:space-between;align-items:center}
+.pt-play-scene .pt-actions .tv-text{font-size:26px}
+.pt-play-scene .pt-bar{height:8px;margin-top:8px}
+.pt-reveal-scene .pt-board{margin-top:12px}
+.pt-reveal-scene .pt-card{height:258px}
+.pt-reveal-scene .pt-row{height:340px}
+.pt-reveal-scene .pt-track{top:298px}
+.pt-reveal-scene .pt-card-text{font-size:34px}
+.pt-reveal-scene .pt-card-text.is-long{font-size:29px}
+.pt-reveal-scene .pt-card-head{height:65px}
+.pt-reveal-scene .pt-card-year{font-size:62px}

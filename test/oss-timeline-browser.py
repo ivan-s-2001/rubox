@@ -37,34 +37,45 @@ with tempfile.TemporaryDirectory() as d:
      p.fill('#name','Игрок '+str(i+1));p.tap('#go')
     wait(lambda: tv.locator('.pt-chip').count()==n or tv.locator('.pt-player').count()==n or 'Игрок '+str(n) in tv.locator('body').inner_text())
     tv.screenshot(path=str(OUT/f'{n}-lobby.png'))
+    for _ in range(3): tv.locator('[data-id=rounds]').click()
+    assert tv.evaluate('() => Timeline.party().rounds')==2
     tv.get_by_text('Начать игру',exact=True).click()
-    wait(lambda: tv.evaluate('() => Timeline.party().phase')=='ask')
-    s=tv.evaluate('() => Timeline.party()')
-    expected=tv.evaluate("() => Timeline.party().cur.correct.map(id=>{const it=Timeline.byId(id);return it.d&&it.t.length<40?it.t+' — '+it.d:it.t})")
-    assert len(set(s['cur']['ids']))==4
-    assert tv.evaluate("() => [...document.querySelectorAll('.pt-card-year')].every(e=>!e.textContent)")
-    wait(lambda: all(p.locator('.row').count()==4 for p in phones))
-    tv.screenshot(path=str(OUT/f'{n}-ask.png'));phones[0].screenshot(path=str(OUT/f'{n}-phone.png'))
-    phones[-1].reload();wait(lambda: phones[-1].locator('.row').count()==4)
-    for p in phones:
-     for i,w in enumerate(expected):
-      vals=p.locator('.row .name').all_inner_texts()
-      if len(vals)!=4: vals=p.locator('.row .label').all_inner_texts()
-      # exact visible text can include position labels; inspect textContent
-      vals=p.locator('.row').all_inner_texts()
-      j=next(j for j,v in enumerate(vals) if w in v)
-      while j>i:
-       p.locator('.row').nth(j).locator('.mv.up').tap();j-=1
-     p.locator('#view > .btn.primary').tap()
-    wait(lambda: tv.evaluate('() => Timeline.party().phase')!='ask')
-    tv.wait_for_timeout(3900)
-    assert tv.locator('.pt-card.is-open').count()==4
-    assert tv.locator('.pt-board .pt-line').count()==n
-    tv.screenshot(path=str(OUT/f'{n}-reveal.png'))
-    result=tv.evaluate('() => Timeline.party()')
-    print(n,result['scores'],result['phase'],errors)
-    assert not errors
-    assert len(result['scores'])==n and all(v==6 or (isinstance(v,dict) and v.get('score')==6) for v in result['scores'].values()),result['scores']
+    seen=set()
+    for round_no in range(1,3):
+     wait(lambda: tv.evaluate('() => Timeline.party().phase')=='ask')
+     s=tv.evaluate('() => Timeline.party()')
+     expected=tv.evaluate("() => Timeline.party().cur.correct.map(id=>{const it=Timeline.byId(id);return it.d&&it.t.length<40?it.t+' — '+it.d:it.t})")
+     ids=set(s['cur']['ids']);assert len(ids)==4 and not(ids&seen);seen|=ids
+     assert tv.evaluate("() => [...document.querySelectorAll('.pt-card-year')].every(e=>!e.textContent)")
+     wait(lambda: all(p.locator('.row').count()==4 for p in phones))
+     if round_no==1:
+      tv.screenshot(path=str(OUT/f'{n}-ask.png'));phones[0].screenshot(path=str(OUT/f'{n}-phone.png'))
+      phones[-1].reload();wait(lambda: phones[-1].locator('.row').count()==4)
+     for p in phones:
+      for i,w in enumerate(expected):
+       vals=p.locator('.row').all_inner_texts()
+       j=next(j for j,v in enumerate(vals) if w in v)
+       while j>i:
+        p.locator('.row').nth(j).locator('.mv.up').tap();j-=1
+      p.locator('#view > .btn.primary').tap()
+     wait(lambda: tv.evaluate('() => Timeline.party().phase')=='reveal')
+     tv.wait_for_timeout(3900)
+     assert tv.locator('.pt-card.is-open').count()==4
+     assert tv.locator('.pt-board .pt-line').count()==n
+     if round_no==1: tv.screenshot(path=str(OUT/f'{n}-reveal.png'))
+     result=tv.evaluate('() => Timeline.party()')
+     assert not errors
+     assert len(result['scores'])==n and all(v.get('score')==round_no*6 for v in result['scores'].values()),result['scores']
+     tv.locator('[data-id=main]').click()
+    wait(lambda: tv.locator('.pt-final').count()==1)
+    tv.wait_for_timeout(900)
+    assert tv.locator('.pt-rest .pt-line').count()==n-3
+    tv.screenshot(path=str(OUT/f'{n}-final.png'))
+    tv.locator('[data-id=close]').click()
+    wait(lambda: tv.locator('[data-id=party]').count()==1)
+    tv.locator('[data-id=collection]').click()
+    wait(lambda: '/oss-games/' in tv.url and 'timeline' not in tv.url)
+    print(f'{n} phones, 2 rounds, no repeats, full ranking, private years, reconnect and return PASS')
     tv.close()
     for c in contexts:c.close()
    b.close()
