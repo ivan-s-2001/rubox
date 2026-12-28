@@ -53,3 +53,4 @@
 .closest-webgl .closest-guess-head{display:none}
 .closest-webgl .qz-guess-val::before{content:'ответ ';font-size:15px;color:#d6b9c9}
 .closest-3d-label.group{font-size:26px;background:#ffcd86;color:#291d31;border:2px solid #392941;z-index:2;padding:7px 12px}
+.closest-webgl .closest-mode.is-focus{background:#ffad75;color:#291d31}.closest-webgl .closest-mode.is-focus small{color:#291d31}
