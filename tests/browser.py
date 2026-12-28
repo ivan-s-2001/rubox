@@ -14,7 +14,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox','--enable-unsafe-swiftshader'])
         capture=os.getenv('RUBOX_CAPTURE')=='1';capture_phone=capture or os.getenv('RUBOX_CAPTURE_PHONE')=='1';host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','1920')),'height':int(os.getenv('RUBOX_TV_HEIGHT','1080'))})
-        host.add_init_script("""(()=>{window.__phaseHistory=[];window.__sfxStarts=0;if(window.AudioBufferSourceNode){const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){window.__sfxStarts++;return start.apply(this,args)}}new MutationObserver(()=>{const e=document.querySelector('.tv.game');if(e){const value=e.dataset.round+':'+e.dataset.phase;if(!window.__phaseHistory.includes(value))window.__phaseHistory.push(value)}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-phase','data-round']})})()""")
+        host.add_init_script("""(()=>{window.__phaseHistory=[];window.__sfxStarts=0;window.__ambientStarts=0;window.__oneShotStarts=0;if(window.AudioBufferSourceNode){const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){window.__sfxStarts++;if(this.loop)window.__ambientStarts++;else window.__oneShotStarts++;return start.apply(this,args)}}new MutationObserver(()=>{const e=document.querySelector('.tv.game');if(e){const value=e.dataset.round+':'+e.dataset.phase;if(!window.__phaseHistory.includes(value))window.__phaseHistory.push(value)}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-phase','data-round']})})()""")
         errors=[];models=[];host.on('pageerror',lambda e: errors.append(str(e)));host.on('response',lambda r:models.append(r.status) if r.url.endswith('.glb') else None)
         creates=[];host.on('request',lambda r:creates.append(r.url) if '/api/create' in r.url else None)
         host.goto(base+'/?render=low');assert host.evaluate('async()=>{await Promise.all([document.fonts.load("700 24px Plex Display","Ёжик"),document.fonts.load("400 18px Plex Body","Я"),document.fonts.load("600 24px Plex Numeric","1234")]);return [...document.fonts].filter(f=>f.family.includes("Plex")&&f.status==="loaded").length===3}');host.locator('#create').evaluate('(b)=>{b.click();b.click()}');host.locator('.code').wait_for();assert len(creates)==1
@@ -79,7 +79,7 @@ try:
         host.locator('#return').wait_for()
         if capture:host.screenshot(path='/tmp/rubox-na-glaz-final.png')
         for page in players:page.get_by_role('heading',name='Партия завершена').wait_for()
-        assert 200 in models,models;assert host.evaluate('()=>window.__sfxStarts')>0,'host audio not scheduled'
+        assert 200 in models,models;assert host.evaluate('()=>window.__ambientStarts')>=2,'room/machine beds not scheduled';assert host.evaluate('()=>window.__oneShotStarts')>=5,'host event audio not scheduled'
         offline=players[-1];saved=offline.evaluate('()=>sessionStorage.getItem("rubox-fresh-player")');offline.goto('about:blank');host.on('dialog',lambda d:d.accept());host.locator('#close').click()
         for page in players[:-1]:page.get_by_role('heading',name='Войти в комнату').wait_for()
         offline.goto(join);offline.get_by_role('heading',name='Войти в комнату').wait_for();assert offline.evaluate('()=>sessionStorage.getItem("rubox-fresh-player")') is None;assert saved
