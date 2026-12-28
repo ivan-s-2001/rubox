@@ -6,10 +6,10 @@ const modeTitle={single:'Оценка',range:'Интервал',recheck:'Вто�
 const directionTitle={left:'Первый',right:'Второй',equal:'Поровну'};
 function question(g:NonNullable<HostView['game']>|NonNullable<PlayerView['game']>){
  const q=g.question;if(!q)return '';
- return `<h1>${h(q.text)}</h1>${q.comparison?`<div class="compare-pair"><p><b>1</b> ${h(q.comparison.leftText)}</p><p><b>2</b> ${h(q.comparison.rightText)}</p></div>`:''}`;
+ return `<h1>${h(q.text)}</h1>${q.comparison?`<details class="compare-details" ${matchMedia('(max-width:430px) and (max-height:700px)').matches?'':'open'}><summary>Посмотреть обе величины</summary><div class="compare-pair"><p><b>1</b> ${h(q.comparison.leftText)}</p><p><b>2</b> ${h(q.comparison.rightText)}</p></div></details>`:''}`;
 }
 function phaseHint(g:NonNullable<HostView['game']>|NonNullable<PlayerView['game']>){
- if(!g.hint)return '';return g.hint.median==null?`<p>Нет оценок для подсказки</p>`:`<div class="receipt"><b>Медиана ответов · ${g.hint.count} участников</b><strong>${fmt(g.hint.median)} ${h(g.question?.unit||'')}</strong></div>`;
+ if(!g.hint)return '';return g.hint.median==null?`<p>Нет оценок для подсказки</p>`:`<div class="receipt hint-card"><b>Медиана · ${g.hint.count} участников</b><strong>${fmt(g.hint.median)} ${h(g.question?.unit||'')}</strong></div>`;
 }
 export function hostGameHTML(v:HostView,disabled:boolean){
  const g=v.game!;const ranks=g.ranks.map(r=>`<li><b>${r.rank}.</b> ${h(v.players.find(p=>p.id===r.id)?.name)} <strong>${fmt(r.score)}</strong></li>`).join('');
@@ -23,7 +23,7 @@ const keypad=()=>`<div class="keypad" aria-label="Цифровая клавиа�
 function input(id:string,value:string,label:string){return `<label>${h(label)}<input id="${id}" inputmode="numeric" autocomplete="off" maxlength="11" pattern="-?[0-9]{1,10}" required value="${h(value)}"></label>`}
 function form(v:PlayerView,d:Draft,disabled:boolean){
  const g=v.game!;const range=g.roundKind==='range',diff=g.roundKind==='difference',revision=g.phase==='revise';
- return `<form id="guess-form">${range?`<div class="range-inputs">${input('lower',d.lower||'','От')}${input('upper',d.upper||'','До')}</div><small>Укажите интервал. Чем уже попадание, тем больше очков.</small>`:diff?`<fieldset class="direction"><legend>У кого значение больше?</legend>${(['left','right','equal'] as const).map(x=>`<label><input type="radio" name="direction" value="${x}" ${d.direction===x?'checked':''} required><span>${directionTitle[x]}</span></label>`).join('')}</fieldset>${input('guess',d.guess||'','На сколько · '+(g.question?.unit||''))}`:input('guess',d.guess??(revision&&g.firstGuess!=null?String(g.firstGuess):''),'Ваш ответ · '+(g.question?.unit||''))}${keypad()}<button id="submit-guess" ${disabled?'disabled':''}>${revision?'Изменить ответ':'Отправить ответ'}</button>${revision?`<button type="button" id="keep-guess" class="secondary" ${disabled?'disabled':''}>Оставить первый ответ</button>`:''}</form>`;
+ return `<form id="guess-form">${range?`<div class="range-inputs">${input('lower',d.lower||'','От')}${input('upper',d.upper||'','До')}</div><small>Укажите интервал. Чем уже попадание, тем больше очков.</small>`:diff?`<fieldset class="direction"><legend>У кого значение больше?</legend>${(['left','right','equal'] as const).map(x=>`<label><input type="radio" name="direction" value="${x}" ${d.direction===x?'checked':''} required><span>${directionTitle[x]}</span></label>`).join('')}</fieldset>${input('guess',d.guess||'','На сколько · '+(g.question?.unit||''))}`:input('guess',d.guess??(revision&&g.firstGuess!=null?String(g.firstGuess):''),'Ваш ответ · '+(g.question?.unit||''))}${keypad()}<div class="answer-actions ${revision?'two':''}"><button id="submit-guess" ${disabled?'disabled':''}>${revision?'Изменить':'Отправить ответ'}</button>${revision?`<button type="button" id="keep-guess" class="secondary" ${disabled?'disabled':''}>Оставить ответ</button>`:''}</div></form>`;
 }
 export function playerGameHTML(v:PlayerView,disabled:boolean){
  const g=v.game!;const prefix='rubox-na-glaz-draft:'+v.code+':'+v.me.id+':';for(let i=sessionStorage.length-1;i>=0;i--){const k=sessionStorage.key(i);if(k?.startsWith(prefix)&&(k!==key(v)||g.submitted||!['prompt','revise'].includes(g.phase)))sessionStorage.removeItem(k)}const d=draftFor(v);
