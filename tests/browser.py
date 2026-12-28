@@ -13,7 +13,7 @@ try:
     else:raise AssertionError('server not ready')
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox','--enable-unsafe-swiftshader'])
-        capture=os.getenv('RUBOX_CAPTURE')=='1';host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','1920')),'height':int(os.getenv('RUBOX_TV_HEIGHT','1080'))})
+        capture=os.getenv('RUBOX_CAPTURE')=='1';capture_phone=capture or os.getenv('RUBOX_CAPTURE_PHONE')=='1';host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','1920')),'height':int(os.getenv('RUBOX_TV_HEIGHT','1080'))})
         host.add_init_script("""(()=>{window.__phaseHistory=[];new MutationObserver(()=>{const e=document.querySelector('.tv.game');if(e){const value=e.dataset.round+':'+e.dataset.phase;if(!window.__phaseHistory.includes(value))window.__phaseHistory.push(value)}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-phase','data-round']})})()""")
         errors=[];models=[];host.on('pageerror',lambda e: errors.append(str(e)));host.on('response',lambda r:models.append(r.status) if r.url.endswith('.glb') else None)
         creates=[];host.on('request',lambda r:creates.append(r.url) if '/api/create' in r.url else None)
@@ -48,7 +48,7 @@ try:
             if round==2:
                 players[0].locator('#lower').fill('120');players[0].locator('#upper').fill('100');players[0].locator('#submit-guess').click();assert players[0].locator('#lower').count()==1
                 players[0].locator('#lower').fill('0');players[0].locator('#upper').fill('120');players[0].reload();assert players[0].locator('#lower').input_value()=='0';assert players[0].locator('#upper').input_value()=='120'
-            if capture:players[0].screenshot(path=f'/tmp/rubox-variety-phone-{round}.png')
+            if capture_phone:players[0].screenshot(path=f'/tmp/rubox-variety-phone-{round}.png')
             active=[] if round==4 and skip_final else players
             for i,page in enumerate(active):
                 if round==2:
@@ -63,7 +63,7 @@ try:
                 host.wait_for_function('(value)=>window.__phaseHistory.includes(value)',arg='3:hint',timeout=60000)
                 for page in players:page.locator('.game[data-phase=revise] #keep-guess').wait_for(timeout=30000)
                 print('round 3 anonymous hint and revise',flush=True)
-                if capture:players[0].screenshot(path='/tmp/rubox-variety-phone-revise.png')
+                if capture_phone:players[0].screenshot(path='/tmp/rubox-variety-phone-revise.png')
                 players[0].locator('#keep-guess').click()
                 for i,page in enumerate(players[1:-1],1):
                     page.locator('#guess').fill(str(110+i));page.locator('#submit-guess').click()

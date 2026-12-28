@@ -17,4 +17,20 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser.py
+      - name: Five phones, all four tests, FHD
+        run: python tests/browser.py
+        env:
+          RUBOX_CAPTURE_PHONE: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: na-glaz-five-phone-proof
+          path: /tmp/rubox-variety-phone-*.png
+          if-no-files-found: error
+      - name: Ten phones, compact TV, all skip final
+        run: python tests/browser.py
+        env:
+          RUBOX_PLAYERS: '10'
+          RUBOX_SKIP_FINAL: '1'
+          RUBOX_TV_WIDTH: '800'
+          RUBOX_TV_HEIGHT: '600'
+
