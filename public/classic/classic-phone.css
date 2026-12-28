@@ -126,3 +126,4 @@ body[data-game="board"] .physical-buzzer img{width:100%;height:auto;max-height:2
 body[data-game="board"] .physical-buzzer:disabled{opacity:1;color:#d0dfd6}
 body[data-game="board"] .physical-buzzer:not(:disabled):active{transform:translateY(3px)}
 body[data-game="board"] .round-clock{margin:8px 0 12px}
+.phone-seat-number{flex:none;display:inline-grid;place-items:center;min-width:23px;padding:3px 4px;border:1px solid #d5aa64;border-radius:4px;background:#173c41;color:#ffe4a8;font:800 .78rem/1 Oswald,Golos,sans-serif;}

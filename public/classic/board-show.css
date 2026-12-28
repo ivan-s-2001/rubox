@@ -375,3 +375,37 @@
 @media(max-height:700px){.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row>.board-cell{min-height:30px;}.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row:not(.board-head)>h2>.material-label{font-size:clamp(.58rem,1.3vw,.9rem);line-height:1.2;}}
 .broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row:not(.board-head)>h2>.material-label{padding-block:3px 6px;line-height:1.15;}
 @media(max-height:700px){.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row:not(.board-head)>h2>.material-label{padding-block:1px 3px;}}
+/* Explicit degraded-mode materials only. Healthy art stays unchanged. A missing
+   slice must not turn dark text into dark-on-dark, or make a TV action invisible. */
+.board-material[data-material-missing=true],.board-world[data-selected-material-missing=true] .board-cell[data-selected=true]>.board-material{background:#15434a;border:2px solid #d6aa63;border-radius:6px;box-shadow:inset 0 0 0 1px #8f6c43;}
+.board-material[data-material-missing=true] :is(.material-caps,.material-center),.board-world[data-selected-material-missing=true] .board-cell[data-selected=true]>.board-material>i{visibility:hidden;}
+.board-material:is(.material-category-plate,.material-price-selected,.material-primary,.material-primary-active)[data-material-missing=true],.board-world[data-selected-material-missing=true] .board-cell[data-selected=true]>.board-material{background:#efdbaf;border-color:#a7763b;}
+.board-world[data-selected-material-missing=true] .board-cell[data-selected=true]>.material-label{color:#14363a;text-shadow:none;}
+.board-material.material-price-spent[data-material-missing=true]{background:#263f41;border-color:#96784f;}
+.board-material.material-secondary[data-material-missing=true]{background:#153b3e;border-color:#d6aa63;}
+.board-material.material-score-stand-active[data-material-missing=true]{background:#164942;border-color:#bdedba;}
+.board-stand-art[data-foot-missing=true]>.stand-foot{background:#b88a4d;border:1px solid #ffe1a0;border-radius:50%;height:18%;}
+.board-world[data-cabinet-border-missing=true] .board-show-grid .board-rows{border-image:none!important;border-color:#bc8d4a!important;}
+.board-world[data-paper-border-missing=true] .board-answer-paper{border-image:none!important;border-color:#c49a5d!important;border-radius:12px;}
+.hud-icon-fallback,.turn-fallback,.board-title-fallback{display:none;}
+.board-console .board-hud-button[data-icon-missing=true]{background:#10373c!important;border:2px solid #e8c180!important;border-radius:50%;color:#ffe0a6!important;}
+.board-console .board-hud-button[data-icon-missing=true]>img{visibility:hidden;}
+.board-console .board-hud-button[data-icon-missing=true]>.hud-icon-fallback{display:grid;place-items:center;grid-area:1/1;font:800 clamp(1.05rem,2vw,2rem)/1 Golos,sans-serif;}
+.board-console .sound-toggle[aria-pressed=true]>.hud-sound-fallback::before{content:'♫'}.board-console .sound-toggle[aria-pressed=false]>.hud-sound-fallback::before{content:'♫×';font-size:.77em;}
+.board-turn-token[data-art-missing=true]{background:#c95443;border:1px solid #ffe2aa;border-radius:4px;}
+.board-turn-token[data-art-missing=true]>img,.board-title-art[data-art-missing=true]>img{display:none;}
+.board-turn-token[data-art-missing=true]>.turn-fallback{display:block;color:#fff4d8;font:800 clamp(.6rem,.8vw,.9rem)/1 Oswald,Golos,sans-serif;}
+.board-title-art[data-art-missing=true]>.board-title-fallback{display:grid;place-items:center;width:100%;height:100%;text-align:center;text-transform:uppercase;color:#f8e0b0;font:800 clamp(2rem,6.6vw,6.5rem)/1 Oswald,Golos,sans-serif;text-shadow:0 3px #a35243;}
+.auction-envelope-paper[data-paper-missing=true]{background:#eed4a1;border:2px solid #a87b4c;border-radius:3px;}
+.auction-envelope-paper[data-paper-missing=true]>img:first-child{visibility:hidden;}
+.auction-envelope.sealed .auction-envelope-paper[data-seal-missing=true]::after{content:'';position:absolute;left:51%;top:48%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#c97052;border:2px solid #ebc78a;}
+.auction-envelope-paper[data-seal-missing=true]>.auction-seal{visibility:hidden;}
+/* Permanent physical seat token: long/near-identical nicknames cannot erase
+   who owns a score, envelope or active turn. Same seat number on their phone. */
+.board-seat-number{position:absolute;z-index:3;top:clamp(4px,.9vh,10px);left:calc(50% - clamp(24px,3.8vw,60px));transform:translateX(-100%);display:grid;place-items:center;min-width:clamp(21px,1.9vw,34px);height:clamp(18px,1.9vw,30px);padding:0 3px;border:1px solid #e6bc76;border-radius:4px;background:#163e40;color:#ffe4a8;font:800 clamp(.7rem,1vw,1.2rem)/1 Oswald,Golos,sans-serif;}
+.board-medallion.active>.board-seat-number{background:#d36a56;color:#fff4ce;border-color:#ffe4a8;}
+.auction-envelope-array[data-procedural=true]>.auction-envelope>small{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;}
+.envelope-seat{flex:none;padding:1px 3px;background:#17404a;border:1px solid #dbb66b;border-radius:2px;color:#ffe5a7;line-height:1;font-family:Oswald,Golos,sans-serif;}
+.envelope-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.auction-envelope.sealed .envelope-seat{background:#9e4f3d;}
+@media(max-height:700px){.board-seat-number{left:calc(50% - 22px);top:3px;min-width:19px;height:17px;font-size:.66rem;}}
