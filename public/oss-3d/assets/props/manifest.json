@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "format": "glTF 2.0 binary, self-contained, Y-up source coordinates",
+  "licenses": "CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/",
+  "assets": [
+    {
+      "id": "table-lamp",
+      "label": "Настольная лампа",
+      "kind": "studio",
+      "file": "table-lamp.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/lamp_table.gltf",
+      "source_sha256": "f0d8a09ed7330fe4e9681880f797b3a7064dd3aecf7c043036a54c8f9f539351",
+      "sha256": "28567a52c0c9111fc794e6e07ddbebfcd5f6e4ec3b909c5fa4362ae15757836a",
+      "bytes": 22148,
+      "triangles": 392,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Брехня: рабочая зона; Мольберт: освещение стола",
+      "measuredBounds": [
+        1,
+        1.0216652032686397,
+        1
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "lamp_table.gltf": "7cc2e9f24145551bfc919247e74a414bbd40bc2fde1fb9a1ac33e16cb9d0497b",
+        "lamp_table.bin": "c3d4cc2fea09cfb3037b9ece861abf6126cae3226858f18de37bd8cf87a06145",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "floor-lamp",
+      "label": "Торшер",
+      "kind": "studio",
+      "file": "floor-lamp.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/lamp_standing.gltf",
+      "source_sha256": "9addf25587b1e41206bca54affd8956e8a78dd0fa6bb4745cb086365a07b8419",
+      "sha256": "77de679145b29f4093b51890132ad19464d166317b6d415321ae34832906e9cc",
+      "bytes": 20984,
+      "triangles": 320,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Кто я?: мягкий свет сбоку от портретов",
+      "measuredBounds": [
+        1,
+        2.5200001001358032,
+        1
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "lamp_standing.gltf": "ff42a083e688c94948493c441d4db51c7e0736336525b3eed4f4da75825b88b7",
+        "lamp_standing.bin": "ee58a9e2776406071c8ac60714f1b4dd7ad83a11848ee24aec77b297c9d535d9",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "book",
+      "label": "Книга",
+      "kind": "archive",
+      "file": "book.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/book_single.gltf",
+      "source_sha256": "f13929ba159589a464309811fccef6cfbef3a69cba44d7ac417b10200d356939",
+      "sha256": "557a8efb18cef6f6bd3d62a4285198bcd60586e2aad1918b1ab47b5e74b3d221",
+      "bytes": 13352,
+      "triangles": 68,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Хронология: предметный переход/раскрытие; Кто я?: подсказка",
+      "measuredBounds": [
+        0.25999999046325684,
+        0.49999988079071045,
+        0.3649999648332596
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "book_single.gltf": "7b86695b060681fc6de8ac70fc1f24b870edcaf84bfe4ed98b7e706ae594d464",
+        "book_single.bin": "0aa0921f471184039e85488a80041a0b4aee6f68589ad53077eea03f4659d66c",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "book-set",
+      "label": "Стопка книг",
+      "kind": "archive",
+      "file": "book-set.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/book_set.gltf",
+      "source_sha256": "7b76d7689e3f936c95bbb6efb25d0c4b3ff84b13830aec245fd0cf2e3ba3f251",
+      "sha256": "edca371fc36cbf034f5cbfa5beadfb824e3771a32c52b13dd46e3fce41f3e94d",
+      "bytes": 20932,
+      "triangles": 196,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Хронология: ненавязчивая архивная сцена",
+      "measuredBounds": [
+        0.7799999713897705,
+        0.49999988079071045,
+        0.3649999648332596
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "book_set.gltf": "437bfaba3f3413a0b825627a1cb905765a191f4708be51838c9b60c8132cbe61",
+        "book_set.bin": "3aa3fcc774b46c7ffe2b1a3109bf006749163bbb392cfca930b34bfba4b67853",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "cabinet",
+      "label": "Архивная тумба",
+      "kind": "archive",
+      "file": "cabinet.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/cabinet_small.gltf",
+      "source_sha256": "63af56dbecb4038eb66326334098cfe34d17c1a92fab47a444bcbb3237b31389",
+      "sha256": "15c113883210ebc983bccf4c487698fade4326d1e0e7b46d45933b4f43681fa7",
+      "bytes": 28768,
+      "triangles": 322,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Брехня: архив сплетен, не заслонять бюллетени",
+      "measuredBounds": [
+        1,
+        1.0000000074505806,
+        1.0015586018562317
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "cabinet_small.gltf": "06ce4ee6232ee68e791927e838bb8e77c11391b7de9ba3141374626a910772e5",
+        "cabinet_small.bin": "b29dfd659c0b0f7b5a97377e42b52ebcd8245780bcbf024b383f45ec0e59641d",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "shelf",
+      "label": "Небольшой стеллаж",
+      "kind": "archive",
+      "file": "shelf.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/shelf_B_small.gltf",
+      "source_sha256": "b679b5e2c375ded839217622cfeb7f5c342f0f662585dd0b9b8c0ac9849b7236",
+      "sha256": "b94b5ad819c67c7b410ccc929b96c08807d2e0b8a4b4f18118fe0b560b6acdb4",
+      "bytes": 19452,
+      "triangles": 212,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Хронология: дальний план, только один экземпляр",
+      "measuredBounds": [
+        1.0000001192092896,
+        0.400000661611557,
+        0.5000000715752559
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "shelf_B_small.gltf": "6e6a946ef20fc916247f9ff59b74a3c958edad53c2594356086e7e36fcde5e6e",
+        "shelf_B_small.bin": "7e75cbd1c734a901852c4dc924dc47f9fa75eaed85b19503a6b24218b5efcdb1",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "photo-frame",
+      "label": "Настольная рамка",
+      "kind": "studio",
+      "file": "photo-frame.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/pictureframe_standing_A.gltf",
+      "source_sha256": "cee86da73f62688ed4a0130910ef2799f48b65a09b480d90a7e786d024a4b416",
+      "sha256": "fdd9c28dec07da7079a6f131dfd257c203df95bb27b5d2d2377bdaa4a78f4ddd",
+      "bytes": 13432,
+      "triangles": 74,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Кто я?: отдельный предмет рядом с портретом",
+      "measuredBounds": [
+        0.5,
+        0.6185388267040253,
+        0.3794697970151901
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "pictureframe_standing_A.gltf": "214ae94eacc35984cfec9185ef05e6c930bea45c974b3cec013e991b841fae1b",
+        "pictureframe_standing_A.bin": "5c1f0b5344fea1938b5058bc6f1f5b402593728a6d0b926e3eb542e1de0807d3",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "desk",
+      "label": "Рабочий стол",
+      "kind": "studio",
+      "file": "desk.glb",
+      "license": "CC0-1.0",
+      "author": "Kay Lousberg",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/table_medium.gltf",
+      "source_sha256": "488030e66cec76dda2c1d181c95c115a2ac2d5c4467344d906a38c20c844c116",
+      "sha256": "a2a451b74a3fdcfec9cd5dfa32f4d75888014e1c6216beea0dfe3dac415bd2cf",
+      "bytes": 18604,
+      "triangles": 168,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Мольберт/Брехня: физическая основа стола вместо прямоугольника",
+      "measuredBounds": [
+        2,
+        1.0000000074505806,
+        2
+      ],
+      "verifiedMeshCount": 1,
+      "source_files": {
+        "table_medium.gltf": "fd5e5fe8bbf1d3729b6bd725165d58490e9cbd8dd46ce42314b01f20951a302b",
+        "table_medium.bin": "0e6ba8fd006f673d946979e45487067f4e274be9bbd07816fd371578d2a37518",
+        "furniturebits_texture.png": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+      }
+    },
+    {
+      "id": "holiday-lantern",
+      "label": "Подвесной фонарь",
+      "kind": "winter",
+      "file": "holiday-lantern.glb",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/holiday-kit#lantern-hanging",
+      "source_sha256": "14a3ed8641ea1c64c15086a0b186def942a5ea69c0cc05584cdcb1743b28279a",
+      "sha256": "f25b414d32aa232d32606631c21987e027078b1b16ca1988b5e4ddb6a3c966f1",
+      "bytes": 33080,
+      "triangles": 152,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            512,
+            512
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Праздничный режим: тёплый фонарь у входа",
+      "measuredBounds": [
+        0.42540785670280457,
+        0.6671242490410805,
+        0.41621291637420654
+      ],
+      "verifiedMeshCount": 1,
+      "source_git_blob": "b9993da79eb6f2816fac16f1488d3db950228595",
+      "source_texture_git_blob": "af4140f98f783ea60c75757ba6c7ccf599e8a4de",
+      "verified_redistributor": "https://github.com/OmniTender-Systems/game-visual-assets/tree/main/vendor/kenney/holiday-kit"
+    },
+    {
+      "id": "gift-cube",
+      "label": "Подарок в коробке",
+      "kind": "winter",
+      "file": "gift-cube.glb",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/holiday-kit#present-a-cube",
+      "source_sha256": "d72be2990ca894e7b7f40c41eb56e276635960cc42a41bb2d15ba53300e655e2",
+      "sha256": "2749c9205a153cab5e7999d1f8663ff11b04d47c6d770aaf16e08bb678429261",
+      "bytes": 36072,
+      "triangles": 238,
+      "primitives": 2,
+      "textures": [
+        {
+          "source": [
+            512,
+            512
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Зимняя серия: сюрприз/выбор",
+      "measuredBounds": [
+        0.44999998807907104,
+        0.5707106769084931,
+        0.44999998807907104
+      ],
+      "verifiedMeshCount": 2,
+      "source_git_blob": "2b5c34de7b282ebab00591054ef5a1745c54e615",
+      "source_texture_git_blob": "af4140f98f783ea60c75757ba6c7ccf599e8a4de",
+      "verified_redistributor": "https://github.com/OmniTender-Systems/game-visual-assets/tree/main/vendor/kenney/holiday-kit"
+    },
+    {
+      "id": "gift-round",
+      "label": "Круглый подарок",
+      "kind": "winter",
+      "file": "gift-round.glb",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/holiday-kit#present-a-round",
+      "source_sha256": "92a31fd10690ca36227ffb2868ba0ef9aa825fb3883938d1a09f3a445a149139",
+      "sha256": "3cf5537fdc51e4cf7f9c34634dbf0c6dfb490a6793fe2cfe109125845800aea6",
+      "bytes": 36088,
+      "triangles": 238,
+      "primitives": 2,
+      "textures": [
+        {
+          "source": [
+            512,
+            512
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Зимняя серия: альтернативный подарок",
+      "measuredBounds": [
+        0.5488949716091156,
+        0.5707106769084931,
+        0.5488949716091156
+      ],
+      "verifiedMeshCount": 2,
+      "source_git_blob": "d3fb7bc8a0a8f86afab3e8abcaac4391469fcc2b",
+      "source_texture_git_blob": "af4140f98f783ea60c75757ba6c7ccf599e8a4de",
+      "verified_redistributor": "https://github.com/OmniTender-Systems/game-visual-assets/tree/main/vendor/kenney/holiday-kit"
+    },
+    {
+      "id": "holiday-tree",
+      "label": "Наряженная ёлка",
+      "kind": "winter",
+      "file": "holiday-tree.glb",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/holiday-kit#tree-decorated",
+      "source_sha256": "709fe57c68ca2eb6a43c12f4ef56a65bfcf0be32bb0e1331aa63922a33ba1c09",
+      "sha256": "4c503b3a9cca1b65237ef8daa35d1f0de017e7800b70d2ad74ad50cef4d11b6e",
+      "bytes": 88420,
+      "triangles": 670,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            512,
+            512
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Зимнее меню/финал, один объект на сцене",
+      "measuredBounds": [
+        1.190000057220459,
+        2.289663553237915,
+        1.190000057220459
+      ],
+      "verifiedMeshCount": 1,
+      "source_git_blob": "bdccea4d87998bc1780ba9c7d917a74235546bde",
+      "source_texture_git_blob": "af4140f98f783ea60c75757ba6c7ccf599e8a4de",
+      "verified_redistributor": "https://github.com/OmniTender-Systems/game-visual-assets/tree/main/vendor/kenney/holiday-kit"
+    },
+    {
+      "id": "holiday-wreath",
+      "label": "Новогодний венок",
+      "kind": "winter",
+      "file": "holiday-wreath.glb",
+      "license": "CC0-1.0",
+      "author": "Kenney",
+      "source": "https://kenney.nl/assets/holiday-kit#wreath-decorated",
+      "source_sha256": "3dcdf28bc549f23da55a10e2539f7b7e6ddf2bedc7e65e9084c0a3d71ec70f0a",
+      "sha256": "c29d35dd1ae1e2b5ad6f0abb518753344e51b5861724e1142d07cb9fbe1ca893",
+      "bytes": 110544,
+      "triangles": 828,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            512,
+            512
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Фон праздничной сцены, без заполнения игрового поля",
+      "measuredBounds": [
+        0.6713948249816895,
+        0.7624380001798272,
+        0.25925447791814804
+      ],
+      "verifiedMeshCount": 1,
+      "source_git_blob": "559bf453aa3fce1d4be8f0f757bdb6b02beccf70",
+      "source_texture_git_blob": "af4140f98f783ea60c75757ba6c7ccf599e8a4de",
+      "verified_redistributor": "https://github.com/OmniTender-Systems/game-visual-assets/tree/main/vendor/kenney/holiday-kit"
+    },
+    {
+      "id": "pen-cup",
+      "label": "Стакан с карандашами",
+      "kind": "studio",
+      "file": "pen-cup.glb",
+      "license": "CC0-1.0",
+      "author": "CreativeTrio",
+      "source": "https://poly.pizza/m/4jSgnM5WWk",
+      "source_sha256": "4c471ab2b474cf94fe4052636b287185c78e63f47d8b3629c88cf9b6705e8467",
+      "sha256": "ef46020382ec9517e1f014645db98f56c6b1ae9b8896c3867fcc60a458a2981c",
+      "bytes": 60444,
+      "triangles": 610,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            128,
+            128
+          ],
+          "local": [
+            128,
+            128
+          ]
+        }
+      ],
+      "recommended": "Мольберт: неподвижный реквизит на краю рабочего стола",
+      "measuredBounds": [
+        0.1057306566508487,
+        0.19906301163436932,
+        0.09704243272354042
+      ],
+      "verifiedMeshCount": 1
+    },
+    {
+      "id": "letter",
+      "label": "Конверт",
+      "kind": "studio",
+      "file": "letter.glb",
+      "license": "CC0-1.0",
+      "author": "Isa Lousberg",
+      "source": "https://poly.pizza/m/BJS8VvgPkQ",
+      "source_sha256": "d7da49be6f3edbc21afedebdfb0a0e02c4d82952b053da2af74722e16dba34b3",
+      "sha256": "44ccf46bdbdf9fca0a5c0634a868950c7c2eee9186851f19dc6d0d5216568e91",
+      "bytes": 36844,
+      "triangles": 100,
+      "primitives": 1,
+      "textures": [
+        {
+          "source": [
+            1024,
+            1024
+          ],
+          "local": [
+            256,
+            256
+          ]
+        }
+      ],
+      "recommended": "Брехня: письмо/переход к публикации; закрытый конверт не содержит ответа",
+      "measuredBounds": [
+        0.499999988824129,
+        0.3500000235999052,
+        0.1500000583260842
+      ],
+      "verifiedMeshCount": 1
+    }
+  ]
+}
