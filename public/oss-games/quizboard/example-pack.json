@@ -1,0 +1,289 @@
+{
+  "schema": "rubox-oss-pack",
+  "version": 1,
+  "game": "quizboard",
+  "title": "RuBox — домашний вечер",
+  "items": [
+    {
+      "type": "question",
+      "theme": "Рыбинск и Волга",
+      "question": "Какая река протекает через Рыбинск?",
+      "answer": "Волга",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Рыбинск и Волга",
+      "question": "Как называется водохранилище, расположенное рядом с Рыбинском?",
+      "answer": "Рыбинское водохранилище",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Рыбинск и Волга",
+      "question": "В какой области находится Рыбинск?",
+      "answer": "Ярославская область",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Рыбинск и Волга",
+      "question": "В какой стороне света солнце встает: на востоке или западе?",
+      "answer": "На востоке",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Рыбинск и Волга",
+      "question": "Как называется устройство, позволяющее судам проходить между участками реки с разным уровнем воды?",
+      "answer": "Шлюз",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Зимние привычки",
+      "question": "Как называется вода в твёрдом состоянии?",
+      "answer": "Лёд",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Зимние привычки",
+      "question": "Какая зимняя спортивная обувь имеет лезвия?",
+      "answer": "Коньки",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Зимние привычки",
+      "question": "Как называется снежная буря с сильным ветром?",
+      "answer": "Метель",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Зимние привычки",
+      "question": "Какой месяц завершает календарный год?",
+      "answer": "Декабрь",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Зимние привычки",
+      "question": "Что показывает термометр?",
+      "answer": "Температуру",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Дом и кухня",
+      "question": "Какой овощ обычно натирают для драников?",
+      "answer": "Картофель",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Дом и кухня",
+      "question": "Из какой крупы делают традиционную гречневую кашу?",
+      "answer": "Гречка",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Дом и кухня",
+      "question": "Как называется посуда для выпекания пирога в духовке?",
+      "answer": "Форма для выпечки",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Дом и кухня",
+      "question": "Как называется прибор, которым взбивают сливки вручную?",
+      "answer": "Венчик",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Дом и кухня",
+      "question": "Как называется процесс превращения сахара при нагревании в карамель?",
+      "answer": "Карамелизация",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Сказочные жители",
+      "question": "Сколько богатырей на картине Васнецова «Богатыри»?",
+      "answer": "Три",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Сказочные жители",
+      "question": "Как зовут сказочную героиню, живущую в избушке на курьих ножках?",
+      "answer": "Баба-яга",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Сказочные жители",
+      "question": "Кто в русских сказках хранит смерть в яйце?",
+      "answer": "Кощей Бессмертный",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Сказочные жители",
+      "question": "Какое животное обычно изображают рядом с Иваном-царевичем в сказке о Жар-птице?",
+      "answer": "Серый волк",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Сказочные жители",
+      "question": "Какой предмет помогает героям сказки находить дорогу, разматываясь при движении?",
+      "answer": "Волшебный клубок",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Наука без формул",
+      "question": "Какая звезда ближайшая к Земле?",
+      "answer": "Солнце",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Наука без формул",
+      "question": "Какой газ растения выделяют при фотосинтезе?",
+      "answer": "Кислород",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Наука без формул",
+      "question": "Как называется прибор для измерения атмосферного давления?",
+      "answer": "Барометр",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Наука без формул",
+      "question": "Как называются участки земной поверхности, покрытые льдом многолетнего происхождения?",
+      "answer": "Ледники",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Наука без формул",
+      "question": "Какая планета Солнечной системы имеет самые заметные кольца?",
+      "answer": "Сатурн",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Вокруг света",
+      "question": "Как называется столица Италии?",
+      "answer": "Рим",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Вокруг света",
+      "question": "В какой стране находится Эйфелева башня?",
+      "answer": "Франция",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Вокруг света",
+      "question": "Какой океан разделяет Европу и Северную Америку?",
+      "answer": "Атлантический океан",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Вокруг света",
+      "question": "Как называется столица Норвегии?",
+      "answer": "Осло",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Вокруг света",
+      "question": "В какой стране находится древний город Петра?",
+      "answer": "Иордания",
+      "accepted": [],
+      "comment": "",
+      "festive": "no"
+    },
+    {
+      "type": "final",
+      "theme": "География",
+      "question": "Как называют воображаемую линию, делящую Землю на Северное и Южное полушария?",
+      "answer": "Экватор",
+      "accepted": [
+        "экватор"
+      ],
+      "comment": "",
+      "festive": "no"
+    }
+  ]
+}
