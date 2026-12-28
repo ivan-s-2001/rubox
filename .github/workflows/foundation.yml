@@ -41,3 +41,5 @@ jobs:
           name: na-glaz-status-rail-proof
           path: /tmp/rubox-status-*.png
           if-no-files-found: error
+      - name: Real single phone and four authoritative bots
+        run: python tests/bots-browser.py

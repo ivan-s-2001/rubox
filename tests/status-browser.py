@@ -35,7 +35,21 @@ try:
    assert not errors,errors;host.on('dialog',lambda d:d.accept());host.locator('#close').click()
    for page in phones:page.context.close()
    host.context.close()
-  browser.close();print('PASS actual 5 FHD and 10 compact status rail, 10 portrait decode/order, thinking/accepted/offline/rejoin and persistent portrait nodes')
+  # Explicit host manual advance is exercised separately in stable accessible 2D fallback,
+  # while the full 3D match regression observes every natural server deadline.
+  host=browser.new_page(viewport={'width':960,'height':540});host.goto(base+'/?render=2d');host.locator('#create').click();code=host.locator('.code').inner_text();phones=[]
+  for i in range(4):
+   ctx=browser.new_context(viewport={'width':320,'height':568});page=ctx.new_page();phones.append(page)
+   page.goto(base+'/?join='+code);page.locator('#name').fill('Контроль '+str(i));page.locator('#join button').click();page.locator('#ready').click();page.get_by_role('button',name='Отменить готовность').wait_for()
+  host.locator('#start').click()
+  for page in phones:page.locator('#guess').fill('100');page.locator('#submit-guess').click()
+  host.locator('.game[data-phase=reveal] #advance').click(timeout=5000)
+  host.locator('.game[data-phase=score] #advance').click(timeout=5000)
+  host.locator('.game[data-phase=prompt][data-round="2"]').wait_for(timeout=5000)
+  host.on('dialog',lambda d:d.accept());host.locator('#close').click()
+  for page in phones:page.context.close()
+  host.context.close()
+  browser.close();print('PASS manual host advance in accessible 2D fallback; actual 5 FHD and 10 compact status rail, 10 portrait decode/order, thinking/accepted/offline/rejoin and persistent portrait nodes')
 finally:
  server.terminate()
  try:server.wait(5)

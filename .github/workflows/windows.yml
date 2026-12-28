@@ -1,7 +1,7 @@
 name: Windows packaged LAN gate
 on:
   push:
-    branches: [fresh-windows-packaging, fresh-na-glaz, fresh-na-glaz-variety]
+    branches: [fresh-windows-packaging, fresh-na-glaz, fresh-na-glaz-variety, fresh-na-glaz-bots]
   workflow_dispatch:
 permissions:
   contents: read

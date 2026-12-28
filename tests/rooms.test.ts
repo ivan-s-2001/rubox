@@ -44,3 +44,24 @@ test('new match epoch rejects never delivered old submit even on identical round
  assert.ok(cmd(ps[0].actor,'submit',{phaseId:fresh.game!.phaseId,gameEpoch:fresh.gameEpoch,value:7}).ok);
  assert.ok(cmd(ps[1].actor,'submit',{phaseId:fresh.game!.phaseId,gameEpoch:fresh.gameEpoch,value:8,revision:fresh.revision}).ok);
 });
+test('host bots are explicit, bounded and cannot start without a real player; one human + four bots completes four forms',()=>{
+ const items=Array.from({length:8},(_,i)=>({id:'b'+i,question:'Вопрос '+i,answer:i*100,unit:'шт.',explanation:'Тест',source:'',category:'Тест'}));
+ const rooms=new Rooms(()=>[],4,10,()=>({items,comparisons:[{id:'p',leftId:'b0',rightId:'b1'}]}));const h=rooms.create(),a=rooms.auth(h.code,h.token)!;rooms.connect(a.room,a.actor,'host');let seq=0;
+ const cmd=(actor:typeof a.actor,type:string,extra:Record<string,unknown>={})=>rooms.command(a.room,actor,{id:'bot-test-'+String(++seq).padStart(8,'0'),revision:rooms.snapshot(a.room,actor).revision,type,...extra});
+ for(let i=0;i<4;i++)assert.ok(cmd(a.actor,'addBot').ok);
+ assert.equal(cmd(a.actor,'start').ok,false);
+ const bot=a.room.players[0];assert.equal(rooms.auth(h.code,bot.token),undefined);assert.ok(rooms.snapshot(a.room,a.actor).players.every(p=>p.bot&&p.ready&&p.online));
+ const c=rooms.join(h.code,'Живой');const human=rooms.auth(c.code,c.token)!;rooms.connect(human.room,human.actor,'phone');assert.equal(cmd(human.actor,'addBot').ok,false);assert.equal(cmd(a.actor,'removeBot',{playerId:human.actor.id}).ok,false);
+ for(let i=0;i<5;i++)assert.ok(cmd(a.actor,'addBot').ok);assert.equal(a.room.players.length,10);assert.equal(cmd(a.actor,'addBot').ok,false);
+ for(const p of a.room.players.filter(p=>p.bot).slice(4))assert.ok(cmd(a.actor,'removeBot',{playerId:p.id}).ok);assert.equal(a.room.players.length,5);
+ assert.ok(cmd(human.actor,'ready',{ready:true}).ok);assert.ok(cmd(a.actor,'start').ok);const epoch=a.room.gameEpoch;
+ assert.equal(cmd(a.actor,'addBot').ok,false);assert.equal(cmd(a.actor,'removeBot',{playerId:bot.id}).ok,false);
+ let now=Date.now(),steps=0;const observed=new Set<string>();
+ while(a.room.game?.phase!=='final'&&steps++<1200){const view=rooms.snapshot(a.room,human.actor);
+  if(view.role==='player'&&view.game?.canSubmit){const g=view.game;const val=g.roundKind==='range'?{lower:0,upper:100}:g.roundKind==='difference'?{direction:'left',gap:100}:100;const action=g.phase==='revise'?'keep':'submit';assert.ok(cmd(human.actor,action,{phaseId:g.phaseId,gameEpoch:epoch,...(action==='submit'?{value:val}:{})}).ok)}
+  if(a.room.game?.phase)observed.add(a.room.game.phase);now+=250;rooms.tick(now)
+ }
+ assert.ok(steps<1200);assert.equal(a.room.game?.phase,'final');assert.ok(observed.has('hint')&&observed.has('revise')&&observed.has('reveal')&&observed.has('score'));assert.equal(a.room.gameEpoch,epoch);
+ const final=rooms.snapshot(a.room,a.actor);assert.equal(final.game?.ranks?.length,5);assert.ok(final.players.filter(p=>p.bot).length===4);assert.ok(a.room.botPlans?.size===0);
+ assert.ok(cmd(a.actor,'return').ok);assert.equal(a.room.gameEpoch,undefined);assert.equal(a.room.botPlans,undefined);assert.ok(a.room.players.filter(p=>p.bot).every(p=>p.ready));assert.ok(cmd(a.actor,'close').ok);assert.equal(rooms.exists(h.code),false);
+});
