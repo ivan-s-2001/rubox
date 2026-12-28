@@ -1,0 +1,67 @@
+/* Board only. Load after scenes styles. Every transform is on a marked foreground child,
+   NOT a grid/semantic container. Base composition remains readable with JS disabled. */
+.board-world{--board-action-ease:cubic-bezier(.15,.80,.30,1);--board-amber:#ffd36c;--board-calm:#b5eee5;--board-miss:#f19591}
+.board-world :is([data-board-motion],.board-motion-anchor){transform-origin:center}
+.board-world :is([data-board-motion="host"],[data-motion-role="host"]),.board-world :is([data-board-motion="lamp"],[data-motion-role="status"]){transform-origin:50% 100%}
+.board-world[data-board-animate="true"][data-board-cue="intro"] :is([data-board-motion="title"],[data-motion-role="category"]){animation:boardTitleLift 440ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="intro"] :is([data-board-motion="host"],[data-motion-role="host"]){animation:boardHostOpen 480ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="category"] :is([data-board-motion="price"],[data-motion-role="category"]),
+.board-world[data-board-animate="true"][data-board-cue="question"] :is([data-board-motion="price"],[data-motion-role="category"]){animation:boardPriceSettle 380ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="question"] :is([data-board-motion="question"],[data-motion-role="paper"]){animation:boardPaperSettle 360ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="question"] [data-board-motion="prop"]{animation:boardPropTurn 360ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="reveal"] :is([data-board-motion="answer"],[data-motion-role="answer"]){animation:boardAnswerSettle 360ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="reveal"] :is([data-board-motion="lamp"],[data-motion-role="status"]){animation:boardLampBeat 320ms steps(2,end) both}
+.board-world[data-board-animate="true"][data-board-cue="return"] :is([data-board-motion="return-cell"],[data-motion-role="tile"]){animation:boardTileLock 420ms steps(3,end) both}
+.board-world[data-board-animate="true"][data-board-cue="award"] [data-board-react="true"] :is([data-board-motion="reaction"],[data-motion-role="player-ready"]){animation:boardActorWin 420ms steps(3,end) both}
+.board-world[data-board-animate="true"][data-board-cue="penalty"] [data-board-react="true"] :is([data-board-motion="reaction"],[data-motion-role="player-ready"]){animation:boardActorMiss 300ms steps(3,end) both}
+.board-world[data-board-animate="true"][data-board-cue="award"] [data-board-react="true"] :is([data-board-motion="score"],[data-motion-role="score-delta"]){animation:boardScoreGood 440ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="penalty"] [data-board-react="true"] :is([data-board-motion="score"],[data-motion-role="score-delta"]){animation:boardScoreMiss 340ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="score"] :is([data-board-motion="score"],[data-motion-role="score-delta"]){animation:boardScoreSettle 360ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="final"] :is([data-board-motion="winner"],[data-motion-role="winner"]){animation:boardWinnerSeal 520ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="final"] :is([data-board-motion="title"],[data-motion-role="category"]){animation:boardTitleLift 440ms var(--board-action-ease) both}
+
+/* Special cells are real engine events. No bids/secret answer are read by this file. */
+.board-world[data-board-animate="true"][data-board-cue="cat-transfer"] :is([data-board-motion="transfer-object"],[data-motion-role="bag"]){animation:boardTransfer 500ms var(--board-action-ease) both}
+.board-world[data-board-animate="true"][data-board-cue="auction-bids"] :is([data-board-motion="bid-seal"],[data-motion-role="bid"]){animation:boardSeal 350ms steps(3,end) both}
+.board-world[data-board-animate="true"]:is([data-board-cue="buzz"],[data-board-cue="answer-claim"]) [data-board-react="true"] :is([data-board-motion="buzzer"],[data-board-motion="claim"],[data-motion-role="intercept-token"]){animation:boardBuzzer 280ms steps(2,end) both}
+@keyframes boardTransfer{0%{transform:translateY(.12em) rotate(-1deg)}65%{transform:translateY(-.05em) rotate(.6deg)}100%{transform:none}}
+@keyframes boardSeal{0%,100%{transform:none}33%{transform:scale(.97)}66%{transform:scale(1.015)}}
+@keyframes boardBuzzer{0%,100%{filter:none;transform:none}50%{filter:brightness(1.12);transform:scale(.98)}}
+
+/* Optional real cel strip. Dedicated element: same geometry as normal host portrait.
+   Use as the sole portrait visual (no full body underneath); only mark when assets available.
+   The artwork is the existing original RGBA 3×724 sheet, not a cut-out puppet transform.
+   Gesture/talk use the same element, never both at once. */
+.board-world [data-board-host-cel]{
+  background-position:0 50%;background-size:300% 100%;background-repeat:no-repeat;
+  pointer-events:none;aspect-ratio:1;max-width:100%;
+  background-image:url("./art-stage/characters/board-talk-sheet.png");
+}
+.board-world[data-board-gesture="true"][data-board-voice="false"][data-board-animate="true"] [data-board-host-cel]{
+  background-image:url("./art-stage/characters/board-gesture-sheet.png");
+  animation:boardHostGesture 720ms linear 1 both;
+}
+.board-world[data-board-voice="true"] [data-board-host-cel]{
+  background-image:url("./art-stage/characters/board-talk-sheet.png");
+  animation:boardHostSpeech 460ms steps(1,end) infinite;
+}
+@keyframes boardTitleLift{from{transform:translateY(.28em)}to{transform:none}}
+@keyframes boardHostOpen{from{transform:translateY(3%) scale(.97)}to{transform:none}}
+@keyframes boardPriceSettle{0%{transform:scale(.94)}65%{transform:scale(1.015)}100%{transform:none}}
+@keyframes boardPaperSettle{from{transform:translateY(.14em)}to{transform:none}}
+@keyframes boardPropTurn{from{transform:rotate(-2deg)}to{transform:none}}
+@keyframes boardAnswerSettle{0%{transform:translateY(.12em)}100%{transform:none}}
+@keyframes boardLampBeat{0%,100%{filter:none}50%{filter:brightness(1.12)}}
+@keyframes boardTileLock{0%,100%{transform:none}33%{transform:scale(.97)}66%{transform:scale(1.01)}}
+@keyframes boardActorWin{0%,100%{transform:none}33%{transform:translateY(-.1em) rotate(-1deg)}66%{transform:translateY(-.05em)}}
+@keyframes boardActorMiss{0%,100%{transform:none}33%{transform:rotate(1.5deg)}66%{transform:rotate(-1deg)}}
+@keyframes boardScoreGood{0%,100%{transform:none}45%{transform:scale(1.045)}}
+@keyframes boardScoreMiss{0%,100%{transform:none}45%{transform:scale(.98)}}
+@keyframes boardScoreSettle{from{transform:translateY(.12em)}to{transform:none}}
+@keyframes boardWinnerSeal{0%{transform:scale(.94)}75%{transform:scale(1.025)}100%{transform:none}}
+@keyframes boardHostGesture{0%,16.6%{background-position:0 50%}16.7%,33.2%{background-position:50% 50%}33.3%,66.6%{background-position:100% 50%}66.7%,83.2%{background-position:50% 50%}83.3%,100%{background-position:0 50%}}
+@keyframes boardHostSpeech{0%,24.99%{background-position:0 50%}25%,49.99%{background-position:50% 50%}50%,74.99%{background-position:100% 50%}75%,100%{background-position:50% 50%}}
+@media(prefers-reduced-motion:reduce){
+  .board-world :is([data-board-motion],.board-motion-anchor,[data-motion-role]),.board-world [data-board-host-cel]{animation:none!important;transition:none!important}
+  .board-world [data-board-host-cel]{background-position:0 50%!important}
+}
