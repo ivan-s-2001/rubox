@@ -1,0 +1,37 @@
+[
+  {
+    "file": "06-manometr.glb",
+    "triangles": 3288,
+    "named_joints": 17,
+    "primitives": 61,
+    "valid": true
+  },
+  {
+    "file": "07-zazhim.glb",
+    "triangles": 2892,
+    "named_joints": 17,
+    "primitives": 51,
+    "valid": true
+  },
+  {
+    "file": "08-shpulka.glb",
+    "triangles": 3744,
+    "named_joints": 17,
+    "primitives": 63,
+    "valid": true
+  },
+  {
+    "file": "09-kaplya.glb",
+    "triangles": 3340,
+    "named_joints": 17,
+    "primitives": 54,
+    "valid": true
+  },
+  {
+    "file": "10-pruzhina.glb",
+    "triangles": 3402,
+    "named_joints": 17,
+    "primitives": 62,
+    "valid": true
+  }
+]

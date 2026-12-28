@@ -1,0 +1,110 @@
+{
+  "coordinate": "Blender XYZ radians, authored -Y front; glTF transform export Y-up +Z front",
+  "poses": {
+    "06-manometr": {
+      "head": [
+        0,
+        0.14,
+        0
+      ],
+      "upper_r": [
+        -0.55,
+        -0.75,
+        0
+      ],
+      "elbow_r": [
+        -0.84,
+        0,
+        0
+      ]
+    },
+    "07-zazhim": {
+      "upper_l": [
+        -0.8,
+        0.12,
+        0
+      ],
+      "upper_r": [
+        -0.8,
+        -0.12,
+        0
+      ],
+      "elbow_l": [
+        -0.7,
+        0,
+        0
+      ],
+      "elbow_r": [
+        -0.7,
+        0,
+        0
+      ],
+      "head": [
+        -0.12,
+        0,
+        0
+      ]
+    },
+    "08-shpulka": {
+      "upper_l": [
+        -0.15,
+        1.15,
+        0
+      ],
+      "elbow_l": [
+        -0.75,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        -0.12,
+        0
+      ]
+    },
+    "09-kaplya": {
+      "head": [
+        0,
+        0.18,
+        0
+      ],
+      "upper_l": [
+        -0.4,
+        0.25,
+        0
+      ],
+      "elbow_l": [
+        -1.12,
+        0,
+        0
+      ]
+    },
+    "10-pruzhina": {
+      "upper_l": [
+        0,
+        1.65,
+        0
+      ],
+      "upper_r": [
+        0,
+        -1.65,
+        0
+      ],
+      "elbow_l": [
+        -0.32,
+        0,
+        0
+      ],
+      "elbow_r": [
+        -0.32,
+        0,
+        0
+      ],
+      "head": [
+        -0.08,
+        0,
+        0
+      ]
+    }
+  }
+}
