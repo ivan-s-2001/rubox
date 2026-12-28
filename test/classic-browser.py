@@ -179,8 +179,17 @@ with sync_playwright() as pw:
         assert page.locator('.qrcode').count()==0
         wait_images(page)
         shot(page,f"home-{w}x{h}")
+        if w==1920 and h==1080:
+            page.locator('[data-action="choose"][data-kind="popular"]').click()
+            assert page.locator('[data-name]').count()==2
+            assert page.locator('[data-name]').nth(0).input_value()=="Команда 1"
+            assert page.locator('[data-name]').nth(1).input_value()=="Команда 2"
+            click(page,'home')
         for k in KINDS:
             start(page,k,4 if w==800 else 5)
+            if w==1920 and h==1080:
+                click(page,'controls');assert page.locator('.broadcast.utilities-open').count()==1
+                click(page,'controls');assert page.locator('.broadcast.utilities-open').count()==0
             shot(page,f"{k}-{w}x{h}")
             play_one(page,k,w==1920 and h==1080,players=4 if w==800 else 5,tag=f"{w}x{h}-")
         # structured editor, save, reload, validate import/export
@@ -207,6 +216,13 @@ with sync_playwright() as pw:
             page.locator("[data-pack-choice]").select_option("base")
             assert "стандартный" in page.locator("[data-pack-choice] option:checked").inner_text()
         ctx.close()
+    teams=browser.new_context(viewport={"width":1920,"height":1080})
+    p=teams.new_page();p.goto(URL+'/classic.html');p.locator('[data-action="choose"][data-kind="popular"]').click()
+    assert p.locator('[data-name]').count()==2
+    click(p,'start');click(p,'intro-skip');assert p.locator('.scores.n-2').count()==1
+    geometry(p,'popular two teams');shot(p,'popular-teams-1920x1080')
+    p.locator('#spoken').fill('батон');p.locator('#popular-form button').click();click(p,'reveal')
+    geometry(p,'popular two teams reveal');shot(p,'popular-teams-reveal-1920x1080');teams.close()
     # Maximum editor dimensions, long player names and tied results on every TV ratio.
     question=(("Длинная формулировка вопроса для проверки телепередачи, которую все должны прочитать на общем экране. ")*3)[:240]
     answer=(("Подробный правильный ответ для проверки текста на телевизоре с большим количеством символов, без обрезания и наложений. ")*3)[:280]
@@ -221,7 +237,7 @@ with sync_playwright() as pw:
         for k,pack in stress_packs.items():
             c=browser.new_context(viewport={"width":w,"height":h});p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)))
             p.goto(URL+'/classic.html')
-            p.evaluate('([k,pack,names])=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{[k]:"stress"},libraries:{[k]:[{id:"stress",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(names))}',[k,pack,long_names]);p.reload()
+            p.evaluate('([k,pack,names])=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{[k]:"stress"},libraries:{[k]:[{id:"stress",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(names));localStorage.setItem("rubox-classic-team-names-v1",JSON.stringify(names))}',[k,pack,long_names]);p.reload()
             p.locator(f'[data-action="choose"][data-kind="{k}"]').click();click(p,'start');click(p,'intro-skip');assert p.locator('.score-card').count()==10;geometry(p,k+' max initial')
             if k=="board":p.locator('.board-cell').first.click();geometry(p,k+' max question')
             if k=="closest":
