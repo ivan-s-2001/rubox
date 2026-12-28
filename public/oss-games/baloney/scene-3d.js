@@ -34,7 +34,7 @@ function boot(){
     const c=document.createElement('canvas');c.width=1024;c.height=512;const cx=c.getContext('2d');if(!cx)return null;
     cx.fillStyle='#544438';cx.fillRect(0,0,c.width,c.height);let seed=2026;
     const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223)|0)>>>0;
-    for(let i=0;i<1900;i++){const y=rnd()%512,x=rnd()%1024,len=40+rnd()%280;cx.strokeStyle=i%4?'rgba(130,87,51,.065)':'rgba(14,9,6,.12)';cx.beginPath();cx.moveTo(x,y);cx.bezierCurveTo(x+len*.35,y+((rnd()%7)-3),x+len*.7,y-2,x+len,y+1);cx.stroke();}
+    for(let i=0;i<1900;i++){const y=rnd()%512,x=rnd()%1024,len=40+rnd()%280;cx.strokeStyle=i%4?'rgba(130,87,51,.024)':'rgba(14,9,6,.047)';cx.beginPath();cx.moveTo(x,y);cx.bezierCurveTo(x+len*.35,y+((rnd()%7)-3),x+len*.7,y-2,x+len,y+1);cx.stroke();}
     const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;return tex;
   }
   const deskMat=new THREE.MeshStandardMaterial({color:'#c6b6a2',map:grain(),roughness:.96});
@@ -75,7 +75,7 @@ function boot(){
   }
   function newPlate(mode){
     const g=new THREE.Group(),sh=cube(1,1,.04,mats.shadow,0,-.04,-.04),base=cube(1,1,.08,mode==='paper'?mats.edge:mode==='red'?mats.redEdge:mats.darkEdge),top=new THREE.Mesh(planeGeo,mats[mode]),fold=new THREE.Mesh(foldGeo,mats.fold);
-    top.position.z=.041;fold.position.z=.043;g.add(sh,base,top,fold);fold.visible=mode==='paper';scene.add(g);return {g,sh,base,top,fold,mode,born:performance.now()};
+    top.position.z=.049;fold.position.z=.051;g.add(sh,base,top,fold);fold.visible=mode==='paper';scene.add(g);return {g,sh,base,top,fold,mode,born:performance.now()};
   }
   // Camera-aligned paper faces and true side-thickness map precisely onto native DOM labels.
   // Rectangles are read only from visible elements; this module never accesses hidden truth/data.
@@ -94,7 +94,7 @@ function boot(){
     p.g.position.copy(project(r.left+r.width/2,r.top+r.height/2,.27));
     p.g.quaternion.copy(camera.quaternion);p.g.rotateZ(-a);
     p.base.scale.set(w,h,.09);p.top.scale.set(w,h,1);p.sh.scale.set(w+.03,h+.05,.035);p.sh.position.set(.03,-.065,-.065);
-    const f=Math.min(.11,w*.09,h*.16);p.fold.position.set(w/2,h/2,.044);p.fold.scale.set(f,f,1);p.fold.rotation.x=reduce.matches?0:Math.max(0,1-(performance.now()-p.born)/310)*.75;
+    const f=Math.min(.11,w*.09,h*.16);p.fold.position.set(w/2,h/2,.052);p.fold.scale.set(f,f,1);p.fold.rotation.x=reduce.matches?0:Math.max(0,1-(performance.now()-p.born)/310)*.75;
     return true;
   }
   function sync(){
