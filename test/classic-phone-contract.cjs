@@ -11,6 +11,16 @@ const SECRET="QA_PRIVATE_ANSWER_NOT_PUBLIC";
 const names=Array.from({length:10},(_,i)=>"QA игрок "+(i+1));
 
 async function setup(t){
+ if(process.env.RUBOX_CLASSIC_HANDLER_HTTP_TEST){
+   // Actual loopback HTTP request/response transport, no persistent session file.
+   const {createClassicRoomHandler}=require(process.env.RUBOX_CLASSIC_HANDLER_HTTP_TEST),http=require("node:http");
+   let server;const handler=createClassicRoomHandler({networkAddresses:()=>["192.168.10.5"],port:()=>server.address().port});
+   server=http.createServer(async(req,res)=>{if(!await handler(req,res,new URL(req.url,"http://127.0.0.1")))res.writeHead(404).end()});
+   await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve)});
+   t.after(()=>new Promise(r=>server.close(r)));const base="http://127.0.0.1:"+server.address().port;
+   async function req(method,url,token,body){const response=await fetch(base+url,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(6000)});return {ok:response.ok,status:response.status,body:await response.json()}}
+   return {get:(code,token)=>req("GET","/api/classic/state?room="+encodeURIComponent(code),token),action:(data,token)=>req("POST","/api/classic/action",token,data)};
+ }
  if(process.env.RUBOX_CLASSIC_HANDLER_TEST){
    // Same public handler contract without TCP/temp writes, useful in read-only QA.
    const {createClassicRoomHandler}=require(process.env.RUBOX_CLASSIC_HANDLER_TEST);

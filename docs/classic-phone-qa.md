@@ -34,3 +34,6 @@ A passing protocol suite only proves the bridge does not accept unauthorized act
 
 ## Recheck after bridge fixes
 Actual handler (direct mocked HTTP transport) now passes **6/6**, including underflow/punctuation rejection and LAN TV-token GET/publish denial. Board judgment contract revised by implementation to `revealed` + `canJudge:true`, validated author/host access and outsider privacy in that state.
+
+## Real HTTP transport without persistent filesystem
+`RUBOX_CLASSIC_HANDLER_HTTP_TEST=/absolute/path/src/classic-room.cjs node --test test/classic-phone-contract.cjs` wraps the actual handler in an ephemeral loopback HTTP server, uses real fetch/JSON/Authorization, and needs no disk writes. All 6/6 cases passed independently in this mode too. RemoteAddress denial remains tested via direct handler simulation. Full integrated server/browser still separate.
