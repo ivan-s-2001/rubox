@@ -18,9 +18,14 @@ errors=[]
 checks=[]
 def wait_images(p):
     for _ in range(50):
-        if p.evaluate("() => Array.from(document.querySelectorAll('.host-portrait img')).every(i=>i.complete&&i.naturalWidth===360&&i.naturalHeight===360)"): return
+        if p.evaluate("() => Array.from(document.querySelectorAll('.host-portrait img')).every(i=>i.complete&&i.naturalWidth===360&&i.naturalHeight===360)"):break
         p.wait_for_timeout(40)
-    raise AssertionError("host sprites did not decode")
+    else:raise AssertionError("host sprites did not decode")
+    plate=p.evaluate(r"""() => {const e=document.querySelector('.game-shell,.intro-shell');return e?getComputedStyle(e).getPropertyValue('--painted-stage').match(/url\(['"]?(.*?)['"]?\)/)?.[1]:null}""")
+    if p.locator(".game-shell,.intro-shell").count():assert plate,"illustrated stage missing"
+    if plate:
+        dims=p.evaluate("""async path=>{const i=new Image();i.src=path;await i.decode();return [i.naturalWidth,i.naturalHeight]}""",plate)
+        assert dims==[1600,900],(plate,dims)
 def click(p,act,first=False):
     l=p.locator(f'[data-action="{act}"]')
     (l.first if first else l).click()

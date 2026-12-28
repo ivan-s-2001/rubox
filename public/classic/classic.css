@@ -206,3 +206,40 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
  .theme-violet .rank-table{gap:5px}
  .theme-violet .rank-table>div{padding:7px 10px;font-size:clamp(.85rem,1.35vw,1.25rem)}
 }
+/* Painted, original stage plates. Scene props remain visible around the quiet
+   playfield; the header/footer scrim is separate from the illustrated floor. */
+.theme-blue{--painted-stage:url('/classic/stages/board.webp');--stage-tint:#071a34;--stage-fog:#071a3470}
+.theme-green{--painted-stage:url('/classic/stages/word.webp');--stage-tint:#142f26;--stage-fog:#11291e80}
+.theme-rose{--painted-stage:url('/classic/stages/popular.webp');--stage-tint:#341322;--stage-fog:#34132366}
+.theme-gold{--painted-stage:url('/classic/stages/closest.webp');--stage-tint:#30251a;--stage-fog:#2e241a78}
+.theme-violet{--painted-stage:url('/classic/stages/quiz.webp');--stage-tint:#211b37;--stage-fog:#211b375e}
+.game-shell:is(.theme-blue,.theme-green,.theme-rose,.theme-gold,.theme-violet),
+.intro-shell:is(.theme-blue,.theme-green,.theme-rose,.theme-gold,.theme-violet){
+ background-image:linear-gradient(to bottom,color-mix(in srgb,var(--stage-tint) 78%,transparent) 0%,transparent 14%,transparent 70%,color-mix(in srgb,var(--stage-tint) 86%,transparent) 100%),linear-gradient(var(--stage-fog),var(--stage-fog)),var(--painted-stage);
+ background-size:cover;background-position:center;background-repeat:no-repeat;background-color:var(--stage-tint)
+}
+.game-shell .game-header,.game-shell .host-toolbar{position:relative;text-shadow:0 1px 5px #000b}
+.game-shell .stage>section{position:relative;text-shadow:0 1px 3px #0007}
+.game-shell .stage .answer-card,.game-shell .stage .popular-row,.game-shell .stage .quiz-option,.game-shell .stage .word-tiles,.game-shell .stage .guesses-grid,.game-shell .stage .rank-table,.game-shell .stage .numeric-status,.game-shell .stage .letter-button{ text-shadow:none }
+.game-shell .screen-host{background:linear-gradient(180deg,color-mix(in srgb,var(--stage-tint) 36%,transparent),color-mix(in srgb,var(--stage-tint) 74%,transparent));border-color:color-mix(in srgb,var(--accent) 56%,transparent);box-shadow:none}
+.game-shell .screen-host .portrait-disc{background:radial-gradient(circle,color-mix(in srgb,var(--accent) 12%,transparent),transparent 66%)}
+.game-shell.theme-rose .screen-host{background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--stage-tint) 65%,transparent) 100%)}
+.game-shell.theme-violet .screen-host{background:linear-gradient(90deg,color-mix(in srgb,var(--stage-tint) 76%,transparent),color-mix(in srgb,var(--stage-tint) 95%,transparent))}
+.intro-shell .intro-set{background:linear-gradient(180deg,color-mix(in srgb,var(--stage-tint) 22%,transparent),color-mix(in srgb,var(--stage-tint) 65%,transparent));border-color:color-mix(in srgb,var(--accent) 38%,transparent);box-shadow:none}
+.intro-shell .intro-story{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--stage-tint) 45%,transparent));text-shadow:0 2px 6px #0008}
+.intro-shell .rule-art,.intro-shell .intro-host-name{text-shadow:none}.intro-shell .hero-portrait .portrait-disc{background:radial-gradient(circle,color-mix(in srgb,var(--accent) 13%,transparent),transparent 66%)}
+.intro-shell .intro-beam{opacity:.42}.intro-shell .intro-stage-geometry{opacity:.1}
+@media(max-width:999px){
+ .game-shell:is(.theme-blue,.theme-green,.theme-rose,.theme-gold,.theme-violet),
+ .intro-shell:is(.theme-blue,.theme-green,.theme-rose,.theme-gold,.theme-violet){
+  background-image:linear-gradient(to bottom,color-mix(in srgb,var(--stage-tint) 85%,transparent) 0%,transparent 18%,transparent 64%,color-mix(in srgb,var(--stage-tint) 95%,transparent) 100%),linear-gradient(color-mix(in srgb,var(--stage-tint) 62%,transparent),color-mix(in srgb,var(--stage-tint) 62%,transparent)),var(--painted-stage);
+ }
+ .game-shell .screen-host,.game-shell.theme-rose .screen-host{background:color-mix(in srgb,var(--stage-tint) 80%,transparent)}
+}
+/* On the intro the portrait belongs to the illustrated set, not to another
+   opaque card floating on top of it. Retain the individual name plaque. */
+.intro-shell:is(.theme-blue,.theme-green,.theme-rose,.theme-gold,.theme-violet) .intro-set{
+ background:radial-gradient(ellipse at 50% 49%,color-mix(in srgb,var(--accent) 10%,transparent),color-mix(in srgb,var(--stage-tint) 35%,transparent) 55%,transparent 78%);
+ border-color:transparent;border-radius:4px;box-shadow:none
+}
+.intro-shell:is(.theme-blue,.theme-green,.theme-rose,.theme-gold,.theme-violet) .intro-set::before{opacity:.2}
