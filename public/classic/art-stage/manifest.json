@@ -616,5 +616,6 @@
       }
     }
   },
-  "preview": "preview.svg"
+  "preview": "preview.svg",
+  "previewPng": "preview.png"
 }
