@@ -88,7 +88,7 @@ def intro_geometry(p,k,step):
     wait_images(p)
     checks.append((k+' intro '+str(step),p.viewport_size))
 def start(p,k,players=5):
-    p.goto(URL+'/classic.html');p.locator(f'[data-kind="{k}"][data-action="choose"]').click()
+    p.goto(URL+'/classic.html?practice=1');p.locator(f'[data-kind="{k}"][data-action="choose"]').click()
     while p.locator("[data-name]").count()>players:click(p,"remove-player",True)
     while p.locator("[data-name]").count()<players:click(p,"add-player")
     p.locator('[data-action="start"]').click()
@@ -206,6 +206,7 @@ with sync_playwright() as pw:
         page.goto(URL)
         page.locator('.classic-entry').wait_for()
         page.locator('.classic-entry').click()
+        page.goto(URL+'/classic.html?practice=1')
         page.locator('.game-cards').wait_for()
         assert page.locator('.game-card').count()==5
         assert page.locator('.qrcode').count()==0
@@ -213,9 +214,9 @@ with sync_playwright() as pw:
         shot(page,f"home-{w}x{h}")
         if w==1920 and h==1080:
             page.locator('[data-action="choose"][data-kind="popular"]').click()
-            assert page.locator('[data-name]').count()==2
-            assert page.locator('[data-name]').nth(0).input_value()=="Команда 1"
-            assert page.locator('[data-name]').nth(1).input_value()=="Команда 2"
+            assert page.locator('[data-name]').count()==5
+            assert page.locator('[data-name]').nth(0).input_value()=="Игрок 1"
+            assert page.locator('[data-name]').nth(1).input_value()=="Игрок 2"
             click(page,'home')
         for k in KINDS:
             start(page,k,4 if w==800 else 5)
@@ -226,7 +227,7 @@ with sync_playwright() as pw:
             play_one(page,k,w==1920 and h==1080,players=4 if w==800 else 5,tag=f"{w}x{h}-")
         # structured editor, save, reload, validate import/export
         if w==1280:
-            page.goto(URL+'/classic.html');click(page,'editor')
+            page.goto(URL+'/classic.html?practice=1');click(page,'editor')
             page.locator('[data-path="title"]').fill("Мой новый набор")
             page.locator('[data-path="categories.0.questions.0.question"]').fill("Тестовый вопрос")
             shot(page,"editor-1280x720")
@@ -249,7 +250,8 @@ with sync_playwright() as pw:
             assert "стандартный" in page.locator("[data-pack-choice] option:checked").inner_text()
         ctx.close()
     teams=browser.new_context(viewport={"width":1920,"height":1080})
-    p=teams.new_page();p.goto(URL+'/classic.html');p.locator('[data-action="choose"][data-kind="popular"]').click()
+    p=teams.new_page();p.goto(URL+'/classic.html?practice=1');p.locator('[data-action="choose"][data-kind="popular"]').click()
+    while p.locator('[data-name]').count()>2:p.locator('[data-action=remove-player]').last.click()
     assert p.locator('[data-name]').count()==2
     click(p,'start');click(p,'intro-skip');assert p.locator('.scores.n-2').count()==1
     geometry(p,'popular two teams');shot(p,'popular-teams-1920x1080')
@@ -268,7 +270,7 @@ with sync_playwright() as pw:
     for w,h in SIZES:
         for k,pack in stress_packs.items():
             c=browser.new_context(viewport={"width":w,"height":h});p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)))
-            p.goto(URL+'/classic.html')
+            p.goto(URL+'/classic.html?practice=1')
             p.evaluate('([k,pack,names])=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{[k]:"stress"},libraries:{[k]:[{id:"stress",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(names));localStorage.setItem("rubox-classic-team-names-v1",JSON.stringify(names))}',[k,pack,long_names]);p.reload()
             p.locator(f'[data-action="choose"][data-kind="{k}"]').click();click(p,'start');click(p,'intro-skip');assert p.locator('.score-card').count()==10;geometry(p,k+' max initial')
             if k=="board":p.locator('.board-cell').first.click();geometry(p,k+' max question')
@@ -285,7 +287,7 @@ with sync_playwright() as pw:
             shot(p,f"stress-{k}-{w}x{h}");c.close()
     # Numeric precision and readable extreme clusters on the smallest tested TV.
     c=browser.new_context(viewport={"width":800,"height":600});p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)))
-    p.goto(URL+'/classic.html')
+    p.goto(URL+'/classic.html?practice=1')
     numeric_extreme={"title":"Точная шкала","items":[{"question":"Назовите большое отрицательное число","answer":-1e12,"unit":""},{"question":"Назовите очень маленькое число","answer":1e-100,"unit":""}]}
     p.evaluate('pack=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{closest:"extreme"},libraries:{closest:[{id:"extreme",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(["A","B"]))}',numeric_extreme);p.reload()
     p.locator('[data-action="choose"][data-kind="closest"]').click();click(p,'start');click(p,'intro-skip')

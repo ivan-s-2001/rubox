@@ -32,13 +32,13 @@ with tempfile.TemporaryDirectory() as d:
     try:
         base=f'http://127.0.0.1:{port}'
         for _ in range(50):
-            try:urllib.request.urlopen(base+'/classic.html',timeout=1).close();break
+            try:urllib.request.urlopen(base+'/classic.html?practice=1',timeout=1).close();break
             except OSError:time.sleep(.1)
         with sync_playwright() as pw:
             b=pw.chromium.launch(headless=True,executable_path=os.environ.get("CHROME_EXECUTABLE") or None)
             ctx=b.new_context(viewport={'width':1280,'height':720});ctx.add_init_script(script=f"({INIT})()")
             p=ctx.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
-            p.goto(base+'/classic.html')
+            p.goto(base+'/classic.html?practice=1')
             p.locator('[data-action="choose"][data-kind="board"]').click();click(p,'start')
             assert p.locator('.intro-shell').count()==1
             assert p.locator('.sound-toggle').get_attribute('aria-pressed')=='true'
