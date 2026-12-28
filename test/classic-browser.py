@@ -56,7 +56,7 @@ def geometry(p,phase):
       const caption=host.querySelector('.host-caption'),cr=caption.getBoundingClientRect();
       if(cr.top<hr.top-1||cr.bottom>hr.bottom+1||cr.left<hr.left-1||cr.right>hr.right+1||caption.scrollHeight>caption.clientHeight+3||caption.scrollWidth>caption.clientWidth+3)bad.push('host caption overflow');
       const portrait=host.querySelector('.host-portrait'),pr=portrait.getBoundingClientRect();if(pr.top<hr.top-1||pr.bottom>hr.bottom+1||pr.left<hr.left-1||pr.right>hr.right+1)bad.push('host portrait overflow');
-      for(const el of st.querySelectorAll('.question-text,.answer-card,.question-board,.word-tiles,.alphabet,.popular-board,.popular-bank,.number-result,.numeric-status,.guesses-grid,.quiz-options,.rank-table,.winner-title')){
+      for(const el of st.querySelectorAll('.question-text,.answer-card,.question-board,.word-tiles,.alphabet,.popular-board,.popular-bank,.number-result,.numeric-axis,.numeric-status,.guesses-grid,.quiz-options,.rank-table,.winner-title')){
          const r=el.getBoundingClientRect();
          if(r.top<sr.top-1||r.bottom>sr.bottom+1||r.left<sr.left-1||r.right>sr.right+1)bad.push(el.className+' outside stage '+[r.top,r.bottom,sr.top,sr.bottom].map(Math.round));
          if(el.scrollWidth>el.clientWidth+3)bad.push(el.className+' horizontal overflow');
@@ -171,13 +171,15 @@ def play_one(p,k,full=False,players=5,tag=''):
         click(p,'reveal');assert score(p,0)=="100";geometry(p,k+' reveal')
         if full:shot(p,tag+'closest-reveal')
         assert p.locator('.guesses-grid .near').count()==1
+        assert p.locator('.axis-marker').count()==players
+        assert p.locator('.axis-marker.near').count()==1
         assert p.locator('.score-card.active').count()==1 and p.locator('.score-card.active .score-name').inner_text()==p.locator('.guesses-grid .near b').inner_text()
         assert p.locator('.score-card.active').get_attribute('aria-disabled')=='true';click(p,'next')
     else:
         click(p,'reveal');geometry(p,k+' reveal')
         if full:shot(p,tag+'quiz-reveal')
         click(p,'award')
-        p.locator('.score-card').nth(1).click();click(p,'award');assert score(p,0)==score(p,1)=="100"
+        p.locator('.score-card').nth(1).click();assert p.locator('.cue-focus').count()==1 and p.locator('.score-card.impact').count()==0;click(p,'award');assert score(p,0)==score(p,1)=="100"
         click(p,'next');geometry(p,k+' next')
     if p.locator('.game-header [data-action="finish"]').count():
         p.locator('.game-header [data-action="finish"]').click()
@@ -262,7 +264,11 @@ with sync_playwright() as pw:
             if k=="board":p.locator('.board-cell').first.click();geometry(p,k+' max question')
             if k=="closest":
                 for i in range(10):p.locator('#number').fill('12345');p.locator('#numeric-form button').click()
-            click(p,'reveal');geometry(p,k+' max reveal');shot(p,f"stress-{k}-reveal-{w}x{h}")
+            click(p,'reveal');geometry(p,k+' max reveal');
+            if k=='closest':
+                assert p.locator('.axis-marker.near').count()==10
+                assert len(set(p.locator('.axis-marker').evaluate_all('(xs)=>xs.map(x=>x.dataset.lane)')))==10
+            shot(p,f"stress-{k}-reveal-{w}x{h}")
             p.locator('.game-header [data-action="finish"]').click();p.locator('[data-confirm="yes"]').click();geometry(p,k+' max final')
             assert p.locator('.rank-table>div').count()==10
             assert p.locator('.rank-table>div.leader').count()==10;assert "10 лидеров" in p.locator('.winner-title').inner_text()

@@ -656,3 +656,39 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
 .broadcast.theme-violet .quiz-option .option-mark{transform:rotate(-5deg)}
 @media(max-width:999px){.broadcast .game-meta .theme-icon{display:none}.game-icon.start-icon,.game-icon.end-icon{margin-inline:0 .28em}}
 @media(prefers-reduced-motion:reduce){.broadcast.theme-violet .quiz-option .option-mark{transform:none}}
+
+/* Measuring room: the reveal transforms the guess collection into a true linear plot. */
+.broadcast.theme-gold .phase-revealed .closest-stage{gap:clamp(5px,1.3vh,14px)}
+.broadcast.theme-gold .phase-revealed .number-result{width:auto;max-width:100%;padding:clamp(6px,1.5vh,16px) clamp(20px,4vw,70px)}
+.broadcast.theme-gold .phase-revealed .number-result strong{font-size:clamp(2rem,4.9vw,5.6rem)}
+.broadcast.theme-gold .numeric-axis{width:min(100%,1220px);min-height:0;display:grid;justify-items:center;gap:3px;padding:5px 12px;background:#172d32;border:1px solid #6f9c97;border-bottom:3px solid #38585b;border-radius:4px;box-shadow:inset 0 2px 6px #0005}
+.numeric-axis svg{display:block;width:100%;height:auto;max-height:clamp(90px,24vh,250px);overflow:visible}
+.numeric-axis .axis-base{fill:none;stroke:#b4d2cc;stroke-width:3}
+.numeric-axis .axis-tick{fill:none;stroke:#8da9a7;stroke-width:2}
+.numeric-axis .axis-bound{fill:#e2eee7;font:700 19px ui-monospace,monospace}
+.numeric-axis .axis-target{fill:none;stroke:#ffce6c;stroke-width:3;stroke-dasharray:6 4}
+.numeric-axis .axis-diamond{fill:#ffce6c;stroke:#142e36;stroke-width:2}
+.numeric-axis .axis-stem{fill:none;stroke:#8ea8aa;stroke-width:1.6;opacity:.7}
+.numeric-axis .axis-distance{stroke:#90b3b0;stroke-width:2;fill:none;opacity:.4}
+.numeric-axis .axis-marker.near .axis-distance{stroke:#ffce6c;stroke-width:4;opacity:1}
+.numeric-axis .axis-marker circle{fill:#c5e0dc;stroke:#172d32;stroke-width:2}
+.numeric-axis .axis-marker.near circle{fill:#ffce6c;stroke:#ffedab}
+.numeric-axis .axis-marker text{fill:#172d32;font:800 13px ui-monospace,monospace}
+.axis-key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;color:#d9ebe4;font-size:clamp(.65rem,1vw,1.1rem)}
+.axis-key span:first-child{color:#ffce6c}
+.guess-index{font-style:normal;color:inherit;font-weight:900;padding:.08em .3em;border:1px solid currentColor;border-radius:50%;font-size:.77em}
+.broadcast.theme-gold.scene-changed .axis-distance{stroke-dasharray:1;animation:draw-distance .45s .14s both}
+.broadcast.theme-gold.scene-changed .axis-marker circle,.broadcast.theme-gold.scene-changed .axis-marker text{animation:mark-in .3s steps(3,jump-none) both}
+@keyframes draw-distance{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mark-in{from{opacity:0}to{opacity:1}}
+@media(max-height:700px){.broadcast.theme-gold .phase-revealed .number-result{padding:5px 12px}.broadcast.theme-gold .phase-revealed .number-result strong{font-size:clamp(1.7rem,3.8vw,3.4rem)}.numeric-axis svg{max-height:clamp(80px,19vh,138px)}.broadcast.theme-gold .numeric-axis{padding:3px 6px}.axis-key{font-size:.65rem;gap:3px 12px}.broadcast.theme-gold .phase-revealed .closest-stage{gap:5px}}
+@media(prefers-reduced-motion:reduce){.broadcast.theme-gold .axis-distance,.broadcast.theme-gold .axis-marker circle,.broadcast.theme-gold .axis-marker text{animation:none!important}}
+.guesses-grid b[data-guess-index]::before{content:attr(data-guess-index);display:inline-block;font-size:.72em;line-height:1;padding:.12em .25em;margin-right:.25em;border-radius:50%;border:1px solid currentColor}
+.numeric-axis .axis-guide.near .axis-distance{stroke:#ffce6c;stroke-width:4;opacity:1}
+.broadcast.theme-gold.scene-changed .axis-guide .axis-distance{animation-delay:.28s}
+.broadcast.theme-gold.scene-changed .axis-marker circle,.broadcast.theme-gold.scene-changed .axis-marker text{animation-delay:.28s}
+.broadcast.theme-gold.scene-changed .axis-marker.near circle{animation:mark-in .3s .28s steps(3,jump-none) both,nearest-pip .15s .64s steps(2,jump-none) both}
+.broadcast.theme-gold.scene-changed .guesses-grid>div.near{animation:nearest-card .2s .64s steps(2,jump-none) both}
+@keyframes nearest-pip{from{fill:#c5e0dc;stroke:#172d32}to{fill:#ffce6c;stroke:#ffedab}}
+@keyframes nearest-card{from{background:#244751;color:var(--ink)}to{background:#ffce6c;color:var(--dark)}}
+@media(prefers-reduced-motion:reduce){.broadcast.theme-gold.scene-changed .axis-marker.near circle,.broadcast.theme-gold.scene-changed .guesses-grid>div.near{animation:none!important}}
