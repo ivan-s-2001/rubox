@@ -11,6 +11,18 @@ const SECRET="QA_PRIVATE_ANSWER_NOT_PUBLIC";
 const names=Array.from({length:10},(_,i)=>"QA игрок "+(i+1));
 
 async function setup(t){
+ if(process.env.RUBOX_CLASSIC_SERVER_HTTP_TEST){
+   // Actual integrated server routing. Listen without legacy-mode disk save;
+   // classic sessions live in memory. Suitable for strict read-only QA.
+   const {createServer}=require(process.env.RUBOX_CLASSIC_SERVER_HTTP_TEST);
+   const app=createServer({file:"/nonexistent-rubox-qa/unused-legacy-session.json",port:0,networkAddresses:()=>["192.168.10.5"]});
+   await new Promise((resolve,reject)=>{app.server.once("error",reject);app.server.listen(0,"127.0.0.1",resolve)});
+   t.after(()=>new Promise(r=>app.server.close(r)));const base="http://127.0.0.1:"+app.server.address().port;
+   const staticResp=await fetch(base+"/classic-play.html");assert.equal(staticResp.status,200);assert(staticResp.headers.get("content-security-policy")?.includes("script-src"));assert((await staticResp.text()).includes("/classic/classic-phone.js"));
+   const js=await fetch(base+"/classic/classic-phone.js");assert.equal(js.status,200);assert(js.headers.get("content-type").includes("javascript"));await js.text();
+   async function req(method,url,token,body){const response=await fetch(base+url,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(6000)});return {ok:response.ok,status:response.status,body:await response.json()}}
+   return {get:(code,token)=>req("GET","/api/classic/state?room="+encodeURIComponent(code),token),action:(data,token)=>req("POST","/api/classic/action",token,data)};
+ }
  if(process.env.RUBOX_CLASSIC_HANDLER_HTTP_TEST){
    // Actual loopback HTTP request/response transport, no persistent session file.
    const {createClassicRoomHandler}=require(process.env.RUBOX_CLASSIC_HANDLER_HTTP_TEST),http=require("node:http");
@@ -38,6 +50,8 @@ async function setup(t){
  await app.start();
  t.after(async()=>{await new Promise(r=>app.server.close(r));fs.rmSync(dir,{recursive:true,force:true})});
  const base="http://127.0.0.1:"+app.server.address().port;
+ const staticResp=await fetch(base+"/classic-play.html");assert.equal(staticResp.status,200);assert(staticResp.headers.get("content-security-policy")?.includes("script-src"));assert((await staticResp.text()).includes("/classic/classic-phone.js"));
+ const js=await fetch(base+"/classic/classic-phone.js");assert.equal(js.status,200);assert(js.headers.get("content-type").includes("javascript"));await js.text();
  async function req(method,url,token,body){
    const response=await fetch(base+url,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(6000)});
    return {ok:response.ok,status:response.status,body:await response.json()};

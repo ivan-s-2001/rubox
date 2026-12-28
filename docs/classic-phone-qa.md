@@ -37,3 +37,6 @@ Actual handler (direct mocked HTTP transport) now passes **6/6**, including unde
 
 ## Real HTTP transport without persistent filesystem
 `RUBOX_CLASSIC_HANDLER_HTTP_TEST=/absolute/path/src/classic-room.cjs node --test test/classic-phone-contract.cjs` wraps the actual handler in an ephemeral loopback HTTP server, uses real fetch/JSON/Authorization, and needs no disk writes. All 6/6 cases passed independently in this mode too. RemoteAddress denial remains tested via direct handler simulation. Full integrated server/browser still separate.
+
+## Real integrated server routing (read-only)
+`RUBOX_CLASSIC_SERVER_HTTP_TEST=/absolute/path/src/server.cjs node --test test/classic-phone-contract.cjs` uses actual integrated server/engine and calls `app.server.listen` directly to avoid only the old-game disk snapshot performed by `.start()`. Classic room flows do not touch filesystem. Independently **6/6 PASS** over real HTTP, including /classic-play.html 200 with CSP script-src and /classic/classic-phone.js 200 with JS MIME for every test server. This verifies integrated HTTP routing but not execution of client JS in browser. Default test mode still calls .start() and also validates both static assets.
