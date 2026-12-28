@@ -1,0 +1,5 @@
+server.cjs
+web/
+defaults.json
+node_modules/
+out/

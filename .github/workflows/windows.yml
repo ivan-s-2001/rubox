@@ -1,0 +1,55 @@
+name: Windows packaged LAN gate
+on:
+  push:
+    branches: [fresh-windows-packaging, fresh-na-glaz]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-and-lan:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: node desktop/prepare.mjs
+      - shell: pwsh
+        run: |
+          if (Test-Path desktop/package-lock.json) { npm ci --prefix desktop --no-audit --no-fund }
+          else { npm install --prefix desktop --no-audit --no-fund }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: npm run --prefix desktop dist:win
+      - name: Install candidate per user
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem desktop/out/RuBox-*-Setup.exe | Select-Object -First 1
+          if (!$setup) { throw 'Installer is missing' }
+          $process = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Installer exit $($process.ExitCode)" }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter RuBox.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'Installed executable is missing' }
+          "RUBOX_SMOKE_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - run: python -m pip install playwright==1.56.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install chromium
+      - name: Real non-loopback packaged LAN test
+        shell: pwsh
+        run: python desktop/smoke_windows.py --exe "$env:RUBOX_SMOKE_EXE" --out desktop-smoke
+      - name: Candidate and packaging lock
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RuBox-Windows-candidate
+          if-no-files-found: warn
+          path: |
+            desktop/out/RuBox-*-Setup.exe
+            desktop/package-lock.json
+            desktop-smoke/
