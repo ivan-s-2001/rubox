@@ -2,13 +2,13 @@ name: RuBox — тесты и Windows
 on:
   workflow_dispatch:
   push:
-    branches: [main, studio-v001, studio-v002, word-remix-quality]
+    branches: [main, studio-v001, studio-v002, word-remix-quality, classic-quality]
 permissions:
   contents: read
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +23,9 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python test/browser.py
       - run: python test/layout.py
+      - run: python test/classic-browser.py
+      - run: node test/classic-voice-assets.cjs
+      - run: python test/classic-voice-browser.py
       - run: python test/voice-browser.py
       - run: npm install --no-save --package-lock=false playwright
       - run: |
@@ -72,7 +75,7 @@ jobs:
               Start-Sleep -Seconds 2
             }
             if (-not $state -or $state.phase -ne "lobby" -or $state.games.id -notcontains "word-remix") { throw "Не запустилось лобби с четырьмя играми" }
-            foreach ($path in @("/", "/play", "/api/network", "/games/word-remix/show.js", "/assets/voice/manifest.json", "/assets/voice/bayun-intro.ogg")) {
+            foreach ($path in @("/", "/play", "/api/network", "/games/word-remix/show.js", "/classic.html", "/classic/app.js", "/classic/engine.js", "/classic/direction.js", "/classic/narration-cues.js", "/classic/narrator.js", "/classic/hosts/board-idle.webp", "/classic/hosts/quiz-happy.webp", "/classic/data.js", "/classic/classic.css", "/assets/voice/manifest.json", "/assets/voice/bayun-intro.ogg")) {
               $response = Invoke-WebRequest -UseBasicParsing -Uri ("http://127.0.0.1:8765" + $path) -TimeoutSec 10
               if ($response.StatusCode -ne 200) { throw "Недоступен путь $path" }
             }

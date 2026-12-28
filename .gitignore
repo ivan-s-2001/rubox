@@ -15,3 +15,4 @@ evidence-*/
 *.log
 balance-*.jsonl
 exports/
+classic-qa/
