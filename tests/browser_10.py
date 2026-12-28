@@ -1,4 +1,4 @@
-"""Ten independent phone profiles, actual 2-round party until first vote, shared TV paging."""
+"""Ten independent phone profiles, full six-round game, shared TV paging and secret votes."""
 import os,subprocess,tempfile,time,urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -47,7 +47,35 @@ try:
   for phone in ps[1:]:
    if host.locator('.bunker-tv').get_attribute('data-phase')!='vote':break
    phone.locator('[data-bp=vote]:enabled').first.click();phone.locator('[data-bp=vote-confirm]').click();host.wait_for_timeout(100)
-  host.locator('.bunker-tv[data-phase=elimination]').wait_for();assert not errors,errors
-  host.once('dialog',lambda d:d.accept());host.locator('#close').click();ps[0].locator('#join').wait_for();print('PASS 10 independent real phone contexts, 20 classic revealed cards, active paging and 10-player vote, close, no errors',flush=True);browser.close()
+  host.locator('.bunker-tv[data-phase=elimination]').wait_for();votes=10;steps=0
+  def phase():return host.locator('.bunker-tv').get_attribute('data-phase')
+  while phase()!='final' and steps<120:
+   steps+=1;stage=phase();host.wait_for_timeout(100)
+   if stage in ('discussion','elimination'):
+    assert host.locator('.bkr-clock').count()==0;host.locator('.bkr-next').click();host.wait_for_timeout(150)
+   elif stage=='reveal':
+    candidate=None
+    for _ in range(15):
+     candidate=next((phone for phone in ps if phone.locator('[data-bp=reveal-select]:enabled').count()),None)
+     if candidate:break
+     host.wait_for_timeout(100)
+    assert candidate is not None,stage
+    candidate.locator('[data-bp=reveal-select]:enabled').first.click();candidate.locator('[data-bp=reveal-confirm]').click();candidate.locator('[data-bp=done]').wait_for();reveals+=1
+    assert host.locator('.bkr-clock').count()==0;candidate.locator('[data-bp=done]').click()
+   elif stage in ('vote','runoff'):
+    for phone in ps:
+     if phase()!=stage:break
+     if phone.locator('[data-bp=vote]:enabled').count():phone.locator('[data-bp=vote]:enabled').first.click();phone.locator('[data-bp=vote-confirm]').click();votes+=1;host.wait_for_timeout(120)
+    if phase()==stage:host.wait_for_timeout(300)
+   elif stage=='threat':
+    for phone in ps:
+     if phase()!='threat':break
+     t=phone.locator('#bp-advice')
+     if t.count() and t.is_enabled():t.fill('Организовать воду и запасы.');phone.locator('[data-bp=advice-confirm]').click();host.wait_for_timeout(100)
+    if phase()=='threat':host.locator('.bkr-next').click()
+   else:raise AssertionError(stage)
+  assert phase()=='final',(reveals,votes,phase());assert reveals==50 and votes==40,(reveals,votes);assert host.locator('.bkr-survivor-overview .bkr-survivor-name[data-player-id]').count()==5;assert host.locator('.bkr-clock').count()==0
+  host.screenshot(path=str(shots/'bunker10-final.png'));assert not errors,errors
+  host.once('dialog',lambda d:d.accept());host.locator('#close').click();ps[0].locator('#join').wait_for();print('PASS 10 independent real phone contexts, 50 classic revealed cards, 40 votes, final 5 survivors visible, paging/compare/close, no errors',flush=True);browser.close()
 finally:
  server.terminate();server.wait(5)

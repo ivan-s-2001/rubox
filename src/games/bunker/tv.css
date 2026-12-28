@@ -38,3 +38,13 @@
 /* History uses strict two-line ellipses; the full active fact is always in the separate strip. Candidate names may wrap to two lines, never a microscopic row. */
 .bkr-row-value,.bkr-row-value.bkr-value-clamped{-webkit-line-clamp:2}.bkr-candidate-name{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.04}.bkr-vote-candidate{align-items:center;min-height:30px}@media(max-width:1000px){.bkr-vote-candidate{min-height:25px}.bkr-candidate-name{font-size:12px;line-height:1.02}}
 
+/* Every survivor is directly named in large-room finale, independently of the current review page. */
+.bkr-survivor-overview .bkr-survivor-name{background:#e8c797 url('/bunker-art/paper-row.webp') center/100% 100% no-repeat;color:#322319}.bkr-survivor-overview .bkr-candidate-seat{color:#8e5035}
+
+/* Owner direction: countdown only during vote/runoff. All other phases use round and turn/state, no empty timer placeholder. */
+.bkr-compact-center.bkr-no-clock{grid-template-rows:minmax(0,1fr) auto;align-content:center;gap:4px;padding-block:4px}
+.bkr-no-clock .bkr-phase-stack{align-self:end}.bkr-no-clock .bkr-compact-round{display:block;font:800 clamp(24px,3.2vw,52px)/.98 Podkova,serif;color:#f5dcad;letter-spacing:.015em;text-shadow:0 2px 4px #17120e}
+.bkr-no-clock .bkr-compact-status{align-self:start;padding:4px 0}.bkr-no-clock .bkr-compact-detail{font-size:clamp(13px,1.35vw,22px)}
+.bkr-intro-head{justify-content:space-between}
+@media(max-width:1000px){.bkr-no-clock .bkr-compact-round{font-size:clamp(19px,2.7vw,28px)}.bkr-no-clock .bkr-compact-detail{font-size:11px}.bkr-no-clock .bkr-compact-status{padding:3px 0}}
+
