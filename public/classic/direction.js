@@ -35,6 +35,8 @@ export function baseCue(s){
  const h=hosts[s.kind];
  if(s.phase==="final")return cue("final",h.finish,"cheer","ИТОГ ИГРЫ");
  if(s.phase==="revealed")return cue("reveal",h.reveal,"think","ОТВЕТ");
+ if(s.kind==="board"&&s.phase==="prompt"&&s.current){const [ci,qi]=s.current,q=s.pack.categories[ci].questions[qi];return cue("question",s.pack.categories[ci].name+" за "+q.points+". Слушаем!","talk","ВОПРОС")}
+ if(s.kind!=="board"&&s.phase==="prompt"&&s.index>0)return cue("next",h.next,"talk","СЛЕДУЮЩИЙ ВОПРОС");
  return cue(s.phase==="board"?"board":"prompt",h.open,"talk",s.phase==="board"?"ТАБЛО":"ВОПРОС");
 }
 function cue(key,line,mood="talk",label="В ЭФИРЕ",actor=null){return {key,line,mood,label,actor}}

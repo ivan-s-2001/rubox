@@ -33,14 +33,14 @@ export class ClassicNarrator{
  clear(){this.stop();if(this.enabled)this.notify("ready")}
  async play(items){this.stop();if(!this.enabled||!items?.length){if(this.enabled)this.notify("ready");return}const gen=this.generation;
  this.notify("loading");await this.ready;if(gen!==this.generation||!this.enabled)return;
- let spoken=false;for(const item of items){if(gen!==this.generation||!this.enabled)return;
+ let spoken=false,missing=false;for(const item of items){if(gen!==this.generation||!this.enabled)return;
  const recording=this.bank.get(item.host+"\u0000"+item.text);
  let played=false;if(recording){this.notify("recorded");played=await this.playAudio(recording,gen)}
  if(gen!==this.generation||!this.enabled)return;
  if(!played){const voice=russianVoice(this.synth?.getVoices?.(),item.host);if(voice&&this.Utterance){this.notify("system");played=await this.playSpeech(item,voice,gen)}}
- spoken=spoken||played;
+ spoken=spoken||played;missing=missing||!played;
  }
- if(gen===this.generation&&this.enabled)this.notify(spoken?"ready":"silent")
+ if(gen===this.generation&&this.enabled)this.notify(spoken?(missing?"partial":"ready"):"silent")
  }
  playAudio(clip,gen){return new Promise(resolve=>{
   if(gen!==this.generation)return resolve(false);let a;try{a=this.audioFactory()}catch{return resolve(false)}this.audio=a;

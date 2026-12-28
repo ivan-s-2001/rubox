@@ -55,7 +55,7 @@ def geometry(p,phase):
     wait_images(p)
     checks.append((phase,p.viewport_size))
 def score(p,i):return p.locator('.score-card strong').nth(i).inner_text().replace('\u00a0','').replace('\u202f','').replace(' ','')
-def shot(p,name):p.wait_for_timeout(300);p.screenshot(path=str(OUT/(name+'.png')))
+def shot(p,name):p.wait_for_timeout(700);p.screenshot(path=str(OUT/(name+'.png')))
 def intro_geometry(p,k,step):
     issues=p.evaluate("""() => {
       const bad=[];const a=document.querySelector('.intro-stage'),r=a.getBoundingClientRect(),hr=document.querySelector('.intro-set').getBoundingClientRect(),sr=document.querySelector('.intro-story').getBoundingClientRect();
