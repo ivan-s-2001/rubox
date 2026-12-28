@@ -1,4 +1,4 @@
-import os,time,subprocess,re,sys,urllib.request,json
+import os,time,subprocess,re,sys,urllib.request,json,base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[3]
@@ -43,7 +43,8 @@ def shot(p,n):
   if n=='06-reveal':
    b=p.locator('.reveal-card:visible').first.bounding_box();assert b and b['x']>=g[2] and b['x']+b['width']<=g[2]+g[4] and b['y']>=g[3] and b['y']+b['height']<=g[3]+g[5],b
  
- if 'phone' not in n: p.screenshot(path=str(PROOF/(n+'.png')),timeout=60000)
+ if 'phone' not in n and n!='03-tv-show':
+  sess=p.context.new_cdp_session(p); data=sess.send('Page.captureScreenshot', {'format':'png','fromSurface':True,'captureBeyondViewport':False})['data']; (PROOF/(n+'.png')).write_bytes(base64.b64decode(data)); sess.detach()
 def word(p):return p.evaluate("document.querySelector('.cardbox .word')?.textContent?.trim() || null")
 try:
  boot([sys.executable,hub_script,'--host','127.0.0.1','--port','8963','--state',str(PROOF/'hub.json'),'--no-build'],hub+'/health')
@@ -51,7 +52,7 @@ try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
   errors=[]
-  tv=b.new_page(viewport={'width':W,'height':H})
+  tv=b.new_page(viewport={'width':W,'height':H}, reduced_motion='reduce')
   tv.on('pageerror',lambda e: errors.append(str(e)))
   tv.goto(url)
   check(wait(lambda:tv.evaluate('WhoApp.hub().usable')),'TV connects to real Party Hub via LAN query')

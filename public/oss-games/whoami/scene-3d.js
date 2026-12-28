@@ -11,8 +11,15 @@ if(root&&!params.has('flat')&&params.get('render')!=='2d'){
  const meshGroup=new THREE.Group(),setGroup=new THREE.Group(),castGroup=new THREE.Group();stage.scene.add(meshGroup,setGroup,castGroup);
  const mat=(color,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
  const navy=mat(0x1e2b50),backBlue=mat(0x263e6a),wall=mat(0x344c76),edge=mat(0xa5662d,.46,.12),paper=mat(0xffedc4),amber=mat(0xffbf57),crease=mat(0xc39553),dark=mat(0x182444),coral=mat(0xd16769),deck=mat(0x334a6a);
+ // Procedural wood-print and fine paper fibers, deliberately subtle and local.
+ function materialGrain(m,kind){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#eee6d4';x.fillRect(0,0,128,128);let seed=314159;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+   if(kind==='wood'){for(let y=2;y<128;y+=3+(rand()*4|0)){x.strokeStyle='rgba(117,84,48,'+(.055+rand()*.10)+')';x.lineWidth=.6+rand();x.beginPath();x.moveTo(0,y);for(let xx=8;xx<=128;xx+=8)x.lineTo(xx,y+Math.sin(xx*.11+y)*1.1);x.stroke()}}
+   else{for(let i=0;i<540;i++){x.fillStyle='rgba(125,111,85,'+(.025+rand()*.04)+')';x.fillRect(rand()*128,rand()*128,1+rand()*2,.7);}}
+   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;m.map=t;m.needsUpdate=true;
+ }
+ materialGrain(edge,'wood');materialGrain(paper,'paper');materialGrain(amber,'paper');
  let stageKey='',phase='none',changes=0,active=false,frameStop=null,scheduled=0,settleTimer=0,animated=[],disposed=false;
- const cast=new Map();
+ const cast=new Map(),identity=new Map();
  function add(g,geo,m,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o;}
  const box=(g,w,h,d,m,x,y,z)=>add(g,new THREE.BoxGeometry(w,h,d),m,x,y,z);
  const cyl=(g,r1,r2,h,m,x,y,z,n=32)=>add(g,new THREE.CylinderGeometry(r1,r2,h,n),m,x,y,z);
@@ -49,11 +56,11 @@ if(root&&!params.has('flat')&&params.get('render')!=='2d'){
  function roster(screen){return [...screen.querySelectorAll('.player-rail .pt')].map((n,i)=>({id:n.getAttribute('data-id')||'seat-'+i,seat:i,name:n.querySelector('.pt-name')?.textContent?.trim()||'',color:n.style.getPropertyValue('--c').trim(),status:n.classList.contains('is-turn')||n.classList.contains('is-ask')?'active':n.classList.contains('is-done')?'celebrate':n.classList.contains('is-gave')?'wrong':'think'}))}
  function read(){const screen=root.querySelector('.tv-screen:not([hidden])');if(!screen)return null;
   let shot=screen.querySelector('.stage-shot'),home=screen.querySelector('.home-left'),deal=screen.querySelector('.deal'),result=screen.querySelector('.result'),quick=screen.querySelector('.stage--quick,.qturn'),review=screen.querySelector('.review-head'),lobby=screen.querySelector('.qr-card');
-  if(shot){let state=['turn','free','verify','reveal','miss'].find(p=>shot.classList.contains('stage-'+p))||'turn';const players=roster(screen),name=shot.querySelector('.stage-name')?.textContent||'',focus=['reveal','miss'].includes(state)?players.find(p=>name.startsWith(p.name)):players.find(p=>p.status==='active')||players.find(p=>name.startsWith(p.name));return{phase:state,players,focus:focus?.id,signature:name+'|'+shot.querySelector('.stage-kicker')?.textContent,shot,screen};}
+  if(shot){let state=['turn','free','verify','reveal','miss'].find(p=>shot.classList.contains('stage-'+p))||'turn';const players=roster(screen);players.forEach(p=>identity.set(p.name,{id:p.id,seat:p.seat}));const name=shot.querySelector('.stage-name')?.textContent||'',focus=['reveal','miss'].includes(state)?players.find(p=>name.startsWith(p.name)):players.find(p=>p.status==='active')||players.find(p=>name.startsWith(p.name));return{phase:state,players,focus:focus?.id,signature:name+'|'+shot.querySelector('.stage-kicker')?.textContent,shot,screen};}
   if(home)return{phase:'home',signature:'home',screen,players:[]};
   if(deal){const players=[...screen.querySelectorAll('.deal-players .mini')].map((n,i)=>({id:'deal-'+i,seat:i,name:n.querySelector('.mini-name')?.textContent,color:n.querySelector('.note')?.style.getPropertyValue('--c'),status:'ready'}));return{phase:'deal',signature:deal.querySelector('.deal-step')?.textContent||'',screen,players};}
   if(lobby)return{phase:'lobby',signature:'lobby',screen,players:[]};
-  if(result){const steps=[...result.querySelectorAll('.pstep')],players=steps.map((n,i)=>({id:'win-'+i,seat:i,name:n.querySelector('.pstep-name')?.textContent,color:n.querySelector('.note')?.style.getPropertyValue('--c'),status:'celebrate',target:logicalRect(n.querySelector('.note')),rank:n.querySelector('.pstep-base')?.textContent}));return{phase:'result',signature:result.querySelector('.podium-title')?.textContent||'',screen,players};}
+  if(result){const steps=[...result.querySelectorAll('.pstep')],players=steps.map((n,i)=>({id:identity.get(n.querySelector('.pstep-name')?.textContent)?.id||'win-'+i,seat:identity.get(n.querySelector('.pstep-name')?.textContent)?.seat??i,name:n.querySelector('.pstep-name')?.textContent,color:n.querySelector('.note')?.style.getPropertyValue('--c'),status:'celebrate',target:logicalRect(n.querySelector('.note')),rank:n.querySelector('.pstep-base')?.textContent}));return{phase:'result',signature:result.querySelector('.podium-title')?.textContent||'',screen,players};}
   if(quick)return{phase:quick.classList.contains('qturn')?'quick-turn':'quick-ready',signature:quick.querySelector('.stage-name,.qturn-name')?.textContent||'',screen,players:[]};
   if(review)return{phase:'quick-review',signature:review.querySelector('.review-title')?.textContent||'',screen,players:[]};
   return null;
