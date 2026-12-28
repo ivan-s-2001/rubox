@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="200" viewBox="0 0 180 200">
+<title>RuBox original desk microphone</title>
+<ellipse cx="92" cy="187" rx="66" ry="9" fill="#071C2A" opacity=".7"/>
+<path d="M37 166Q90 146 143 166L151 180Q90 198 29 180Z" fill="#A56B35" stroke="#10263B" stroke-width="5"/>
+<ellipse cx="90" cy="165" rx="53" ry="15" fill="#E9BD66" stroke="#10263B" stroke-width="5"/>
+<path d="M75 164L75 111Q90 97 105 111L105 164Q90 176 75 164Z" fill="#C68C43" stroke="#10263B" stroke-width="5"/>
+<path d="M38 52V88Q38 139 90 139Q142 139 142 88V52" fill="none" stroke="#E9BD66" stroke-width="8" stroke-linecap="round"/>
+<path d="M50 43Q50 9 90 9Q130 9 130 43V91Q130 122 90 122Q50 122 50 91Z" fill="#E9BD66" stroke="#10263B" stroke-width="6"/>
+<path d="M61 43Q61 20 90 20Q119 20 119 43V82Q119 105 90 105Q61 105 61 82Z" fill="#19384D" stroke="#FFF0CF" stroke-width="3"/>
+<g stroke="#D3AC67" stroke-width="4" stroke-linecap="round"><path d="M70 39H110M67 50H113M67 61H113M67 72H113M70 83H110M78 94H102"/></g>
+<circle cx="90" cy="165" r="6" fill="#E96B58" stroke="#10263B" stroke-width="3"/>
+</svg>
