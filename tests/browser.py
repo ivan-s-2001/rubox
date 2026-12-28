@@ -64,6 +64,15 @@ try:
         offline=players[4];saved=offline.evaluate('()=>sessionStorage.getItem("rubox-fresh-player")');offline.goto('about:blank');host.on('dialog',lambda d:d.accept());host.locator('#close').click()
         for page in players[:4]:page.get_by_role('heading',name='Войти в комнату').wait_for()
         offline.goto(join);offline.get_by_role('heading',name='Войти в комнату').wait_for();assert offline.evaluate('()=>sessionStorage.getItem("rubox-fresh-player")') is None;assert saved
+        host.locator('#editor').click();host.get_by_text('Набор загружен:',exact=False).wait_for()
+        pack=json.load(open('src/games/na-glaz/content.json',encoding='utf-8')); original=pack['items'];pack['title']='Проверка 1000';pack['items']=[{**original[i%len(original)],'id':f'qa-{i}','question':f'Уникальный вопрос {i}','answer':i} for i in range(1000)]
+        host.locator('input[type=file]').set_input_files({'name':'test.json','mimeType':'application/json','buffer':json.dumps(pack,ensure_ascii=False).encode()})
+        host.get_by_text('Импорт: 1000 вопросов.',exact=False).wait_for();host.get_by_role('button',name='Сохранить набор').click();host.get_by_text('Сохранено: 1000 вопросов.').wait_for()
+        host.locator('input[type=search]').fill('Уникальный вопрос 999');assert host.locator('.ng-editor-items li').count()==1
+        with host.expect_download() as downloaded:host.get_by_role('button',name='Экспорт JSON').click()
+        exported=json.load(open(downloaded.value.path(),encoding='utf-8'));assert len(exported['items'])==1000
+        if capture:host.screenshot(path='/tmp/rubox-na-glaz-editor.png')
+        host.get_by_role('button',name='В сборник').click();host.locator('#editor').click();host.get_by_text('Набор загружен: 1000 вопросов.').wait_for()
         assert not errors,errors
         print('PASS 5 mobile clients, TV 3D, four rounds incl all-skip timeout, ties, draft reconnect, final and closed-room rejoin; no pageerrors')
         browser.close()
