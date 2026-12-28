@@ -1,0 +1,297 @@
+{
+  "version": 2,
+  "source": "Identity-preserving original RuBox mascot art; no third-party game assets",
+  "license": "MIT",
+  "frames": {
+    "board": {
+      "talk": {
+        "path": "board-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "gesture": {
+        "path": "board-gesture-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "frameDurationsMs": [
+          120,
+          120,
+          240,
+          120,
+          120
+        ],
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "action": "pointer-raise",
+        "repeat": false,
+        "playOnlyOnFreshEvent": true,
+        "reducedMotionFrame": 2
+      },
+      "idle": "../../hosts/board-idle.webp",
+      "happy": "../../hosts/board-happy.webp",
+      "think": "../../hosts/board-think.webp"
+    },
+    "word": {
+      "talk": {
+        "path": "word-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "gesture": {
+        "path": "word-gesture-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "frameDurationsMs": [
+          120,
+          120,
+          240,
+          120,
+          120
+        ],
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "action": "show-card",
+        "repeat": false,
+        "playOnlyOnFreshEvent": true,
+        "reducedMotionFrame": 2
+      },
+      "idle": "../../hosts/word-idle.webp",
+      "happy": "../../hosts/word-happy.webp",
+      "think": "../../hosts/word-think.webp"
+    },
+    "popular": {
+      "talk": {
+        "path": "popular-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "gesture": {
+        "path": "popular-gesture-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "frameDurationsMs": [
+          120,
+          120,
+          240,
+          120,
+          120
+        ],
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "action": "microphone-handoff",
+        "repeat": false,
+        "playOnlyOnFreshEvent": true,
+        "reducedMotionFrame": 2
+      },
+      "idle": "../../hosts/popular-idle.webp",
+      "happy": "../../hosts/popular-happy.webp",
+      "think": "../../hosts/popular-think.webp"
+    },
+    "closest": {
+      "talk": {
+        "path": "closest-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "gesture": {
+        "path": "closest-gesture-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "frameDurationsMs": [
+          120,
+          120,
+          240,
+          120,
+          120
+        ],
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "action": "panel-tap",
+        "repeat": false,
+        "playOnlyOnFreshEvent": true,
+        "reducedMotionFrame": 2
+      },
+      "idle": "../../hosts/closest-idle.webp",
+      "happy": "../../hosts/closest-happy.webp",
+      "think": "../../hosts/closest-think.webp"
+    },
+    "quiz": {
+      "talk": {
+        "path": "quiz-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "gesture": {
+        "path": "quiz-gesture-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "frameDurationsMs": [
+          120,
+          120,
+          240,
+          120,
+          120
+        ],
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "action": "present-answer",
+        "repeat": false,
+        "playOnlyOnFreshEvent": true,
+        "reducedMotionFrame": 2
+      },
+      "idle": "../../hosts/quiz-idle.webp",
+      "happy": "../../hosts/quiz-happy.webp",
+      "think": "../../hosts/quiz-think.webp"
+    }
+  }
+}

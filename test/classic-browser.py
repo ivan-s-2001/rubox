@@ -107,15 +107,19 @@ def play_one(p,k,full=False,players=5,tag=''):
         for i in range(20 if full else 1):
             p.locator('.board-cell:not([disabled]):not(.empty)').first.click()
             geometry(p,k+' question')
+            assert p.locator('.broadcast[data-event-kind=board-select]').count()==1
+            assert p.locator('[data-motion-target=question]').count()==1
             assert not p.locator('.answer-card').count()
             if i==0:
                 shot(p,tag+'board-question')
                 # A refresh preserves the unanswered question. Keyboard reveals, not the board click.
                 p.reload();assert p.locator('.phase-prompt').count()==1
+                assert p.locator('.broadcast[data-event-kind=neutral]').count()==1 and p.locator('[data-motion-target]').count()==0
                 assert not p.locator('.answer-card').count()
                 p.keyboard.press('Space')
             else:click(p,'reveal')
             geometry(p,k+' answer')
+            assert p.locator('.broadcast[data-event-kind=board-reveal]').count()==1
             if i==0:shot(p,tag+'board-answer')
             click(p,'award');assert int(score(p,0))>0;assert p.locator('.screen-host.mood-cheer').count()==1
             if i==0 and full:shot(p,tag+'board-award')
@@ -130,8 +134,11 @@ def play_one(p,k,full=False,players=5,tag=''):
     elif k=='word':
         p.locator('[data-letter="Г"]').click();assert score(p,0)=="100"
         assert p.locator('.letter-tile.open').count()==1;assert p.locator('.screen-host.mood-cheer').count()==1
+        assert p.locator('.letter-tile.open[data-motion-target=tile]').count()==1
+        assert p.locator('.broadcast[data-event-kind=word-hit]').count()==1
         if full:shot(p,tag+'word-hit')
         p.locator('[data-letter="Б"]').click();assert p.locator('.screen-host.mood-wrong').count()==1
+        assert p.locator('.letter-tile[data-motion-target]').count()==0
         if full:shot(p,tag+'word-miss')
         click(p,'undo')
         click(p,'reveal');geometry(p,k+' reveal')
@@ -142,6 +149,7 @@ def play_one(p,k,full=False,players=5,tag=''):
         p.locator('#spoken').fill('батон');p.locator('#popular-form button').click();assert score(p,0)=="30"
         assert p.locator('.popular-bank strong').inner_text()=='30'
         assert p.locator('.popular-weight-fill').count()==1
+        assert p.locator('.popular-row[data-motion-target=row]').count()==1
         assert p.locator('.popular-weight-fill rect').get_attribute('width')=='30.00'
         assert p.locator('.popular-row.open').count()==1;assert p.locator('.screen-host.mood-cheer').count()==1;geometry(p,k+' guessed')
         if full:shot(p,tag+'popular-hit')
@@ -149,6 +157,7 @@ def play_one(p,k,full=False,players=5,tag=''):
         click(p,'reveal');geometry(p,k+' reveal')
         assert p.locator('.word-note').inner_text()=='Все ответы открыты'
         assert p.locator('.popular-row.open').count()==5
+        assert p.locator('.popular-row[data-motion-target=row]').count()==4
         assert p.locator('.popular-weight-fill').count()==5
         assert p.locator('.popular-bank strong').inner_text()=='30'
         if full:
@@ -180,7 +189,7 @@ def play_one(p,k,full=False,players=5,tag=''):
         click(p,'reveal');geometry(p,k+' reveal')
         if full:shot(p,tag+'quiz-reveal')
         click(p,'award')
-        p.locator('.score-card').nth(1).click();assert p.locator('.cue-focus').count()==1 and p.locator('.score-card.impact').count()==0;click(p,'award');assert score(p,0)==score(p,1)=="100"
+        p.locator('.score-card').nth(1).click();assert p.locator('.cue-focus').count()==1 and p.locator('.score-card.impact').count()==0 and p.locator('[data-motion-target]').count()==0;click(p,'award');assert score(p,0)==score(p,1)=="100"
         click(p,'next');geometry(p,k+' next')
     if p.locator('.game-header [data-action="finish"]').count():
         p.locator('.game-header [data-action="finish"]').click()

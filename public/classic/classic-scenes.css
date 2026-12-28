@@ -1,0 +1,92 @@
+/* Five different show blocks. Live text and controls never become art textures. */
+.broadcast-intro .intro-show-prop{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;background-position:center;inset:5%;z-index:-1}
+.broadcast-intro.theme-blue .intro-show-prop{background-image:url('/classic/art-stage/board/stage-arch-crown.svg');background-position:center top;inset:0 -4% 5%;opacity:.9}
+.broadcast-intro.theme-blue .intro-set{grid-column:1;align-items:center}
+.broadcast-intro.theme-blue .intro-story{grid-column:2}
+.broadcast-intro.theme-blue .intro-stage{grid-template-columns:minmax(0,39fr) minmax(0,61fr)}
+.broadcast-intro.theme-green .intro-show-prop{background-image:url('/classic/art-stage/word/letterpress-machine.svg');background-position:center bottom;inset:24% -5% 2%;opacity:.9}
+.broadcast-intro.theme-green .intro-story{justify-content:center;align-items:flex-start}
+.broadcast-intro.theme-green .intro-story.step-0 h1{font-size:clamp(2.8rem,6.6vw,7.8rem)}
+.broadcast-intro.theme-green .intro-set .hero-portrait{width:min(82%,430px,54vh);align-self:flex-end}
+.broadcast-intro.theme-rose .intro-show-prop{background-image:url('/classic/art-stage/popular/radio-tower-cabinet.svg');background-position:center left;inset:0 12% 0 -7%;opacity:.85}
+.broadcast-intro.theme-rose .intro-stage{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}
+.broadcast-intro.theme-rose .intro-story{padding-inline:clamp(10px,2.4vw,48px)}
+.broadcast-intro.theme-rose .intro-set .hero-portrait{width:min(70%,390px,56vh);align-self:flex-end}
+.broadcast-intro.theme-gold .intro-show-prop{background-image:url('/classic/art-stage/closest/round-dial-open.svg');background-position:center;inset:1% -4% 4%;opacity:1}
+.broadcast-intro.theme-gold .intro-set .hero-portrait{width:min(58%,350px,48vh);align-self:flex-end}
+.broadcast-intro.theme-violet .intro-show-prop{background-image:url('/classic/art-stage/quiz/clapper-body.svg');background-position:center;inset:6% -3% 12%;transform:rotate(-6deg)}
+.broadcast-intro.theme-violet .intro-stage{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+.broadcast-intro.theme-violet .intro-set{grid-column:1}
+.broadcast-intro.theme-violet .intro-story{grid-column:2}
+.broadcast-intro.theme-violet .intro-set .hero-portrait{width:min(82%,460px,57vh);align-self:flex-start}
+/* Key show geometry: large physical co-presenter on the two asymmetric
+   broadcasts, contrasting with uninterrupted grid/word/measurement stages. */
+@media(min-width:1450px) and (min-height:780px){
+ .broadcast.side-host-layout .stage-layout{gap:clamp(14px,2vw,40px);align-items:stretch}
+ .broadcast.side-host-layout .stage-layout>.stage{min-width:0}
+ .broadcast.side-host-layout .stage-layout>.screen-host{width:clamp(220px,19vw,355px);flex:none;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:12px 4px;background:none;border:none;box-shadow:none;overflow:hidden}
+ .broadcast.side-host-layout .stage-layout>.screen-host .cameo-portrait{width:min(100%,310px);height:auto;max-height:42vh}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-light{display:none}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-copy{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
+ .broadcast.side-host-layout .stage-layout>.screen-host .presenter-name{max-width:none;min-width:0;display:grid;text-align:center}
+ .broadcast.side-host-layout .stage-layout>.screen-host .presenter-name strong{font-size:clamp(1.1rem,2vw,2.4rem)}
+ .broadcast.side-host-layout .stage-layout>.screen-host .presenter-name small{font-size:clamp(.65rem,.85vw,.95rem)}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-caption{text-align:center;width:100%;background:transparent;border:0;box-shadow:none;padding:6px;max-width:28ch}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-caption p{font-size:clamp(.82rem,1.05vw,1.15rem);line-height:1.2}
+ .broadcast.theme-rose.side-host-layout .stage-layout>.screen-host{order:2;background:url('/classic/art-stage/popular/broadcast-light.svg') center 7%/48% auto no-repeat}
+ .broadcast.theme-rose.side-host-layout .popular-stage{max-width:1200px;gap:clamp(10px,1.6vh,18px)}
+ .broadcast.theme-rose.side-host-layout .popular-stage .question-text{font-size:clamp(1.8rem,3.2vw,3.75rem)}
+ .broadcast.theme-rose.side-host-layout .popular-stage .question-text.long{font-size:clamp(1.3rem,2.2vw,2.6rem)}
+ .broadcast.theme-rose.side-host-layout .popular-row>strong{font-size:clamp(1.05rem,1.8vw,2rem)}
+ .broadcast.theme-violet.side-host-layout .stage-layout>.screen-host{order:0}
+ .broadcast.theme-violet.side-host-layout .quiz-stage .question-text{font-size:clamp(1.7rem,3.1vw,3.6rem)}
+ .broadcast.theme-violet.side-host-layout .quiz-stage .question-text.long{font-size:clamp(1.3rem,2.25vw,2.6rem)}
+ .broadcast.theme-violet.side-host-layout .quiz-option strong{font-size:clamp(1.2rem,2.15vw,2.4rem)}
+ .broadcast.theme-violet.side-host-layout .quiz-stage.long-options .quiz-option strong{font-size:clamp(.95rem,1.6vw,1.65rem)}
+ .broadcast.theme-violet.side-host-layout .quiz-option{background-image:url('/classic/art-stage/quiz/answer-neutral.svg');background-size:100% 100%;background-repeat:no-repeat}
+ .broadcast.theme-violet.side-host-layout .quiz-option.correct{background-image:url('/classic/art-stage/quiz/answer-true.svg');color:#263e36}
+ .broadcast.theme-violet.side-host-layout .quiz-option.incorrect{background-image:url('/classic/art-stage/quiz/answer-wrong.svg')}
+ .broadcast.theme-violet.side-host-layout .quiz-option strong{position:relative}
+}
+/* Compact TV: use the same host DOM in the reserved header strip without
+   ever obscuring the game area. The header's utilities retain right margin. */
+@media(max-width:1449px), (max-height:779px){
+ .broadcast.side-host-layout .stage-layout{position:relative}
+ .broadcast.side-host-layout .stage-layout>.screen-host{position:absolute;top:calc(-1 * clamp(48px,8.2vh,90px) - 6px);left:0;width:min(55%,660px);height:clamp(48px,8.2vh,90px);min-height:0;max-height:100px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;padding:0;overflow:hidden;background:none;border:0;box-shadow:none}
+ .broadcast.side-host-layout .stage-layout>.screen-host .cameo-portrait{width:auto;height:85%;max-height:100%;aspect-ratio:1;min-width:35px}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-light,.broadcast.side-host-layout .stage-layout>.screen-host .portrait-disc{display:none}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-copy{display:flex;gap:6px;align-items:center;min-width:0}
+ .broadcast.side-host-layout .stage-layout>.screen-host .presenter-name{display:grid;min-width:0;max-width:12ch;flex:none;text-align:left}
+ .broadcast.side-host-layout .stage-layout>.screen-host .presenter-name strong{font-size:clamp(.8rem,1.25vw,1.15rem);line-height:1.1}
+ .broadcast.side-host-layout .stage-layout>.screen-host .presenter-name small,.broadcast.side-host-layout .stage-layout>.screen-host .cue-label{display:none}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-caption{background:none;box-shadow:none;border:0;border-left:2px solid var(--accent);padding:3px 6px;min-width:0;max-width:38ch;text-align:left}
+ .broadcast.side-host-layout .stage-layout>.screen-host .host-caption p{font-size:clamp(.72rem,.99vw,.95rem);line-height:1.12}
+}
+@media(max-width:999px){
+ .broadcast.side-host-layout .stage-layout>.screen-host{top:-58px;height:52px;width:55%}
+ .broadcast-intro .intro-show-prop{opacity:.55}
+ .broadcast-intro.theme-blue .intro-story,.broadcast-intro.theme-violet .intro-story{padding-inline:8px}
+ .broadcast-intro.theme-gold .intro-set .hero-portrait{width:min(70%,280px,42vh)}
+}
+@media(max-width:650px){.broadcast.side-host-layout .stage-layout>.screen-host{position:static;width:100%;height:auto}.broadcast.side-host-layout .stage-layout{flex-direction:column}}
+/* Word mechanics read like a letterpress, not card tiles on a dashboard. */
+.broadcast.theme-green .word-tiles{background:#d7c38c url('/classic/art-stage/word/hero-composing-stick.svg') center/100% 100% no-repeat;border-color:#6f4a27}
+.broadcast.theme-green .word-stage .question-text{background:#f7ecd1;padding:clamp(4px,1.2vh,13px) clamp(10px,2vw,35px);border:1px solid #bcab80;box-shadow:2px 3px #d1c6a9}
+.broadcast.theme-gold .estimate-prompt{background:#193840 url('/classic/art-stage/closest/sweep-instrument.svg') center/contain no-repeat;min-height:clamp(95px,17vh,190px);border:0}
+.broadcast.theme-gold .estimate-prompt p{background:#193840ed;padding:8px 14px;border:1px solid #6c9593;border-radius:4px}
+.broadcast.theme-gold .closest-stage.dense .estimate-prompt{min-height:clamp(60px,10vh,105px)}
+@media(max-height:700px){.broadcast.theme-gold .estimate-prompt{min-height:64px}.broadcast.theme-gold .closest-stage.dense .estimate-prompt{min-height:48px}}
+.broadcast[data-voice-active=true] .stage-layout>.screen-host .host-portrait{animation:none!important}
+/* Don't nest a narrow SVG inside the winner's very wide live answer plaque.
+   The original burst mark and angled letter labels are the physical props. */
+@media(min-width:1450px) and (min-height:780px){
+ .broadcast.theme-violet.side-host-layout .quiz-option,.broadcast.theme-violet.side-host-layout .quiz-option.correct,.broadcast.theme-violet.side-host-layout .quiz-option.incorrect{background-image:none;position:relative}
+ .broadcast.theme-violet.side-host-layout .quiz-option::before{content:"";position:absolute;inset:5px 9px;border:1px solid currentColor;opacity:.22;transform:skewX(-1.5deg);pointer-events:none}
+ .broadcast.theme-rose.side-host-layout .stage-layout>.screen-host{background-position:right 3%;background-size:25% auto}
+ .broadcast.theme-rose .stage-layout>.screen-host .host-caption,.broadcast.theme-violet .stage-layout>.screen-host .host-caption{display:flex;flex-direction:column;justify-content:center}
+}
+/* Preserve all 24 letters and 33 host keys; trim the ornamental press before
+   reducing glyphs when the imported clue is at maximum length. */
+.broadcast.theme-green .word-stage.long-word{gap:clamp(4px,.7vh,9px);padding-block:3px}
+.broadcast.theme-green .word-stage.long-word .question-text{padding:3px 12px}
+.broadcast.theme-green .word-stage.long-word .word-tiles{padding:4px}

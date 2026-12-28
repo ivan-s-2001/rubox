@@ -43,11 +43,16 @@ with tempfile.TemporaryDirectory() as d:
             assert p.locator('.intro-shell').count()==1
             assert p.locator('.sound-toggle').get_attribute('aria-pressed')=='true'
             wait_play(p,clip('board','welcome'))
+            assert p.locator('.broadcast-intro').get_attribute('data-voice-active')=='true'
+            assert p.locator('.production-talk').evaluate('(e)=>getComputedStyle(e).animationName')=='rb-real-mouth'
+            assert p.locator('.production-talk').evaluate('(e)=>Number(getComputedStyle(e).opacity)')==1
             click(p,'intro-next');wait_play(p,clip('board','rules-0'))
             assert p.evaluate("()=>window.__classicAudioRecords[0].audio.paused")
             p.locator('[data-sound-volume]').evaluate("(e)=>{e.value='25';e.dispatchEvent(new Event('input',{bubbles:true}))}")
             assert p.evaluate("()=>window.__classicAudioRecords.at(-1).audio.volume") == .25
             click(p,'sound');p.wait_for_timeout(80);assert active(p)==0
+            assert p.locator('.broadcast-intro').get_attribute('data-voice-active')=='false'
+            assert p.locator('.production-talk').evaluate('(e)=>Number(getComputedStyle(e).opacity)')==0
             click(p,'sound');wait_play(p,clip('board','rules-0'))
             click(p,'intro-skip');wait_play(p,clip('board','open'))
             p.locator('.board-cell:not([disabled]):not(.empty)').first.click()
