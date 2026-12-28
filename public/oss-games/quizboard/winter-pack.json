@@ -1,0 +1,357 @@
+{
+  "schema": "rubox-oss-pack",
+  "version": 1,
+  "game": "quizboard",
+  "title": "Новый год: от советского кино до двадцатых",
+  "items": [
+    {
+      "type": "question",
+      "theme": "Новогоднее кино",
+      "question": "Какой город Жене Лукашину случайно достался в качестве новогоднего путешествия?",
+      "answer": "Ленинград",
+      "accepted": [
+        "Санкт-Петербург"
+      ],
+      "comment": "Мосфильм: https://mosfilm.ru/cinema/films/ironiya-sudby-ili-s-legkim-parom/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Новогоднее кино",
+      "question": "Как звали директора клуба, которому участники концерта мешали превратить праздник в скучное собрание в «Карнавальной ночи»?",
+      "answer": "Огурцов",
+      "accepted": [
+        "Серафим Иванович Огурцов"
+      ],
+      "comment": "Мосфильм: https://www.mosfilm.ru/cinema/films/karnavalnaya-noch/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Новогоднее кино",
+      "question": "В какое общественное место отправились недовольные супруги из фильма «Старый Новый год»?",
+      "answer": "В Центральные бани",
+      "accepted": [
+        "в баню",
+        "в бани",
+        "Центральные бани"
+      ],
+      "comment": "Мосфильм: https://www.mosfilm.ru/cinema/films/staryy-novyy-god/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Новогоднее кино",
+      "question": "Какую древнюю вещь украла банда Доцента в «Джентльменах удачи»?",
+      "answer": "Шлем Александра Македонского",
+      "accepted": [
+        "шлем"
+      ],
+      "comment": "Мосфильм: https://www.mosfilm.ru/cinema/films/dzhentlmeny-udachi/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Новогоднее кино",
+      "question": "В каком году по Центральному телевидению впервые показали «Иронию судьбы»?",
+      "answer": "1976",
+      "accepted": [],
+      "comment": "Мосфильм: https://www.mosfilm.ru/about/news/novaya-ekspozitsiya-v-ekskursionnom-marshrute/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Праздничные странности",
+      "question": "Что принято есть по одному на каждый удар часов в новогоднюю полночь в Испании?",
+      "answer": "Виноград",
+      "accepted": [
+        "виноградину",
+        "виноградины"
+      ],
+      "comment": "Национальный туристический портал Испании: https://www.spain.info/en/discover-spain/new-years-eve-spain/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Праздничные странности",
+      "question": "С чего в Дании некоторые жители прыгают ровно в полночь, чтобы символически войти в Новый год?",
+      "answer": "Со стула",
+      "accepted": [
+        "с дивана",
+        "со стула или дивана",
+        "стул",
+        "диван"
+      ],
+      "comment": "VisitDenmark: https://www.visitdenmark.com/denmark/inspiration/seasons/new-years-eve",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Праздничные странности",
+      "question": "Что в Исландии традиционно дарят друг другу во время рождественского «книжного потопа»?",
+      "answer": "Книги",
+      "accepted": [
+        "книгу"
+      ],
+      "comment": "Visit Iceland: https://www.visiticeland.com/article/iceland-in-december/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Праздничные странности",
+      "question": "Что дети в Исландии оставляют у окна в декабре, ожидая подарка от рождественских персонажей?",
+      "answer": "Ботинок",
+      "accepted": [
+        "башмак",
+        "туфлю",
+        "обувь"
+      ],
+      "comment": "Visit Iceland: https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Праздничные странности",
+      "question": "Согласно исландской рождественской легенде, это животное ищет тех, кому не досталась новая одежда.",
+      "answer": "Кот",
+      "accepted": [
+        "кошка",
+        "рождественский кот"
+      ],
+      "comment": "Visit Iceland: https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Советские вехи",
+      "question": "Как назывался первый искусственный спутник Земли, запущенный в 1957 году?",
+      "answer": "Спутник-1",
+      "accepted": [
+        "Спутник",
+        "Первый спутник"
+      ],
+      "comment": "NASA: https://www.nasa.gov/history/gemini-iv-learning-to-walk-in-space-2/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Советские вехи",
+      "question": "Сколько минут провёл в космосе Юрий Гагарин в 1961 году?",
+      "answer": "108",
+      "accepted": [],
+      "comment": "NASA: https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Советские вехи",
+      "question": "Кто стал первой женщиной в космосе?",
+      "answer": "Валентина Терешкова",
+      "accepted": [
+        "Терешкова"
+      ],
+      "comment": "NASA: https://www.nasa.gov/wp-content/uploads/static/history/alsj/04_Moon_%26_History_of_Spaceflight_pp25-32.pdf#page=6",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Советские вехи",
+      "question": "Какого советского космонавта называют первым человеком, вышедшим в открытый космос?",
+      "answer": "Алексей Леонов",
+      "accepted": [
+        "Леонов"
+      ],
+      "comment": "NASA: https://www.nasa.gov/wp-content/uploads/static/history/alsj/04_Moon_%26_History_of_Spaceflight_pp25-32.pdf#page=6",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Советские вехи",
+      "question": "В каком году открылась первая очередь московского метро?",
+      "answer": "1935",
+      "accepted": [],
+      "comment": "Портал Москвы: https://www.mos.ru/upload/documents/files/4128/RIOT_Standart_Kniga_1_Red_06042017_.pdf#page=65",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Нулевые",
+      "question": "Этот музыкальный плеер Apple вышел в 2001 году и вмещал около тысячи песен.",
+      "answer": "iPod",
+      "accepted": [
+        "Айпод",
+        "ипод"
+      ],
+      "comment": "Apple: https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Нулевые",
+      "question": "Под какой маркой в ноябре 2001 года вышла первая игровая консоль Microsoft?",
+      "answer": "Xbox",
+      "accepted": [
+        "Иксбокс",
+        "Икс бокс"
+      ],
+      "comment": "Xbox Wire: https://news.xbox.com/en-us/2021/05/13/celebrating-20-years-of-xbox/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Нулевые",
+      "question": "Как называлась картографическая служба Google, впервые запущенная для компьютеров в феврале 2005-го?",
+      "answer": "Google Maps",
+      "accepted": [
+        "Карты Google",
+        "Гугл Карты"
+      ],
+      "comment": "Google: https://blog.google/products-and-platforms/products/maps/look-back-15-years-mapping-world/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Нулевые",
+      "question": "Как звали богатыря, который противостоял Тугарину Змею в мультфильме 2004 года?",
+      "answer": "Алёша Попович",
+      "accepted": [
+        "Алеша Попович",
+        "Алёша"
+      ],
+      "comment": "СТВ: https://ctb.ru/files/uploads/wp/2015/09/Rodina-Press-Release.pdf#page=14",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Нулевые",
+      "question": "Какой смартфон был впервые представлен Apple в январе 2007 года?",
+      "answer": "iPhone",
+      "accepted": [
+        "Айфон",
+        "айфон 1"
+      ],
+      "comment": "Apple: https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Десятые",
+      "question": "Как называется планшет, который Apple впервые представила в январе 2010 года?",
+      "answer": "iPad",
+      "accepted": [
+        "Айпад"
+      ],
+      "comment": "Apple: https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Десятые",
+      "question": "В каком городе прошли зимние Олимпийские игры 2014 года?",
+      "answer": "Сочи",
+      "accepted": [],
+      "comment": "МОК: https://www.olympics.com/ioc/news/ioc-elects-sochi-as-the-host-city-of-the-2014-olympic-winter-games",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Десятые",
+      "question": "Какой персонаж составил компанию Ивану-царевичу в мультфильме СТВ 2011 года?",
+      "answer": "Серый волк",
+      "accepted": [
+        "Волк"
+      ],
+      "comment": "СТВ: https://ctb.ru/files/uploads/wp/2015/09/Rodina-Press-Release.pdf#page=14",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Десятые",
+      "question": "Какого животного не хватало среди талисманов Сочи-2014, если уже есть белый медведь и заяц?",
+      "answer": "Леопарда",
+      "accepted": [
+        "Леопард",
+        "снежный барс",
+        "барс"
+      ],
+      "comment": "МОК: https://www.olympics.com/ioc/news/olympic-games-mascots",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Десятые",
+      "question": "В какой настольной игре программа AlphaGo одолела мастера и стала в 2016 году достижением, о котором писала Nature?",
+      "answer": "Го",
+      "accepted": [
+        "Игра го"
+      ],
+      "comment": "Google: https://blog.google/company-news/inside-google/around-the-globe/google-asia/apac-20-years/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Двадцатые",
+      "question": "На какой планете в 2021 году впервые совершил управляемый моторный полёт вертолёт с Земли?",
+      "answer": "Марс",
+      "accepted": [
+        "На Марсе"
+      ],
+      "comment": "NASA: https://science.nasa.gov/resource/nasas-ingenuity-mars-helicopter-successfully-completes-first-flight/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Двадцатые",
+      "question": "Какой город принимал зимние Олимпийские игры 2022 года?",
+      "answer": "Пекин",
+      "accepted": [
+        "Бэйцзин"
+      ],
+      "comment": "МОК: https://www.olympics.com/ioc/beijing-2022-facts-and-figures",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Двадцатые",
+      "question": "Как назывался космический корабль, который беспилотно облетел Луну и приводнился в декабре 2022 года?",
+      "answer": "Orion",
+      "accepted": [
+        "Орион"
+      ],
+      "comment": "NASA: https://www.nasa.gov/centers-and-facilities/hq/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission/",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Двадцатые",
+      "question": "Сколько медальных соревнований было на зимних Олимпийских играх 2022 года?",
+      "answer": "109",
+      "accepted": [],
+      "comment": "МОК: https://www.olympics.com/ioc/news/beijing-2022-historic-olympic-winter-games-on-and-off-the-field",
+      "festive": "no"
+    },
+    {
+      "type": "question",
+      "theme": "Двадцатые",
+      "question": "Как назывался марсоход, который доставил вертолёт Ingenuity на Марс в феврале 2021 года?",
+      "answer": "Perseverance",
+      "accepted": [
+        "Персеверанс",
+        "Настойчивость"
+      ],
+      "comment": "NASA: https://www.nasa.gov/reference/nasa-glenn-press-kit/",
+      "festive": "no"
+    },
+    {
+      "type": "final",
+      "theme": "Новогодние традиции",
+      "question": "В какой европейской столице жители собираются у часов на площади Пуэрта-дель-Соль, чтобы в полночь съесть двенадцать виноградин?",
+      "answer": "Мадрид",
+      "accepted": [
+        "В Мадриде"
+      ],
+      "comment": "Национальный туристический портал Испании: https://www.spain.info/en/discover-spain/new-years-eve-spain/",
+      "festive": "no"
+    }
+  ]
+}

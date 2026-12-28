@@ -1,0 +1,7842 @@
+{
+  "schema": "rubox-oss-pack",
+  "version": 1,
+  "game": "doodle",
+  "title": "Рисовалка — новогодняя Россия",
+  "items": [
+    {
+      "category": "base",
+      "text": "Кенгуру",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Верблюд",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Носорог",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бегемот",
+      "aliases": [
+        "Гиппопотам"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Белка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Хомяк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Енот",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бобр",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Панда",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Коала",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ленивец",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скунс",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тюлень",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дельфин",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Морская звезда",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Морской конёк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ящерица",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Хамелеон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Летучая мышь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Павлин",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фламинго",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Страус",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лебедь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Аист",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дятел",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Колибри",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тукан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Орёл",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Чайка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Комар",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Муравей",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Стрекоза",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гусеница",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кузнечик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Светлячок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скорпион",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тигр",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Леопард",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Горилла",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лось",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Барсук",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Крот",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Индюк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гусь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Баран",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Коза",
+      "aliases": [
+        "Козёл"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Осёл",
+      "aliases": [
+        "Ослик"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Такса",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кролик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Рак",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скат",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Рыба-молот",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пиранья",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сом",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кальмар",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ёрш",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Утконос",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Броненосец",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Муравьед",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пицца",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бургер",
+      "aliases": [
+        "Гамбургер"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Хот-дог",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пельмени",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Блины",
+      "aliases": [
+        "Блин"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Борщ",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Каша",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Яичница",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бутерброд",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пончик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Круассан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кекс",
+      "aliases": [
+        "Капкейк"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Пирог",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Печенье",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Вафля",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Попкорн",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Чипсы",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Картошка фри",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шашлык",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сосиска",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Колбаса",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Макароны",
+      "aliases": [
+        "Спагетти"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Лапша",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Салат",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ананас",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кокос",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лимон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Апельсин",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Виноград",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Персик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Слива",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дыня",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Киви",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Авокадо",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гранат",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тыква",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кукуруза",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Перец",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Баклажан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Капуста",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Редиска",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Чеснок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Горох",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Брокколи",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Орех",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мёд",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Варенье",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Леденец",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шоколадка",
+      "aliases": [
+        "Шоколад"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Зефир",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сахарная вата",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пудинг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Желе",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кетчуп",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Батон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бублик",
+      "aliases": [
+        "Баранка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Сушка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ватрушка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Чизкейк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Солонка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сахарница",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Диван",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кресло",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шкаф",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Комод",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Холодильник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Плита",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Микроволновка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Стиральная машина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пылесос",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Утюг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фен",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Зеркало",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ковёр",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шторы",
+      "aliases": [
+        "Штора"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Люстра",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Вешалка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гладильная доска",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Швабра",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Веник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Совок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мусорное ведро",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тостер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Миксер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сковородка",
+      "aliases": [
+        "Сковорода"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Половник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тёрка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скалка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Градусник",
+      "aliases": [
+        "Термометр"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Аптечка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пластырь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Таблетка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шприц",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Батарейка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Розетка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лампочка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Вентилятор",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пульт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Наушники",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ноутбук",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Компьютер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Клавиатура",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Компьютерная мышь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фотоаппарат",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Микрофон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Будильник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Песочные часы",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Глобус",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Карта",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Компас",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лупа",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Микроскоп",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Телескоп",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бинокль",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Калькулятор",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Линейка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Циркуль",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ластик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Точилка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скрепка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Степлер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Конверт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Почтовая марка",
+      "aliases": [
+        "Марка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Посылка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Почтовый ящик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Спички",
+      "aliases": [
+        "Спичка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Фонарик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Верёвка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Цепь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сейф",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Копилка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кошелёк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Монета",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Чемодан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Палатка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Спальный мешок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гамак",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Корзина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ваза",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кактус",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Аквариум",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Клетка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Будка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скворечник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Улей",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мольберт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Палитра",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Картина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Статуя",
+      "aliases": [
+        "Скульптура"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Пианино",
+      "aliases": [
+        "Рояль"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Скрипка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Арфа",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Саксофон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Флейта",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Балалайка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Аккордеон",
+      "aliases": [
+        "Баян"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Губная гармошка",
+      "aliases": [
+        "Гармошка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Бубен",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ксилофон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ноты",
+      "aliases": [
+        "Нота"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Граммофон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пластинка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кассета",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Табуретка",
+      "aliases": [
+        "Табурет"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Тумбочка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Полка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Унитаз",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Душ",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Раковина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мыльница",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Зубная паста",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ведро со шваброй",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Прищепка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бельевая верёвка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Удлинитель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гиря",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Молоток",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гвоздь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Отвёртка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пила",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Топор",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гаечный ключ",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Плоскогубцы",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дрель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Рулетка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кисточка",
+      "aliases": [
+        "Кисть"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Малярный валик",
+      "aliases": [
+        "Валик"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Лейка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Грабли",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тачка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Стремянка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тиски",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шуруп",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Изолента",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Паяльник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Наждачка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шляпа",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кепка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шлем",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Галстук",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Куртка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пальто",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Свитер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шорты",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Юбка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пижама",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Халат",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Купальник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сапоги",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кроссовки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тапочки",
+      "aliases": [
+        "Тапки"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Туфли",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Перчатки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ремень",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Наручные часы",
+      "aliases": [
+        "Часы"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Кольцо",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Серьги",
+      "aliases": [
+        "Серёжки"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Бусы",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Браслет",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Солнечные очки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Маска для плавания",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Плащ",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фартук",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шнурки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бантик",
+      "aliases": [
+        "Бант"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Панама",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ласты",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Комбинезон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Жилетка",
+      "aliases": [
+        "Жилет"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Трамвай",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Троллейбус",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Метро",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Такси",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скорая помощь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пожарная машина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Полицейская машина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мотоцикл",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Подводная лодка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Яхта",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Парусник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Катер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Байдарка",
+      "aliases": [
+        "Каяк"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Плот",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Воздушный шар",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дирижабль",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Парашют",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Космический корабль",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Спутник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Летающая тарелка",
+      "aliases": [
+        "НЛО"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Экскаватор",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бульдозер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Подъёмный кран",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бетономешалка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Комбайн",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скейтборд",
+      "aliases": [
+        "Скейт"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Ролики",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Электричка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Паровоз",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Канатная дорога",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Эскалатор",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лифт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тележка из магазина",
+      "aliases": [
+        "Тележка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Мусоровоз",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Эвакуатор",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Квадроцикл",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гидроцикл",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дельтаплан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кабриолет",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лимузин",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Танкер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Буксир",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гоночная машина",
+      "aliases": [
+        "Болид"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Вулкан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Водопад",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пещера",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пустыня",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Оазис",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пальма",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Берёза",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дуб",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пень",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Жёлудь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Подсолнух",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Роза",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тюльпан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ромашка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Одуванчик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Клевер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кувшинка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Камыш",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Озеро",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Болото",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пляж",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Маяк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Айсберг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Планета",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Комета",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Солнечное затмение",
+      "aliases": [
+        "Затмение"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Чёрная дыра",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Смерч",
+      "aliases": [
+        "Торнадо"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Волна",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Холм",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скала",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пирамида",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Эйфелева башня",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мельница",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ферма",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Колодец",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фонтан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Зоопарк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Цирк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Театр",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кинотеатр",
+      "aliases": [
+        "Кино"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Музей",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Библиотека",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Больница",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Школа",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Магазин",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Аптека",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Вокзал",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Аэропорт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Стадион",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бассейн",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Светофор",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пешеходный переход",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дорожный знак",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Небоскрёб",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шалаш",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Хижина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Башня",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Туннель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Железная дорога",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Детская площадка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Карусель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Колесо обозрения",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Американские горки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Палатка с мороженым",
+      "aliases": [
+        "Ларёк"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Остановка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бензоколонка",
+      "aliases": [
+        "Заправка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Парковка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Огород",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Теплица",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пугало",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сеновал",
+      "aliases": [
+        "Стог сена"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Плотина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лунный кратер",
+      "aliases": [
+        "Кратер"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Гейзер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Коралловый риф",
+      "aliases": [
+        "Риф"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Космонавт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Повар",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Врач",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пожарный",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Полицейский",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Строитель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Художник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фотограф",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Почтальон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Водитель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лётчик",
+      "aliases": [
+        "Пилот"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Моряк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Капитан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Рыбак",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фермер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Садовник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Учитель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Музыкант",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Балерина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фокусник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Жонглёр",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Акробат",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Рыцарь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Король",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Королева",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Принц",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ковбой",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ниндзя",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Викинг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мумия",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Русалка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Волшебник",
+      "aliases": [
+        "Маг"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Ведьма",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Супергерой",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Инопланетянин",
+      "aliases": [
+        "Пришелец"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Великан",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Единорог",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Феникс",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дирижёр",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Водолаз",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дворник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Парикмахер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Продавец",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Официант",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шахтёр",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Альпинист",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Турист",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пчеловод",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пастух",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Детектив",
+      "aliases": [
+        "Сыщик"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Судья",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Стюардесса",
+      "aliases": [
+        "Бортпроводник"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Укротитель",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бармалей",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Футбол",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Баскетбол",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Теннис",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бадминтон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Волейбол",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бокс",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шахматы",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Игральные карты",
+      "aliases": [
+        "Карты"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Домино",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Игральный кубик",
+      "aliases": [
+        "Кубик"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Пазл",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Йо-йо",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Воздушный змей",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Батут",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скакалка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Обруч",
+      "aliases": [
+        "Хулахуп"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Гантели",
+      "aliases": [
+        "Гантель"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Штанга",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Боулинг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бильярд",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дартс",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Гольф",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Серфинг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Рыбалка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Медаль",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кубок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пьедестал",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Свисток",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Секундомер",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Футбольные ворота",
+      "aliases": [
+        "Ворота"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Ракетка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мишень",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лук и стрелы",
+      "aliases": [
+        "Лук"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Водяной пистолет",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бумеранг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Фрисби",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мыльные пузыри",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Песочный замок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Настольный теннис",
+      "aliases": [
+        "Пинг-понг"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Шашки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кегли",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Парусная регата",
+      "aliases": [
+        "Регата"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Прыжки в воду",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Перетягивание каната",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Армрестлинг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Скелет",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мозг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Отпечаток пальца",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Борода",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Усы",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Косичка",
+      "aliases": [
+        "Косички"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Лысина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Веснушки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Слёзы",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бицепс",
+      "aliases": [
+        "Мускулы"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Зевота",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Подмигивание",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Чихание",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Храп",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мурашки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Синяк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шишка на лбу",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пятка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ладонь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кулак",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Палец вверх",
+      "aliases": [
+        "Класс"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Солнечный зайчик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Бумажный самолётик",
+      "aliases": [
+        "Самолётик"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Бумажный кораблик",
+      "aliases": [
+        "Кораблик"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Сломанный зонт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Дырявый носок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Горячий чай",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Утренняя зарядка",
+      "aliases": [
+        "Зарядка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Пикник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "День рождения",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Свадьба",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Радуга после дождя",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Карта сокровищ",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сундук с сокровищами",
+      "aliases": [
+        "Сундук"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Необитаемый остров",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пиратский флаг",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Письмо в бутылке",
+      "aliases": [
+        "Бутылка с запиской"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Машина времени",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Волшебная палочка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Ковёр-самолёт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шапка-невидимка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Избушка на курьих ножках",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Баба-Яга",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кощей Бессмертный",
+      "aliases": [
+        "Кощей"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Змей Горыныч",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Золотая рыбка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Царевна-лягушка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Репка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Курочка Ряба",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Красная Шапочка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кот в сапогах",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Три поросёнка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Золушка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Белоснежка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Русалочка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Буратино",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Чебурашка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Винни-Пух",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Карлсон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Айболит",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Емеля на печи",
+      "aliases": [
+        "Емеля"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Конёк-Горбунок",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пробка на дороге",
+      "aliases": [
+        "Пробка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Очередь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Селфи",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Вай-фай",
+      "aliases": [
+        "Wi-Fi"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Смайлик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лайк",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Тень",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Отражение",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Магнит",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Застёжка-молния",
+      "aliases": [
+        "Молния"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Лунатик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Привидение в замке",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кошмар",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сладкий сон",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Домашнее задание",
+      "aliases": [
+        "Домашка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Контрольная",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Перемена",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Звонок с урока",
+      "aliases": [
+        "Звонок"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Двойка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пятёрка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Будильник звонит",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Понедельник",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Выходные",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Отпуск",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Самолёт на взлёте",
+      "aliases": [
+        "Взлёт"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Чемодан на колёсах",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Паспорт",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Билет",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пляжный зонтик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Надувной круг",
+      "aliases": [
+        "Круг"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Солнечный ожог",
+      "aliases": [
+        "Загар"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Комариный укус",
+      "aliases": [
+        "Укус комара"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Дождевик",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Лужа",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Грязные ботинки",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сломанная машина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Спущенное колесо",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Шарик улетел",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кот на дереве",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Собака на прогулке",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Рыбка в аквариуме",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Птичье гнездо",
+      "aliases": [
+        "Гнездо"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Яйцо в гнезде",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Улитка в домике",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пчела на цветке",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Паутина",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мышеловка",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Сыр с дырками",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Мокрый пол",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Кривое зеркало",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Пузырь из жвачки",
+      "aliases": [
+        "Жвачка"
+      ]
+    },
+    {
+      "category": "base",
+      "text": "Голубь",
+      "aliases": []
+    },
+    {
+      "category": "base",
+      "text": "Попкорн в кино",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Кот",
+      "aliases": [
+        "Кошка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Собака",
+      "aliases": [
+        "Пёс"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Рыба",
+      "aliases": [
+        "Рыбка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Мышка",
+      "aliases": [
+        "Мышь"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Ёжик",
+      "aliases": [
+        "Ёж"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Зайчик",
+      "aliases": [
+        "Заяц"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Мишка",
+      "aliases": [
+        "Медведь"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Лиса",
+      "aliases": [
+        "Лисичка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Волк",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Утка",
+      "aliases": [
+        "Уточка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Курица",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Корова",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Свинья",
+      "aliases": [
+        "Поросёнок"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Лошадка",
+      "aliases": [
+        "Лошадь",
+        "Конь"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Птичка",
+      "aliases": [
+        "Птица"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Бабочка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Улитка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Черепаха",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Лягушка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Змея",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Слон",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Жираф",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Лев",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Божья коровка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Пчела",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Паук",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Червяк",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Солнце",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Луна",
+      "aliases": [
+        "Месяц"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Звезда",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Облако",
+      "aliases": [
+        "Тучка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Дождь",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Радуга",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Молния",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Дерево",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Цветок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Гриб",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Трава",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Листок",
+      "aliases": [
+        "Лист"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Яблоко",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Груша",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Банан",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Вишня",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Клубника",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Арбуз",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Морковка",
+      "aliases": [
+        "Морковь"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Огурец",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Помидор",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Картошка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Хлеб",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Сыр",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Яйцо",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Торт",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Мороженое",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Конфета",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Чашка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ложка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Вилка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Тарелка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Кастрюля",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Чайник",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Домик",
+      "aliases": [
+        "Дом"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Окно",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Дверь",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Стул",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Стол",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Кровать",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Лампа",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Часы",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Телевизор",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Телефон",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Книжка",
+      "aliases": [
+        "Книга"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Карандаш",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ручка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ножницы",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Мячик",
+      "aliases": [
+        "Мяч"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Кукла",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Машинка",
+      "aliases": [
+        "Машина"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Кубики",
+      "aliases": [
+        "Кубик"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Пирамидка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Воздушный шарик",
+      "aliases": [
+        "Шарик"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Самолёт",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Поезд",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Автобус",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Лодка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Корабль",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Велосипед",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ракета",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Трактор",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Грузовик",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Вертолёт",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Самокат",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Шапка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Шарф",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Носки",
+      "aliases": [
+        "Носок"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Ботинки",
+      "aliases": [
+        "Ботинок"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Платье",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Футболка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Штаны",
+      "aliases": [
+        "Брюки"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Очки",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Зонтик",
+      "aliases": [
+        "Зонт"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Сумка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Рюкзак",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ключ",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Корона",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Флажок",
+      "aliases": [
+        "Флаг"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Сердечко",
+      "aliases": [
+        "Сердце"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Глаз",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Нос",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ухо",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Рука",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Нога",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Зуб",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Улыбка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Пуговица",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Колесо",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Лестница",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Забор",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Мост",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Гора",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Река",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Море",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Остров",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ведёрко",
+      "aliases": [
+        "Ведро"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Лопатка",
+      "aliases": [
+        "Лопата"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Качели",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Горка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Песочница",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Барабан",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Гитара",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Дудочка",
+      "aliases": [
+        "Дудка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Труба",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Кит",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Акула",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Осьминог",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Краб",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Медуза",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Сова",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Попугай",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Петух",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Цыплёнок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Пингвин",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Обезьяна",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Крокодил",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Зебра",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Динозавр",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Дракон",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Робот",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Принцесса",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Пират",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Клоун",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Привидение",
+      "aliases": [
+        "Призрак"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Колобок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Мыло",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Зубная щётка",
+      "aliases": [
+        "Щётка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Расчёска",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Полотенце",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ванна",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Подушка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Одеяло",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Юла",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Неваляшка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Погремушка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Коляска",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Бегемот",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Енотик",
+      "aliases": [
+        "Енот"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Белочка",
+      "aliases": [
+        "Белка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Ёлочка в лесу",
+      "aliases": [
+        "Ёлка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Гнездо с птенцами",
+      "aliases": [
+        "Гнездо"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Божья коровка на листке",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Улыбающееся солнце",
+      "aliases": [
+        "Солнышко"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Котёнок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Щенок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Ракушка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Рыбка в банке",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Песочный куличик",
+      "aliases": [
+        "Куличик"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Кораблик",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Паровозик",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Самолётик",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Рыцарский замок",
+      "aliases": [
+        "Замок"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Пирожок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Сок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Молоко",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Каша в тарелке",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Банан с бантиком",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Шарики на нитке",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Варежка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Валенок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Сапожки",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Резиновые сапоги",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Дождик",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Капля",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Лужица",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Подарок",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Свеча на торте",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Хвост",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Усы у кота",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Мордочка",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Лапа",
+      "aliases": [
+        "Лапка"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Рог",
+      "aliases": [
+        "Рожки"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Крылья",
+      "aliases": [
+        "Крыло"
+      ]
+    },
+    {
+      "category": "kids",
+      "text": "Перо",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Клюв",
+      "aliases": []
+    },
+    {
+      "category": "kids",
+      "text": "Яйцо с цыплёнком",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ёлка",
+      "aliases": [
+        "Ель"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Дед Мороз",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снегурочка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снеговик",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Гирлянда",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Хлопушка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Бенгальский огонь",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Мандарин",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Подарок под ёлкой",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Носок для подарков",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Северный олень",
+      "aliases": [
+        "Олень"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Сани",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежинка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Санки",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Коньки",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Лыжи",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Варежки",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Шапка с помпоном",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Салат оливье",
+      "aliases": [
+        "Оливье"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Куранты",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Фейерверк",
+      "aliases": [
+        "Салют"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ёлочный шар",
+      "aliases": [
+        "Шарик на ёлку"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Звезда на макушке ёлки",
+      "aliases": [
+        "Звезда на ёлке"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Мишура",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Конфетти",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежок",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Сосулька",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Белый медведь",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Имбирный пряник",
+      "aliases": [
+        "Пряник"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Карамельная трость",
+      "aliases": [
+        "Леденец-трость"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Колокольчик",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Камин",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Санта-Клаус",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Эльф",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Валенки",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ледяная горка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Каток",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежная крепость",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Иглу",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Полярное сияние",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Отрывной календарь",
+      "aliases": [
+        "Календарь"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Маскарадная маска",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Костюм зайчика",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Хоровод",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Еловая шишка",
+      "aliases": [
+        "Шишка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Сугроб",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снегокат",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ватрушка-тюбинг",
+      "aliases": [
+        "Тюбинг"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Мешок с подарками",
+      "aliases": [
+        "Мешок"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Посох Деда Мороза",
+      "aliases": [
+        "Посох"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Тройка лошадей",
+      "aliases": [
+        "Тройка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Снегирь",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Метель",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Морж",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Термос",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Какао с зефиром",
+      "aliases": [
+        "Какао"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пряничный домик",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Новогодний торт",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Холодец",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Селёдка под шубой",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Письмо Деду Морозу",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Новогодняя открытка",
+      "aliases": [
+        "Открытка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Бантик на подарке",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Подарочная коробка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежный шар",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Щелкунчик",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Хрустальная туфелька",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Новогодний носок",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ёлочная игрушка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Дождик на ёлке",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ангелочек",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Свечи на столе",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Лапландия",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Упряжка оленей",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Санта в трубе",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Новогодняя ночь",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Двенадцать часов",
+      "aliases": [
+        "Полночь"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ёлочный базар",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Пингвин на льдине",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежная баба",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Морозные узоры",
+      "aliases": [
+        "Узоры на окне"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Зимний лес",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Медвежья берлога",
+      "aliases": [
+        "Берлога"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Заяц-беляк",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Следы на снегу",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Лыжник",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Фигурист",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Хоккеист",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Шайба",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Клюшка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Сноуборд",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Сноубордист",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ледокол",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Северный полюс",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Елочная гирлянда на доме",
+      "aliases": [
+        "Огни на доме"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Мандариновая долька",
+      "aliases": [
+        "Долька"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Зимняя рыбалка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Прорубь",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ледяной дворец",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежная королева",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Морозко",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Метла у снеговика",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Морковный нос",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Шарф у снеговика",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Носки у камина",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Печенье для Санты",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Молоко и печенье",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Олень Рудольф",
+      "aliases": [
+        "Рудольф"
+      ]
+    },
+    {
+      "category": "phrases",
+      "text": "Кот играет на гитаре",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Бабушка катается на скейтборде",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Слон принимает ванну",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пингвин загорает на пляже",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Робот печёт блины",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Динозавр читает книгу",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Жираф в лифте",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Корова на велосипеде",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Акула в бассейне",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Улитка участвует в гонке",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Медведь ест мёд из бочки",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Собака водит автобус",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Рыба в аквариуме смотрит телевизор",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Курица высиживает футбольный мяч",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пират потерял попугая",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Космонавт гуляет с собакой",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Ёжик делает причёску",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Король застрял в кресле",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Привидение боится темноты",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Дракон чистит зубы",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Повар уронил торт",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Лягушка на троне",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Кит выпускает фонтан",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Сова на ночной смене",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Енот моет посуду",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Мышь ворует сыр",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Черепаха на роликах",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Осьминог играет на барабанах",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Летающая корова",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Тигр в пижаме",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Белка копит орехи в банке",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пчела на свидании с цветком",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Слон на тонком льду",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Робот поливает цветы",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Бабушка вяжет свитер для кота",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Дедушка на рок-концерте",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Папа жарит шашлык под дождём",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Мама в космосе",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Учитель на батуте",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Врач лечит плюшевого мишку",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Супергерой в магазине",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Рыцарь чинит велосипед",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Принцесса чинит машину",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Ниндзя на кухне",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Волшебник потерял шляпу",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пожарный снимает кота с дерева",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Почтальон убегает от собаки",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Фермер доит корову",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Клоун в лифте",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Вампир у стоматолога",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Русалка в ванной",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Инопланетянин в очереди",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Снеговик в Африке",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пингвин в пустыне",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Кактус обнимается",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Солнце в солнечных очках",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Луна спит под одеялом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Туча плачет над городом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Радуга из мороженого",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Дом на курьих ножках убегает",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Машина летит в облаках",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Поезд едет по радуге",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Самолёт из бумаги в небе",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Подводная лодка в ванной",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Воздушный шар уносит дом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пицца летит в космос",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Бутерброд падает маслом вниз",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Арбуз на коньках",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Банан поскользнулся",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Морковь в шляпе",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Огурец в ванной",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Картошка на диване",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Мальчик кормит динозавра",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Девочка дрессирует льва",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Кот читает газету",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Собака отвечает по телефону",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Жираф играет в баскетбол",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Бегемот танцует балет",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Мышь пугает слона",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Слон пугается мыши",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Обезьяна фотографирует туристов",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Крокодил плачет над фильмом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Сурок проспал будильник",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Медведь проснулся зимой",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Заяц обогнал черепаху",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Петух кричит на заре",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Ворона сидит на заборе с сыром",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Лиса и виноград",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Волк в бабушкином чепчике",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Три поросёнка строят дом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Колобок убегает от лисы",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Золушка теряет туфельку",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Чебурашка в телефонной будке",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Карлсон на крыше",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Винни-Пух застрял в норе",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Буратино с длинным носом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Емеля едет на печи",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Бабушка на мотоцикле",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Дедушка в роли диджея",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Котёнок в коробке",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Щенок разорвал подушку",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Хомяк в колесе",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Попугай учит слова",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Рыбак поймал ботинок",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Турист заблудился в лесу",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Альпинист на вершине горы",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Водолаз нашёл сундук",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Художник рисует кота",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Фотограф фотографирует жирафа",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Музыкант играет под дождём",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Певец разбил стекло голосом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Учитель спит на уроке",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Ученик на перемене",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Футболист забил гол",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Вратарь пропустил мяч",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Боксёр-кенгуру",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Утро понедельника",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пятница вечером",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Обед на скорую руку",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Отпуск на море",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Дача летом",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Поход с палаткой",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пробка на дороге из улиток",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Очередь за мороженым",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Селфи с медведем",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Пикник с муравьями",
+      "aliases": []
+    },
+    {
+      "category": "phrases",
+      "text": "Свадьба котов",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Кот спит на подушке",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Собака играет с мячиком",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Рыбка плавает в море",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Солнце светит над домиком",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Девочка с шариком",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Мальчик на велосипеде",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Мишка ест мёд",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Зайчик ест морковку",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Ёжик несёт яблоко",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Птичка в гнезде",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Лягушка на листке",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Божья коровка на цветке",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Бабочка над цветком",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Утята в пруду",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Слон с длинным хоботом",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Жираф с длинной шеей",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Кит в синем море",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Корабль на волнах",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Самолёт над облаками",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Поезд едет по мосту",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Машинка в гараже",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Ракета летит к Луне",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Радуга над лесом",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Дождик и зонтик",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Снеговик с ведром",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Дом с красной крышей",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Дерево с яблоками",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Грибок под ёлочкой",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Торт со свечками",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Мороженое в стаканчике",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Чашка горячего чая",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Кукла в коляске",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Робот танцует",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Динозавр улыбается",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Дракон летит над замком",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Пират на корабле",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Принцесса в короне",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Клоун с шариками",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Котёнок с клубком",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Щенок в будке",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Цыплёнок вылупился из яйца",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Черепаха и улитка",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Лев в короне",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Обезьянка на пальме",
+      "aliases": []
+    },
+    {
+      "category": "kidsPhrases",
+      "text": "Пингвин на льдине",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз застрял в трубе",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снеговик загорает на пляже",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка едет в метро",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Олень учится кататься на коньках",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пингвин наряжает ёлку",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кот уронил ёлку",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снегурочка играет в снежки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Подарок слишком большой для двери",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мандарин в шапке Деда Мороза",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Санки едут без хозяина",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Гирлянда запуталась вокруг кота",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снеговик потерял морковку",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз опоздал на самолёт",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Эльфы упаковывают подарки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Медведь проспал Новый год",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Бой курантов и спящий папа",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Салют над городом",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Хоровод вокруг ёлки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Белка украла ёлочный шарик",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пряничный человечек убегает",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз на сноуборде",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снеговик в сауне",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка в солнечных очках",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Олень с гирляндой на рогах",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пингвины катаются с горки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снегурочка за рулём саней",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Носок с подарками у камина",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мама режет оливье",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Папа лезет за ёлкой на антресоль",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Собака в костюме оленя",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кот спит в подарочной коробке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снежинка на носу",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дети лепят снеговика",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снежная крепость и снежки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Лыжник врезался в сугроб",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Конькобежец на тонком льду",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлочная игрушка разбилась",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Хлопушка выстрелила конфетти",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Бенгальский огонь в руке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Письмо Деду Морозу в почтовом ящике",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз с мешком на велосипеде",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снеговик на юге",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка наряжает сама себя",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мандарины летят как фейерверк",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Новогодний торт падает",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Белый медведь в шарфе",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз фотографирует снеговика",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Подарки под ёлкой ночью",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снегирь на ветке рябины",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Тройка лошадей мчится по снегу",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ледяной дворец снежной королевы",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Сани Деда Мороза в небе",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежный ангел",
+      "aliases": [
+        "ангел на снегу"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ледяная скульптура",
+      "aliases": [
+        "скульптура из льда"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Сугроб у подъезда",
+      "aliases": [
+        "сугроб"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кормушка для птиц",
+      "aliases": [
+        "кормушка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Перчатки на батарее",
+      "aliases": [
+        "варежки на батарее"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Шарф с помпоном",
+      "aliases": [
+        "шарф с помпонами"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ушанка с кокардой",
+      "aliases": [
+        "ушанка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Валенки с галошами",
+      "aliases": [
+        "валенки"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пуховой платок",
+      "aliases": [
+        "платок"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ледоступы",
+      "aliases": [
+        "ледоходы"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Снегоход",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снежный барс",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Полярная сова",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Снегирь на рябине",
+      "aliases": [
+        "снегирь"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Замёрзший фонтан",
+      "aliases": [
+        "фонтан во льду"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Окно в снежинках",
+      "aliases": [
+        "снежинки на окне"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Лопата для снега",
+      "aliases": [
+        "снежная лопата"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Снегоуборщик",
+      "aliases": [
+        "снегоуборочная машина"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Скребок для машины",
+      "aliases": [
+        "скребок для льда"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Заснеженная остановка",
+      "aliases": [
+        "остановка в снегу"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Трамвай в снегу",
+      "aliases": [
+        "снежный трамвай"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Речка подо льдом",
+      "aliases": [
+        "замёрзшая река"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Варежка на заборе",
+      "aliases": [
+        "варежка на изгороди"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пёс в свитере",
+      "aliases": [
+        "собака в свитере"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кот у батареи",
+      "aliases": [
+        "кошка у батареи"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Санки с подарками",
+      "aliases": [
+        "сани с подарками"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Снеговик-дворник",
+      "aliases": [
+        "снеговик с метлой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Северное сияние",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Куранты на башне",
+      "aliases": [
+        "куранты"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Носки с оленями",
+      "aliases": [
+        "носки с оленем"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Подарочный бант",
+      "aliases": [
+        "бант на подарке"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Коробка с сюрпризом",
+      "aliases": [
+        "подарочная коробка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Верхушка ёлки",
+      "aliases": [
+        "макушка ёлки"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Игрушка-ракета",
+      "aliases": [
+        "ёлочная ракета"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Игрушка-сосулька",
+      "aliases": [
+        "ёлочная сосулька"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Бумажная гирлянда",
+      "aliases": [
+        "гирлянда из бумаги"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Серебряная мишура",
+      "aliases": [
+        "мишура"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Праздничная открытка",
+      "aliases": [
+        "новогодняя открытка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ёлка на площади",
+      "aliases": [
+        "городская ёлка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ветка ели в вазе",
+      "aliases": [
+        "еловая ветка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Бенгальский огонёк",
+      "aliases": [
+        "бенгальский огонь"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пакет мандаринов",
+      "aliases": [
+        "много мандаринов"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Оливье в тазике",
+      "aliases": [
+        "тазик оливье"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Шуба на тарелке",
+      "aliases": [
+        "селёдка под шубой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Бутерброд с икрой",
+      "aliases": [
+        "бутерброд с красной икрой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Банка шпрот",
+      "aliases": [
+        "шпроты"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Фаршированное яйцо",
+      "aliases": [
+        "яйцо с начинкой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Холодец в форме",
+      "aliases": [
+        "холодец"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Рулет из лаваша",
+      "aliases": [
+        "лаваш с начинкой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Компот в графине",
+      "aliases": [
+        "графин компота"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Конфета-хлопушка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Шоколадный заяц",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Вафельная гора",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Селёдка в банке",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Кружка с какао",
+      "aliases": [
+        "чашка какао"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Термос в походе",
+      "aliases": [
+        "термос"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Самовар с баранками",
+      "aliases": [
+        "самовар"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Медный подстаканник",
+      "aliases": [
+        "подстаканник"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Гранёный стакан",
+      "aliases": [
+        "стакан с гранями"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Сахар в кубиках",
+      "aliases": [
+        "сахар рафинад"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Эмалированный чайник",
+      "aliases": [
+        "эмалированный чайничек"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Авоська с продуктами",
+      "aliases": [
+        "авоська"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ковёр на стене",
+      "aliases": [
+        "настенный ковёр"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Торшер с бахромой",
+      "aliases": [
+        "торшер"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Хрустальная люстра",
+      "aliases": [
+        "люстра"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кассетный магнитофон",
+      "aliases": [
+        "магнитофон"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кассетный плеер",
+      "aliases": [
+        "плеер с кассетой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Телевизор с антенной",
+      "aliases": [
+        "телевизор с рожками"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Касса с кнопками",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Фотоаппарат-мыльница",
+      "aliases": [
+        "мыльница"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Плёнка в кассете",
+      "aliases": [
+        "фотоплёнка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Грампластинка",
+      "aliases": [
+        "виниловая пластинка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Слайд-проектор",
+      "aliases": [
+        "проектор слайдов"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ретро радиоприёмник",
+      "aliases": [
+        "старое радио"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Швейная машинка",
+      "aliases": [
+        "швейная машина"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Дисковый телефон",
+      "aliases": [
+        "телефон с диском"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Счётчик электричества",
+      "aliases": [
+        "электросчётчик"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пионерский галстук",
+      "aliases": [
+        "красный галстук"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Бумажная пилотка",
+      "aliases": [
+        "пилотка из бумаги"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Значок с Олимпиадой",
+      "aliases": [
+        "олимпийский значок"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Сумка-челнок",
+      "aliases": [
+        "клетчатая сумка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Папка на завязках",
+      "aliases": [
+        "папка с завязками"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пенал с карандашами",
+      "aliases": [
+        "пенал"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Карманные часы",
+      "aliases": [
+        "часы на цепочке"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пакет молока треугольный",
+      "aliases": [
+        "молочный треугольник"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Картонный билет",
+      "aliases": [
+        "билет из картона"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Жвачка из автомата",
+      "aliases": [
+        "автомат с жвачкой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Тетрис на батарейках",
+      "aliases": [
+        "карманный тетрис"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Дискета",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Монитор с кинескопом",
+      "aliases": [
+        "старый монитор"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Мышь с шариком",
+      "aliases": [
+        "шариковая мышь"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Проводной джойстик",
+      "aliases": [
+        "джойстик с проводом"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Телефон-раскладушка",
+      "aliases": [
+        "раскладушка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Телефон с кнопками",
+      "aliases": [
+        "кнопочный телефон"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Брелок-тамагочи",
+      "aliases": [
+        "тамагочи"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Диск в коробке",
+      "aliases": [
+        "компакт диск"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Караоке-микрофон",
+      "aliases": [
+        "микрофон для караоке"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пульт в пакете",
+      "aliases": [
+        "пульт от телевизора"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Сотовая вышка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Карта пополнения",
+      "aliases": [
+        "карта оплаты телефона"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Камера на штативе",
+      "aliases": [
+        "фотоаппарат на штативе"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Видеокассета",
+      "aliases": [
+        "кассета с фильмом"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Надувная мебель",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Роликовые коньки",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Игрушка-пружинка",
+      "aliases": [
+        "пружинка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пластиковая снежинка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Капюшон с ушами",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Ластик в виде кота",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Голографическая наклейка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Портативная колонка",
+      "aliases": [
+        "беспроводная колонка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Селфи-палка",
+      "aliases": [
+        "палка для селфи"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Электронная книга",
+      "aliases": [
+        "читалка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Гарнитура с микрофоном",
+      "aliases": [
+        "наушники с микрофоном"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Экшн-камера",
+      "aliases": [
+        "камера для спорта"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кольцевая лампа",
+      "aliases": [
+        "круглая лампа"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пауэрбанк",
+      "aliases": [
+        "внешний аккумулятор"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Квадрокоптер",
+      "aliases": [
+        "дрон"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Геймпад",
+      "aliases": [
+        "игровой контроллер"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Пиксельный персонаж",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Кот с гитарой",
+      "aliases": [
+        "кошка с гитарой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Собака в шапке",
+      "aliases": [
+        "пёс в шапке"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кот в коробке",
+      "aliases": [
+        "кошка в коробке"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кот с чемоданом",
+      "aliases": [
+        "кошка с чемоданом"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Фламинго на санках",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Робот-пылесос",
+      "aliases": [
+        "робот пылесос"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Тележка супермаркета",
+      "aliases": [
+        "тележка из магазина"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Корзинка с подарками",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Экран видеозвонка",
+      "aliases": [
+        "видеозвонок"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Таймер на смартфоне",
+      "aliases": [
+        "таймер на телефоне"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Браслет с шагами",
+      "aliases": [
+        "фитнес браслет"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Тёплые наушники",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Чехол с блёстками",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Курьер с рюкзаком",
+      "aliases": [
+        "курьер"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Почтомат",
+      "aliases": [
+        "постамат"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Кофе в картонном стакане",
+      "aliases": [
+        "кофе с собой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Шоколадный фонтан",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Вафельная трубочка",
+      "aliases": [
+        "трубочка с начинкой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Сладкая вата",
+      "aliases": [
+        "сахарная вата"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Окошко теремка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Козёл на льду",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Каток под гирляндой",
+      "aliases": [
+        "украшенный каток"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Прорубь с удочкой",
+      "aliases": [
+        "лунка с удочкой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Рыболов в валенках",
+      "aliases": [
+        "зимний рыбак"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Печка с поленьями",
+      "aliases": [
+        "печь с дровами"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Домик из пряников",
+      "aliases": [
+        "пряничный домик"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Снегурочкина шуба",
+      "aliases": [
+        "шуба Снегурочки"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ледяной трон",
+      "aliases": [
+        "трон изо льда"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Красный мешок",
+      "aliases": [
+        "мешок Деда Мороза"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Ёлочная подставка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Деревянные игрушки",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Матрёшка в шарфе",
+      "aliases": [
+        "матрёшка в платке"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Хохломская ложка",
+      "aliases": [
+        "ложка с хохломой"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Гжельская чашка",
+      "aliases": [
+        "чашка с гжелью"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Балалайка в чехле",
+      "aliases": [
+        "балалайка"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Тройка с бубенцами",
+      "aliases": [
+        "тройка лошадей"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Русская печь",
+      "aliases": [
+        "деревенская печь"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Чай со смородиной",
+      "aliases": [
+        "смородиновый чай"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Праздничная афиша",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Уличный продавец ёлок",
+      "aliases": [
+        "продавец ёлок"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Медаль из пряника",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Комета из бумаги",
+      "aliases": [
+        "бумажная комета"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Снег в варежке",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Часы без стрелок",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Игрушечный поезд",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Летящий валенок",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Подарок в носке",
+      "aliases": [
+        "носок с подарком"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Снежная вышка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Замёрзший телефон",
+      "aliases": [
+        "телефон на морозе"
+      ]
+    },
+    {
+      "category": "ny",
+      "text": "Переполненная тарелка",
+      "aliases": []
+    },
+    {
+      "category": "ny",
+      "text": "Маска зайца",
+      "aliases": [
+        "маска кролика"
+      ]
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кот запутался в гирлянде",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка едет в лифте",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снеговик потерял нос",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снеговик читает газету",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз застрял в снегу",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз чинит санки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дед Мороз ловит такси",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Подарок размером с автобус",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Подарок сбежал с полки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снежки летят в окно",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Заяц примеряет коньки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Медведь катается на лыжах",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Лось несёт ёлку",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Сова играет в снежки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Белка прячет мандарин",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёжик в новогодней шапке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ворона украла мишуру",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кот охраняет оливье",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кот греется на чайнике",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кот сидит в валенке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пёс боится хлопушки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пёс едет на санках",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Рыба смотрит из проруби",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Рыбак поймал валенок",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Санки упёрлись в забор",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Санки несутся без водителя",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Лыжник перепутал палки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снежинка упала в чай",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Валенки ушли гулять",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ледяной дворец растаял",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка потеряла верхушку",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Шарик катится под диван",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка везётся в маршрутке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Автобус объезжает снеговика",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Машина в снежном коконе",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Лопата сломалась в сугробе",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Курьер заблудился в метели",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Сосед несёт огромную ёлку",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Замок двери замёрз",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Чайник топит снег",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Термос улетел в сугроб",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Часы спешат к полуночи",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "На ёлке завис будильник",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мандарин спрятался в носке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мандарин рисует снег",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Тазик оливье на троне",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Гора бутербродов рухнула",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Шпроты плывут по столу",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Конфетти в кастрюле",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Холодец убежал из формы",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пельмени выстроились в ряд",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Какао с огромной зефиркой",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Самовар поёт на кухне",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Бутерброд с горой икры",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Леденец примеряет корону",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Салфетка стала снежинкой",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Гость уснул за столом",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Гость забыл свой подарок",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пульт спрятался под салатом",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Тост произносит кот",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кружка в тёплых варежках",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Плёнка застряла в фотоаппарате",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дисковый телефон на ёлке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кассета выпала из плеера",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Чернила на школьной парте",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пенал набит жвачкой",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Игрушка-пружинка на лестнице",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Тамагочи просит еды",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Плеер играет в кармане",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Тетрис у костра",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Проводной телефон на крыше",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Стикер прилип к варежке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кассетный плеер на санках",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Старая антенна ловит снег",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Красный шар в авоське",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Телевизор на чемодане",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ковёр свалился со стены",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Чай из гранёного стакана",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Робот-пылесос собирает мишуру",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Телефон разрядился на морозе",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Курьер катит санки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Селфи на фоне сугроба",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Селфи с ледяной скульптурой",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Дрон носит подарок",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Робот наряжает ёлку",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Часы считают снежинки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Умная колонка в ушанке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Наушник потерялся в снегу",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мемный кот едет на лыжах",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Пингвин снимает ролик",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Шапка прилетела на фонарь",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Подоконник стал катком",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Две варежки в ссоре",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Матрёшка наряжалась на бал",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Матрёшка крутилась на коньках",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кащей примерил валенки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Баба-яга чистит снег",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Теремок засыпало снегом",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Избушка на ледяной горке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Домовой прячет подарки",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кот в сапогах на катке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Спящий медведь в сугробе",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Лиса несёт самовар",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Золотая рыбка в снежинке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Жар-птица на ёлке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ледяной дракон чихает",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Космонавт на празднике",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ракета празднует Новый год",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Вокруг Луны висит мишура",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Салют над старой площадью",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мост в инее",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка отражается во льду",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снежный след к подъезду",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Горка из подушек",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Домик из подарочных коробок",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Зимний пикник на лавочке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снежный шар на ладони",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Фигурист поскользнулся",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Шарф стал длиннее снеговика",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Ёлка нарядила хозяина",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Сани с гигантским мешком",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Кролик грызёт пряник",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снег в ботинке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Лыжник везёт мандарин",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Школьник прячет снежок",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Мишура вокруг чемодана",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Снеговик просит зонтик",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Медведь выучил тост",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Новый год в палатке",
+      "aliases": []
+    },
+    {
+      "category": "nyPhrases",
+      "text": "Хомяк в новогоднем носке",
+      "aliases": []
+    }
+  ]
+}
