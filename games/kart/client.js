@@ -1,35 +1,38 @@
 import * as THREE from "three";
-import { runGame, EntityMap, makeLabel, colorOf, smooth, lerpAngle, axis } from "../../client/lib/shell.js";
+import { runGame, EntityMap, makeLabel, colorOf, smooth, lerpAngle } from "../../client/lib/shell.js";
 
-const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? "th");
+const ordinal = (n) => `${n} м.`;
 let laps = 3;
 
 runGame({
   game: "kart",
-  title: "Kart Rally",
-  tagline: "Arcade racing. Three laps, grass is slow.",
-  help: "W / ↑ accelerate · S / ↓ brake & reverse · A D / ← → steer",
-  stage: { background: 0x87b8e8, fog: [60, 160] },
+  title: "Снежное ралли",
+  tagline: "Три круга по зимней трассе. В сугробах скорость падает.",
+  help: "На телефоне: газ, тормоз/задний ход и поворот руля.",
+  stage: { background: 0xc3dce8 },
   scoreText: (p, msg) => {
     const k = msg.s.k.find((k) => k.id === p.id);
-    return k?.fin != null ? `${k.fin.toFixed(1)}s` : `Lap ${Math.min(laps, (k?.lap ?? 0) + 1)}/${laps}`;
+    if (!k) return `№${p.id} · —`;
+    return k.fin != null ? `№${p.id} · ${ordinal(k.place)} · ${k.fin.toFixed(1).replace('.', ',')} с` : `№${p.id} · ${ordinal(k.place)} · ${Math.min(laps, k.lap + 1)}/${laps}`;
   },
-  bigText: (msg, myId) => {
-    const k = msg.s.k.find((k) => k.id === myId);
-    return k?.fin != null ? `Finished ${ordinal(k.place)}!` : "";
-  },
+  bigText: () => "",
   bannerText: (msg) => {
-    const me = msg.s.k.find((k) => k.id === window.__game.myId);
-    return me ? `${ordinal(me.place)} of ${msg.s.k.length}` : "";
+    const done = msg.s.k.filter(k => k.fin != null).length;
+    return done ? `Финишировали: ${done}/${msg.s.k.length}` : `Снежное ралли · ${laps} круга`;
   },
 
-  create({ scene, camera, myId, info, input }) {
+  create({ scene, camera, info }) {
     laps = info.laps;
-    window.__game.myId = myId;
+    // One fixed common screen, not an individual chase camera. The compact
+    // lower rail stays clear of the track and maps every car number to a name.
+    document.body.dataset.kartScene = "winter";
+    const hudStyle = document.createElement('style');
+    hudStyle.textContent = `body[data-kart-scene=winter] .hud .board{left:12px;right:180px;bottom:12px;top:auto;min-width:0;max-width:none;display:flex;gap:6px;align-items:stretch;padding:7px;flex-wrap:wrap;background:#132a3de8;border-radius:4px}body[data-kart-scene=winter] .hud .board li{min-width:0;flex:1 1 98px;display:grid;gap:3px;margin:0;padding:4px 5px 4px 8px;line-height:1.12;border-left:5px solid var(--c)}body[data-kart-scene=winter] .hud .board li span{max-width:none;font-size:clamp(12px,1.3vw,20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body[data-kart-scene=winter] .hud .board li b{font-size:clamp(10px,1.05vw,16px);font-variant-numeric:tabular-nums;white-space:nowrap}body[data-kart-scene=winter] .hud .menu-return{right:12px;bottom:12px;max-width:160px;padding:12px;font-size:clamp(12px,1.3vw,18px)}body[data-kart-scene=winter] .hud .banner{top:12px;bottom:auto;font-size:clamp(14px,1.7vw,27px);background:#132a3de8;border-radius:4px}@media(max-width:680px){body[data-kart-scene=winter] .hud .board{bottom:61px;right:12px}body[data-kart-scene=winter] .hud .board li{flex-basis:72px}}`;
+    document.head.append(hudStyle);
     const root = new THREE.Group();
     scene.add(root);
 
-    const grass = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x4f9a48 }));
+    const grass = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0xdbeaf0, roughness: 1 }));
     grass.rotation.x = -Math.PI / 2;
     grass.receiveShadow = true;
     root.add(grass);
@@ -50,7 +53,7 @@ runGame({
       const nz = dx / len;
       const w = info.halfWidth;
       pos.push(a.x + nx * w, 0.02, a.z + nz * w, a.x - nx * w, 0.02, a.z - nz * w);
-      const red = i % 2 ? [1, 0.2, 0.2] : [1, 1, 1];
+      const red = Math.floor(i / 2) % 2 ? [0.85, 0.12, 0.16] : [1, 0.96, 0.81];
       curbPos.push(a.x + nx * (w + 0.6), 0.03, a.z + nz * (w + 0.6), a.x + nx * w, 0.03, a.z + nz * w);
       curbPos.push(a.x - nx * w, 0.03, a.z - nz * w, a.x - nx * (w + 0.6), 0.03, a.z - nz * (w + 0.6));
       curbCol.push(...red, ...red, ...red, ...red);
@@ -68,7 +71,7 @@ runGame({
       g.computeVertexNormals();
       return g;
     };
-    const road = new THREE.Mesh(strip(pos, 2), new THREE.MeshStandardMaterial({ color: 0x3a3d45, side: THREE.DoubleSide }));
+    const road = new THREE.Mesh(strip(pos, 2), new THREE.MeshStandardMaterial({ color: 0x32465b, roughness: .92, side: THREE.DoubleSide }));
     road.receiveShadow = true;
     root.add(road);
     const curbGeo = strip(curbPos, 4);
@@ -95,18 +98,42 @@ runGame({
     line.position.set(pts[0].x, 0.05, pts[0].z);
     root.add(line);
 
-    // A few trees so speed reads well.
-    const treeMat = new THREE.MeshStandardMaterial({ color: 0x2f6d33 });
-    for (let i = 0; i < 60; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = 52 + Math.random() * 40;
-      const tree = new THREE.Mesh(new THREE.ConeGeometry(1.5, 5, 7), treeMat);
-      tree.position.set(Math.cos(a) * r, 2.5, Math.sin(a) * r);
-      tree.castShadow = true;
-      root.add(tree);
+    // Compact original low-poly winter scenery, deliberately outside the
+    // authoritative driving zone (including the four metre snow run-off).
+    const rng = (() => { let x = 8172026; return () => { x = (Math.imul(x,1664525)+1013904223)>>>0; return x/4294967296; }; })();
+    const dummy = new THREE.Object3D();
+    function instance(geometry,material,items,transform){
+      const m = new THREE.InstancedMesh(geometry,material,items.length);
+      items.forEach((v,i)=>{ dummy.position.set(0,0,0);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);transform(dummy,v,i);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix); });
+      m.instanceMatrix.needsUpdate=true;root.add(m);return m;
     }
+    function trackDistance(x,z){let d=Infinity;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],dx=b.x-a.x,dz=b.z-a.z;const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz)));d=Math.min(d,Math.hypot(x-a.x-t*dx,z-a.z-t*dz));}return d;}
+    const green=new THREE.MeshStandardMaterial({color:0x165650,roughness:.92}),frost=new THREE.MeshStandardMaterial({color:0xf0f6f5,roughness:1}),bark=new THREE.MeshStandardMaterial({color:0x755c53,roughness:1});
+    const locations=[];
+    for(let i=0;i<350&&locations.length<46;i++){const x=(rng()-.5)*99,z=(rng()-.5)*72;if(trackDistance(x,z)<14||locations.some(p=>Math.hypot(p.x-x,p.z-z)<3.7))continue;locations.push({x,z,size:.80+rng()*.45});}
+    instance(new THREE.CylinderGeometry(.13,.22,1.3,6),bark,locations,(o,p)=>{o.position.set(p.x,.60*p.size,p.z);o.scale.setScalar(p.size)});
+    const tiers=locations.flatMap(p=>[0,1,2].map(j=>({...p,j})));
+    instance(new THREE.ConeGeometry(1.37,2.1,7),green,tiers,(o,p)=>{const a=(1-p.j*.20)*p.size;o.scale.set(a,a,a);o.position.set(p.x,(1.5+p.j*.98)*p.size,p.z)});
+    instance(new THREE.ConeGeometry(1.05,1.55,7),frost,tiers,(o,p)=>{const a=(1-p.j*.20)*p.size;o.scale.set(a,a,a);o.position.set(p.x,(1.87+p.j*.98)*p.size,p.z)});
+    // A broad low snowbank is decorative, not a blocking obstacle.
+    const bank=pts.filter((_,i)=>i%3===0).flatMap((a,j)=>{const i=j*3,b=pts[(i+1)%n],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);return [-1,1].map(side=>({x:a.x-side*dz/l*12,z:a.z+side*dx/l*12,size:.6+rng()*.6}))});
+    instance(new THREE.SphereGeometry(1,8,5),frost,bank,(o,p)=>{o.position.set(p.x,.10,p.z);o.scale.set(p.size,.20,p.size)});
+    // Long broken centreline emphasizes the direction of travel. Small
+    // painted chevrons at four strategic bends are not fake checkpoints.
+    const dashMat=new THREE.MeshBasicMaterial({color:0xd9e8ee});
+    const dashes=pts.filter((_,i)=>i%4===0&&i!==0).map((a,j)=>{const i=pts.indexOf(a),b=pts[(i+1)%n];return {x:a.x,z:a.z,h:Math.atan2(b.x-a.x,b.z-a.z)}});
+    instance(new THREE.BoxGeometry(.14,.015,2.1),dashMat,dashes,(o,p)=>{o.position.set(p.x,.045,p.z);o.rotation.y=p.h});
+    const chevronShape=new THREE.Shape();chevronShape.moveTo(-.70,-.72);chevronShape.lineTo(0,.35);chevronShape.lineTo(.70,-.72);chevronShape.lineTo(.40,-.72);chevronShape.lineTo(0,-.10);chevronShape.lineTo(-.40,-.72);chevronShape.closePath();
+    const chevron=new THREE.ShapeGeometry(chevronShape);chevron.rotateX(-Math.PI/2);chevron.rotateY(Math.PI);
+    const arrows=[12,36,60,84].map(i=>{const a=pts[i],b=pts[(i+1)%n];return {x:a.x,z:a.z,h:Math.atan2(b.x-a.x,b.z-a.z)}});
+    instance(chevron,new THREE.MeshBasicMaterial({color:0xffd57a,side:THREE.DoubleSide}),arrows,(o,p)=>{o.position.set(p.x,.055,p.z);o.rotation.y=p.h});
+    // Start and halfway checkpoint: modest racing flags outside the barriers.
+    const poleMat=new THREE.MeshStandardMaterial({color:0x8d9ba4,roughness:.7}),flags=[];
+    for(const i of [0,Math.floor(n/2)]){const a=pts[i],b=pts[(i+1)%n],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);for(const side of [-1,1]){const x=a.x-dz/l*side*11,z=a.z+dx/l*side*11;flags.push({x,z});const flag=new THREE.Mesh(new THREE.BoxGeometry(1.4,.85,.08),new THREE.MeshStandardMaterial({color:i===0?0xc73738:0x277392}));flag.position.set(x+.64,3.0,z);root.add(flag)}}
+    instance(new THREE.CylinderGeometry(.075,.075,3.4,6),poleMat,flags,(o,p)=>o.position.set(p.x,1.7,p.z));
+    // One small illuminated holiday tree in the centre of the circuit.
+    const center=locations.find(p=>Math.hypot(p.x,p.z)<10);if(center){const ornaments=[];for(let j=0;j<20;j++){const h=.95+j*.125,a=j*2.39,rr=1.1*(1-j/26)*center.size;ornaments.push({x:center.x+Math.cos(a)*rr,y:h*center.size,z:center.z+Math.sin(a)*rr})}instance(new THREE.SphereGeometry(.11,6,5),new THREE.MeshBasicMaterial({color:0xffcf72}),ornaments,(o,p)=>o.position.set(p.x,p.y,p.z));}
 
-    const names = new Map();
     const karts = new EntityMap(root, (e) => {
       const g = new THREE.Group();
       const body = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 2.4), new THREE.MeshStandardMaterial({ color: colorOf(e.id) }));
@@ -122,18 +149,32 @@ runGame({
         w.position.set(x, 0.35, z);
         g.add(w);
       }
-      const label = makeLabel(names.get(e.id) ?? "");
-      label.position.y = 2.2;
+      const label = makeLabel(String(e.id));
+      label.scale.set(2.6,1.3,1);
+      label.position.y = 1.8;
       g.add(label);
+      const marker=new THREE.Mesh(new THREE.RingGeometry(1.38,1.58,20),new THREE.MeshBasicMaterial({color:colorOf(e.id),side:THREE.DoubleSide}));marker.rotation.x=-Math.PI/2;marker.position.y=.065;g.add(marker);
       return g;
     });
 
     let latest = null;
-    const look = new THREE.Vector3();
+    // Fit full road + legal snow run-off at any screen aspect. A shallow
+    // perspective angle preserves visible physical depth without hiding cars.
+    let lastCameraKey="";
+    function fitCamera(){
+      const aspect=Math.max(.5,camera.aspect||innerWidth/innerHeight),compact=innerWidth<=680,key=`${aspect}:${compact}`;if(key===lastCameraKey)return;lastCameraKey=key;
+      const minX=Math.min(...pts.map(p=>p.x)),maxX=Math.max(...pts.map(p=>p.x)),minZ=Math.min(...pts.map(p=>p.z)),maxZ=Math.max(...pts.map(p=>p.z));
+      const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2;
+      const halfX=(maxX-minX)/2+info.halfWidth+9,halfZ=(maxZ-minZ)/2+info.halfWidth+10;
+      camera.fov=43;const tan=Math.tan(camera.fov*Math.PI/360);
+      const distance=Math.max(halfZ/(tan*.82),halfX/(tan*aspect*.91))*(compact?1.13:1);
+      // Compensate for bottom rail, place track a little above screen centre.
+      const targetZ=cz+(compact?9:5);camera.position.set(cx,distance*.985,targetZ+distance*.17);camera.lookAt(cx,0,targetZ);camera.updateProjectionMatrix();
+    }
+    fitCamera();
     return {
       state(msg) {
         latest = msg;
-        for (const p of msg.players) names.set(p.id, p.name);
       },
       frame(dt) {
         if (!latest) return;
@@ -144,21 +185,12 @@ runGame({
           g.position.z += (e.z - g.position.z) * t;
           g.rotation.y = fresh ? e.h : lerpAngle(g.rotation.y, e.h, t);
         });
-        const me = karts.get(myId);
-        if (me) {
-          const h = me.rotation.y;
-          const want = new THREE.Vector3(me.position.x - Math.sin(h) * 9, 4.5, me.position.z - Math.cos(h) * 9);
-          camera.position.lerp(want, smooth(dt, 5));
-          look.set(me.position.x + Math.sin(h) * 4, 1, me.position.z + Math.cos(h) * 4);
-          camera.lookAt(look);
-        }
-        input({
-          throttle: axis(["KeyS", "ArrowDown"], ["KeyW", "ArrowUp"]),
-          steer: axis(["KeyA", "ArrowLeft"], ["KeyD", "ArrowRight"]),
-        });
+        fitCamera();
       },
       dispose() {
         scene.remove(root);
+        root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){for(const m of Array.isArray(o.material)?o.material:[o.material]){m.map?.dispose();m.dispose()}}});
+        hudStyle.remove();delete document.body.dataset.kartScene;
       },
     };
   },

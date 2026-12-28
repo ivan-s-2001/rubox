@@ -2,7 +2,13 @@
 // Last one riding wins the round, first to ROUNDS_TO_WIN round wins takes the match.
 // The grid steps at STEP_HZ, independent of the room tick; trails go out as corner points.
 
-import { ffaResult } from "../../server/util.js";
+import { ranking } from "../../server/util.js";
+
+function localizedResult(room) {
+  const rank = ranking(room), top = rank[0];
+  const winner = !top || rank[1]?.score === top.score ? "Ничья!" : `Победитель: ${top.name}`;
+  return { winner, ranking: rank };
+}
 
 const SIZE = 48; // cells per side, cell = 1 m, coordinates 0..SIZE-1
 const STEP_HZ = 16;
@@ -102,6 +108,7 @@ export function createGame() {
     },
     start(room) {
       round = 0;
+      pause = 0;
       roundWinner = null;
       newRound(room);
     },
@@ -127,7 +134,7 @@ export function createGame() {
         alive.sort((a, b) => b[1].trail.length - a[1].trail.length);
         const winner = alive[0] && room.players.get(alive[0][0]);
         if (winner) winner.score++;
-        roundWinner = winner ? winner.name : "Nobody";
+        roundWinner = winner ? winner.name : "Никто";
         pause = ROUND_PAUSE;
       }
     },
@@ -135,11 +142,11 @@ export function createGame() {
     result(room) {
       if (pause > 0 && pause < 1.5) {
         const champ = [...room.players.values()].find((p) => p.score >= ROUNDS_TO_WIN);
-        if (champ) return ffaResult(room, ` ${champ.score} rounds`);
+        if (champ) return localizedResult(room);
       }
       return null;
     },
-    timeUp: (room) => ffaResult(room),
+    timeUp: localizedResult,
 
     snapshot() {
       return {

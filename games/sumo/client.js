@@ -25,7 +25,7 @@ runGame({
     water.rotation.x = -Math.PI / 2; water.position.y = -2.05; root.add(water);
     const floe = new THREE.Group(); root.add(floe);
     const ice = cylinder(1, .84, 1.15, 64, mat(0x669fc3, .50, .08));
-    ice.position.y = -.575; floe.add(ice);
+    ice.position.y = -.715; floe.add(ice);
     const cap = cylinder(1, 1, .13, 64, mat(0xcbe9ef, .84));
     cap.position.y = -.065; floe.add(cap);
     const inner = new THREE.Mesh(new THREE.TorusGeometry(.975, .013, 6, 96), new THREE.MeshBasicMaterial({ color: 0xf6d88c }));
@@ -76,12 +76,12 @@ runGame({
       const pom=sphere(.14,bodyMat,10);pom.position.y=2.9;actor.add(pom);
       for(const x of [-.19,.19]){const eye=sphere(.10,eyeWhite,10);eye.position.set(x,2.06,.47);const pupil=sphere(.05,coal,8);pupil.position.set(x,2.07,.55);actor.add(eye,pupil);const mitten=sphere(.28,jacket,12);mitten.position.set(x<0?-1.0:1.0,1.04,.16);actor.add(mitten);}
       const nose=new THREE.Mesh(new THREE.ConeGeometry(.095,.22,10),noseMat);nose.rotation.x=Math.PI/2;nose.position.set(0,1.92,.59);actor.add(nose);
-      const label=makeLabel(names.get(e.id) ?? "");label.position.y=3.45;g.add(label);
+      const label=makeLabel(names.get(e.id) ?? "");label.position.y=3.45;label.scale.set(4.8,1.2,1);g.add(label);
       const mark=new THREE.Mesh(new THREE.CircleGeometry(.99,24),shadowMat);mark.rotation.x=-Math.PI/2;mark.position.y=.027;g.add(mark);
       g.userData.actor=actor;g.userData.mark=mark;g.userData.label=label;return g;
     });
     // Whole arena and all five players stay visible on a common TV.
-    camera.position.set(0,39,35);camera.lookAt(0,0,0);
+    camera.position.set(0,30,27);camera.lookAt(0,0,0);
     let latest=null;
     return {
       state(msg){ latest=msg; for(const p of msg.players) names.set(p.id,p.name); },

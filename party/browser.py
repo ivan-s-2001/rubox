@@ -23,7 +23,7 @@ try:
   for game in games:
    host.locator('#game-'+game).click();host.locator('#game-'+game+'.selected').wait_for()
    host.locator('#start').click();host.wait_for_url('**/games/'+game+'/index.html');host.wait_for_function("()=>window.__game?.phase==='playing'",timeout=20000)
-   host.locator('canvas').wait_for();assert host.evaluate("()=>window.__game.state.players.length===5")
+   host.locator('canvas').wait_for();host.screenshot(path=str(shots/('winter-'+game+'-active.png')));assert host.evaluate("()=>window.__game.state.players.length===5")
    for phone in players:
     phone.locator('.control').first.wait_for();assert phone.evaluate('()=>document.documentElement.scrollWidth<=innerWidth');control=phone.locator('.control').first;box=control.bounding_box();phone.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);phone.mouse.down();phone.wait_for_timeout(220);phone.mouse.up()
    host.wait_for_timeout(1200);host.screenshot(path=str(shots/('winter-'+game+'.png')));players[0].screenshot(path=str(shots/('winter-'+game+'-phone.png')))

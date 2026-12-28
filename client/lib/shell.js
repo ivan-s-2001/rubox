@@ -122,7 +122,7 @@ export async function runGame(def){
       const playerKey=JSON.stringify(m.players.map(p=>[p.id,p.score,p.online,def.scoreText?.(p,m)]));if(playerKey!==lastHud){lastHud=playerKey;board.replaceChildren(...(m.phase==='over'&&m.result?.ranking?m.result.ranking.map(r=>m.players.find(p=>p.id===r.id)).filter(Boolean):[...m.players].sort((a,b)=>b.score-a.score)).map(p=>{const color=colorOf(p.id),li=el('li',{},el('span',{textContent:p.name}),el('b',{textContent:def.scoreText?.(p,m)??p.score}));li.style.setProperty('--c','#'+color.toString(16).padStart(6,'0'));return li}))}
       const mm=m.timer==null?'':Math.floor(m.timer/60)+':'+String(m.timer%60).padStart(2,'0');
       banner.textContent=m.phase==='countdown'?'Приготовьтесь':m.phase==='over'?'Игра завершена':(def.bannerText?.(m)||def.title)+' · '+mm;
-      big.textContent=m.phase==='countdown'?String(m.timer):m.phase==='over'?(m.result?.winner||'Раунд завершён'):(def.bigText?.(m,0)||'');
+      big.dataset.phase=m.phase;big.textContent=m.phase==='countdown'?String(m.timer):m.phase==='over'?(m.result?.winner||'Раунд завершён'):(def.bigText?.(m,0)||'');
       btn.hidden=false;btn.textContent=m.phase==='over'?'В меню':'Завершить раунд';
    }
  },code=>{if(code===1008){save(hostKey,null);location.replace('/')}else banner.textContent='Восстанавливаем связь…'});

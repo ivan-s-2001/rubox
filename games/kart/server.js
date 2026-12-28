@@ -157,7 +157,7 @@ export function createGame() {
       const rest = [...karts.entries()].filter(([id]) => !finished.includes(id)).sort((a, b) => b[1].progress - a[1].progress).map(([id]) => id);
       const rank = [...finished, ...rest].map((id) => room.players.get(id)).filter(Boolean);
       for (const p of room.players.values()) p.score = karts.get(p.id)?.lap ?? 0;
-      const winner = order[0] ? `${room.players.get(order[0].id)?.name} wins in ${order[0].time.toFixed(1)}s` : `${rank[0]?.name} was ahead`;
+      const winner = order[0] ? `${room.players.get(order[0].id)?.name ?? "Игрок"} победил! ${order[0].time.toFixed(1).replace(".", ",")} с` : `${rank[0]?.name ?? "Никто"} — впереди по дистанции`;
       return { winner, ranking: rank.map((p) => ({ id: p.id, name: p.name, score: p.score })) };
     },
 
