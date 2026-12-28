@@ -16,7 +16,7 @@ try:
   host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','800')),'height':int(os.getenv('RUBOX_TV_HEIGHT','600'))});host.on('pageerror',lambda e:errors.append(str(e)));host.goto(base);host.locator('#create').click();code=host.locator('.code').inner_text();ps=[]
   for i in range(10):
    ctx=browser.new_context(viewport={'width':320,'height':568},has_touch=True,is_mobile=True);phone=ctx.new_page();phone.on('pageerror',lambda e:errors.append(str(e)));phone.goto(base+'/?join='+code);phone.locator('#name').fill('Игрок '+str(i+1));phone.locator('#join button').click();phone.locator('#ready').click();phone.get_by_role('button',name='Отменить готовность').wait_for();ps.append(phone)
-  host.locator('#pack-mode').select_option('classic');host.wait_for_timeout(500);host.locator('#speech-duration').select_option('60000');host.wait_for_timeout(500);host.locator('#start').click();host.locator('.bunker-tv[data-beat=catastrophe]').wait_for()
+  host.locator('#pack-mode').select_option('classic');host.wait_for_timeout(500);assert host.locator('#speech-duration,#debate-duration').count()==0;host.locator('#start').click();host.locator('.bunker-tv[data-beat=catastrophe]').wait_for();assert host.locator('.bkr-clock').count()==0
   for beat in ('shelter','briefing'):
    host.locator('.bkr-next').click();host.locator('.bunker-tv[data-beat='+beat+']').wait_for()
   host.locator('.bkr-next').click();host.locator('.bunker-tv[data-phase=reveal]').wait_for()
@@ -29,7 +29,7 @@ try:
     if idx==9:host.screenshot(path=str(shots/f'bunker10-round{round_no+1}.png'))
     phone.locator('[data-bp=done]').click()
    host.locator('.bunker-tv[data-phase=discussion]').wait_for();host.locator('.bkr-next').click()
-  host.locator('.bunker-tv[data-phase=vote]').wait_for();host.screenshot(path=str(shots/'bunker10-vote.png'));assert reveals==20
+  host.locator('.bunker-tv[data-phase=vote]').wait_for();assert host.locator('.bkr-clock').count()==1;host.screenshot(path=str(shots/'bunker10-vote.png'));assert reveals==20
   for phone in ps:
    assert phone.locator('[data-bp=vote]:enabled').count()==9
    assert phone.locator('details.bp-person').count()==10

@@ -32,23 +32,24 @@ try:
   ps=[]
   for i in range(5):
    ctx=browser.new_context(viewport={'width':320,'height':568},has_touch=True,is_mobile=True);phone=ctx.new_page();phone.on('pageerror',lambda e:errors.append(str(e)));phone.goto(join);phone.locator('#name').fill('Игрок '+str(i+1));phone.locator('#join button').click();phone.locator('#ready').click();phone.get_by_role('button',name='Отменить готовность').wait_for();ps.append(phone)
-  host.locator('#speech-duration').select_option('30000');delay(host,500);host.locator('#debate-duration').select_option('45000');delay(host,500);host.screenshot(path=str(shots/'bunker-lobby.png'))
+  assert host.locator('#speech-duration,#debate-duration').count()==0;host.screenshot(path=str(shots/'bunker-lobby.png'))
   host.locator('#start').click();host.locator('.bunker-tv[data-phase=intro]').wait_for()
   host.locator('.bunker-tv[data-beat=catastrophe]').wait_for(timeout=10000);host.screenshot(path=str(shots/'bunker-catastrophe.png'))
   assert all(phone.locator('.bp-card-text').count()==0 for phone in ps),'private cards before briefing'
-  host.locator('.bunker-tv[data-beat=shelter]').wait_for(timeout=185000);host.screenshot(path=str(shots/'bunker-shelter.png'))
+  assert host.locator('.bkr-clock').count()==0;assert all(phone.locator('.bp-clock').count()==0 for phone in ps);host.wait_for_function('()=>window.__voiceEnds>=1',timeout=90000);host.locator('.bkr-next').click();host.locator('.bunker-tv[data-beat=shelter]').wait_for(timeout=10000);host.screenshot(path=str(shots/'bunker-shelter.png'))
   assert all(phone.locator('.bp-card-text').count()==0 for phone in ps),'private cards before briefing'
-  host.locator('.bunker-tv[data-beat=briefing]').wait_for(timeout=185000);host.screenshot(path=str(shots/'bunker-briefing.png'));assert host.locator('.bkr-card-row.bkr-hidden').count()==30
+  assert host.locator('.bkr-clock').count()==0;host.wait_for_function('()=>window.__voiceEnds>=3',timeout=90000);host.locator('.bkr-next').click();host.locator('.bunker-tv[data-beat=briefing]').wait_for(timeout=10000);host.screenshot(path=str(shots/'bunker-briefing.png'));assert host.locator('.bkr-card-row.bkr-hidden').count()==30
   for phone in ps:phone.locator('.bp-card-text').first.wait_for()
   secrets=[phone.locator('.bp-card-text').first.inner_text() for phone in ps]
   assert all(secret not in host.locator('body').inner_text() for secret in secrets),'hidden card leaked'
-  host.locator('.bunker-tv[data-phase=reveal]').wait_for(timeout=185000)
+  assert host.locator('.bkr-clock').count()==0;host.wait_for_function('()=>window.__voiceEnds>=4',timeout=90000);host.locator('.bkr-next').click();host.locator('.bunker-tv[data-phase=reveal]').wait_for(timeout=10000)
   assert host.evaluate('()=>window.__voicePlays')>=3,voice_responses
   assert host.evaluate('()=>window.__voiceEnds')>=3
   assert not host.evaluate('()=>window.__voiceOverlap')
   reveals=0;votes=0;seen=set();steps=0
   while phase(host)!='final' and steps<120:
    steps+=1;stage=phase(host);delay(host,100)
+   assert host.locator('.bkr-clock').count()==(1 if stage in ('vote','runoff') else 0),stage
    if stage=='reveal':
     candidate=None
     for _ in range(20):
@@ -67,7 +68,7 @@ try:
     if reveals==1:
      host.screenshot(path=str(shots/'bunker-reveal.png'));candidate.screenshot(path=str(shots/'bunker-phone-reveal.png'))
      # Reconnect preserves own dossier and current speaker, resume safely.
-     host.get_by_role('button',name='Пауза',exact=True).click();host.get_by_role('button',name='Продолжить',exact=True).wait_for();candidate.reload();candidate.locator('.bp-card-text').first.wait_for();host.get_by_role('button',name='Продолжить',exact=True).click();candidate.locator('[data-bp=done]').wait_for()
+     candidate.reload();candidate.locator('[data-bp=done]').wait_for();assert candidate.locator('.bp-clock').count()==0
     candidate.locator('[data-bp=done]').click();delay(host,150)
    elif stage in ('discussion','elimination'):
     if stage not in seen:host.screenshot(path=str(shots/('bunker-'+stage+'.png')));seen.add(stage)
@@ -92,7 +93,7 @@ try:
       text.fill('Я организую тепло и распределю запасы.');phone.locator('[data-bp=advice-confirm]').click();delay(host,160)
     if phase(host)=='threat':host.locator('.bkr-next').click();delay(host,180)
    else:raise AssertionError(stage)
-  assert phase(host)=='final',(reveals,votes,phase(host));assert reveals==17,reveals;assert votes>=9,votes;assert host.locator('.bkr-card-row.bkr-open').count()==17
+  assert phase(host)=='final',(reveals,votes,phase(host));assert host.locator('.bkr-clock').count()==0;assert reveals==17,reveals;assert votes>=9,votes;assert host.locator('.bkr-card-row.bkr-open').count()==17
   host.screenshot(path=str(shots/'bunker-final.png'));assert host.locator('.bkr-dossier-column').count()==5;assert host.evaluate('()=>[...document.querySelectorAll(".bkr-dossier-column")].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1})');ps[0].screenshot(path=str(shots/'bunker-phone-final.png'))
   assert not host.evaluate('()=>window.__voiceOverlap');assert sum(status==200 for _,status in voice_responses)>=3;print('PASS 5 actual browsers, 17 sequential reveals, '+str(votes)+' votes, final; actual voice starts '+str(host.evaluate('()=>window.__voicePlays')),flush=True)
   for phone in ps:assert phone.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')

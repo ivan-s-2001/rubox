@@ -33,20 +33,20 @@ export function validatePack(raw:unknown):Pack{
 function hash(s:string):number{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
 function rng(seed:number){let n=seed>>>0;return()=>{n=(n+0x6d2b79f5)>>>0;let t=n;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 function shuffle<T>(xs:readonly T[],random:()=>number):T[]{const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const durations:Record<Pace,Record<Phase,number|null>>={standard:{intro:15000,reveal:20000,discussion:60000,vote:30000,runoff:30000,elimination:8000,threat:90000,final:null},fast:{intro:8000,reveal:12000,discussion:35000,vote:20000,runoff:20000,elimination:5000,threat:45000,final:null}}
-const introDurations:Record<Pace,Record<IntroBeat,number>>={standard:{catastrophe:25000,shelter:25000,briefing:12000},fast:{catastrophe:15000,shelter:15000,briefing:12000}}
+const voteDuration:Record<Pace,number>={standard:30000,fast:20000}
 const alive=(g:Game)=>g.players.filter(p=>p.alive)
-function phase(g:Game,p:Phase,now:number){g.phase=p;g.revision++;g.phaseId=g.gameId+':'+g.revision;g.deadline=durations[g.pace][p]===null?null:now+(p==='discussion'?g.timing.discussionMs:durations[g.pace][p]!);g.paused=false;g.remainingMs=null;if(p!=='intro')g.introBeat=null;if(p!=='reveal'){g.activeId=null;g.speakerStage=null}return g}
+function phase(g:Game,p:Phase,now:number){g.phase=p;g.revision++;g.phaseId=g.gameId+':'+g.revision;g.deadline=p==='vote'||p==='runoff'?now+voteDuration[g.pace]:null;g.paused=false;g.remainingMs=null;if(p!=='intro')g.introBeat=null;if(p!=='reveal'){g.activeId=null;g.speakerStage=null}return g}
 export function createGame({pack,playerIds,seed,now,gameId,pace='standard',timing={}}:{pack:unknown;playerIds:readonly string[];seed:number|string;now:number;gameId:string;pace?:Pace;timing?:Timing}):Game{
  const bank=validatePack(pack);if(pace!=='standard'&&pace!=='fast')fail('Некорректный темп игры');if(playerIds.length<4||playerIds.length>10||new Set(playerIds).size!==playerIds.length||playerIds.some(id=>!id||id==='__proto__'||id==='constructor'||id==='prototype'))fail('Нужно от 4 до 10 разных участников');
  if(timing.speechMs!==undefined&&![30000,45000,60000].includes(timing.speechMs))fail('Некорректное время выступления');if(timing.discussionMs!==undefined&&![45000,60000,90000].includes(timing.discussionMs))fail('Некорректное время обсуждения');
- const configured={speechMs:timing.speechMs??(pace==='fast'?23000:45000),discussionMs:timing.discussionMs??durations[pace].discussion!};
+ // Deprecated timing fields kept in DTO for older local clients; only voting is timed.
+ const configured={speechMs:timing.speechMs??45000,discussionMs:timing.discussionMs??60000};
  const capacity=Math.floor(playerIds.length/2),rounds=1+playerIds.length-capacity;
  if(bank.categories.length<rounds||bank.categories.some(c=>c.cards.length<playerIds.length))fail('В наборе не хватает разных характеристик для этой компании');
  const nseed=typeof seed==='number'?seed>>>0:hash(seed);const random=rng(nseed);
  const players:Player[]=playerIds.map(id=>({id,alive:true,cards:[]}));
  for(const c of bank.categories){const shuffled=shuffle(c.cards,random);players.forEach((p,i)=>{const x=shuffled[i];p.cards.push({...x,id:c.id+':'+x.id,categoryId:c.id,title:c.title,revealed:false})})}
- return{gameId,pace,timing:configured,revision:0,phaseId:gameId+':0',phase:'intro',introBeat:'catastrophe',round:1,rounds,capacity,scenario:bank.scenarios[Math.floor(random()*bank.scenarios.length)],players,deadline:now+introDurations[pace].catastrophe,paused:false,remainingMs:null,revealedThisRound:[],speakerIndex:0,activeId:null,speakerStage:null,lastRevealed:null,votes:{},candidates:[],result:null,seed:nseed,advice:{}}
+ return{gameId,pace,timing:configured,revision:0,phaseId:gameId+':0',phase:'intro',introBeat:'catastrophe',round:1,rounds,capacity,scenario:bank.scenarios[Math.floor(random()*bank.scenarios.length)],players,deadline:null,paused:false,remainingMs:null,revealedThisRound:[],speakerIndex:0,activeId:null,speakerStage:null,lastRevealed:null,votes:{},candidates:[],result:null,seed:nseed,advice:{}}
 }
 function voteFinished(g:Game,now:number){
  const counts:Record<string,number>=Object.fromEntries(g.candidates.map(id=>[id,0])); for(const id of Object.values(g.votes)){if(Object.hasOwn(counts,id))counts[id]++}
@@ -59,7 +59,7 @@ function voteFinished(g:Game,now:number){
 function beginReveal(g:Game,now:number){g.speakerIndex=0;g.activeId=alive(g)[0].id;g.speakerStage='choose';g.lastRevealed=null;return phase(g,'reveal',now)}
 function nextSpeaker(g:Game,now:number){g.speakerIndex++;const next=alive(g)[g.speakerIndex];if(!next){return phase(g,'discussion',now)}g.activeId=next.id;g.speakerStage='choose';g.lastRevealed=null;return phase(g,'reveal',now)}
 function newRound(g:Game,now:number){g.round++;g.revealedThisRound=[];g.result=null;return beginReveal(g,now)}
-function nextIntro(g:Game,now:number){if(g.introBeat==='briefing')return beginReveal(g,now);g.introBeat=g.introBeat==='catastrophe'?'shelter':'briefing';phase(g,'intro',now);g.deadline=now+introDurations[g.pace][g.introBeat];return g}
+function nextIntro(g:Game,now:number){if(g.introBeat==='briefing')return beginReveal(g,now);g.introBeat=g.introBeat==='catastrophe'?'shelter':'briefing';return phase(g,'intro',now)}
 function advance(g:Game,now:number){switch(g.phase){case'intro':return nextIntro(g,now);case'reveal':return nextSpeaker(g,now);case'discussion':if(g.round===1)return newRound(g,now);g.votes={};g.candidates=alive(g).map(p=>p.id);g.result=null;return phase(g,'vote',now);case'vote':case'runoff':return voteFinished(g,now);case'elimination':return alive(g).length<=g.capacity?phase(g,'threat',now):newRound(g,now);case'threat':return phase(g,'final',now);case'final':return g}}
 export function applyGameAction(state:Game,actor:Actor,action:GameAction,now:number):Game{
  if(action.phaseId!==undefined&&action.phaseId!==state.phaseId)fail('Этот этап уже завершён');
@@ -71,7 +71,7 @@ export function applyGameAction(state:Game,actor:Actor,action:GameAction,now:num
  const p=g.players.find(x=>x.id===actor.id);if(!p||(!p.alive&&action.type!=='advice'))return fail('Вы уже не участвуете в отборе');
  if(g.paused)fail('Игра на паузе');if(g.deadline!==null&&now>=g.deadline)fail('Время вышло');
  switch(action.type){
- case'reveal':{if(g.phase!=='reveal'||g.activeId!==p.id||g.speakerStage!=='choose'||g.revealedThisRound.includes(p.id))fail('Сейчас нельзя открывать карту');const card=p.cards.find(c=>action.cardId?c.id===action.cardId:c.categoryId===action.categoryId);if(!card||card.revealed)return fail('Карта недоступна');card.revealed=true;g.revealedThisRound.push(p.id);g.speakerStage='speaking';g.lastRevealed={playerId:p.id,card:{...card}};phase(g,'reveal',now);g.deadline=now+g.timing.speechMs;return g}
+ case'reveal':{if(g.phase!=='reveal'||g.activeId!==p.id||g.speakerStage!=='choose'||g.revealedThisRound.includes(p.id))fail('Сейчас нельзя открывать карту');const card=p.cards.find(c=>action.cardId?c.id===action.cardId:c.categoryId===action.categoryId);if(!card||card.revealed)return fail('Карта недоступна');card.revealed=true;g.revealedThisRound.push(p.id);g.speakerStage='speaking';g.lastRevealed={playerId:p.id,card:{...card}};return phase(g,'reveal',now)}
  case'done':if(g.phase!=='reveal'||g.activeId!==p.id||g.speakerStage!=='speaking')fail('Сейчас не ваша очередь');return nextSpeaker(g,now);
  case'vote':{if(g.phase!=='vote'&&g.phase!=='runoff')fail('Голосование закрыто');if(Object.hasOwn(g.votes,p.id))fail('Ваш голос уже принят');const target=action.targetId;if(!target||target===p.id||!g.candidates.includes(target))return fail('Нельзя голосовать за этого участника');g.votes[p.id]=target;return alive(g).every(x=>Object.hasOwn(g.votes,x.id))?voteFinished(g,now):g}
  case'advice':if(g.phase!=='threat')fail('Сейчас нельзя отвечать');if(Object.hasOwn(g.advice,p.id))fail('Ответ уже принят');g.advice[p.id]=str(action.value,'совет',240);return alive(g).every(x=>Object.hasOwn(g.advice,x.id))?advance(g,now):g;
