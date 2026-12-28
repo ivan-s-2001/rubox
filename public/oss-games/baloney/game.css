@@ -502,3 +502,21 @@ body.bn-fest .bn-burst::before { background: var(--gold); }
   box-shadow: 0 4px 0 rgba(0,0,0,.25);
 }
 .bn-howto-n { border-radius: 4px; }
+
+/* Browser stage must not become horizontally scrollable when the focused
+   control is clicked. The old invisible glow extended 380px past the canvas. */
+.tv-stage { overflow: clip; }
+.tv-stage::before { display:none; }
+body.bn-fest .tv-stage { background-image:none; }
+body.bn-fest .bn-mast-strip, body.bn-fest .bn-kicker { background:var(--red); }
+body.bn-fest .bn-burst::before { background:var(--paper); }
+.tv-hints { height:42px; margin-top:12px; font-size:23px; }
+.tv-hint { margin-right:34px; }
+.tv-kbd { height:36px; min-width:40px; margin-right:10px; padding:0 10px; border-width:1px; border-radius:3px; background:transparent; font-size:23px; font-variant-emoji:text; }
+.bn-vote-top .bn-qpaper--small { text-align:left; }
+.bn-vote-top .bn-qpaper--small .bn-headline { font-size:52px; line-height:1.13; }
+.bn-vote-top .bn-qpaper--small .bn-headline.is-long { font-size:43px; }
+.bn-vote-top .bn-qpaper--small .bn-headline.is-mid { font-size:48px; }
+.bn-opts { flex:1 1 auto; align-content:center; min-height:0; gap:18px 26px; margin-top:20px; }
+.bn-opts--n4 .bn-clip,.bn-opts--n6 .bn-clip { min-height:124px; }
+.bn-opts--n9 .bn-clip { min-height:96px; }
