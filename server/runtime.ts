@@ -29,7 +29,7 @@ const json=(res:ServerResponse,status:number,body:unknown)=>{res.writeHead(statu
 const loop=(req:IncomingMessage)=>['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress||'');
 const localHost=(req:IncomingMessage)=>loop(req)&&/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host||'');
 const sameOrigin=(req:IncomingMessage)=>!req.headers.origin||req.headers.origin===`http://${req.headers.host}`;
-async function body(req:IncomingMessage,max=8192){let s='';for await(const chunk of req){s+=chunk;if(s.length>max)throw Error('Слишком большой запрос')}return JSON.parse(s)}
+async function body(req:IncomingMessage,max=8192){const chunks:Buffer[]=[];let size=0;for await(const chunk of req){const bytes=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);size+=bytes.length;if(size>max)throw Error('Слишком большой запрос');chunks.push(bytes)}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks,size)))}
 const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json','.png':'image/png'};
 const server=createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Content-Security-Policy',"default-src 'self';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'self' ws:;object-src 'none';base-uri 'none';frame-ancestors 'none'");
