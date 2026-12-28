@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSfxGate,synthesizeFactorySfx,type SfxView,type SfxCue} from '../src/games/na-glaz/sfx';
+import {createSfxGate,synthesizeFactorySfx,synthesizeFactoryBed,FACTORY_BED_LEVELS,type SfxView,type SfxCue} from '../src/games/na-glaz/sfx';
 const snap=(phase:SfxView['phase'],extra:Partial<SfxView>={}):SfxView=>({phase,gameEpoch:'a',phaseId:phase,round:1,revision:1,deadlineAt:6000,players:[{id:'p',submitted:false},{id:'q',submitted:false}],...extra});
 test('fresh snapshots and actual accepted actor motion are deduplicated; no values are needed',()=>{
  const g=createSfxGate();assert.deepEqual(g.update(snap('prompt'),0),[]);assert.equal(g.actor('p','typing'),undefined);
@@ -38,4 +38,14 @@ test('nine reproducible finite non-musical mechanical effects are short, nonzero
  const cues:SfxCue[]=['startup','typing','ready','tick','urgent','reveal','score','victory','hint'];
  for(const cue of cues){const a=synthesizeFactorySfx(cue,24000),b=synthesizeFactorySfx(cue,24000);assert.deepEqual(a,b);assert.ok(a.length<=24000);assert.ok(a.every(Number.isFinite));const peak=a.reduce((p,x)=>Math.max(p,Math.abs(x)),0);assert.ok(peak>.02&&peak<=.600001,[cue,peak].join(': '));assert.equal(a[0],0);assert.ok(Math.abs(a[a.length-1])<1e-8);}
  assert.throws(()=>synthesizeFactorySfx('tick',0));
+});
+
+test('room and terminal stems are quiet, separate, seam-safe and zero mean',()=>{
+ const room=synthesizeFactoryBed('room',24000),machine=synthesizeFactoryBed('machinery',24000);
+ for(const a of [room,machine]){assert.equal(a.length,96000);assert.ok(a.every(Number.isFinite));const peak=a.reduce((p,x)=>Math.max(p,Math.abs(x)),0);assert.ok(peak>.005&&peak<=.250001);assert.ok(Math.abs(a[0]-a[a.length-1])<.08);assert.ok(Math.abs(a.reduce((sum,x)=>sum+x,0)/a.length)<1e-6);}
+ assert.notDeepEqual(room,machine);assert.deepEqual(room,synthesizeFactoryBed('room',24000));assert.deepEqual(FACTORY_BED_LEVELS('lobby'),{room:0,machinery:0});assert.ok(FACTORY_BED_LEVELS('reveal').machinery<FACTORY_BED_LEVELS('prompt').machinery);
+});
+test('new Foley and tactile cues support deterministic variants; unaccepted actors cannot drive them',()=>{
+ for(const cue of ['foot-left','foot-right','ui-press','ui-back','ui-accepted','ui-rejected']as const){const a=synthesizeFactorySfx(cue,24000,0),b=synthesizeFactorySfx(cue,24000,1);assert.notDeepEqual(a,b);assert.deepEqual(b,synthesizeFactorySfx(cue,24000,1));assert.ok(a.reduce((p,v)=>Math.max(p,Math.abs(v)),0)>.02);}
+ const g=createSfxGate();g.update(snap('prompt'));assert.equal(g.allowsMotion('p'),false);g.update(snap('prompt',{revision:2,players:[{id:'p',submitted:true}]}));assert.equal(g.allowsMotion('p'),true);g.setVisible(false);assert.equal(g.allowsMotion('p'),false);g.setVisible(true);assert.equal(g.allowsMotion('p'),false);
 });
