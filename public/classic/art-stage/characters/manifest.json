@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "source": "Original RuBox host art; identity-preserving new animation cells",
+  "frames": {
+    "board": {
+      "talk": {
+        "path": "board-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      }
+    }
+  }
+}

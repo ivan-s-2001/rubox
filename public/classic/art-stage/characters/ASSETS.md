@@ -1,0 +1,3 @@
+# Original character sprites
+
+Original RuBox owl, fox, raven, robot and squirrel host art from `public/classic/hosts` is the input reference. New animation art created for RuBox using identity-preserving original illustration; no third-party game assets. Distributed under the same project license. Sprite sheets are true RGBA PNGs. For dialogue use the fixed-size sheet cells; change only background position/viewBox during actual audio playback. No animation drift or faux bobbing. Preserve current character pose states as separate reaction assets; restore closed-beak frame on pause/end/mute/reduced motion.
