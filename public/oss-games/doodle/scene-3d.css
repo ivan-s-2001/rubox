@@ -1,0 +1,25 @@
+/* Real workbench is a noninteractive projection; native DOM still supplies all controls,
+   scores, instructions, answer reveal and accessibility. 2D remains unchanged on failure. */
+.doodle-world{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.doodle-world canvas{display:block;width:100%;height:100%;pointer-events:none}
+.play-left,.home-page,.join-card,.chain-head,.album-stage,.gallery,.chains{position:relative;isolation:isolate}
+.play-left>.book,.home-page>.home-art,.join-card>:not(.doodle-world),.chain-head>:not(.doodle-world),.album-stage>:not(.doodle-world),.gallery>:not(.doodle-world),.chains>:not(.doodle-world){position:relative;z-index:1}
+.play-left.doodle-3d-ready .sheet--big{background:transparent!important;box-shadow:none!important;border-color:transparent!important;overflow:visible}
+.play-left.doodle-3d-ready .sheet--big .sheet-ink,.play-left.doodle-3d-ready .book-rings{visibility:hidden}
+.play-left.doodle-3d-ready .book{background:none;box-shadow:none}
+.play-left.doodle-3d-ready .doodle-world{inset:-1px}
+.home-page.doodle-3d-ready{background:transparent;box-shadow:none;transform:none;padding:0;overflow:hidden}
+.home-page.doodle-3d-ready .home-art{visibility:hidden}
+.home-page.doodle-3d-ready::after{display:none}
+.join-card.doodle-3d-ready,.chain-head.doodle-3d-ready{overflow:hidden;background:none}
+.join-card.doodle-3d-ready>.join-qr,.join-card.doodle-3d-ready>.join-label,.join-card.doodle-3d-ready>.join-code,.join-card.doodle-3d-ready>.join-url{background:#fffcf3;color:#303641}
+.chain-head.doodle-3d-ready .chain-txt,.chain-head.doodle-3d-ready .chain-clock,.chain-head.doodle-3d-ready .chain-icon{background:#fffcf3;padding:10px 20px}
+.album-stage.doodle-3d-ready,.gallery.doodle-3d-ready,.chains.doodle-3d-ready{overflow:hidden}
+.gallery.doodle-3d-ready .gal-word,.gallery.doodle-3d-ready .gal-by{color:#f7f2e7;text-shadow:0 1px 2px #1f2530}
+
+.play-left.doodle-3d-ready .sheet-overlay.is-reveal{padding-bottom:84px}
+.gallery.doodle-3d-ready{padding:16px 12px 10px;overflow:visible}
+.gallery.doodle-3d-ready .sheet--gal{max-width:100%}
+.home-page.doodle-3d-ready+.home-title{margin-top:30px}
+.home .mode-tile--ny .mode-title,.home .ny-tile .mode-title{color:#953d38}
+.home .mode-tile--ny .mode-sub,.home .ny-tile .mode-sub{color:#555963}
