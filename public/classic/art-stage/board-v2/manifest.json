@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "license": "CC0-1.0",
+  "author": "RuBox original vector artwork",
+  "format": "Standalone SVG; transparent outer background; no embedded text, dynamic data stays DOM.",
+  "assets": {
+    "cue-paper.svg": {
+      "viewBox": [
+        0,
+        0,
+        1280,
+        620
+      ],
+      "content": [
+        62,
+        88,
+        1172,
+        498
+      ],
+      "base": [
+        620,
+        568
+      ]
+    },
+    "price-medallion.svg": {
+      "viewBox": [
+        0,
+        0,
+        600,
+        600
+      ],
+      "content": [
+        115,
+        140,
+        485,
+        455
+      ],
+      "pivot": [
+        300,
+        290
+      ]
+    },
+    "ticker-plate.svg": {
+      "viewBox": [
+        0,
+        0,
+        520,
+        180
+      ],
+      "content": [
+        54,
+        45,
+        466,
+        102
+      ],
+      "base": [
+        260,
+        152
+      ]
+    },
+    "desk-microphone.svg": {
+      "viewBox": [
+        0,
+        0,
+        180,
+        200
+      ],
+      "base": [
+        90,
+        191
+      ],
+      "cueLight": [
+        90,
+        165
+      ]
+    },
+    "cat-in-bag.svg": {
+      "viewBox": [
+        0,
+        0,
+        440,
+        500
+      ],
+      "base": [
+        220,
+        468
+      ],
+      "tag": [
+        315,
+        205,
+        381,
+        246
+      ],
+      "tie": [
+        274,
+        124
+      ]
+    },
+    "auction-gavel.svg": {
+      "viewBox": [
+        0,
+        0,
+        520,
+        330
+      ],
+      "pivot": [
+        485,
+        285
+      ],
+      "headContact": [
+        135,
+        177
+      ]
+    },
+    "auction-block.svg": {
+      "viewBox": [
+        0,
+        0,
+        400,
+        150
+      ],
+      "contact": [
+        200,
+        47
+      ],
+      "base": [
+        200,
+        134
+      ]
+    },
+    "intercept-token.svg": {
+      "viewBox": [
+        0,
+        0,
+        420,
+        260
+      ],
+      "pivot": [
+        210,
+        130
+      ]
+    }
+  },
+  "usage": "Board only. Use as state props, never permanent whole-stage frames. Price medallion standalone interstitial; cue paper only question/reveal; ticker plate 1–2 data lines or compact recipient score; microphone optional host-speaking cue; bag tag text not baked; animate gavel separately from block, contact anchors; intercept-token can mirror if direction reversed, but dynamic participant labels outside."
+}
