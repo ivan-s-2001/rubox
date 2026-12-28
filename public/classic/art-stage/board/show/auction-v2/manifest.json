@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "license": "CC0-1.0",
+  "author": "RuBox original generated artwork",
+  "notes": "Auction close-up ONLY, matching approved original reference. All props independent, transparent exterior, no dynamic numbers/text baked. Background table intentionally extends to left/right/bottom frame edge; no alpha cleanup needed on those edges. Upper area transparent. The arm is a separate branch classic-board-auction-arm, previous block art remains. Diagnostics were composites using actual assets and sample live-like labels, not game screenshots.",
+  "stage": [
+    1920,
+    1080
+  ],
+  "render": "Preserve a 16:9 normalized stage with aspect-fit/letterboxing or equivalent uniformly scaled camera, not independently distorted props. World origin at top left. Table as full stage layer; all positions normalized by one scale with same translation. Do not retain front-roster table or footer over envelopes.",
+  "assets": {
+    "auction-table-close.webp": {
+      "size": [
+        1672,
+        941
+      ],
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080
+      },
+      "visiblePlaneStartYApprox": 530,
+      "frontRimYApprox": 1000
+    },
+    "envelope-left.webp": {
+      "size": [
+        640,
+        390
+      ],
+      "flapAnchor": [
+        326,
+        187
+      ],
+      "orientation": "left"
+    },
+    "envelope-center.webp": {
+      "size": [
+        640,
+        390
+      ],
+      "flapAnchor": [
+        326,
+        187
+      ],
+      "orientation": "center"
+    },
+    "envelope-right.webp": {
+      "size": [
+        640,
+        390
+      ],
+      "flapAnchor": [
+        326,
+        187
+      ],
+      "orientation": "right"
+    },
+    "seal-gold.webp": {
+      "size": [
+        256,
+        200
+      ],
+      "anchor": [
+        128,
+        100
+      ]
+    },
+    "seal-coral.webp": {
+      "size": [
+        256,
+        200
+      ],
+      "anchor": [
+        128,
+        100
+      ]
+    },
+    "seal-teal.webp": {
+      "size": [
+        256,
+        200
+      ],
+      "anchor": [
+        128,
+        100
+      ]
+    },
+    "seal-green.webp": {
+      "size": [
+        256,
+        200
+      ],
+      "anchor": [
+        128,
+        100
+      ]
+    },
+    "seal-purple.webp": {
+      "size": [
+        256,
+        200
+      ],
+      "anchor": [
+        128,
+        100
+      ]
+    }
+  },
+  "existingBlock": {
+    "path": "../auction-block.webp",
+    "placement": {
+      "x": 1215,
+      "y": 488,
+      "w": 350,
+      "h": 150
+    },
+    "strikeContact": [
+      1390,
+      530
+    ],
+    "note": "Actual proof confirms contact with arm strike. Block base on broad plane."
+  },
+  "externalArm": {
+    "branch": "classic-board-auction-arm",
+    "placement": {
+      "x": 1227.3646,
+      "y": -97.5812,
+      "w": 692.6354,
+      "h": 692.6354
+    },
+    "cue": "raised→strike→settled one-shot on winner/lock. Exact art producer alignment."
+  },
+  "title": {
+    "placement": {
+      "x": 100,
+      "y": 75,
+      "w": 970,
+      "h": 370
+    },
+    "statusTextAnchor": [
+      110,
+      460
+    ]
+  },
+  "envelopes": {
+    "oneRow": {
+      "forPlayers": [
+        4,
+        5
+      ],
+      "centersFor5": [
+        [
+          220,
+          835
+        ],
+        [
+          590,
+          835
+        ],
+        [
+          960,
+          835
+        ],
+        [
+          1330,
+          835
+        ],
+        [
+          1700,
+          835
+        ]
+      ],
+      "width": 294,
+      "optionalStagger": "±20y if labels remain clear; 4 distribute evenly across plane"
+    },
+    "twoRows": {
+      "forPlayers": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "backRowCount": "ceil(players/2)",
+      "frontRowCount": "floor(players/2)",
+      "backCentersFor5": [
+        [
+          225,
+          724
+        ],
+        [
+          592,
+          724
+        ],
+        [
+          959,
+          724
+        ],
+        [
+          1326,
+          724
+        ],
+        [
+          1693,
+          724
+        ]
+      ],
+      "frontCentersFor5": [
+        [
+          225,
+          900
+        ],
+        [
+          592,
+          900
+        ],
+        [
+          959,
+          900
+        ],
+        [
+          1326,
+          900
+        ],
+        [
+          1693,
+          900
+        ]
+      ],
+      "backWidth": 260,
+      "frontWidth": 294,
+      "spacing": "fewer than five per row distribute evenly with same width; avoid crossing y650 block area."
+    },
+    "orientationPattern": [
+      "left",
+      "center",
+      "right",
+      "left",
+      "right"
+    ],
+    "heightRatio": 0.609375,
+    "sealWidthRatio": 0.22,
+    "sealAnchorRatio": [
+      0.51,
+      0.48
+    ],
+    "nameAnchor": "below own envelope, no duplicate roster. Dark thin stroke/cream readable; fit long name and preserve full accessible name.",
+    "states": "unsealed = blank envelope (no gray disabled icon), accepted = separate wax seal appears on own envelope only after ack. Color cycles beyond five with name keeps identification; no confidential bid values until authorized reveal."
+  }
+}

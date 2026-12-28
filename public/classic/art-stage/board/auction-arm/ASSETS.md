@@ -1,0 +1,3 @@
+# Original auction arm and gavel
+
+Three genuine connected hand+hammer cels. Original RuBox artwork using approved internal retro composition, generated for project; no externally sourced graphics. License follows repository project license. Gavel, glove, cuff and sleeve are one connected drawing; never animate an unattached hammer. Keep a fixed right-edge cuff and exact manifest transform. Actual strike contact x1390 y530 in 1920×1080 coordinate system. Block and table are separate production props. The preview guide used a diagnostic block, not production art. Transparent trim keeps only the largest connected alpha component.

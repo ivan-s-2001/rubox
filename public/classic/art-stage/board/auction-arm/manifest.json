@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "asset": "Auction arm and gavel",
+  "canvas": [
+    724,
+    724
+  ],
+  "stageUnits": [
+    1920,
+    1080
+  ],
+  "rightCuffAnchor": [
+    724,
+    120
+  ],
+  "placement": {
+    "x": 1227.3646209386281,
+    "y": -97.58122743682316,
+    "width": 692.6353790613719,
+    "height": 692.6353790613719
+  },
+  "strikeBlock": {
+    "topFaceContact": [
+      1390,
+      530
+    ],
+    "widthApprox": 350,
+    "owner": "separate art-direction block and tabletop"
+  },
+  "frames": [
+    {
+      "id": "raised",
+      "file": "raised.webp",
+      "headBottom": [
+        170,
+        475
+      ],
+      "stageHeadBottom": [
+        1390,
+        356.8
+      ]
+    },
+    {
+      "id": "strike",
+      "file": "strike.webp",
+      "headBottom": [
+        170,
+        656
+      ],
+      "stageHeadBottom": [
+        1390,
+        530
+      ]
+    },
+    {
+      "id": "settled",
+      "file": "settled.webp",
+      "headBottom": [
+        174,
+        647
+      ],
+      "stageHeadBottom": [
+        1393.8,
+        521.4
+      ]
+    }
+  ],
+  "clip": {
+    "order": [
+      "raised",
+      "strike",
+      "settled",
+      "strike"
+    ],
+    "trigger": "auction commit/hammer cue, one shot; no looping. Frame 2 is actual contact; settled is micro-rebound. Hold strike if scene remains without repeat. Keep cuff anchor stationary, do not rotate/scale separate hammer."
+  },
+  "layerOrder": [
+    "stage",
+    "tabletop/contact block",
+    "arm-gavel cel"
+  ],
+  "qa": {
+    "sourceRgba": true,
+    "largestConnectedAlpha": true,
+    "allCelsShareRightCuffAnchor": true,
+    "proof": "local diagnostic only; table/block placeholder replaced by production",
+    "userApprovedRef": "RuBox original retro art concept; no external art"
+  }
+}

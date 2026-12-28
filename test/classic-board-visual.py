@@ -33,11 +33,11 @@ def score(p,n):expect(p.locator(".score-pill b")).to_have_text(str(n),timeout=12
 def finish_round(p,code):
     phase(p,code,"result");action(p,"next")
 
-errors=[]
+errors=[];asset_errors=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,executable_path=os.environ.get("CHROME_EXECUTABLE") or None)
     for count,size in [(4,(1920,1200)),(5,(1920,1080)),(10,(800,600))]:
-        tc=browser.new_context(viewport={"width":size[0],"height":size[1]});tv=tc.new_page();tv.on("pageerror",lambda e:errors.append(str(e)))
+        tc=browser.new_context(viewport={"width":size[0],"height":size[1]});tv=tc.new_page();tv.on("pageerror",lambda e:errors.append(str(e)));tv.on("response",lambda r:asset_errors.append((r.status,r.url)) if r.status>=400 and "/classic/art-stage/" in r.url else None)
         tv.goto(URL+"/classic.html");tv.evaluate("()=>localStorage.setItem('rubox-classic-voice-enabled','false')");tv.reload()
         tv.locator('[data-action=choose][data-kind=board]').click();tv.locator(".phone-join strong").wait_for();code=tv.locator(".phone-join strong").inner_text()
         phones=[];contexts=[]
@@ -52,13 +52,19 @@ with sync_playwright() as pw:
         assert tv.evaluate("()=>[...document.querySelectorAll('.board-score-rail .score-card')].every(e=>{let r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1})")
         alignment=tv.evaluate("""()=>[...document.querySelectorAll('.board-score-rail .score-card')].map(e=>{const r=e.getBoundingClientRect(),c=e.querySelector('.coin-rim').getBoundingClientRect(),n=e.querySelector('.score-name').getBoundingClientRect(),s=e.querySelector(':scope>strong').getBoundingClientRect();return {active:e.classList.contains('active'),offset:Math.abs((s.left+s.right-r.left-r.right)/2),ordered:c.bottom<=n.top+2&&n.bottom<=s.top+2}})""")
         assert all(x["offset"]<3 and x["ordered"] for x in alignment),alignment
+        assert tv.locator(".board-turn-token img").count()==1
+        tv.wait_for_function("()=>[...document.querySelectorAll('.board-turn-token img,.board-stand-art,.board-console img')].every(i=>i.complete&&i.naturalWidth>0)")
         print("Aligned all medallions",size,alignment,flush=True)
         select(phones[0],code,"Новый год",300);phase(phones[0],code,"transfer");tv.wait_for_timeout(600);tv.screenshot(path=str(OUT/f"final-{count}-cat.png"))
         target=state(phones[1],code)["me"]["id"];action(phones[0],"board-transfer",f'[data-value="{target}"]');phase(phones[1],code,"cat-open");tv.wait_for_timeout(350);tv.screenshot(path=str(OUT/f"final-{count}-cat-open.png"))
         phase(phones[1],code,"answer");form(phones[1],"board-answer","январь и февраль");phase(phones[0],code,"result");tv.wait_for_timeout(700);tv.screenshot(path=str(OUT/f"final-{count}-reveal.png"));finish_round(phones[0],code)
-        select(phones[1],code,"Кино и сказки",400);phase(phones[0],code,"bid");tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/f"final-{count}-auction.png"))
+        select(phones[1],code,"Кино и сказки",400);phase(phones[0],code,"bid");tv.wait_for_function("()=>[...document.querySelectorAll('.auction-canvas img')].every(i=>i.complete&&i.naturalWidth>0)");tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/f"final-{count}-auction.png"))
         for i,p in enumerate(phones):form(p,"board-bid",400) if i==0 else action(p,"board-bid",'[data-value="0"]')
-        phase(phones[0],code,"auction-resolve");tv.wait_for_timeout(200);tv.screenshot(path=str(OUT/f"final-{count}-auction-strike.png"))
+        phase(phones[0],code,"auction-resolve");tv.wait_for_timeout(200)
+        contact=tv.evaluate("""()=>{const a=document.querySelector('.auction-hand').getBoundingClientRect(),b=document.querySelector('.auction-contact-block').getBoundingClientRect(),c=document.querySelector('.auction-canvas').getBoundingClientRect();const x=a.x+a.width*(1390-1227.3646)/692.6354,y=a.y+a.height*(530+97.5812)/692.6354;return {dx:Math.abs(x-(b.x+b.width*.5)),dy:Math.abs(y-(b.y+b.height*(80/280))),ratio:a.width/a.height,canvas:c.width/c.height}}""")
+        assert contact["dx"]<3 and contact["dy"]<3 and abs(contact["ratio"]-1)<.01 and abs(contact["canvas"]-16/9)<.02,contact
+        print("Actual gavel strike contact",size,contact,flush=True)
+        tv.screenshot(path=str(OUT/f"final-{count}-auction-strike.png"))
         phase(phones[0],code,"answer");form(phones[0],"board-answer","Иван царевич");phase(phones[0],code,"result")
         action(phones[0],"finish");tv.locator(".phase-final").wait_for();tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/f"final-{count}-final.png"))
         assert tv.evaluate("()=>[...document.querySelectorAll('.board-final-ranking>div,.board-show-caption')].every(e=>{let r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1})")
@@ -66,3 +72,4 @@ with sync_playwright() as pw:
         tc.close();print(f"PASS {count} board visual geometry, actual 5x4, cat/auction, compact finale",flush=True)
     browser.close()
 assert not errors,errors
+assert not asset_errors,asset_errors
