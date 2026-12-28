@@ -466,7 +466,7 @@
       for (k in r) { if (r.hasOwnProperty(k) && r[k] > best) { best = r[k]; } }
       this.bestB.textContent = best ? nCards(best) : '—';
       var on = festive();
-      this.eyebrow.textContent = on ? L('Новогодний зал открыт · ', 'The festive hall is open · ') + nEvents(NY.length) : L('Музей одной ленты · ', 'A museum on one timeline · ') + nEvents(POOL.length);
+      this.eyebrow.textContent = on ? L('Новогодний зал открыт · ', 'The festive hall is open · ') + nEvents(NY.length) : (window.RuBoxTimelinePackSource||'Музей одной ленты')+' · '+nEvents(POOL.length);
       this.lead.textContent = on ? L('Что было раньше — «Карнавальная ночь» или «Один дома»? Кино, песни, сказки и зимние рекорды — на одной ленте.', 'Films, songs, stories and winter records — the festive hall puts them all on one timeline.')
         : L('Что было раньше — полёт Гагарина или первый «Оскар»? Ставь события на ленту времени в правильном порядке.', 'What came first — Gagarin’s flight or the first Oscars? Put events on the timeline in the right order.');
       this.nyBox.setAttribute('hidden','');this.rail.removeAttribute('hidden');
