@@ -73,7 +73,7 @@ try:
             host.wait_for_function('(value)=>window.__phaseHistory.includes(value)',arg=f'{round}:reveal',timeout=70000)
             print('round',round,'reveal',flush=True)
             if capture and host.locator('.game[data-phase=reveal]').count():host.screenshot(path=f'/tmp/rubox-variety-reveal-{round}.png')
-            if round==1 and host.locator('.game[data-phase=reveal]').count():host.locator('.game[data-phase=reveal] #advance').click()
+            # Natural deadline advances reveal->score; don't race an optional host button against a camera move.
             host.wait_for_function('(value)=>window.__phaseHistory.includes(value)',arg=f'{round}:score',timeout=30000)
             print('round',round,'score',flush=True)
         host.locator('#return').wait_for()

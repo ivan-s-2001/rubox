@@ -21,8 +21,9 @@
 .status-label{font:400 clamp(10px,.8vw,15px)/1.1 'Plex Body',system-ui,sans-serif;color:#cfdfec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Close-up monitor has its own typography: rail remains semantically present but not visible. */
 #world[data-shot=close]+#content .status-rail{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-#world[data-shot=close]+#content .game-actions{bottom:2%}
-#world[data-shot=wide]+#content .game-actions,#world[data-shot=transition]+#content .game-actions{bottom:calc(var(--status-rail-h) + 5px)}
+#world[data-scene=factory]+#content .game-actions{position:fixed;left:auto;right:8px;bottom:calc(var(--status-rail-h) + 5px);z-index:6;justify-content:flex-end;opacity:.38}
+#world[data-scene=factory]+#content .game-actions:hover,#world[data-scene=factory]+#content .game-actions:focus-within{opacity:1}
+#world[data-scene=factory]+#content .game-actions:has(#return){opacity:1}
 @media(max-width:1100px){:root{--status-rail-h:clamp(72px,12vh,94px)}.status-seat{grid-template-columns:clamp(35px,5vw,50px) minmax(0,1fr);gap:4px}.status-portrait{height:clamp(34px,6vh,52px)}.status-name{font-size:clamp(12px,1.6vw,17px)}.status-label{font-size:10px}.status-icon{width:20px;height:20px}.status-rail[data-dense=true] ul{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3px}.status-rail[data-dense=true] .status-seat{grid-template-columns:30px minmax(0,1fr);padding:0 3px;gap:3px}.status-rail[data-dense=true] .status-portrait{height:29px}.status-rail[data-dense=true] .status-number{font-size:8px;left:-1px}.status-rail[data-dense=true] .status-icon{width:15px;height:15px}.status-rail[data-dense=true] .status-name{font-size:clamp(10px,1.45vw,15px);line-height:1.04}.status-rail[data-dense=true] .status-label{display:none}.status-rail[data-dense=true] .status-copy{gap:0}}
 @media(max-width:640px){.status-rail[data-dense=true] .status-name{font-size:9px}.status-rail[data-dense=true] .status-seat{grid-template-columns:24px minmax(0,1fr)}.status-rail[data-dense=true] .status-portrait{height:24px}}
 #world[data-scene=fallback]+#content .status-rail{position:relative;height:auto;min-height:var(--status-rail-h);clip-path:none;width:auto}#world[data-scene=fallback]+#content .game-actions{bottom:auto}
