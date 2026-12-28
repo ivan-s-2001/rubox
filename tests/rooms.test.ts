@@ -18,3 +18,15 @@ test('independent tokens, role-filtering, readiness, replay, reconnect, close',(
  assert.equal(rooms.command(a.room,a.actor,start).ok,false);const ack=rooms.command(auth.room,auth.actor,start);assert.ok(ack.ok);assert.deepEqual(rooms.command(auth.room,auth.actor,start),ack);assert.equal(rooms.snapshot(a.room,a.actor).phase,'session');
  assert.throws(()=>rooms.join(h.code,'Новый'));assert.ok(rooms.command(auth.room,auth.actor,{id:'close-command-00001',revision:ack.revision,type:'close'}).ok);assert.equal(rooms.auth(h.code,h.token),undefined);
 });
+test('stale same-actor readiness cannot reverse a later decision, other players may act concurrently',()=>{
+ const rooms=new Rooms(()=>[]);const h=rooms.create();const a=rooms.join(h.code,'А'),b=rooms.join(h.code,'Б');const aa=rooms.auth(a.code,a.token)!,bb=rooms.auth(b.code,b.token)!;
+ const revision=rooms.snapshot(aa.room,aa.actor).revision;
+ const action=(id:string,revision:number,ready:boolean)=>({id,revision,type:'ready',ready});
+ assert.ok(rooms.command(aa.room,aa.actor,action('ready-first-00001',revision,true)).ok);
+ assert.ok(rooms.command(bb.room,bb.actor,action('ready-other-00001',revision,true)).ok);
+ assert.ok(rooms.command(aa.room,aa.actor,action('ready-later-00001',rooms.snapshot(aa.room,aa.actor).revision,false)).ok);
+ assert.equal(rooms.command(aa.room,aa.actor,action('ready-stale-00001',revision,true)).ok,false);
+ assert.equal(rooms.command(aa.room,aa.actor,action('ready-negative-01',-1,true)).ok,false);
+ assert.equal(rooms.snapshot(aa.room,aa.actor).players[0].ready,false);
+ assert.equal(rooms.snapshot(bb.room,bb.actor).players[1].ready,true);
+});

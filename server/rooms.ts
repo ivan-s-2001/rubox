@@ -1,7 +1,7 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import type {Ack,Command,Credential,Role,Snapshot,PlayerPublic} from '../src/protocol';
 type Actor={id:string;token:string;role:Role;sockets:Set<string>;acks:Map<string,Ack>};
-type Player=Actor&{name:string;ready:boolean};
+type Player=Actor&{name:string;ready:boolean;readyRevision:number};
 type Room={code:string;phase:'lobby'|'session';revision:number;host:Actor;players:Player[];touched:number};
 const token=()=>randomBytes(32).toString('base64url');
 const actor=(role:Role):Actor=>({id:randomUUID(),token:token(),role,sockets:new Set(),acks:new Map()});
@@ -23,7 +23,7 @@ export class Rooms {
   if(typeof name!=='string'||!name||Array.from(name).length>24||/[\p{Cc}\p{Cf}]/u.test(name))throw Error('Имя: от 1 до 24 символов');
   if(r.players.length>=this.maximum)throw Error('Нет свободных мест');
   if(r.players.some(p=>normalize(p.name)===normalize(name as string)))throw Error('Это имя уже занято');
-  const p={...actor('player'),name:name as string,ready:false};r.players.push(p);this.bump(r);return{code,token:p.token,role:'player'};
+  const p={...actor('player'),name:name as string,ready:false,readyRevision:0};r.players.push(p);this.bump(r);return{code,token:p.token,role:'player'};
  }
  auth(code:unknown,token:unknown){if(typeof code!=='string'||typeof token!=='string')return;const r=this.rooms.get(code);const a=r&&[r.host,...r.players].find(a=>a.token===token);if(r&&a)return{room:r,actor:a}}
  private bump(r:Room){r.revision++;r.touched=Date.now()}
@@ -42,9 +42,9 @@ export class Rooms {
   const prior=a.acks.get(c.id);if(prior)return prior;
   if(a.acks.size>=4096)return fail('Лимит команд сессии');
   let ack:Ack;
-  if(!Number.isSafeInteger(c.revision)||c.revision>r.revision||(c.type!=='ready'&&c.revision!==r.revision))ack=fail('Состояние изменилось. Повторите действие.');
+  if(!Number.isSafeInteger(c.revision)||c.revision<0||c.revision>r.revision||(c.type!=='ready'&&c.revision!==r.revision))ack=fail('Состояние изменилось. Повторите действие.');
   else if(c.type==='ready'&&a.role==='player'&&r.phase==='lobby'&&typeof c.ready==='boolean'){
-   const p=r.players.find(p=>p.id===a.id)!;if(p.ready!==c.ready){p.ready=c.ready;this.bump(r)}ack={ok:true,revision:r.revision};
+   const p=r.players.find(p=>p.id===a.id)!;if(c.revision<p.readyRevision)ack=fail('Готовность уже изменена. Повторите действие.');else{p.ready=c.ready;this.bump(r);p.readyRevision=r.revision;ack={ok:true,revision:r.revision};}
   }else if(c.type==='start'&&a.role==='host'&&r.phase==='lobby'&&r.players.length>=this.minimum&&r.players.every(p=>p.ready&&p.sockets.size)){
    r.phase='session';this.bump(r);ack={ok:true,revision:r.revision};
   }else if(c.type==='close'&&a.role==='host'){this.rooms.delete(r.code);this.bump(r);ack={ok:true,revision:r.revision}}

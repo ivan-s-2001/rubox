@@ -5,20 +5,20 @@ const app=document.querySelector<HTMLElement>('#app')!;
 const query=new URLSearchParams(location.search);
 const phone=query.has('join')||query.get('mode')==='phone';
 const key=phone?'rubox-fresh-player':'rubox-fresh-host';
-let credential:Credential|null=null,view:Snapshot|null=null,socket:Socket|null=null,connected=false,error='',pending=false;
+let credential:Credential|null=null,view:Snapshot|null=null,socket:Socket|null=null,connected=false,error='',pending=false,requesting=false;
 const uuid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 const escape=(s:unknown)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 let stage: {dispose():void}|undefined;
 function clear(){socket?.disconnect();socket=null;view=null;credential=null;sessionStorage.removeItem(key);connected=false;pending=false;}
 async function request(path:string,data:unknown){const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw Error(result.error||'Ошибка');return result as Credential}
-function attach(c:Credential){credential=c;sessionStorage.setItem(key,JSON.stringify(c));socket?.disconnect();socket=io({auth:{code:c.code,token:c.token},reconnection:true});socket.on('connect',()=>{connected=true;error='';render()});socket.on('disconnect',()=>{connected=false;pending=false;render()});socket.on('connect_error',(e)=>{connected=false;error=e.message;render()});socket.on('snapshot',(v:Snapshot)=>{if(view&&v.revision<view.revision)return;view=v;render()});socket.on('closed',()=>{clear();error='Комната закрыта';render()});render()}
+function attach(c:Credential){credential=c;sessionStorage.setItem(key,JSON.stringify(c));socket?.disconnect();socket=io({auth:{code:c.code,token:c.token},reconnection:true});socket.on('connect',()=>{connected=true;error='';render()});socket.on('disconnect',()=>{connected=false;pending=false;render()});socket.on('connect_error',(e)=>{connected=false;if((e as Error & {data?:{code?:string}}).data?.code==='INVALID_CREDENTIAL')clear();error=e.message;render()});socket.on('snapshot',(v:Snapshot)=>{if(view&&v.revision<view.revision)return;view=v;render()});socket.on('closed',()=>{clear();error='Комната закрыта';render()});render()}
 function command(type:'ready'|'start'|'close', ready?:boolean){if(!socket?.connected||!view||pending)return;const cmd={id:uuid(),revision:view.revision,type,...(type==='ready'?{ready}:{})} as Command;pending=true;error='';render();const send=(retry:boolean)=>socket?.timeout(3000).emit('command',cmd,(err:Error|null,ack:Ack)=>{if(err&&retry&&socket?.connected){send(false);return}pending=false;if(err)error='Нет подтверждения. Проверьте подключение.';else if(!ack.ok)error=ack.error||'Действие отклонено';render()});send(true)}
 function showStage(){if(phone||stage)return;void import('./stage').then(({mountStage})=>{if(!phone&&!stage)stage=mountStage(document.querySelector<HTMLElement>('#world')!)}).catch(()=>{})}
 function render(){
- const old=document.querySelector<HTMLInputElement>('#name')?.value;
+ const old=document.querySelector<HTMLInputElement>('#name')?.value;const oldCode=document.querySelector<HTMLInputElement>('input[name=code]')?.value;
  const root=document.createElement('div');root.className=phone?'phone':'tv';
  let inner='';
- if(!credential)inner=phone?`<p class="eyebrow">RU BOX</p><h1>Войти в комнату</h1><form id="join"><label>Код комнаты<input name="code" maxlength="6" required value="${escape(query.get('join')||'')}" autocomplete="off"></label><label>Ваше имя<input id="name" name="name" maxlength="24" required value="${escape(old||'')}" autocomplete="nickname"></label><button>Подключиться</button></form>`:`<p class="eyebrow">RU BOX</p><h1>Начнём?</h1><p>Телефоны и телевизор должны быть в одной сети Wi-Fi.</p><button id="create">Создать комнату</button>`;
+ if(!credential)inner=phone?`<p class="eyebrow">RU BOX</p><h1>Войти в комнату</h1><form id="join"><label>Код комнаты<input name="code" maxlength="6" required value="${escape(oldCode||query.get('join')||'')}" autocomplete="off"></label><label>Ваше имя<input id="name" name="name" maxlength="24" required value="${escape(old||'')}" autocomplete="nickname"></label><button ${requesting?'disabled':''}>Подключиться</button></form>`:`<p class="eyebrow">RU BOX</p><h1>Начнём?</h1><p>Телефоны и телевизор должны быть в одной сети Wi-Fi.</p><button id="create" ${requesting?'disabled':''}>Создать комнату</button>`;
  else if(!view)inner=`<h1>Подключение…</h1><p>Комната ${escape(credential.code)}</p><button id="forget">Вернуться</button>`;
  else {
  const v=view,ready=v.players.filter(p=>p.ready&&p.online).length;
@@ -30,8 +30,8 @@ function render(){
  let content=document.querySelector('#content');
  if(!content){app.innerHTML='<div id="world" aria-hidden="true"></div><div id="content"></div>';content=document.querySelector('#content')}
  content!.replaceChildren(root);showStage();
- root.querySelector('#create')?.addEventListener('click',async()=>{try{attach(await request('/api/create',{}))}catch(e){error=String((e as Error).message);render()}});
- root.querySelector<HTMLFormElement>('#join')?.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(e.currentTarget as HTMLFormElement);try{attach(await request('/api/join',{code:fd.get('code'),name:fd.get('name')}))}catch(e){error=String((e as Error).message);render()}});
+ root.querySelector('#create')?.addEventListener('click',async()=>{if(requesting)return;requesting=true;error='';render();try{attach(await request('/api/create',{}))}catch(e){error=String((e as Error).message)}finally{requesting=false;render()}});
+ root.querySelector<HTMLFormElement>('#join')?.addEventListener('submit',async e=>{e.preventDefault();if(requesting)return;const fd=new FormData(e.currentTarget as HTMLFormElement);requesting=true;error='';render();try{attach(await request('/api/join',{code:fd.get('code'),name:fd.get('name')}))}catch(e){error=String((e as Error).message)}finally{requesting=false;render()}});
  root.querySelector('#forget')?.addEventListener('click',()=>{clear();error='';render()});
  root.querySelector('#start')?.addEventListener('click',()=>command('start'));root.querySelector('#close')?.addEventListener('click',()=>{if(confirm('Закрыть комнату для всех?'))command('close')});root.querySelector('#ready')?.addEventListener('click',()=>command('ready',view?.role==='player'?!view.me.ready:false));
 }

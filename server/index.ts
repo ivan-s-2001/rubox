@@ -40,7 +40,7 @@ const server=createServer(async(req,res)=>{
  }catch(e){if(!res.headersSent)json(res,400,{error:e instanceof Error?e.message:'Ошибка'});else res.end()}
 });
 const io=new Server(server,{maxHttpBufferSize:8192,allowRequest:(req,cb)=>cb(null,sameOrigin(req))});
-io.use((socket,next)=>{const a=rooms.auth(socket.handshake.auth.code,socket.handshake.auth.token);if(!a)return next(Error('Комната закрыта или ключ недействителен'));socket.data.auth=a;next()});
+io.use((socket,next)=>{const a=rooms.auth(socket.handshake.auth.code,socket.handshake.auth.token);if(!a)return next(Object.assign(Error('Комната закрыта или ключ недействителен'),{data:{code:'INVALID_CREDENTIAL'}}));socket.data.auth=a;next()});
 function broadcast(code:string){for(const s of io.sockets.sockets.values()){const a=s.data.auth;if(a?.room.code===code&&rooms.exists(code))s.emit('snapshot',rooms.snapshot(a.room,a.actor));}}
 io.on('connection',s=>{const a=s.data.auth;const {room,actor}=a;rooms.connect(room,actor,s.id);broadcast(room.code);
  s.on('command',(raw,callback)=>{if(typeof callback!=='function')return;const ack=rooms.exists(room.code)?rooms.command(room,actor,raw):{ok:false,revision:room.revision,error:'Комната закрыта'};callback(ack);if(!rooms.exists(room.code)){for(const peer of io.sockets.sockets.values())if(peer.data.auth?.room===room){peer.emit('closed');peer.disconnect(true)}}else broadcast(room.code)});
