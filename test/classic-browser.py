@@ -26,6 +26,15 @@ def wait_images(p):
     if plate:
         dims=p.evaluate("""async path=>{const i=new Image();i.src=path;await i.decode();return [i.naturalWidth,i.naturalHeight]}""",plate)
         assert dims==[1600,900],(plate,dims)
+    if plate:
+        kit=p.evaluate(r"""() => {const e=document.querySelector('.game-shell,.intro-shell');return ['--scene-art','--plaque-art'].map(k=>getComputedStyle(e).getPropertyValue(k).match(/url\(['"]?(.*?)['"]?\)/)?.[1])}""")
+        assert all(kit),kit
+        dims=p.evaluate("""async paths=>Promise.all(paths.map(async path=>{const i=new Image();i.src=path;await i.decode();return [i.naturalWidth,i.naturalHeight]}))""",kit)
+        assert dims==[[1600,900],[320,88]],(kit,dims)
+    for _ in range(50):
+        if p.evaluate("""() => [...document.querySelectorAll('svg.game-icon use')].filter(e=>e.closest('svg').getBoundingClientRect().width>0).every(e=>e.getBBox().width>0)"""):break
+        p.wait_for_timeout(40)
+    else:raise AssertionError("Native game icon sprite did not decode")
 def click(p,act,first=False):
     l=p.locator(f'[data-action="{act}"]')
     (l.first if first else l).click()

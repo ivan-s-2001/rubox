@@ -635,3 +635,24 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
 @media(prefers-reduced-motion:reduce){.broadcast::before,.broadcast-intro::before,.broadcast .host-portrait,.broadcast .board-category,.broadcast .letter-tile,.broadcast .estimate-prompt>span,.broadcast .number-result::before,.broadcast .estimate-prompt::before,.broadcast .quiz-option{animation:none!important}}
 /* Keep the animated reaction portrait inside the reserved context area. */
 .broadcast .game-header .screen-host:is(.mood-cheer,.mood-wrong,.mood-think) .cameo-portrait{height:90%}
+/* Native vector asset kit: common UI marks and five cohesive stage/plate pairs.
+   Text and variable score/answer/scale remain actual semantic DOM. */
+.game-icon{width:1em;height:1em;display:inline-block;vertical-align:-.09em;flex:none;color:inherit;pointer-events:none}
+.game-icon.end-icon{margin-left:.45em}.game-icon.start-icon{margin-right:.45em}
+.icon-button>.game-icon,.utility-toggle>.game-icon{width:1.04em;height:1.04em;margin:0}
+.broadcast .game-meta .theme-icon{width:1.05em;height:1.05em;color:var(--accent)}
+.broadcast .quiz-option .option-mark{display:grid;place-items:center;min-width:1em;flex:none}
+.broadcast .quiz-option .option-mark .game-icon{width:1em;height:1em;color:inherit}
+.rule-award i>.game-icon,.rule-turn strong>.game-icon{width:1em;height:1em}
+.board-cell.used .game-icon{width:.9em;height:.9em}
+.numeric-status button strong>.game-icon{width:.88em;height:.88em;margin-right:.25em}
+.theme-blue{--scene-art:url('/classic/art/board-scene.svg');--plaque-art:url('/classic/art/board-plaque.svg')}
+.theme-green{--scene-art:url('/classic/art/word-scene.svg');--plaque-art:url('/classic/art/word-plaque.svg')}
+.theme-rose{--scene-art:url('/classic/art/popular-scene.svg');--plaque-art:url('/classic/art/popular-plaque.svg')}
+.theme-gold{--scene-art:url('/classic/art/closest-scene.svg');--plaque-art:url('/classic/art/closest-plaque.svg')}
+.theme-violet{--scene-art:url('/classic/art/quiz-scene.svg');--plaque-art:url('/classic/art/quiz-plaque.svg')}
+.broadcast::before,.broadcast-intro::before{background-image:var(--scene-art);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.broadcast.theme-blue .board-category h2,.broadcast.theme-blue .question-stage .stage-label,.broadcast.theme-blue .answer-card,.broadcast.theme-green .letter-tile,.broadcast.theme-rose .popular-bank,.broadcast.theme-gold .number-result,.broadcast.theme-violet .quiz-option,.broadcast-intro .intro-host-name{background-image:var(--plaque-art);background-size:100% 100%;background-repeat:no-repeat;background-position:center}
+.broadcast.theme-violet .quiz-option .option-mark{transform:rotate(-5deg)}
+@media(max-width:999px){.broadcast .game-meta .theme-icon{display:none}.game-icon.start-icon,.game-icon.end-icon{margin-inline:0 .28em}}
+@media(prefers-reduced-motion:reduce){.broadcast.theme-violet .quiz-option .option-mark{transform:none}}
