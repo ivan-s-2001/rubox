@@ -1,0 +1,1821 @@
+{
+  "license": "CC0-1.0",
+  "format": "WebP quality 92, lossless alpha",
+  "canvas": [
+    384,
+    384
+  ],
+  "baseY": 360,
+  "assets": [
+    {
+      "id": "board-01",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        0,
+        0,
+        397,
+        394
+      ],
+      "neutralSize": [
+        313,
+        336
+      ],
+      "size": [
+        312,
+        336
+      ],
+      "sourceBbox": [
+        19,
+        3,
+        373,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 39898,
+      "path": "board/01-positive.webp",
+      "gitBlobSha1": "b323bc51472e5d48815b16ec2b020c5234e1669d"
+    },
+    {
+      "id": "board-02",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        397,
+        0,
+        780,
+        394
+      ],
+      "neutralSize": [
+        305,
+        336
+      ],
+      "size": [
+        304,
+        336
+      ],
+      "sourceBbox": [
+        26,
+        2,
+        372,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 38986,
+      "path": "board/02-positive.webp",
+      "gitBlobSha1": "3a444d276593fbde678d14d7743e77933e467bf8"
+    },
+    {
+      "id": "board-03",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        780,
+        0,
+        1187,
+        394
+      ],
+      "neutralSize": [
+        329,
+        336
+      ],
+      "size": [
+        329,
+        336
+      ],
+      "sourceBbox": [
+        16,
+        4,
+        388,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 39292,
+      "path": "board/03-positive.webp",
+      "gitBlobSha1": "770045b155b9379d0bed758b397b40aaccd24ea8"
+    },
+    {
+      "id": "board-04",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        1187,
+        0,
+        1578,
+        394
+      ],
+      "neutralSize": [
+        310,
+        336
+      ],
+      "size": [
+        312,
+        336
+      ],
+      "sourceBbox": [
+        19,
+        0,
+        375,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 40220,
+      "path": "board/04-positive.webp",
+      "gitBlobSha1": "ce39ee80561c503c6aba8f7c3588d15f9b2bb944"
+    },
+    {
+      "id": "board-05",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        1578,
+        0,
+        1984,
+        394
+      ],
+      "neutralSize": [
+        328,
+        336
+      ],
+      "size": [
+        328,
+        336
+      ],
+      "sourceBbox": [
+        19,
+        6,
+        388,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 45024,
+      "path": "board/05-positive.webp",
+      "gitBlobSha1": "c6837fb3604cd58eeb883aff440afa70ca2123c0"
+    },
+    {
+      "id": "board-06",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        0,
+        394,
+        393,
+        793
+      ],
+      "neutralSize": [
+        336,
+        314
+      ],
+      "size": [
+        334,
+        314
+      ],
+      "sourceBbox": [
+        4,
+        36,
+        378,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 3,
+      "bytes": 40380,
+      "path": "board/06-positive.webp",
+      "gitBlobSha1": "4a244ef26f50cb3082fe94ca7f5f8baf9df4e7a8"
+    },
+    {
+      "id": "board-07",
+      "state": "positive",
+      "source": "board-07-fix-win.png",
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "neutralSize": [
+        332,
+        336
+      ],
+      "size": [
+        326,
+        336
+      ],
+      "sourceBbox": [
+        88,
+        79,
+        1178,
+        1202
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 37956,
+      "path": "board/07-positive.webp",
+      "gitBlobSha1": "aa20f3bf3b70f6384dbfe8d0bfcb663564224118"
+    },
+    {
+      "id": "board-08",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        792,
+        394,
+        1178,
+        793
+      ],
+      "neutralSize": [
+        327,
+        336
+      ],
+      "size": [
+        328,
+        336
+      ],
+      "sourceBbox": [
+        16,
+        21,
+        373,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 9,
+      "bytes": 48160,
+      "path": "board/08-positive.webp",
+      "gitBlobSha1": "2f70e72b3c6636127345c4986f415aa987efac4a"
+    },
+    {
+      "id": "board-09",
+      "state": "positive",
+      "source": "board-win.png",
+      "sourceCell": [
+        1178,
+        394,
+        1566,
+        793
+      ],
+      "neutralSize": [
+        323,
+        336
+      ],
+      "size": [
+        321,
+        336
+      ],
+      "sourceBbox": [
+        18,
+        11,
+        377,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 38966,
+      "path": "board/09-positive.webp",
+      "gitBlobSha1": "466eee08e207571a1778b5fda200cd3cde6fc3a3"
+    },
+    {
+      "id": "board-10",
+      "state": "positive",
+      "source": "board-10-fix-win.png",
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "neutralSize": [
+        336,
+        300
+      ],
+      "size": [
+        298,
+        300
+      ],
+      "sourceBbox": [
+        83,
+        199,
+        1078,
+        1201
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 59,
+      "bytes": 36406,
+      "path": "board/10-positive.webp",
+      "gitBlobSha1": "185d490520776c5e63aec83d97bbd4ba806e02da"
+    },
+    {
+      "id": "board-01",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        0,
+        0,
+        397,
+        394
+      ],
+      "neutralSize": [
+        313,
+        336
+      ],
+      "size": [
+        312,
+        336
+      ],
+      "sourceBbox": [
+        21,
+        5,
+        372,
+        383
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 39412,
+      "path": "board/01-miss.webp",
+      "gitBlobSha1": "de2eee8248ff6e19647ac018ffb3deb53fe3337d"
+    },
+    {
+      "id": "board-02",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        397,
+        0,
+        780,
+        394
+      ],
+      "neutralSize": [
+        305,
+        336
+      ],
+      "size": [
+        302,
+        336
+      ],
+      "sourceBbox": [
+        29,
+        5,
+        368,
+        383
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 38152,
+      "path": "board/02-miss.webp",
+      "gitBlobSha1": "da3eb579616a98176440ac81ad14291c67c25eb8"
+    },
+    {
+      "id": "board-03",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        780,
+        0,
+        1187,
+        394
+      ],
+      "neutralSize": [
+        329,
+        336
+      ],
+      "size": [
+        330,
+        336
+      ],
+      "sourceBbox": [
+        17,
+        7,
+        386,
+        383
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 37888,
+      "path": "board/03-miss.webp",
+      "gitBlobSha1": "47f921247432aff2595c627f2e6f1da2c5f811ad"
+    },
+    {
+      "id": "board-04",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        1187,
+        0,
+        1578,
+        394
+      ],
+      "neutralSize": [
+        310,
+        336
+      ],
+      "size": [
+        311,
+        336
+      ],
+      "sourceBbox": [
+        22,
+        0,
+        375,
+        383
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 39688,
+      "path": "board/04-miss.webp",
+      "gitBlobSha1": "c78e8fcc37b1766759a4a8e5e8ae7087670456e4"
+    },
+    {
+      "id": "board-05",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        1578,
+        0,
+        1984,
+        394
+      ],
+      "neutralSize": [
+        328,
+        336
+      ],
+      "size": [
+        325,
+        336
+      ],
+      "sourceBbox": [
+        22,
+        6,
+        387,
+        383
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 43790,
+      "path": "board/05-miss.webp",
+      "gitBlobSha1": "7885707fc6bab038a88a100df1d9356e2ea9252a"
+    },
+    {
+      "id": "board-06",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        0,
+        394,
+        393,
+        793
+      ],
+      "neutralSize": [
+        336,
+        314
+      ],
+      "size": [
+        336,
+        313
+      ],
+      "sourceBbox": [
+        8,
+        42,
+        378,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 4,
+      "bytes": 40622,
+      "path": "board/06-miss.webp",
+      "gitBlobSha1": "109283d327f4f62bbb73c7d4d674a83560ab1c5c"
+    },
+    {
+      "id": "board-07",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        393,
+        394,
+        792,
+        793
+      ],
+      "neutralSize": [
+        332,
+        336
+      ],
+      "size": [
+        331,
+        336
+      ],
+      "sourceBbox": [
+        19,
+        18,
+        382,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 43042,
+      "path": "board/07-miss.webp",
+      "gitBlobSha1": "989307c7ca887acfc3836223486697ca83516213"
+    },
+    {
+      "id": "board-08",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        792,
+        394,
+        1178,
+        793
+      ],
+      "neutralSize": [
+        327,
+        336
+      ],
+      "size": [
+        326,
+        336
+      ],
+      "sourceBbox": [
+        20,
+        25,
+        371,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 46580,
+      "path": "board/08-miss.webp",
+      "gitBlobSha1": "cf852aa0898420ae4280944efa7fe5c19616f0fd"
+    },
+    {
+      "id": "board-09",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        1178,
+        394,
+        1566,
+        793
+      ],
+      "neutralSize": [
+        323,
+        336
+      ],
+      "size": [
+        321,
+        336
+      ],
+      "sourceBbox": [
+        19,
+        11,
+        378,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 39502,
+      "path": "board/09-miss.webp",
+      "gitBlobSha1": "a4f43131aaa6a689c12c27d4de8256bce922fa86"
+    },
+    {
+      "id": "board-10",
+      "state": "miss",
+      "source": "board-miss.png",
+      "sourceCell": [
+        1566,
+        394,
+        1984,
+        793
+      ],
+      "neutralSize": [
+        336,
+        300
+      ],
+      "size": [
+        334,
+        300
+      ],
+      "sourceBbox": [
+        14,
+        25,
+        417,
+        387
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 38766,
+      "path": "board/10-miss.webp",
+      "gitBlobSha1": "578a22e6842a9b1c3dc8852e21266ec6720c6e04"
+    },
+    {
+      "id": "word-01",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        0,
+        0,
+        410,
+        405
+      ],
+      "neutralSize": [
+        321,
+        336
+      ],
+      "size": [
+        324,
+        336
+      ],
+      "sourceBbox": [
+        41,
+        48,
+        371,
+        390
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 47470,
+      "path": "word/01-positive.webp",
+      "gitBlobSha1": "b203019f4876b207cb6556e66b4fc6c069582289"
+    },
+    {
+      "id": "word-02",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        410,
+        0,
+        778,
+        405
+      ],
+      "neutralSize": [
+        289,
+        336
+      ],
+      "size": [
+        291,
+        336
+      ],
+      "sourceBbox": [
+        39,
+        48,
+        331,
+        385
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 42318,
+      "path": "word/02-positive.webp",
+      "gitBlobSha1": "0f999563069d788f2cae505f665585206c075310"
+    },
+    {
+      "id": "word-03",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        778,
+        0,
+        1177,
+        405
+      ],
+      "neutralSize": [
+        325,
+        336
+      ],
+      "size": [
+        324,
+        336
+      ],
+      "sourceBbox": [
+        40,
+        60,
+        353,
+        385
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 47156,
+      "path": "word/03-positive.webp",
+      "gitBlobSha1": "ac74c3ee3a96af63665dda5eb40a54e9ad7f7d4a"
+    },
+    {
+      "id": "word-04",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        1177,
+        0,
+        1578,
+        405
+      ],
+      "neutralSize": [
+        295,
+        336
+      ],
+      "size": [
+        294,
+        336
+      ],
+      "sourceBbox": [
+        47,
+        33,
+        354,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 39038,
+      "path": "word/04-positive.webp",
+      "gitBlobSha1": "0a97be43a6107075ed2958e4776ed7d835c4ec5f"
+    },
+    {
+      "id": "word-05",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        1578,
+        0,
+        1983,
+        405
+      ],
+      "neutralSize": [
+        271,
+        336
+      ],
+      "size": [
+        272,
+        336
+      ],
+      "sourceBbox": [
+        50,
+        39,
+        338,
+        395
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 40478,
+      "path": "word/05-positive.webp",
+      "gitBlobSha1": "ffa43a4839ac5196fd6b993edd3932293d9dfb0d"
+    },
+    {
+      "id": "word-06",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        0,
+        405,
+        402,
+        793
+      ],
+      "neutralSize": [
+        326,
+        336
+      ],
+      "size": [
+        325,
+        336
+      ],
+      "sourceBbox": [
+        32,
+        22,
+        357,
+        358
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 45806,
+      "path": "word/06-positive.webp",
+      "gitBlobSha1": "e05dc8488f5952cb0e36da51fabc180d1cf88d15"
+    },
+    {
+      "id": "word-07",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        402,
+        405,
+        773,
+        793
+      ],
+      "neutralSize": [
+        292,
+        336
+      ],
+      "size": [
+        293,
+        336
+      ],
+      "sourceBbox": [
+        46,
+        20,
+        340,
+        358
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 44724,
+      "path": "word/07-positive.webp",
+      "gitBlobSha1": "7714efc71b3b9a41f5618eb905da8e3e4ff626d5"
+    },
+    {
+      "id": "word-08",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        773,
+        405,
+        1184,
+        793
+      ],
+      "neutralSize": [
+        336,
+        310
+      ],
+      "size": [
+        336,
+        309
+      ],
+      "sourceBbox": [
+        35,
+        35,
+        382,
+        354
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 3,
+      "bytes": 48524,
+      "path": "word/08-positive.webp",
+      "gitBlobSha1": "73773fb4ad937ab1ff05d02efb5d1aac2f10866a"
+    },
+    {
+      "id": "word-09",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        1184,
+        405,
+        1574,
+        793
+      ],
+      "neutralSize": [
+        322,
+        336
+      ],
+      "size": [
+        322,
+        336
+      ],
+      "sourceBbox": [
+        31,
+        10,
+        366,
+        360
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 3,
+      "bytes": 42822,
+      "path": "word/09-positive.webp",
+      "gitBlobSha1": "33745742c8efe5eb9ba532545b113b52e477a501"
+    },
+    {
+      "id": "word-10",
+      "state": "positive",
+      "source": "word-win.png",
+      "sourceCell": [
+        1574,
+        405,
+        1983,
+        793
+      ],
+      "neutralSize": [
+        336,
+        305
+      ],
+      "size": [
+        336,
+        302
+      ],
+      "sourceBbox": [
+        22,
+        48,
+        367,
+        358
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 46316,
+      "path": "word/10-positive.webp",
+      "gitBlobSha1": "d877396c9146a958903fcc37bd5abda99f4e5bad"
+    },
+    {
+      "id": "word-01",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        0,
+        0,
+        410,
+        405
+      ],
+      "neutralSize": [
+        321,
+        336
+      ],
+      "size": [
+        325,
+        336
+      ],
+      "sourceBbox": [
+        42,
+        50,
+        370,
+        389
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 46742,
+      "path": "word/01-miss.webp",
+      "gitBlobSha1": "12539098b4d5ca3ebcf8f23d4651d9d27ac83a3c"
+    },
+    {
+      "id": "word-02",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        410,
+        0,
+        778,
+        405
+      ],
+      "neutralSize": [
+        289,
+        336
+      ],
+      "size": [
+        292,
+        336
+      ],
+      "sourceBbox": [
+        39,
+        49,
+        331,
+        385
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 42620,
+      "path": "word/02-miss.webp",
+      "gitBlobSha1": "c9283a130000cdef3b14406b5e470169694e8799"
+    },
+    {
+      "id": "word-03",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        778,
+        0,
+        1177,
+        405
+      ],
+      "neutralSize": [
+        325,
+        336
+      ],
+      "size": [
+        326,
+        336
+      ],
+      "sourceBbox": [
+        41,
+        63,
+        353,
+        385
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 46974,
+      "path": "word/03-miss.webp",
+      "gitBlobSha1": "eaf85a9d34d8994c172fec8b68adeda8a8151fbc"
+    },
+    {
+      "id": "word-04",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        1177,
+        0,
+        1578,
+        405
+      ],
+      "neutralSize": [
+        295,
+        336
+      ],
+      "size": [
+        296,
+        336
+      ],
+      "sourceBbox": [
+        47,
+        34,
+        354,
+        383
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 38578,
+      "path": "word/04-miss.webp",
+      "gitBlobSha1": "33436518a5ff900914e3d5c8441af9f483bf7a46"
+    },
+    {
+      "id": "word-05",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        1578,
+        0,
+        1983,
+        405
+      ],
+      "neutralSize": [
+        271,
+        336
+      ],
+      "size": [
+        266,
+        336
+      ],
+      "sourceBbox": [
+        51,
+        38,
+        336,
+        398
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 39936,
+      "path": "word/05-miss.webp",
+      "gitBlobSha1": "0c97c1c96a7d3ee01ee11b8187f4c8c80d7fdfc4"
+    },
+    {
+      "id": "word-06",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        0,
+        405,
+        402,
+        793
+      ],
+      "neutralSize": [
+        326,
+        336
+      ],
+      "size": [
+        332,
+        336
+      ],
+      "sourceBbox": [
+        31,
+        25,
+        360,
+        358
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 45520,
+      "path": "word/06-miss.webp",
+      "gitBlobSha1": "c6fdd571cab405d9247eed7add186f0ca9646a6a"
+    },
+    {
+      "id": "word-07",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        402,
+        405,
+        773,
+        793
+      ],
+      "neutralSize": [
+        292,
+        336
+      ],
+      "size": [
+        294,
+        336
+      ],
+      "sourceBbox": [
+        47,
+        24,
+        339,
+        358
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 45008,
+      "path": "word/07-miss.webp",
+      "gitBlobSha1": "83e6ee8bca559eee6f8f838d38a1ac960e9e0249"
+    },
+    {
+      "id": "word-08",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        773,
+        405,
+        1184,
+        793
+      ],
+      "neutralSize": [
+        336,
+        310
+      ],
+      "size": [
+        336,
+        305
+      ],
+      "sourceBbox": [
+        35,
+        36,
+        385,
+        354
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 47024,
+      "path": "word/08-miss.webp",
+      "gitBlobSha1": "a82acea7b93a77936414f3ef1791332029d43954"
+    },
+    {
+      "id": "word-09",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        1184,
+        405,
+        1574,
+        793
+      ],
+      "neutralSize": [
+        322,
+        336
+      ],
+      "size": [
+        327,
+        336
+      ],
+      "sourceBbox": [
+        31,
+        12,
+        370,
+        360
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 42478,
+      "path": "word/09-miss.webp",
+      "gitBlobSha1": "1ec972d937b26f65ea71db5f93434ef518d51f82"
+    },
+    {
+      "id": "word-10",
+      "state": "miss",
+      "source": "word-miss.png",
+      "sourceCell": [
+        1574,
+        405,
+        1983,
+        793
+      ],
+      "neutralSize": [
+        336,
+        305
+      ],
+      "size": [
+        336,
+        302
+      ],
+      "sourceBbox": [
+        23,
+        49,
+        367,
+        358
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 2,
+      "bytes": 46544,
+      "path": "word/10-miss.webp",
+      "gitBlobSha1": "788e94cdee5ce789c55fc59c7c5e403ac3829a46"
+    },
+    {
+      "id": "popular-01",
+      "state": "positive",
+      "source": "popular-01-fix-win.png",
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "neutralSize": [
+        325,
+        336
+      ],
+      "size": [
+        323,
+        336
+      ],
+      "sourceBbox": [
+        99,
+        79,
+        1181,
+        1206
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 37970,
+      "path": "popular/01-positive.webp",
+      "gitBlobSha1": "b651de49d0ad5e9f7b8979a5512853eb2929c49a"
+    },
+    {
+      "id": "popular-02",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        405,
+        0,
+        780,
+        393
+      ],
+      "neutralSize": [
+        306,
+        336
+      ],
+      "size": [
+        307,
+        336
+      ],
+      "sourceBbox": [
+        13,
+        5,
+        357,
+        382
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 37102,
+      "path": "popular/02-positive.webp",
+      "gitBlobSha1": "bd2705af9a5e9edf24214c1c2f8c1f2c3ea23c3b"
+    },
+    {
+      "id": "popular-03",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        780,
+        0,
+        1190,
+        393
+      ],
+      "neutralSize": [
+        332,
+        336
+      ],
+      "size": [
+        336,
+        299
+      ],
+      "sourceBbox": [
+        22,
+        65,
+        379,
+        382
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 2,
+      "bytes": 46296,
+      "path": "popular/03-positive.webp",
+      "gitBlobSha1": "10657afd2b35bb3417931798956f5ecd337d4d1f"
+    },
+    {
+      "id": "popular-04",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        1190,
+        0,
+        1566,
+        393
+      ],
+      "neutralSize": [
+        309,
+        336
+      ],
+      "size": [
+        306,
+        336
+      ],
+      "sourceBbox": [
+        34,
+        34,
+        351,
+        382
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 38102,
+      "path": "popular/04-positive.webp",
+      "gitBlobSha1": "eb9e7d733f66142d7268a55e658d4d4d830288d8"
+    },
+    {
+      "id": "popular-05",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        1566,
+        0,
+        1984,
+        393
+      ],
+      "neutralSize": [
+        336,
+        331
+      ],
+      "size": [
+        333,
+        331
+      ],
+      "sourceBbox": [
+        30,
+        52,
+        369,
+        389
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 40940,
+      "path": "popular/05-positive.webp",
+      "gitBlobSha1": "66b0536be4da7b979efbe253fe2240360ae6176a"
+    },
+    {
+      "id": "popular-06",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        0,
+        393,
+        410,
+        793
+      ],
+      "neutralSize": [
+        297,
+        336
+      ],
+      "size": [
+        296,
+        336
+      ],
+      "sourceBbox": [
+        60,
+        16,
+        384,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 31448,
+      "path": "popular/06-positive.webp",
+      "gitBlobSha1": "7dc2d05e6aec1bdaf965b473ff3ea633814f9ab9"
+    },
+    {
+      "id": "popular-07",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        410,
+        393,
+        808,
+        793
+      ],
+      "neutralSize": [
+        323,
+        336
+      ],
+      "size": [
+        322,
+        336
+      ],
+      "sourceBbox": [
+        28,
+        16,
+        381,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 3,
+      "bytes": 38754,
+      "path": "popular/07-positive.webp",
+      "gitBlobSha1": "3ee6868bd734659a298a8ec145e8ce55c2a3a74f"
+    },
+    {
+      "id": "popular-08",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        808,
+        393,
+        1184,
+        793
+      ],
+      "neutralSize": [
+        292,
+        336
+      ],
+      "size": [
+        291,
+        336
+      ],
+      "sourceBbox": [
+        21,
+        9,
+        345,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 29572,
+      "path": "popular/08-positive.webp",
+      "gitBlobSha1": "95ce9d5db578d0ba3546f7264d6ce4b30427fdbd"
+    },
+    {
+      "id": "popular-09",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        1184,
+        393,
+        1560,
+        793
+      ],
+      "neutralSize": [
+        284,
+        336
+      ],
+      "size": [
+        287,
+        336
+      ],
+      "sourceBbox": [
+        35,
+        17,
+        348,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 44914,
+      "path": "popular/09-positive.webp",
+      "gitBlobSha1": "9f676837093fcf0f7c66f9bf2261f3f2837ec4e7"
+    },
+    {
+      "id": "popular-10",
+      "state": "positive",
+      "source": "popular-win.png",
+      "sourceCell": [
+        1560,
+        393,
+        1984,
+        793
+      ],
+      "neutralSize": [
+        326,
+        336
+      ],
+      "size": [
+        326,
+        336
+      ],
+      "sourceBbox": [
+        35,
+        9,
+        399,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 2,
+      "bytes": 42438,
+      "path": "popular/10-positive.webp",
+      "gitBlobSha1": "e47ac6f2789ed6ae025ead3c38d8d0215f98202b"
+    },
+    {
+      "id": "popular-01",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        0,
+        0,
+        405,
+        393
+      ],
+      "neutralSize": [
+        325,
+        336
+      ],
+      "size": [
+        326,
+        336
+      ],
+      "sourceBbox": [
+        35,
+        13,
+        394,
+        383
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 41120,
+      "path": "popular/01-miss.webp",
+      "gitBlobSha1": "8138d6d62c226ed49640a44a28fd6d7c573a0b4e"
+    },
+    {
+      "id": "popular-02",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        405,
+        0,
+        780,
+        393
+      ],
+      "neutralSize": [
+        306,
+        336
+      ],
+      "size": [
+        307,
+        336
+      ],
+      "sourceBbox": [
+        13,
+        6,
+        356,
+        381
+      ],
+      "keptComponents": 2,
+      "removedAlphaPixels": 0,
+      "bytes": 38252,
+      "path": "popular/02-miss.webp",
+      "gitBlobSha1": "c41d1fdb63c3ae4f2be92ef868cb286521b0923e"
+    },
+    {
+      "id": "popular-03",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        780,
+        0,
+        1189,
+        393
+      ],
+      "neutralSize": [
+        332,
+        336
+      ],
+      "size": [
+        336,
+        300
+      ],
+      "sourceBbox": [
+        23,
+        65,
+        377,
+        381
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 45206,
+      "path": "popular/03-miss.webp",
+      "gitBlobSha1": "fccaf74ce510363fb34d361bf6e73b975efd3ec3"
+    },
+    {
+      "id": "popular-04",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        1189,
+        0,
+        1565,
+        393
+      ],
+      "neutralSize": [
+        309,
+        336
+      ],
+      "size": [
+        308,
+        336
+      ],
+      "sourceBbox": [
+        34,
+        36,
+        350,
+        381
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 38012,
+      "path": "popular/04-miss.webp",
+      "gitBlobSha1": "714cb2528eb56229771d3b7b5d1a00fe9babdcc7"
+    },
+    {
+      "id": "popular-05",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        1565,
+        0,
+        1983,
+        393
+      ],
+      "neutralSize": [
+        336,
+        331
+      ],
+      "size": [
+        336,
+        330
+      ],
+      "sourceBbox": [
+        28,
+        51,
+        367,
+        384
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 40158,
+      "path": "popular/05-miss.webp",
+      "gitBlobSha1": "ab523a751fec630f1e2587fed466828a7959003d"
+    },
+    {
+      "id": "popular-06",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        0,
+        393,
+        410,
+        793
+      ],
+      "neutralSize": [
+        297,
+        336
+      ],
+      "size": [
+        299,
+        336
+      ],
+      "sourceBbox": [
+        59,
+        16,
+        384,
+        382
+      ],
+      "keptComponents": 2,
+      "removedAlphaPixels": 0,
+      "bytes": 31016,
+      "path": "popular/06-miss.webp",
+      "gitBlobSha1": "2932502f8c7211cc789a2788607f843a52af73b7"
+    },
+    {
+      "id": "popular-07",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        410,
+        393,
+        808,
+        793
+      ],
+      "neutralSize": [
+        323,
+        336
+      ],
+      "size": [
+        323,
+        336
+      ],
+      "sourceBbox": [
+        28,
+        16,
+        380,
+        382
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 1,
+      "bytes": 37848,
+      "path": "popular/07-miss.webp",
+      "gitBlobSha1": "ee2c061e76a5d014f94d333d4701b23dff65e021"
+    },
+    {
+      "id": "popular-08",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        808,
+        393,
+        1183,
+        793
+      ],
+      "neutralSize": [
+        292,
+        336
+      ],
+      "size": [
+        293,
+        336
+      ],
+      "sourceBbox": [
+        20,
+        11,
+        343,
+        382
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 28732,
+      "path": "popular/08-miss.webp",
+      "gitBlobSha1": "32e15b73ddf441fb40744ffee03e1ec487bbfba9"
+    },
+    {
+      "id": "popular-09",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        1183,
+        393,
+        1559,
+        793
+      ],
+      "neutralSize": [
+        284,
+        336
+      ],
+      "size": [
+        286,
+        336
+      ],
+      "sourceBbox": [
+        35,
+        17,
+        345,
+        382
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 0,
+      "bytes": 44358,
+      "path": "popular/09-miss.webp",
+      "gitBlobSha1": "10d0d65c4ac5ac3eb9b99eae3a361231e79c4ac7"
+    },
+    {
+      "id": "popular-10",
+      "state": "miss",
+      "source": "popular-miss.png",
+      "sourceCell": [
+        1559,
+        393,
+        1983,
+        793
+      ],
+      "neutralSize": [
+        326,
+        336
+      ],
+      "size": [
+        326,
+        336
+      ],
+      "sourceBbox": [
+        34,
+        7,
+        398,
+        382
+      ],
+      "keptComponents": 1,
+      "removedAlphaPixels": 4,
+      "bytes": 41874,
+      "path": "popular/10-miss.webp",
+      "gitBlobSha1": "c0431ceedee20d220e98ccd37e6dc3cef298db7d"
+    }
+  ],
+  "normalization": {
+    "canvas": [
+      384,
+      384
+    ],
+    "baseY": 360,
+    "alpha": "lossless",
+    "compression": "WebP Q92",
+    "source": "Identity-preserving edits of original neutral RuBox avatar sheets; same 5x2 identities. Three positive near-duplicates were targeted and regenerated."
+  }
+}
