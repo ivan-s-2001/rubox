@@ -17,9 +17,18 @@
 .album-stage.doodle-3d-ready,.gallery.doodle-3d-ready,.chains.doodle-3d-ready{overflow:hidden}
 .gallery.doodle-3d-ready .gal-word,.gallery.doodle-3d-ready .gal-by{color:#f7f2e7;text-shadow:0 1px 2px #1f2530}
 
-.play-left.doodle-3d-ready .sheet-overlay.is-reveal{padding-bottom:84px}
+.play-left.doodle-3d-ready .sheet-overlay.is-reveal{padding-bottom:3px;gap:3px}.play-left.doodle-3d-ready .sheet-overlay.is-reveal .overlay-word{font-size:52px;line-height:1.04;max-width:92%;padding:7px 25px 9px}.play-left.doodle-3d-ready .sheet-overlay.is-reveal .overlay-sub{font-size:24px;padding:2px 10px;margin-bottom:0}
 .gallery.doodle-3d-ready{padding:16px 12px 10px;overflow:visible}
 .gallery.doodle-3d-ready .sheet--gal{max-width:100%}
 .home-page.doodle-3d-ready+.home-title{margin-top:30px}
 .home .mode-tile--ny .mode-title,.home .ny-tile .mode-title{color:#953d38}
 .home .mode-tile--ny .mode-sub,.home .ny-tile .mode-sub{color:#555963}
+/* All player nicknames must stay distinct, including 16-character names at 10 seats. */
+.play>.board .score-name{white-space:normal;overflow-wrap:anywhere;line-height:1.04;font-size:26px;overflow:visible;text-overflow:clip;min-width:0}
+.play>.board:has(.score:nth-child(6)) .score{height:74px;padding-left:4px;padding-right:6px;gap:6px;grid-template-columns:22px minmax(0,1fr) auto auto}
+.play>.board:has(.score:nth-child(6)) .score-name{font-size:23px}
+.play>.board:has(.score:nth-child(6)) .score-pts{font-size:30px}
+.play-side .artist{height:auto;min-height:62px}.play-side .artist-name{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;font-size:44px;line-height:1.02}
+
+.play-side .feed-line{display:flex;align-items:baseline;gap:8px;font-size:26px;line-height:1.2;min-height:39px}.play-side .feed-line b{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.play-side .feed-line--right span,.play-side .feed-line--close span{flex:none}.play-side .feed-line .feed-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.result .podium:has(.podium-row:nth-child(6)){gap:4px}.result .podium:has(.podium-row:nth-child(6)) .podium-row{height:64px;min-height:64px;padding:0 20px;gap:15px;font-size:32px}.result .podium:has(.podium-row:nth-child(6)) .podium-row.is-win{height:76px;min-height:76px}.result .podium:has(.podium-row:nth-child(6)) .podium-name{white-space:normal;overflow-wrap:anywhere;line-height:1.03;font-size:30px;overflow:visible;text-overflow:clip}.result .podium:has(.podium-row:nth-child(6)) .podium-pts{font-size:30px;white-space:nowrap}.result .chains:has(.chain-row:nth-child(9)) .chain-row{min-height:64px;font-size:27px}

@@ -1540,14 +1540,14 @@
     classic: function (wrap) {
       var rank = ranking(), top = el('div', 'result-top', null, wrap);
       var pod = el('div', 'podium', null, top);
-      for (var i = 0; i < Math.min(rank.length, 5); i++) {
+      for (var i = 0; i < Math.min(rank.length, 10); i++) {
         var p = rank[i], line = el('div', 'podium-row' + (p.place === 1 ? ' is-win' : ''), null, pod);
         el('span', 'podium-place', String(p.place), line);
         el('span', 'podium-dot', null, line).style.background = p.color;
         el('span', 'podium-name', p.name, line);
         el('span', 'podium-pts', pts(p.score), line);
       }
-      if (rank.length > 5) { el('div', 'podium-more', L('и ещё ', 'and ') + (rank.length - 5) + L('', ' more'), pod); }
+      if (rank.length > 10) { el('div', 'podium-more', L('и ещё ', 'and ') + (rank.length - 10) + L('', ' more'), pod); }
       var gal = el('div', 'gallery', null, top);
       var items = G.gallery.slice(-6);
       for (var g = 0; g < items.length; g++) {
@@ -1561,7 +1561,7 @@
     },
     chain: function (wrap) {
       var box = el('div', 'chains', null, wrap), n = G.ch.items.length;
-      for (var c = 0; c < Math.min(n, 8); c++) {
+      for (var c = 0; c < Math.min(n, 10); c++) {
         var list = G.ch.items[c], first = list[0], fin = null;
         for (var k = list.length - 1; k >= 0; k--) { if (list[k].kind === 'text') { fin = list[k]; break; } }
         var row = el('div', 'paper chain-row', null, box);
@@ -1572,7 +1572,7 @@
         el('span', 'chain-row-arrow', '→', row);
         el('span', 'chain-row-text is-end', quote((fin && fin !== first && fin.text) || '…'), row);
       }
-      if (n > 8) { el('div', 'podium-more', L('и ещё ', 'and ') + (n - 8) + L('', ' more') + ' ' + R.plural(n - 8, L('цепочка', 'chain'), L('цепочки', 'chains'), L('цепочек', 'chains')), box); }
+      if (n > 10) { el('div', 'podium-more', L('и ещё ', 'and ') + (n - 10) + L('', ' more') + ' ' + R.plural(n - 10, L('цепочка', 'chain'), L('цепочки', 'chains'), L('цепочек', 'chains')), box); }
     }
   });
 
