@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "license": "CC0-1.0",
+  "source": "Procedural slices derived solely from original approved RuBox board raster assets. No whole-image rescaling; no copied third party assets. Dynamic text remains DOM.",
+  "recipes": {
+    "price-ready": {
+      "type": "three-slice-x",
+      "source": "board/show/price-ready.webp",
+      "sourceSize": [
+        768,
+        216
+      ],
+      "capPx": 92,
+      "repeatPx": 256,
+      "heightPx": 216,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "price-ready-left.webp",
+        "repeat": "price-ready-repeat.webp",
+        "right": "price-ready-right.webp"
+      }
+    },
+    "price-selected": {
+      "type": "three-slice-x",
+      "source": "board/show/price-selected.webp",
+      "sourceSize": [
+        768,
+        216
+      ],
+      "capPx": 92,
+      "repeatPx": 256,
+      "heightPx": 216,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "price-selected-left.webp",
+        "repeat": "price-selected-repeat.webp",
+        "right": "price-selected-right.webp"
+      }
+    },
+    "price-spent": {
+      "type": "three-slice-x",
+      "source": "board/show/price-spent.webp",
+      "sourceSize": [
+        768,
+        216
+      ],
+      "capPx": 92,
+      "repeatPx": 256,
+      "heightPx": 216,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "price-spent-left.webp",
+        "repeat": "price-spent-repeat.webp",
+        "right": "price-spent-right.webp"
+      }
+    },
+    "category-plate": {
+      "type": "three-slice-x",
+      "source": "board/show/category-plate.webp",
+      "sourceSize": [
+        768,
+        216
+      ],
+      "capPx": 92,
+      "repeatPx": 256,
+      "heightPx": 216,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "category-plate-left.webp",
+        "repeat": "category-plate-repeat.webp",
+        "right": "category-plate-right.webp"
+      }
+    },
+    "primary": {
+      "type": "three-slice-x",
+      "source": "board-v2/hud/primary.webp",
+      "sourceSize": [
+        716,
+        284
+      ],
+      "capPx": 195,
+      "repeatPx": 236,
+      "heightPx": 284,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "primary-left.webp",
+        "repeat": "primary-repeat.webp",
+        "right": "primary-right.webp"
+      }
+    },
+    "primary-active": {
+      "type": "three-slice-x",
+      "source": "board-v2/hud/primary-active.webp",
+      "sourceSize": [
+        716,
+        284
+      ],
+      "capPx": 195,
+      "repeatPx": 236,
+      "heightPx": 284,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "primary-active-left.webp",
+        "repeat": "primary-active-repeat.webp",
+        "right": "primary-active-right.webp"
+      }
+    },
+    "secondary": {
+      "type": "three-slice-x",
+      "source": "board-v2/hud/secondary.webp",
+      "sourceSize": [
+        716,
+        284
+      ],
+      "capPx": 195,
+      "repeatPx": 236,
+      "heightPx": 284,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "secondary-left.webp",
+        "repeat": "secondary-repeat.webp",
+        "right": "secondary-right.webp"
+      }
+    },
+    "score-stand": {
+      "type": "three-slice-x",
+      "source": "board-v2/hud/score-stand.webp",
+      "sourceSize": [
+        652,
+        246
+      ],
+      "capPx": 104,
+      "repeatPx": 288,
+      "heightPx": 246,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "score-stand-left.webp",
+        "repeat": "score-stand-repeat.webp",
+        "right": "score-stand-right.webp"
+      },
+      "sourceSizeFull": [
+        652,
+        309
+      ],
+      "foot": {
+        "file": "score-stand-foot.webp",
+        "size": [
+          322,
+          71
+        ],
+        "anchor": "center under head, y=headHeight−8*scale; uniform scale relative to head height"
+      }
+    },
+    "score-stand-active": {
+      "type": "three-slice-x",
+      "source": "board-v2/hud/score-stand-active.webp",
+      "sourceSize": [
+        652,
+        246
+      ],
+      "capPx": 104,
+      "repeatPx": 288,
+      "heightPx": 246,
+      "capCssWidth": "renderHeight * capPx/heightPx",
+      "material": "left/right full height, middle mirrored repeat at uniform scale; not full PNG stretch",
+      "pieces": {
+        "left": "score-stand-active-left.webp",
+        "repeat": "score-stand-active-repeat.webp",
+        "right": "score-stand-active-right.webp"
+      },
+      "sourceSizeFull": [
+        652,
+        309
+      ],
+      "foot": {
+        "file": "score-stand-active-foot.webp",
+        "size": [
+          322,
+          71
+        ],
+        "anchor": "center under head, y=headHeight−8*scale; uniform scale relative to head height"
+      }
+    },
+    "board-cabinet": {
+      "type": "nine-slice-border+repeat-center",
+      "source": "board/show/board-cabinet.webp",
+      "sourceSize": [
+        1624,
+        672
+      ],
+      "atlasSize": [
+        448,
+        384
+      ],
+      "slicePx": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "edgeRepeatPx": [
+        256,
+        192
+      ],
+      "borderImage": {
+        "source": "cabinet-border-atlas.webp",
+        "slice": 96,
+        "repeat": "round",
+        "widthCss": "fixed by scale, not by component width/height"
+      },
+      "centerRepeat": "cabinet-center-repeat.webp",
+      "notes": "Atlas center transparent; center material tiled separately throughout box. Border-image-repeat:round; use CSS background-clip:padding-box; for shape corners, background clip by rounded rectangle."
+    },
+    "cue-paper": {
+      "type": "nine-slice-border+repeat-center",
+      "source": "board/show/cue-paper.webp",
+      "sourceSize": [
+        1524,
+        654
+      ],
+      "atlasSize": [
+        512,
+        448
+      ],
+      "slicePx": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "edgeRepeatPx": [
+        256,
+        192
+      ],
+      "borderImage": {
+        "source": "paper-border-atlas.webp",
+        "slice": 128,
+        "repeat": "round",
+        "widthCss": "fixed by scale, not by component width/height"
+      },
+      "centerRepeat": "paper-center-repeat.webp",
+      "notes": "Atlas center transparent; center material tiled separately throughout box. Border-image-repeat:round; use CSS background-clip:padding-box; for shape corners, background clip by rounded rectangle."
+    }
+  },
+  "placement": "Use one aspect-fit stage transform for auction slots, fixed authored unique cels/title; set slot x/y from count and deterministic index; seal only on accepted bid. Do not tile distinctive characters or lettering.",
+  "proof": "Diagnostic programmatically assembled from the same structural pieces, not gameplay screenshot.",
+  "css": "See README recipe notes."
+}
