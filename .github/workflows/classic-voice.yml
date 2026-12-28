@@ -1,0 +1,60 @@
+name: RuBox — пять оригинальных голосов ведущих
+on:
+  push:
+    branches: [classic-voices-v013]
+    paths: ['narration/classic-voice-lines.json', 'scripts/generate-classic-voice.py', 'scripts/merge-classic-voice.py', '.github/workflows/classic-voice.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  voices:
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [board, word, popular, closest, quiz]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверка плана
+        run: python scripts/generate-classic-voice.py --validate-only
+      - name: Локальный движок речи на CPU
+        run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 soundfile librosa scipy huggingface_hub
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg sox
+      - name: Синтез индивидуального тембра и восьми фраз
+        run: python scripts/generate-classic-voice.py --voice ${{ matrix.voice }} --threads 4 --out "output/${{ matrix.voice }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classic-voice-${{ matrix.voice }}
+          path: output/${{ matrix.voice }}/
+          if-no-files-found: error
+  pack:
+    needs: voices
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: classic-voice-*
+          path: output/voices
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Комплектность, происхождение, лицензии, длительность и SHA256
+        run: python scripts/merge-classic-voice.py --input output/voices --out output/classic-voice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubox-classic-voice
+          path: output/classic-voice/
+          if-no-files-found: error

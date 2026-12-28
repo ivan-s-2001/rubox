@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "board": {
+      "name": "Аркадий",
+      "description": "Original fictional male Russian-language TV trivia host, Arcady, a dignified learned owl. A warm, resonant mature baritone, confident, unhurried and articulate, with precise native Russian pronunciation, a gentle intelligent smile, subtly dry wit, meaningful dramatic pauses, strong but never overblown emphasis and a welcoming conversational cadence. Natural human speaking, no caricature or shouting; original voice, no real person imitation.",
+      "reference": "Добрый вечер, друзья. Сегодня наш зал открыт для любопытных и смелых. Помните, что даже самый трудный вопрос начинается с маленькой подсказки. Итак, ваша очередь."
+    },
+    "word": {
+      "name": "Лекса",
+      "description": "Original fictional female Russian-language word-game host, Lex, a clever mischievous fox. A nimble light mezzo, slightly airy and sly, precise native Russian vowels, playful conspiratorial sparkle, swift yet clear articulation and beautifully timed short pauses. A friendly half-smile, quick changes in emphasis, never a childish squeak and never a commercial announcer. Natural human speech; original voice, no imitation.",
+      "reference": "Есть вещи, которые прячутся прямо у нас под носом. Например, это слово. Давайте одну букву. Только не спешите, хитрость иногда полезнее удачи."
+    },
+    "popular": {
+      "name": "Граф",
+      "description": "Original fictional female Russian-language family quiz host, Mila, a warm witty raven in a vintage show studio. Mature mid-low contralto, softly textured, intimate and wry, confident native Russian articulation. Lounging conversational delivery with friendly amused inflections, brief expressive pauses and a gentle lowered tone on punchlines, a sort of affectionate knowing smile. A lively real human voice rather than a caricature or shouting; no real person imitation.",
+      "reference": "Сейчас я спрошу, что обычно первым приходит в голову. Пожалуйста, не пытайтесь слишком долго быть оригинальными. Хотя, признаюсь, ваша компания меня ещё может удивить."
+    },
+    "closest": {
+      "name": "Профессор Мерный",
+      "description": "Original fictional male Russian-language game presenter Professor Merny, a charming calculator robot, but with a fully natural expressive human voice. Precise educated mid-low male register, quietly deadpan and curious, slightly clipped deliberate articulation, clear number diction, tiny comic pauses, a subtle dry smile. Warm and nuanced with natural breathing and lively human phrasing, never flat robotic or artificial, never impersonating a real person.",
+      "reference": "Я произвёл необходимые вычисления. Вероятность того, что вы удивите меня, весьма велика. Ваше чутьё тоже считается методом. Начнём эксперимент."
+    },
+    "quiz": {
+      "name": "Рита",
+      "description": "Original fictional female Russian-language quiz show host, Rita, a bright confident squirrel. Young-adult warm clear upper-mid register, intelligent enthusiastic energy, vivid natural inflection, articulate native Russian pronunciation, strong friendly rhythmic accents, a cheeky upbeat smile and brief little pauses. A charming experienced TV performer, not childish, not screaming or advertising; original human-like voice, no real person imitation.",
+      "reference": "Как я рада вас видеть! Сегодня у нас четыре варианта и ровно одна маленькая проблема: только один правильный. Готовы? Тогда скорее начнём."
+    }
+  },
+  "lines": [
+    {
+      "id": "board-welcome",
+      "host": "board",
+      "cue": "welcome",
+      "text": "Добрый вечер! Раскроем табло. Кто рискнёт начать с дорогого вопроса?"
+    },
+    {
+      "id": "board-rules-0",
+      "host": "board",
+      "cue": "rules-0",
+      "text": "Категории вверху, стоимость под ними. Нажмите любую свободную клетку."
+    },
+    {
+      "id": "board-rules-1",
+      "host": "board",
+      "cue": "rules-1",
+      "text": "Ведущий открывает правильный ответ. Верно — игроку начисляются очки, неверно — снимаются."
+    },
+    {
+      "id": "board-rules-2",
+      "host": "board",
+      "cue": "rules-2",
+      "text": "Сыгранная клетка закрывается. Наберите больше очков или подведите итог, когда захотите."
+    },
+    {
+      "id": "board-open",
+      "host": "board",
+      "cue": "open",
+      "text": "Табло ваше. Выберите тему и стоимость."
+    },
+    {
+      "id": "board-next",
+      "host": "board",
+      "cue": "next",
+      "text": "Следующий вопрос — выбирайте!"
+    },
+    {
+      "id": "board-reveal",
+      "host": "board",
+      "cue": "reveal",
+      "text": "Пора проверить ответ."
+    },
+    {
+      "id": "board-finish",
+      "host": "board",
+      "cue": "finish",
+      "text": "Вот это был вечер знатоков!"
+    },
+    {
+      "id": "word-welcome",
+      "host": "word",
+      "cue": "welcome",
+      "text": "Здравствуйте! Слово зашифровано, но буквы никуда не делись."
+    },
+    {
+      "id": "word-rules-0",
+      "host": "word",
+      "cue": "rules-0",
+      "text": "Ведущий отмечает её на алфавите. За каждое открытое совпадение — 100 очков."
+    },
+    {
+      "id": "word-rules-1",
+      "host": "word",
+      "cue": "rules-1",
+      "text": "Нет такой буквы? Возможность назвать следующую переходит к соседу."
+    },
+    {
+      "id": "word-rules-2",
+      "host": "word",
+      "cue": "rules-2",
+      "text": "Знаете ответ? Скажите его вслух. Ведущий открывает слово и начисляет 500 очков."
+    },
+    {
+      "id": "word-open",
+      "host": "word",
+      "cue": "open",
+      "text": "Первая загадка. Начинаем с одной буквы."
+    },
+    {
+      "id": "word-next",
+      "host": "word",
+      "cue": "next",
+      "text": "Теперь другое слово."
+    },
+    {
+      "id": "word-reveal",
+      "host": "word",
+      "cue": "reveal",
+      "text": "Открываем слово. Что же получилось?"
+    },
+    {
+      "id": "word-finish",
+      "host": "word",
+      "cue": "finish",
+      "text": "Я запомню этот словарь!"
+    },
+    {
+      "id": "popular-welcome",
+      "host": "popular",
+      "cue": "welcome",
+      "text": "Посмотрим, насколько хорошо вы знаете мысли друг друга!"
+    },
+    {
+      "id": "popular-rules-0",
+      "host": "popular",
+      "cue": "rules-0",
+      "text": "Назовите то, что первым пришло вам в голову. Ведущий введёт ваш ответ."
+    },
+    {
+      "id": "popular-rules-1",
+      "host": "popular",
+      "cue": "rules-1",
+      "text": "Если ответ есть на табло, вы получаете его очки. Очередь переходит дальше."
+    },
+    {
+      "id": "popular-rules-2",
+      "host": "popular",
+      "cue": "rules-2",
+      "text": "Это авторские игровые баллы, а не реальные результаты опросов. Можно раскрыть оставшиеся варианты."
+    },
+    {
+      "id": "popular-open",
+      "host": "popular",
+      "cue": "open",
+      "text": "Что первым приходит в голову?"
+    },
+    {
+      "id": "popular-next",
+      "host": "popular",
+      "cue": "next",
+      "text": "А теперь совершенно другая ситуация."
+    },
+    {
+      "id": "popular-reveal",
+      "host": "popular",
+      "cue": "reveal",
+      "text": "Покажем, что ещё было на табло."
+    },
+    {
+      "id": "popular-finish",
+      "host": "popular",
+      "cue": "finish",
+      "text": "Вот так думает наша компания!"
+    },
+    {
+      "id": "closest-welcome",
+      "host": "closest",
+      "cue": "welcome",
+      "text": "В этой игре даже неидеальное число может оказаться лучшим."
+    },
+    {
+      "id": "closest-rules-0",
+      "host": "closest",
+      "cue": "rules-0",
+      "text": "Подумайте и запишите свою оценку. Точный ответ знать не обязательно."
+    },
+    {
+      "id": "closest-rules-1",
+      "host": "closest",
+      "cue": "rules-1",
+      "text": "Ведущий вводит числа участников скрыто. Значения появятся только после раскрытия."
+    },
+    {
+      "id": "closest-rules-2",
+      "host": "closest",
+      "cue": "rules-2",
+      "text": "У ближайшего ответа плюс 100 очков. Если расстояния равны, баллы получают оба."
+    },
+    {
+      "id": "closest-open",
+      "host": "closest",
+      "cue": "open",
+      "text": "Первая оценка. Только без калькулятора, если договорились так играть!"
+    },
+    {
+      "id": "closest-next",
+      "host": "closest",
+      "cue": "next",
+      "text": "Следующее число. Доверяйте чутью."
+    },
+    {
+      "id": "closest-reveal",
+      "host": "closest",
+      "cue": "reveal",
+      "text": "Число принято. Сравним с верным ответом."
+    },
+    {
+      "id": "closest-finish",
+      "host": "closest",
+      "cue": "finish",
+      "text": "Чутьё сегодня работало не хуже вычислений."
+    },
+    {
+      "id": "quiz-welcome",
+      "host": "quiz",
+      "cue": "welcome",
+      "text": "Четыре варианта, один правильный. Проверим, что вы знаете!"
+    },
+    {
+      "id": "quiz-rules-0",
+      "host": "quiz",
+      "cue": "rules-0",
+      "text": "На общем экране четыре варианта ответа. Выберите один."
+    },
+    {
+      "id": "quiz-rules-1",
+      "host": "quiz",
+      "cue": "rules-1",
+      "text": "Ответьте вслух по очереди или запишите букву. Ведущий открывает верный вариант."
+    },
+    {
+      "id": "quiz-rules-2",
+      "host": "quiz",
+      "cue": "rules-2",
+      "text": "Каждому, кто ответил правильно, плюс 100. В финале сравним результаты."
+    },
+    {
+      "id": "quiz-open",
+      "host": "quiz",
+      "cue": "open",
+      "text": "Внимание, первый вопрос."
+    },
+    {
+      "id": "quiz-next",
+      "host": "quiz",
+      "cue": "next",
+      "text": "Вопрос меняется. Готовы?"
+    },
+    {
+      "id": "quiz-reveal",
+      "host": "quiz",
+      "cue": "reveal",
+      "text": "Давайте посмотрим на верный вариант."
+    },
+    {
+      "id": "quiz-finish",
+      "host": "quiz",
+      "cue": "finish",
+      "text": "Спасибо за отличный квиз!"
+    }
+  ]
+}
