@@ -1,40 +1,93 @@
-"""Five independent mobile contexts, a real Node server and genuine Chromium."""
-import os, re, subprocess, time, urllib.request
+"""Actual five independent phone browser profiles with one public TV; use normal UI actions."""
+import os,subprocess,tempfile,time,urllib.request,json
+from pathlib import Path
 from playwright.sync_api import sync_playwright
-base='http://127.0.0.1:8787'
-server=subprocess.Popen(['node','--import','tsx','server/index.ts'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env={**os.environ,'RUBOX_LAN_IP':'192.168.137.1'})
+base=os.getenv('RUBOX_LIVE_BASE','http://127.0.0.1:8787')
+shots=Path(os.getenv('RUBOX_SHOTS',tempfile.gettempdir()));shots.mkdir(parents=True,exist_ok=True)
+real=os.getenv('RUBOX_REAL_LAN')=='1'
+env={**os.environ,'RUBOX_DATA_DIR':tempfile.mkdtemp(prefix='bunker-qa-')}
+if not real:env.update({'RUBOX_TEST_LAN':'1','RUBOX_LAN_IP':'192.168.137.1'})
+server=None if os.getenv('RUBOX_LIVE_BASE') else subprocess.Popen(['node','--import','tsx','server/index.ts'],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+def delay(page,n=150):page.wait_for_timeout(n)
+def phase(host):return host.locator('.bunker-tv').get_attribute('data-phase')
 try:
-    for _ in range(60):
-        try:
-            urllib.request.urlopen(base,timeout=.3);break
-        except Exception:time.sleep(.2)
-    else:raise AssertionError('server not ready')
-    with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox','--enable-unsafe-swiftshader'])
-        host=browser.new_page(viewport={'width':1280,'height':720})
-        errors=[];host.on('pageerror',lambda e: errors.append(str(e)))
-        creates=[];host.on('request',lambda r:creates.append(r.url) if '/api/create' in r.url else None);host.goto(base);host.locator('#create').evaluate('(b)=>{b.click();b.click()}');host.locator('.code').wait_for();assert len(creates)==1
-        code=host.locator('.code').inner_text();assert re.fullmatch('[A-F0-9]{6}',code)
-        host.locator('#world canvas').wait_for();assert host.locator('#world canvas').evaluate('(c)=>c.width>0 && c.height>0')
-        host.wait_for_function('()=>document.querySelector(".qr")?.naturalWidth>0');assert '192.168.137.1' in host.locator('.address').inner_text()
-        players=[]
-        for i in range(5):
-            context=browser.new_context(viewport={'width':320,'height':568},is_mobile=True,has_touch=True)
-            page=context.new_page();page.on('pageerror',lambda e: errors.append(str(e)));page.goto(base+'/?join='+code);page.locator('#name').fill('Игрок '+str(i+1));joins=[];page.on('request',lambda r:joins.append(r.url) if '/api/join' in r.url else None);page.locator('#join').evaluate('(f)=>{f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}));f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}');page.locator('#ready').wait_for();assert len(joins)==1;players.append(page)
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        assert host.locator('.roster li').count()==5
-        for page in players:page.locator('#ready').click();page.get_by_role('button',name='Отменить готовность').wait_for()
-        players[2].reload();players[2].get_by_role('button',name='Отменить готовность').wait_for()
-        host.locator('#start').click();host.get_by_role('heading',name='Сессия открыта').wait_for()
-        for page in players:page.get_by_role('heading',name='Сессия открыта').wait_for()
-        host.screenshot(path='/tmp/rubox-fresh-tv.png');players[0].screenshot(path='/tmp/rubox-fresh-phone.png')
-        offline=players[4];saved=offline.evaluate('sessionStorage.getItem("rubox-fresh-player")');offline.goto('about:blank');host.on('dialog',lambda d:d.accept());host.locator('#close').click()
-        for page in players[:4]:page.get_by_role('heading',name='Войти в комнату').wait_for()
-        offline.goto(base+'/?join='+code);offline.get_by_role('heading',name='Войти в комнату').wait_for();assert offline.evaluate('sessionStorage.getItem("rubox-fresh-player")') is None;assert saved
-        assert not errors,errors
-        print('PASS 5 mobile clients, TV WebGL canvas, reconnect, ready, placeholder session, close; no pageerrors')
-        browser.close()
+ for _ in range(60):
+  try:urllib.request.urlopen(base+'/health',timeout=.4);break
+  except:time.sleep(.2)
+ else:raise Exception('server not ready')
+ with sync_playwright() as p:
+  browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
+  host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','1440')),'height':int(os.getenv('RUBOX_TV_HEIGHT','900'))});errors=[];host.on('pageerror',lambda e:errors.append(str(e)))
+  host.goto(base);host.locator('#create').click();code=host.locator('.code').inner_text();host.wait_for_function('()=>document.querySelector(".qr")?.naturalWidth>0')
+  join=host.locator('.address').inner_text() if real else base+'/?join='+code
+  if real:assert '127.0.0.1' not in join and 'localhost' not in join,join;assert json.load(urllib.request.urlopen(join.split('/?')[0]+'/health',timeout=5))['status']=='ok'
+  ps=[]
+  for i in range(5):
+   ctx=browser.new_context(viewport={'width':320,'height':568},has_touch=True,is_mobile=True);phone=ctx.new_page();phone.on('pageerror',lambda e:errors.append(str(e)));phone.goto(join);phone.locator('#name').fill('Игрок '+str(i+1));phone.locator('#join button').click();phone.locator('#ready').click();phone.get_by_role('button',name='Отменить готовность').wait_for();ps.append(phone)
+  host.locator('#speech-duration').select_option('30000');delay(host,500);host.locator('#debate-duration').select_option('45000');delay(host,500);host.screenshot(path=str(shots/'bunker-lobby.png'))
+  host.locator('#start').click();host.locator('.bunker-tv[data-phase=intro]').wait_for();host.screenshot(path=str(shots/'bunker-intro.png'))
+  assert all(phone.locator('.bp-card-text').count()>=6 for phone in ps)
+  secrets=[phone.locator('.bp-card-text').first.inner_text() for phone in ps]
+  assert all(secret not in host.locator('body').inner_text() for secret in secrets),'hidden card leaked'
+  # Let the server's real initial timer advance, then every speaker actively confirms and finishes.
+  host.locator('.bunker-tv[data-phase=reveal]').wait_for(timeout=25000)
+  reveals=0;votes=0;seen=set();steps=0
+  while phase(host)!='final' and steps<120:
+   steps+=1;stage=phase(host);delay(host,100)
+   if stage=='reveal':
+    candidate=None
+    for _ in range(20):
+     for phone in ps:
+      if phone.locator('[data-bp=reveal-select]:enabled').count():candidate=phone;break
+     if candidate:break
+     if phase(host)!='reveal':break
+     delay(host,100)
+    if not candidate:
+     if phase(host)!='reveal':continue
+     raise AssertionError('no active speaker')
+    choice=candidate.locator('[data-bp=reveal-select]:enabled').first;secret=choice.locator('.bp-card-text').inner_text();choice.click();candidate.locator('[data-bp=reveal-confirm]').click();candidate.locator('[data-bp=done]').wait_for();reveals+=1
+    # Public screen must show this exact accepted card during the actual speech phase.
+    host.get_by_text(secret,exact=True).first.wait_for(timeout=5000)
+    if reveals==1:
+     host.screenshot(path=str(shots/'bunker-reveal.png'));candidate.screenshot(path=str(shots/'bunker-phone-reveal.png'))
+     # Reconnect preserves own dossier and current speaker, resume safely.
+     candidate.reload();candidate.locator('[data-bp=done]').wait_for()
+    candidate.locator('[data-bp=done]').click();delay(host,150)
+   elif stage in ('discussion','elimination'):
+    if stage not in seen:host.screenshot(path=str(shots/('bunker-'+stage+'.png')));seen.add(stage)
+    host.locator('.bkr-next').click();delay(host,200)
+   elif stage in ('vote','runoff'):
+    if stage not in seen:host.screenshot(path=str(shots/('bunker-'+stage+'.png')));seen.add(stage)
+    for phone in ps:
+     if phase(host) not in ('vote','runoff'):break
+     choices=phone.locator('[data-bp=vote]:enabled')
+     if choices.count():
+      choices.first.click();phone.locator('[data-bp=vote-confirm]').click();votes+=1;delay(host,160)
+      if votes==1:phone.screenshot(path=str(shots/'bunker-phone-vote.png'))
+    # Some runoff candidates may have no legal target; only the host's public advance is used.
+    if phase(host)==stage:host.locator('.bkr-next').click();delay(host,180)
+   elif stage=='threat':
+    host.screenshot(path=str(shots/'bunker-threat.png'))
+    # Spectators first, then survivors; no hidden plan shown on the TV until final.
+    for phone in ps:
+     if phase(host)!='threat':break
+     text=phone.locator('#bp-advice')
+     if text.count() and text.is_enabled():
+      text.fill('Я организую тепло и распределю запасы.');phone.locator('[data-bp=advice-confirm]').click();delay(host,160)
+    if phase(host)=='threat':host.locator('.bkr-next').click();delay(host,180)
+   else:raise AssertionError(stage)
+  assert phase(host)=='final',(reveals,votes,phase(host));assert reveals==17,reveals;assert votes>=9,votes
+  host.screenshot(path=str(shots/'bunker-final.png'));ps[0].screenshot(path=str(shots/'bunker-phone-final.png'))
+  print('PASS 5 actual browsers, 17 sequential reveals, '+str(votes)+' votes, final',flush=True)
+  for phone in ps:assert phone.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
+  host.once('dialog',lambda d:d.accept());host.locator('#return').click();host.locator('#start').wait_for();host.once('dialog',lambda d:d.accept());host.locator('#close').click();ps[0].locator('#join').wait_for()
+  host.locator('#editor').click();host.get_by_role('heading',name='Досье и сценарии').wait_for();host.locator('.editor-list li button').first.wait_for();host.screenshot(path=str(shots/'bunker-editor.png'))
+  # Import actual JSON bank via structured editor; invalid does not overwrite.
+  pack=json.load(open('src/games/bunker/content.json',encoding='utf-8'));pack['title']='Проверка — 1000';cat=pack['categories'][0];cat['cards']=[dict(cat['cards'][i%len(cat['cards'])],id=f'qa-{i}',text=f'Уникальная карточка {i} — тест') for i in range(1000)]
+  host.once('dialog',lambda d:d.accept());host.locator('input[type=file]').set_input_files({'name':'test.json','mimeType':'application/json','buffer':json.dumps(pack,ensure_ascii=False).encode()});host.get_by_text('Импортировано',exact=False).wait_for();host.get_by_role('button',name='Сохранить набор').click();host.get_by_text('Набор сохранён.').wait_for()
+  host.locator('input[type=search]').fill('Уникальная карточка 999');assert host.locator('.editor-list li').count()==1
+  with host.expect_download() as downloaded:host.get_by_role('button',name='Экспорт JSON').click()
+  exported=json.load(open(downloaded.value.path(),encoding='utf-8'));assert len(exported['categories'][0]['cards'])==1000
+  assert not errors,errors;print('PASS editor import/save/search/export, close/rejoin, zero pageerrors',flush=True);browser.close()
 finally:
-    server.terminate()
-    try:server.wait(5)
-    except subprocess.TimeoutExpired:server.kill()
+ if server:server.terminate();server.wait(5)

@@ -1,0 +1,30 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,readFile,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join,resolve} from 'node:path';import {randomUUID} from 'node:crypto';import {io,type Socket} from 'socket.io-client';import {startServer} from '../server/runtime';import type {Snapshot,Credential,Ack,Command} from '../src/protocol';
+const sleep=(n:number)=>new Promise(r=>setTimeout(r,n));async function until(f:()=>boolean,ms=4000){const end=Date.now()+ms;while(Date.now()<end){if(f())return;await sleep(15)}throw Error('timeout')}
+test('five authenticated phones + host, sequential speaking, hidden cards/votes, final and editor',async()=>{
+ const dataDir=await mkdtemp(join(tmpdir(),'bunker-qa-'));const server=await startServer({port:0,root:resolve('dist'),defaults:resolve('src/games/bunker/content.json'),dataDir});const base='http://127.0.0.1:'+server.port;const sockets:Socket[]=[];
+ async function post(p:string,b:unknown,token?:string){const r=await fetch(base+p,{method:'POST',headers:{'content-type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(b)});return {status:r.status,data:await r.json()}}
+ type Client={socket:Socket;view:Snapshot;command:(type:Command['type'],values?:Partial<Command>,expect?:boolean)=>Promise<Ack>}
+ async function connect(c:Credential):Promise<Client>{const socket=io(base,{auth:{code:c.code,token:c.token},transports:['websocket']});sockets.push(socket);const client:Client={socket,view:null as unknown as Snapshot,async command(type,values={},expect=true){const v=client.view;const cmd={id:randomUUID(),revision:v.revision,type,...(v.game?{phaseId:v.game.phaseId,gameEpoch:v.gameEpoch}:{}),...values};const ack=await new Promise<Ack>(r=>socket.emit('command',cmd,r));if(expect)assert.equal(ack.ok,true,ack.error);await sleep(25);return ack}};socket.on('snapshot',v=>client.view=v);await until(()=>!!client.view);return client}
+ try{
+ const hc=await post('/api/create',{});assert.equal(hc.status,200);const host=await connect(hc.data),players:Client[]=[];
+ for(let i=0;i<5;i++){const c=await post('/api/join',{code:hc.data.code,name:'Игрок '+(i+1)});assert.equal(c.status,200);players.push(await connect(c.data));await players[i].command('ready',{ready:true})}
+ await until(()=>host.view.players.length===5&&host.view.players.every(p=>p.ready));
+ await host.command('configure',{timing:{speechMs:30000,discussionMs:45000}});await host.command('start');await until(()=>host.view.game?.phase==='intro');
+ const board=()=>host.view.game!;const byId=(id:string)=>players.find(c=>c.view.role==='player'&&c.view.me.id===id)!;
+ let reveals=0,votes=0,steps=0;
+ while(board().phase!=='final'&&steps++<120){const g=board();assert(!('me'in g));assert(!('votes'in g));assert(!('cards'in g.players[0]));if(g.phase!=='threat')assert(!('threat'in g.scenario));
+ if(g.phase==='intro'||g.phase==='discussion'||g.phase==='elimination'){await host.command('advance')}
+ else if(g.phase==='reveal'){
+  const c=byId(g.activeId!);assert.equal(c.view.role,'player');if(c.view.role!=='player'||!c.view.game)throw Error('player view');const own=c.view.game.me;
+  if(g.speakerStage==='choose'){const card=own.cards.find(x=>!x.revealed)!;assert(card);assert(!JSON.stringify(g).includes(card.id));const forbidden=players.find(p=>p!==c)!;if(forbidden.view.role==='player'&&forbidden.view.game){const ack=await forbidden.command('reveal',{categoryId:card.categoryId},false);assert.equal(ack.ok,false)}await c.command('reveal',{categoryId:card.categoryId});reveals++}
+  else {assert.equal(g.lastRevealed?.playerId,g.activeId);await c.command('done')}
+ }else if(g.phase==='vote'||g.phase==='runoff'){const live=g.players.filter(p=>p.alive);for(const p of live){if(board().phase!==g.phase||board().phaseId!==g.phaseId)break;const c=byId(p.id);const target=g.candidates.find(id=>id!==p.id);if(target){const ack=await c.command('vote',{targetId:p.id},false);assert.equal(ack.ok,false);await c.command('vote',{targetId:target});votes++;if(board().phase===g.phase)assert(board().players.every(x=>!x.ready))}}if(board().phaseId===g.phaseId)await host.command('advance')}
+ else if(g.phase==='threat'){assert(g.scenario.threat);for(const p of [...g.players].sort((a,b)=>Number(a.alive)-Number(b.alive))){if(board().phase!=='threat')break;const c=byId(p.id);if(c.view.role==='player'&&c.view.game?.me.canAdvise)await c.command('advice',{value:'Я помогу сохранить тепло.'})}if(board().phase==='threat')await host.command('advance')}
+ else throw Error('unexpected '+g.phase)
+ await sleep(20);
+ }
+ assert.equal(board().phase,'final');assert.equal(board().survivors.length,2);assert(reveals>=12);assert(votes>=9);const oldEpoch=host.view.gameEpoch!;await host.command('return');await until(()=>host.view.phase==='lobby');assert.equal(host.view.players.length,5);const late=await players[0].command('vote',{gameEpoch:oldEpoch,phaseId:'old',targetId:'x'},false);assert.equal(late.ok,false);
+ const token=(await post('/api/editor',{})).data.token;const pack=JSON.parse(await readFile(resolve('src/games/bunker/content.json'),'utf8'));const modified={...pack,title:'Зимний тест — 1000',categories:pack.categories.map((cat:any)=>({...cat,cards:Array.from({length:1000},(_,i)=>({...cat.cards[i%cat.cards.length],id:cat.id+'-'+i,text:'Уникальный вопрос '+i+' — 100'}))}))};const saved=await post('/api/pack',modified,token);assert.equal(saved.status,200);assert.equal(saved.data.categories[0].cards.length,1000);assert.equal(saved.data.title,modified.title);const bad=await post('/api/pack',{schema:'bad'},token);assert.equal(bad.status,400);const got=await fetch(base+'/api/pack',{headers:{Authorization:'Bearer '+token}});assert.equal((await got.json()).title,modified.title);
+ await host.command('close');console.log('PASS 5 clients, '+reveals+' individual reveals, '+votes+' votes, 2 survivors, editor 1000/category UTF8');
+ }finally{for(const socket of sockets)socket.close();await server.close();await rm(dataDir,{recursive:true,force:true})}
+});

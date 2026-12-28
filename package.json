@@ -1,1 +1,26 @@
-{"name":"rubox-foundation","version":"0.0.1","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"tsc --noEmit && vite build","start":"node --import tsx server/index.ts","test":"node --import tsx --test tests/*.test.ts"},"dependencies":{"qrcode":"1.5.4","socket.io":"4.8.1","socket.io-client":"4.8.1","three":"0.180.0"},"devDependencies":{"@types/node":"22.18.11","@types/qrcode":"1.5.5","@types/three":"0.180.0","tsx":"4.20.6","typescript":"5.9.3","vite":"7.1.12"}}
+{
+  "name": "rubox-bunker",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --import tsx server/index.ts",
+    "test": "node --import tsx --test tests/*.test.ts src/games/bunker/*.test.ts"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "socket.io": "4.8.1",
+    "socket.io-client": "4.8.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.11",
+    "@types/qrcode": "1.5.5",
+    "@types/three": "0.180.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vite": "7.1.12"
+  }
+}
