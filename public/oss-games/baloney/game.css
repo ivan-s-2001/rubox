@@ -528,7 +528,8 @@ body.bn-fest .bn-burst::before { background:var(--paper); }
 .bn-headline { line-height:1.18; }
 .bn-front-head { font-size:72px; line-height:1.08; font-weight:800; }
 .bn-mast-lead,.bn-tip-t { line-height:1.25; }
-.bn-timer-n,.bn-letter,.bn-pod-score { font-family:Oswald,Golos,sans-serif; font-weight:700; font-variant-numeric:tabular-nums; }
+.bn-timer-n,.bn-pod-score { font-family:Golos,Arial,sans-serif; font-weight:700; font-variant-numeric:tabular-nums; }
+.bn-letter {font-family:Oswald,Golos,sans-serif;font-weight:700;}
 .bn-clip,.bn-score-row { font-variant-numeric:tabular-nums; }
 .bn-garland { border-top-color:#6b563d; }
 .bn-garland i.bn-g1 { background:#eee2c6; }
