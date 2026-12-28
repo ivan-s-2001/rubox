@@ -47,7 +47,8 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128;let sc=shadowCanvas.getContext('2d')!,rad=sc.createRadialGradient(64,64,5,64,64,63);rad.addColorStop(0,'rgba(24,28,40,.34)');rad.addColorStop(.55,'rgba(24,28,40,.2)');rad.addColorStop(1,'rgba(24,28,40,0)');sc.fillStyle=rad;sc.fillRect(0,0,128,128);let shadowTex=new THREE.CanvasTexture(shadowCanvas);textures.add(shadowTex);let shadowMat=new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false});mats.add(shadowMat);
  const contact=(g:THREE.Object3D,w:number,d:number,x:number,y:number,z:number)=>{let o=mesh(g,new THREE.PlaneGeometry(w,d),shadowMat,x,y,z);o.rotation.x=-Math.PI/2;return o};
  const studioFloor=material(0xc9d2de,.8);let floor=mesh(root,new THREE.PlaneGeometry(90,90),studioFloor,0,-.08,-7);floor.rotation.x=-Math.PI/2;floor.castShadow=false;floor.receiveShadow=true;
- box(root,18.5,.27,8.4,ink,0,-.04,.55);box(root,18.2,.12,8.15,cream,0,.115,.55);
+ // Continuous tabletop: its physical edges remain outside every shot.
+ box(root,110,.27,130,ink,0,-.04,-30);box(root,110,.12,130,cream,0,.115,-30);
  // A single real retro terminal carries every game phase. Its GLB origin,
  // editable source and glass anchor match the approved Sculta asset.
  const terminalScale=16,terminalOrigin=new THREE.Vector3(0,.18,-1.6);
@@ -63,7 +64,7 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
  // Two physical stepped zones, left waiting / right accepted, 3 independent computers.
  const zones:{label:TextFace;sign:THREE.Group}[]=[];
  for(let s of [-1,1]){const x=s*5.5;box(root,5.35,.17,3.40,s<0?blue:metal,x,.27,2.0);box(root,5.35,.55,1.40,s<0?blue:metal,x,.87,.73);box(root,5.35,.08,.15,brass,x,1.18,1.39);
-  let tag=new THREE.Group();root.add(tag);tag.position.set(x,.39,3.96);bevel(tag,4.95,.38,.15,.10,ink);const t=label(tag,4.80,.33,0,0,.126,640,110);t.set([s<0?'ДУМАЮТ':'ГОТОВЫ'],'#fff2d6',76);zones.push({label:t,sign:tag});}
+  let tag=new THREE.Group();root.add(tag);tag.position.set(x,.39,3.96);bevel(tag,4.95,.38,.15,.10,ink);const t=label(tag,4.80,.33,0,0,.126,1455,100);t.set([s<0?'ДУМАЮТ':'ГОТОВЫ'],'#fff2d6',76);zones.push({label:t,sign:tag});}
  const terminalsX=[-1.12,0,1.12],terminalLamps:THREE.MeshStandardMaterial[]=[],terminalFaces:TextFace[]=[];let terminalModels=0;
  const terminalFree=[0,0,0];let lastFrame=0;
  // One connected keyboard desk for the same hero terminal; three positions
@@ -89,7 +90,7 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
   if(v===0||v===3){cyl(head,.035,.035,.25,metal,0,.60,0,10);sphere(head,.085,accent,0,.73)}if(v===1){let top=bevel(head,.54,.16,.56,.08,cream,0,.54);top.rotation.z=-.1}if(v===2)torus(head,.17,.037,brass,0,.61).rotation.x=.20;if(v===4)for(let s of [-1,1])sphere(head,.14,cream,s*.25,.54,0,1,1,.7);
   const arms:THREE.Group[]=[];for(let s of [-1,1]){let arm=new THREE.Group();body.add(arm);arm.position.set(s*.37,1.09,0);sphere(arm,.1,metal);cyl(arm,.065,.075,.24,accent,0,-.12,0,14);sphere(arm,.075,metal,0,-.25);sphere(arm,.1,cream,0,-.36,0,.92,1.22,.84);arm.rotation.z=s*.19;batch(arm);arms.push(arm)}
   // Small nameplate fixed to root, never turns away with the actor while typing.
-  bevel(a,1.11,.28,.06,.07,ink,0,.43,.46);const labelFace=label(a,1.05,.24,0,.43,.52,384,100);labelFace.set([p.name],'#fff3d4',84);batch(body);batch(head);
+  bevel(a,1.11,.28,.06,.07,ink,0,.43,.46);const labelFace=label(a,1.05,.24,0,.43,.52,438,100);labelFace.set([p.name],'#fff3d4',84);batch(body);batch(head);
   const obj:Actor={id:p.id,seat,color,root:a,body,head,arms,legs,label:labelFace,lamp,motion:null,stage:'thinking',lastSubmitted:false,lastRound:'',wait:new THREE.Vector3(),done:new THREE.Vector3(),target:new THREE.Vector3()};actors.set(p.id,obj);return obj
  }
  // Public state only, plus bounded local receipt animation. Names/values are
@@ -189,3 +190,4 @@ if(timerTick!==undefined)clearInterval(timerTick);timerTick=undefined;if(input(v
  try{renderer=new THREE.WebGLRenderer({antialias:!low,alpha:false,powerPreference:low?'low-power':'default'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,low?1:high?1.5:1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=!low;renderer.shadowMap.type=THREE.PCFSoftShadowMap;if(high)key.shadow.mapSize.set(2048,2048);renderer.domElement.style.cssText='display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;mount.dataset.scene='fallback'});mount.prepend(renderer.domElement);mount.append(questionOverlay);mount.dataset.scene='factory';observer=new ResizeObserver(resize);observer.observe(mount);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',onVisible);resize();setState(view);void loadTerminal()}catch(e){mount.dataset.scene='fallback';console.warn('3D factory unavailable',e);renderer=null}
  return{setState,resize,dispose,diagnostics:()=>{const population=[...actors.values()].filter(a=>a.root.visible);return {available:!!renderer&&mount.dataset.scene==='factory',phase,actors:population.length,draws:renderer?.info.render.calls||0,triangles:renderer?.info.render.triangles||0,textures:renderer?.info.memory.textures||0,moving:!!raf,publicAnswer,thinking:population.filter(a=>a.stage==='thinking'||a.stage==='queued').length,typing:population.filter(a=>a.stage==='typing').length,ready:population.filter(a=>a.stage==='ready').length,terminalModels,shot:shotBlend<.08?'close':shotBlend>.92?'wide':'transition'}}};
 }
+
