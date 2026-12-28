@@ -18,7 +18,7 @@ export function buildVoiceIndex(manifest){
   out.set(host+"\u0000"+v.text,{file:v.file,seconds,host,text:v.text});
  }return out
 }
-export function russianVoice(voices,host){const ru=(voices||[]).filter(v=>/^ru(?:[-_]|$)/i.test(v.lang||""));if(!ru.length)return null;
+export function russianVoice(voices,host){const ru=(voices||[]).filter(v=>/^ru(?:[-_]|$)/i.test(v.lang||"")&&v.localService!==false);if(!ru.length)return null;
  const n=HOSTS.indexOf(host);const local=ru.filter(v=>v.localService);const choices=local.length?local:ru;return choices[Math.max(0,n)%choices.length]
 }
 export class ClassicNarrator{

@@ -33,6 +33,6 @@ export function voiceSequence(s,cue,item){
  const host=s.kind,key=cueKeys[cue.key]||cue.key,h=hosts[host],text=h[key]||eventTexts[host]?.[key]||cue.line;
  const lines=[clip(host,key,text, cue.line!==text&&eventTexts[host]?.[key]?cue.line:undefined)];
  if(s.phase==="prompt"&&["prompt","question","next"].includes(cue.key)){const q=questionClip(host,item);if(q)lines.push(q)}
- if(s.phase==="revealed"&&["reveal","closest-result"].includes(cue.key)){const a=answerClip(host,item);if(a)lines.push(a)}
+ if(s.phase==="revealed"&&["reveal","closest-result","letter-hit","answer-hit"].includes(cue.key)){const a=answerClip(host,item);if(a)lines.push(a)}
  return lines.filter(c=>c.text);
 }

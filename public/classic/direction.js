@@ -47,7 +47,7 @@ export function eventCue(s,before,action,detail={}){
  if(action==="reveal"){
   if(s.kind==="closest"){
     const leaders=s.awarded.map(id=>n(s,id));
-    return cue("closest-result",leaders.length?"Ближе всех: "+leaders.join(", ")+". По 100 очков!":"Сравним оценки с правильным ответом.",leaders.length?"cheer":"talk","РЕЗУЛЬТАТ");
+    return cue("closest-result",leaders.length?"Ближе всех: "+(leaders.length>2?leaders.length+" игроков":leaders.join(", "))+". По 100 очков!":"Сравним оценки с правильным ответом.",leaders.length?"cheer":"talk","РЕЗУЛЬТАТ");
   }
   return cue("reveal",h.reveal,"think","ОТВЕТ");
  }

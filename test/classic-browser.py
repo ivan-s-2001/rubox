@@ -193,6 +193,29 @@ with sync_playwright() as pw:
             page.locator("[data-pack-choice]").select_option("base")
             assert "стандартный" in page.locator("[data-pack-choice] option:checked").inner_text()
         ctx.close()
+    # Maximum editor dimensions, long player names and tied results on compact TV.
+    question=(("Длинная формулировка вопроса для проверки телепередачи, которую все должны прочитать на общем экране. ")*3)[:240]
+    answer=(("Подробный правильный ответ для проверки текста на телевизоре с большим количеством символов, без обрезания и наложений. ")*3)[:280]
+    stress_packs={
+      "board":{"title":"Испытание","categories":[{"name":f"Категория {i} с длинным названием","questions":[{"points":(j+1)*100,"question":question,"answer":answer} for j in range(6)]} for i in range(1,7)]},
+      "word":{"title":"Испытание","items":[{"question":question,"answer":"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦ"}]},
+      "popular":{"title":"Испытание","items":[{"question":question,"answers":[{"text":f"Очень длинный ответ номер {i} из шести","points":10+i,"aliases":""} for i in range(6)]}]},
+      "closest":{"title":"Испытание","items":[{"question":question,"answer":12345,"unit":"километров"}]},
+      "quiz":{"title":"Испытание","items":[{"question":question,"options":[(f"Вариант {i} с длинной формулировкой ответа, которую должен прочитать игрок. ")[:80] for i in range(4)],"correct":2}]}}
+    long_names=[f"И{i+1} Очень длинное имя" for i in range(10)]
+    for k,pack in stress_packs.items():
+        c=browser.new_context(viewport={"width":800,"height":600});p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)))
+        p.goto(URL+'/classic.html')
+        p.evaluate('([k,pack,names])=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{[k]:"stress"},libraries:{[k]:[{id:"stress",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(names))}',[k,pack,long_names]);p.reload()
+        p.locator(f'[data-action="choose"][data-kind="{k}"]').click();click(p,'start');click(p,'intro-skip');assert p.locator('.score-card').count()==10;geometry(p,k+' max initial')
+        if k=="board":p.locator('.board-cell').first.click();geometry(p,k+' max question')
+        if k=="closest":
+            for i in range(10):p.locator('#number').fill('12345');p.locator('#numeric-form button').click()
+        click(p,'reveal');geometry(p,k+' max reveal')
+        p.locator('.game-header [data-action="finish"]').click();p.locator('[data-confirm="yes"]').click();geometry(p,k+' max final')
+        assert p.locator('.rank-table>div').count()==10
+        assert p.locator('.rank-table>div.leader').count()==10;assert "10 лидеров" in p.locator('.winner-title').inner_text()
+        shot(p,f"stress-{k}-800x600");c.close()
     browser.close()
 assert not errors,errors
-print(f"PASS: {len(checks)} viewport/phase checks, 20 game runs (including whole 20-cell board), editor import/export + reload, no JS errors.")
+print(f"PASS: {len(checks)} viewport/phase checks, 20 standard game runs (including whole 20-cell board), 5 maximal custom packs with 10 players, editor import/export + reload, no JS errors.")
