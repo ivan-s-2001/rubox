@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<title>RuBox original price medallion</title>
+<path d="M300 24L419 44L510 101L556 210L574 300L551 419L487 510L408 553L300 575L174 549L83 480L43 405L25 300L46 185L112 84L195 43Z" fill="#061522" opacity=".6" transform="translate(0 11)"/>
+<path d="M300 18L422 43L513 108L563 220L576 300L552 420L487 513L409 550L300 573L173 550L85 480L41 404L22 300L43 184L111 82L194 42Z" fill="#9A6030" stroke="#10263B" stroke-width="7"/>
+<path d="M300 13L418 33L506 95L555 207L571 290L548 408L483 496L404 541L300 559L178 537L90 472L45 393L28 291L47 182L116 79L199 34Z" fill="#E9BD66" stroke="#10263B" stroke-width="7"/>
+<path d="M300 45L400 63L479 116L525 215L541 290L522 394L465 474L390 513L300 531L191 510L113 452L73 381L56 291L74 192L134 102L211 63Z" fill="#10263B" stroke="#FFE4A0" stroke-width="4"/>
+<path d="M95 185L126 130L180 95M421 92L468 130L494 179M110 417L150 475L202 500M399 500L452 473L495 420" stroke="#C99D55" stroke-width="7" stroke-linecap="round"/>
+<g fill="#FFF0CF"><circle cx="300" cy="28" r="4"/><circle cx="555" cy="290" r="4"/><circle cx="300" cy="544" r="4"/><circle cx="43" cy="290" r="4"/></g>
+<path d="M203 71Q300 58 397 72M200 507Q300 524 401 508" stroke="#E9BD66" stroke-width="3" stroke-linecap="round"/>
+</svg>
