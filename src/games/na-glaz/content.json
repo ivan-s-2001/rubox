@@ -1,6 +1,6 @@
 {
   "schema": "na-glaz-pack",
-  "version": 1,
+  "version": 2,
   "game": "na-glaz",
   "title": "Удивительные числа",
   "items": [
@@ -147,6 +147,28 @@
       "explanation": "Марсианские сутки — около 24 часов 40 минут, то есть 1480 минут.",
       "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
       "category": "Космос"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "space-days",
+      "leftId": "mars-day",
+      "rightId": "hubble-orbit"
+    },
+    {
+      "id": "weight-contrast",
+      "leftId": "pennies",
+      "rightId": "shot-put"
+    },
+    {
+      "id": "weight-gold",
+      "leftId": "webb-gold",
+      "rightId": "pennies"
+    },
+    {
+      "id": "length-contrast",
+      "leftId": "tower-span",
+      "rightId": "pizza-2017"
     }
   ]
 }
