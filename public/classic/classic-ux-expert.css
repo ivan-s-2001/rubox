@@ -1,0 +1,146 @@
+/* RuBox UX expert pass.
+   Load after classic.css. Only typographic/interaction presentation overrides:
+   semantic state, voices, layout geometry and score logic remain unchanged.
+   Tested baseline screenshots: classic-quality 551c393 / local bf17312.
+   All fonts are existing offline OFL fonts (public/fonts/licenses). */
+
+/* A presenter label is a proper name, not a breakable data cell.
+   max-width:12ch inherited on the parent plus overflow-wrap:anywhere previously
+   split "Профессор" midword on FHD. Size the actual text in its own font. */
+.broadcast .game-header .presenter-name {
+  max-width: none;
+  flex: 0 0 auto;
+}
+.broadcast .game-header .presenter-name strong {
+  max-inline-size: 16ch;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  text-wrap: balance;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+.broadcast .game-header .host-caption p {
+  overflow-wrap: break-word;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Headlines are expressive but questions are functional text. Avoid merging
+   Cyrillic counters with 850–900 weight and tight negative tracking. The
+   existing game-specific display fonts retain the individual visual systems. */
+.broadcast.theme-blue .question-stage .question-text {
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1.16;
+}
+.broadcast.theme-green .stage .word-stage .question-text {
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+.broadcast.theme-rose .popular-stage .question-text,
+.broadcast.theme-gold .closest-stage .question-text,
+.broadcast.theme-violet .quiz-stage .question-text {
+  font-family: Golos, Arial, sans-serif;
+  font-weight: 750;
+  letter-spacing: -.008em;
+  line-height: 1.15;
+}
+.broadcast.theme-rose .popular-row > strong,
+.broadcast.theme-violet .quiz-option strong {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.16;
+}
+.broadcast.theme-violet .phase-revealed .quiz-option.correct strong {
+  font-weight: 750;
+}
+.broadcast.theme-violet .quiz-option.incorrect {
+  opacity: .8;
+}
+
+/* Scores are numerical instruments; equal width digits avoid jitter while
+   scores animate. Emphasize the current turn through a readable word, not just
+   the small colored underline. No duplication of participant/action markup. */
+.broadcast .score-card strong,
+.broadcast .popular-bank strong,
+.broadcast .popular-row > b,
+.broadcast .number-result strong,
+.broadcast .guesses-grid strong,
+.broadcast .rank-table strong {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.broadcast .score-card {
+  row-gap: 2px;
+}
+.broadcast .score-card small {
+  font-size: clamp(.64rem,.73vw,.87rem);
+  line-height: 1.1;
+  letter-spacing: .06em;
+}
+.broadcast .host-toolbar .active-player,
+.broadcast .host-toolbar .inline-form label,
+.broadcast .host-toolbar > span > strong {
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+/* No hover-only controls or fading focus. Utility group stays subordinate to
+   the scene, but the explicit ... trigger is readily visible and focusable. */
+.broadcast .utility-toggle {
+  opacity: 1;
+  border: 1px solid color-mix(in srgb,var(--ink) 35%,transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb,var(--panel) 64%,transparent);
+}
+.broadcast .game-actions {
+  opacity: .56;
+}
+.broadcast .game-actions:hover,
+.broadcast .game-actions:focus-within,
+.broadcast.utilities-open .game-actions {
+  opacity: 1;
+}
+.broadcast :is(button,input,select,textarea):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  position: relative;
+  z-index: 4;
+}
+
+/* At HDTV sizes reserve a real remote/mouse target, and use slightly more
+   conservative type for the longest custom questions to retain 4–5 lines. */
+@media(min-width:1000px) and (min-height:761px) {
+  .broadcast .utility-toggle,
+  .broadcast .game-actions .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .broadcast .host-toolbar :is(.primary,.subtle,button.good,button.bad) {
+    min-height: 44px;
+  }
+  .broadcast .host-toolbar .active-player,
+  .broadcast .host-toolbar .inline-form label,
+  .broadcast .host-toolbar > span > strong {
+    font-size: clamp(.95rem,1.05vw,1.25rem);
+  }
+  .broadcast.theme-violet .quiz-stage .question-text.long {
+    font-size: clamp(1.15rem,2.4vw,2.9rem);
+  }
+  .broadcast.theme-rose .popular-stage .question-text.long {
+    font-size: clamp(1.06rem,2.1vw,2.55rem);
+  }
+}
+@media(min-width:651px) and (max-width:999px) {
+  .broadcast .game-header .presenter-name strong {
+    max-inline-size: 13ch;
+  }
+  .broadcast .game-header .host-caption p {
+    line-height: 1.15;
+  }
+  .broadcast .utility-toggle {
+    min-width: 34px;
+    min-height: 34px;
+  }
+}
