@@ -1,0 +1,250 @@
+/* Optional, isolated actor blocking layer. Load after classic.css,
+   classic-scenes.css and classic-motion-expert.css.
+   It is inactive until the integrator adds data-host-direction="expert".
+   Actor is a decorative sibling of .stage, always pointer-events:none.
+   No duplicate caption, no overlay across questions or input controls. */
+
+.broadcast[data-host-direction="expert"] .stage-layout {
+  display: grid;
+  grid-template-areas: "stage";
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+}
+.broadcast[data-host-direction="expert"] .stage-layout > .stage {
+  grid-area: stage;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+/* The actor takes no layout space while answering, when the viewport is
+   compact, or when the caller marks the round dense. Captions are an
+   independent existing header region, not attached to the actor. */
+.broadcast[data-host-direction="expert"] .stage-layout > .scene-actor {
+  display: none;
+  position: relative;
+  grid-area: actor;
+  isolation: isolate;
+  align-self: stretch;
+  justify-self: stretch;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  color: inherit;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.broadcast[data-host-direction="expert"] .game-header > .event-host-caption {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 58ch;
+  display: flex;
+  align-items: baseline;
+  gap: .55em;
+  color: var(--ink);
+  font-size: clamp(.72rem,1.05vw,1.05rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.broadcast[data-host-direction="expert"] .event-host-caption .presenter-name {
+  color: var(--accent);
+  font-weight: 850;
+  flex: none;
+}
+.broadcast[data-host-direction="expert"] .event-host-caption .host-caption {
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  max-width: none;
+  text-align: left;
+}
+.broadcast[data-host-direction="expert"] .event-host-caption .host-caption p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+/* Do not allocate an extra interrupted row on small displays. Let the
+   existing game-header/score/host toolbar layout retain its space. */
+@media(max-width:1199px),(max-height:779px) {
+  .broadcast[data-host-direction="expert"] .event-host-caption {
+    font-size: clamp(.65rem,1.1vw,.88rem);
+    gap: .35em;
+  }
+}
+
+/* Reserved, different per-game actor lanes are enabled ONLY for short/safe
+   content in a large viewport. Default focus/neutral/dense above; no portrait
+   floating over the playing field. A JS geometry check may revoke "open". */
+@media(min-width:1200px) and (min-height:780px) {
+  .broadcast[data-host-direction="expert"][data-host-space="open"]:is([data-host-shot="announce"],[data-host-shot="reaction"],[data-host-shot="final"]) .stage-layout > .scene-actor {
+    display: grid;
+    place-items: center;
+  }
+  .broadcast[data-host-direction="expert"][data-host-space="open"]:is([data-host-shot="announce"],[data-host-shot="reaction"],[data-host-shot="final"]) .scene-actor > .host-portrait {
+    position: relative;
+    align-self: center;
+    justify-self: center;
+    z-index: 1;
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  .broadcast[data-host-direction="expert"] .scene-actor::before {
+    content: "";
+    position: absolute;
+    inset: 3%;
+    background-image: var(--host-prop);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* BOARD / front-facing podium UNDER the question. Ask shot never steals
+     a permanent side column; on focus the question/table fills the frame. */
+  .broadcast.theme-blue[data-host-direction="expert"][data-host-space="open"][data-host-shot="announce"] .stage-layout {
+    grid-template-areas: "stage stage stage" ". actor .";
+    grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) clamp(106px,16vh,205px);
+  }
+  .broadcast.theme-blue[data-host-direction="expert"] .scene-actor {
+    --host-prop:url('/classic/art-stage/board/buzzer-podium.svg');
+  }
+  .broadcast.theme-blue[data-host-direction="expert"] .scene-actor::before {
+    inset: 32% 5% 0;
+    background-size: auto 100%;
+    background-position: center bottom;
+  }
+  .broadcast.theme-blue[data-host-direction="expert"][data-host-space="open"][data-host-shot="reaction"] .stage-layout {
+    grid-template-areas: "stage stage stage" "actor . .";
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: minmax(0,1fr) clamp(76px,10vh,132px);
+  }
+
+  /* WORD / мастерская: the actor enters BY the composing machine, then
+     letter tiles + actual stamp/ink replace the portrait. Not a bottom lane. */
+  .broadcast.theme-green[data-host-direction="expert"][data-host-space="open"][data-host-shot="announce"] .stage-layout {
+    grid-template-areas: "actor stage";
+    grid-template-columns: clamp(138px,17vw,270px) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+  }
+  .broadcast.theme-green[data-host-direction="expert"] .scene-actor {
+    --host-prop:url('/classic/art-stage/word/letterpress-machine.svg');
+  }
+  .broadcast.theme-green[data-host-direction="expert"] .scene-actor::before {
+    inset: 40% -4% 2%;
+    background-position: center bottom;
+  }
+  .broadcast.theme-green[data-host-direction="expert"][data-host-space="open"][data-host-shot="reaction"] .stage-layout {
+    grid-template-areas: "actor stage";
+    grid-template-columns: clamp(80px,11vw,142px) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+  }
+
+  /* POPULAR / greeting from the central microphone ABOVE the ranking.
+     Recede entirely for guesses and ranked bar reveals; no permanent wing. */
+  .broadcast.theme-rose[data-host-direction="expert"][data-host-space="open"][data-host-shot="announce"] .stage-layout {
+    grid-template-areas: ". actor ." "stage stage stage";
+    grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);
+    grid-template-rows: clamp(95px,13vh,166px) minmax(0,1fr);
+  }
+  .broadcast.theme-rose[data-host-direction="expert"] .scene-actor {
+    --host-prop:url('/classic/art-stage/popular/microphone.svg');
+  }
+  .broadcast.theme-rose[data-host-direction="expert"] .scene-actor::before {
+    inset: 20% 12% 2% 54%;
+    background-position: center bottom;
+  }
+  .broadcast.theme-rose[data-host-direction="expert"][data-host-space="open"][data-host-shot="reaction"] .stage-layout {
+    grid-template-areas: "actor . ." "stage stage stage";
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: clamp(72px,9vh,118px) minmax(0,1fr);
+  }
+
+  /* CLOSEST / robot at the instrument edge for the ask, then free ruler.
+     Numeric-entry repeats are focus beats, never hero-stage entrances. */
+  .broadcast.theme-gold[data-host-direction="expert"][data-host-space="open"][data-host-shot="announce"] .stage-layout {
+    grid-template-areas: "stage actor";
+    grid-template-columns: minmax(0,1fr) clamp(126px,15vw,240px);
+    grid-template-rows: minmax(0,1fr);
+  }
+  .broadcast.theme-gold[data-host-direction="expert"] .scene-actor {
+    --host-prop:url('/classic/art-stage/closest/hero-instrument-bezel.svg');
+  }
+  .broadcast.theme-gold[data-host-direction="expert"] .scene-actor::before {
+    inset: 18% 0;
+    background-position: center;
+  }
+  .broadcast.theme-gold[data-host-direction="expert"][data-host-space="open"][data-host-shot="reaction"] .stage-layout {
+    grid-template-areas: "stage stage stage" ". . actor";
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: minmax(0,1fr) clamp(72px,9vh,118px);
+  }
+
+  /* QUIZ / presenter in the left clapper bay UNDER the question+options.
+     Right-side reaction after reveal is brief and only if the answer
+     composition really has spare space. */
+  .broadcast.theme-violet[data-host-direction="expert"][data-host-space="open"][data-host-shot="announce"] .stage-layout {
+    grid-template-areas: "stage stage stage" "actor . .";
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: minmax(0,1fr) clamp(94px,12vh,155px);
+  }
+  .broadcast.theme-violet[data-host-direction="expert"] .scene-actor {
+    --host-prop:url('/classic/art-stage/quiz/hero-clapper-frame.svg');
+  }
+  .broadcast.theme-violet[data-host-direction="expert"] .scene-actor::before {
+    inset: 14% 0 2%;
+    background-position: center bottom;
+  }
+  .broadcast.theme-violet[data-host-direction="expert"][data-host-space="open"][data-host-shot="reaction"] .stage-layout {
+    grid-template-areas: "stage stage stage" ". . actor";
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: minmax(0,1fr) clamp(72px,9vh,118px);
+  }
+
+  /* Finale: actual rankings remain primary. A short celebratory actor shot
+     underneath is optional; 10-person lists are expressly dense. */
+  .broadcast[data-host-direction="expert"][data-host-space="open"][data-host-shot="final"] .stage-layout {
+    grid-template-areas: "stage stage stage" ". actor .";
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-rows: minmax(0,1fr) clamp(94px,12vh,155px);
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .broadcast[data-host-direction="expert"][data-host-space="open"][data-host-beat="enter"]:is([data-host-shot="announce"],[data-host-shot="reaction"],[data-host-shot="final"]) .scene-actor {
+    animation: mx-block-enter 280ms steps(3,end) 0ms 1 backwards;
+  }
+  .broadcast[data-host-direction="expert"][data-host-space="open"][data-host-beat="exit"]:is([data-host-shot="announce"],[data-host-shot="reaction"],[data-host-shot="final"]) .scene-actor {
+    animation: mx-block-exit 120ms steps(2,end) 0ms 1 both;
+  }
+}
+/* Decorative actor alone changes scale, never question/answer hit areas.
+   The final focus cut revokes the actor lane; no layout transition is used. */
+@keyframes mx-block-enter {
+  0% { opacity: .7; transform: scale(.93); }
+  60% { opacity: .95; transform: scale(.99); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mx-block-exit {
+  from { opacity: 1; transform: none; }
+  to { opacity: .62; transform: scale(.96); }
+}
