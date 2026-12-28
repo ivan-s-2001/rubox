@@ -39,15 +39,18 @@ try:
             assert host.locator('.game-readout h1').inner_text()
             if round==1:
                 host.wait_for_selector('#world[data-scene=factory] canvas',timeout=20000)
-                host.screenshot(path='/tmp/rubox-na-glaz-prompt.png')
+                host.wait_for_timeout(900);host.screenshot(path='/tmp/rubox-na-glaz-prompt.png')
                 players[0].locator('#guess').fill('100');players[0].reload();assert players[0].locator('#guess').input_value()=='100'
                 players[0].screenshot(path='/tmp/rubox-na-glaz-phone.png')
             active=players if round!=4 else []
+            if round==1:players[1].locator('#guess').fill('100');players[1].locator('#guess').focus()
             for page in active:
                 page.locator('#guess').fill('100' if round==1 else str(100+players.index(page)))
                 page.locator('#submit-guess').click()
+                if round==1 and page==players[0]:
+                    players[1].wait_for_timeout(300);assert players[1].locator('#guess').evaluate('(e)=>document.activeElement===e && e.value==="100"')
             host.locator('#advance').wait_for(timeout=35000)
-            if round==1:host.screenshot(path='/tmp/rubox-na-glaz-reveal.png')
+            if round==1:host.wait_for_timeout(1600);host.screenshot(path='/tmp/rubox-na-glaz-reveal.png')
             host.locator('#advance').click();host.locator('.game-readout[data-phase=score]').wait_for();host.locator('#advance').click()
         host.locator('#return').wait_for();host.screenshot(path='/tmp/rubox-na-glaz-final.png')
         for page in players:page.get_by_role('heading',name='Партия завершена').wait_for()

@@ -10,12 +10,13 @@ ap.add_argument('--out',default='desktop-smoke',type=Path)
 args=ap.parse_args(); exe=args.exe.resolve(); args.out.mkdir(parents=True,exist_ok=True)
 assert exe.is_file(),exe
 base='http://127.0.0.1:8787'
+opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 def ps(code):
  return subprocess.check_output(['powershell.exe','-NoProfile','-NonInteractive','-Command',code],text=True,encoding='utf-8',timeout=25).strip()
 def request(url,body=None):
  req=urllib.request.Request(url,data=None if body is None else json.dumps(body).encode(),headers={'Content-Type':'application/json'} if body is not None else {})
  try:
-  with urllib.request.urlopen(req,timeout=5) as r:return r.status,json.loads(r.read())
+  with opener.open(req,timeout=5) as r:return r.status,json.loads(r.read())
  except urllib.error.HTTPError as e:return e.code,json.loads(e.read())
 def wait_health():
  for _ in range(90):
@@ -27,15 +28,19 @@ def wait_health():
 def launch():
  env={k:v for k,v in os.environ.items() if k not in ('RUBOX_LAN_IP','RUBOX_TEST_LAN','PORT','RUBOX_DATA_DIR','ELECTRON_RUN_AS_NODE')}
  p=subprocess.Popen([str(exe)],env=env)
- wait_health()
- listener=json.loads(ps("Get-NetTCPConnection -LocalPort 8787 -State Listen | ForEach-Object { [pscustomobject]@{Address=$_.LocalAddress;PID=$_.OwningProcess;Path=(Get-Process -Id $_.OwningProcess).Path} } | ConvertTo-Json -Compress"))
- listener=listener if isinstance(listener,list) else [listener]
- assert any(x['Address']=='0.0.0.0' and Path(x['Path']).resolve()==exe and x['PID']==p.pid for x in listener),listener
- for _ in range(30):
-  if 'RuBox' in ps(f"(Get-Process -Id {p.pid}).MainWindowTitle"):break
-  time.sleep(.5)
- else:raise AssertionError('packaged Electron window not visible')
- return p
+ try:
+  wait_health()
+  listener=json.loads(ps("Get-NetTCPConnection -LocalPort 8787 -State Listen | ForEach-Object { [pscustomobject]@{Address=$_.LocalAddress;PID=$_.OwningProcess;Path=(Get-Process -Id $_.OwningProcess).Path} } | ConvertTo-Json -Compress"))
+  listener=listener if isinstance(listener,list) else [listener]
+  assert any(x['Address']=='0.0.0.0' and Path(x['Path']).resolve()==exe and x['PID']==p.pid for x in listener),listener
+  for _ in range(30):
+   if 'RuBox' in ps(f"(Get-Process -Id {p.pid}).MainWindowTitle"):break
+   time.sleep(.5)
+  else:raise AssertionError('packaged Electron window not visible')
+  return p
+ except BaseException:
+  if p.poll() is None:p.kill();p.wait(timeout=5)
+  raise
 def stop(p):
  if p.poll() is not None:return
  try:
@@ -68,7 +73,10 @@ try:
   qr_src=host.locator('.qr').get_attribute('src')
   qr=host.request.get(urljoin(base,qr_src));assert qr.ok
   pixels=cv2.imdecode(np.frombuffer(qr.body(),np.uint8),cv2.IMREAD_GRAYSCALE)
-  decoded,_,_=cv2.QRCodeDetector().detectAndDecode(pixels)
+  assert pixels is not None, 'QR is not an image'
+  # Add white quiet zone for scanners; it doesn't alter symbol contents.
+  padded=cv2.copyMakeBorder(pixels,48,48,48,48,cv2.BORDER_CONSTANT,value=255)
+  decoded,_,_=cv2.QRCodeDetector().detectAndDecode(padded)
   assert decoded==advertised,(decoded,advertised)
   lan=parsed.scheme+'://'+parsed.netloc
   assert request(lan+'/health')==(200,{'status':'ok'})

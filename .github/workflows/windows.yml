@@ -43,13 +43,23 @@ jobs:
       - name: Real non-loopback packaged LAN test
         shell: pwsh
         run: python desktop/smoke_windows.py --exe "$env:RUBOX_SMOKE_EXE" --out desktop-smoke
-      - name: Candidate and packaging lock
+      - name: Reproducible packaging lock
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: RuBox-Windows-candidate
+          name: RuBox-desktop-lock
           if-no-files-found: warn
-          path: |
-            desktop/out/RuBox-*-Setup.exe
-            desktop/package-lock.json
-            desktop-smoke/
+          path: desktop/package-lock.json
+      - name: LAN evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RuBox-Windows-LAN-evidence
+          if-no-files-found: warn
+          path: desktop-smoke/
+      - name: Gate-passed candidate installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: RuBox-Windows-candidate
+          if-no-files-found: error
+          path: desktop/out/RuBox-*-Setup.exe

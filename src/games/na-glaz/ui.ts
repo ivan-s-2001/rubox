@@ -8,7 +8,7 @@ export function hostGameHTML(v:HostView,disabled:boolean){
 }
 const key=(v:PlayerView)=>'rubox-na-glaz-draft:'+v.code+':'+v.me.id+':'+v.game?.phaseId;
 export function playerGameHTML(v:PlayerView,disabled:boolean){
- const g=v.game!,draft=sessionStorage.getItem(key(v))||'';
+ const g=v.game!;const prefix='rubox-na-glaz-draft:'+v.code+':'+v.me.id+':';for(let i=sessionStorage.length-1;i>=0;i--){const k=sessionStorage.key(i);if(k?.startsWith(prefix)&&(k!==key(v)||g.submitted||g.phase!=='prompt'))sessionStorage.removeItem(k)}const draft=sessionStorage.getItem(key(v))||'';
  const row=g.result?.rows.find(r=>r.id===v.me.id);
  const header=`<p class="eyebrow">На глаз! · Раунд ${g.round}/${g.totalRounds}</p><p class="phone-score">Ваш счёт: <b>${fmt(g.score)}</b>${g.multiplier===2?' · двойные очки':''}</p>`;
  if(g.phase==='prompt')return header+`<h1>${h(g.question?.text)}</h1><p class="countdown" data-deadline="${g.deadlineAt}"></p>${g.submitted?`<div class="receipt"><b>Ответ принят</b><strong>${fmt(g.guess)} ${h(g.question?.unit||'')}</strong><p>Ждём остальных.</p></div>`:`<form id="guess-form"><label>Ваш ответ · ${h(g.question?.unit||'')}<input id="guess" inputmode="numeric" autocomplete="off" maxlength="11" pattern="-?[0-9]{1,10}" required value="${h(draft)}"></label><div class="keypad" aria-label="Цифровая клавиатура">${['1','2','3','4','5','6','7','8','9','−','0','⌫'].map(k=>`<button type="button" data-key="${k}" aria-label="${k==='⌫'?'Удалить цифру':k==='−'?'Знак минус':k}">${k}</button>`).join('')}</div><button id="submit-guess" ${disabled?'disabled':''}>Отправить ответ</button></form>`}`;

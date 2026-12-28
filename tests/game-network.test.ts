@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {request} from 'node:http';
 import {spawn} from 'node:child_process';
 import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -20,6 +21,9 @@ test('actual server keeps bank and player guesses private, validates atomic edit
   const saved={...original,title:'Проверка',items:Array.from({length:1000},(_,i)=>({...original.items[i%original.items.length],id:'test-'+i,question:'Уникальный вопрос '+i,answer:i}))};
   assert.equal((await post('/api/pack',saved,editor.token)).status,200);
   assert.equal((await post('/api/pack',{...saved,items:[{...saved.items[0],answer:.1},...saved.items.slice(1)]},editor.token)).status,400);
+  const bytes=Buffer.from(JSON.stringify({...saved,title:'Проверка — Юникод'}),'utf8');const split=bytes.indexOf(Buffer.from('—'))+1;assert.ok(split>0);
+  const splitResponse=await new Promise<number>((ok,fail)=>{const req=request(base+'/api/pack',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+editor.token}},res=>{res.resume();res.on('end',()=>ok(res.statusCode||0))});req.on('error',fail);req.write(bytes.subarray(0,split));setTimeout(()=>req.end(bytes.subarray(split)),20)});assert.equal(splitResponse,200);
+  saved.title='Проверка — Юникод';
   const persisted=JSON.parse(await readFile(join(data,'na-glaz-pack.json'),'utf8'));assert.deepEqual(persisted,saved);
   assert.equal((await fetch(base+'/src/games/na-glaz/content.json')).status,400);
   for(const name of await readdir('dist/assets')){const js=await readFile(join('dist/assets',name),'utf8');assert.ok(!js.includes(original.items[0].explanation),'default bank bundled into TV client')}
