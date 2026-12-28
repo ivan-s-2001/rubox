@@ -36,7 +36,7 @@
 .closest-webgl .closest-home-left{text-align:center}
 .closest-webgl .closest-home-left .closest-kicker{font-size:26px}
 .closest-webgl .closest-title{white-space:normal;font-size:116px;line-height:1;margin:8px 0 15px}
-.closest-webgl .closest-rule{max-width:1300px;margin:0 auto;font-size:29px;line-height:1.26}
+.closest-webgl .closest-rule{max-width:880px;margin:0 auto;font-size:29px;line-height:1.26}
 .closest-webgl .closest-range-art{display:none}
 .closest-webgl .closest-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 25px}
 .closest-webgl .closest-mode{min-height:145px;font-size:42px!important;padding:24px 36px!important;background:rgba(41,29,49,.92)}
@@ -129,3 +129,6 @@
 .closest-lobby-actors .qz-player-name{flex:0 1 auto;text-align:center}
 .closest-lobby-actors .qz-player.is-focus{color:#291d31;background:transparent}
 .closest-lobby-actors .qz-player-note{display:none}
+
+.closest-webgl .qz-code{font-size:106px;letter-spacing:.045em;margin-right:-.045em;white-space:nowrap}
+.closest-webgl .qz-lobby .tv-hints{visibility:hidden}

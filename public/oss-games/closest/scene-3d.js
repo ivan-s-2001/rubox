@@ -74,8 +74,7 @@ function build(){
    A fixed pool avoids allocating/recreating geometry during timer/score polls. */
 function buildStudioBackdrop(p){
  box(p,24,4.8,.34,M.dark,0,2.25,-5.8);
- box(p,24,.12,.44,M.edge,0,.22,-5.54);
- box(p,24,.08,.42,M.edge,0,.7,-5.56);
+ 
  for(const x of [-7.8,7.8]){
   bevelBox(p,1.2,.18,1.2,M.rubber,x,.12,-3.9);
   cy(p,.16,2.6,M.paint,x,1.42,-3.9);cy(p,.25,.13,M.brass,x,2.77,-3.9);
@@ -161,7 +160,7 @@ function showHost(phase){
  const lobby=phase==='lobby',ranking=phase==='scores'||phase==='final';
  hostAvatar.group.visible=!ranking;
  if(ranking)return;
- if(lobby){lobbyWorld.add(hostAvatar.group);hostAvatar.group.position.set(-1.6,.15,-2.5);}
+ if(lobby){lobbyWorld.add(hostAvatar.group);hostAvatar.group.position.set(-1.9,.85,-2.5);}
  else {world.add(hostAvatar.group);hostAvatar.group.position.set(5.25,.35,-3.15);}
  hostAvatar.group.rotation.y=0;
  hostAvatar.setPose(phase==='reveal'?'celebrate':phase==='answer'?'think':phase==='read'||phase==='intro'?'active':'idle');
