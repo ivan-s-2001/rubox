@@ -1,0 +1,24 @@
+/* Only when the actual local renderer is available. The unchanged native DOM is the fallback. */
+.who-3d-world{position:absolute!important;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.tv-stage.who-3d-active .tv-screen{z-index:1}
+.tv-stage.who-3d-active .home-left::before{background:none!important;box-shadow:none!important;clip-path:none!important;color:#17254a!important}
+.tv-stage.who-3d-active .board-play .stage-shot::before,.tv-stage.who-3d-active .board-play .stage-shot::after{display:none!important}
+.tv-stage.who-3d-active .stage-ava .note,.tv-stage.who-3d-active .result .pstep .note{background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important}
+.tv-stage.who-3d-active .stage-ava .note::after,.tv-stage.who-3d-active .result .pstep .note::after{display:none!important}
+.tv-stage.who-3d-active .board-play .stage-reveal .reveal-card{background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important}
+.tv-stage.who-3d-active .board-play .stage-reveal .reveal-card::after{display:none!important}
+.tv-stage.who-3d-active .deal{background:none!important;box-shadow:none!important;clip-path:none!important}.tv-stage.who-3d-active .deal::after{display:none!important}
+.tv-stage.who-3d-active .result .pstep-base{background:none!important;box-shadow:none!important;color:#17254a!important}
+/* Native whole-screen rise duplicates the new physical-paper entrance and causes
+   transient compositor tiles over WebGL. Use one animation owner only. */
+.tv-stage.who-3d-active .tv-screen,.tv-stage.who-3d-active .board.is-new .stage,.tv-stage.who-3d-active .board.is-new .deal,.tv-stage.who-3d-active .stage-reveal .reveal-card{animation:none!important;}
+/* The answer is already public at this phase, but ink should not float on a card turning edge-on. */
+.tv-stage.who-3d-revealing .stage-reveal .reveal-word,.tv-stage.who-3d-revealing .stage-reveal .reveal-sub{opacity:0!important;}
+.tv-stage.who-3d-moving .stage-ava .note-letter,.tv-stage.who-3d-moving .stage-ava .note--ask::before,.tv-stage.who-3d-moving .result .pstep .note-letter{opacity:0!important;}
+.tv-stage.who-3d-active .qr-card,.tv-stage.who-3d-active .stage--quick,.tv-stage.who-3d-active .qturn{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.tv-stage.who-3d-active .qturn .note,.tv-stage.who-3d-active .review-head .note{background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important}
+.tv-stage.who-3d-active .qturn .note::after,.tv-stage.who-3d-active .review-head .note::after{display:none!important}
+/* Ten-player rail keeps confirmation vote stamps entirely inside the paper. */
+.tv-stage.who-3d-active .board-play:has(.rail-double) .stage-verify .stage-sub{margin-top:14px}
+.tv-stage.who-3d-active .board-play:has(.rail-double) .stage-verify .votes{margin-top:10px}
+.tv-stage.who-3d-active .board-play:has(.rail-double) .stage-verify .vote{height:56px;line-height:56px}
