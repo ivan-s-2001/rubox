@@ -69,3 +69,29 @@
 
 .closest-webgl .qz-guess span,.closest-webgl .qz-guesses[data-count] .qz-guess span{font-size:25px}
 .closest-webgl .qz-guess-val::before,.closest-webgl .qz-guess-distance::before{font-size:16px}
+
+/* Native controls remain focusable/semantic. Their visual backings are the
+   camera-aligned 3D mesh plates, not an ordinary HTML dashboard. */
+.closest-webgl .closest-home-wrap,
+.closest-webgl .closest-mode,
+.closest-webgl .closest-mode.is-focus,
+.closest-webgl .closest-home-links .tv-btn,
+.closest-webgl .qz-join,.closest-webgl .qz-lobby-right,
+.closest-webgl .qz-lobby-opts [data-focus],
+.closest-webgl .qz-lobby-head .tv-btn,
+.closest-webgl .qz-intro--special,
+.closest-webgl .qz-guess,.closest-webgl .qz-guess.is-won,
+.closest-webgl .qz-number-note,
+.closest-webgl .qz-guesses:empty::before,
+.closest-webgl .qz-board,.closest-webgl .qz-row,
+.closest-webgl .closest-final-top,.closest-webgl .closest-final-grid,
+.closest-webgl .closest-final-row,.closest-webgl .closest-final-row.is-first,
+.closest-webgl .closest-final-buttons .tv-btn{background:transparent!important;box-shadow:none;border-color:transparent}
+.closest-webgl .qz-player{background:none;border-color:transparent}
+.closest-webgl .closest-final-row.is-first,.closest-webgl .closest-final-row.is-first b{color:#ffad75}
+.closest-webgl .qz-guess{border-left-color:var(--token-color,#c7a69c)}
+.closest-webgl .qz-expl{background:none}
+.closest-webgl .qz-row.is-lead .qz-row-place{background:transparent;color:#ffad75}
+.closest-webgl .closest-mode.is-focus,.closest-webgl .closest-mode.is-focus small,
+.closest-webgl .closest-home-links .tv-btn.is-focus,
+.closest-webgl .closest-final-buttons .tv-btn.is-focus{color:#291d31}

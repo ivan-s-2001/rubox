@@ -46,7 +46,7 @@ const CAM={
   scores:{position:[-1,8,15],target:[0,.1,0],orthoHeight:10.4},
   final:{position:[-2,7,15],target:[0,.2,0],orthoHeight:10.1}
 };
-let stage=null,world=null,rankWorld=null,rankProps=[],mount=null,labelLayer=null,labelObjects=[],markers=[],shadows=[],groups=[],last='',lastPhase='',stopMotion=null,observer=null,frameQueued=false,disposed=false,lastState=null;
+let stage=null,world=null,rankWorld=null,rankProps=[],panels=[],panelM=null,panelKeys=[],panelMotion=null,mount=null,labelLayer=null,labelObjects=[],markers=[],shadows=[],groups=[],last='',lastPhase='',stopMotion=null,observer=null,frameQueued=false,disposed=false,lastState=null;
 function material(c,metalness=0,roughness=.65){return new THREE.MeshStandardMaterial({color:c,metalness,roughness});}
 function mesh(parent,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 const box=(p,w,h,d,m,x,y,z)=>mesh(p,new THREE.BoxGeometry(w,h,d),m,x,y,z);
@@ -63,6 +63,53 @@ function build(){
  for(let x of [-5.7,5.7])for(let z of [-1,1])box(world,.40,.20,.43,M.rubber,x,-.06,z);
  box(world,2.4,.28,.65,M.paint,0,.18,-2.15);for(let i=0;i<5;i++)cy(world,.085,.03,M.brass,-.75+.375*i,.34,-2.15);
  rankWorld=new THREE.Group();rankWorld.visible=false;stage.scene.add(rankWorld);box(rankWorld,42,.24,26,M.deck,0,-.24,0);
+ initPanels();
+}
+/* TV labels remain semantic HTML, but their visible plates are real meshes.
+   A fixed pool avoids allocating/recreating geometry during timer/score polls. */
+function initPanels(){
+ const base=new THREE.BoxGeometry(1,1,1);
+ panelM={body: new THREE.MeshStandardMaterial({color:0x392941,roughness:.72,metalness:.1,emissive:0x150d19,emissiveIntensity:.7}),
+  edge:material(0x9c6e7c,.35,.4), focus:new THREE.MeshStandardMaterial({color:0xffae76,roughness:.5,metalness:.2,emissive:0x784725,emissiveIntensity:.3}), focusEdge:material(0xffd5a5,.35,.32)};
+ for(let i=0;i<32;i++){const g=new THREE.Group(),face=new THREE.Mesh(base,panelM.body),edge=new THREE.Mesh(base,panelM.edge);g.add(edge,face);face.position.z=.04;face.scale.set(.985,.965,.08);edge.scale.set(1,1,.095);g.visible=false;stage.scene.add(g);panels.push({g,face,edge});}
+}
+function panelElements(){
+ const cur=window.TV.current?.(),root=cur?.root;if(!root)return [];
+ let sel='';
+ if(cur.name==='home')sel='.closest-mode,.closest-home-links .tv-btn';
+ else if(cur.name==='lobby')sel='.qz-join,.qz-lobby-right,.qz-lobby-opts [data-focus],.qz-lobby-head .tv-btn';
+ else if(cur.name==='show'){
+  const phase=window.Quiz?.party?._show?.s?.phase;
+  if(phase==='intro')sel='.qz-intro--special';
+  else if(phase==='scores')sel='.qz-board';
+  else sel='.qz-guess,.qz-number-note,.qz-guesses:empty';
+ } else if(cur.name==='final')sel='.closest-final-grid,.closest-final-buttons .tv-btn';
+ return [...root.querySelectorAll(sel)].filter(n=>{const r=n.getBoundingClientRect();return !n.closest('[hidden],.is-hidden')&&r.width>2&&r.height>2&&getComputedStyle(n).visibility!=='hidden'&&getComputedStyle(n).display!=='none';}).slice(0,panels.length);
+}
+function syncPanels(force=false){
+ if(!stage?.available||!mount)return;
+ const m=mount.getBoundingClientRect(),items=panelElements(),cam=stage.camera; if(!m.width||!m.height)return;
+ const right=new THREE.Vector3(1,0,0).applyQuaternion(cam.quaternion),up=new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion),forward=new THREE.Vector3();cam.getWorldDirection(forward);
+ const width=cam.right-cam.left,height=cam.top-cam.bottom;
+ let changed=false;
+ panels.forEach((p,i)=>{
+  const el=items[i];if(!el){if(p.g.visible){p.g.visible=false;changed=true;}panelKeys[i]='';return;}
+  const r=el.getBoundingClientRect(),focused=el.classList.contains('is-focus'),key=[r.left,r.top,r.width,r.height,focused].map(x=>typeof x==='number'?Math.round(x*10)/10:x).join(':');
+  if(!force&&key===panelKeys[i]&&p.g.visible)return;panelKeys[i]=key;changed=true;
+  const x=((r.left+r.width/2-m.left)/m.width-.5)*width,y=(.5-(r.top+r.height/2-m.top)/m.height)*height;
+  // Buttons nested in a plate sit slightly closer to the camera.
+  const nested=el.closest('.qz-lobby-right')&& !el.classList.contains('qz-lobby-right');
+  p.g.position.copy(cam.position).addScaledVector(forward,nested?8.6:9.1).addScaledVector(right,x).addScaledVector(up,y);
+  p.g.quaternion.copy(cam.quaternion);
+  p.g.scale.set(r.width/m.width*width,r.height/m.height*height,1);
+  p.face.material=focused?panelM.focus:panelM.body;p.edge.material=focused?panelM.focusEdge:panelM.edge;p.g.visible=true;
+ });
+ if(changed)stage.invalidate();
+}
+function movePanels(){
+ if(panelMotion)panelMotion();
+ const started=performance.now();
+ panelMotion=stage.onFrame(()=>{syncPanels(true);if(performance.now()-started>760){panelMotion?.();panelMotion=null;}});
 }
 function marker(x,z,color,i,scale=1){
  const g=new THREE.Group(),pm=material(color,.2,.4);g.position.set(x,.61,z);g.scale.setScalar(scale);
@@ -103,9 +150,9 @@ function layoutResult(state){
  const screen=window.TV.current()?.root;
  [...screen.querySelectorAll('.qz-guess')].filter(o=>o.querySelector('.qz-guess-name')).forEach((row,i)=>row.style.setProperty('--token-color',COLORS[i%COLORS.length]));
  if(reduce){stage.invalidate();requestAnimationFrame(projectLabels);return;}
- let age=0, total=.58+(markers.length-1)*.045;
+ const started=performance.now(), total=.58+(markers.length-1)*.045;
  markers.forEach(g=>g.position.y=.61+1.6);
- stopMotion=stage.onFrame(dt=>{age+=Math.min(.1,Math.max(0,dt||0));markers.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(age-i*.045)/.58)),e=1-(1-t)**3;g.position.y=.61+(1-e)*1.6;});projectLabels();stage.invalidate();if(age>=total){stopMotion?.();stopMotion=null;}});
+ stopMotion=stage.onFrame(()=>{const age=(performance.now()-started)/1000;markers.forEach((g,i)=>{const t=Math.max(0,Math.min(1,(age-i*.045)/.58)),e=1-(1-t)**3;g.position.y=.61+(1-e)*1.6;});projectLabels();stage.invalidate();if(age>=total){stopMotion?.();stopMotion=null;}});
  projectLabels();stage.invalidate();
 }
 function layoutRanks(state){
@@ -123,14 +170,14 @@ function layoutRanks(state){
    if(n>1)label(n+' игроков',x,h+1.25,0,'group');
  });
  projectLabels();
- if(!reduce){let age=0;stopMotion=stage.onFrame(dt=>{age+=Math.min(.1,Math.max(0,dt||0));projectLabels();stage.invalidate();if(age>=.72){stopMotion?.();stopMotion=null;}});}
+ if(!reduce){const started=performance.now();stopMotion=stage.onFrame(()=>{projectLabels();stage.invalidate();if(performance.now()-started>=720){stopMotion?.();stopMotion=null;}});}
  stage.invalidate();
 }
 function renderState(state){
  const sig=state.key+':'+state.submitted+':'+state.total+(state.result?':'+state.result.label+':'+state.result.markers.map(r=>r.name+'='+r.guess).join('|'):'')+(state.ranks?':'+state.ranks.map(r=>r.name+'='+r.rank).join('|'):'');
  if(sig===last)return;last=sig;lastState=state;
  stageRoot.dataset.closestPhase=state.phase;
- if(state.phase!==lastPhase){lastPhase=state.phase;stage.setCamera(CAM[state.phase]||CAM.home,reduce?0:.65);}
+ if(state.phase!==lastPhase){lastPhase=state.phase;stage.setCamera(CAM[state.phase]||CAM.home,reduce?0:.65);if(!reduce)movePanels();}
  clear();
  const ranking=state.phase==='scores'||state.phase==='final';world.visible=!ranking;rankWorld.visible=ranking;
  if(ranking){layoutRanks(state);}
@@ -141,9 +188,9 @@ function renderState(state){
  }
  stage.invalidate();
 }
-function update(){frameQueued=false;if(!disposed&&stage?.available)renderState(readClosestPublic());}
+function update(){frameQueued=false;if(!disposed&&stage?.available){renderState(readClosestPublic());syncPanels();}}
 function schedule(){if(!frameQueued){frameQueued=true;requestAnimationFrame(update);}}
-function fallback(){if(disposed)return;disposed=true;observer?.disconnect();if(stopMotion)stopMotion();stageRoot?.classList.remove('closest-webgl');stageRoot?.removeAttribute('data-closest-phase');stageRoot?.setAttribute('data-renderer','2d');try{stage?.dispose();}catch(e){}mount?.remove();}
+function fallback(){if(disposed)return;disposed=true;observer?.disconnect();window.removeEventListener('resize',schedule);if(stopMotion)stopMotion();if(panelMotion)panelMotion();stageRoot?.classList.remove('closest-webgl');stageRoot?.removeAttribute('data-closest-phase');stageRoot?.setAttribute('data-renderer','2d');try{stage?.dispose();}catch(e){}mount?.remove();}
 if(!forceFlat&&stageRoot){
  try{
    mount=document.createElement('div');mount.className='closest-3d-world';mount.setAttribute('aria-hidden','true');stageRoot.prepend(mount);
@@ -153,8 +200,8 @@ if(!forceFlat&&stageRoot){
     build();labelLayer=document.createElement('div');labelLayer.className='closest-3d-labels';mount.append(labelLayer);stageRoot.classList.add('closest-webgl');stageRoot.setAttribute('data-renderer','3d');
     mount.addEventListener('rubox3dfallback',fallback,{once:true});
     observer=new MutationObserver(schedule);observer.observe(stageRoot,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden']});
-    window.addEventListener('pagehide',fallback,{once:true});schedule();
+    window.addEventListener('pagehide',fallback,{once:true});window.addEventListener('resize',schedule);schedule();
    }
  }catch(e){fallback();}
 }else if(stageRoot)stageRoot.dataset.renderer='2d';
-window.__closest3D=()=>({available:!!(stage?.available&&!disposed&&!forceFlat),phase:lastState?.phase,eventKey:lastState?.key,markers:markers.length,publicAnswers:lastState?.result?.markers.length||0,groups:[...groups],answerVisible:!!lastState?.result,renderer:stageRoot?.dataset.renderer,frame:stage?.renderer?.info?.render?.frame||0,calls:stage?.renderer?.info?.render?.calls||0,triangles:stage?.renderer?.info?.render?.triangles||0,geometries:stage?.renderer?.info?.memory?.geometries||0,canvas:[stage?.canvas?.width||0,stage?.canvas?.height||0]});
+window.__closest3D=()=>({available:!!(stage?.available&&!disposed&&!forceFlat),phase:lastState?.phase,eventKey:lastState?.key,markers:markers.length,publicAnswers:lastState?.result?.markers.length||0,groups:[...groups],rankProps:rankProps.length,uiMeshes:panels.filter(p=>p.g.visible).length,rankStage:!!rankWorld?.visible,answerVisible:!!lastState?.result,renderer:stageRoot?.dataset.renderer,frame:stage?.renderer?.info?.render?.frame||0,calls:stage?.renderer?.info?.render?.calls||0,triangles:stage?.renderer?.info?.render?.triangles||0,geometries:stage?.renderer?.info?.memory?.geometries||0,canvas:[stage?.canvas?.width||0,stage?.canvas?.height||0]});
