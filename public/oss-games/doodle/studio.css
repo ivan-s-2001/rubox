@@ -52,3 +52,13 @@
 .play:has(.score:nth-child(6)) .book{width:738px;height:738px}.play:has(.score:nth-child(6)) .sheet--big{width:720px;height:720px}
 /* The reveal label belongs on paper, not the dark board. */
 .play .overlay-word{background:#ead18b;color:#243734;box-shadow:4px 5px 0 #a6a18c}.play .overlay-sub{color:#555b54}
+/* Final paper/ink palette: graphite-indigo desk, ochre ink marks and brick accent.
+   No all-green surfaces. Gameplay semantic green remains a small check only. */
+:root{--accent:#a14d37;--accent-ink:#fffdf4;--text:#2c3037;--text-dim:#555963;--text-faint:#737781;--line:#b6b5b0}
+.tv-stage .tv-hints{display:none}.tv-stage.is-ny{--accent:#9a3838;--accent-ink:#fffaf0}.tv-stage.is-ny .clock-num,.tv-stage.is-ny .mask-cell.is-open{color:#9a3838}.tv-stage.is-ny .home-title:after{background:#a14d37}
+.tv-stage:has(.tv-screen:not([hidden]) .play){background:#283342;--text:#f7f2e7;--text-dim:#c8ced4;--text-faint:#9ba6af;--line:#626f7d;--accent:#edcd85;--accent-ink:#283342;--surface:#354455;--surface-2:#435064;--good:#b6d2b1;--bad:#ed9d8e}
+.tv-stage:has(.tv-screen:not([hidden]) .play) .tv-title-sub,.tv-stage:has(.tv-screen:not([hidden]) .play) .tv-chip{border-color:#626f7d;color:#c8ced4}.tv-stage:has(.tv-screen:not([hidden]) .play) .tv-header{border-color:#626f7d}
+.play-side .artist-label,.play-side .mask-n,.play-side .feed-line,.play-side .feed-empty{color:#c8ced4}.play-side .clock-bar{background:#5e6d7e}.play-side .mask-cell{border-bottom-color:#91a0b0}.play-side .feed{border-color:#626f7d}.play-side .feed-line--right{color:var(--good)}.play-side .feed-line--close{color:var(--accent)}.play-side .tv-btn--small{border-color:#91a0b0}.play-side .tv-btn.is-focus{color:#283342}
+.play-left .sheet--big{box-shadow:8px 8px 0 #1e2732}.book-rings{background:#777d86;border-color:#505862;box-shadow:0 3px 0 #a9a9aa}.book-rings::after{background:#c9cbd1;border-color:#777d86}
+.play>.board{border-top-color:#edcd85}.play>.board .score{border-right-color:#b9b7af}.play>.board .score.is-artist{background:#e8d8c6}.play>.board .score.is-got{background:#e7e5df}.play .overlay-word{background:#edcd85;color:#283342}
+:root{--font:Golos,"Segoe UI",Arial,sans-serif}.tv-stage{font-family:var(--font);line-height:1.24}.home-title{font-family:Podkova,Golos,serif;font-weight:800;letter-spacing:-.04em}.clock-num,.score-pts,.podium-pts,.join-code{font-variant-numeric:tabular-nums}.home-lead,.mode-sub{line-height:1.23}
