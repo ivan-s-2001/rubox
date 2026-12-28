@@ -1,0 +1,5 @@
+SPDX-License-Identifier: CC0-1.0
+
+The original SVG assets in this directory are dedicated to the public domain under Creative Commons CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ . No third-party art, fonts, game logos, screenshots, music, or recordings are included.
+
+The preview sheet has sample labels solely to identify the assets; the individual production SVG files contain no baked-in text. Refer to manifest.json for viewBox and attachment/content anchors. The host code and other RuBox assets retain their existing licenses.

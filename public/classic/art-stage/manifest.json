@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "license": "CC0-1.0",
+  "author": "RuBox original programmatic vector artwork",
+  "format": "Standalone SVG; transparent canvases; no fonts/text inside production artwork.",
+  "scale": "Integer viewBox coordinates; content and attachment anchors in local SVG coordinates. All dynamic text, score and real data rendering remain app-generated.",
+  "art": {
+    "board/hero-proscenium.svg": {
+      "viewBox": [
+        0,
+        0,
+        1200,
+        500
+      ],
+      "anchors": {
+        "content": [
+          90,
+          123,
+          1110,
+          393
+        ],
+        "base": [
+          600,
+          474
+        ]
+      }
+    },
+    "board/tile-ready.svg": {
+      "viewBox": [
+        0,
+        0,
+        320,
+        128
+      ],
+      "anchors": {
+        "content": [
+          40,
+          30,
+          280,
+          84
+        ]
+      }
+    },
+    "board/tile-selected.svg": {
+      "viewBox": [
+        0,
+        0,
+        320,
+        128
+      ],
+      "anchors": {
+        "content": [
+          40,
+          30,
+          280,
+          84
+        ]
+      }
+    },
+    "board/tile-spent.svg": {
+      "viewBox": [
+        0,
+        0,
+        320,
+        128
+      ],
+      "anchors": {
+        "content": [
+          40,
+          30,
+          280,
+          84
+        ]
+      }
+    },
+    "board/lamp-off.svg": {
+      "viewBox": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchors": {
+        "center": [
+          64,
+          64
+        ]
+      }
+    },
+    "board/lamp-on.svg": {
+      "viewBox": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchors": {
+        "center": [
+          64,
+          64
+        ]
+      }
+    },
+    "board/score-coin.svg": {
+      "viewBox": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchors": {
+        "center": [
+          64,
+          60
+        ]
+      }
+    },
+    "word/hero-composing-stick.svg": {
+      "viewBox": [
+        0,
+        0,
+        1200,
+        500
+      ],
+      "anchors": {
+        "content": [
+          100,
+          141,
+          1100,
+          359
+        ],
+        "base": [
+          600,
+          422
+        ]
+      }
+    },
+    "word/letter-blank.svg": {
+      "viewBox": [
+        0,
+        0,
+        240,
+        250
+      ],
+      "anchors": {
+        "content": [
+          34,
+          28,
+          192,
+          192
+        ]
+      }
+    },
+    "word/letter-inked.svg": {
+      "viewBox": [
+        0,
+        0,
+        240,
+        250
+      ],
+      "anchors": {
+        "content": [
+          34,
+          28,
+          192,
+          192
+        ]
+      }
+    },
+    "word/letter-miss.svg": {
+      "viewBox": [
+        0,
+        0,
+        240,
+        250
+      ],
+      "anchors": {
+        "content": [
+          34,
+          28,
+          192,
+          192
+        ]
+      }
+    },
+    "word/stamp-handle.svg": {
+      "viewBox": [
+        0,
+        0,
+        300,
+        300
+      ],
+      "anchors": {
+        "pivot": [
+          150,
+          208
+        ]
+      }
+    },
+    "word/paper-ticket.svg": {
+      "viewBox": [
+        0,
+        0,
+        320,
+        120
+      ],
+      "anchors": {
+        "content": [
+          34,
+          24,
+          280,
+          92
+        ]
+      }
+    },
+    "word/ink-dab.svg": {
+      "viewBox": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "anchors": {
+        "center": [
+          80,
+          80
+        ]
+      }
+    },
+    "popular/hero-radio-scoreboard.svg": {
+      "viewBox": [
+        0,
+        0,
+        1200,
+        500
+      ],
+      "anchors": {
+        "content": [
+          91,
+          106,
+          1109,
+          398
+        ],
+        "base": [
+          600,
+          467
+        ]
+      }
+    },
+    "popular/slot-closed.svg": {
+      "viewBox": [
+        0,
+        0,
+        600,
+        96
+      ],
+      "anchors": {
+        "content": [
+          52,
+          20,
+          548,
+          70
+        ]
+      }
+    },
+    "popular/slot-open.svg": {
+      "viewBox": [
+        0,
+        0,
+        600,
+        96
+      ],
+      "anchors": {
+        "content": [
+          52,
+          20,
+          548,
+          70
+        ]
+      }
+    },
+    "popular/rank-medal.svg": {
+      "viewBox": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchors": {
+        "content": [
+          35,
+          33,
+          93,
+          95
+        ]
+      }
+    },
+    "popular/bank-counter.svg": {
+      "viewBox": [
+        0,
+        0,
+        280,
+        144
+      ],
+      "anchors": {
+        "content": [
+          37,
+          32,
+          241,
+          100
+        ]
+      }
+    },
+    "popular/microphone.svg": {
+      "viewBox": [
+        0,
+        0,
+        200,
+        300
+      ],
+      "anchors": {
+        "base": [
+          100,
+          288
+        ]
+      }
+    },
+    "closest/hero-instrument-bezel.svg": {
+      "viewBox": [
+        0,
+        0,
+        1200,
+        500
+      ],
+      "anchors": {
+        "content": [
+          116,
+          132,
+          1084,
+          370
+        ],
+        "base": [
+          600,
+          430
+        ]
+      }
+    },
+    "closest/ruler-track.svg": {
+      "viewBox": [
+        0,
+        0,
+        1200,
+        132
+      ],
+      "anchors": {
+        "axis": [
+          30,
+          66,
+          1170,
+          66
+        ]
+      }
+    },
+    "closest/target-pin.svg": {
+      "viewBox": [
+        0,
+        0,
+        100,
+        144
+      ],
+      "anchors": {
+        "point": [
+          50,
+          137
+        ]
+      }
+    },
+    "closest/player-pin-1.svg": {
+      "viewBox": [
+        0,
+        0,
+        100,
+        110
+      ],
+      "anchors": {
+        "point": [
+          50,
+          104
+        ],
+        "center": [
+          50,
+          43
+        ]
+      }
+    },
+    "closest/player-pin-2.svg": {
+      "viewBox": [
+        0,
+        0,
+        100,
+        110
+      ],
+      "anchors": {
+        "point": [
+          50,
+          104
+        ],
+        "center": [
+          50,
+          43
+        ]
+      }
+    },
+    "closest/player-pin-3.svg": {
+      "viewBox": [
+        0,
+        0,
+        100,
+        110
+      ],
+      "anchors": {
+        "point": [
+          50,
+          104
+        ],
+        "center": [
+          50,
+          43
+        ]
+      }
+    },
+    "closest/player-pin-4.svg": {
+      "viewBox": [
+        0,
+        0,
+        100,
+        110
+      ],
+      "anchors": {
+        "point": [
+          50,
+          104
+        ],
+        "center": [
+          50,
+          43
+        ]
+      }
+    },
+    "closest/bulb-off.svg": {
+      "viewBox": [
+        0,
+        0,
+        80,
+        80
+      ],
+      "anchors": {
+        "center": [
+          40,
+          40
+        ]
+      }
+    },
+    "closest/bulb-on.svg": {
+      "viewBox": [
+        0,
+        0,
+        80,
+        80
+      ],
+      "anchors": {
+        "center": [
+          40,
+          40
+        ]
+      }
+    },
+    "closest/dial-needle.svg": {
+      "viewBox": [
+        0,
+        0,
+        180,
+        180
+      ],
+      "anchors": {
+        "pivot": [
+          90,
+          90
+        ]
+      }
+    },
+    "quiz/hero-clapper-frame.svg": {
+      "viewBox": [
+        0,
+        0,
+        1200,
+        500
+      ],
+      "anchors": {
+        "content": [
+          135,
+          165,
+          1080,
+          366
+        ],
+        "base": [
+          600,
+          415
+        ]
+      }
+    },
+    "quiz/answer-neutral.svg": {
+      "viewBox": [
+        0,
+        0,
+        600,
+        140
+      ],
+      "anchors": {
+        "content": [
+          78,
+          25,
+          556,
+          100
+        ]
+      }
+    },
+    "quiz/answer-true.svg": {
+      "viewBox": [
+        0,
+        0,
+        600,
+        140
+      ],
+      "anchors": {
+        "content": [
+          78,
+          25,
+          556,
+          100
+        ]
+      }
+    },
+    "quiz/answer-wrong.svg": {
+      "viewBox": [
+        0,
+        0,
+        600,
+        140
+      ],
+      "anchors": {
+        "content": [
+          78,
+          25,
+          556,
+          100
+        ]
+      }
+    },
+    "quiz/letter-tab.svg": {
+      "viewBox": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchors": {
+        "content": [
+          25,
+          22,
+          93,
+          94
+        ]
+      }
+    },
+    "quiz/burst-correct.svg": {
+      "viewBox": [
+        0,
+        0,
+        250,
+        250
+      ],
+      "anchors": {
+        "center": [
+          125,
+          125
+        ]
+      }
+    },
+    "quiz/burst-wrong.svg": {
+      "viewBox": [
+        0,
+        0,
+        250,
+        250
+      ],
+      "anchors": {
+        "center": [
+          125,
+          125
+        ]
+      }
+    },
+    "quiz/applause-star.svg": {
+      "viewBox": [
+        0,
+        0,
+        150,
+        150
+      ],
+      "anchors": {
+        "center": [
+          73,
+          75
+        ]
+      }
+    }
+  },
+  "preview": "preview.svg"
+}
