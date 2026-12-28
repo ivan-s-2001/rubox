@@ -1,0 +1,53 @@
+{
+  "name": "rubox-desktop",
+  "productName": "RuBox",
+  "version": "0.0.1",
+  "private": true,
+  "main": "electron.cjs",
+  "description": "Локальный клуб настольных игр",
+  "author": "RuBox",
+  "scripts": {
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "ru.rubox.desktop",
+    "productName": "RuBox",
+    "artifactName": "RuBox-${version}-Setup.${ext}",
+    "electronVersion": "45.8.2",
+    "asar": true,
+    "files": [
+      "electron.cjs",
+      "server.cjs",
+      "web/**/*",
+      "defaults.json",
+      "package.json"
+    ],
+    "directories": {
+      "output": "out"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "runAfterFinish": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
