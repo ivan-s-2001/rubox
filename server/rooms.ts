@@ -9,7 +9,7 @@ const actor=(role:Role):Actor=>({id:randomUUID(),token:token(),role,sockets:new 
 const normalize=(s:string)=>s.normalize('NFKC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('ru');
 export class Rooms {
  private rooms=new Map<string,Room>();
- constructor(readonly urls:(code:string)=>string[],readonly minimum=4,readonly maximum=10,readonly items?:()=>unknown){}
+ constructor(readonly urls:(code:string)=>string[],readonly minimum=4,readonly maximum=10,readonly items?:()=>{items:unknown;comparisons?:unknown}|unknown){}
  create():Credential {
   for(const [code,r] of this.rooms) if(Date.now()-r.touched>12*3600_000&&!r.host.sockets.size&&!r.players.some(p=>p.sockets.size)) this.rooms.delete(code);
   if(this.rooms.size>=32) throw Error('Слишком много комнат');
@@ -43,12 +43,12 @@ export class Rooms {
   const prior=a.acks.get(c.id);if(prior)return prior;
   if(a.acks.size>=4096)return fail('Лимит команд сессии');
   let ack:Ack;
-  if(!Number.isSafeInteger(c.revision)||c.revision<0||c.revision>r.revision||(!['ready','submit'].includes(c.type)&&c.revision!==r.revision))ack=fail('Состояние изменилось. Повторите действие.');
+  if(!Number.isSafeInteger(c.revision)||c.revision<0||c.revision>r.revision||(!['ready','submit','keep'].includes(c.type)&&c.revision!==r.revision))ack=fail('Состояние изменилось. Повторите действие.');
   else if(c.type==='ready'&&a.role==='player'&&r.phase==='lobby'&&typeof c.ready==='boolean'){
    const p=r.players.find(p=>p.id===a.id)!;if(c.revision<p.readyRevision)ack=fail('Готовность уже изменена. Повторите действие.');else{p.ready=c.ready;this.bump(r);p.readyRevision=r.revision;ack={ok:true,revision:r.revision};}
   }else if(c.type==='start'&&a.role==='host'&&r.phase==='lobby'&&r.players.length>=this.minimum&&r.players.every(p=>p.ready&&p.sockets.size)){
-   try{if(this.items)r.game=createGame({items:this.items(),playerIds:r.players.map(p=>p.id),seed:randomBytes(4).readUInt32LE(),now:Date.now()});r.gameEpoch=r.game?randomUUID():undefined;r.phase='session';this.bump(r);ack={ok:true,revision:r.revision}}catch(e){ack=fail(e instanceof Error?e.message:'Невозможно начать игру')}
-  }else if((c.type==='submit'||c.type==='advance')&&r.game){if(c.gameEpoch!==r.gameEpoch)ack=fail('Эта партия уже закончилась');else{const result=applyGameAction(r.game,{role:a.role,id:a.id},c,Date.now());if(result.game!==r.game){r.game=result.game;this.bump(r)}ack=result.ok?{ok:true,revision:r.revision}:fail(result.error)}
+   try{if(this.items){const pack=this.items();const gameId=randomUUID();const itemPack=pack&&typeof pack==='object'&&'items'in pack?pack as {items:unknown;comparisons?:unknown}:{items:pack};r.game=createGame({...itemPack,playerIds:r.players.map(p=>p.id),seed:randomBytes(4).readUInt32LE(),now:Date.now(),gameId});r.gameEpoch=gameId}r.phase='session';this.bump(r);ack={ok:true,revision:r.revision}}catch(e){ack=fail(e instanceof Error?e.message:'Невозможно начать игру')}
+  }else if((c.type==='submit'||c.type==='keep'||c.type==='advance')&&r.game){if(c.gameEpoch!==r.gameEpoch)ack=fail('Эта партия уже закончилась');else{const result=applyGameAction(r.game,{role:a.role,id:a.id},c,Date.now());if(result.game!==r.game){r.game=result.game;this.bump(r)}ack=result.ok?{ok:true,revision:r.revision}:fail(result.error)}
   }else if(c.type==='return'&&a.role==='host'&&r.game?.phase==='final'){r.game=undefined;r.gameEpoch=undefined;r.phase='lobby';for(const p of r.players){p.ready=false;p.readyRevision=r.revision+1}this.bump(r);ack={ok:true,revision:r.revision}
   }else if(c.type==='close'&&a.role==='host'){this.rooms.delete(r.code);this.bump(r);ack={ok:true,revision:r.revision}}
   else ack=fail('Действие сейчас недоступно');

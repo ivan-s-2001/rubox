@@ -1,0 +1,24 @@
+# Original retro workshop terminal in millimeters, Z-up.
+units("mm")
+stand = box(220,176,18,at=(0,0,9)) | bevel("all",5,segs=3) | mat("stand_blue",color=(0.10,0.19,0.26),metallic=0.25,roughness=0.47) | group("mount")
+neck = box(72,73,55,at=(0,9,45)) | bevel("all",5,segs=3) | mat("neck_blue",color=(0.13,0.26,0.32),metallic=0.22,roughness=0.54) | group("mount")
+_recess = box(262,65,161,at=(-12,-81,186)) | bevel("all",9,segs=3)
+shell = box(336,180,228,at=(0,0,181)) | bevel("all",14,segs=3) | cut(_recess) | cut(box(18,70,6),at=[(167,20,212),(167,20,224),(167,20,236),(167,20,248)]) | mat("cream_enamel",color=(0.76,0.67,0.49),metallic=0.08,roughness=0.58) | group("cabinet")
+_trimcut = box(248,24,148,at=(-12,-88,186)) | bevel("all",8,segs=3)
+bezel = box(270,15,170,at=(-12,-89,186)) | bevel("all",6,segs=3) | cut(_trimcut) | mat("dark_rim",color=(0.09,0.17,0.21),metallic=0.27,roughness=0.56) | group("display")
+glass = box(243,9,143,at=(-12,-62,186)) | bevel("all",4,segs=3) | mat("screen_glass",color=(0.07,0.25,0.26),metallic=0.15,roughness=0.22) | group("display")
+dial = cyl(11,9,axis=y,at=(145,-91,180)) | bevel("all",0.9,segs=2) | mat("coral_dial",color=(0.83,0.28,0.18),roughness=0.48) | group("controls")
+dial_marker = box(2,2,7,at=(145,-97,185)) | mat("dial_mark",color=(0.94,0.84,0.58),roughness=0.5) | group("controls")
+lamp = cyl(5,5,axis=y,at=(145,-91,207)) | mat("status_lamp",color=(0.9,0.51,0.18),emissive=(0.25,0.09,0.01),roughness=0.3) | group("controls")
+button_a = box(24,10,10,at=(-33,-92,91)) | bevel("all",2,segs=2) | mat("switch_blue",color=(0.12,0.24,0.31),roughness=0.5) | group("controls")
+button_b = box(24,10,10,at=(0,-92,91)) | bevel("all",2,segs=2) | mat("switch_coral",color=(0.83,0.28,0.18),roughness=0.5) | group("controls")
+button_c = box(24,10,10,at=(33,-92,91)) | bevel("all",2,segs=2) | mat("switch_blue",color=(0.12,0.24,0.31),roughness=0.5) | group("controls")
+# A dark inner aperture liner provides a deliberate recessed glass frame.
+_innercut = box(244,34,144,at=(-12,-73,186)) | bevel("all",5,segs=3)
+liner = box(260,24,159,at=(-12,-73,186)) | bevel("all",6,segs=3) | cut(_innercut) | mat("inner_dark",color=(0.10,0.16,0.18),roughness=0.64) | group("display")
+# The four cooling apertures are cut into the shell; dark backing pieces are behind the wall.
+vent_1 = box(2,69,5,at=(158.5,20,212)) | mat("vent_dark",color=(0.06,0.10,0.12),roughness=0.7) | group("cabinet/vents")
+vent_2 = box(2,69,5,at=(158.5,20,224)) | mat("vent_dark",color=(0.06,0.10,0.12),roughness=0.7) | group("cabinet/vents")
+vent_3 = box(2,69,5,at=(158.5,20,236)) | mat("vent_dark",color=(0.06,0.10,0.12),roughness=0.7) | group("cabinet/vents")
+vent_4 = box(2,69,5,at=(158.5,20,248)) | mat("vent_dark",color=(0.06,0.10,0.12),roughness=0.7) | group("cabinet/vents")
+

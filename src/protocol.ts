@@ -7,5 +7,5 @@ export interface HostView extends PublicRoom {role:'host';joinUrls:string[];game
 export interface PlayerView extends PublicRoom {role:'player';me:{id:string;ready:boolean};game?:ReturnType<typeof getPlayerView>;}
 export type Snapshot=HostView|PlayerView;
 export interface Credential {code:string;role:Role;token:string}
-export type Command={id:string;revision:number;type:'ready';ready:boolean}|{id:string;revision:number;type:'start'|'close'| 'return'}|{id:string;revision:number;type:'submit';gameEpoch:string;phaseId:string;value:unknown}|{id:string;revision:number;type:'advance';gameEpoch:string;phaseId:string};
+export type Command={id:string;revision:number;type:'ready';ready:boolean}|{id:string;revision:number;type:'start'|'close'| 'return'}|{id:string;revision:number;type:'submit';gameEpoch:string;phaseId:string;value:unknown}|{id:string;revision:number;type:'advance'|'keep';gameEpoch:string;phaseId:string};
 export interface Ack {ok:boolean;revision:number;error?:string}

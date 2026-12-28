@@ -18,7 +18,7 @@ test('actual server keeps bank and player guesses private, validates atomic edit
   const auth={Authorization:'Bearer '+editor.token};
   assert.equal((await fetch(base+'/api/pack')).status,403);
   const original=await (await fetch(base+'/api/pack',{headers:auth})).json() as any;assert.ok(original.items.length>=4);
-  const saved={...original,title:'Проверка',items:Array.from({length:1000},(_,i)=>({...original.items[i%original.items.length],id:'test-'+i,question:'Уникальный вопрос '+i,answer:i}))};
+  const saved={...original,title:'Проверка',items:Array.from({length:1000},(_,i)=>({...original.items[i%original.items.length],id:'test-'+i,question:'Уникальный вопрос '+i,answer:i})),comparisons:[{id:'p-test',leftId:'test-0',rightId:'test-'+original.items.length}]};
   assert.equal((await post('/api/pack',saved,editor.token)).status,200);
   assert.equal((await post('/api/pack',{...saved,items:[{...saved.items[0],answer:.1},...saved.items.slice(1)]},editor.token)).status,400);
   const bytes=Buffer.from(JSON.stringify({...saved,title:'Проверка — Юникод'}),'utf8');const split=bytes.indexOf(Buffer.from('—'))+1;assert.ok(split>0);
