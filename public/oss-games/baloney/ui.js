@@ -295,7 +295,7 @@
       r.recent.note.textContent = recent.length ? L('сыграно ', 'played ') + recent.length : L('пусто', 'empty');
       var n = B.data.items.length;
       this.bigEl.textContent = n + ' ' + B.plural(n, L('факт', 'fact'), L('факта', 'facts'), L('фактов', 'facts'));
-      this.dataEl.textContent = (B.source === 'local' ? L('Пользовательский набор RuBox.','Custom RuBox question pack.') : L('Встроенный набор RuBox.','Built-in RuBox question pack.')) + L(' Свои вопросы редактируйте или импортируйте JSON в редакторе.','Edit your questions or import JSON in the editor.');
+      this.dataEl.textContent = (B.source === 'winter' ? 'Праздничный выпуск RuBox.' : B.source === 'local' ? L('Пользовательский набор RuBox.','Custom RuBox question pack.') : L('Встроенный набор RuBox.','Built-in RuBox question pack.')) + L(' Свои вопросы редактируйте или импортируйте JSON в редакторе.','Edit your questions or import JSON in the editor.');
       this.statEl.textContent = st.games ? L('Игр: ', 'Games: ') + st.games + '.' + (st.best ? L(' Рекорд: ', ' Record: ') + st.best.name + ' — ' + B.fmt(st.best.score) + '.' : '') +
         (st.lastWinner ? L(' Последний главный брехун: ', ' Last Chief Fibber: ') + st.lastWinner + '.' : '') : L('Пока не сыграно ни одной игры с телефонами.', 'No games with phones played yet.');
     }
