@@ -916,6 +916,23 @@
           300
         ]
       }
+    },
+    "word/long-composing-stick.svg": {
+      "viewBox": [
+        0,
+        0,
+        1440,
+        200
+      ],
+      "anchors": {
+        "content": [
+          54,
+          38,
+          1386,
+          161
+        ]
+      },
+      "description": "Wide letterpress aperture; live rerendered letters remain semantic DOM."
     }
   },
   "preview": "preview.svg",

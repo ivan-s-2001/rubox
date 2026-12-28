@@ -90,3 +90,72 @@
 .broadcast.theme-green .word-stage.long-word{gap:clamp(4px,.7vh,9px);padding-block:3px}
 .broadcast.theme-green .word-stage.long-word .question-text{padding:3px 12px}
 .broadcast.theme-green .word-stage.long-word .word-tiles{padding:4px}
+/* FHD set blocking: pronounced horizontal workshop, large side instrument,
+   and a grounded quiz studio. These are geometry changes, not palette swaps. */
+.broadcast.theme-green .phase-revealed .word-tiles,.broadcast.theme-green .phase-prompt .word-tiles{background:transparent url('/classic/art-stage/word/long-composing-stick.svg') center/100% 100% no-repeat;border:0;box-shadow:none;padding:clamp(13px,2.4vh,30px) clamp(23px,3.8vw,72px);max-width:1450px}
+.broadcast.theme-green .word-stage.long-word .word-tiles{padding:7px clamp(14px,2vw,34px)}
+.broadcast.theme-green .letter-tile.open{color:#214b36}
+@media(min-width:1450px) and (min-height:780px){
+ .broadcast-intro.theme-green .intro-stage:has(.step-0){grid-template-columns:1fr;grid-template-rows:minmax(0,44fr) minmax(0,56fr);gap:0}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-story{grid-column:1;grid-row:1;align-items:center;text-align:center;padding:clamp(10px,1.4vh,18px) 25px;gap:12px}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-story .intro-line{max-width:62ch;font-size:clamp(1.2rem,2.2vw,2.4rem)}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-story h1{font-size:clamp(3rem,6.6vw,7.3rem)}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-step-label{max-width:80%;text-align:left}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set{grid-row:2;grid-column:1;grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-rows:1fr;align-items:end;justify-items:center;overflow:hidden}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set .hero-portrait{grid-column:1;grid-row:1;width:min(100%,390px,39vh);align-self:end}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set .intro-host-name{grid-column:2;grid-row:1;justify-self:center;align-self:center;max-width:300px;z-index:2}
+ .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-show-prop{background-image:url('/classic/art-stage/word/letterpress-machine.svg');background-position:right center;inset:0 10% 0 34%;opacity:1}
+ .broadcast-intro.theme-blue .intro-show-prop{background-image:url('/classic/art-stage/board/buzzer-podium.svg');background-position:center bottom;inset:30% 4% 12%;opacity:.9}
+ .broadcast.theme-gold .phase-revealed .closest-stage{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);grid-template-rows:auto auto auto auto;align-content:center;justify-items:stretch;gap:clamp(10px,2vh,22px)}
+ .broadcast.theme-gold .phase-revealed .closest-stage>.kicker,.broadcast.theme-gold .phase-revealed .closest-stage>.question-text,.broadcast.theme-gold .phase-revealed .closest-stage>.guesses-grid{grid-column:1/-1}
+ .broadcast.theme-gold .phase-revealed .closest-stage>.kicker{text-align:left}
+ .broadcast.theme-gold .phase-revealed .closest-stage>.question-text{max-width:none;text-align:left;font-size:clamp(1.8rem,3.05vw,3.7rem)}
+ .broadcast.theme-gold .phase-revealed .closest-stage>.question-text.long{font-size:clamp(1.15rem,2.25vw,2.6rem)}
+ .broadcast.theme-gold .phase-revealed .number-result{width:100%;height:100%;min-height:clamp(150px,19vh,230px);padding:20px;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#172d32 url('/classic/art-stage/closest/hero-instrument-bezel.svg') center/100% 100% no-repeat}
+ .broadcast.theme-gold .phase-revealed .number-result strong{font-size:clamp(2rem,5vw,5.6rem)}
+ .broadcast.theme-gold .phase-revealed .number-result.long-number strong{font-size:clamp(1.5rem,2.5vw,3.1rem)}
+ .broadcast.theme-gold .phase-revealed .numeric-axis{width:100%;align-self:center;min-height:clamp(145px,19vh,220px);justify-content:center}
+ .broadcast.theme-gold .phase-revealed .numeric-axis svg{max-height:150px}
+ .broadcast.theme-gold .closest-stage.dense .number-result.long-number strong{font-size:clamp(1.4rem,2.45vw,2.8rem)}
+ .broadcast.theme-gold .closest-stage.dense .number-result strong{font-size:clamp(2rem,4vw,4.7rem)}
+ .broadcast.theme-green .scores .score-card{border:0;border-bottom:3px solid #94774e;background:#e6d6a9;padding:5px 12px;border-radius:2px;box-shadow:2px 3px #d1c5a4}
+ .broadcast.theme-green .scores .score-card.active{background:#dcc28b;border-bottom-color:#31583d}
+ .broadcast.theme-violet .scores .score-card{border:0;border-bottom:3px solid #9a6bb2;background:#52296e;padding:5px 12px;transform:skewX(-1deg)}
+ .broadcast.theme-violet .scores .score-card.active{background:#6c3d8d;border-bottom-color:#f5c5ec}
+ .broadcast.theme-gold .scores .score-card{border:1px solid #739b92;border-bottom-width:3px;background:#1a3b42;border-radius:3px;padding:4px 10px}
+ .broadcast.theme-gold .scores .score-card.active{border-color:#ffce6c}
+}
+@media(max-height:700px){.broadcast.theme-green .phase-revealed .word-tiles,.broadcast.theme-green .phase-prompt .word-tiles{padding:12px 23px}.broadcast.theme-green .word-stage.long-word .word-tiles{padding:6px 12px}}
+@media(min-width:1450px) and (min-height:780px){
+ /* Board leaves the full selection table intact, then changes blocking for the
+    selected question. A real selected tile becomes the price slate. */
+ .broadcast.theme-blue.side-host-layout .stage-layout>.screen-host{order:0;background:url('/classic/art-stage/board/buzzer-podium.svg') center 66%/94% auto no-repeat;justify-content:center;align-items:center}
+ .broadcast.theme-blue.side-host-layout .stage-layout>.screen-host .cameo-portrait{width:min(94%,300px);max-height:36vh}
+ .broadcast.theme-blue.side-host-layout .question-stage{gap:clamp(16px,2.1vh,28px)}
+ .broadcast.theme-blue.side-host-layout .question-stage .stage-label{background:#ffdf72 url('/classic/art-stage/board/tile-selected.svg') center/100% 100% no-repeat;background-color:transparent;padding:16px 27px;min-height:80px;color:#122d66}
+ .broadcast.theme-blue.side-host-layout .question-stage .question-text{font-size:clamp(1.7rem,3.8vw,4.6rem)}
+ .broadcast.theme-blue.side-host-layout .question-stage .question-text.long{font-size:clamp(1.25rem,2.4vw,2.8rem)}
+ .broadcast.theme-blue.side-host-layout .answer-card{max-width:100%;font-size:clamp(1.2rem,2.4vw,2.7rem)}
+ /* The dial is its own object, robot sits beside/below it instead of being
+    visually caged inside. */
+ .broadcast-intro.theme-gold .intro-show-prop{inset:0 -4% 12% 18%;background-position:right center}
+ .broadcast-intro.theme-gold .intro-set .hero-portrait{width:min(52%,300px,38vh);justify-self:start;align-self:end}
+ .broadcast-intro.theme-gold .intro-set .intro-host-name{justify-self:start;margin-left:4%;z-index:2}
+ /* A long clapper top at an angle reads as studio apparatus, not a frame
+    directly behind the host's head. */
+ .broadcast-intro.theme-violet .intro-show-prop{background-image:url('/classic/art-stage/quiz/clapper-top.svg');background-position:center top;inset:8% -4% 35%;transform:rotate(-8deg)}
+}
+/* Avoid a stranded last letter on long imported words: a stable two-row
+   composing stick, no automatic single-letter wrap at the end of row 1. */
+.broadcast.theme-green .word-stage.long-word .word-tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));justify-items:center;max-width:1120px;gap:4px;padding-block:10px}
+.broadcast.theme-green .word-stage.long-word .letter-tile{width:min(100%,clamp(24px,3.8vw,58px));font-size:clamp(1.05rem,2.4vw,2.65rem)}
+@media(max-height:700px){.broadcast.theme-green .word-stage.long-word .word-tiles{padding-block:7px;gap:3px}}
+@media(min-width:1450px) and (min-height:780px){
+ .broadcast.theme-blue.side-host-layout .stage-layout>.screen-host{background:none}
+ .broadcast.theme-blue.side-host-layout .stage-layout>.screen-host .cameo-portrait{margin-bottom:clamp(50px,8vh,95px)}
+ .broadcast.theme-blue.side-host-layout .stage-layout>.screen-host .cameo-portrait::before{content:"";position:absolute;inset:40% -10% -31%;z-index:-1;background:url('/classic/art-stage/board/buzzer-podium.svg') center/contain no-repeat;pointer-events:none}
+ .broadcast.theme-blue.side-host-layout .question-stage .stage-label{background:#ffdf72 var(--plaque-art) center/100% 100% no-repeat;color:#122d66}
+ .broadcast.theme-blue.side-host-layout .stage-layout>.screen-host .host-caption{display:flex;flex-direction:column;justify-content:center}
+ .broadcast.theme-gold .phase-revealed .number-result{background-color:transparent;border:0;box-shadow:none}
+ .broadcast.theme-gold .phase-revealed .number-result::before{display:none}
+}

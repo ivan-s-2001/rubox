@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="200" viewBox="0 0 1440 200" preserveAspectRatio="none">
+<!-- Original wide letterpress object: independent live letters occupy its aperture. -->
+<path d="M12 19L37 5H1403L1428 19V181L1403 195H37L12 181Z" fill="#573822" stroke="#254b3e" stroke-width="5"/>
+<path d="M32 25L50 15H1390L1408 25V170L1390 183H50L32 170Z" fill="#ab7048" stroke="#573822" stroke-width="4"/>
+<path d="M54 38H1386V161H54Z" fill="#395d48" stroke="#254b3e" stroke-width="5"/>
+<path d="M43 23H1397L1380 36H60Z" fill="#e2b376"/>
+<path d="M43 175H1397L1380 163H60Z" fill="#75492d"/>
+<g fill="#e0b56d" stroke="#573822" stroke-width="2"><circle cx="25" cy="51" r="6"/><circle cx="25" cy="149" r="6"/><circle cx="1415" cy="51" r="6"/><circle cx="1415" cy="149" r="6"/></g>
+<path d="M64 45H1376M64 154H1376" stroke="#89a183" stroke-width="2" stroke-dasharray="14 12"/>
+</svg>
