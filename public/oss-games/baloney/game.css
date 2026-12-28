@@ -414,3 +414,123 @@ body.bn-fest .bn-burst::before { background: var(--gold); }
 .bn-final-side .bn-vote { margin-top: auto; text-align: left; }
 .bn-final-side .bn-vote + .bn-final-btns { margin-top: 14px; }
 .bn-lobby-btns .party-next { align-self: center; }
+
+/* RuBox editorial pass — preserve the upstream newspaper layout and game states.
+   Flat print colors, one visible focus ring, restrained details; no new assets. */
+:root {
+  --bg: #171512;
+  --surface: #211e1a;
+  --surface-2: #2b2721;
+  --line: #5a5144;
+  --text-dim: #c1b6a4;
+  --accent: #e5bf70;
+  --accent-ink: #1b150e;
+  --red: #b83b32;
+  --red-ink: #fff7e8;
+  --paper: #f0e7d0;
+  --paper-2: #e7dcc1;
+  --paper-ink: #17130e;
+  --paper-dim: #675a48;
+  --truth: #236a43;
+  --gold: #d3ac62;
+  --r-s: 4px;
+  --r-m: 5px;
+  --r-l: 8px;
+  --r-pill: 4px;
+  --focus-ring: 4px;
+  --focus-gap: 3px;
+}
+.tv-stage {
+  background: var(--bg);
+}
+.bn-paper {
+  border-radius: 2px;
+  box-shadow: 0 5px 0 rgba(0,0,0,.32);
+}
+.bn-mast-wrap {
+  transform: rotate(-.8deg);
+}
+.bn-mast-strip {
+  border-radius: 2px 2px 0 0;
+  background: var(--red);
+}
+.bn-mast-rule {
+  border-top-width: 5px;
+  border-bottom-width: 1px;
+}
+.bn-burst {
+  right: -24px;
+  bottom: -34px;
+  width: 184px;
+  height: 118px;
+  transform: rotate(7deg);
+}
+.bn-burst::before {
+  clip-path: none;
+  background: var(--paper);
+  border: 4px solid var(--red);
+}
+.bn-burst-text {
+  color: var(--red);
+}
+.bn-burst-text b { font-size: 47px; }
+.bn-burst-text span { font-size: 23px; }
+.bn-tile--main { --focus-scale: 1.012; }
+.bn-tile--main .tv-tile-title { letter-spacing: -.025em; }
+.bn-tile .tv-tile-mark { box-shadow: none; }
+.bn-tile--main .tv-tile-mark, .bn-tile.is-focus .tv-tile-mark {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.bn-festcard {
+  background: var(--surface);
+  border-width: 2px;
+  border-color: var(--gold);
+}
+.bn-blank, .bn-blank.is-filled { border-radius: 1px; }
+.bn-stamp {
+  border-width: 5px;
+  border-radius: 1px;
+}
+.bn-letter {
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: 0 1px 2px #282018;
+}
+.bn-clip {
+  border-radius: 2px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.25);
+}
+.bn-howto-n { border-radius: 4px; }
+
+/* Browser stage must not become horizontally scrollable when the focused
+   control is clicked. The old invisible glow extended 380px past the canvas. */
+.tv-stage { overflow: clip; }
+.tv-stage::before { display:none; }
+body.bn-fest .tv-stage { background-image:none; }
+body.bn-fest .bn-mast-strip, body.bn-fest .bn-kicker { background:var(--red); }
+body.bn-fest .bn-burst::before { background:var(--paper); }
+.tv-hints { height:42px; margin-top:12px; font-size:23px; }
+.tv-hint { margin-right:34px; }
+.tv-kbd { height:36px; min-width:40px; margin-right:10px; padding:0 10px; border-width:1px; border-radius:3px; background:transparent; font-size:23px; font-variant-emoji:text; }
+.bn-vote-top .bn-qpaper--small { text-align:left; }
+.bn-vote-top .bn-qpaper--small .bn-headline { font-size:52px; line-height:1.13; }
+.bn-vote-top .bn-qpaper--small .bn-headline.is-long { font-size:43px; }
+.bn-vote-top .bn-qpaper--small .bn-headline.is-mid { font-size:48px; }
+.bn-opts { flex:1 1 auto; align-content:center; min-height:0; gap:18px 26px; margin-top:20px; }
+.bn-opts--n4 .bn-clip,.bn-opts--n6 .bn-clip { min-height:124px; }
+.bn-opts--n9 .bn-clip { min-height:96px; }
+
+/* Offline Cyrillic print typography; game-choice colors continue to match phones. */
+:root { --font: Golos, Arial, sans-serif; --accent:#d9af66; }
+.bn-mast-name { font-family: Podkova, Georgia, serif; font-weight:800; font-size:184px; letter-spacing:-.04em; line-height:.98; }
+.bn-headline,.bn-mast-lead,.bn-front-head,.bn-tip-t,.bn-res-note { font-family:Podkova, Georgia, serif; }
+.bn-headline { line-height:1.18; }
+.bn-front-head { font-size:72px; line-height:1.08; font-weight:800; }
+.bn-mast-lead,.bn-tip-t { line-height:1.25; }
+.bn-timer-n,.bn-pod-score { font-family:Golos,Arial,sans-serif; font-weight:700; font-variant-numeric:tabular-nums; }
+.bn-letter {font-family:Oswald,Golos,sans-serif;font-weight:700;}
+.bn-clip,.bn-score-row { font-variant-numeric:tabular-nums; }
+.bn-garland { border-top-color:#6b563d; }
+.bn-garland i.bn-g1 { background:#eee2c6; }
+body.bn-fest .tv-title::before { background:var(--red); }

@@ -8,7 +8,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +25,15 @@ jobs:
       - run: python test/layout.py
       - run: python test/classic-browser.py
       - run: python test/oss-timeline-browser.py
+      - run: node public/oss-games/doodle/test-content-pack.cjs
+      - run: python public/oss-games/doodle/test-browser.py
+      - run: python tests/oss-quizboard/qa.py
+        env:
+          RUBOX_QUIZBOARD_SHOTS: test-artifacts/oss-quizboard
+      - run: python public/oss-games/whoami/qa/browser-test.py
+        env:
+          WHOAMI_HUB_SCRIPT: oss-party/server.py
+          WHOAMI_PROOF_DIR: test-artifacts/oss-whoami
       - name: Contact sheets for classic TV review
         if: always()
         run: python test/classic-contact-sheet.py

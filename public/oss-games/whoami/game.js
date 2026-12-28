@@ -1307,12 +1307,16 @@
     /* ---- classic / free: the stage panel + players */
     drawPlay: function (body) {
       var self = this, mode = G.cfg.mode, V = G.verify, F = live.flash;
-      var top = el('div', 'stage', null, body);
+      body.classList.add('board-play');
+      body.setAttribute('data-seats', String(G.seq.length));
+      var stateClass = F && G.P[F.pid] ? (F.right || F.gave ? 'stage-reveal' : 'stage-miss') : V && G.P[V.pid] ? 'stage-verify' : mode === 'classic' ? 'stage-turn' : 'stage-free';
+      var top = el('div', 'stage stage-shot ' + stateClass, null, body);
       if (F && G.P[F.pid]) { self.drawFlash(top, F); }
       else if (V && G.P[V.pid]) { self.drawVerify(top, V); }
       else if (mode === 'classic') { self.drawTurn(top); }
       else { self.drawFree(top); }
-      var n = G.seq.length, grid = el('div', 'players ' + (n <= 4 ? 'is-big' : n <= 6 ? 'is-mid' : 'is-small'), null, body);
+      var n = G.seq.length, grid = el('div', 'players player-rail ' + (n <= 6 ? 'rail-single' : 'rail-double'), null, body);
+      grid.style.setProperty('--seats', String(n <= 6 ? n : Math.ceil(n / 2)));
       for (var i = 0; i < G.seq.length; i++) { grid.appendChild(self.playerTile(G.seq[i])); }
       var row = el('div', 'board-btns', null, body);
       row.appendChild(TV.button(TV.L('Показать всех ещё раз', 'Show everyone again'), function () { if (!showAgain(Who.thinking(G))) { TV.toast(TV.L('Некого показывать', 'Nobody to show')); } }, 'tv-btn--small', { id: 'again-all' }));
@@ -1669,6 +1673,7 @@
       if (G.cfg.festive) { inlineFlake(ui.title); }
       var wrap = el('div', 'result', null, ui.body);
       var rows = Who.standings(G);
+      wrap.setAttribute('data-seats', String(rows.length));
       var podium = el('div', 'podium' + (quick && G.cfg.teams ? ' podium--teams' : ''), null, wrap);
       if (quick && G.cfg.teams) {
         var ts = Who.teamStandings(G);
@@ -1680,6 +1685,7 @@
       } else {
         var order = [1, 0, 2];
         if (!rows.length || !rows[0].pts) { el('div', 'podium-title', TV.L('В этот раз без победителя — никто не угадал', 'No winner this time — nobody guessed'), podium); }
+        else { el('div', 'podium-title', rows.length > 1 && rows[0].pts === rows[1].pts ? TV.L('Лидеры раунда', 'Round leaders') : TV.L('Победитель', 'Winner'), podium); }
         var steps = el('div', 'podium-steps', null, podium);
         for (var k = 0; k < order.length; k++) {
           var r = rows[order[k]];

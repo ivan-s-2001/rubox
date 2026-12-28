@@ -38,6 +38,7 @@
       links.appendChild(btn(L('Как играть', 'How to play'), function () { TV.go('how'); }, '', 'how'));
       links.appendChild(btn(L('Настройки', 'Settings'), function () { TV.go('prefs'); }, '', 'prefs'));
       links.appendChild(TV.langButton());
+      links.appendChild(btn(L('Сборник', 'Collection'), function () { TV.exit(); }, '', 'collection'));
 
       var col = el('div', 'sv-home-tiles', null, wrap);
       var saved = A.savedGame();

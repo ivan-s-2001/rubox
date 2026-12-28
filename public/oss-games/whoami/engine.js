@@ -11,8 +11,8 @@ var Who = (function () {
   var MODE_ORDER = ['classic', 'free', 'quick'];
 
   /* player colours (avatar notes) — bright, distinct from each other on a dark background */
-  var COLORS = ['#ff6b6b', '#4dabf7', '#51cf66', '#ffd43b', '#b197fc', '#ff922b', '#f783ac', '#38d9a9', '#a9e34b', '#74c0fc', '#e599f7', '#ffa94d',
-    '#63e6be', '#ff8787', '#91a7ff', '#ffe066'];
+  var COLORS = ['#eab078', '#67b9ee', '#b8a3f6', '#f8d16f', '#ef9db7', '#f39972', '#8fa4ef', '#c4b8a1', '#d6a5e9', '#9ecfef', '#e79dd1', '#ffc192',
+    '#9ab9dc', '#d59c88', '#b9bfe6', '#f2dda0'];
 
   var TEAM_NAMES = [TV.L('Шапки', 'Hats'), TV.L('Носки', 'Socks'), TV.L('Ушанки', 'Bobble hats')];
   var TEAM_NAMES_NY = [TV.L('Снежинки', 'Snowflakes'), TV.L('Олени', 'Reindeer'), TV.L('Мандарины', 'Satsumas')];

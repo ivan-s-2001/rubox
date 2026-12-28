@@ -252,10 +252,11 @@
       }
     });
   }
-  function closeRoom() {
-    if (room) { try { room.close(); } catch (e) { /* ignore */ } }
+  function closeRoom(done) {
+    var active=room;
     room = null; info = null; G = null; listener = null; cur = {};
     TV.store.remove('party');
+    if(active){try{active.close(done);}catch(e){if(done)done(e);}}else if(done)done();
   }
   function kick(id) {
     if (room) { room.kick(id); }
