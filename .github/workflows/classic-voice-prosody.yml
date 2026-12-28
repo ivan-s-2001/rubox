@@ -1,0 +1,45 @@
+name: RuBox — пять ведущих — контролируемые паузы
+on:
+  push:
+    branches: [classic-voices-prosody-v013]
+    paths: ['narration/classic-voice-prosody-lines.json', 'scripts/generate-classic-voice-prosody.py', '.github/workflows/classic-voice-prosody.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  voices:
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [board, word, popular, closest, quiz]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверка плана
+        run: python scripts/generate-classic-voice-prosody.py --validate-only
+      - uses: actions/download-artifact@v4
+        with:
+          name: classic-voice-${{ matrix.voice }}
+          path: reference
+          run-id: 52232891279
+          github-token: ${{ github.token }}
+      - run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 soundfile librosa scipy huggingface_hub
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg sox
+      - name: Синтез смысловых фраз и точные паузы с тем же тембром
+        run: |
+          python scripts/generate-classic-voice-prosody.py --voice ${{ matrix.voice }} --threads 4 --reference-manifest reference/manifest.json --out "output/${{ matrix.voice }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classic-voice-prosody-${{ matrix.voice }}
+          path: output/${{ matrix.voice }}/
+          if-no-files-found: error

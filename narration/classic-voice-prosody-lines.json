@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "board": {
+      "name": "Аркадий",
+      "description": "Original fictional male Russian-language TV trivia host, Arcady, a dignified learned owl. A warm, resonant mature baritone, confident, unhurried and articulate, with precise native Russian pronunciation, a gentle intelligent smile, subtly dry wit, meaningful dramatic pauses, strong but never overblown emphasis and a welcoming conversational cadence. Natural human speaking, no caricature or shouting; original voice, no real person imitation.",
+      "reference": "Добрый вечер, друзья. Сегодня наш зал открыт для любопытных и смелых. Помните, что даже самый трудный вопрос начинается с маленькой подсказки. Итак, ваша очередь."
+    },
+    "word": {
+      "name": "Лекса",
+      "description": "Original fictional female Russian-language word-game host, Lex, a clever mischievous fox. A nimble light mezzo, slightly airy and sly, precise native Russian vowels, playful conspiratorial sparkle, swift yet clear articulation and beautifully timed short pauses. A friendly half-smile, quick changes in emphasis, never a childish squeak and never a commercial announcer. Natural human speech; original voice, no imitation.",
+      "reference": "Есть вещи, которые прячутся прямо у нас под носом. Например, это слово. Давайте одну букву. Только не спешите, хитрость иногда полезнее удачи."
+    },
+    "popular": {
+      "name": "Граф",
+      "description": "Original fictional female Russian-language family quiz host, Mila, a warm witty raven in a vintage show studio. Mature mid-low contralto, softly textured, intimate and wry, confident native Russian articulation. Lounging conversational delivery with friendly amused inflections, brief expressive pauses and a gentle lowered tone on punchlines, a sort of affectionate knowing smile. A lively real human voice rather than a caricature or shouting; no real person imitation.",
+      "reference": "Сейчас я спрошу, что обычно первым приходит в голову. Пожалуйста, не пытайтесь слишком долго быть оригинальными. Хотя, признаюсь, ваша компания меня ещё может удивить."
+    },
+    "closest": {
+      "name": "Профессор Мерный",
+      "description": "Original fictional male Russian-language game presenter Professor Merny, a charming calculator robot, but with a fully natural expressive human voice. Precise educated mid-low male register, quietly deadpan and curious, slightly clipped deliberate articulation, clear number diction, tiny comic pauses, a subtle dry smile. Warm and nuanced with natural breathing and lively human phrasing, never flat robotic or artificial, never impersonating a real person.",
+      "reference": "Я произвёл необходимые вычисления. Вероятность того, что вы удивите меня, весьма велика. Ваше чутьё тоже считается методом. Начнём эксперимент."
+    },
+    "quiz": {
+      "name": "Рита",
+      "description": "Original fictional female Russian-language quiz show host, Rita, a bright confident squirrel. Young-adult warm clear upper-mid register, intelligent enthusiastic energy, vivid natural inflection, articulate native Russian pronunciation, strong friendly rhythmic accents, a cheeky upbeat smile and brief little pauses. A charming experienced TV performer, not childish, not screaming or advertising; original human-like voice, no real person imitation.",
+      "reference": "Как я рада вас видеть! Сегодня у нас четыре варианта и ровно одна маленькая проблема: только один правильный. Готовы? Тогда скорее начнём."
+    }
+  },
+  "lines": [
+    {
+      "id": "classic-board-welcome-prosody",
+      "host": "board",
+      "cue": "welcome",
+      "text": "Добрый вечер! Раскроем табло. Кто рискнёт начать с дорогого вопроса?",
+      "runtime_id": "classic-board-welcome",
+      "spoken": "Добрый вечер! Раскроем табло. Кто рискнёт начать с дорогого вопроса?",
+      "segments": [
+        {
+          "text": "Добрый вечер!",
+          "pause_ms": 200
+        },
+        {
+          "text": "Раскроем табло.",
+          "pause_ms": 250
+        },
+        {
+          "text": "Кто рискнёт начать с дорогого вопроса?",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-rules-1-prosody",
+      "host": "board",
+      "cue": "rules-1",
+      "text": "Ведущий открывает правильный ответ. Верно — игроку начисляются очки, неверно — снимаются.",
+      "runtime_id": "classic-board-rules-1",
+      "spoken": "Ведущий открывает правильный ответ. Верно — игроку начисляются очки, неверно — снимаются.",
+      "segments": [
+        {
+          "text": "Ведущий открывает правильный ответ.",
+          "pause_ms": 200
+        },
+        {
+          "text": "Верно — игроку начисляются очки, неверно — снимаются.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-word-welcome-prosody",
+      "host": "word",
+      "cue": "welcome",
+      "text": "Здравствуйте! Слово зашифровано, но буквы никуда не делись.",
+      "runtime_id": "classic-word-welcome",
+      "spoken": "Здравствуйте! Слово зашифровано, но буквы никуда не делись.",
+      "segments": [
+        {
+          "text": "Здравствуйте!",
+          "pause_ms": 200
+        },
+        {
+          "text": "Слово зашифровано, но буквы никуда не делись.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-word-rules-0-prosody",
+      "host": "word",
+      "cue": "rules-0",
+      "text": "Ведущий отмечает её на алфавите. За каждое открытое совпадение — 100 очков.",
+      "runtime_id": "classic-word-rules-0",
+      "spoken": "Ведущий отмечает её на алфавите. За каждое открытое совпадение — сто очков.",
+      "segments": [
+        {
+          "text": "Ведущий отмечает её на алфавите.",
+          "pause_ms": 200
+        },
+        {
+          "text": "За каждое открытое совпадение — сто очков.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-word-rules-2-prosody",
+      "host": "word",
+      "cue": "rules-2",
+      "text": "Знаете ответ? Скажите его вслух. Ведущий открывает слово и начисляет 500 очков.",
+      "runtime_id": "classic-word-rules-2",
+      "spoken": "Знаете ответ? Скажите его вслух. Ведущий открывает слово и начисляет пятьсот очков.",
+      "segments": [
+        {
+          "text": "Знаете ответ? Скажите его вслух.",
+          "pause_ms": 200
+        },
+        {
+          "text": "Ведущий открывает слово и начисляет пятьсот очков.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-popular-welcome-prosody",
+      "host": "popular",
+      "cue": "welcome",
+      "text": "Посмотрим, насколько хорошо вы знаете мысли друг друга!",
+      "runtime_id": "classic-popular-welcome",
+      "spoken": "Посмотрим насколько хорошо вы знаете мысли друг друга!",
+      "segments": [
+        {
+          "text": "Посмотрим насколько хорошо вы знаете мысли друг друга!",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-popular-rules-2-prosody",
+      "host": "popular",
+      "cue": "rules-2",
+      "text": "Это авторские игровые баллы, а не реальные результаты опросов. Можно раскрыть оставшиеся варианты.",
+      "runtime_id": "classic-popular-rules-2",
+      "spoken": "Это авторские игровые баллы, а не реальные результаты опросов. Можно раскрыть оставшиеся варианты.",
+      "segments": [
+        {
+          "text": "Это авторские игровые баллы, а не реальные результаты опросов.",
+          "pause_ms": 230
+        },
+        {
+          "text": "Можно раскрыть оставшиеся варианты.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-closest-welcome-prosody",
+      "host": "closest",
+      "cue": "welcome",
+      "text": "В этой игре даже неидеальное число может оказаться лучшим.",
+      "runtime_id": "classic-closest-welcome",
+      "spoken": "В этой игре даже не идеальное число может оказаться лучшим.",
+      "segments": [
+        {
+          "text": "В этой игре даже не идеальное число может оказаться лучшим.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-closest-rules-2-prosody",
+      "host": "closest",
+      "cue": "rules-2",
+      "text": "У ближайшего ответа плюс 100 очков. Если расстояния равны, баллы получают оба.",
+      "runtime_id": "classic-closest-rules-2",
+      "spoken": "У ближайшего ответа плюс сто очков. Если расстояния равны, баллы получают оба.",
+      "segments": [
+        {
+          "text": "У ближайшего ответа плюс сто очков.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Если расстояния равны, баллы получают оба.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-quiz-welcome-prosody",
+      "host": "quiz",
+      "cue": "welcome",
+      "text": "Четыре варианта, один правильный. Проверим, что вы знаете!",
+      "runtime_id": "classic-quiz-welcome",
+      "spoken": "Четыре варианта — один правильный. Проверим что вы знаете!",
+      "segments": [
+        {
+          "text": "Четыре варианта — один правильный.",
+          "pause_ms": 260
+        },
+        {
+          "text": "Проверим что вы знаете!",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-quiz-rules-2-prosody",
+      "host": "quiz",
+      "cue": "rules-2",
+      "text": "Каждому, кто ответил правильно, плюс 100. В финале сравним результаты.",
+      "runtime_id": "classic-quiz-rules-2",
+      "spoken": "Каждому, кто ответил правильно, плюс сто. В финале сравним результаты.",
+      "segments": [
+        {
+          "text": "Каждому, кто ответил правильно, плюс сто.",
+          "pause_ms": 220
+        },
+        {
+          "text": "В финале сравним результаты.",
+          "pause_ms": 0
+        }
+      ]
+    }
+  ]
+}
