@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "board": {
+      "name": "Аркадий",
+      "description": "Original fictional male Russian-language TV trivia host, Arcady, a dignified learned owl. A warm, resonant mature baritone, confident, unhurried and articulate, with precise native Russian pronunciation, a gentle intelligent smile, subtly dry wit, meaningful dramatic pauses, strong but never overblown emphasis and a welcoming conversational cadence. Natural human speaking, no caricature or shouting; original voice, no real person imitation.",
+      "reference": "Добрый вечер, друзья. Сегодня наш зал открыт для любопытных и смелых. Помните, что даже самый трудный вопрос начинается с маленькой подсказки. Итак, ваша очередь."
+    },
+    "word": {
+      "name": "Лекса",
+      "description": "Original fictional female Russian-language word-game host, Lex, a clever mischievous fox. A nimble light mezzo, slightly airy and sly, precise native Russian vowels, playful conspiratorial sparkle, swift yet clear articulation and beautifully timed short pauses. A friendly half-smile, quick changes in emphasis, never a childish squeak and never a commercial announcer. Natural human speech; original voice, no imitation.",
+      "reference": "Есть вещи, которые прячутся прямо у нас под носом. Например, это слово. Давайте одну букву. Только не спешите, хитрость иногда полезнее удачи."
+    },
+    "popular": {
+      "name": "Граф",
+      "description": "Original fictional female Russian-language family quiz host, Mila, a warm witty raven in a vintage show studio. Mature mid-low contralto, softly textured, intimate and wry, confident native Russian articulation. Lounging conversational delivery with friendly amused inflections, brief expressive pauses and a gentle lowered tone on punchlines, a sort of affectionate knowing smile. A lively real human voice rather than a caricature or shouting; no real person imitation.",
+      "reference": "Сейчас я спрошу, что обычно первым приходит в голову. Пожалуйста, не пытайтесь слишком долго быть оригинальными. Хотя, признаюсь, ваша компания меня ещё может удивить."
+    },
+    "closest": {
+      "name": "Профессор Мерный",
+      "description": "Original fictional male Russian-language game presenter Professor Merny, a charming calculator robot, but with a fully natural expressive human voice. Precise educated mid-low male register, quietly deadpan and curious, slightly clipped deliberate articulation, clear number diction, tiny comic pauses, a subtle dry smile. Warm and nuanced with natural breathing and lively human phrasing, never flat robotic or artificial, never impersonating a real person.",
+      "reference": "Я произвёл необходимые вычисления. Вероятность того, что вы удивите меня, весьма велика. Ваше чутьё тоже считается методом. Начнём эксперимент."
+    },
+    "quiz": {
+      "name": "Рита",
+      "description": "Original fictional female Russian-language quiz show host, Rita, a bright confident squirrel. Young-adult warm clear upper-mid register, intelligent enthusiastic energy, vivid natural inflection, articulate native Russian pronunciation, strong friendly rhythmic accents, a cheeky upbeat smile and brief little pauses. A charming experienced TV performer, not childish, not screaming or advertising; original human-like voice, no real person imitation.",
+      "reference": "Как я рада вас видеть! Сегодня у нас четыре варианта и ровно одна маленькая проблема: только один правильный. Готовы? Тогда скорее начнём."
+    }
+  },
+  "lines": [
+    {
+      "id": "classic-board-rules-0",
+      "runtime_id": "classic-board-rules-0",
+      "host": "board",
+      "kind": "board",
+      "cue": "rules-0",
+      "text": "Выбирайте тему и стоимость. Когда я разрешу, нажимайте кнопку ответа. Успевший игрок вводит ответ.",
+      "spoken": "Выбирайте тему и стоимость. Когда я разрешу, нажимайте кнопку ответа. Успевший игрок вводит ответ.",
+      "segments": [
+        {
+          "text": "Выбирайте тему и стоимость.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Когда я разрешу, нажимайте кнопку ответа.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Успевший игрок вводит ответ.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-rules-1",
+      "runtime_id": "classic-board-rules-1",
+      "host": "board",
+      "kind": "board",
+      "cue": "rules-1",
+      "text": "Верно — плюс очки. Ошибка — минус. Остальные получают шанс на перехват. В коте в мешке передайте вопрос сопернику, в аукционе сделайте тайную ставку.",
+      "spoken": "Верно — плюс очки. Ошибка — минус. Остальные получают шанс на перехват. В коте в мешке передайте вопрос сопернику, в аукционе сделайте тайную ставку.",
+      "segments": [
+        {
+          "text": "Верно — плюс очки. Ошибка — минус.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Остальные получают шанс на перехват.",
+          "pause_ms": 220
+        },
+        {
+          "text": "В коте в мешке передайте вопрос сопернику, в аукционе сделайте тайную ставку.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-rules-2",
+      "runtime_id": "classic-board-rules-2",
+      "host": "board",
+      "kind": "board",
+      "cue": "rules-2",
+      "text": "Закрываем табло и играем финал: тайная ставка, один общий вопрос, затем итог. Побеждает лучший счёт.",
+      "spoken": "Закрываем табло и играем финал: тайная ставка, один общий вопрос, затем итог. Побеждает лучший счёт.",
+      "segments": [
+        {
+          "text": "Закрываем табло и играем финал: тайная ставка, один общий вопрос, затем итог.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Побеждает лучший счёт.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-cat",
+      "runtime_id": "classic-board-s-cat",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-cat",
+      "text": "Кот в мешке! Передайте вопрос сопернику.",
+      "spoken": "Кот в мешке! Передайте вопрос сопернику.",
+      "segments": [
+        {
+          "text": "Кот в мешке! Передайте вопрос сопернику.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-auction",
+      "runtime_id": "classic-board-s-auction",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-auction",
+      "text": "Аукцион! Сделайте тайную ставку.",
+      "spoken": "Аукцион! Сделайте тайную ставку.",
+      "segments": [
+        {
+          "text": "Аукцион! Сделайте тайную ставку.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-transfer",
+      "runtime_id": "classic-board-s-transfer",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-transfer",
+      "text": "Кот достался новому владельцу.",
+      "spoken": "Кот достался новому владельцу.",
+      "segments": [
+        {
+          "text": "Кот достался новому владельцу.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-auction-winner",
+      "runtime_id": "classic-board-s-auction-winner",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-auction-winner",
+      "text": "Аукцион закрыт. Победитель отвечает.",
+      "spoken": "Аукцион закрыт. Победитель отвечает.",
+      "segments": [
+        {
+          "text": "Аукцион закрыт. Победитель отвечает.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-auction-pass",
+      "runtime_id": "classic-board-s-auction-pass",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-auction-pass",
+      "text": "Ставок нет. Обычный вопрос.",
+      "spoken": "Ставок нет. Обычный вопрос.",
+      "segments": [
+        {
+          "text": "Ставок нет. Обычный вопрос.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-buzz",
+      "runtime_id": "classic-board-s-buzz",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-buzz",
+      "text": "Кто знает? Нажимайте!",
+      "spoken": "Кто знает? Нажимайте!",
+      "segments": [
+        {
+          "text": "Кто знает? Нажимайте!",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-answer",
+      "runtime_id": "classic-board-s-answer",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-answer",
+      "text": "Право ответа получено.",
+      "spoken": "Право ответа получено.",
+      "segments": [
+        {
+          "text": "Право ответа получено.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-retry",
+      "runtime_id": "classic-board-s-retry",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-retry",
+      "text": "Ответ не принят. Остальные могут перехватить.",
+      "spoken": "Ответ не принят. Остальные могут перехватить.",
+      "segments": [
+        {
+          "text": "Ответ не принят. Остальные могут перехватить.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-no-answer",
+      "runtime_id": "classic-board-s-no-answer",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-no-answer",
+      "text": "Время вышло. Открываем ответ.",
+      "spoken": "Время вышло. Открываем ответ.",
+      "segments": [
+        {
+          "text": "Время вышло. Открываем ответ.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-final-bid",
+      "runtime_id": "classic-board-s-final-bid",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-final-bid",
+      "text": "Финальный вопрос! Сначала сделайте тайную ставку.",
+      "spoken": "Финальный вопрос! Сначала сделайте тайную ставку.",
+      "segments": [
+        {
+          "text": "Финальный вопрос! Сначала сделайте тайную ставку.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-final-answer",
+      "runtime_id": "classic-board-s-final-answer",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-final-answer",
+      "text": "Пора записать финальный ответ.",
+      "spoken": "Пора записать финальный ответ.",
+      "segments": [
+        {
+          "text": "Пора записать финальный ответ.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-s-final-result",
+      "runtime_id": "classic-board-s-final-result",
+      "host": "board",
+      "kind": "board",
+      "cue": "s-final-result",
+      "text": "Открываем правильный ответ и подводим итоги.",
+      "spoken": "Открываем правильный ответ и подводим итоги.",
+      "segments": [
+        {
+          "text": "Открываем правильный ответ и подводим итоги.",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-q-82a10b84",
+      "runtime_id": "classic-board-q-82a10b84",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-82a10b84",
+      "text": "Как называют точку на земной поверхности, расположенную прямо над очагом землетрясения?",
+      "spoken": "Как называют точку на земной поверхности, расположенную прямо над очагом землетрясения?",
+      "segments": [
+        {
+          "text": "Как называют точку на земной поверхности, расположенную прямо над очагом землетрясения?",
+          "pause_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "classic-board-a-defc4cb7",
+      "runtime_id": "classic-board-a-defc4cb7",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-defc4cb7",
+      "text": "Правильный ответ: Эпицентр.",
+      "spoken": "Правильный ответ: Эпицентр.",
+      "segments": [
+        {
+          "text": "Правильный ответ: Эпицентр.",
+          "pause_ms": 0
+        }
+      ]
+    }
+  ]
+}
