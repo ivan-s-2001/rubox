@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "source": "Original RuBox host art; identity-preserving new animation cells",
+  "source": "Identity-preserving original RuBox mascot art; no third-party game assets",
+  "license": "MIT",
   "frames": {
     "board": {
       "talk": {
@@ -24,7 +25,118 @@
         },
         "playOnlyDuringActualVoice": true,
         "reducedMotionFrame": 0
-      }
+      },
+      "idle": "../../hosts/board-idle.webp",
+      "happy": "../../hosts/board-happy.webp",
+      "think": "../../hosts/board-think.webp"
+    },
+    "word": {
+      "talk": {
+        "path": "word-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "idle": "../../hosts/word-idle.webp",
+      "happy": "../../hosts/word-happy.webp",
+      "think": "../../hosts/word-think.webp"
+    },
+    "popular": {
+      "talk": {
+        "path": "popular-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "idle": "../../hosts/popular-idle.webp",
+      "happy": "../../hosts/popular-happy.webp",
+      "think": "../../hosts/popular-think.webp"
+    },
+    "closest": {
+      "talk": {
+        "path": "closest-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "idle": "../../hosts/closest-idle.webp",
+      "happy": "../../hosts/closest-happy.webp",
+      "think": "../../hosts/closest-think.webp"
+    },
+    "quiz": {
+      "talk": {
+        "path": "quiz-talk-sheet.png",
+        "width": 2172,
+        "height": 724,
+        "columns": 3,
+        "rows": 1,
+        "cellWidth": 724,
+        "cellHeight": 724,
+        "sequence": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "frameDurationMs": 115,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "playOnlyDuringActualVoice": true,
+        "reducedMotionFrame": 0
+      },
+      "idle": "../../hosts/quiz-idle.webp",
+      "happy": "../../hosts/quiz-happy.webp",
+      "think": "../../hosts/quiz-think.webp"
     }
   }
 }
