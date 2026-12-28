@@ -102,3 +102,30 @@
 .closest-webgl .closest-guess-head span{display:none!important}
 .closest-webgl .qz-guesses .closest-guess-head::before,.closest-webgl .qz-guesses .closest-guess-head::after{content:'Игрок  ·  Ответ  ·  Разница  ·  Очки';display:block;text-align:right}
 .closest-webgl .qz-guess,.closest-webgl .qz-guesses[data-count] .qz-guess{height:39px;min-height:39px}
+.closest-webgl .qz-guesses .closest-guess-head{font-size:22px;line-height:1.04}.closest-webgl .qz-guesses .closest-guess-head::before,.closest-webgl .qz-guesses .closest-guess-head::after{white-space:nowrap}
+.closest-3d-column-head{display:none}
+.closest-webgl .qz-guesses .closest-guess-head{display:none!important}
+.closest-webgl .closest-3d-column-head{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font:700 22px/1.04 Golos,Arial,sans-serif;color:#ebd1da}
+.closest-webgl .closest-3d-column-head>div{display:flex;padding:0 12px 0 19px;gap:10px;align-items:center;text-align:right}
+.closest-webgl .closest-3d-column-head span:first-child{flex:1;min-width:0;text-align:left}
+.closest-webgl .closest-3d-column-head span:nth-child(2),.closest-webgl .closest-3d-column-head span:nth-child(3){width:28%}
+.closest-webgl .closest-3d-column-head span:last-child{width:12%}
+
+/* Studio composition replaces the legacy chrome; the actual room code and
+   QR remain available, including compact reconnect access in game. */
+.closest-webgl .qz-show .tv-title{font-size:0}
+.closest-webgl .qz-show .tv-title::before{display:none}
+.closest-webgl .qz-show .tv-title-sub{font:800 30px/1.1 Golos,Arial,sans-serif;letter-spacing:.03em;color:#fff1df;margin:0}
+.closest-webgl .qz-show .tv-header-right .tv-chip:not(.qz-hubchip){font-size:24px;border:0;background:none;color:#d6b9c9}
+.closest-webgl .qz-show .tv-hints .tv-hint{display:none}
+.closest-webgl .qz-show .tv-hints{height:36px;margin-top:3px}
+.closest-webgl .qz-lobby-opts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:80px 84px;grid-auto-flow:row;gap:14px 20px;margin-top:auto}
+.closest-webgl .qz-lobby-opts .qz-start{grid-column:1/-1;grid-row:auto}
+.closest-webgl .qz-join{width:430px;margin-right:44px;padding:24px}
+.closest-webgl .qz-lobby-right{position:relative}
+.closest-lobby-actors .qz-players{position:absolute;inset:0;display:block;margin:0;padding:0;overflow:visible;pointer-events:none}
+.closest-lobby-actors .qz-player{position:absolute;transform:translate(-50%,-50%);width:150px;height:42px;padding:0 12px;font-size:23px;border:0;pointer-events:auto;gap:0;white-space:nowrap;justify-content:center;--focus-scale:1}
+.closest-lobby-actors .qz-player-dot{display:none}
+.closest-lobby-actors .qz-player-name{flex:0 1 auto;text-align:center}
+.closest-lobby-actors .qz-player.is-focus{color:#291d31;background:transparent}
+.closest-lobby-actors .qz-player-note{display:none}
