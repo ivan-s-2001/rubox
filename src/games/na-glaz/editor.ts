@@ -20,7 +20,7 @@ function migratePreview(raw:Pack):Pack{
  return p;
 }
 function partialPack(v:unknown):v is Pack{
- if(!v||typeof v!=='object')return false;const p=v as {schema?:unknown;version?:number;game?:unknown;title?:unknown;items?:Item[];comparisons?:Pack['comparisons']};return p.schema==='na-glaz-pack'&&(p.version===1||p.version===2)&&p.game==='na-glaz'&&typeof p.title==='string'&&Array.isArray(p.items)&&p.items.length>=4&&p.items.length<=5000&&(p.version===1||Array.isArray(p.comparisons))&&p.items.every(q=>q&&typeof q==='object'&&typeof q.id==='string'&&typeof q.question==='string'&&typeof q.answer==='number'&&typeof q.unit==='string'&&typeof q.explanation==='string'&&typeof q.source==='string'&&typeof q.category==='string');
+ if(!v||typeof v!=='object')return false;const p=v as {schema?:unknown;version?:number;game?:unknown;title?:unknown;items?:Item[];comparisons?:Pack['comparisons']};return p.schema==='na-glaz-pack'&&(p.version===1||p.version===2)&&p.game==='na-glaz'&&typeof p.title==='string'&&Array.isArray(p.items)&&p.items.length>=4&&p.items.length<=5000&&(p.version===1||Array.isArray(p.comparisons)&&p.comparisons.length<=5000&&p.comparisons.every(q=>q&&typeof q==='object'&&typeof q.id==='string'&&typeof q.leftId==='string'&&typeof q.rightId==='string'))&&p.items.every(q=>q&&typeof q==='object'&&typeof q.id==='string'&&typeof q.question==='string'&&typeof q.answer==='number'&&typeof q.unit==='string'&&typeof q.explanation==='string'&&typeof q.source==='string'&&typeof q.category==='string');
 }
 export function mountEditor(container:HTMLElement,api:EditorAPI){
  let disposed=false,busy=false,dirty=false,pack:Pack|null=null,query='',page=0,selected=-1,editingNew=false,formDirty=false;
@@ -86,7 +86,7 @@ export function mountEditor(container:HTMLElement,api:EditorAPI){
   if(source){try{const u=new URL(source);if(u.protocol!=='https:'||u.username||u.password)throw Error();}catch{throw Error('Источник должен быть корректной HTTPS-ссылкой.');}}
   return {id,question,answer:Number(num),unit,explanation,source,category};
  }
- function applyItem(){if(!pack||busy||form.hidden)return false;try{const item=readForm();if(editingNew){if(pack.items.length>=5000)throw Error('В наборе не больше 5000 вопросов.');pack.items.push(item);selected=pack.items.length-1;}else if(selected>=0)pack.items[selected]=item;
+ function applyItem(){if(!pack||busy||form.hidden)return false;try{const item=readForm();if(editingNew){if(pack.items.length>=5000)throw Error('В наборе не больше 5000 вопросов.');pack.items.push(item);selected=pack.items.length-1;}else if(selected>=0){const prior=pack.items[selected];pack.items[selected]=item;if(prior.id!==item.id)pack.comparisons=pack.comparisons.map(p=>({...p,leftId:p.leftId===prior.id?item.id:p.leftId,rightId:p.rightId===prior.id?item.id:p.rightId}))}
    editingNew=false;formDirty=false;formError.textContent='';changed();renderList();renderDetail();renderPairs();return true;
   }catch(e){formError.textContent=e instanceof Error?e.message:'Не удалось применить правку';return false;}}
  function deleteItem(){if(!pack||editingNew||selected<0||busy)return;const item=pack.items[selected];const referenced=pack.comparisons.filter(p=>p.leftId===item.id||p.rightId===item.id).length;if(!confirm('Удалить этот вопрос из черновика?'+(referenced?' Связанные пары: '+referenced+' тоже будут удалены.':'')))return;pack.comparisons=pack.comparisons.filter(p=>p.leftId!==item.id&&p.rightId!==item.id);pack.items.splice(selected,1);selected=-1;formDirty=false;changed();renderList();renderDetail();renderPairs();}

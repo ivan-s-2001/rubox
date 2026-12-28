@@ -87,9 +87,11 @@ try:
         pack=json.load(open('src/games/na-glaz/content.json',encoding='utf-8')); original=pack['items'];pack['title']='Проверка 1000';pack['items']=[{**original[i%len(original)],'id':f'qa-{i}','question':f'Уникальный вопрос {i}','answer':i} for i in range(1000)];pack['comparisons']=[{'id':'qa-pair','leftId':'qa-0','rightId':f'qa-{len(original)}'}]
         host.locator('input[type=file]').set_input_files({'name':'test.json','mimeType':'application/json','buffer':json.dumps(pack,ensure_ascii=False).encode()})
         host.get_by_text('Импорт: 1000 вопросов.',exact=False).wait_for();host.get_by_label('Первый вопрос пары').select_option('qa-0');host.get_by_label('Второй вопрос пары').select_option(f'qa-{2*len(original)}');host.get_by_role('button',name='Добавить пару').click();host.get_by_role('button',name='Сохранить набор').click();host.get_by_text('Сохранено: 1000 вопросов.').wait_for()
+        host.locator('input[type=search]').fill('qa-0');host.locator('.ng-editor-row').click();host.locator('input[name=id]').fill('qa-renamed');host.get_by_role('button',name='Применить к черновику').click();host.get_by_role('button',name='Сохранить набор').click();host.get_by_text('Сохранено: 1000 вопросов.').wait_for();
+        malformed={**pack,'comparisons':[None]};host.locator('input[type=file]').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':json.dumps(malformed).encode()});host.get_by_text('Импорт отклонён:',exact=False).wait_for()
         host.locator('input[type=search]').fill('Уникальный вопрос 999');assert host.locator('.ng-editor-items li').count()==1
         with host.expect_download() as downloaded:host.get_by_role('button',name='Экспорт JSON').click()
-        exported=json.load(open(downloaded.value.path(),encoding='utf-8'));assert len(exported['items'])==1000 and len(exported['comparisons'])==2
+        exported=json.load(open(downloaded.value.path(),encoding='utf-8'));assert len(exported['items'])==1000 and len(exported['comparisons'])==2 and all('qa-renamed' in (p['leftId'],p['rightId']) for p in exported['comparisons'])
         if capture:host.screenshot(path='/tmp/rubox-na-glaz-editor.png')
         host.get_by_role('button',name='В сборник').click();host.locator('#editor').click();host.get_by_text('Набор загружен: 1000 вопросов.').wait_for()
         assert not errors,errors
