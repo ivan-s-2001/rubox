@@ -700,3 +700,8 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
 .broadcast.theme-gold.scene-changed .axis-cluster.near rect{animation:nearest-pip .15s .64s steps(2,jump-none) both}
 @media(max-height:700px){.numeric-axis svg{max-height:90px}}
 @media(prefers-reduced-motion:reduce){.broadcast.theme-gold.scene-changed .axis-cluster,.broadcast.theme-gold.scene-changed .axis-cluster.near rect{animation:none!important}}
+/* Do not shrink the scale's legend outside its own board in compact layouts. */
+.broadcast.theme-gold .numeric-axis{flex:none;display:flex;flex-direction:column;align-items:center}
+.numeric-axis svg{flex:none}
+.axis-key{line-height:1.15}
+@media(max-height:700px){.numeric-axis svg{height:65px;max-height:none}.axis-key{font-size:.70rem}.broadcast.theme-gold .numeric-axis{gap:2px}}

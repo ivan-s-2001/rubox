@@ -61,6 +61,7 @@ def geometry(p,phase):
          if(r.top<sr.top-1||r.bottom>sr.bottom+1||r.left<sr.left-1||r.right>sr.right+1)bad.push(el.className+' outside stage '+[r.top,r.bottom,sr.top,sr.bottom].map(Math.round));
          if(el.scrollWidth>el.clientWidth+3)bad.push(el.className+' horizontal overflow');
       }
+      const ax=st.querySelector('.numeric-axis');if(ax){const r=ax.getBoundingClientRect();for(const child of ax.children){const c=child.getBoundingClientRect();if(c.top<r.top-1||c.bottom>r.bottom+1)bad.push('numeric axis child outside instrument')}}
       const visible=[...document.querySelectorAll('.board-category h2,.letter-tile,.quiz-option,.popular-row,.score-card')];
       for(const el of visible) if(el.scrollHeight>el.clientHeight+4||el.scrollWidth>el.clientWidth+3)bad.push(el.className+' text overflow');
       return bad;
@@ -273,6 +274,23 @@ with sync_playwright() as pw:
             assert p.locator('.rank-table>div').count()==10
             assert p.locator('.rank-table>div.leader').count()==10;assert "10 лидеров" in p.locator('.winner-title').inner_text()
             shot(p,f"stress-{k}-{w}x{h}");c.close()
+    # Numeric precision and readable extreme clusters on the smallest tested TV.
+    c=browser.new_context(viewport={"width":800,"height":600});p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)))
+    p.goto(URL+'/classic.html')
+    numeric_extreme={"title":"Точная шкала","items":[{"question":"Назовите большое отрицательное число","answer":-1e12,"unit":""},{"question":"Назовите очень маленькое число","answer":1e-100,"unit":""}]}
+    p.evaluate('pack=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{closest:"extreme"},libraries:{closest:[{id:"extreme",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(["A","B"]))}',numeric_extreme);p.reload()
+    p.locator('[data-action="choose"][data-kind="closest"]').click();click(p,'start');click(p,'intro-skip')
+    for raw in ['1e12','999999999999.9999']:
+        p.locator('#number').fill(raw);p.locator('#numeric-form button').click()
+    assert p.locator('.axis-marker').count()==0;click(p,'reveal');geometry(p,'closest extreme large')
+    assert score(p,0)=="0" and score(p,1)=="100";assert p.locator('.axis-cluster').count()==1
+    assert '2 000 000 000 000' in p.locator('.guesses-grid small span').get_attribute('title')
+    shot(p,'closest-extreme-large-800x600');click(p,'next');p.locator('[data-action=numeric-player][data-id="0"]').click()
+    for raw in ['5e-324','0']:
+        p.locator('#number').fill(raw);p.locator('#numeric-form button').click()
+    click(p,'reveal');geometry(p,'closest extreme tiny')
+    assert score(p,0)=="100" and score(p,1)=="100";assert len(p.locator('.guesses-grid small span').inner_text())<25
+    shot(p,'closest-extreme-tiny-800x600');c.close()
     browser.close()
 assert not errors,errors
 print(f"PASS: {len(checks)} viewport/phase checks, 20 standard game runs (including whole 20-cell board), 20 maximal custom pack runs with 10 players, editor import/export + reload, no JS errors.")

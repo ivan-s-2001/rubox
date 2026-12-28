@@ -37,7 +37,7 @@ function toggleVoice(){const on=!(screen==="setup"&&soundPreference===null?true:
 function soundControls(){return `<div class="sound-control ${narrator.enabled?"enabled":""}" aria-label="Озвучка ведущих"><button type="button" class="sound-toggle" data-action="sound" title="${esc(voiceState(narrator))}" aria-label="${narrator.enabled?"Выключить озвучку":"Включить озвучку"}" aria-pressed="${narrator.enabled}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="sound-waves" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/><path class="sound-off" d="M16 9L21 15M21 9L16 15"/></svg><span class="sound-status">${narrator.enabled?"Звук":"Без звука"}</span></button><input type="range" min="0" max="100" step="5" data-sound-volume value="${Math.round(narrator.volume*100)}" aria-label="Громкость ведущего" title="Громкость ведущего"></div>`}
 function syncNarration(force=false){let marker=null,items=[];
  if(screen==="intro"){marker=runSerial+":intro:"+introStep;items=[introClip(session.kind,introStep)]}
- if(screen==="game"){if(!presenterCue)presenterCue=baseCue(session);if(presenterCue.key==="focus")return;marker=presenterCue;items=voiceSequence(session,presenterCue,E.current(session))}
+ if(screen==="game"){if(!presenterCue)presenterCue=baseCue(session);if(presenterCue.key==="focus"){if(voiceMarker!==presenterCue){voiceMarker=presenterCue;narrator.clear()}return}marker=presenterCue;items=voiceSequence(session,presenterCue,E.current(session))}
  if(marker===voiceMarker&&!force)return;voiceMarker=marker;
  if(!marker){narrator.clear();return}if(narrator.enabled)narrator.play(items).catch(()=>narrator.notify("silent"));
 }
@@ -87,14 +87,14 @@ function game(){const s=session,f=formats[s.kind],cue=presenterCue||baseCue(s),s
 // Decorators are tied to fresh committed cues, not every innerHTML refresh.
 let motionEpoch=0,lastMotionCue=null;
 function prepareMotion(){
- const old=app.querySelector(".broadcast"), previous={tiles:[...app.querySelectorAll(".letter-tile")].map(e=>e.classList.contains("open")),rows:[...app.querySelectorAll(".popular-row")].map(e=>e.classList.contains("open")),used:[...app.querySelectorAll(".board-cell")].map(e=>e.classList.contains("used")),scene:old?.dataset.eventKind};
+ const old=app.querySelector(".broadcast"), previous={tiles:[...app.querySelectorAll(".letter-tile")].map(e=>e.classList.contains("open")),rows:[...app.querySelectorAll(".popular-row")].map(e=>e.classList.contains("open")),used:[...app.querySelectorAll(".board-cell")].map(e=>e.classList.contains("used")),scene:old?.dataset.eventKind,wasIntro:!!app.querySelector(".intro-shell"),hadGame:!!old};
  return previous;
 }
 function stageMotion(previous){
  const shell=app.querySelector(".broadcast");if(!shell){lastMotionCue=null;return}
  const s=session,c=presenterCue||baseCue(s),fresh=c!==lastMotionCue;lastMotionCue=c;
  let event="neutral";
- if(fresh){
+ if(fresh&&(previous.wasIntro||previous.hadGame)){
  const map={question:"board-select",board:"neutral",prompt:s.kind+"-start",next:s.kind==="board"?"board-return":s.kind+"-start",reveal:s.kind+"-reveal","letter-hit":"word-hit","letter-miss":"word-miss","answer-hit":"popular-hit","answer-miss":"popular-miss","answer-repeat":"popular-repeat",award:"score-award",penalty:"score-penalty",final:"final","closest-result":"closest-reveal"};
  event=map[c.key]||"neutral";
  }
