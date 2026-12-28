@@ -16,7 +16,7 @@ try:
         creates=[];host.on('request',lambda r:creates.append(r.url) if '/api/create' in r.url else None);host.goto(base);host.locator('#create').evaluate('(b)=>{b.click();b.click()}');host.locator('.code').wait_for();assert len(creates)==1
         code=host.locator('.code').inner_text();assert re.fullmatch('[A-F0-9]{6}',code)
         host.locator('#world canvas').wait_for();assert host.locator('#world canvas').evaluate('(c)=>c.width>0 && c.height>0')
-        host.wait_for_function('document.querySelector(".qr").naturalWidth>0');assert '192.168.137.1' in host.locator('.address').inner_text()
+        host.wait_for_function('()=>document.querySelector(".qr")?.naturalWidth>0');assert '192.168.137.1' in host.locator('.address').inner_text()
         players=[]
         for i in range(5):
             context=browser.new_context(viewport={'width':320,'height':568},is_mobile=True,has_touch=True)
