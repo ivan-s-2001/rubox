@@ -14,7 +14,7 @@ try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox','--enable-unsafe-swiftshader'])
         capture=os.getenv('RUBOX_CAPTURE')=='1';capture_phone=capture or os.getenv('RUBOX_CAPTURE_PHONE')=='1';host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','1920')),'height':int(os.getenv('RUBOX_TV_HEIGHT','1080'))})
-        host.add_init_script("""(()=>{window.__phaseHistory=[];new MutationObserver(()=>{const e=document.querySelector('.tv.game');if(e){const value=e.dataset.round+':'+e.dataset.phase;if(!window.__phaseHistory.includes(value))window.__phaseHistory.push(value)}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-phase','data-round']})})()""")
+        host.add_init_script("""(()=>{window.__phaseHistory=[];window.__sfxStarts=0;if(window.AudioBufferSourceNode){const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){window.__sfxStarts++;return start.apply(this,args)}}new MutationObserver(()=>{const e=document.querySelector('.tv.game');if(e){const value=e.dataset.round+':'+e.dataset.phase;if(!window.__phaseHistory.includes(value))window.__phaseHistory.push(value)}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-phase','data-round']})})()""")
         errors=[];models=[];host.on('pageerror',lambda e: errors.append(str(e)));host.on('response',lambda r:models.append(r.status) if r.url.endswith('.glb') else None)
         creates=[];host.on('request',lambda r:creates.append(r.url) if '/api/create' in r.url else None)
         host.goto(base+'/?render=low');host.locator('#create').evaluate('(b)=>{b.click();b.click()}');host.locator('.code').wait_for();assert len(creates)==1
@@ -30,11 +30,11 @@ try:
         for i in range(count):
             context=browser.new_context(viewport={'width':320,'height':568},is_mobile=True,has_touch=True)
             page=context.new_page();page.on('pageerror',lambda e: errors.append(str(e)));page.goto(join);page.locator('#name').fill('Игрок '+str(i+1));joins=[];page.on('request',lambda r:joins.append(r.url) if '/api/join' in r.url else None);page.locator('#join').evaluate('(f)=>{f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}));f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}');page.locator('#ready').wait_for();assert len(joins)==1;players.append(page)
-            assert page.evaluate('()=>document.documentElement.scrollWidth <= innerWidth')
+            assert page.evaluate('()=>document.documentElement.scrollWidth <= innerWidth');assert page.locator('#sound-toggle').count()==0
         assert host.locator('.roster li').count()==count
         for page in players:page.locator('#ready').click();page.get_by_role('button',name='Отменить готовность').wait_for()
         players[2].reload();players[2].get_by_role('button',name='Отменить готовность').wait_for()
-        host.reload();host.locator('#start').click()
+        host.locator('#sound-toggle').click();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='false';host.reload();host.locator('#start').wait_for();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='false';host.locator('#sound-toggle').click();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='true';host.locator('#start').click()
         for round in range(1,5):
             selector='#lower' if round==2 else '#guess'
             for page in players:page.locator(f'.game[data-phase=prompt][data-round="{round}"] {selector}').wait_for(timeout=60000)
@@ -48,6 +48,7 @@ try:
             if round==2:
                 players[0].locator('#lower').fill('120');players[0].locator('#upper').fill('100');players[0].locator('#submit-guess').click();assert players[0].locator('#lower').count()==1
                 players[0].locator('#lower').fill('0');players[0].locator('#upper').fill('120');players[0].reload();assert players[0].locator('#lower').input_value()=='0';assert players[0].locator('#upper').input_value()=='120'
+            assert players[0].locator('#submit-guess').evaluate('(e)=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}')
             if capture_phone:players[0].screenshot(path=f'/tmp/rubox-variety-phone-{round}.png')
             active=[] if round==4 and skip_final else players
             for i,page in enumerate(active):
@@ -63,6 +64,7 @@ try:
                 host.wait_for_function('(value)=>window.__phaseHistory.includes(value)',arg='3:hint',timeout=60000)
                 for page in players:page.locator('.game[data-phase=revise] #keep-guess').wait_for(timeout=30000)
                 print('round 3 anonymous hint and revise',flush=True)
+                assert players[0].locator('#keep-guess').evaluate('(e)=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}')
                 if capture_phone:players[0].screenshot(path='/tmp/rubox-variety-phone-revise.png')
                 players[0].locator('#keep-guess').click()
                 for i,page in enumerate(players[1:-1],1):
@@ -77,7 +79,7 @@ try:
         host.locator('#return').wait_for()
         if capture:host.screenshot(path='/tmp/rubox-na-glaz-final.png')
         for page in players:page.get_by_role('heading',name='Партия завершена').wait_for()
-        assert 200 in models,models
+        assert 200 in models,models;assert host.evaluate('()=>window.__sfxStarts')>0,'host audio not scheduled'
         offline=players[-1];saved=offline.evaluate('()=>sessionStorage.getItem("rubox-fresh-player")');offline.goto('about:blank');host.on('dialog',lambda d:d.accept());host.locator('#close').click()
         for page in players[:-1]:page.get_by_role('heading',name='Войти в комнату').wait_for()
         offline.goto(join);offline.get_by_role('heading',name='Войти в комнату').wait_for();assert offline.evaluate('()=>sessionStorage.getItem("rubox-fresh-player")') is None;assert saved
