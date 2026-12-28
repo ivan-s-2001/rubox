@@ -40,33 +40,45 @@ def run():
           for i in range(4):
             c=browser.new_context(viewport={"width":320 if i==0 else 390,"height":568 if i==0 else 844},is_mobile=True,has_touch=True)
             page=c.new_page();page.on("pageerror",lambda e: errors.append(str(e)))
-            page.goto(base+"/classic-play.html?room="+code);page.locator('input[name=name]').fill(f"Игрок {i+1}");page.locator('form[data-form=join] button').click()
+            page.goto(base+"/classic-play.html?room="+code);page.locator(".avatar-picker").wait_for();page.locator('input[name=name]').fill(f"Игрок {i+1}");page.locator(f'.avatar-choice:has(input[name=avatarId][value="{kind}-{i+1:02d}"])').click();page.locator('form[data-form=join] button[type=submit]').click()
             page.locator(".player-name").wait_for();contexts.append(c);pages.append(page)
           roster=TV()["players"];ids=[p["id"] for p in roster];assert len(ids)==4 and roster[0]["host"]
+          assert len({p["avatarId"] for p in roster})==4
+          pages[0].locator(f'button[data-avatar="{kind}-10"]').click()
+          pages[0].locator(f'button[data-avatar="{kind}-10"][aria-pressed=true]').wait_for()
+          assert TV()["players"][0]["avatarId"]==kind+"-10"
+          pages[1].locator(f'button[data-avatar="{kind}-10"]:disabled').wait_for()
+          pages[0].reload();pages[0].locator(f'button[data-avatar="{kind}-10"][aria-pressed=true]').wait_for()
+          def capture(name,page):
+            if os.environ.get("CLASSIC_PHONE_SCREENSHOTS"):
+              out=Path(os.environ["CLASSIC_PHONE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(out/f"{kind}-{name}.png"),full_page=True)
+          capture("avatars",pages[0])
           pages[0].locator('button[data-kind=start]').click();assert expect_action("start")[0]["playerId"]==ids[0]
           publish(phase="intro",epoch=1,turn=ids[0]);pages[0].locator('button[data-kind=intro-next]').click();expect_action("intro-next")
           if kind=="board":
             publish(phase="board",epoch=2,board=[{"name":"Категория","questions":[{"points":100,"used":False}]}])
-            pages[0].locator('button[data-kind=board-select]').click();expect_action("board-select")
+            pages[0].locator('button[data-kind=board-select]').wait_for();capture("grid",pages[0]);pages[0].locator('button[data-kind=board-select]').click();expect_action("board-select")
             publish(phase="prompt",epoch=3,question="Вопрос?",board=[])
-            pages[1].locator('button[data-kind=board-buzz]').click();assert expect_action("board-buzz")[0]["playerId"]==ids[1]
+            pages[1].locator('button[data-kind=board-buzz]').wait_for();capture("control",pages[1]);pages[1].locator('button[data-kind=board-buzz]').click();assert expect_action("board-buzz")[0]["playerId"]==ids[1]
             publish(epoch=4,buzzPlayer=ids[1]);pages[1].locator('form[data-form=board-answer] input').fill("Ответ игрока");pages[1].locator('form[data-form=board-answer] button').click();expect_action("board-answer")
             publish(epoch=5,phase="revealed",canJudge=True,boardAnswer="Ответ игрока",result="Верный ответ")
             pages[0].locator('button[data-kind=board-judge][data-correct=true]').click();expect_action("board-judge")
           elif kind=="word":
             publish(phase="prompt",epoch=2,question="Вопрос?",wordMask="___",guessed=[])
-            pages[0].locator('button[data-kind=letter][data-value=А]').click();expect_action("letter")
+            pages[0].locator('button[data-kind=letter][data-value=А]').wait_for();capture("control",pages[0]);pages[0].locator('button[data-kind=letter][data-value=А]').click();expect_action("letter")
             publish(epoch=3,guessed=["А"],wordMask="А__",turn=ids[0]);pages[0].locator(".word-mask .inked").wait_for();pages[0].locator('form[data-form=solve] input').fill("АКТ");pages[0].locator('form[data-form=solve] button').click();expect_action("solve")
           elif kind=="popular":
             publish(phase="prompt",epoch=2,question="Назовите животное",popularRows=[{"revealed":False,"text":"Скрытый ответ","points":100},{"revealed":True,"text":"Кот","points":30}])
-            pages[0].locator('form[data-form=popular] input').fill("Собака");assert "Скрытый ответ" not in pages[0].locator("body").inner_text();pages[0].locator('form[data-form=popular] button').click();expect_action("popular")
+            pages[0].locator('form[data-form=popular] input').wait_for();capture("control",pages[0]);pages[0].locator('form[data-form=popular] input').fill("Собака");assert "Скрытый ответ" not in pages[0].locator("body").inner_text();pages[0].locator('form[data-form=popular] button').click();expect_action("popular")
           elif kind=="closest":
             publish(phase="prompt",epoch=2,question="Сколько?",unit="км",numericSubmitted=[])
+            pages[0].locator('form[data-form=numeric] input').wait_for();capture("control",pages[0]);
             for i,page in enumerate(pages):
               page.locator('form[data-form=numeric] input').fill(str(10+i));page.locator('form[data-form=numeric] button').click()
             acts=expect_action("numeric",4);assert [a["value"] for a in acts]==["10","11","12","13"]
           else:
             publish(phase="prompt",epoch=2,question="Выберите:",options=["Первый","Второй","Третий","Четвёртый"],quizSubmitted=[])
+            pages[0].locator('button[data-kind=quiz-choice]').first.wait_for();capture("control",pages[0]);
             for i,page in enumerate(pages):page.locator(f'button[data-kind=quiz-choice][data-value="{i}"]').click()
             assert len(expect_action("quiz-choice",4))==4
           if os.environ.get("CLASSIC_PHONE_SCREENSHOTS"):
