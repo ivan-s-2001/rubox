@@ -1,0 +1,30 @@
+{
+  "russo-one": {
+    "missing": "₽−",
+    "bytes": 16180
+  },
+  "rubik-bubbles": {
+    "missing": "",
+    "bytes": 85852
+  },
+  "balsamiq-sans": {
+    "missing": "№₽",
+    "bytes": 89476
+  },
+  "podkova": {
+    "missing": "",
+    "bytes": 62772
+  },
+  "unbounded": {
+    "missing": "",
+    "bytes": 200676
+  },
+  "tektur": {
+    "missing": "",
+    "bytes": 35516
+  },
+  "golos-text": {
+    "missing": "",
+    "bytes": 79128
+  }
+}
