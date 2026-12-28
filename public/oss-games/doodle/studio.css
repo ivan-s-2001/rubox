@@ -62,3 +62,77 @@
 .play-left .sheet--big{box-shadow:8px 8px 0 #1e2732}.book-rings{background:#777d86;border-color:#505862;box-shadow:0 3px 0 #a9a9aa}.book-rings::after{background:#c9cbd1;border-color:#777d86}
 .play>.board{border-top-color:#edcd85}.play>.board .score{border-right-color:#b9b7af}.play>.board .score.is-artist{background:#e8d8c6}.play>.board .score.is-got{background:#e7e5df}.play .overlay-word{background:#edcd85;color:#283342}
 :root{--font:Golos,"Segoe UI",Arial,sans-serif}.tv-stage{font-family:var(--font);line-height:1.24}.home-title{font-family:Podkova,Golos,serif;font-weight:800;letter-spacing:-.04em}.clock-num,.score-pts,.podium-pts,.join-code{font-variant-numeric:tabular-nums}.home-lead,.mode-sub{line-height:1.23}
+/* RuBox 2026: workbench with paper sheet and coral marker. Visual adaptation only.
+   Original drawing viewport, score geometry, guess feed, transport and rules are unchanged. */
+@font-face{font-family:"Rubik Bubbles";font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/oss-2026/rubik-bubbles-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:"Rubik Bubbles";font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/oss-2026/rubik-bubbles-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{
+  --bg:#f4dfb7;--surface:#fff2d6;--surface-2:#fff8e9;--line:#bba37d;
+  --text:#20334f;--text-dim:#43526a;--text-faint:#667285;--ink:#20334f;--ink-dim:#43526a;
+  --accent:#b44136;--accent-ink:#fff8e9;--good:#28664b;--bad:#9d3e35;
+  --paper:#fffbef;--paper-2:#fff5da;--paper-line:#c1d3e1;--margin:#dc8b80;
+}
+.tv-stage:not(.is-ny){background:#f4dfb7;}
+.tv-stage:not(.is-ny) .tv-title::before{background:#b44136;transform:rotate(-8deg);}
+.tv-stage:not(.is-ny) .tv-header{border-color:#bba37d;}
+.tv-stage:not(.is-ny) .home-title:not(.is-en){
+  font-family:"Rubik Bubbles",Golos,sans-serif;font-weight:400;font-synthesis:none;
+  font-size:107px;letter-spacing:-.02em;color:#20334f;
+}
+.tv-stage:not(.is-ny) .home-title:after{background:#b44136;transform:rotate(-2deg);height:8px;}
+.tv-stage:not(.is-ny) .home-page{
+  background-color:#fffbef;box-shadow:6px 8px 0 #c6ae86;
+}
+.tv-stage:not(.is-ny) .home-page::after{background:#e5a84e;opacity:.82;transform:rotate(5deg);}
+.tv-stage:not(.is-ny) .mode-tile{border-bottom-color:#bba37d;}
+.tv-stage:not(.is-ny) .mode-tile.is-focus{background:#fffaf0;border-color:#b44136;box-shadow:inset 7px 0 #b44136;}
+.tv-stage:not(.is-ny) .mode-mark{background:#fffbef;box-shadow:3px 4px 0 #c6ae86;}
+.tv-stage:not(.is-ny) .tv-btn{border-color:#9c8764;}
+.tv-stage:not(.is-ny) .tv-btn.is-focus{background:#b44136;border-color:#b44136;color:#fff8e9;}
+.tv-stage:not(.is-ny):has(.tv-screen:not([hidden]) .play){
+  background:#efd6a6;--text:#20334f;--text-dim:#43526a;--text-faint:#667285;--line:#b2986d;
+  --accent:#b44136;--accent-ink:#fff8e9;--surface:#f9e6c1;--surface-2:#fff5da;
+  --good:#28664b;--bad:#9d3e35;
+}
+.tv-stage:not(.is-ny):has(.tv-screen:not([hidden]) .play) .tv-title{color:#20334f;}
+.tv-stage:not(.is-ny):has(.tv-screen:not([hidden]) .play) .tv-title-sub,
+.tv-stage:not(.is-ny):has(.tv-screen:not([hidden]) .play) .tv-chip{border-color:#b2986d;color:#43526a;}
+.tv-stage:not(.is-ny):has(.tv-screen:not([hidden]) .play) .tv-header{border-color:#b2986d;}
+.tv-stage:not(.is-ny) .play-left .sheet--big{border-color:#d6c6a9;box-shadow:7px 8px 0 #c0a778;background:#fffbef;}
+/* Two small masking-tape ends stay on the physical paper corner; no draw canvas resize. */
+.tv-stage:not(.is-ny) .play-left .book::before,
+.tv-stage:not(.is-ny) .play-left .book::after{
+  content:"";position:absolute;z-index:2;pointer-events:none;top:3px;width:118px;height:24px;
+  background:#d89c4c;opacity:.9;clip-path:polygon(0 5%,96% 0,100% 93%,4% 100%);
+}
+.tv-stage:not(.is-ny) .play-left .book::before{left:-11px;transform:rotate(-12deg);}
+.tv-stage:not(.is-ny) .play-left .book::after{right:7px;transform:rotate(12deg);}
+.tv-stage:not(.is-ny) .book-rings{background:#20334f;border-color:#1b2b41;box-shadow:0 3px #c0a778;}
+.tv-stage:not(.is-ny) .book-rings::after{background:#8194aa;border-color:#20334f;}
+.tv-stage:not(.is-ny) .play-side .artist-name{color:#20334f;}
+.tv-stage:not(.is-ny) .play-side .artist-label,
+.tv-stage:not(.is-ny) .play-side .mask-n,
+.tv-stage:not(.is-ny) .play-side .feed-line,
+.tv-stage:not(.is-ny) .play-side .feed-empty{color:#43526a;}
+.tv-stage:not(.is-ny) .play-side .clock-num{color:#b44136;}
+.tv-stage:not(.is-ny) .play-side .clock-bar{background:#cbb183;}
+.tv-stage:not(.is-ny) .play-side .mask-cell{color:#20334f;border-bottom-color:#8f7955;}
+.tv-stage:not(.is-ny) .play-side .mask-cell.is-open{color:#b44136;border-bottom-color:#b44136;}
+.tv-stage:not(.is-ny) .play-side .feed{border-color:#b2986d;}
+.tv-stage:not(.is-ny) .play-side .feed-line--right{color:#28664b;}
+.tv-stage:not(.is-ny) .play-side .feed-line--close{color:#b44136;}
+.tv-stage:not(.is-ny) .play-side .feed-line b,
+.tv-stage:not(.is-ny) .play-side .feed-text{color:#20334f!important;}
+.tv-stage:not(.is-ny) .play-side .tv-btn--small{border-color:#9c8764;}
+.tv-stage:not(.is-ny) .play-side .tv-btn.is-focus{color:#fff8e9;background:#b44136;border-color:#b44136;}
+.tv-stage:not(.is-ny) .play>.board{background:#fffbef;border-top-color:#b44136;}
+.tv-stage:not(.is-ny) .play>.board .score{border-right-color:#d6c6a9;}
+.tv-stage:not(.is-ny) .play>.board .score.is-artist{background:#f2d2bc;}
+.tv-stage:not(.is-ny) .play .overlay-word{background:#b44136;color:#fff8e9;box-shadow:4px 5px #c0a778;}
+.tv-stage:not(.is-ny) .result .sheet--gal{box-shadow:4px 5px #c0a778;}
+.tv-stage:not(.is-ny) .result .podium-row.is-win{background:#b44136;color:#fff8e9;}
+/* The actual disconnected-home capture exposed low-contrast festive copy and tape touching the header. */
+.tv-stage:not(.is-ny) .home-page::after{top:-4px;}
+.tv-stage:not(.is-ny) .home-right .mode-tile--ny .mode-title{color:#8f342b;}
+.tv-stage:not(.is-ny) .home-right .mode-tile--ny .mode-sub{color:#43526a;}
+.tv-stage:not(.is-ny) .home-right .mode-tile--ny.is-focus .mode-title{color:#8f342b;}
