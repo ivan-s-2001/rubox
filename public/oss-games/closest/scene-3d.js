@@ -65,7 +65,7 @@ function build(){
  rankWorld=new THREE.Group();rankWorld.visible=false;stage.scene.add(rankWorld);box(rankWorld,80,.24,80,M.deck,0,-.24,0);
  lobbyWorld=new THREE.Group();lobbyWorld.visible=false;stage.scene.add(lobbyWorld);box(lobbyWorld,80,.24,80,M.deck,0,-.24,0);
  bevelBox(lobbyWorld,9.5,.30,4.2,M.paint,2.4,.15,0);bevelBox(lobbyWorld,9.5,.55,2.0,M.rubber,2.4,.50,-1.2);bevelBox(lobbyWorld,9.5,.12,2.0,M.steel,2.4,.80,-1.2);
- box(world,2.2,.25,1.65,M.paint,0,.12,-3.15);bevelBox(world,2.25,.12,1.7,M.brass,0,.3,-3.15);
+ box(world,2.2,.25,1.65,M.paint,5.25,.12,-3.15);bevelBox(world,2.25,.12,1.7,M.brass,5.25,.3,-3.15);
  buildStudioBackdrop(world);buildStudioBackdrop(lobbyWorld);buildStudioBackdrop(rankWorld);
  avatarParking=new THREE.Group();avatarParking.visible=false;stage.scene.add(avatarParking);
  initPanels();
@@ -75,7 +75,7 @@ function build(){
 function buildStudioBackdrop(p){
  box(p,24,4.8,.34,M.dark,0,2.25,-5.8);
  box(p,24,.12,.44,M.edge,0,.22,-5.54);
- box(p,24,.08,.42,M.brass,0,3.55,-5.56);
+ box(p,24,.08,.42,M.edge,0,.7,-5.56);
  for(const x of [-7.8,7.8]){
   bevelBox(p,1.2,.18,1.2,M.rubber,x,.12,-3.9);
   cy(p,.16,2.6,M.paint,x,1.42,-3.9);cy(p,.25,.13,M.brass,x,2.77,-3.9);
@@ -151,7 +151,7 @@ function animateActors(){
 }
 function loadActorKit(){
  import('/oss-3d/avatars.js').then(mod=>{if(disposed)return;avatarFactory=mod.createAvatar;
-  hostAvatar=avatarFactory({id:'closest-host',seat:2,color:'#ffcd86',scale:.84});world.add(hostAvatar.group);hostAvatar.group.position.set(0,.35,-3.15);
+  hostAvatar=avatarFactory({id:'closest-host',seat:2,color:'#ffcd86',scale:.84});world.add(hostAvatar.group);hostAvatar.group.position.set(5.25,.35,-3.15);
   hostAvatar.ready.then(()=>{if(!disposed){stage.invalidate();animateActors();}});
   last='';schedule();
  }).catch(()=>{ /* The game remains a complete ruler scene if the optional model kit is unavailable. */ });
@@ -162,7 +162,7 @@ function showHost(phase){
  hostAvatar.group.visible=!ranking;
  if(ranking)return;
  if(lobby){lobbyWorld.add(hostAvatar.group);hostAvatar.group.position.set(-1.6,.15,-2.5);}
- else {world.add(hostAvatar.group);hostAvatar.group.position.set(0,.35,-3.15);}
+ else {world.add(hostAvatar.group);hostAvatar.group.position.set(5.25,.35,-3.15);}
  hostAvatar.group.rotation.y=0;
  hostAvatar.setPose(phase==='reveal'?'celebrate':phase==='answer'?'think':phase==='read'||phase==='intro'?'active':'idle');
  animateActors();
