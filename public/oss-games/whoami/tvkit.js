@@ -46,7 +46,7 @@
   function storedLang() {
     try { return validLang(window.localStorage.getItem(LANG_KEY)); } catch (e) { return null; }
   }
-  TV.lang = urlLang() || storedLang() || 'en';
+  TV.lang = urlLang() || storedLang() || 'ru';
   try { document.documentElement.lang = TV.lang; } catch (e) { /* ignore */ }
 
   TV.L = function (ru, en) {

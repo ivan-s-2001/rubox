@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  TV.init({ id: 'whoami', title: TV.L('Кто я?', 'Who am I?') });
+  TV.init({ id: 'whoami', title: TV.L('Кто я?', 'Who am I?'), pointer: true });
 
   var K = TV.KEY;
   var DEFS = {};
@@ -40,6 +40,8 @@
   var EN = TV.lang === 'en';
   var SETS = (EN && WHOAMI_CARDS.en ? WHOAMI_CARDS.en.sets : WHOAMI_CARDS.sets).slice();
   var packSource = 'bundled';
+  var localSets = !EN && window.RuBoxWhoamiContent && RuBoxWhoamiContent.saved();
+  if (localSets && localSets.length) { SETS = localSets; packSource = 'local'; }
   function mergePack(data, source) {
     packSource = source;
     if (source === 'bundled' || !data || !(data.sets instanceof Array)) { return; }
@@ -101,7 +103,11 @@
   function chosenSets() {
     var list = lobbyFestive() ? prefs.setsNY : prefs.cfg.sets, out = [], vis = visibleSets();
     for (var i = 0; i < list.length; i++) { if (Who.findSet(vis, list[i])) { out.push(list[i]); } }
-    if (!out.length) { out = lobbyFestive() ? ['newyear'] : ['cartoons', 'movies', 'animals']; }
+    if (!out.length) {
+      var defaults = lobbyFestive() ? ['newyear'] : ['cartoons', 'movies', 'animals'];
+      out = defaults.filter(function(id) { return !!Who.findSet(vis,id); });
+      if (!out.length && vis.length) { out = [vis[0].id]; }
+    }
     return out;
   }
   function setChosen(list) { if (lobbyFestive()) { prefs.setsNY = list; } else { prefs.cfg.sets = list; } savePrefs(); }
@@ -832,6 +838,8 @@
       var self = this;
       self.root = root;
       var right = el('div', 'tv-row');
+      right.appendChild(TV.button(TV.L('Сборник', 'Collection'), function () { location.href = '../index.html'; }, 'tv-btn--small', { id: 'collection' }));
+      right.appendChild(TV.button(TV.L('Редактор', 'Editor'), function () { location.href = 'editor.html' + location.search; }, 'tv-btn--small', { id: 'editor' }));
       right.appendChild(TV.langButton('tv-btn--small home-lang'));   /* Language: English / Язык: Русский — saved, reloads */
       right.appendChild(hubChip());
       var ui = TV.layout(root, { right: right, hints: [['◀ ▶ ▲ ▼', TV.L('выбор', 'select')], ['OK', TV.L('открыть', 'open')], [TV.L('Назад', 'Back'), TV.L('выход', 'exit')]] });
@@ -1028,7 +1036,7 @@
       TV.clear(this.info);
       var total = 0, vis = visibleSets();
       for (var i = 0; i < vis.length; i++) { total += vis[i].cards.length; }
-      el('div', '', TV.L('Карточек: ', 'Cards: ') + total + TV.L(' в ', ' in ') + vis.length + TV.L(' наборах', ' sets') + (packSource !== 'bundled' ? TV.L(' (часть — с хаба)', ' (some from the hub)') : '') + '.', this.info);
+      el('div', '', TV.L('Карточек: ', 'Cards: ') + total + TV.L(' в ', ' in ') + vis.length + TV.L(' наборах', ' sets') + (packSource === 'local' ? TV.L(' (свой набор)', ' (custom deck)') : '') + '.', this.info);
       el('div', '', TV.L('Новогодний режим «авто»: с 1 декабря по 15 января.', 'Festive mode “auto”: from 1 December to 15 January.'), this.info);
       el('div', 'nowrap', TV.L('Хаб: ', 'Hub: ') + (window.Party ? Party.url().replace(/^https?:\/\//, '') : '—') + (hub.code ? TV.L(' · комната ', ' · room ') + hub.code : ''), this.info);
     },
@@ -1734,5 +1742,5 @@
 
   TV.go('home');
   hubCheck();
-  if (window.Party && Party.pack) { Party.pack('whoami_cards', WHOAMI_CARDS, mergePack, { version: 1 }); }
+  /* RuBox uses authored local content only; optional external Wikidata pack disabled. */
 })();
