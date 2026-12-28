@@ -15,70 +15,70 @@
     "board": [
       {
         "id": "board-01",
-        "label": "Лис-сыщик",
+        "label": "Эрудит",
         "src": "/classic/art-stage/avatars/board/01.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-02",
-        "label": "Кролик",
+        "label": "Дива",
         "src": "/classic/art-stage/avatars/board/02.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-03",
-        "label": "Медведь",
+        "label": "Философ",
         "src": "/classic/art-stage/avatars/board/03.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-04",
-        "label": "Кошка-фокусница",
+        "label": "Леди",
         "src": "/classic/art-stage/avatars/board/04.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-05",
-        "label": "Пёс-репортёр",
+        "label": "Джентльмен",
         "src": "/classic/art-stage/avatars/board/05.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-06",
-        "label": "Пингвин",
+        "label": "Искательница",
         "src": "/classic/art-stage/avatars/board/06.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-07",
-        "label": "Енот-механик",
+        "label": "Профессор",
         "src": "/classic/art-stage/avatars/board/07.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-08",
-        "label": "Ёж",
+        "label": "Оптимист",
         "src": "/classic/art-stage/avatars/board/08.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-09",
-        "label": "Лань",
+        "label": "Артист",
         "src": "/classic/art-stage/avatars/board/09.webp",
         "w": 384,
         "h": 384
       },
       {
         "id": "board-10",
-        "label": "Лягушонок",
+        "label": "Мечтательница",
         "src": "/classic/art-stage/avatars/board/10.webp",
         "w": 384,
         "h": 384

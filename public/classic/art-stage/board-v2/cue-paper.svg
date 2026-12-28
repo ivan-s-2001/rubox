@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620">
+<title>RuBox original cue card, empty text field</title>
+<defs><pattern id="paper" width="92" height="74" patternUnits="userSpaceOnUse"><path d="M5 10h8m34 25h5m21 22h7M19 54h4m58-45h6" stroke="#916C37" opacity=".13" stroke-width="2" stroke-linecap="round"/></pattern></defs>
+<path d="M67 49L1185 41L1238 88L1247 560L1216 595L37 589L21 80Z" fill="#061522" opacity=".6"/>
+<path d="M30 46L1177 34L1234 83L1237 537L1202 574L32 568L18 60Z" fill="#B88950" stroke="#142D40" stroke-width="5"/>
+<path d="M21 25L1155 18L1217 65L1226 525L1190 555L21 548L8 42Z" fill="#FFF0CF" stroke="#142D40" stroke-width="5" stroke-linejoin="round"/>
+<path d="M21 25L1155 18L1217 65L1226 525L1190 555L21 548L8 42Z" fill="url(#paper)"/>
+<path d="M1155 18l62 47-57 2z" fill="#DDC29A" stroke="#142D40" stroke-width="4" stroke-linejoin="round"/>
+<path d="M62 88H1172M62 498H1180" stroke="#C49A59" stroke-width="2" stroke-dasharray="8 12"/>
+<path d="M31 49h32v11H31zM1163 502h30v11h-30z" fill="#E5BC72" opacity=".8"/>
+<circle cx="47" cy="51" r="5" fill="#A47231"/><circle cx="1184" cy="507" r="5" fill="#A47231"/>
+</svg>

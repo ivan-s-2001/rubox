@@ -31,8 +31,8 @@ export function introClip(host,step){const h=hosts[host];return step===0?clip(ho
 const cueKeys={board:"open",prompt:"open",question:"select",final:"finish",next:"next",reveal:"reveal"};
 export function voiceSequence(s,cue,item){
  if(s.kind==="board"&&cue.key.startsWith("board-")){
- const map={"board-open-type":cue.boardStage==="transfer"?"s-cat":cue.boardStage==="bid"?"s-auction":"select","board-transfer":"s-transfer","board-auction-winner":"s-auction-winner","board-auction-pass":"s-auction-pass","board-buzz-open":"s-buzz","board-answer-open":"s-answer","board-correct":"award","board-retry":"s-retry","board-wrong":"penalty","board-no-answer":"s-no-answer","board-final-bid":"s-final-bid","board-final-read":"select","board-final-answer":"s-final-answer","board-final-result":"s-final-result"};
- const key=map[cue.key];if(key){const lines=[clip("board",key,eventTexts.board[key])];if(["read","final-read"].includes(cue.boardStage))lines.push(questionClip("board",item));if(cue.boardStage==="result")lines.push(answerClip("board",item));return lines.filter(Boolean)}
+ const map={"board-open-type":cue.boardStage==="transfer"?"s-cat":cue.boardStage==="bid"?"s-auction":"select","board-transfer":"s-transfer","board-question-read":"select","board-auction-winner":"s-auction-winner","board-auction-pass":"s-auction-pass","board-buzz-open":"s-buzz","board-answer-open":"s-answer","board-correct":"award","board-retry":"s-retry","board-wrong":"penalty","board-no-answer":"s-no-answer","board-final-bid":"s-final-bid","board-final-read":"select","board-final-answer":"s-final-answer","board-final-reveal":"s-final-result"};
+ const key=map[cue.key];if(key){const lines=[clip("board",key,eventTexts.board[key])];if(["read","final-read"].includes(cue.boardStage))lines.push(questionClip("board",item));if(cue.boardStage==="result"||cue.key==="board-final-reveal")lines.push(answerClip("board",item));return lines.filter(Boolean)}
  }
 
  const host=s.kind,key=cueKeys[cue.key]||cue.key,h=hosts[host],text=h[key]||eventTexts[host]?.[key]||cue.line;

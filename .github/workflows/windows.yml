@@ -2,7 +2,7 @@ name: RuBox — тесты и Windows
 on:
   workflow_dispatch:
   push:
-    branches: [main, studio-v001, studio-v002, word-remix-quality, classic-quality, classic-stage-next]
+    branches: [main, studio-v001, studio-v002, word-remix-quality, classic-quality, classic-stage-next, board-show-next]
 permissions:
   contents: read
 jobs:
@@ -28,6 +28,8 @@ jobs:
       - run: node --test test/classic-phone-contract.cjs
       - run: node --test test/classic-phone-game-qa.cjs
       - run: python test/classic-phone-live.py
+      - run: python test/classic-board-live.py
+      - run: python test/classic-board-visual.py
       - run: python test/classic-phone-ten.py
       - run: python test/classic-phone-browser.py
       - run: python test/classic-catalog-browser.py

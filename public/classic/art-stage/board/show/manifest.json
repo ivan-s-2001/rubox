@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "license": "CC0-1.0",
+  "author": "RuBox original generated artwork",
+  "notes": "Original approved board art direction, standalone engraving-style surfaces. The sample text in preview-secondary.jpg is only an overlay; all actual raster files have NO embedded text, logos, players, prices or labels. Use runtime DOM and accessible text. State images are separate; all prop exterior alpha edges verified zero. Stage backdrop is deliberately opaque.",
+  "palette": {
+    "ink": "#063637",
+    "paper": "#FFE4B3",
+    "brass": "#E7B85B",
+    "coral": "#D95A46"
+  },
+  "assets": {
+    "stage-background.webp": {
+      "size": [
+        1672,
+        941
+      ],
+      "anchor": "fit cover; no UI; keep dark central field clear"
+    },
+    "brass-table.webp": {
+      "size": [
+        1624,
+        449
+      ],
+      "surface": [
+        140,
+        50,
+        1480,
+        205
+      ],
+      "base": [
+        812,
+        429
+      ],
+      "anchor": "Place object baseline within surface not rim; foreground desk conceals host cut at torso. Scale uniformly."
+    },
+    "bag-closed.webp": {
+      "size": [
+        768,
+        512
+      ],
+      "base": [
+        384,
+        488
+      ]
+    },
+    "bag-tense.webp": {
+      "size": [
+        768,
+        512
+      ],
+      "base": [
+        384,
+        488
+      ]
+    },
+    "bag-open.webp": {
+      "size": [
+        768,
+        512
+      ],
+      "base": [
+        384,
+        488
+      ]
+    },
+    "board-cabinet.webp": {
+      "size": [
+        1624,
+        672
+      ],
+      "content": [
+        55,
+        52,
+        1565,
+        617
+      ],
+      "nineSlice": "CSS border-image-slice:60 fill; border-width adaptive approx 14–26 CSS px. Do not stretch frame thickness in different ratios."
+    },
+    "cue-paper.webp": {
+      "size": [
+        1524,
+        654
+      ],
+      "content": [
+        80,
+        64,
+        1400,
+        565
+      ]
+    },
+    "price-ready.webp": {
+      "size": [
+        768,
+        216
+      ],
+      "content": [
+        80,
+        40,
+        688,
+        175
+      ]
+    },
+    "price-selected.webp": {
+      "size": [
+        768,
+        216
+      ],
+      "content": [
+        80,
+        40,
+        688,
+        175
+      ]
+    },
+    "price-spent.webp": {
+      "size": [
+        768,
+        216
+      ],
+      "content": [
+        80,
+        40,
+        688,
+        175
+      ]
+    },
+    "category-plate.webp": {
+      "size": [
+        768,
+        216
+      ],
+      "content": [
+        80,
+        40,
+        688,
+        175
+      ]
+    },
+    "auction-gavel.webp": {
+      "size": [
+        739,
+        523
+      ],
+      "pivotApprox": [
+        675,
+        465
+      ],
+      "headContactApprox": [
+        130,
+        480
+      ]
+    },
+    "auction-block.webp": {
+      "size": [
+        654,
+        280
+      ],
+      "contact": [
+        327,
+        80
+      ],
+      "base": [
+        327,
+        260
+      ]
+    },
+    "sealed-envelope.webp": {
+      "size": [
+        644,
+        362
+      ],
+      "seal": [
+        322,
+        166
+      ],
+      "base": [
+        322,
+        340
+      ]
+    }
+  },
+  "motion": "Bag closed→tense→open, one-shot, common baseline, never loop. Gavel physically strikes block via separate elements, contact anchors approximate to confirm in browser. Real logical state triggers, not arbitrary animation. Envelopes stay sealed until authorized public reveal; do not bake actual bids. Use cabinet only in selection grid. Separate cue paper in question and reveal. None of these assets requires embedding a flat screen screenshot."
+}

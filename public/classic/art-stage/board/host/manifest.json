@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "character": "Аркадий",
+  "style": "Original approved human retro print, deep ink, teal, brass, warm cream",
+  "canvas": [
+    512,
+    512
+  ],
+  "unit": "pixels at native resolution",
+  "source": "source/arkady-human.png",
+  "frames": [
+    {
+      "id": "talk-0",
+      "full": "talk-0.webp",
+      "rear": "talk-0-back.webp",
+      "foreground": "talk-0-front.webp",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "anchor": {
+        "torsoDeskY": 469,
+        "elbow": [
+          78,
+          460
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "grip": [
+          439,
+          433
+        ],
+        "closedGrip": true
+      }
+    },
+    {
+      "id": "talk-1",
+      "full": "talk-1.webp",
+      "rear": "talk-1-back.webp",
+      "foreground": "talk-1-front.webp",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "anchor": {
+        "torsoDeskY": 469,
+        "elbow": [
+          78,
+          460
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "grip": [
+          439,
+          433
+        ],
+        "closedGrip": true
+      }
+    },
+    {
+      "id": "talk-2",
+      "full": "talk-2.webp",
+      "rear": "talk-2-back.webp",
+      "foreground": "talk-2-front.webp",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "anchor": {
+        "torsoDeskY": 469,
+        "elbow": [
+          78,
+          460
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "grip": [
+          439,
+          433
+        ],
+        "closedGrip": true
+      }
+    },
+    {
+      "id": "lever-0",
+      "full": "lever-0.webp",
+      "rear": "lever-0-back.webp",
+      "foreground": "lever-0-front.webp",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "anchor": {
+        "torsoDeskY": 469,
+        "elbow": [
+          78,
+          460
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "grip": [
+          434,
+          434
+        ],
+        "closedGrip": false
+      }
+    },
+    {
+      "id": "lever-1",
+      "full": "lever-1.webp",
+      "rear": "lever-1-back.webp",
+      "foreground": "lever-1-front.webp",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "anchor": {
+        "torsoDeskY": 469,
+        "elbow": [
+          78,
+          460
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "grip": [
+          439,
+          433
+        ],
+        "closedGrip": true
+      }
+    },
+    {
+      "id": "lever-2",
+      "full": "lever-2.webp",
+      "rear": "lever-2-back.webp",
+      "foreground": "lever-2-front.webp",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "anchor": {
+        "torsoDeskY": 469,
+        "elbow": [
+          78,
+          460
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "grip": [
+          462,
+          455
+        ],
+        "closedGrip": true
+      }
+    }
+  ],
+  "clips": {
+    "talk": {
+      "states": [
+        "talk-0",
+        "talk-1",
+        "talk-2",
+        "talk-1",
+        "talk-0"
+      ],
+      "trigger": "live voice only; choose cel by cue/amplitude, then return neutral; no global continuous animation"
+    },
+    "lever": {
+      "states": [
+        "lever-0",
+        "lever-1",
+        "lever-2",
+        "lever-1"
+      ],
+      "trigger": "one-shot on actual lever cue; last state uses its own exact pivot-tip mapping; hold if pressed until logical event then return talk-0"
+    }
+  },
+  "layerOrder": [
+    "stage/background",
+    "host rear",
+    "desk/counter",
+    "separate lever pivot & shaft at grip coordinates",
+    "host foreground cuff/hand"
+  ],
+  "constraints": [
+    "Same destination box and frame index for rear + foreground; preload and update both atomically.",
+    "Anchor all cels to the same fixed desk plane, no translate/scale jiggle.",
+    "Use either full fallback sprite OR split layers, never both.",
+    "Lever-0 palm is hover; lever-1 grip; lever-2 pressed. Shaft can be partly occluded by hand. Keep base fixed.",
+    "Host intro or special reaction shot only; question, table, rank are object-first/offscreen voice."
+  ],
+  "qa": {
+    "sourceRgba": true,
+    "frameBoundsSource": "top face y9 in all six; torso desk plane y469 in all six, last hand y487",
+    "complementaryAlpha": true,
+    "visibleReconstructionPixelExact": true,
+    "diagnosticContactProof": "Library human-contact-preview.png"
+  }
+}

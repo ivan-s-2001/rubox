@@ -1,0 +1,18 @@
+{
+  "artist": "Original RuBox procedural composition and foley",
+  "license": "CC0-1.0",
+  "provenance": "Original notes and synthesized waveforms, no samples / recordings / copied themes. Rendered with numerical synthesis and ffmpeg. Auditory listening unverified; objective peaks decoded checked -4.8 dB or quieter, no clipping.",
+  "cues": {
+    "opening": "opening-sting.ogg",
+    "cat": "cat-sting.ogg",
+    "auction": "auction-sting.ogg",
+    "board-final-bid": "final-sting.ogg",
+    "board-answer-open": "buzzer-hit.ogg",
+    "board-auction-winner": "gavel-hit.ogg",
+    "board-open-type:normal": "plate-flip.ogg",
+    "board-correct": "correct-mark.ogg",
+    "board-retry": "miss-mark.ogg",
+    "board-wrong": "miss-mark.ogg"
+  },
+  "instructions": "Only once per new authoritative scene cue. Never on polling/reconnect/typing. Voice has priority, duck separate cue to 0.10–0.16 or stop if narration starts; respect mute. No dependency besides NumPy and FFmpeg; set destination path when regenerating."
+}

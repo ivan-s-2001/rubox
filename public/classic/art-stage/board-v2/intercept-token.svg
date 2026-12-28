@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260"><title>RuBox original relay/interception token</title>
+<path d="M31 143L101 61L101 102H233V67L389 141L233 222V176H101V214Z" fill="#071C2A" opacity=".6" transform="translate(0 8)"/>
+<path d="M29 135L101 50V93H232V56L389 134L232 214V167H101V210Z" fill="#986235" stroke="#10263B" stroke-width="7" stroke-linejoin="round"/>
+<path d="M19 123L101 40V82H233V44L389 122L233 204V156H101V198Z" fill="#E9BD66" stroke="#10263B" stroke-width="7" stroke-linejoin="round"/>
+<path d="M43 123L85 80V103H255V81L341 122L255 164V135H85V158Z" fill="#19384D"/>
+<path d="M111 90H231M111 148H231" stroke="#FFF0CF" stroke-width="4" stroke-linecap="round"/>
+<circle cx="164" cy="120" r="34" fill="#E96B58" stroke="#10263B" stroke-width="5"/><circle cx="164" cy="120" r="22" fill="#FFE4A0" stroke="#10263B" stroke-width="3"/><path d="M150 120h28m-11-8 11 8-11 8" fill="none" stroke="#10263B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

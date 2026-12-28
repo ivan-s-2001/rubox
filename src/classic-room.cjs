@@ -47,13 +47,13 @@ function createClassicRoomHandler({networkAddresses,port}){
   const result= revealed ? text(raw.result,280):"";
   let boardState=null;
   if(r.kind==="board"&&object(raw.boardState)){
-   const b=raw.boardState,stages=["select","transfer","bid","read","buzz","answer","result","final-bid","final-read","final-answer"];
+   const b=raw.boardState,stages=["select","transfer","bid","read","buzz","answer","result","final-bid","final-read","final-answer","final-review","cat-open","auction-resolve","retry"];
    if(!stages.includes(b.stage)||!integer(b.deadline,0,Number.MAX_SAFE_INTEGER))throw error("Некорректная фаза табло.");
-   boardState={stage:b.stage,deadline:b.deadline,roundType:["normal","cat","auction","final"].includes(b.roundType)?b.roundType:"normal",chooser:known(b.chooser)?b.chooser:null,actor:known(b.actor)?b.actor:null,eligible:ids(b.eligible),attempted:ids(b.attempted),face:number(b.face,0,10000),stake:number(b.stake,0,10000),bidDone:ids(b.bidDone),answerDone:ids(b.answerDone),category:text(b.category,32),last:b.last&&known(b.last.id)?{id:b.last.id,correct:b.last.correct===true,points:number(b.last.points,-10000,10000),timeout:b.last.timeout===true}:null,buzzClose:number(b.buzzClose,0,Number.MAX_SAFE_INTEGER),outcomes:b.stage==="result"&&phase==="revealed"&&b.roundType==="final"?array(b.outcomes,MAX_PLAYERS).filter(o=>known(o?.id)).map(o=>({id:o.id,answer:text(o.answer,280),stake:number(o.stake,0,10000),correct:o.correct===true,points:number(o.points,-10000,10000)})):[]};
+   boardState={stage:b.stage,deadline:b.deadline,roundType:["normal","cat","auction","final"].includes(b.roundType)?b.roundType:"normal",chooser:known(b.chooser)?b.chooser:null,actor:known(b.actor)?b.actor:null,eligible:ids(b.eligible),attempted:ids(b.attempted),face:number(b.face,0,10000),stake:number(b.stake,0,10000),bidDone:ids(b.bidDone),answerDone:ids(b.answerDone),category:text(b.category,32),last:b.last&&known(b.last.id)?{id:b.last.id,correct:b.last.correct===true,points:number(b.last.points,-10000,10000),timeout:b.last.timeout===true}:null,buzzClose:number(b.buzzClose,0,Number.MAX_SAFE_INTEGER),outcomes:["final-review","result"].includes(b.stage)&&phase==="revealed"&&b.roundType==="final"?array(b.outcomes,MAX_PLAYERS).filter(o=>known(o?.id)).map(o=>({id:o.id,answer:text(o.answer,280),stake:number(o.stake,0,10000),correct:o.correct===true,points:number(o.points,-10000,10000)})):[]};
   }
   return {
    kind:r.kind,phase,epoch:raw.epoch,boardState,turn:known(raw.turn)?raw.turn:null,
-   question:live&&(!boardState||["read","buzz","answer","result","final-read","final-answer"].includes(boardState.stage))?text(raw.question,240):"",
+   question:live&&(!boardState||["read","buzz","answer","result","final-read","final-answer","final-review"].includes(boardState.stage))?text(raw.question,240):"",
    board:r.kind==="board"&&phase==="board"?array(raw.board,6).map(c=>({name:text(c?.name,32),questions:array(c?.questions,6).map(q=>({points:number(q?.points,1,10000),used:q?.used===true}))})):[],
    wordMask,guessed,options:r.kind==="quiz"&&live?array(raw.options,4).map(x=>text(x,80)):[],
    numericSubmitted:r.kind==="closest"&&live?ids(raw.numericSubmitted):[],

@@ -101,98 +101,138 @@
     "classic-board-rules-0": {
       "host": "board",
       "cue": "rules-0",
-      "text": "Игрок, чей ход, выбирает тему и стоимость на телефоне. Кто первым нажмёт кнопку ответа, отвечает.",
-      "spoken": "Игрок, чей ход, выбирает тему и стоимость на телефоне. Кто первым нажмёт кнопку ответа, отвечает.",
+      "text": "Выбирайте тему и стоимость. Когда я разрешу, нажимайте кнопку ответа. Успевший игрок вводит ответ.",
+      "spoken": "Выбирайте тему и стоимость. Когда я разрешу, нажимайте кнопку ответа. Успевший игрок вводит ответ.",
       "segments": [
         {
-          "text": "Игрок, чей ход, выбирает тему и стоимость на телефоне.",
+          "text": "Выбирайте тему и стоимость.",
           "pause_ms": 220
         },
         {
-          "text": "Кто первым нажмёт кнопку ответа, отвечает.",
+          "text": "Когда я разрешу, нажимайте кнопку ответа.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Успевший игрок вводит ответ.",
           "pause_ms": 0
         }
       ],
       "render_segments": [
         {
-          "text": "Игрок, чей ход, выбирает тему и стоимость на телефоне.",
+          "text": "Выбирайте тему и стоимость.",
           "pause_ms": 220,
           "head_trim_ms": 0,
-          "tail_trim_ms": 0,
-          "seconds": 3.36
+          "tail_trim_ms": 10,
+          "seconds": 1.75
         },
         {
-          "text": "Кто первым нажмёт кнопку ответа, отвечает.",
+          "text": "Когда я разрешу, нажимайте кнопку ответа.",
+          "pause_ms": 220,
+          "head_trim_ms": 20,
+          "tail_trim_ms": 0,
+          "seconds": 2.46
+        },
+        {
+          "text": "Успевший игрок вводит ответ.",
           "pause_ms": 0,
-          "head_trim_ms": 110,
-          "tail_trim_ms": 10,
-          "seconds": 2.76
+          "head_trim_ms": 330,
+          "tail_trim_ms": 30,
+          "seconds": 2.2
         }
       ],
       "file": "classic-board-rules-0.ogg",
-      "seconds": 6.4,
-      "sha256": "c674225eff71fdc4e8eb00ff7ee721230606451c9fcb233032162c11789f9875",
-      "text_sha256": "c8438d4ca4a4f2422d537c0812bdeccd4eae3f0d9f16764495530b7e86fac9a0",
-      "spoken_sha256": "c8438d4ca4a4f2422d537c0812bdeccd4eae3f0d9f16764495530b7e86fac9a0",
-      "take": "phone-rules"
+      "seconds": 6.9,
+      "sha256": "438e4c40b0f34e9ecacbd863097f891e1f25e2f7b9a8ea8794beac27fa0bd017",
+      "text_sha256": "86ff3f04ca0df92e8943605b47c1cc7fbf2023a271a914086fca672ac0742d03",
+      "spoken_sha256": "86ff3f04ca0df92e8943605b47c1cc7fbf2023a271a914086fca672ac0742d03",
+      "take": "board-stage"
     },
     "classic-board-rules-1": {
       "host": "board",
       "cue": "rules-1",
-      "text": "Введите ответ на телефоне. После раскрытия ведущий подтверждает ответ: верно — плюс очки, неверно — минус.",
-      "spoken": "Введите ответ на телефоне. После раскрытия ведущий подтверждает ответ: Верно — плюс очки, неверно — минус.",
+      "text": "Верно — плюс очки. Ошибка — минус. Остальные получают шанс на перехват. В коте в мешке передайте вопрос сопернику, в аукционе сделайте тайную ставку.",
+      "spoken": "Верно — плюс очки. Ошибка — минус. Остальные получают шанс на перехват. В коте в мешке передайте вопрос сопернику, в аукционе сделайте тайную ставку.",
       "segments": [
         {
-          "text": "Введите ответ на телефоне.",
+          "text": "Верно — плюс очки. Ошибка — минус.",
           "pause_ms": 220
         },
         {
-          "text": "После раскрытия ведущий подтверждает ответ:",
+          "text": "Остальные получают шанс на перехват.",
           "pause_ms": 220
         },
         {
-          "text": "Верно — плюс очки, неверно — минус.",
+          "text": "В коте в мешке передайте вопрос сопернику, в аукционе сделайте тайную ставку.",
           "pause_ms": 0
         }
       ],
       "render_segments": [
         {
-          "text": "Введите ответ на телефоне.",
+          "text": "Верно — плюс очки. Ошибка — минус.",
           "pause_ms": 220,
-          "head_trim_ms": 0,
+          "head_trim_ms": 30,
           "tail_trim_ms": 0,
-          "seconds": 1.36
+          "seconds": 2.69
         },
         {
-          "text": "После раскрытия ведущий подтверждает ответ:",
+          "text": "Остальные получают шанс на перехват.",
           "pause_ms": 220,
-          "head_trim_ms": 300,
+          "head_trim_ms": 340,
           "tail_trim_ms": 0,
-          "seconds": 2.5
+          "seconds": 2.14
         },
         {
-          "text": "Верно — плюс очки, неверно — минус.",
+          "text": "В коте в мешке передайте вопрос сопернику, в аукционе сделайте тайную ставку.",
           "pause_ms": 0,
-          "head_trim_ms": 420,
-          "tail_trim_ms": 10,
-          "seconds": 2.85
+          "head_trim_ms": 150,
+          "tail_trim_ms": 20,
+          "seconds": 4.87
         }
       ],
       "file": "classic-board-rules-1.ogg",
-      "seconds": 7.2,
-      "sha256": "3e3dfc400f10bd7bd7495fd639b85a9a7bdaf1ecb8285266dabd617502da14a3",
-      "text_sha256": "a441db1d9fe15731978973c0e87562465e8144536250345a5c7ae4372e5d42a0",
-      "spoken_sha256": "b4b9555e0bd7e681482f59613c6032f814d84b6ddc448976e5d64dd73f205058",
-      "take": "phone-rules"
+      "seconds": 10.2,
+      "sha256": "fd4e4c3030a9cae6184d7838a7fbc10a5752dfb470e148ab96abb04315ce2a87",
+      "text_sha256": "c368feb4374e5be25abb5657b2f7b5bba4855aaeeaeb84e099815d9261915739",
+      "spoken_sha256": "c368feb4374e5be25abb5657b2f7b5bba4855aaeeaeb84e099815d9261915739",
+      "take": "board-stage"
     },
     "classic-board-rules-2": {
       "host": "board",
       "cue": "rules-2",
-      "text": "Сыгранная клетка закрывается. Наберите больше очков или подведите итог, когда захотите.",
-      "file": "board-rules-2.ogg",
-      "seconds": 5.9,
-      "sha256": "9ca09991074f9d6c94c47464fd014ae8e3f1fb0c4154c65c0611528443123575",
-      "text_sha256": "862d64db0368b3beb15aca614c58ecd1c77d3c0c4beeffce21afafbe30f6a13b"
+      "text": "Закрываем табло и играем финал: тайная ставка, один общий вопрос, затем итог. Побеждает лучший счёт.",
+      "spoken": "Закрываем табло и играем финал: тайная ставка, один общий вопрос, затем итог. Побеждает лучший счёт.",
+      "segments": [
+        {
+          "text": "Закрываем табло и играем финал: тайная ставка, один общий вопрос, затем итог.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Побеждает лучший счёт.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Закрываем табло и играем финал: тайная ставка, один общий вопрос, затем итог.",
+          "pause_ms": 220,
+          "head_trim_ms": 0,
+          "tail_trim_ms": 0,
+          "seconds": 6.24
+        },
+        {
+          "text": "Побеждает лучший счёт.",
+          "pause_ms": 0,
+          "head_trim_ms": 40,
+          "tail_trim_ms": 0,
+          "seconds": 1.4
+        }
+      ],
+      "file": "classic-board-rules-2.ogg",
+      "seconds": 7.9,
+      "sha256": "d69792eac78239bf2b040691d56ed6e4f86e6c058d2600bbbe7651e4c4d74fb2",
+      "text_sha256": "25563ab324c1551a38da47657b5054f6ed3430e06499d53a9f16dd3f80a47246",
+      "spoken_sha256": "25563ab324c1551a38da47657b5054f6ed3430e06499d53a9f16dd3f80a47246",
+      "take": "board-stage"
     },
     "classic-board-open": {
       "host": "board",
@@ -2404,6 +2444,384 @@
       "sha256": "f5115b46b2ff23f0cd44e7af8db811c61b9a6e9fab34c13cfff282d6da1ac9a6",
       "text_sha256": "088fa68a8588e697cc129993a2a773428190a158d24e3911350b0dca5ade977f",
       "spoken_sha256": "088fa68a8588e697cc129993a2a773428190a158d24e3911350b0dca5ade977f"
+    },
+    "classic-board-s-transfer": {
+      "host": "board",
+      "cue": "s-transfer",
+      "text": "Кот достался новому владельцу.",
+      "spoken": "Кот достался новому владельцу.",
+      "segments": [
+        {
+          "text": "Кот достался новому владельцу.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Кот достался новому владельцу.",
+          "pause_ms": 0,
+          "head_trim_ms": 0,
+          "tail_trim_ms": 0,
+          "seconds": 1.76
+        }
+      ],
+      "file": "classic-board-s-transfer.ogg",
+      "seconds": 1.76,
+      "sha256": "3fc398de46785f1a4545aab643349eca204db65ca0acca9bc795f43dde6aa767",
+      "text_sha256": "27cde391c5dfbe56479c223fe19d368e76f47af9bb67773aeb6c99bf3d3c4ef4",
+      "spoken_sha256": "27cde391c5dfbe56479c223fe19d368e76f47af9bb67773aeb6c99bf3d3c4ef4",
+      "take": "board-stage"
+    },
+    "classic-board-s-answer": {
+      "host": "board",
+      "cue": "s-answer",
+      "text": "Право ответа получено.",
+      "spoken": "Право ответа получено.",
+      "segments": [
+        {
+          "text": "Право ответа получено.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Право ответа получено.",
+          "pause_ms": 0,
+          "head_trim_ms": 150,
+          "tail_trim_ms": 20,
+          "seconds": 1.43
+        }
+      ],
+      "file": "classic-board-s-answer.ogg",
+      "seconds": 1.43,
+      "sha256": "86f4f58c74428032bd0768b5db1de72e2cbf253a19fc3f5d6d8cb2e8cc486b2a",
+      "text_sha256": "09312af4ad5b33d21eb4424999b6bfa878f52233e9af565e664ca0d85f788216",
+      "spoken_sha256": "09312af4ad5b33d21eb4424999b6bfa878f52233e9af565e664ca0d85f788216",
+      "take": "board-stage"
+    },
+    "classic-board-s-final-answer": {
+      "host": "board",
+      "cue": "s-final-answer",
+      "text": "Пора записать финальный ответ.",
+      "spoken": "Пора записать финальный ответ.",
+      "segments": [
+        {
+          "text": "Пора записать финальный ответ.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Пора записать финальный ответ.",
+          "pause_ms": 0,
+          "head_trim_ms": 40,
+          "tail_trim_ms": 40,
+          "seconds": 1.84
+        }
+      ],
+      "file": "classic-board-s-final-answer.ogg",
+      "seconds": 1.84,
+      "sha256": "bc5d93e6e49029642d822926d666bab256d23a54f69031ffe13042892541364c",
+      "text_sha256": "1ce89fc12bd91a7dd508444cfe18a6ab9150b4160a6846964c1d0a09fd343d1a",
+      "spoken_sha256": "1ce89fc12bd91a7dd508444cfe18a6ab9150b4160a6846964c1d0a09fd343d1a",
+      "take": "board-stage"
+    },
+    "classic-board-s-cat": {
+      "host": "board",
+      "cue": "s-cat",
+      "text": "Кот в мешке! Передайте вопрос сопернику.",
+      "spoken": "Кот в мешке! Передайте вопрос сопернику.",
+      "segments": [
+        {
+          "text": "Кот в мешке! Передайте вопрос сопернику.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Кот в мешке! Передайте вопрос сопернику.",
+          "pause_ms": 0,
+          "head_trim_ms": 120,
+          "tail_trim_ms": 0,
+          "seconds": 2.92
+        }
+      ],
+      "file": "classic-board-s-cat.ogg",
+      "seconds": 2.92,
+      "sha256": "e4a05628024eea25d972457f27bdca88b3bc4bb3a211c7484bb2b89488b28132",
+      "text_sha256": "61e86ac3ef35a7701ce6b7f2c393824c1041d9f4e0038c948d1b7c1e1a1339a1",
+      "spoken_sha256": "61e86ac3ef35a7701ce6b7f2c393824c1041d9f4e0038c948d1b7c1e1a1339a1",
+      "take": "board-stage"
+    },
+    "classic-board-s-auction-pass": {
+      "host": "board",
+      "cue": "s-auction-pass",
+      "text": "Ставок нет. Обычный вопрос.",
+      "spoken": "Ставок нет. Обычный вопрос.",
+      "segments": [
+        {
+          "text": "Ставок нет. Обычный вопрос.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Ставок нет. Обычный вопрос.",
+          "pause_ms": 0,
+          "head_trim_ms": 50,
+          "tail_trim_ms": 0,
+          "seconds": 2.03
+        }
+      ],
+      "file": "classic-board-s-auction-pass.ogg",
+      "seconds": 2.03,
+      "sha256": "b3402f0193e4df0055aa3ac32127ef7dd8889500e917296be1db795fb5c8efbb",
+      "text_sha256": "f76ff7be046143f3452c42fff8ddf60957960fe4bcfa47552c3d581a7aacf92f",
+      "spoken_sha256": "f76ff7be046143f3452c42fff8ddf60957960fe4bcfa47552c3d581a7aacf92f",
+      "take": "board-stage"
+    },
+    "classic-board-s-no-answer": {
+      "host": "board",
+      "cue": "s-no-answer",
+      "text": "Время вышло. Открываем ответ.",
+      "spoken": "Время вышло. Открываем ответ.",
+      "segments": [
+        {
+          "text": "Время вышло. Открываем ответ.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Время вышло. Открываем ответ.",
+          "pause_ms": 0,
+          "head_trim_ms": 660,
+          "tail_trim_ms": 0,
+          "seconds": 2.38
+        }
+      ],
+      "file": "classic-board-s-no-answer.ogg",
+      "seconds": 2.38,
+      "sha256": "9615f41f3644d984f141150b68a45050b648875f744e646af5be9da95c6667bc",
+      "text_sha256": "7b944cba888ead1ea84ec80917e7479df76a113d988b9e2659b640c3a13d22e8",
+      "spoken_sha256": "7b944cba888ead1ea84ec80917e7479df76a113d988b9e2659b640c3a13d22e8",
+      "take": "board-stage"
+    },
+    "classic-board-q-82a10b84": {
+      "host": "board",
+      "cue": "q-82a10b84",
+      "text": "Как называют точку на земной поверхности, расположенную прямо над очагом землетрясения?",
+      "spoken": "Как называют точку на земной поверхности, расположенную прямо над очагом землетрясения?",
+      "segments": [
+        {
+          "text": "Как называют точку на земной поверхности, расположенную прямо над очагом землетрясения?",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Как называют точку на земной поверхности, расположенную прямо над очагом землетрясения?",
+          "pause_ms": 0,
+          "head_trim_ms": 40,
+          "tail_trim_ms": 20,
+          "seconds": 5.06
+        }
+      ],
+      "file": "classic-board-q-82a10b84.ogg",
+      "seconds": 5.1,
+      "sha256": "dfc23fb8f594dde7404c0ef6d537a31caf29e7f9ef81b67648a27407a412e170",
+      "text_sha256": "c90b3b890a7a042ed33e0be51a782b98371cce7d3236c811d72a8785373acffa",
+      "spoken_sha256": "c90b3b890a7a042ed33e0be51a782b98371cce7d3236c811d72a8785373acffa",
+      "take": "board-stage"
+    },
+    "classic-board-s-auction": {
+      "host": "board",
+      "cue": "s-auction",
+      "text": "Аукцион! Сделайте тайную ставку.",
+      "spoken": "Аукцион! Сделайте тайную ставку.",
+      "segments": [
+        {
+          "text": "Аукцион! Сделайте тайную ставку.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Аукцион! Сделайте тайную ставку.",
+          "pause_ms": 0,
+          "head_trim_ms": 180,
+          "tail_trim_ms": 0,
+          "seconds": 2.3
+        }
+      ],
+      "file": "classic-board-s-auction.ogg",
+      "seconds": 2.3,
+      "sha256": "d1a6dd0007b21a9ae9ed2135362bb3b8e7904ebd5e466c63e03b51e904b4461c",
+      "text_sha256": "b7c8e79afeebbdd8ec100e91874d2b55dff3ba395bf5d1c99964807993ed93f2",
+      "spoken_sha256": "b7c8e79afeebbdd8ec100e91874d2b55dff3ba395bf5d1c99964807993ed93f2",
+      "take": "board-stage"
+    },
+    "classic-board-s-buzz": {
+      "host": "board",
+      "cue": "s-buzz",
+      "text": "Кто знает? Нажимайте!",
+      "spoken": "Кто знает? Нажимайте!",
+      "segments": [
+        {
+          "text": "Кто знает? Нажимайте!",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Кто знает? Нажимайте!",
+          "pause_ms": 0,
+          "head_trim_ms": 50,
+          "tail_trim_ms": 120,
+          "seconds": 1.75
+        }
+      ],
+      "file": "classic-board-s-buzz.ogg",
+      "seconds": 1.75,
+      "sha256": "270c582ff97955b846ed75790c08524e441a7b9aba385238c00faf47a8fba726",
+      "text_sha256": "debb519bd8566f267240e23cb221f37d1d574d7c838f2c6b79993d657ae7f24d",
+      "spoken_sha256": "debb519bd8566f267240e23cb221f37d1d574d7c838f2c6b79993d657ae7f24d",
+      "take": "board-stage"
+    },
+    "classic-board-s-final-bid": {
+      "host": "board",
+      "cue": "s-final-bid",
+      "text": "Финальный вопрос! Сначала сделайте тайную ставку.",
+      "spoken": "Финальный вопрос! Сначала сделайте тайную ставку.",
+      "segments": [
+        {
+          "text": "Финальный вопрос! Сначала сделайте тайную ставку.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Финальный вопрос! Сначала сделайте тайную ставку.",
+          "pause_ms": 0,
+          "head_trim_ms": 80,
+          "tail_trim_ms": 0,
+          "seconds": 3.44
+        }
+      ],
+      "file": "classic-board-s-final-bid.ogg",
+      "seconds": 3.451,
+      "sha256": "693fede273579212753f299ebe50ffec3a0e7e98e7356abdc224a837cb64f3d9",
+      "text_sha256": "7f7b95451b5206ebc88e97671cc9eee25ab88e6067c4e2bbac23ee8a8cdbcbad",
+      "spoken_sha256": "7f7b95451b5206ebc88e97671cc9eee25ab88e6067c4e2bbac23ee8a8cdbcbad",
+      "take": "board-stage"
+    },
+    "classic-board-a-defc4cb7": {
+      "host": "board",
+      "cue": "a-defc4cb7",
+      "text": "Правильный ответ: Эпицентр.",
+      "spoken": "Правильный ответ: Эпицентр.",
+      "segments": [
+        {
+          "text": "Правильный ответ: Эпицентр.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Правильный ответ: Эпицентр.",
+          "pause_ms": 0,
+          "head_trim_ms": 170,
+          "tail_trim_ms": 0,
+          "seconds": 2.07
+        }
+      ],
+      "file": "classic-board-a-defc4cb7.ogg",
+      "seconds": 2.07,
+      "sha256": "8a8d24f4986555bbdd4496fb9a3bcf5530847cbd6fa416dd9b1204b653c1de1a",
+      "text_sha256": "6fe8d4c9d54079bd66dd290e52737c35d704411af8c3c4ee022ce4dd0d979ef2",
+      "spoken_sha256": "6fe8d4c9d54079bd66dd290e52737c35d704411af8c3c4ee022ce4dd0d979ef2",
+      "take": "board-stage"
+    },
+    "classic-board-s-auction-winner": {
+      "host": "board",
+      "cue": "s-auction-winner",
+      "text": "Аукцион закрыт. Победитель отвечает.",
+      "spoken": "Аукцион закрыт. Победитель отвечает.",
+      "segments": [
+        {
+          "text": "Аукцион закрыт. Победитель отвечает.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Аукцион закрыт. Победитель отвечает.",
+          "pause_ms": 0,
+          "head_trim_ms": 190,
+          "tail_trim_ms": 20,
+          "seconds": 2.51
+        }
+      ],
+      "file": "classic-board-s-auction-winner.ogg",
+      "seconds": 2.51,
+      "sha256": "bf5b1905a7aa8a858d62c4a7992aa2b918dbf5c13fd5b51c8c20e91902f96dfd",
+      "text_sha256": "166dc3a71f6457e25b25155d9a952babc4cd435b5e634bd1f5b7b1a79e140d1b",
+      "spoken_sha256": "166dc3a71f6457e25b25155d9a952babc4cd435b5e634bd1f5b7b1a79e140d1b",
+      "take": "board-stage"
+    },
+    "classic-board-s-retry": {
+      "host": "board",
+      "cue": "s-retry",
+      "text": "Ответ не принят. Остальные могут перехватить.",
+      "spoken": "Ответ не принят. Остальные могут перехватить.",
+      "segments": [
+        {
+          "text": "Ответ не принят. Остальные могут перехватить.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Ответ не принят. Остальные могут перехватить.",
+          "pause_ms": 0,
+          "head_trim_ms": 10,
+          "tail_trim_ms": 50,
+          "seconds": 3.3
+        }
+      ],
+      "file": "classic-board-s-retry.ogg",
+      "seconds": 3.3,
+      "sha256": "48bf8ff82f0713f6ec277be7fa3208b34cb905daef4cc8e67ee97bba5ee51d70",
+      "text_sha256": "2d9bacb266a8b5a0cf3be264e2bc8639622c637a1dbe88ada1b750f08ce88a8c",
+      "spoken_sha256": "2d9bacb266a8b5a0cf3be264e2bc8639622c637a1dbe88ada1b750f08ce88a8c",
+      "take": "board-stage"
+    },
+    "classic-board-s-final-result": {
+      "host": "board",
+      "cue": "s-final-result",
+      "text": "Открываем правильный ответ и подводим итоги.",
+      "spoken": "Открываем правильный ответ и подводим итоги.",
+      "segments": [
+        {
+          "text": "Открываем правильный ответ и подводим итоги.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Открываем правильный ответ и подводим итоги.",
+          "pause_ms": 0,
+          "head_trim_ms": 0,
+          "tail_trim_ms": 10,
+          "seconds": 2.95
+        }
+      ],
+      "file": "classic-board-s-final-result.ogg",
+      "seconds": 2.95,
+      "sha256": "03ec7a159403da8f23a1be534463c30f9a1f0871e870c3e0c3473ed372058631",
+      "text_sha256": "0b5412c94099076c903f03db609251fa2e9009c5715be173ada23802f8dc28ca",
+      "spoken_sha256": "0b5412c94099076c903f03db609251fa2e9009c5715be173ada23802f8dc28ca",
+      "take": "board-stage"
     }
   },
   "prosody_review": {
