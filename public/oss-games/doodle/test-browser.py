@@ -66,7 +66,18 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert tv.evaluate('Array.from(document.querySelectorAll(".feed-line")).every(e=>e.getBoundingClientRect().height>=39)')
             wait(lambda:tv.evaluate('TV.current().name')=='result');assert tv.locator('.podium-row').count()==5;assert not errors,errors
             if os.environ.get('RUBOX_QA_SHOTS'):tv.screenshot(path=str(shots/'doodle-final.png'))
-            tv.locator('[data-id=menu]').click();tv.locator('[data-id=collection]').click();tv.get_by_text('Выйти',exact=True).click();wait(lambda:tv.url.endswith('/oss-games/'));wait(lambda:json.load(urlopen(hub_url+'/health'))['rooms']==0)
+            tv.locator('[data-id=menu]').click()
+            tv.locator('[data-id=collection]').click()
+            tv.get_by_text('Выйти',exact=True).click()
+            # Navigation is triggered by asynchronous room.close XHR. Use a native
+            # Playwright wait: page.url alone is cached and time.sleep does not pump events.
+            try:
+                tv.wait_for_url('**/oss-games/', wait_until='domcontentloaded', timeout=20000)
+            except Exception as exc:
+                raise AssertionError('Collection navigation failed: '+tv.url) from exc
+            wait(lambda:json.load(urlopen(hub_url+'/health', timeout=2))['rooms']==0, seconds=15)
+            for phone,_ in phones.values():
+                phone.get_by_text('Игра завершена. Спасибо за игру!', exact=True).wait_for(timeout=15000)
             browser.close();print('Doodle: two complete rounds (10 individual turns), five 320px controllers, reconnect, secrecy, scoring, readable feed, final and closed-room collection return PASS')
     finally:
         hub.terminate();hub.wait(timeout=10);server.shutdown()
