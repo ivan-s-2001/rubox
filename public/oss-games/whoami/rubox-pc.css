@@ -233,3 +233,97 @@ body[data-rubox-pc=true] .tv-stage .pt-pts,
 body[data-rubox-pc=true] .tv-stage .rl-pts{
   font-family:Golos,Arial,sans-serif;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.015em;
 }
+/* RuBox editorial note edition — 2026 visual candidate (CSS only).
+   Analogue paper, cut corners, two ink colors; no network or rules changes.
+   The same signature appears on title, player note, deal, reveal and score. */
+body[data-rubox-pc=true] .tv-stage:not(.is-ny){
+  --bg:#17254a;--surface:#213155;--surface-2:#304269;--line:#536687;
+  --text:#fff3dc;--text-dim:#d4ddeb;--text-faint:#b5c3d5;
+  --accent:#ffc165;--accent-ink:#17254a;--note:#ffc165;
+  --paper:#f8efd9;--paper-ink:#17254a;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-left::before{
+  color:#18284b;background:#ffca73;
+  background-image:linear-gradient(135deg,transparent 83%,#b98135 83%,#b98135 89%,transparent 89%);
+  clip-path:polygon(0 0,100% 0,100% 82%,81% 100%,0 100%);
+  border-radius:3px;box-shadow:none;
+  font-family:Podkova,Golos,serif;transform:rotate(-9deg);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-title{
+  color:#fff3dc;font-family:Podkova,Golos,serif;letter-spacing:-.03em;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-title b{color:#ffc165;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-right .mode-tile{
+  border-bottom-color:#536687;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-right .mode-tile.is-focus{
+  background:#f8efd9;box-shadow:inset 8px 0 #ffc165;color:#17254a;
+  --text:#17254a;--text-dim:#3f4e67;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-right .mode-tile.is-focus .mode-sub{color:#3f4e67;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-right .mode-tile:not(.is-focus) .mode-sub{color:#d4ddeb;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-right .mode-mark{
+  border-radius:2px;background:#34466f;transform:rotate(-5deg);
+  clip-path:polygon(0 0,100% 0,100% 77%,77% 100%,0 100%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .home-right .mode-tile.is-focus .mode-mark{background:#ffc165;color:#17254a;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .note{
+  border-radius:2px;box-shadow:none;
+  clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .note::after{
+  width:22%;height:22%;border-radius:0;
+  background:linear-gradient(135deg,rgba(0,0,0,.24) 50%,transparent 50%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .note--xl{
+  font-family:Podkova,Golos,serif;transform:rotate(-6deg);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot::before{
+  background:#f8efd9;border-radius:2px;box-shadow:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 42px),calc(100% - 42px) 100%,0 100%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot::after{
+  content:"";position:absolute;z-index:-1;right:390px;bottom:26px;width:42px;height:42px;
+  background:#cbb587;clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-reveal::after{right:555px;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-miss::after{right:0;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot .stage-text{
+  --text:#17254a;--text-dim:#354664;--text-faint:#536481;--accent:#8b4e17;color:#17254a;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot .stage-kicker:not(.stage-kicker--bad){color:#8b4e17;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot .stage-name{
+  font-family:Podkova,Golos,serif;font-weight:800;letter-spacing:-.015em;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot .stage-kicker{
+  display:block;font-family:Golos,Arial,sans-serif;font-weight:800;letter-spacing:.04em;
+  border-bottom:3px solid #cbb587;width:max-content;max-width:100%;padding-bottom:8px;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot .stage-timer{color:#fff3dc;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-shot .stage-timer.is-urgent{color:#fa7478;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-reveal .reveal-card{
+  background:#ffc165;color:#17254a;border-radius:2px;box-shadow:none;position:relative;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 42px),calc(100% - 42px) 100%,0 100%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-reveal .reveal-card::after{
+  content:"";position:absolute;right:0;bottom:0;width:42px;height:42px;background:#b98135;
+  clip-path:polygon(0 0,100% 0,0 100%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-reveal .reveal-card.is-gave{background:#e2d7bf;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .stage-reveal .reveal-word{font-family:Podkova,Golos,serif;font-weight:800;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .player-rail{border-top-color:#536687;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .board-play .player-rail .pt.is-turn{background:#304269;box-shadow:inset 4px 0 var(--c);}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .deal{
+  background:#f8efd9;color:#17254a;--text:#17254a;--accent:#8b4e17;--text-dim:#354664;
+  border-radius:2px;box-shadow:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 42px),calc(100% - 42px) 100%,0 100%);
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .deal::after{
+  content:"";position:absolute;right:0;bottom:0;width:42px;height:42px;background:#cbb587;
+  clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .deal .deal-big{font-family:Podkova,Golos,serif;font-weight:800;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .result .result-side>.tv-eyebrow{color:#ffc165;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .result .rl{border-bottom-color:#536687;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .result .pstep-base{background:#ffc165;color:#17254a;}
