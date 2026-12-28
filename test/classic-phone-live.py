@@ -64,10 +64,10 @@ with sync_playwright() as pw:
             action(phones[0],"board-select");wait_phase(tv,"prompt")
             raw=public_state(phones[1],code);assert not raw["snapshot"]["result"]
             action(phones[2],"board-buzz")
-            form(phones[2],"board-answer","31 декабря, канун Нового года.")
+            phones[2].locator('[data-form="board-answer"]').wait_for(timeout=15000)
+            form(phones[2],"board-answer","31 декабря")
             wait_phase(tv,"revealed")
             assert public_state(phones[1],code)["snapshot"]["boardAnswer"]==""
-            phones[0].locator('[data-kind=board-judge][data-correct=true]').click()
             phone_score(phones[2],100)
             assert tv.locator(".score-card").nth(2).locator("[data-reaction-state=win]").count()==1
             assert tv.locator(".score-card").nth(0).locator("[data-reaction-state=win]").count()==0
@@ -78,6 +78,7 @@ with sync_playwright() as pw:
         elif k=="popular":
             form(phones[0],"popular","батон");phone_score(phones[0],30)
             form(phones[1],"popular","напитки");phone_score(phones[1],25)
+            expect(phones[0].locator(".game-body")).to_contain_text("Участник 3",timeout=10000)
             action(phones[0],"reveal");wait_phase(tv,"revealed")
         elif k=="closest":
             for i,v in enumerate(["3600","3599","3601","4000"]):

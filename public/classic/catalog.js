@@ -12,7 +12,7 @@ function row(kind,v){
  if(kind==="board"){
    // Temporary category is distinct even if a real category happens to use this name.
    const other=normalize(v.category)==="временная категория"?"Другая категория":"Временная категория";
-   const c=validatePack("board",{title:"Проверка",categories:[{name:v.category,questions:[{points:v.points,question:v.question,answer:v.answer}]},{name:other,questions:[{points:1,question:"Проверка",answer:"Ответ"}]}]});
+   const c=validatePack("board",{title:"Проверка",categories:[{name:v.category,questions:[{points:v.points,question:v.question,answer:v.answer,type:v.type,aliases:v.aliases,catCategory:v.catCategory}]},{name:other,questions:[{points:1,question:"Проверка",answer:"Ответ"}]}]});
    if(!normalize(c.categories[0].name))fail("Название категории должно содержать буквы или цифры.");
    return {category:c.categories[0].name,...c.categories[0].questions[0]};
  }
@@ -51,7 +51,9 @@ export function validateCatalog(kind,input){
    }catch(e){errorsTotal++;if(errors.length<16)errors.push("items[" +(i+1)+"]: "+e.message)}
  }
  if(errorsTotal)fail(errors.join("\n")+(errorsTotal>errors.length?"\n… ещё ошибок: "+(errorsTotal-errors.length):""));
- return {schema:CATALOG_SCHEMA,version:CATALOG_VERSION,kind,title:name,items,settings:options(kind,input.settings,items)};
+ const result={schema:CATALOG_SCHEMA,version:CATALOG_VERSION,kind,title:name,items,settings:options(kind,input.settings,items)};
+ if(kind==="board"&&input.finalQuestion){result.finalQuestion=validatePack("board",{title:name,categories:[{name:"Временная категория",questions:[{points:1,question:"Проверка",answer:"Ответ"}]},{name:"Другая категория",questions:[{points:1,question:"Другое",answer:"Ответ"}]}],finalQuestion:input.finalQuestion}).finalQuestion}
+ return result;
 }
 function rngFor(seed){let n=2166136261;for(const c of String(seed))n=Math.imul(n^c.charCodeAt(0),16777619)>>>0;return ()=>{n=(n+0x6D2B79F5)|0;let t=n;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function shuffle(array,rng){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.max(0,Math.floor(rng()*(i+1))));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -71,12 +73,15 @@ export function sampleCatalog(kind,catalog,settings={}){
   for(let i=0;i<32;i++){const trial=shuffle(eligible,rng).slice(0,s.categoryCount),shared=[...trial[0].byPoint.keys()].filter(p=>trial.every(x=>x.byPoint.has(p)));if(shared.length>=s.rows){chosen=trial;common=shared;break}}
  }
  const grid=common.length>=s.rows?shuffle(common,rng).slice(0,s.rows):null;
- return validatePack(kind,{title:c.title,categories:chosen.map(cat=>({name:cat.name,questions:(grid??shuffle([...cat.byPoint.keys()],rng).slice(0,s.rows)).map(p=>{const {category,...q}=shuffle(cat.byPoint.get(p),rng)[0];return q})}))});
+ const categories=chosen.map(cat=>({name:cat.name,questions:(grid??shuffle([...cat.byPoint.keys()],rng).slice(0,s.rows)).map(p=>{const {category,...q}=shuffle(cat.byPoint.get(p),rng)[0];return q})}));
+ const selected=new Set(categories.flatMap(cat=>cat.questions.map(q=>normalize(q.question)))),unused=shuffle(c.items.filter(q=>!selected.has(normalize(q.question))),rng)[0];
+ const finalQuestion=c.finalQuestion??(unused?{category:unused.category,question:unused.question,answer:unused.answer,aliases:unused.aliases||[]}:undefined);
+ return validatePack(kind,{title:c.title,categories,...(finalQuestion?{finalQuestion}:{})});
 }
 export function template(kind){
  ensureKind(kind);
  const examples={
- board:[{category:"Природа",points:100,question:"Какая планета ближе всего к Солнцу?",answer:"Меркурий"},{category:"География",points:100,question:"Столица Италии?",answer:"Рим"}],
+ board:[{category:"Природа",points:100,question:"Какая планета ближе всего к Солнцу?",answer:"Меркурий",type:"normal",aliases:["планета Меркурий"]},{category:"География",points:100,question:"Столица Италии?",answer:"Рим"}],
  word:[{question:"Зимняя одежда на руки",answer:"ВАРЕЖКИ"}],
  popular:[{question:"Что берут на пикник?",answers:[{text:"Еда",points:35,aliases:"бутерброды,продукты"},{text:"Плед",points:25,aliases:"одеяло"},{text:"Вода",points:20,aliases:"напитки"}]}],
  closest:[{question:"Сколько минут в одном часе?",answer:60,unit:"мин."}],
@@ -85,7 +90,7 @@ export function template(kind){
 }
 export function aiPrompt(kind){
  const spec={
- board:"Каждая строка items — category (до 32 символов), points (целое 1–10000), question (до 240), answer (до 280). Сделай не менее 20 категорий, в каждой минимум 5 разных стоимостей (100,200,300,400,500) и несколько альтернатив для каждой стоимости. Табло выбирает разные категории и одну случайную карточку для стоимости.",
+ board:"Каждая строка items — category (до 32 символов), points (целое 1–10000), question (до 240), answer (до 280). Необязательные type (normal, cat, auction), aliases (массив альтернатив правильного ответа, до 20), catCategory (скрытая тема до 32 символов только для cat). Сделай не менее 20 категорий, в каждой минимум 5 разных стоимостей (100,200,300,400,500) и несколько альтернатив для каждой стоимости. Табло выбирает разные категории и одну случайную карточку для стоимости.",
  word:"Каждая строка items — question (загадка до 240 символов), answer (1–24 символа: только русские буквы, дефис или пробел; ответ в верхнем регистре).",
  popular:"Каждая строка items — question (до 240), answers (3–6 объектов text до 42 символов, points целое 1–1000, aliases строка до 160 символов: синонимы через запятую). Не повторяй ни ответы, ни синонимы внутри одного задания. Очки — условные игровые веса, не данные реального опроса.",
  closest:"Каждая строка items — question (до 240), answer JSON-число от -1000000000000 до 1000000000000, unit строка до 18 символов или пустая. В вопросе должна быть однозначная единица измерения и фактически проверяемый ответ.",

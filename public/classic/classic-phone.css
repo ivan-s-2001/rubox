@@ -118,3 +118,6 @@ body[data-game=quiz] .wait-mark{background-image:url("/classic/art-stage/quiz/ap
 @media(max-width:350px){.avatar-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 body[data-game=popular] .answer-list>div{padding-inline:40px}
 .admin .admin-pending{padding:9px 0;color:var(--muted);font-size:14px}
+body[data-game="board"] .round-clock{font:750 1.25rem/1.1 Oswald,sans-serif;color:#ffdc73;text-align:center}
+body[data-game="board"] .board-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-game="board"] .board-targets .tile{min-height:48px;white-space:normal;overflow-wrap:break-word}

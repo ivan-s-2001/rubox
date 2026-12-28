@@ -19,7 +19,7 @@ function num(name,label,value,min,max){return '<label>'+esc(label)+'<input type=
 function line(name,label,value,max,placeholder=""){return '<label>'+esc(label)+'<input name="'+name+'" maxlength="'+max+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'" required></label>'}
 function area(name,label,value,max){return '<label>'+esc(label)+'<textarea name="'+name+'" maxlength="'+max+'" rows="3" required>'+esc(value)+'</textarea></label>'}
 function optional(name,label,value,max){return '<label>'+esc(label)+'<input name="'+name+'" maxlength="'+max+'" value="'+esc(value)+'"></label>'}
-function blank(){return kind==="board"?{category:"",points:100,question:"",answer:""}:kind==="word"?{question:"",answer:""}:kind==="popular"?{question:"",answers:Array.from({length:3},()=>({text:"",points:10,aliases:""}))}:kind==="closest"?{question:"",answer:"",unit:""}:{question:"",options:["","","",""],correct:0}}
+function blank(){return kind==="board"?{category:"",points:100,question:"",answer:"",type:"normal",aliases:[]}:kind==="word"?{question:"",answer:""}:kind==="popular"?{question:"",answers:Array.from({length:3},()=>({text:"",points:10,aliases:""}))}:kind==="closest"?{question:"",answer:"",unit:""}:{question:"",options:["","","",""],correct:0}}
 function settingsUI(){
  $("bank-title").value=bank.title;
  $("sample-settings").innerHTML=kind==="board"?
@@ -39,7 +39,7 @@ function drawList(){const all=filtered(),pages=Math.max(1,Math.ceil(all.length/P
  $("page").textContent=(page+1)+" / "+pages;$("prev").disabled=page===0;$("next").disabled=page+1>=pages;
 }
 function readForm(){const f=new FormData($("item-form")),s=k=>String(f.get(k)??""),question=s("question");
- if(kind==="board")return {question,category:s("category"),points:Number(s("points")),answer:s("answer")};
+ if(kind==="board")return {question,category:s("category"),points:Number(s("points")),answer:s("answer"),type:s("type")||"normal",aliases:s("aliases").split(",").map(a=>a.trim()).filter(Boolean),...(s("type")==="cat"&&s("catCategory").trim()?{catCategory:s("catCategory")}:{})};
  if(kind==="word")return {question,answer:s("answer")};
  if(kind==="popular")return {question,answers:Array.from({length:answerCount},(_,i)=>({text:s("answer"+i),points:Number(s("points"+i)),aliases:s("aliases"+i)}))};
  if(kind==="closest"){const raw=s("answer").trim().replace(",",".");return {question,answer:/^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(raw)?Number(raw):"",unit:s("unit")}}
@@ -51,7 +51,7 @@ function drawForm(item=null){formDirty=false;resetFormError();
  $("item-number").textContent=item&&!isNew?"ЗАДАНИЕ "+(selected+1):"ЗАДАНИЕ";
  if(!item){$("item-fields").innerHTML="";return}
  let h=area("question",kind==="word"?"Загадка":"Вопрос",item.question,240);
- if(kind==="board")h+='<div class="fields-inline">'+line("category","Тема",item.category,32)+num("points","Стоимость",item.points,1,10000)+'</div>'+area("answer","Правильный ответ",item.answer,280);
+ if(kind==="board")h+='<div class="fields-inline">'+line("category","Тема",item.category,32)+num("points","Стоимость",item.points,1,10000)+'</div>'+area("answer","Правильный ответ",item.answer,280)+ '<div class="fields-inline"><label>Тип вопроса<select name="type">'+["normal","cat","auction"].map((t,i)=>'<option value="'+t+'" '+((item.type||"normal")===t?"selected":"")+'>'+["Обычный","Кот в мешке","Аукцион"][i]+'</option>').join("")+'</select></label>'+optional("catCategory","Скрытая тема (для кота)",item.catCategory||"",32)+'</div>'+optional("aliases","Другие правильные варианты через запятую",(item.aliases||[]).join(", "),500);
  if(kind==="word")h+=line("answer","Загаданное слово",item.answer,24,"ВАРЕЖКИ")+'<p class="hint">Русские буквы, дефис или пробел. До 24 символов.</p>';
  if(kind==="popular"){answerCount=item.answers.length;h+=num("answerCount","Число вариантов",answerCount,3,6)+'<p class="hint">Синонимы через запятую. Очки — условные веса, а не проценты реального опроса.</p>'+item.answers.map((a,i)=>'<div class="answer-row">'+line("answer"+i,"Ответ "+(i+1),a.text,42)+num("points"+i,"Очки",a.points,1,1000)+optional("aliases"+i,"Синонимы",a.aliases,160)+'</div>').join("")}
  if(kind==="closest")h+='<div class="fields-inline"><label>Правильное число<input type="text" inputmode="decimal" name="answer" required value="'+esc(item.answer)+'"></label>'+optional("unit","Единица измерения",item.unit,18)+'</div><p class="hint">Число от −1 трлн до 1 трлн. Можно указать десятичное значение.</p>';

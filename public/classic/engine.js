@@ -13,9 +13,13 @@ export function validatePack(kind,value){
    const name=string(c?.name,"Категория "+(i+1),32);if(seen.has(normalize(name)))fail("Названия категорий должны отличаться.");seen.add(normalize(name));
    const used=new Set();const questions=list(c.questions,"Вопросы категории "+name,1,6).map((q,i)=>{
     const points=int(q?.points,"Стоимость",1,10000);if(used.has(points))fail("В категории "+name+" повторяется стоимость.");used.add(points);
-    return {points,question:string(q.question,"Вопрос "+(i+1),240),answer:string(q.answer,"Ответ "+(i+1),280)};
+    const base={points,question:string(q.question,"Вопрос "+(i+1),240),answer:string(q.answer,"Ответ "+(i+1),280)};
+    if(q.type!==undefined){if(!["normal","cat","auction"].includes(q.type))fail("Тип вопроса: normal, cat или auction.");base.type=q.type}
+    if(q.aliases!==undefined){const aliases=Array.isArray(q.aliases)?q.aliases:typeof q.aliases==="string"?q.aliases.split(","):null;if(!aliases||aliases.length>20)fail("До 20 вариантов правильного ответа.");base.aliases=[...new Set(aliases.map(a=>string(a,"Вариант ответа",120)).filter(normalize))]}
+    if(q.catCategory!==undefined&&q.catCategory!==""){if(q.type!=="cat")fail("Скрытая тема только для кота в мешке.");base.catCategory=string(q.catCategory,"Скрытая тема",32)}
+    return base;
    }).sort((a,b)=>a.points-b.points);return {name,questions};
-  });return {title,categories};
+  });const result={title,categories};if(value.finalQuestion!==undefined){const q=value.finalQuestion;if(!q||typeof q!=="object")fail("Некорректный финальный вопрос.");result.finalQuestion={category:string(q.category,"Тема финала",32),question:string(q.question,"Финальный вопрос",240),answer:string(q.answer,"Ответ финала",280),aliases:Array.isArray(q.aliases)?q.aliases.slice(0,20).map(a=>string(a,"Вариант финального ответа",120)):[]}}return result;
  }
  const items=list(value.items,"Задания",1,40).map((v,i)=>{
   const question=string(v?.question,"Задание "+(i+1),240);
@@ -45,7 +49,7 @@ export function setup(kind,pack,names){
  pack=validatePack(kind,pack);
  return {kind,pack,players,index:0,turn:0,phase:kind==="board"?"board":"prompt",used:[],current:null,guessed:[],matched:[],guesses:{},awarded:[],penalized:[],resolved:false,misses:0,last:""};
 }
-export function current(s){if(s.kind==="board"){if(!s.current)return null;let [ci,qi]=s.current;return {...s.pack.categories[ci].questions[qi],category:s.pack.categories[ci].name}}
+export function current(s){if(s.kind==="board"){if(s.boardFinal)return s.pack.finalQuestion;if(!s.current)return null;let [ci,qi]=s.current;return {...s.pack.categories[ci].questions[qi],category:s.pack.categories[ci].name}}
 return s.pack.items[s.index]}
 export function count(s){return s.kind==="board"?s.pack.categories.reduce((n,c)=>n+c.questions.length,0):s.pack.items.length}
 export function select(s,c,q){if(s.phase!=="board"||!s.pack.categories[c]?.questions[q]||s.used.includes(c+":"+q))return false;s.current=[c,q];s.phase="prompt";resetRound(s);return true}

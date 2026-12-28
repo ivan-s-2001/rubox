@@ -45,9 +45,15 @@ function createClassicRoomHandler({networkAddresses,port}){
   const wordMask=r.kind==="word"&&live?Array.from(text(raw.wordMask,48),c=>ALPHABET.includes(c)&&!revealed&&!guessed.includes(c)?"_":/^[А-ЯЁ _\-*•·?]$/.test(c)?c:"_").join(""):"";
   const publicRows=r.kind==="popular"&&live?array(raw.popularRows,6).map((v,i)=>{const shown=v?.revealed===true;return {rank:i+1,text:shown?text(v.text,42):"",points:shown?number(v.points,0,1000):0,revealed:shown}}):[];
   const result= revealed ? text(raw.result,280):"";
+  let boardState=null;
+  if(r.kind==="board"&&object(raw.boardState)){
+   const b=raw.boardState,stages=["select","transfer","bid","read","buzz","answer","result","final-bid","final-read","final-answer"];
+   if(!stages.includes(b.stage)||!integer(b.deadline,0,Number.MAX_SAFE_INTEGER))throw error("Некорректная фаза табло.");
+   boardState={stage:b.stage,deadline:b.deadline,roundType:["normal","cat","auction","final"].includes(b.roundType)?b.roundType:"normal",chooser:known(b.chooser)?b.chooser:null,actor:known(b.actor)?b.actor:null,eligible:ids(b.eligible),attempted:ids(b.attempted),face:number(b.face,0,10000),stake:number(b.stake,0,10000),bidDone:ids(b.bidDone),answerDone:ids(b.answerDone),category:text(b.category,32),last:b.last&&known(b.last.id)?{id:b.last.id,correct:b.last.correct===true,points:number(b.last.points,-10000,10000),timeout:b.last.timeout===true}:null,buzzClose:number(b.buzzClose,0,Number.MAX_SAFE_INTEGER),outcomes:b.stage==="result"&&phase==="revealed"&&b.roundType==="final"?array(b.outcomes,MAX_PLAYERS).filter(o=>known(o?.id)).map(o=>({id:o.id,answer:text(o.answer,280),stake:number(o.stake,0,10000),correct:o.correct===true,points:number(o.points,-10000,10000)})):[]};
+  }
   return {
-   kind:r.kind,phase,epoch:raw.epoch,turn:known(raw.turn)?raw.turn:null,
-   question:live?text(raw.question,240):"",
+   kind:r.kind,phase,epoch:raw.epoch,boardState,turn:known(raw.turn)?raw.turn:null,
+   question:live&&(!boardState||["read","buzz","answer","result","final-read","final-answer"].includes(boardState.stage))?text(raw.question,240):"",
    board:r.kind==="board"&&phase==="board"?array(raw.board,6).map(c=>({name:text(c?.name,32),questions:array(c?.questions,6).map(q=>({points:number(q?.points,1,10000),used:q?.used===true}))})):[],
    wordMask,guessed,options:r.kind==="quiz"&&live?array(raw.options,4).map(x=>text(x,80)):[],
    numericSubmitted:r.kind==="closest"&&live?ids(raw.numericSubmitted):[],
@@ -92,16 +98,27 @@ function createClassicRoomHandler({networkAddresses,port}){
   const requireTurn=()=>{if(s.turn!==p.id)throw error("Сейчас ход другого игрока.",403)};
   const bodyString=(max)=>{if(typeof value!=="string"||!value.trim()||value.trim().length>max)throw error("Проверьте введённый ответ.");return value.trim()};
   const host=()=>{if(!p.host)throw error("Это действие доступно ведущему.",403)};
-  if(ADMIN.has(kind)){
+  const b=s.boardState,now=Date.now();
+  if(b&&kind.startsWith("board-")&&kind!=="board-select"&&kind!=="board-judge"){
+   requireKind("board");
+   if(!b.deadline||now>b.deadline)throw error("Время ответа вышло.",409);
+   if(kind==="board-transfer"){if(b.stage!=="transfer"||b.chooser!==p.id||typeof value!=="string"||value===p.id||!r.players.some(x=>x.id===value))throw error("Выберите другого игрока.",403);normalized=value}
+   else if(kind==="board-bid"){if(!["bid","final-bid"].includes(b.stage)||b.bidDone.includes(p.id))throw error("Ставка уже принята или недоступна.",409);const min=b.stage==="final-bid"?0:b.face,max=Math.min(10000,Math.max(b.stage==="final-bid"?100:b.face,p.score));if(!integer(value,0,max)||value!==0&&value<min)throw error("Ставка вне доступного диапазона.");normalized=value}
+   else if(kind==="board-buzz"){if(b.stage!=="buzz"||!b.eligible.includes(p.id)||r.buzzCloseAt&&now>r.buzzCloseAt)throw error("Окно перехвата завершено.",409);if(!r.buzzCloseAt)r.buzzCloseAt=Math.min(b.deadline,now+300)}
+   else if(kind==="board-answer"){if(b.stage==="answer"&&b.actor!==p.id||!["answer","final-answer"].includes(b.stage)||b.answerDone.includes(p.id))throw error("Сейчас ответить нельзя.",403);normalized=bodyString(280)}
+   else if(kind==="board-pass"){if(b.stage!=="answer"||b.actor!==p.id)throw error("Сейчас пропустить нельзя.",403);lock=p.id+":board-answer"}
+   else throw error("Неизвестное действие.");
+   if(kind==="board-answer")lock=p.id+":board-answer";
+  }else if(ADMIN.has(kind)){
    host();lock="global:"+kind;
    if(kind==="start"){requirePhase("lobby");if(r.players.length<MIN_PLAYERS)throw error("Нужно от четырёх игроков.")}
    else if(kind==="intro-next"||kind==="intro-skip"){requirePhase("intro");lock="global:intro";}
    else if(kind==="next"){if(!s.canNext)throw error("Сначала завершите задание.",409)}
    else if(kind==="reveal"){requirePhase("prompt");if(!s.mayReveal)throw error("Сначала дождитесь ответа или решения.",409)}
    else if(kind==="finish"){if(s.phase==="lobby"||s.phase==="final")throw error("Сейчас завершить игру нельзя.",409)}
-   else if(kind==="board-judge"){requireKind("board");requirePhase("revealed");if(!s.canJudge||!object(value)||typeof value.correct!=="boolean")throw error("Нет ответа для проверки.");normalized={correct:value.correct}}
+   else if(kind==="board-judge"){if(b)throw error("В этой игре ответ проверяется автоматически.",403);requireKind("board");requirePhase("revealed");if(!s.canJudge||!object(value)||typeof value.correct!=="boolean")throw error("Нет ответа для проверки.");normalized={correct:value.correct}}
   }else if(kind==="board-select"){
-   requireKind("board");requirePhase("board");requireTurn();
+   requireKind("board");requirePhase("board");requireTurn();if(b&&now>b.deadline)throw error("Время выбора вышло.",409);
    if(!object(value)||!integer(value.category,0,5)||!integer(value.question,0,5))throw error("Некорректная ячейка.");
    const q=s.board[value.category]?.questions[value.question];if(!q||q.used)throw error("Эта ячейка уже закрыта.",409);normalized={category:value.category,question:value.question};
    lock="global:board-select";
@@ -122,7 +139,7 @@ function createClassicRoomHandler({networkAddresses,port}){
    requireKind("quiz");requirePhase("prompt");if(s.quizSubmitted.includes(p.id)||!integer(value,0,3)||s.options.length!==4)throw error("Ответ уже записан или недоступен.",409);normalized=value;
   }else throw error("Неизвестное действие.");
   if(r.locks.has(lock))throw error("Действие уже записано.",409);
-  r.locks.add(lock);r.actions.push({seq:++r.seq,playerId:p.id,kind,epoch:s.epoch,value:normalized});r.rev++;
+  r.locks.add(lock);r.actions.push({seq:++r.seq,playerId:p.id,kind,epoch:s.epoch,value:normalized,acceptedAt:now});r.rev++;
  }
  async function body(req){let chunks=[],size=0;for await(const b of req){size+=b.length;if(size>32768)throw error("Слишком большой запрос.",413);chunks.push(b)}let result;try{result=JSON.parse(Buffer.concat(chunks).toString()||"{}")}catch{throw error("Некорректный запрос.")}if(!object(result))throw error("Некорректный запрос.");return result}
  function json(res,v,status=200){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});res.end(JSON.stringify(v))}
@@ -160,7 +177,7 @@ function createClassicRoomHandler({networkAddresses,port}){
     assertTV(r,t,req);if(!integer(v.ackThrough,r.acked,r.seq))throw error("Некорректное подтверждение действий.",409);
     const next=snapshot(r,v.snapshot),scores=Array.isArray(v.snapshot.players)?v.snapshot.players:[];
     for(const a of scores){const player=r.players.find(p=>p.id===a?.id);if(player&&integer(a.score,-10000000,10000000))player.score=a.score}
-    if(next.epoch!==r.snapshot.epoch)r.locks.clear();
+    if(next.epoch!==r.snapshot.epoch){r.locks.clear();r.buzzCloseAt=0}
     r.snapshot=next;r.acked=v.ackThrough;r.actions=r.actions.filter(a=>a.seq>r.acked);
     r.rev++;json(res,{state:project(r,t)});return true
    }

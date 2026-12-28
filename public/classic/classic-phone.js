@@ -4,6 +4,7 @@ const GAMES={board:{name:"Своя игра",eyebrow:"Выбрать вопро�
 const avatarIds=kind=>Array.from({length:10},(_,i)=>kind+"-"+String(i+1).padStart(2,"0"));
 const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 let avatarManifest=null;
+let boardClockOffset=0;
 let code=new URLSearchParams(location.search).get("room")?.toUpperCase()||"",token="",state=null,renderKey="",polling=false,busy=false,connected=true,message="",lastInput=null;
 const storageKey=()=> "rubox-classic-player-"+code;
 function loadToken(){try{token=localStorage.getItem(storageKey())||""}catch{token=""}}
@@ -59,7 +60,23 @@ function lobby(s){
 }
 function intro(s){return `<h1>${esc(GAMES[s.kind].name)}</h1><p class="sub">Ведущий объясняет правила на телевизоре.</p>${waiting("Слушаем ведущего")}`}
 function question(s){return s.question?`<h2 class="question">${esc(s.question)}</h2>`:""}
+function boardClock(s){return s.deadline?`<p class="round-clock" data-board-clock="${s.deadline}">Выберите действие</p>`:""}
+function boardLive(s){
+ const b=s.boardState,me=own(),active=b.chooser===me.id,score=player(me.id)?.score||0,clock=boardClock(b),name=i=>esc(player(i)?.name||"Игрок"),pending=state.actionsPending;
+ if(b.stage==="select")return `<h1>${active?"Ваш ход":name(b.chooser)+" выбирает"}</h1>${clock}<div class="board-picks">${s.board.map((c,ci)=>`<section><b>${esc(c.name)}</b><div>${c.questions.map((q,qi)=>`<button type="button" class="tile" data-kind="board-select" data-category="${ci}" data-question="${qi}" ${!active||q.used||pending?"disabled":""}>${q.used?"—":q.points}</button>`).join("")}</div></section>`).join("")}</div>`;
+ if(b.stage==="transfer")return `<h1>Кот в мешке!</h1>${clock}${active&&!pending?`<p class="sub">Передайте скрытый вопрос другому игроку.</p><div class="board-targets">${state.players.filter(p=>p.id!==me.id).map(p=>button("board-transfer",p.name,`data-value="${esc(p.id)}"`,"tile")).join("")}</div>`:waiting(name(b.chooser)+" выбирает получателя")}`;
+ if(["bid","final-bid"].includes(b.stage)){const min=b.stage==="final-bid"?0:b.face,max=Math.min(10000,Math.max(b.stage==="final-bid"?100:b.face,score)),done=b.bidDone.includes(me.id)||lock("board-bid")||pending;return `<h1>${b.stage==="final-bid"?"Финальная ставка":"Аукцион"}</h1><p class="sub">${b.stage==="final-bid"?esc(b.category):"Ставки скрыты. Побеждает наибольшая; при ничьей — по порядку от выбирающего."}</p>${clock}${done?waiting("Ставка принята","Дождитесь остальных.",receipt("board-bid")):`<p>От ${min} до ${max} очков. Правильно +ставка, неверно −ставка.</p><form data-form="board-bid"><label>Ваша ставка<input name="value" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${min}" required></label><button class="primary" type="submit">Подтвердить ставку</button></form>${button("board-bid","Пас · 0",'data-value="0"',"secondary")}`}`;
+ }
+ if(b.stage==="read"||b.stage==="final-read")return `<h1>Слушаем вопрос</h1>${question(s)}${clock}${waiting("Смотрите на экран","Ответы откроются после объявления.")}`;
+ if(b.stage==="buzz"){if(!b.eligible.includes(me.id))return `${question(s)}${waiting("Вы уже отвечали","Другие игроки могут перехватить.")}`;return `${question(s)}${clock}<p class="sub">${b.attempted.length?"Перехват!":"Готовы ответить?"}</p>${pending||lock("board-buzz")?waiting("Заявка принята","Определяем право ответа."):button("board-buzz","Знаю!",'',"buzzer primary")}`}
+ if(b.stage==="final-answer"){const done=b.answerDone.includes(me.id)||pending||lock("board-answer");return `${question(s)}${clock}${done?waiting("Ответ записан","Ставка и ответ скрыты до раскрытия.",receipt("board-answer")):form("board-answer","Ваш ответ","Записать ответ",280)}`}
+ if(b.stage==="answer"){if(b.actor!==me.id)return `${question(s)}${clock}${waiting(name(b.actor)+" отвечает")}`;return `${question(s)}${clock}${pending||lock("board-answer")?waiting("Ответ принят"):form("board-answer","Ваш ответ","Ответить",280)+button("board-pass","Не знаю · −"+b.stake,"","secondary")}`}
+ return revealed(s);
+}
+function tickBoardClock(){const t=root.querySelector("[data-board-clock]");if(t)t.textContent=Math.max(0,Math.ceil((Number(t.dataset.boardClock)-Date.now()-boardClockOffset)/1000))+" с";}
+setInterval(tickBoardClock,150);
 function board(s){
+ if(s.boardState)return boardLive(s);
  const me=own(),turn=s.turn===me.id;
  if(s.phase==="board"){
   if(!turn)return `<h1>Выбор вопроса</h1>${waiting((player(s.turn)?.name||"Игрок")+" выбирает вопрос")}`;
@@ -79,7 +96,7 @@ function word(s){let active=s.turn===own().id,pending=state.actionsPending||lock
 function popular(s){let active=s.turn===own().id,pending=state.actionsPending||lock("popular");return `${question(s)}${active&&!pending?form("popular","Ваш ответ","Назвать",160):waiting(pending?"Ответ записан":(player(s.turn)?.name||"Игрок")+" отвечает",undefined,receipt("popular"))}<div class="answer-list">${s.popularRows.map(r=>`<div class="${r.revealed?"open":"closed"}"><span>${esc(r.rank)}.</span><b>${r.revealed?esc(r.text):"—"}</b><strong>${r.revealed?esc(r.points):"?"}</strong></div>`).join("")}</div>`}
 function closest(s){let done=s.numericSubmitted.includes(own().id)||lock("numeric")||state.actionsPending;return `${question(s)}<div class="submit-stat"><span data-ready-count>${readyCount("closest")}</span> / ${state.players.length} ответили</div>${done?waiting("Ответ принят","Другие игроки ещё отвечают.",receipt("numeric",v=>String(v)+(s.unit?" "+s.unit:""))):form("numeric",s.unit?"Ваш ответ · "+s.unit:"Ваш ответ","Записать число",18,"decimal")}`}
 function quiz(s){let done=s.quizSubmitted.includes(own().id)||lock("quiz-choice")||state.actionsPending;return `${question(s)}<div class="submit-stat"><span data-ready-count>${readyCount("quiz")}</span> / ${state.players.length} ответили</div>${done?waiting("Выбор принят","Дождитесь раскрытия на телевизоре.",receipt("quiz-choice",v=>s.options[v]||"")):`<div class="quiz-options">${s.options.map((x,i)=>button("quiz-choice",x,`data-value="${i}" data-label="${["А","Б","В","Г"][i]}"`,"choice")).join("")}</div>`}`}
-function revealed(s){return `<p class="kicker">Раунд завершён</p><h1>Смотрите на экран</h1>${resultText(s)}${waiting("Результаты на телевизоре",own().host?"Нажмите «Далее», когда все готовы.":"Ведущий начнёт следующий раунд.")}`}
+function revealed(s){if(s.boardState?.stage==="result"){const ownResult=s.boardState.outcomes?.find(x=>x.id===own().id),last=s.boardState.last;return `<p class="kicker">Раунд завершён</p><h1>${ownResult?ownResult.correct?"Верно!":"Ответ не принят":last?.id===own().id?last.correct?"Верно!":"Ответ не принят":"Правильный ответ"}</h1>${resultText(s)}${ownResult?`<p class="sub">Ставка: ${ownResult.stake} · ${ownResult.points>0?"+":""}${ownResult.points} очков</p>`:last?.id===own().id?`<p class="sub">${last.points>0?"+":""}${last.points} очков</p>`:""}${waiting("Смотрите на экран")}`}return `<p class="kicker">Раунд завершён</p><h1>Смотрите на экран</h1>${resultText(s)}${waiting("Результаты на телевизоре",own().host?"Нажмите «Далее», когда все готовы.":"Ведущий начнёт следующий раунд.")}`}
 function final(s){return `<p class="kicker">Финал</p><h1>Итоги игры</h1><div class="roster ranking">${[...s.players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div><span>${i+1}.</span>${avatarImage(p.avatarId,s.kind,"roster-avatar")}<b>${esc(p.name)}</b><strong>${esc(p.score)}</strong></div>`).join("")}</div>${resultText(s)}`}
 function admin(s){if(!s.me.host||s.phase==="lobby")return "";const q=s.snapshot;let content="";
  if(s.phase==="intro")content=button("intro-next","Далее")+button("intro-skip","Пропустить вступление","","secondary");
@@ -94,17 +111,17 @@ function render(force=false){
  const s=state,q=s.snapshot,game=GAMES[s.kind]||GAMES.board;
  // Inputs stay mounted while other players submit. Live count and player
  // score are updated in place; only own action/phase/turn rotates the form.
- const key=[code,s.kind,s.phase,s.epoch,q.turn,q.buzzPlayer,q.canJudge,q.canNext,q.mayReveal,s.actionsPending,s.hostActionsPending,s.boardBuzzPending,s.locked?.join(","),q.numericSubmitted.includes(s.me.id),q.quizSubmitted.includes(s.me.id),s.phase==="lobby"?s.rev+":"+s.players.map(p=>p.ready).join(""):""].join("|");
+ const key=[code,s.kind,s.phase,s.epoch,q.turn,q.boardState?.stage,q.boardState?.actor,q.boardState?.bidDone?.includes(s.me.id),q.boardState?.answerDone?.includes(s.me.id),q.buzzPlayer,q.canJudge,q.canNext,q.mayReveal,s.actionsPending,s.hostActionsPending,s.boardBuzzPending,s.locked?.join(","),q.numericSubmitted.includes(s.me.id),q.quizSubmitted.includes(s.me.id),s.phase==="lobby"?s.rev+":"+s.players.map(p=>p.ready).join(""):""].join("|");
  if(!force&&renderKey===key){root.querySelector("[data-ready-count]")?.replaceChildren(String(readyCount(s.kind)));let score=root.querySelector(".score-pill b");if(score)score.textContent=player(s.me.id)?.score??0;status();return}
  renderKey=key;document.body.dataset.game=s.kind;
  const html=s.phase==="lobby"?lobby(s):s.phase==="intro"?intro(s):s.phase==="revealed"?revealed(q):s.phase==="final"?final(s):s.kind==="board"?board(q):({word,popular,closest,quiz}[s.kind]||(()=>waiting("Смотрите на экран")))(q);
- root.innerHTML=`<section class="frame">${heading(s,game)}<div class="game-body">${html}</div><p class="error" role="alert"></p>${admin(s)}</section>`;status()
+ root.innerHTML=`<section class="frame">${heading(s,game)}<div class="game-body">${html}</div><p class="error" role="alert"></p>${admin(s)}</section>`;tickBoardClock();status()
 }
 async function poll(){
  if(!/^[A-F0-9]{6}$/.test(code)||polling)return;polling=true;const observedCode=code,observedToken=token;
  try{
   const fresh=await request("/api/classic/state?room="+encodeURIComponent(code));if(observedCode!==code||observedToken!==token)return;
-  if(!state||fresh.rev>=state.rev){state=fresh;connected=true;render()}
+  if(!state||fresh.rev>=state.rev){state=fresh;boardClockOffset=(fresh.serverNow||Date.now())-Date.now();connected=true;render()}
  }catch(e){
   if(e.status===401){setToken("");state=null;render(true);setMessage("Сеанс истёк. Войдите заново.")}
   else if(e.status===404){setToken("");state=null;render();setMessage(e.message)}
@@ -126,7 +143,7 @@ async function send(kind,value){
 }
 root.addEventListener("submit",async e=>{
  e.preventDefault();const f=e.target,data=new FormData(f),kind=f.dataset.form;if(busy)return;
- if(kind!=="join"){send(kind,data.get("value"));return}
+ if(kind!=="join"){send(kind,kind==="board-bid"?Number(data.get("value")):data.get("value"));return}
  const newCode=String(data.get("code")||"").trim().toUpperCase();if(!/^[A-F0-9]{6}$/.test(newCode)){setMessage("Укажите 6 символов кода с телевизора.");return}
  code=newCode;loadToken();loadInput();busy=true;setMessage("");status();
  try{
@@ -139,6 +156,6 @@ root.addEventListener("submit",async e=>{
 });
 root.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement&&e.target.closest(".avatar-image,.mini-avatar,.roster-avatar"))e.target.hidden=true},true);
 async function selectAvatar(id){if(busy||!state?.me||state.phase!=="lobby")return;busy=true;setMessage("");status();try{const r=await request("/api/classic/action",{action:"avatar-select",code,avatarId:id});if(!state||r.state.rev>=state.rev)state=r.state;render()}catch(e){setMessage(e.message)}finally{busy=false;render(true);poll()}}
-root.addEventListener("click",e=>{const av=e.target.closest("button[data-avatar]");if(av&&!av.disabled){selectAvatar(av.dataset.avatar);return}const b=e.target.closest("button[data-kind]");if(!b||b.disabled)return;let v=b.dataset.value??null;if(b.dataset.kind==="board-select")v={category:Number(b.dataset.category),question:Number(b.dataset.question)};if(b.dataset.kind==="board-judge")v={correct:b.dataset.correct==="true"};if(b.dataset.kind==="quiz-choice")v=Number(v);send(b.dataset.kind,v)});
+root.addEventListener("click",e=>{const av=e.target.closest("button[data-avatar]");if(av&&!av.disabled){selectAvatar(av.dataset.avatar);return}const b=e.target.closest("button[data-kind]");if(!b||b.disabled)return;let v=b.dataset.value??null;if(b.dataset.kind==="board-select")v={category:Number(b.dataset.category),question:Number(b.dataset.question)};if(b.dataset.kind==="board-judge")v={correct:b.dataset.correct==="true"};if(b.dataset.kind==="quiz-choice"||b.dataset.kind==="board-bid")v=Number(v);send(b.dataset.kind,v)});
 window.addEventListener("online",poll);window.addEventListener("offline",()=>{connected=false;status()});
 render(true);await poll();setInterval(poll,600);

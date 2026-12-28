@@ -1,4 +1,5 @@
 import * as E from "./engine.js";
+import {boardAction,boardSnapshot} from "./board-game.js";
 export const freshPhoneRound=()=>({boardBuzz:null,boardAnswer:"",canJudge:false,boardJudged:false,quizChoices:{}});
 export function resetPhoneRound(m){Object.assign(m,freshPhoneRound())}
 const idOf=(m,p)=>m.ids[p.id];
@@ -8,6 +9,8 @@ export function publicSnapshot({screen,s,m,kind,players,pack}){
  if(!s||phase==="intro"||phase==="final"){if(phase==="final"){snapshot.result="Игра завершена";snapshot.canNext=true}return snapshot}
  if(kind==="board"){
   snapshot.board=s.pack.categories.map((cat,ci)=>({name:cat.name,questions:cat.questions.map((it,qi)=>({points:it.points,used:s.used.includes(ci+":"+qi)}))}));
+  if(m.boardRound){const b=boardSnapshot(s,m);snapshot.boardState=b;snapshot.question=["read","buzz","answer","result","final-read","final-answer"].includes(b.stage)?q?.question||"":"";
+   snapshot.buzzPlayer=b.stage==="answer"?b.actor:null;snapshot.canNext=b.stage==="result";snapshot.mayReveal=false;snapshot.canJudge=false;if(b.stage==="result")snapshot.result=q.answer;return snapshot}
   snapshot.buzzPlayer=m.boardBuzz===null?null:m.ids[m.boardBuzz];snapshot.boardAnswer=phase==="revealed"?m.boardAnswer:"";snapshot.canJudge=phase==="revealed"&&m.canJudge;snapshot.canNext=phase==="revealed"&&!m.canJudge;snapshot.mayReveal=phase==="prompt";if(phase==="revealed")snapshot.result=q.answer;
  }else if(kind==="word"){
   snapshot.guessed=[...s.guessed];snapshot.wordMask=[...q.answer].map(ch=>phase==="revealed"||s.guessed.includes(ch)||!E.ALPHABET.includes(ch)?ch:"•").join("");snapshot.mayReveal=phase==="prompt";snapshot.canNext=phase==="revealed";if(open)snapshot.result=q.answer;
@@ -21,6 +24,7 @@ export function publicSnapshot({screen,s,m,kind,players,pack}){
  return snapshot;
 }
 export function applyPhoneAction(s,m,a,host){
+ if(s.kind==="board"&&m.boardRound)return boardAction(s,m,a,host);
  const id=m.ids.indexOf(a.playerId);if(id<0||a.epoch!==m.epoch)return null;
  const q=E.current(s),type=a.kind,v=a.value,before=structuredClone(s),accept=(cue,bump=true)=>({before,cue,bump});
  const isTurn=s.turn===id;
