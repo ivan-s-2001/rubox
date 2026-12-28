@@ -31,3 +31,4 @@
 .sound-toggle{font-size:.8rem;margin-left:.5rem}.game-actions .sound-toggle{margin-left:0}
 
 html{font-family:'Plex Body',system-ui,sans-serif}h1,h2,.eyebrow,.phone.game .receipt b,.game-actions button{font-family:'Plex Display',system-ui,sans-serif;font-weight:700}.code,.countdown,.phone.game input[inputmode=numeric],.keypad button,.phone-score b,.receipt strong{font-family:'Plex Numeric',monospace;font-variant-numeric:tabular-nums;font-weight:600}
+.sound-group{display:inline-flex;align-items:center;gap:4px;position:relative}.sound-options{position:relative;font-size:.72rem;color:#ddd}.sound-options summary{cursor:pointer;padding:7px}.sound-options input{position:absolute;z-index:5;bottom:calc(100% + 6px);right:0;width:130px;padding:8px;background:#172b44}.sound-options:not([open]) input{display:none}.game-actions .sound-options{background:#172b44;border:1px solid #fff9;border-radius:4px}.game-actions .sound-group{pointer-events:auto}

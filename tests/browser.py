@@ -34,7 +34,7 @@ try:
         assert host.locator('.roster li').count()==count
         for page in players:page.locator('#ready').click();page.get_by_role('button',name='Отменить готовность').wait_for()
         players[2].reload();players[2].get_by_role('button',name='Отменить готовность').wait_for()
-        host.locator('#sound-toggle').click();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='false';host.reload();host.locator('#start').wait_for();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='false';host.locator('#sound-toggle').click();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='true';host.locator('#start').click()
+        host.locator('#sound-toggle').click();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='false';host.locator('.sound-options summary').click();host.locator('.sound-options input').evaluate('(e)=>{e.value="42";e.dispatchEvent(new Event("input",{bubbles:true}))}');host.reload();host.locator('#start').wait_for();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='false';assert host.locator('.sound-options input').input_value()=='42';host.locator('#sound-toggle').click();assert host.locator('#sound-toggle').get_attribute('aria-pressed')=='true';host.locator('#start').click()
         for round in range(1,5):
             selector='#lower' if round==2 else '#guess'
             for page in players:page.locator(f'.game[data-phase=prompt][data-round="{round}"] {selector}').wait_for(timeout=60000)
