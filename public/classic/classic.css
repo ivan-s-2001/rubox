@@ -584,3 +584,54 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
 /* Long-answer sizing wins over the six-row compact rule's :has specificity. */
 .broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.85rem,1.38vw,1.65rem)!important}
 @media(max-width:999px){.broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.78rem,1.6vw,1.1rem)!important}}
+/* Final TV motion/type pass. Only the decorative layer tilts; the actual
+   question, score numbers, answer scale and interaction hit targets stay aligned. */
+.broadcast,.broadcast-intro{isolation:isolate;position:relative}
+.broadcast::before,.broadcast-intro::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.5;animation:set-breathe 7s steps(3,jump-none) infinite}
+.broadcast.theme-blue::before,.broadcast-intro.theme-blue::before{background:radial-gradient(ellipse at 2% 20%,#8ec9ff32,transparent 35%),radial-gradient(ellipse at 98% 90%,#ffda6915,transparent 32%)}
+.broadcast.theme-green::before,.broadcast-intro.theme-green::before{background:radial-gradient(ellipse at 15% 90%,#b5a16c32,transparent 38%),radial-gradient(ellipse at 92% 9%,#fdf8e646,transparent 35%)}
+.broadcast.theme-rose::before,.broadcast-intro.theme-rose::before{background:radial-gradient(ellipse at 4% 6%,#ffbf9940,transparent 34%),radial-gradient(ellipse at 95% 80%,#ffc26c1d,transparent 30%)}
+.broadcast.theme-gold::before,.broadcast-intro.theme-gold::before{background:radial-gradient(ellipse at 12% 20%,#6addc433,transparent 34%),radial-gradient(ellipse at 88% 85%,#ffd38324,transparent 35%)}
+.broadcast.theme-violet::before,.broadcast-intro.theme-violet::before{background:radial-gradient(ellipse at 90% 8%,#e0aff550,transparent 38%),radial-gradient(ellipse at 7% 84%,#91afff29,transparent 30%)}
+@keyframes set-breathe{0%,100%{opacity:.45}50%{opacity:.8}}
+.broadcast .game-header .host-portrait{animation:host-rest .9s steps(2,jump-none) infinite;transform-origin:50% 86%}
+.broadcast .game-header .screen-host:is(.mood-cheer,.mood-wrong,.mood-think) .host-portrait{animation:host-cue .55s steps(3,jump-none) 1}
+@keyframes host-rest{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+@keyframes host-cue{0%{transform:scale(.94) rotate(-3deg)}60%{transform:scale(1.02) rotate(1deg)}100%{transform:none}}
+.broadcast.theme-blue .board-stage .kicker{transform:rotate(-1.3deg);text-shadow:1px 2px #0f246f}
+.broadcast.theme-blue .question-stage .stage-label{transform:rotate(-1.4deg);box-shadow:3px 4px #0c2775}
+.broadcast.theme-blue .question-board .board-cell{font-family:Oswald,Golos,sans-serif}
+.broadcast.theme-blue.scene-changed .question-board .board-category{animation:category-on .28s steps(3,jump-none) both}
+.broadcast.theme-blue.scene-changed .board-category:nth-child(2){animation-delay:.045s}.broadcast.theme-blue.scene-changed .board-category:nth-child(3){animation-delay:.09s}.broadcast.theme-blue.scene-changed .board-category:nth-child(4){animation-delay:.135s}
+@keyframes category-on{from{filter:brightness(.7);opacity:.65}to{filter:none;opacity:1}}
+.broadcast.theme-green .word-stage .kicker{font-family:Podkova,Georgia,serif;font-size:clamp(.8rem,1.3vw,1.5rem);letter-spacing:.08em;transform:rotate(-2deg)}
+.broadcast.theme-green .word-note{font-family:Podkova,Georgia,serif;font-weight:650}
+.broadcast.theme-green.scene-changed .letter-tile:not(.open){animation:slate-in .35s steps(3,jump-none) both}
+.broadcast.theme-green.scene-changed .letter-tile:nth-child(3n){animation-delay:.06s}.broadcast.theme-green.scene-changed .letter-tile:nth-child(4n){animation-delay:.12s}
+@keyframes slate-in{from{opacity:.5;filter:brightness(.88)}to{opacity:1;filter:none}}
+.broadcast.theme-rose .popular-bank{transform:rotate(-1.1deg);box-shadow:3px 4px #ad6d56}
+.broadcast.theme-rose .popular-row>span{transform:rotate(-1deg);transform-origin:center}
+.broadcast.theme-rose .popular-row:nth-child(even)>span{transform:rotate(1deg)}
+.broadcast.theme-rose .popular-bank small{font-family:Golos,Arial,sans-serif;letter-spacing:.07em}
+.broadcast.theme-rose .popular-note .kicker{font-family:Oswald,Golos,sans-serif;font-size:clamp(.9rem,1.5vw,1.75rem);letter-spacing:.06em}
+.broadcast.theme-rose .popular-stage .question-text{font-weight:850;letter-spacing:-.03em}
+.broadcast.theme-gold .estimate-prompt>span{transform:rotate(-4deg);animation:meter-ready 1.65s steps(3,jump-none) infinite;text-shadow:0 2px #1c3032}
+.broadcast.theme-gold .estimate-prompt::before,.broadcast.theme-gold .number-result::before{animation:ticks-idle 3s steps(4,jump-none) infinite}
+.broadcast.theme-gold .closest-stage .kicker{font-family:ui-monospace,"Courier New",monospace;letter-spacing:.06em}
+@keyframes meter-ready{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.15)}}@keyframes ticks-idle{from{background-position:0 0}to{background-position:15px 0}}
+.broadcast.theme-violet .quiz-stage .kicker{font:800 clamp(.7rem,1.3vw,1.4rem)/1.1 Golos,Arial,sans-serif;letter-spacing:.09em;transform:rotate(-2deg)}
+.broadcast.theme-violet .quiz-option span{transform:rotate(-2.2deg);box-shadow:0 2px #39214d44}
+.broadcast.theme-violet .quiz-option:nth-child(even) span{transform:rotate(1.8deg)}
+.broadcast.theme-violet .phase-prompt .quiz-option{animation:choice-appear .3s steps(3,jump-none) both}
+.broadcast.theme-violet .phase-prompt .quiz-option:nth-child(2){animation-delay:.05s}.broadcast.theme-violet .phase-prompt .quiz-option:nth-child(3){animation-delay:.1s}.broadcast.theme-violet .phase-prompt .quiz-option:nth-child(4){animation-delay:.15s}
+@keyframes choice-appear{from{opacity:.65;filter:brightness(.8)}to{opacity:1;filter:none}}
+.broadcast-intro.theme-blue .intro-story.step-0 h1{font-family:Oswald,Golos,sans-serif;text-shadow:2px 3px #102765,0 1px 0 #f3edc6}
+.broadcast-intro.theme-green .intro-story.step-0 h1{font-family:Podkova,Georgia,serif;letter-spacing:-.07em;text-shadow:2px 2px #d2c49b}
+.broadcast-intro.theme-rose .intro-story.step-0 h1{font-family:Golos,Arial,sans-serif;font-weight:900;text-shadow:3px 4px #42142d}
+.broadcast-intro.theme-gold .intro-story.step-0 h1{font-family:Oswald,Golos,sans-serif;text-shadow:2px 4px #152b32;letter-spacing:.015em}
+.broadcast-intro.theme-violet .intro-story.step-0 h1{font-family:Golos,Arial,sans-serif;font-weight:850;letter-spacing:-.06em;transform:skewX(-3deg);text-shadow:3px 4px #3a1951}
+.broadcast-intro .intro-host-name{transform:rotate(-1deg)}
+@media(max-width:999px){.broadcast.theme-rose .popular-note .kicker{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){.broadcast::before,.broadcast-intro::before,.broadcast .host-portrait,.broadcast .board-category,.broadcast .letter-tile,.broadcast .estimate-prompt>span,.broadcast .number-result::before,.broadcast .estimate-prompt::before,.broadcast .quiz-option{animation:none!important}}
+/* Keep the animated reaction portrait inside the reserved context area. */
+.broadcast .game-header .screen-host:is(.mood-cheer,.mood-wrong,.mood-think) .cameo-portrait{height:90%}
