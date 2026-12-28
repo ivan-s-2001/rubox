@@ -575,3 +575,9 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
 .broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(5) .popular-weight-fill rect{animation-delay:.24s}
 .broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(6) .popular-weight-fill rect{animation-delay:.30s}
 @media(prefers-reduced-motion:reduce){.broadcast.theme-rose .popular-weight-fill rect{animation:none!important}}
+.broadcast.theme-rose .popular-row svg.popular-weight-fill{background:transparent!important}
+.broadcast.theme-rose .popular-bank{text-shadow:none}
+/* A custom 42-character answer can wrap, but never changes the hidden
+   placeholder. Fit long revealed copy to the row's actual line capacity. */
+.broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.85rem,1.38vw,1.65rem);line-height:1.13}
+@media(max-width:999px){.broadcast.theme-rose .popular-stage .popular-row.long-answer>strong{font-size:clamp(.78rem,1.6vw,1.1rem)}}

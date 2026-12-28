@@ -147,6 +147,7 @@ def play_one(p,k,full=False,players=5,tag=''):
         p.wait_for_timeout(800)
         ratios=p.evaluate("""() => [...document.querySelectorAll('.popular-weight-fill rect')].map(e=>e.getBoundingClientRect().width/e.closest('svg').getBoundingClientRect().width)""")
         assert all(abs(a-b)<.02 for a,b in zip(ratios,[.30,.25,.20,.15,.10])) and len(ratios)==5,ratios
+        assert p.evaluate("""() => [...document.querySelectorAll('.popular-weight-fill')].every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')"""),"fill canvas background must be transparent"
         assert p.locator('.score-card.active').count()==0
         if full:
             shot(p,tag+'popular-reveal')
