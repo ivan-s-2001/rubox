@@ -1,0 +1,78 @@
+name: RuBox — закрепление проверенного банка озвучки в ветке
+on:
+  push:
+    branches: [classic-voice-assets-v013]
+    paths: ['narration/classic-voice-selection.json', 'scripts/install-classic-voice-assets.py', '.github/workflows/classic-voice-assets.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assets:
+    if: github.ref == 'refs/heads/classic-voice-assets-v013'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: rubox-classic-voice-full
+          path: delivery/base
+          run-id: 52234387735
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: classic-voice-prosody-*
+          path: delivery/prosody
+          run-id: 52235517969
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: classic-voice-prosody-extra-*
+          path: delivery/prosody-extra
+          run-id: 52236149801
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: classic-voice-prosody-board-v2
+          path: delivery/prosody-board/classic-voice-prosody-board-v2
+          run-id: 52236464991
+          github-token: ${{ github.token }}
+      - name: Fetch and verify exact corrected-question artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PYFETCH'
+          import json,hashlib,subprocess,pathlib,zipfile
+          p=pathlib.Path('narration/classic-voice-selection.json'); selection=json.loads(p.read_text())
+          for row in selection['content_fixes']:
+            id=row['source_artifact_id'];host=row['new_runtime_id'].split('-')[1]
+            zipfile_path=pathlib.Path('delivery') / (host+'-content.zip')
+            subprocess.run(['gh','api',f'repos/${{ github.repository }}/actions/artifacts/{id}/zip'],stdout=zipfile_path.open('wb'),check=True)
+            assert 'sha256:'+hashlib.sha256(zipfile_path.read_bytes()).hexdigest()==row['source_artifact_digest']
+            dest=pathlib.Path('delivery/content-fixes/classic-voice-content-fixes-'+host)
+            with zipfile.ZipFile(zipfile_path) as z: z.extractall(dest)
+            manifest=json.loads((dest/'manifest.json').read_text()); clip=next(c for c in manifest['clips'] if c['id']==row['new_runtime_id'])
+            assert row['sha256'] is None or row['sha256']==clip['sha256']
+            row['sha256']=clip['sha256']
+            print('Content correction:',row['new_runtime_id'],row['sha256'])
+          p.write_text(json.dumps(selection,ensure_ascii=False,indent=2)+'\n')
+          PYFETCH
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Проверка всех исходников и выбранных дублей
+        run: |
+          set -euo pipefail
+          python scripts/install-classic-voice-assets.py --base delivery/base --prosody delivery/prosody --prosody-extra delivery/prosody-extra --prosody-board delivery/prosody-board --content-fixes delivery/content-fixes --selection narration/classic-voice-selection.json --out public/classic/voice
+          test "$(find public/classic/voice -maxdepth 1 -name '*.ogg' | wc -l)" = 192
+      - name: Сохранить только голосовой банк в отдельной ветке, не публикуя релиз
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/classic/voice
+          git commit -m 'Проверенные голоса пяти ведущих: 192 оригинальные реплики'
+          git push origin HEAD:classic-voice-assets-v013
+          echo "VOICE_ASSET_COMMIT=$(git rev-parse HEAD)"
+          echo "VOICE_ASSET_TREE=$(git rev-parse HEAD:public/classic/voice)"

@@ -1,0 +1,87 @@
+{
+  "selected": [
+    {
+      "runtime_id": "classic-board-welcome",
+      "id": "classic-board-welcome-prosody2",
+      "sha256": "438c4a7b65f3a670704bbe623e4169e9446b5858858a443fb2ce63b884654529",
+      "reference_sha256": "d9f8a57dc716a5383bce269b73e8c68db22c60ba7f9bda4dababff8276d04fe2"
+    },
+    {
+      "runtime_id": "classic-word-welcome",
+      "id": "classic-word-welcome-prosody",
+      "sha256": "24f938c3ba3f33901010068530bf77a73138d03911c6b98ac677b1dc1d4eeb0f",
+      "reference_sha256": "963ff5577ab9af7db3345b65d7e7a11825f4716d07f915b7b2c1870d314da366"
+    },
+    {
+      "runtime_id": "classic-popular-welcome",
+      "id": "classic-popular-welcome-prosody",
+      "sha256": "247e1c49c8de74d42d877408768e94ef5199ef534adb428ea9ce6cba20519aaf",
+      "reference_sha256": "191d1f3c6a68e76b869fa57eb51333ef40ea14219f25dd4aaf93c84f94c29353"
+    },
+    {
+      "runtime_id": "classic-closest-welcome",
+      "id": "classic-closest-welcome-prosody",
+      "sha256": "d8dde1fcc67ff3b6217f6edc989eb145317a60895b20ccf886ef6746a831a6fc",
+      "reference_sha256": "2a6f3824aaf6c26e0e2a1392c6e037c451a41f1f05e9a946c5dd96a199228e02"
+    },
+    {
+      "runtime_id": "classic-quiz-welcome",
+      "id": "classic-quiz-welcome-prosody",
+      "sha256": "09fc72b4f5b8be32e9ea73c318a4498602c9695f62fa29e5b36355aa6d6aaaf1",
+      "reference_sha256": "8f60fc9f33767ff1b1616d7fb9ea5755beef5dc6d4befadce55dcb92227e7346"
+    },
+    {
+      "runtime_id": "classic-word-rules-0",
+      "id": "classic-word-rules-0-prosody",
+      "sha256": "2c88bc870a402e265353441be52661f529e0865ca6c74635249824f0f5a82b84",
+      "reference_sha256": "963ff5577ab9af7db3345b65d7e7a11825f4716d07f915b7b2c1870d314da366"
+    },
+    {
+      "runtime_id": "classic-word-rules-2",
+      "id": "classic-word-rules-2-prosody",
+      "sha256": "073f282172d2c23d00651d477c506caa82e2d4522c05517e8cc77f021dc6429f",
+      "reference_sha256": "963ff5577ab9af7db3345b65d7e7a11825f4716d07f915b7b2c1870d314da366"
+    },
+    {
+      "runtime_id": "classic-closest-rules-2",
+      "id": "classic-closest-rules-2-prosody",
+      "sha256": "5e53cf6f3ac41e3152080427edee80f71f9ba7b8dc08b789fd29701d271769a0",
+      "reference_sha256": "2a6f3824aaf6c26e0e2a1392c6e037c451a41f1f05e9a946c5dd96a199228e02"
+    },
+    {
+      "runtime_id": "classic-word-a-683fdcc0",
+      "id": "classic-word-a-683fdcc0-prosody",
+      "sha256": "039c30ff941fb465287e14581ec63a5d96440db66d6f1cd0ed885de6288c1678",
+      "reference_sha256": "963ff5577ab9af7db3345b65d7e7a11825f4716d07f915b7b2c1870d314da366"
+    },
+    {
+      "runtime_id": "classic-word-a-9f40234e",
+      "id": "classic-word-a-9f40234e-prosody",
+      "sha256": "23e5979c7a0ec0c7e4799c083fa5ec4b893129003243fb804240cf01cd149f35",
+      "reference_sha256": "963ff5577ab9af7db3345b65d7e7a11825f4716d07f915b7b2c1870d314da366"
+    }
+  ],
+  "content_fixes": [
+    {
+      "old_runtime_id": "classic-board-q-285cf9fb",
+      "new_runtime_id": "classic-board-q-50e047da",
+      "sha256": "2f3ed41ff2f555df96b8c1f82039f18ca9ff676ccaed60504964d7c0fc6d009e",
+      "reference_sha256": "d9f8a57dc716a5383bce269b73e8c68db22c60ba7f9bda4dababff8276d04fe2",
+      "source_artifact_id": 18026895841,
+      "source_artifact_digest": "sha256:9910dc74cdf5db0c4387a7edc811d7550dd4a1ba33015def2f9a4564ef77f3d7"
+    },
+    {
+      "old_runtime_id": "classic-word-q-ef718983",
+      "new_runtime_id": "classic-word-q-7c977746",
+      "sha256": null,
+      "reference_sha256": "963ff5577ab9af7db3345b65d7e7a11825f4716d07f915b7b2c1870d314da366",
+      "source_artifact_id": 18025768152,
+      "source_artifact_digest": "sha256:cd8403cecf0df264a4b3651e6ea9c6fca5cf4eeb453bae6e3fdf2ba09c2fd7fb"
+    }
+  ],
+  "full_source_run": 52234387735,
+  "prosody_source_run": 52235517969,
+  "prosody_extra_source_run": 52236149801,
+  "prosody_board_source_run": 52236464991,
+  "content_fixes_source_run": 52236886055
+}
