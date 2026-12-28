@@ -139,7 +139,77 @@
         210,
         130
       ]
+    },
+    "cat-in-bag-tense.svg": {
+      "viewBox": [
+        0,
+        0,
+        440,
+        500
+      ],
+      "base": [
+        220,
+        468
+      ],
+      "tag": [
+        315,
+        205,
+        381,
+        246
+      ],
+      "tie": [
+        274,
+        124
+      ]
+    },
+    "cat-in-bag-open.svg": {
+      "viewBox": [
+        0,
+        0,
+        440,
+        500
+      ],
+      "base": [
+        220,
+        468
+      ],
+      "eyes": [
+        [
+          193,
+          134
+        ],
+        [
+          248,
+          134
+        ]
+      ],
+      "mouth": [
+        220,
+        144
+      ],
+      "tie": [
+        294,
+        181
+      ]
+    },
+    "bag-tag.svg": {
+      "viewBox": [
+        0,
+        0,
+        360,
+        200
+      ],
+      "content": [
+        76,
+        43,
+        314,
+        140
+      ],
+      "hole": [
+        42,
+        90
+      ]
     }
   },
-  "usage": "Board only. Use as state props, never permanent whole-stage frames. Price medallion standalone interstitial; cue paper only question/reveal; ticker plate 1–2 data lines or compact recipient score; microphone optional host-speaking cue; bag tag text not baked; animate gavel separately from block, contact anchors; intercept-token can mirror if direction reversed, but dynamic participant labels outside."
+  "usage": "Board only. Use as state props, never permanent whole-stage frames. Price medallion standalone interstitial; cue paper only question/reveal; ticker plate 1–2 data lines or compact recipient score; microphone optional host-speaking cue; bag tag text not baked; animate gavel separately from block, contact anchors; intercept-token can mirror if direction reversed, but dynamic participant labels outside. Bag closed→tense→open is one-shot progression, all three 440×500 and same base [220,468]; open tag released, separate bag-tag can anchor to tie or become foreground after opening. Do not endlessly loop."
 }
