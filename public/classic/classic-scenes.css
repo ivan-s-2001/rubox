@@ -164,3 +164,40 @@
  .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set .hero-portrait{grid-column:1;grid-row:1;width:min(100%,320px,32vh)}
  .broadcast-intro.theme-green .intro-stage:has(.step-0) .intro-set .intro-host-name{grid-column:1;grid-row:2;justify-self:center;align-self:end;margin:0}
 }
+/* Director's shot: actual question/portrait nodes temporarily move into a
+   reserved set. Controls and score state never wait on animation/audio. */
+.scene-actor{display:none}
+@media(min-width:1450px) and (min-height:780px){
+ .broadcast[data-host-shot=announce] .stage-layout{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+ .broadcast[data-host-shot=announce] .scene-actor{display:grid;grid-template-columns:minmax(0,20fr) minmax(0,80fr);grid-template-rows:1fr;align-items:center;justify-items:center;flex:none;min-height:clamp(130px,19vh,220px);max-height:27vh;width:100%;padding:5px 16px;position:relative}
+ .broadcast[data-host-shot=announce] .scene-actor .host-portrait{width:min(95%,188px,19vh);height:auto;max-height:22vh;grid-column:1;grid-row:1}
+ .broadcast[data-host-shot=announce] .scene-actor .question-text{font:800 clamp(1.7rem,3.2vw,3.8rem)/1.12 Golos,Arial,sans-serif;grid-column:2;grid-row:1;text-align:center;max-width:100%;overflow-wrap:break-word}
+ .broadcast.theme-blue[data-host-shot=announce] .scene-actor .question-text{font-family:Oswald,Golos,sans-serif;color:#fff4d7}
+ .broadcast.theme-blue[data-host-shot=announce] .scene-actor{background:linear-gradient(90deg,#102b63c9,transparent);border-bottom:2px solid #e3b95d}
+ .broadcast.theme-green[data-host-shot=announce] .scene-actor{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);background:#f3e5bf url('/classic/art-stage/word/hanging-paper-scroll.svg') center top/72% auto no-repeat;min-height:clamp(165px,21vh,226px)}
+ .broadcast.theme-green[data-host-shot=announce] .scene-actor .question-text{grid-column:1;grid-row:1;font-family:Podkova,Georgia,serif;color:#193e31;background:#f4e3b9;padding:5px 22px;z-index:1;font-size:clamp(1.45rem,2.7vw,3.2rem)}
+ .broadcast.theme-green[data-host-shot=announce] .scene-actor .host-portrait{grid-column:1;grid-row:2;width:min(100%,112px,11vh);align-self:end}
+ .broadcast.theme-rose[data-host-shot=announce] .scene-actor{grid-template-columns:minmax(0,78fr) minmax(0,22fr);background:linear-gradient(90deg,transparent,#46152c9e);border-bottom:2px solid #e7b46b}
+ .broadcast.theme-rose[data-host-shot=announce] .scene-actor .host-portrait{grid-column:2}
+ .broadcast.theme-rose[data-host-shot=announce] .scene-actor .question-text{grid-column:1;text-align:left;padding-left:clamp(10px,2vw,35px)}
+ .broadcast.theme-gold[data-host-shot=announce] .scene-actor{grid-template-columns:minmax(0,24fr) minmax(0,76fr);background:#1b3c4266;border-bottom:2px solid #6f9c97}
+ .broadcast.theme-gold[data-host-shot=announce] .scene-actor .question-text{text-align:left;font-family:Golos,Arial,sans-serif}
+ .broadcast.theme-violet[data-host-shot=announce] .scene-actor{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-height:clamp(165px,21vh,225px);background:#54266d80;border-bottom:3px solid #ca92d1}
+ .broadcast.theme-violet[data-host-shot=announce] .scene-actor .question-text{grid-column:1;grid-row:1;font-size:clamp(1.45rem,2.85vw,3.4rem);text-align:center}
+ .broadcast.theme-violet[data-host-shot=announce] .scene-actor .host-portrait{grid-column:1;grid-row:2;width:min(100%,115px,11vh)}
+ .broadcast[data-host-shot=announce] .stage{margin:0;min-height:0}
+ .broadcast[data-host-shot=reaction] .stage-layout{display:flex;flex-direction:row;gap:clamp(8px,1vw,22px);align-items:stretch}
+ .broadcast[data-host-shot=reaction] .scene-actor{display:flex;align-items:center;justify-content:center;flex:none;width:clamp(110px,13vw,220px);padding:4px;position:relative}
+ .broadcast[data-host-shot=reaction] .scene-actor .host-portrait{width:95%;height:auto;max-height:32vh}
+ .broadcast.theme-rose[data-host-shot=reaction] .scene-actor,.broadcast.theme-gold[data-host-shot=reaction] .scene-actor{order:2}
+ .broadcast.theme-green[data-host-shot=reaction] .scene-actor{background:url('/classic/art-stage/word/stamp-handle.svg') center 78%/46% auto no-repeat}
+ .broadcast.theme-blue[data-host-shot=reaction] .scene-actor{background:url('/classic/art-stage/board/buzzer-podium.svg') center 66%/75% auto no-repeat}
+ .broadcast[data-host-shot=reaction] .stage{min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .broadcast[data-host-shot=announce] .scene-actor{animation:rb-shot-in 250ms steps(3,end) 1}
+ .broadcast[data-host-shot=announce] .scene-actor .question-text{animation:rb-shot-text 340ms steps(3,end) 100ms 1 backwards!important}
+ .broadcast[data-host-shot=reaction] .scene-actor{animation:rb-shot-in 220ms steps(3,end) 1}
+}
+@keyframes rb-shot-in{from{opacity:.55;filter:brightness(.85)}to{opacity:1;filter:none}}
+@keyframes rb-shot-text{from{opacity:.3;transform:translateY(.12em)}to{opacity:1;transform:none}}

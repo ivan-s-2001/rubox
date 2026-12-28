@@ -83,7 +83,7 @@ else if(s.kind==="word"&&!open)controls=`<span>Ход: <strong>${esc(s.players[s
 else controls=`<span>${open?"Ответ открыт":"Ведущий открывает ответ"}</span>`;
 return `<div class="host-toolbar">${controls}<div class="host-next">${open?btn("next",s.kind==="board"?"К табло →":s.index+1===E.count(s)?"Итоги →":s.kind==="popular"?"Следующий раунд →":"Далее →","","primary"):btn("reveal",s.kind==="word"?"Открыть слово":s.kind==="popular"?"Открыть все ответы":"Открыть ответ",`${s.kind==="closest"&&!Object.keys(s.guesses).length?"disabled":""}`,"primary")}</div></div>`
 }
-function game(){const s=session,f=formats[s.kind],cue=presenterCue||baseCue(s),scene=sceneKey(s),changed=scene!==lastScene;lastScene=scene;let filled=s.kind==="board"?s.used.length:Math.min(s.index+1,E.count(s)),sideHost=(["popular","quiz"].includes(s.kind)||s.kind==="board"&&s.phase!=="board")&&s.phase!=="final";return `<div class="game-shell broadcast theme-${f.theme} directed ${sideHost?"side-host-layout":""} cue-${cue.key} ${changed?"scene-changed":""}"><header class="game-header">${sideHost?"":cameo(s,cue)}<div class="game-meta">${icon(s.kind,"theme-icon")}<span>${esc(f.name)}</span><strong>${filled} / ${E.count(s)}</strong></div><button class="utility-toggle" type="button" data-action="controls" title="Управление (H)" aria-label="Управление (H)" aria-expanded="false">${icon("more")}</button><div class="game-actions">${soundControls()}${s.phase!=="final"?btn("finish","■","aria-label=\"Подвести итог\" title=\"Подвести итог\"","icon-button"):""}${history.length?btn("undo","↶","aria-label=\"Отменить последнее действие\" title=\"Отменить последнее действие\"","icon-button"):""}${btn("fullscreen","⛶","aria-label=\"Полноэкранный режим\"","icon-button")}${btn("exit","×","aria-label=\"Выйти из игры\" title=\"Выйти из игры\"","icon-button")}</div></header><div class="stage-layout ${s.phase==="final"?"final-layout":""}">${sideHost?cameo(s,cue):""}<section class="stage phase-${s.phase}" aria-live="polite">${s.phase==="final"?winner(s):s.phase==="board"?board(s):questionStage(s)}</section></div>${s.phase==="final"?"":scores(s)}${host(s)}</div>`}
+function game(){const s=session,f=formats[s.kind],cue=presenterCue||baseCue(s),scene=sceneKey(s),changed=scene!==lastScene;lastScene=scene;let filled=s.kind==="board"?s.used.length:Math.min(s.index+1,E.count(s)),sideHost=false;return `<div class="game-shell broadcast theme-${f.theme} directed ${sideHost?"side-host-layout":""} cue-${cue.key} ${changed?"scene-changed":""}"><header class="game-header">${sideHost?"":cameo(s,cue)}<div class="game-meta">${icon(s.kind,"theme-icon")}<span>${esc(f.name)}</span><strong>${filled} / ${E.count(s)}</strong></div><button class="utility-toggle" type="button" data-action="controls" title="Управление (H)" aria-label="Управление (H)" aria-expanded="false">${icon("more")}</button><div class="game-actions">${soundControls()}${s.phase!=="final"?btn("finish","■","aria-label=\"Подвести итог\" title=\"Подвести итог\"","icon-button"):""}${history.length?btn("undo","↶","aria-label=\"Отменить последнее действие\" title=\"Отменить последнее действие\"","icon-button"):""}${btn("fullscreen","⛶","aria-label=\"Полноэкранный режим\"","icon-button")}${btn("exit","×","aria-label=\"Выйти из игры\" title=\"Выйти из игры\"","icon-button")}</div></header><div class="stage-layout ${s.phase==="final"?"final-layout":""}">${sideHost?cameo(s,cue):""}<section class="stage phase-${s.phase}" aria-live="polite">${s.phase==="final"?winner(s):s.phase==="board"?board(s):questionStage(s)}</section></div>${s.phase==="final"?"":scores(s)}${host(s)}</div>`}
 // Decorators are tied to fresh committed cues, not every innerHTML refresh.
 let motionEpoch=0,lastMotionCue=null;
 function prepareMotion(){
@@ -118,7 +118,35 @@ function stageMotion(previous){
  if(event==="score-award"||event==="score-penalty")mark(".score-card.impact","score");
  if(event==="final"){mark(".winner-title","winner");mark(".rank-table>div","ranking")}
 }
-function render(){const previous=prepareMotion();try{if(screen==="game"&&session.phase!=="final")sessionStorage.setItem(RUN,JSON.stringify(session));else sessionStorage.removeItem(RUN)}catch{}if(screen!=="game")lastScene="";else if(!presenterCue)presenterCue=baseCue(session);document.body.className=screen==="game"||screen==="intro"?"game-mode":"studio-mode";app.innerHTML=screen==="home"?home():screen==="setup"?setup():screen==="intro"?intro():game();document.title=(screen==="game"||screen==="intro")?formats[session.kind].name+" · RuBox":"RuBox · Телеигры";stageMotion(previous);refreshSoundControls(narrator);syncNarration()}
+// Bounded visual-only shots. No state transition is delayed by the
+// director: the original question and portrait DOM move, never duplicate.
+// A new action cancels the previous shot, including undo/skip/reload.
+let hostShotTimer=null,hostShotRestore=null;
+window.addEventListener("resize",()=>{if(hostShotRestore&&!matchMedia("(min-width:1450px) and (min-height:780px)").matches)hostShotRestore()});
+function playHostShot(){
+ const shell=app.querySelector(".broadcast");
+ if(!shell)return;
+ shell.dataset.hostShot="focus";
+ const event=shell.dataset.eventKind,s=session,q=E.current(s);
+ const announce=["board-select","word-start","popular-start","closest-start","quiz-start"].includes(event);
+ const react=["board-reveal","score-award","score-penalty","word-hit","word-miss","word-reveal","popular-hit","popular-miss","popular-reveal","closest-in","closest-reveal","quiz-reveal"].includes(event);
+ if(!(announce||react)||s.phase==="final"||!q||q.question.length>130||s.players.length>7||matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(min-width:1450px) and (min-height:780px)").matches)return;
+ const layout=shell.querySelector(".stage-layout"),stage=layout?.querySelector(".stage"),host=shell.querySelector(".game-header .screen-host"),portrait=host?.querySelector(".host-portrait"),question=announce?stage?.querySelector(".question-text"):null;
+ if(!layout||!stage||!host||!portrait||announce&&!question)return;
+ const portraitNext=portrait.nextSibling,questionParent=question?.parentElement,questionNext=question?.nextSibling;
+ const actor=document.createElement("section");actor.className="scene-actor "+(announce?"announcement-shot":"reaction-shot");actor.setAttribute("aria-label",announce?"Объявление вопроса":"Реакция ведущего");
+ actor.append(portrait);if(question)actor.append(question);layout.prepend(actor);
+ shell.dataset.hostShot=announce?"announce":"reaction";
+ const epoch=shell.dataset.eventEpoch;
+ hostShotRestore=()=>{
+   if(hostShotTimer!==null){clearTimeout(hostShotTimer);hostShotTimer=null}hostShotRestore=null;
+   if(!shell.isConnected||shell.dataset.eventEpoch!==epoch)return;
+   host.insertBefore(portrait,portraitNext?.parentNode===host?portraitNext:null);
+   if(question&&questionParent?.isConnected)questionParent.insertBefore(question,questionNext?.parentNode===questionParent?questionNext:null);
+   question?.removeAttribute("data-motion-target");host.removeAttribute("data-motion-target");portrait.querySelector(".gesture-strip")?.removeAttribute("data-gesture");actor.remove();shell.dataset.hostShot="focus";
+ };hostShotTimer=setTimeout(hostShotRestore,announce?1250:950);
+}
+function render(){if(hostShotTimer!==null){clearTimeout(hostShotTimer);hostShotTimer=null}hostShotRestore=null;const previous=prepareMotion();try{if(screen==="game"&&session.phase!=="final")sessionStorage.setItem(RUN,JSON.stringify(session));else sessionStorage.removeItem(RUN)}catch{}if(screen!=="game")lastScene="";else if(!presenterCue)presenterCue=baseCue(session);document.body.className=screen==="game"||screen==="intro"?"game-mode":"studio-mode";app.innerHTML=screen==="home"?home():screen==="setup"?setup():screen==="intro"?intro():game();document.title=(screen==="game"||screen==="intro")?formats[session.kind].name+" · RuBox":"RuBox · Телеигры";stageMotion(previous);playHostShot();refreshSoundControls(narrator);syncNarration()}
 function changeScreen(next){screen=next;flash="";render()}
 function feedback(msg){const el=app.querySelector(".error");if(el)el.textContent=msg;else{const old=app.querySelector(".toast");old?.remove();const note=document.createElement("p");note.className="toast";note.setAttribute("role","alert");note.textContent=msg;app.append(note);setTimeout(()=>note.remove(),3200)}}
 function ask(msg,fn){confirmAction=fn;confirmBody.innerHTML=`<h2>${esc(msg)}</h2><div class="confirm-buttons"><button data-confirm="no">Отмена</button><button class="primary" data-confirm="yes">Продолжить</button></div>`;confirmDialog.showModal()}
