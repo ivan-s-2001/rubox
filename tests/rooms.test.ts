@@ -30,3 +30,17 @@ test('stale same-actor readiness cannot reverse a later decision, other players 
  assert.equal(rooms.snapshot(aa.room,aa.actor).players[0].ready,false);
  assert.equal(rooms.snapshot(bb.room,bb.actor).players[1].ready,true);
 });
+test('new match epoch rejects never delivered old submit even on identical round/phase',()=>{
+ const items=Array.from({length:4},(_,i)=>({id:'i'+i,question:'Вопрос '+i,answer:i,unit:'шт.',explanation:'Тест',source:'',category:'Тест'}));
+ const rooms=new Rooms(()=>[],4,10,()=>items);const h=rooms.create(),a=rooms.auth(h.code,h.token)!;rooms.connect(a.room,a.actor,'host');const ps=Array.from({length:4},(_,i)=>{const p=rooms.join(h.code,'Игрок '+i);const q=rooms.auth(p.code,p.token)!;rooms.connect(q.room,q.actor,'socket'+i);return q});
+ let seq=0;const cmd=(actor:typeof a.actor,type:string,extra:Record<string,unknown>={})=>rooms.command(a.room,actor,{id:'epoch-test-'+String(++seq).padStart(6,'0'),revision:rooms.snapshot(a.room,actor).revision,type,...extra});
+ const ready=()=>{for(const p of ps)assert.ok(cmd(p.actor,'ready',{ready:true}).ok)};
+ ready();assert.ok(cmd(a.actor,'start').ok);const old=rooms.snapshot(a.room,a.actor);assert.ok(old.gameEpoch&&old.game);const phaseId=old.game!.phaseId;
+ while(a.room.game?.deadlineAt!=null)rooms.tick(a.room.game.deadlineAt);
+ assert.equal(a.room.game?.phase,'final');assert.ok(cmd(a.actor,'return').ok);ready();assert.ok(cmd(a.actor,'start').ok);
+ const fresh=rooms.snapshot(a.room,a.actor);assert.notEqual(fresh.gameEpoch,old.gameEpoch);
+ assert.equal(cmd(ps[0].actor,'submit',{phaseId,gameEpoch:old.gameEpoch,value:7,revision:old.revision}).ok,false);
+ assert.equal(cmd(ps[0].actor,'submit',{phaseId:fresh.game!.phaseId,gameEpoch:old.gameEpoch,value:7}).ok,false);
+ assert.ok(cmd(ps[0].actor,'submit',{phaseId:fresh.game!.phaseId,gameEpoch:fresh.gameEpoch,value:7}).ok);
+ assert.ok(cmd(ps[1].actor,'submit',{phaseId:fresh.game!.phaseId,gameEpoch:fresh.gameEpoch,value:8,revision:fresh.revision}).ok);
+});

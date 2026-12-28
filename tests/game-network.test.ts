@@ -31,7 +31,7 @@ test('actual server keeps bank and player guesses private, validates atomic edit
   const views=new Map<Socket,Snapshot>();
   const connect=async(c:any)=>{const s=io(base,{auth:{code:c.code,token:c.token},transports:['websocket'],reconnection:false});sockets.push(s);s.on('snapshot',(v:Snapshot)=>views.set(s,v));await new Promise<void>((resolve,reject)=>{s.once('snapshot',()=>resolve());s.once('connect_error',reject)});return s}
   const tv=await connect(host),phones=[];for(const player of players)phones.push(await connect(player));
-  const command=(s:Socket,c:Omit<Command,'id'|'revision'> & Record<string,unknown>,id=randomUUID())=>new Promise<Ack>((resolve,reject)=>s.timeout(3000).emit('command',{...c,id,revision:views.get(s)!.revision},(error:unknown,ack:Ack)=>error?reject(error):resolve(ack)));
+  const command=(s:Socket,c:Omit<Command,'id'|'revision'> & Record<string,unknown>,id=randomUUID())=>new Promise<Ack>((resolve,reject)=>s.timeout(3000).emit('command',{...c,id,revision:views.get(s)!.revision,gameEpoch:views.get(s)!.gameEpoch},(error:unknown,ack:Ack)=>error?reject(error):resolve(ack)));
   for(const p of phones)assert.ok((await command(p,{type:'ready',ready:true})).ok);
   await new Promise(r=>setTimeout(r,50));assert.ok((await command(tv,{type:'start'})).ok);await new Promise(r=>setTimeout(r,50));
   const g=views.get(tv)!.game!;assert.equal(g.phase,'prompt');assert.ok(!Object.hasOwn(g,'result'));assert.ok(!Object.hasOwn(g.question!,'answer'));
