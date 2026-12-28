@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "character": "Аркадий",
+  "purpose": "independent closely-framed reaction shots; no continuous loop, no overlay on ordinary gameplay",
+  "canvas": [
+    512,
+    512
+  ],
+  "layerOrder": [
+    "stage/background",
+    "rear",
+    "desk/counter",
+    "separate lever",
+    "foreground"
+  ],
+  "shots": [
+    {
+      "id": "ironic",
+      "cue": "miss or humorous answer, only if worth cut",
+      "anchor": {
+        "deskY": 469,
+        "elbow": [
+          75,
+          462
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "tip": [
+          429,
+          444
+        ],
+        "grip": false
+      },
+      "full": "ironic.webp",
+      "rear": "ironic-back.webp",
+      "foreground": "ironic-front.webp"
+    },
+    {
+      "id": "surprise",
+      "cue": "rare bonus/cat reveal",
+      "anchor": {
+        "deskY": 469,
+        "elbow": [
+          75,
+          462
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "tip": [
+          434,
+          441
+        ],
+        "grip": true
+      },
+      "full": "surprise.webp",
+      "rear": "surprise-back.webp",
+      "foreground": "surprise-front.webp"
+    },
+    {
+      "id": "pleased",
+      "cue": "important successful event/finale",
+      "anchor": {
+        "deskY": 469,
+        "elbow": [
+          75,
+          462
+        ]
+      },
+      "lever": {
+        "pivot": [
+          425,
+          493
+        ],
+        "tip": [
+          437,
+          441
+        ],
+        "grip": true
+      },
+      "full": "pleased.webp",
+      "rear": "pleased-back.webp",
+      "foreground": "pleased-front.webp"
+    }
+  ],
+  "notes": [
+    "Distinct reactions are cut-only, not an animation sequence; hold briefly per semantic cue then leave.",
+    "Use as dedicated close-up shot, can render larger than presenter intro. Same anchor and destination for both split layers. Never leave visible torso crop.",
+    "Independent grip positions for each reaction. Counter and lever remain separate scene props.",
+    "Generated from approved original RuBox character. No borrowed external art."
+  ]
+}
