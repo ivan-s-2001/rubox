@@ -1,8 +1,8 @@
 /* Board-only presentation coordinator; never mutates engine, timer or player data. */
 const SHOTS = new Set(["opening","intro","lobby","board","selected","category","question","answering","closed","answer","reveal","reaction","score","final","cat","cat-transfer","auction","auction-bids","intercept","buzz"]);
-const CUES = new Set(["intro","category","question","reveal","award","penalty","return","score","final","cat-transfer","auction-bids","buzz","answer-claim","neutral"]);
+const CUES = new Set(["intro","category","question","reveal","award","penalty","return","score","final","cat-transfer","auction-bids","auction-resolve","buzz","answer-claim","neutral"]);
 const REACTION = new Set(["award","penalty","cat-transfer","buzz","answer-claim"]);
-const GESTURE = new Set(["intro","category","reveal","award","penalty","score","final","cat-transfer","auction-bids","buzz"]);
+const GESTURE = new Set(["intro","category","reveal","award","penalty","score","final","cat-transfer","auction-bids","auction-resolve","buzz"]);
 
 export function createBoardMotion(){
   let current = null, lastEpoch = null, voicePlaying = false;

@@ -28,6 +28,14 @@
 @keyframes boardSeal{0%,100%{transform:none}33%{transform:scale(.97)}66%{transform:scale(1.015)}}
 @keyframes boardBuzzer{0%,100%{filter:none;transform:none}50%{filter:brightness(1.12);transform:scale(.98)}}
 
+/* Original board-v2 artwork anchors from art director (native viewBoxes).
+   Gavel is its own SVG, block separate and stationery. This cue is only after confirmed auction resolution, never on a private bid. */
+.board-world :is([data-board-motion="transfer-object"],[data-motion-role="bag"]){transform-origin:62.27% 24.8%}
+.board-world [data-board-motion="auction-gavel"]{transform-origin:93.27% 86.36%}
+.board-world[data-board-animate="true"][data-board-cue="auction-resolve"] [data-board-motion="auction-gavel"]{animation:boardGavel 360ms steps(3,end) both}
+.board-world[data-board-animate="true"][data-board-cue="cat-transfer"] [data-board-react="true"] [data-board-motion="claim"]{animation:boardBuzzer 280ms steps(2,end) both}
+@keyframes boardGavel{0%,100%{transform:none}33%{transform:rotate(-5deg)}66%{transform:rotate(0deg)}}
+
 /* Optional real cel strip. Dedicated element: same geometry as normal host portrait.
    Use as the sole portrait visual (no full body underneath); only mark when assets available.
    The artwork is the existing original RGBA 3×724 sheet, not a cut-out puppet transform.
