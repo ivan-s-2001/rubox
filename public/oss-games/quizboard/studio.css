@@ -73,7 +73,7 @@
 
 /* Broadcast reveal: maintain a legible centered question + result, not a tiny top caption. */
 .sv-q--shown .sv-q-text.is-s{flex:1;align-items:flex-end;font-size:48px;line-height:1.18;margin:18px 0 24px;padding-bottom:0}
-.sv-q--shown .sv-answer{margin:0 auto auto;max-width:1450px;padding:24px 60px 30px}
+.sv-q--shown .sv-answer{margin:0 auto 30px;max-width:1450px;padding:24px 60px 30px}
 .sv-q--shown .sv-answer-text{font-size:82px}
 .sv-q--shown .sv-answer-label{font-size:30px}
 .sv-who-chip{font-size:36px;font-weight:800}
