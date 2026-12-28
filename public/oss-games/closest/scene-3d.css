@@ -1,0 +1,104 @@
+/* Only when actual WebGL stage has mounted. Original layout is the fallback. */
+.closest-3d-world{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.closest-webgl .tv-screen{z-index:1}
+.closest-webgl .closest-home-wrap{background:linear-gradient(90deg,rgba(41,29,49,.92),rgba(41,29,49,.55) 54%,rgba(41,29,49,.88));border-radius:8px}
+.closest-webgl .qz-join,.closest-webgl .qz-lobby-right{background:rgba(41,29,49,.88);padding:24px;border-radius:8px}
+.closest-webgl .qz-intro--special{background:rgba(41,29,49,.90)}
+.closest-webgl .qz-show:has(.qz-number) .qz-q-top{min-height:145px;background:rgba(41,29,49,.80);padding:12px 24px;border-radius:6px}
+.closest-webgl .qz-show:has(.qz-number) .qz-zone{display:flex;flex-direction:column;gap:4px;position:relative;min-height:0;margin-top:8px}
+.closest-webgl .qz-number{width:100%;height:315px;flex:none;border:none;background:none;box-shadow:none;padding:0;position:relative;align-items:center;justify-content:flex-start;overflow:visible}
+.closest-webgl .qz-number-big{background:rgba(41,29,49,.92);color:#ffad75;line-height:1.04;font-size:80px;max-width:100%;padding:5px 25px;border-radius:4px}
+.closest-webgl .qz-number-big.is-shown{color:#fff1df;font-size:65px!important}
+.closest-webgl .qz-number-note{margin-top:0;font-size:24px;padding:4px 14px;background:rgba(41,29,49,.88);color:#fff1df;border-radius:3px}
+.closest-webgl .qz-number .closest-line{display:none}
+.closest-webgl .qz-guesses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:5px 20px}
+.closest-webgl .qz-guesses:empty::before{display:block;grid-column:1/-1;background:rgba(41,29,49,.83);padding:10px;font-size:28px;line-height:1.1}
+.closest-webgl .closest-guess-head{grid-column:1/-1;margin:0;padding:3px 14px;background:rgba(41,29,49,.88);font-size:18px}
+.closest-webgl .closest-guess-head span:nth-child(2),.closest-webgl .closest-guess-head span:nth-child(3),.closest-webgl .closest-guess-head span:last-child{width:auto;flex:0 1 auto}
+.closest-webgl .qz-guess,.closest-webgl .qz-guesses[data-count] .qz-guess{height:42px;min-height:42px;background:rgba(41,29,49,.92);border:1px solid #775b70;border-left:7px solid var(--token-color,#c7a69c);gap:10px}
+.closest-webgl .qz-guess span,.closest-webgl .qz-guesses[data-count] .qz-guess span{font-size:23px}
+.closest-webgl .qz-guess-name{min-width:0;flex:1}
+.closest-webgl .qz-guess-val{width:28%}
+.closest-webgl .qz-guess-distance{width:28%}
+.closest-webgl .qz-guess-distance::before{content:'разн. ';font-size:15px}
+.closest-webgl .qz-guess-gain{width:12%}
+.closest-webgl .qz-show:has(.qz-number-big.is-shown) .qz-strip{display:none}
+.closest-webgl .qz-expl{padding:9px 16px;margin-top:10px;background:rgba(41,29,49,.90);font-size:24px;line-height:1.15;max-width:none}
+.closest-webgl .qz-show:has(.qz-number) .tv-hints{margin-top:8px}
+.closest-webgl .qz-board,.closest-webgl .closest-final-top,.closest-webgl .closest-final-grid{background:rgba(41,29,49,.87);border-radius:8px;padding:14px}
+.closest-webgl .qz-row{background:rgba(57,41,65,.93)}
+.closest-webgl .closest-final-top{margin:8px auto 16px;width:86%}
+.closest-webgl .closest-final-grid{padding:8px 14px}
+.closest-3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.closest-3d-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;display:block;font:800 22px/1 Golos,Arial,sans-serif;color:#291d31;background:#f6e8cb;padding:5px 8px;border-radius:3px}.closest-3d-label.truth{font-size:23px;background:#ffcd86;color:#291d31;letter-spacing:.04em}
+
+.closest-webgl .closest-home .tv-header{display:none}
+.closest-webgl .closest-home-wrap{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:0;padding:16px 70px 12px;background:none}
+.closest-webgl .closest-home-left{text-align:center}
+.closest-webgl .closest-home-left .closest-kicker{font-size:26px}
+.closest-webgl .closest-title{white-space:normal;font-size:116px;line-height:1;margin:8px 0 15px}
+.closest-webgl .closest-rule{max-width:1300px;margin:0 auto;font-size:29px;line-height:1.26}
+.closest-webgl .closest-range-art{display:none}
+.closest-webgl .closest-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 25px}
+.closest-webgl .closest-mode{min-height:145px;font-size:42px!important;padding:24px 36px!important;background:rgba(41,29,49,.92)}
+.closest-webgl .closest-mode small{font-size:25px;margin-top:8px}
+.closest-webgl .closest-home-links{grid-column:1/-1;justify-content:center}
+.closest-webgl .qz-show:has(.qz-number) .qz-q-top .tv-eyebrow{display:none}
+.closest-webgl .qz-show:has(.qz-number) .qz-q-top{background:none;padding:10px 24px;min-height:145px;align-items:center}
+.closest-webgl .qz-number-big:not(.is-shown){visibility:hidden}
+.closest-webgl .qz-number-note{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:95%;text-overflow:ellipsis;overflow:hidden}
+.closest-webgl .qz-number:has(.qz-number-big.is-shown) .qz-number-note{top:-60px;right:26px;left:auto;bottom:auto;transform:none}
+.closest-webgl .qz-number-big.is-shown{position:absolute;top:-146px;right:26px;font-size:58px!important;max-width:600px;background:none;color:#ffad75;text-align:right;padding:0}
+.closest-webgl .qz-number-big.is-shown::before{content:'ВЕРНЫЙ ОТВЕТ';display:block;font:800 21px/1.1 Golos,Arial,sans-serif;letter-spacing:.07em;color:#d6b9c9;margin-bottom:8px}
+.closest-webgl .qz-show:has(.qz-number-big.is-shown) .qz-q-textwrap{max-width:1160px}
+.closest-webgl .closest-guess-head{display:none}
+.closest-webgl .qz-guess-val::before{content:'ответ ';font-size:15px;color:#d6b9c9}
+.closest-3d-label.group{font-size:26px;background:#ffcd86;color:#291d31;border:2px solid #392941;z-index:2;padding:7px 12px}
+.closest-webgl .closest-mode.is-focus{background:#ffad75;color:#291d31}.closest-webgl .closest-mode.is-focus small{color:#291d31}
+
+.closest-webgl .qz-board{width:53%;margin:16px 0 0 auto;padding:10px 18px;background:rgba(41,29,49,.86)}
+.closest-webgl .qz-board-title{margin:2px 0 16px}.closest-webgl .qz-board .tv-eyebrow{font-size:23px}
+.closest-webgl .closest-final .tv-body{align-items:flex-end}
+.closest-webgl .closest-final-top{margin:8px 0 12px auto;width:54%;padding:10px 18px}
+.closest-webgl .closest-winner{font-size:47px;margin:9px auto;line-height:1.13}
+.closest-webgl .closest-final-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:54%;margin:10px 0 0 auto;gap:8px;padding:10px 15px}
+.closest-webgl .closest-final-row{font-size:25px;padding:11px 12px;gap:8px}
+.closest-webgl .closest-final-row b{min-width:28px;font-size:27px}
+.closest-webgl .closest-final-buttons{width:54%;margin:20px 0 8px auto;gap:13px}
+.closest-webgl .closest-final-buttons .tv-btn{font-size:27px;min-height:65px;padding:12px 18px}
+.closest-3d-label.rank{font-size:36px;color:#ffad75;background:#392941;padding:6px 12px;border:1px solid #ffad75}
+
+.closest-webgl .qz-guess span,.closest-webgl .qz-guesses[data-count] .qz-guess span{font-size:25px}
+.closest-webgl .qz-guess-val::before,.closest-webgl .qz-guess-distance::before{font-size:16px}
+
+/* Native controls remain focusable/semantic. Their visual backings are the
+   camera-aligned 3D mesh plates, not an ordinary HTML dashboard. */
+.closest-webgl .closest-home-wrap,
+.closest-webgl .closest-mode,
+.closest-webgl .closest-mode.is-focus,
+.closest-webgl .closest-home-links .tv-btn,
+.closest-webgl .qz-join,.closest-webgl .qz-lobby-right,
+.closest-webgl .qz-lobby-opts [data-focus],
+.closest-webgl .qz-lobby-head .tv-btn,
+.closest-webgl .qz-intro--special,
+.closest-webgl .qz-guess,.closest-webgl .qz-guess.is-won,
+.closest-webgl .qz-number-note,
+.closest-webgl .qz-guesses:empty::before,
+.closest-webgl .qz-board,.closest-webgl .qz-row,
+.closest-webgl .closest-final-top,.closest-webgl .closest-final-grid,
+.closest-webgl .closest-final-row,.closest-webgl .closest-final-row.is-first,
+.closest-webgl .closest-final-buttons .tv-btn{background:transparent!important;box-shadow:none;border-color:transparent}
+.closest-webgl .qz-player{background:none;border-color:transparent}
+.closest-webgl .closest-final-row.is-first,.closest-webgl .closest-final-row.is-first b{color:#ffad75}
+.closest-webgl .qz-guess{border-left-color:var(--token-color,#c7a69c)}
+.closest-webgl .qz-expl{background:none}
+.closest-webgl .qz-row.is-lead .qz-row-place{background:transparent;color:#ffad75}
+.closest-webgl .closest-mode.is-focus,.closest-webgl .closest-mode.is-focus small,
+.closest-webgl .closest-home-links .tv-btn.is-focus,
+.closest-webgl .closest-final-buttons .tv-btn.is-focus{color:#291d31}
+
+.closest-webgl .qz-guess-val,.closest-webgl .qz-guess-distance,.closest-webgl .qz-guess-gain{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.closest-webgl .qz-guess-val::before,.closest-webgl .qz-guess-distance::before{content:none}
+.closest-webgl .qz-guesses .closest-guess-head{display:grid!important;grid-template-columns:1fr 1fr;gap:20px;grid-column:1/-1;background:none;padding:0 12px;margin:0;font:700 16px/1 Golos,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#ebd1da}
+.closest-webgl .closest-guess-head span{display:none!important}
+.closest-webgl .qz-guesses .closest-guess-head::before,.closest-webgl .qz-guesses .closest-guess-head::after{content:'Игрок  ·  Ответ  ·  Разница  ·  Очки';display:block;text-align:right}
+.closest-webgl .qz-guess,.closest-webgl .qz-guesses[data-count] .qz-guess{height:39px;min-height:39px}

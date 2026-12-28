@@ -17,6 +17,6 @@
       return {question,answer,min,max,unit,comment,source};
     });
   }
-  function load(){try{const p=JSON.parse(localStorage.getItem(KEY));if(!p)return validate(root.RUBOX_CLOSEST_BANK);if(p.schema!=='rubox-oss-pack'||p.version!==1||p.game!=='closest')throw Error('Неверный формат набора');return validate(p.items);}catch(e){root.CLOSEST_LOAD_ERROR=e.message;return validate(root.RUBOX_CLOSEST_BANK)}}
+  function load(){try{const winter=new URLSearchParams(location.search).get('pack')==='winter';const p=winter?root.RuBoxWinterPack:JSON.parse(localStorage.getItem(KEY));if(winter&&!p)throw Error('Новогодний набор недоступен');if(!p)return validate(root.RUBOX_CLOSEST_BANK);if(p.schema!=='rubox-oss-pack'||p.version!==1||p.game!=='closest')throw Error('Неверный формат набора');return validate(p.items);}catch(e){root.CLOSEST_LOAD_ERROR=e.message;return validate(root.RUBOX_CLOSEST_BANK)}}
   root.ClosestContent={KEY,MAX,validate,load};
 })(window);
