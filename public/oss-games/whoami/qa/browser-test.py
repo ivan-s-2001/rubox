@@ -3,6 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[3]
 PROOF=Path(os.environ.get('WHOAMI_PROOF_DIR','/tmp/rubox-whoami-proof'));PROOF.mkdir(parents=True,exist_ok=True)
+N=int(os.environ.get('WHOAMI_PLAYER_COUNT','5'));W=int(os.environ.get('WHOAMI_WIDTH','1920'));H=int(os.environ.get('WHOAMI_HEIGHT','1080'))
 hub_script=os.environ['WHOAMI_HUB_SCRIPT']
 hub='http://127.0.0.1:8963'
 url='http://127.0.0.1:8964/oss-games/whoami/index.html?hub='+hub+'&lang=ru'
@@ -35,6 +36,8 @@ def shot(p,n):
  p.wait_for_timeout(500 if n!='07-result' else 2400)
  if n in ['03-tv-show','04-play','05-claim','06-reveal']:
   g=p.evaluate("(()=>{let s=document.querySelector('.tv-stage');let r=s.getBoundingClientRect();return [s.scrollLeft,s.scrollTop,r.x,r.y,r.width,r.height]})()");print('GEOM',n,g,flush=True);assert g[0:2]==[0,0],g
+  if n=='06-reveal':
+   b=p.locator('.reveal-card:visible').first.bounding_box();assert b and b['x']>=g[2] and b['x']+b['width']<=g[2]+g[4] and b['y']>=g[3] and b['y']+b['height']<=g[3]+g[5],b
  p.screenshot(path=str(PROOF/(n+'.png')))
 def word(p):return p.evaluate("document.querySelector('.cardbox .word')?.textContent?.trim() || null")
 try:
@@ -43,7 +46,7 @@ try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
   errors=[]
-  tv=b.new_page(viewport={'width':1920,'height':1080})
+  tv=b.new_page(viewport={'width':W,'height':H})
   tv.on('pageerror',lambda e: errors.append(str(e)))
   tv.goto(url)
   check(wait(lambda:tv.evaluate('WhoApp.hub().usable')),'TV connects to real Party Hub via LAN query')
@@ -52,14 +55,14 @@ try:
   tv.locator('[data-id="mode-classic"]').click()
   check(wait(lambda:screen(tv,'lobby')),'PC mouse opens native classic lobby')
   code=tv.evaluate('WhoApp.hub().code');check(len(code)==4,'real room code')
-  names=['Игрок 1','Игрок 2','Игрок 3','Игрок 4','Игрок 5']
+  names=['Участник '+str(i+1) for i in range(N)]
   ps=[]
   for n in names:
    ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
    p=ctx.new_page(); p.on('pageerror',lambda e: errors.append(str(e)))
    p.goto(hub+'/?r='+code+'&l=ru')
    p.fill('#name',n);p.tap('#go');ps.append(p)
-  check(wait(lambda:tv.locator('.pl').count()==5),'five distinct phone browser sessions joined')
+  check(wait(lambda:tv.locator('.pl').count()==N),f'{N} distinct phone browser sessions joined')
   shot(tv,'02-lobby')
   tv.locator('[data-id="opt-rules"]').click()
   for _ in range(3): tv.locator('[data-id="opt-showSec"]:visible').click()
@@ -68,7 +71,7 @@ try:
   tv.locator('[data-id="start"]:visible').click()
   check(wait(lambda:screen(tv,'game') and state(tv)['phase']=='deal'),'classic deal starts')
   G=state(tv);cards={G['P'][i]['name']:G['P'][i]['card']['t'] for i in G['seq']}
-  check(len(set(cards.values()))==5,'five unique secret cards')
+  check(len(set(cards.values()))==N,f'{N} unique secret cards')
   check(all(not contains(tv,c) for c in cards.values()),'no unguessed card on TV')
   check(wait(lambda:all(word(p)==cards[n] for n,p in zip(names,ps)),14),'each phone displays its assigned card during show window')
   shot(ps[0],'03-phone-card');shot(tv,'03-tv-show')
@@ -80,7 +83,7 @@ try:
   time.sleep(2)
   tap(ps[1],'Нет');check(wait(lambda:state(tv)['turn']!=first),'no moves turn')
   G=state(tv);current=G['P'][G['turn']]['name'];player=ps[names.index(current)]
-  old=G['turn'];player.reload();check(wait(lambda:state(tv)['seq'].count(old)==1 and len(state(tv)['seq'])==5),'player reload retains seat and no duplicate')
+  old=G['turn'];player.reload();check(wait(lambda:state(tv)['seq'].count(old)==1 and len(state(tv)['seq'])==N),'player reload retains seat and no duplicate')
   check(wait(lambda:'твой ход' in player.locator('body').inner_text().lower()),'reloaded active phone receives correct role')
   check(not contains(player,cards[current]),'reconnected active phone sees no unguessed card')
   tap(player,'Я знаю, кто я!');check(wait(lambda:bool(state(tv)['verify'])),'claim opens review')
@@ -89,7 +92,7 @@ try:
   check(not contains(player,cards[current]),'claimant cannot see own answer before verdict')
   check(all(not contains(tv,c) for c in cards.values()),'TV still withholds secrets during vote')
   shot(tv,'05-claim')
-  for p in others[:3]:
+  for p in others[:len(others)//2+1]:
    tap(p,'Да, угадано')
   check(wait(lambda:state(tv)['P'][old]['done']=='guessed'),'majority confirmation reveals correct card')
   check(wait(lambda:contains(tv,cards[current])),'public TV reveals only guessed card')
