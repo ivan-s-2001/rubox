@@ -1,14 +1,15 @@
+import {createGame,applyGameAction,getPublicView,getPlayerView,type Game} from '../src/games/na-glaz/rules';
 import {randomBytes,randomUUID} from 'node:crypto';
 import type {Ack,Command,Credential,Role,Snapshot,PlayerPublic} from '../src/protocol';
 type Actor={id:string;token:string;role:Role;sockets:Set<string>;acks:Map<string,Ack>};
 type Player=Actor&{name:string;ready:boolean;readyRevision:number};
-type Room={code:string;phase:'lobby'|'session';revision:number;host:Actor;players:Player[];touched:number};
+type Room={code:string;phase:'lobby'|'session';revision:number;host:Actor;players:Player[];touched:number;game?:Game};
 const token=()=>randomBytes(32).toString('base64url');
 const actor=(role:Role):Actor=>({id:randomUUID(),token:token(),role,sockets:new Set(),acks:new Map()});
 const normalize=(s:string)=>s.normalize('NFKC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('ru');
 export class Rooms {
  private rooms=new Map<string,Room>();
- constructor(readonly urls:(code:string)=>string[],readonly minimum=4,readonly maximum=10){}
+ constructor(readonly urls:(code:string)=>string[],readonly minimum=4,readonly maximum=10,readonly items?:()=>unknown){}
  create():Credential {
   for(const [code,r] of this.rooms) if(Date.now()-r.touched>12*3600_000&&!r.host.sockets.size&&!r.players.some(p=>p.sockets.size)) this.rooms.delete(code);
   if(this.rooms.size>=32) throw Error('Слишком много комнат');
@@ -32,7 +33,7 @@ export class Rooms {
  snapshot(r:Room,a:Actor):Snapshot {
   const players:PlayerPublic[]=r.players.map(p=>({id:p.id,name:p.name,ready:p.ready,online:!!p.sockets.size}));
   const base={code:r.code,phase:r.phase,revision:r.revision,players,minimum:this.minimum,maximum:this.maximum,hostOnline:!!r.host.sockets.size};
-  return a.role==='host'?{...base,role:'host',joinUrls:this.urls(r.code)}:{...base,role:'player',me:{id:a.id,ready:!!players.find(p=>p.id===a.id)?.ready}};
+  return a.role==='host'?{...base,role:'host',joinUrls:this.urls(r.code),game:r.game?getPublicView(r.game,r.players.map((p,seat)=>({id:p.id,name:p.name,seat}))):undefined}:{...base,role:'player',me:{id:a.id,ready:!!players.find(p=>p.id===a.id)?.ready},game:r.game?getPlayerView(r.game,a.id):undefined};
  }
  command(r:Room,a:Actor,raw:unknown):Ack {
   const fail=(error:string)=>({ok:false,revision:r.revision,error});
@@ -42,14 +43,17 @@ export class Rooms {
   const prior=a.acks.get(c.id);if(prior)return prior;
   if(a.acks.size>=4096)return fail('Лимит команд сессии');
   let ack:Ack;
-  if(!Number.isSafeInteger(c.revision)||c.revision<0||c.revision>r.revision||(c.type!=='ready'&&c.revision!==r.revision))ack=fail('Состояние изменилось. Повторите действие.');
+  if(!Number.isSafeInteger(c.revision)||c.revision<0||c.revision>r.revision||(!['ready','submit'].includes(c.type)&&c.revision!==r.revision))ack=fail('Состояние изменилось. Повторите действие.');
   else if(c.type==='ready'&&a.role==='player'&&r.phase==='lobby'&&typeof c.ready==='boolean'){
    const p=r.players.find(p=>p.id===a.id)!;if(c.revision<p.readyRevision)ack=fail('Готовность уже изменена. Повторите действие.');else{p.ready=c.ready;this.bump(r);p.readyRevision=r.revision;ack={ok:true,revision:r.revision};}
   }else if(c.type==='start'&&a.role==='host'&&r.phase==='lobby'&&r.players.length>=this.minimum&&r.players.every(p=>p.ready&&p.sockets.size)){
-   r.phase='session';this.bump(r);ack={ok:true,revision:r.revision};
+   try{if(this.items)r.game=createGame({items:this.items(),playerIds:r.players.map(p=>p.id),seed:randomBytes(4).readUInt32LE(),now:Date.now()});r.phase='session';this.bump(r);ack={ok:true,revision:r.revision}}catch(e){ack=fail(e instanceof Error?e.message:'Невозможно начать игру')}
+  }else if((c.type==='submit'||c.type==='advance')&&r.game){const result=applyGameAction(r.game,{role:a.role,id:a.id},c,Date.now());if(result.game!==r.game){r.game=result.game;this.bump(r)}ack=result.ok?{ok:true,revision:r.revision}:fail(result.error)
+  }else if(c.type==='return'&&a.role==='host'&&r.game?.phase==='final'){r.game=undefined;r.phase='lobby';for(const p of r.players){p.ready=false;p.readyRevision=r.revision+1}this.bump(r);ack={ok:true,revision:r.revision}
   }else if(c.type==='close'&&a.role==='host'){this.rooms.delete(r.code);this.bump(r);ack={ok:true,revision:r.revision}}
   else ack=fail('Действие сейчас недоступно');
   a.acks.set(c.id,ack);return ack;
  }
+ tick(now=Date.now()){const changed:string[]=[];for(const r of this.rooms.values()){if(!r.game||r.game.deadlineAt===null||r.game.deadlineAt>now)continue;const a=applyGameAction(r.game,{role:'host',id:r.host.id},{type:'tick',phaseId:r.game.phaseId},now);if(a.game!==r.game){r.game=a.game;this.bump(r);changed.push(r.code)}}return changed}
  exists(code:string){return this.rooms.has(code)}
 }

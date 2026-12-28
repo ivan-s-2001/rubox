@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "На глаз! — набор вопросов",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "game",
+    "title",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": "na-glaz-pack"
+    },
+    "version": {
+      "const": 1
+    },
+    "game": {
+      "const": "na-glaz"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "items": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "question",
+          "answer",
+          "unit",
+          "explanation",
+          "source",
+          "category"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^$|^https://"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        }
+      }
+    }
+  }
+}

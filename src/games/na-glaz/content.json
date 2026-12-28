@@ -1,0 +1,152 @@
+{
+  "schema": "na-glaz-pack",
+  "version": 1,
+  "game": "na-glaz",
+  "title": "Удивительные числа",
+  "items": [
+    {
+      "id": "venus-day",
+      "question": "Сколько часов длится один солнечный день на Венере?",
+      "answer": 2802,
+      "unit": "часов",
+      "explanation": "От восхода до следующего восхода на Венере проходит 2802 земных часа, то есть почти 117 суток.",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "category": "Космос"
+    },
+    {
+      "id": "hubble-orbit",
+      "question": "За сколько минут телескоп «Хаббл» примерно облетает Землю?",
+      "answer": 95,
+      "unit": "минут",
+      "explanation": "Один виток занимает около полутора часов.",
+      "source": "https://science.nasa.gov/mission/hubble/overview/hubble-by-the-numbers/",
+      "category": "Космос"
+    },
+    {
+      "id": "webb-gold",
+      "question": "Сколько граммов золота находится на отражающих поверхностях зеркал телескопа «Джеймс Уэбб», по оценке NASA?",
+      "answer": 50,
+      "unit": "граммов",
+      "explanation": "Золота всего около 50 граммов: оно нанесено очень тонким слоем.",
+      "source": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/telescope-overview/",
+      "category": "Космос"
+    },
+    {
+      "id": "sandcastle-2021",
+      "question": "Какой высоты был гигантский замок из песка, возведённый в датском Блокхусе в 2021 году?",
+      "answer": 2116,
+      "unit": "см",
+      "explanation": "Высота составила 21,16 метра. Почти семиэтажный дом из песка!",
+      "source": "https://www.guinnessworldrecords.com/world-records/tallest-sandcastle",
+      "category": "Рекорды"
+    },
+    {
+      "id": "pizza-2017",
+      "question": "Какова длина огромной пиццы, приготовленной в Калифорнии 10 июня 2017 года? Округлите до целого метра.",
+      "answer": 1930,
+      "unit": "метров",
+      "explanation": "Зафиксированная длина — 1930,39 метра. Почти два километра пиццы.",
+      "source": "https://www.guinnessworldrecords.com/world-records/longest-pizza",
+      "category": "Рекорды"
+    },
+    {
+      "id": "ducks-2026",
+      "question": "Сколько разных резиновых уточек насчитали в коллекции Шарлотты Ли 6 ноября 2026 года?",
+      "answer": 12209,
+      "unit": "штук",
+      "explanation": "Коллекция из 12 209 уточек собиралась 33 года.",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-collection-of-rubber-ducks",
+      "category": "Рекорды"
+    },
+    {
+      "id": "jigsaw-2011",
+      "question": "Из скольких деталей собрали рекордный пазл в Хошимине 24 сентября 2011 года?",
+      "answer": 551232,
+      "unit": "деталей",
+      "explanation": "Свыше полумиллиона фрагментов собрали 1600 студентов.",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-jigsaw-puzzle-most-pieces",
+      "category": "Рекорды"
+    },
+    {
+      "id": "eiffel-iron",
+      "question": "Сколько тонн весит металлическая конструкция Эйфелевой башни (без прочих компонентов)?",
+      "answer": 7300,
+      "unit": "тонн",
+      "explanation": "Металл составляет около 7300 тонн из общей массы примерно 10 100 тонн.",
+      "source": "https://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_10_la_tour_en_chiffres.pdf",
+      "category": "Сооружения"
+    },
+    {
+      "id": "liberty-stairs",
+      "question": "Сколько ступеней от земли до короны статуи Свободы указывает Служба национальных парков США?",
+      "answer": 377,
+      "unit": "ступеней",
+      "explanation": "До короны официально указано 377 ступеней.",
+      "source": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+      "category": "Сооружения"
+    },
+    {
+      "id": "tower-span",
+      "question": "Какова примерная длина центрального пролёта Тауэрского моста между башнями, в целых метрах?",
+      "answer": 66,
+      "unit": "метров",
+      "explanation": "Длина центрального пролёта — почти 66 метров.",
+      "source": "https://www.towerbridge.org.uk/stories/top-facts-of-tower-bridge",
+      "category": "Сооружения"
+    },
+    {
+      "id": "shot-put",
+      "question": "Сколько граммов весит стандартное мужское ядро для толкания?",
+      "answer": 7260,
+      "unit": "граммов",
+      "explanation": "Масса 7,26 кг; женское ядро весит 4 кг.",
+      "source": "https://worldathletics.org/en/competitions/world-athletics-championships/world-athletics-championships-budapest-2023-7138987/news/news/introducing-shot-put",
+      "category": "Спорт"
+    },
+    {
+      "id": "discus-diameter",
+      "question": "Каков диаметр мужского спортивного диска, указанного World Athletics?",
+      "answer": 22,
+      "unit": "см",
+      "explanation": "При диаметре 22 см диск весит 2 килограмма.",
+      "source": "https://worldathletics.org/en/disciplines/throws/discus-throw",
+      "category": "Спорт"
+    },
+    {
+      "id": "lego-colosseum",
+      "question": "Сколько деталей в выпущенном в 2020 году наборе LEGO «Колизей» №10276?",
+      "answer": 9036,
+      "unit": "деталей",
+      "explanation": "В наборе 9036 элементов, а сама модель имеет ширину 52 сантиметра.",
+      "source": "https://www.lego.com/en-us/aboutus/news/2020/november/colosseum",
+      "category": "Быт"
+    },
+    {
+      "id": "pennies",
+      "question": "Сколько граммов весят 100 коллекционных одноцентовых монет выпуска США 2026 года по номинальной массе?",
+      "answer": 250,
+      "unit": "граммов",
+      "explanation": "По спецификации одна монета весит 2,5 грамма, сотня — 250 граммов.",
+      "source": "https://www.usmint.gov/uncirculated-coin-set-2026-26RJ.html",
+      "category": "Быт"
+    },
+    {
+      "id": "octopus-hearts",
+      "question": "Сколько сердец у осьминога?",
+      "answer": 3,
+      "unit": "шт.",
+      "explanation": "Два доставляют кровь к жабрам, третье снабжает остальное тело.",
+      "source": "https://www.noaa.gov/stories/love-is-in-air-and-sea-5-facts-about-affections-of-marine-creatures",
+      "category": "Природа"
+    },
+    {
+      "id": "mars-day",
+      "question": "Сколько земных минут примерно длится один солнечный день на Марсе?",
+      "answer": 1480,
+      "unit": "минут",
+      "explanation": "Марсианские сутки — около 24 часов 40 минут, то есть 1480 минут.",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+      "category": "Космос"
+    }
+  ]
+}
