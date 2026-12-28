@@ -40,6 +40,7 @@ def main():
             if explicit.count() and explicit.first.is_visible(): explicit.first.click();mode='explicit'
             else: tv.keyboard.press('Escape');mode='escape'
             tv.wait_for_timeout(250)
+            # Some games guard the home exit with a visible confirmation.
             if not tv.is_closed() and tv.get_by_text('Выйти',exact=True).count() and tv.get_by_text('Выйти',exact=True).last.is_visible():
                 tv.get_by_text('Выйти',exact=True).last.click()
             if not tv.is_closed(): tv.wait_for_timeout(1500)
