@@ -101,20 +101,89 @@
     "classic-board-rules-0": {
       "host": "board",
       "cue": "rules-0",
-      "text": "Категории вверху, стоимость под ними. Нажмите любую свободную клетку.",
-      "file": "board-rules-0.ogg",
-      "seconds": 4.9,
-      "sha256": "1ef579e939c79a0e04e798a70fed71682d62e669b50db132b0ef4f7b74e8b80b",
-      "text_sha256": "ccf0a9c77664b98be3848bc09a3994821c4b5351c85cbfd9332466d8709fa70a"
+      "text": "Игрок, чей ход, выбирает тему и стоимость на телефоне. Кто первым нажмёт кнопку ответа, отвечает.",
+      "spoken": "Игрок, чей ход, выбирает тему и стоимость на телефоне. Кто первым нажмёт кнопку ответа, отвечает.",
+      "segments": [
+        {
+          "text": "Игрок, чей ход, выбирает тему и стоимость на телефоне.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Кто первым нажмёт кнопку ответа, отвечает.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Игрок, чей ход, выбирает тему и стоимость на телефоне.",
+          "pause_ms": 220,
+          "head_trim_ms": 0,
+          "tail_trim_ms": 0,
+          "seconds": 3.36
+        },
+        {
+          "text": "Кто первым нажмёт кнопку ответа, отвечает.",
+          "pause_ms": 0,
+          "head_trim_ms": 110,
+          "tail_trim_ms": 10,
+          "seconds": 2.76
+        }
+      ],
+      "file": "classic-board-rules-0.ogg",
+      "seconds": 6.4,
+      "sha256": "c674225eff71fdc4e8eb00ff7ee721230606451c9fcb233032162c11789f9875",
+      "text_sha256": "c8438d4ca4a4f2422d537c0812bdeccd4eae3f0d9f16764495530b7e86fac9a0",
+      "spoken_sha256": "c8438d4ca4a4f2422d537c0812bdeccd4eae3f0d9f16764495530b7e86fac9a0",
+      "take": "phone-rules"
     },
     "classic-board-rules-1": {
       "host": "board",
       "cue": "rules-1",
-      "text": "Ведущий открывает правильный ответ. Верно — игроку начисляются очки, неверно — снимаются.",
-      "file": "board-rules-1.ogg",
-      "seconds": 6.0,
-      "sha256": "f30aeaedfb700b33aefdfe217fe7a9552343163cc2e4c45cf41c80205f7d8b60",
-      "text_sha256": "52eec40378e2ee781b253e37fbce054afd3ca73988fc7962017951d80ebfe905"
+      "text": "Введите ответ на телефоне. После раскрытия ведущий подтверждает ответ: верно — плюс очки, неверно — минус.",
+      "spoken": "Введите ответ на телефоне. После раскрытия ведущий подтверждает ответ: Верно — плюс очки, неверно — минус.",
+      "segments": [
+        {
+          "text": "Введите ответ на телефоне.",
+          "pause_ms": 220
+        },
+        {
+          "text": "После раскрытия ведущий подтверждает ответ:",
+          "pause_ms": 220
+        },
+        {
+          "text": "Верно — плюс очки, неверно — минус.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Введите ответ на телефоне.",
+          "pause_ms": 220,
+          "head_trim_ms": 0,
+          "tail_trim_ms": 0,
+          "seconds": 1.36
+        },
+        {
+          "text": "После раскрытия ведущий подтверждает ответ:",
+          "pause_ms": 220,
+          "head_trim_ms": 300,
+          "tail_trim_ms": 0,
+          "seconds": 2.5
+        },
+        {
+          "text": "Верно — плюс очки, неверно — минус.",
+          "pause_ms": 0,
+          "head_trim_ms": 420,
+          "tail_trim_ms": 10,
+          "seconds": 2.85
+        }
+      ],
+      "file": "classic-board-rules-1.ogg",
+      "seconds": 7.2,
+      "sha256": "3e3dfc400f10bd7bd7495fd639b85a9a7bdaf1ecb8285266dabd617502da14a3",
+      "text_sha256": "a441db1d9fe15731978973c0e87562465e8144536250345a5c7ae4372e5d42a0",
+      "spoken_sha256": "b4b9555e0bd7e681482f59613c6032f814d84b6ddc448976e5d64dd73f205058",
+      "take": "phone-rules"
     },
     "classic-board-rules-2": {
       "host": "board",
@@ -202,40 +271,40 @@
     "classic-word-rules-0": {
       "host": "word",
       "cue": "rules-0",
-      "text": "Ведущий отмечает её на алфавите. За каждое открытое совпадение — 100 очков.",
-      "spoken": "Ведущий отмечает её на алфавите. За каждое открытое совпадение — сто очков.",
+      "text": "Когда ваш ход, выберите букву на телефоне. За каждое совпадение — 100 очков.",
+      "spoken": "Когда ваш ход, выберите букву на телефоне. За каждое совпадение — сто очков.",
       "segments": [
         {
-          "text": "Ведущий отмечает её на алфавите.",
-          "pause_ms": 200
+          "text": "Когда ваш ход, выберите букву на телефоне.",
+          "pause_ms": 220
         },
         {
-          "text": "За каждое открытое совпадение — сто очков.",
+          "text": "За каждое совпадение — сто очков.",
           "pause_ms": 0
         }
       ],
       "render_segments": [
         {
-          "text": "Ведущий отмечает её на алфавите.",
-          "pause_ms": 200,
-          "head_trim_ms": 300,
-          "tail_trim_ms": 80,
-          "seconds": 2.34
+          "text": "Когда ваш ход, выберите букву на телефоне.",
+          "pause_ms": 220,
+          "head_trim_ms": 430,
+          "tail_trim_ms": 90,
+          "seconds": 2.76
         },
         {
-          "text": "За каждое открытое совпадение — сто очков.",
+          "text": "За каждое совпадение — сто очков.",
           "pause_ms": 0,
-          "head_trim_ms": 390,
-          "tail_trim_ms": 100,
-          "seconds": 2.95
+          "head_trim_ms": 620,
+          "tail_trim_ms": 50,
+          "seconds": 2.37
         }
       ],
-      "file": "classic-word-rules-0-prosody.ogg",
-      "seconds": 5.5,
-      "sha256": "2c88bc870a402e265353441be52661f529e0865ca6c74635249824f0f5a82b84",
-      "text_sha256": "354e5f54eff9118ff0ab33cee76f741a8123e784687078bbb1f7d06b9066a242",
-      "spoken_sha256": "0531ec0b353e21c8767ef9ca48359cc96b52ea3b0f1f5dc72a056574a142acdf",
-      "take": "phrase-boundaries-v2"
+      "file": "classic-word-rules-0.ogg",
+      "seconds": 5.4,
+      "sha256": "c95dffbfcfe068f6da2b3834644424699c5d77d99a6533cc363a139362d9e2df",
+      "text_sha256": "3a4eecbee4fc3a2b40a2fbf529abd5e609b7642570e3566c350198f0eee69b6a",
+      "spoken_sha256": "67d58428ca2151c846f15d14e7bd8e709c8a98978d6d4bcffe4a9475bab8749c",
+      "take": "phone-rules"
     },
     "classic-word-rules-1": {
       "host": "word",
@@ -249,40 +318,51 @@
     "classic-word-rules-2": {
       "host": "word",
       "cue": "rules-2",
-      "text": "Знаете ответ? Скажите его вслух. Ведущий открывает слово и начисляет 500 очков.",
-      "spoken": "Знаете ответ? Скажите его вслух. Ведущий открывает слово и начисляет пятьсот очков.",
+      "text": "Знаете слово? Введите его целиком. Верный ответ приносит 500 очков.",
+      "spoken": "Знаете слово? Введите его целиком. Верный ответ приносит пятьсот очков.",
       "segments": [
         {
-          "text": "Знаете ответ? Скажите его вслух.",
-          "pause_ms": 200
+          "text": "Знаете слово?",
+          "pause_ms": 220
         },
         {
-          "text": "Ведущий открывает слово и начисляет пятьсот очков.",
+          "text": "Введите его целиком.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Верный ответ приносит пятьсот очков.",
           "pause_ms": 0
         }
       ],
       "render_segments": [
         {
-          "text": "Знаете ответ? Скажите его вслух.",
-          "pause_ms": 200,
-          "head_trim_ms": 540,
-          "tail_trim_ms": 20,
-          "seconds": 2.88
+          "text": "Знаете слово?",
+          "pause_ms": 220,
+          "head_trim_ms": 230,
+          "tail_trim_ms": 120,
+          "seconds": 0.93
         },
         {
-          "text": "Ведущий открывает слово и начисляет пятьсот очков.",
+          "text": "Введите его целиком.",
+          "pause_ms": 220,
+          "head_trim_ms": 190,
+          "tail_trim_ms": 110,
+          "seconds": 1.38
+        },
+        {
+          "text": "Верный ответ приносит пятьсот очков.",
           "pause_ms": 0,
-          "head_trim_ms": 420,
-          "tail_trim_ms": 100,
-          "seconds": 3.88
+          "head_trim_ms": 360,
+          "tail_trim_ms": 70,
+          "seconds": 2.61
         }
       ],
-      "file": "classic-word-rules-2-prosody.ogg",
-      "seconds": 7.0,
-      "sha256": "073f282172d2c23d00651d477c506caa82e2d4522c05517e8cc77f021dc6429f",
-      "text_sha256": "c083e3cddf8ab15768d5786bdc60422a458ed5d1ecea383a7beaae2b27a8038b",
-      "spoken_sha256": "cf67434eb86585c252feb47a97903fcc285dd5ecc3177595bfa382b58cf3db33",
-      "take": "phrase-boundaries-v2"
+      "file": "classic-word-rules-2.ogg",
+      "seconds": 5.4,
+      "sha256": "6bd66d2328318b7f426183dac37ecdad4ad45b0006b37f6a7945e2a0c27225ae",
+      "text_sha256": "b1af573aea599e18495b5b8378ad92a09894c42f21e693912c6458dffbafd4ad",
+      "spoken_sha256": "63a972b35c1c684e1e1714851cfa37b955ea91be95251f97738a3642bdda7f1f",
+      "take": "phone-rules"
     },
     "classic-word-open": {
       "host": "word",
@@ -350,11 +430,29 @@
     "classic-popular-rules-0": {
       "host": "popular",
       "cue": "rules-0",
-      "text": "Назовите то, что первым пришло вам в голову. Ведущий введёт ваш ответ.",
-      "file": "popular-rules-0.ogg",
-      "seconds": 5.1,
-      "sha256": "f08e540763c3e5427ad4c744426e32ad422714074a4499581f881f5793312269",
-      "text_sha256": "59e2fd69262d6af915236345c945e020c5a0d93caf01f171a3d906e488af752d"
+      "text": "Когда ваш ход, введите на телефоне первое, что пришло в голову.",
+      "spoken": "Когда ваш ход, введите на телефоне первое, что пришло в голову.",
+      "segments": [
+        {
+          "text": "Когда ваш ход, введите на телефоне первое, что пришло в голову.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Когда ваш ход, введите на телефоне первое, что пришло в голову.",
+          "pause_ms": 0,
+          "head_trim_ms": 20,
+          "tail_trim_ms": 0,
+          "seconds": 3.9
+        }
+      ],
+      "file": "classic-popular-rules-0.ogg",
+      "seconds": 3.9,
+      "sha256": "de321a5c8bf7b745c2f4bf2b069bc3f0d8fce5998db405820bdfc4e7a60369ba",
+      "text_sha256": "687a1385d9854ff07798099866f057027ea9f48623c8e3896b2c2b2aed022f2a",
+      "spoken_sha256": "687a1385d9854ff07798099866f057027ea9f48623c8e3896b2c2b2aed022f2a",
+      "take": "phone-rules"
     },
     "classic-popular-rules-1": {
       "host": "popular",
@@ -449,11 +547,40 @@
     "classic-closest-rules-1": {
       "host": "closest",
       "cue": "rules-1",
-      "text": "Ведущий вводит числа участников скрыто. Значения появятся только после раскрытия.",
-      "file": "closest-rules-1.ogg",
-      "seconds": 5.9,
-      "sha256": "06ff852c1e849dfcad9827577be4593c0fd225e7e8d5f06e1c8e00c176e4f3d3",
-      "text_sha256": "54c1fafaa8ea579473519242c8c460f32ec7b783e177cd93c7a5f5bcdeac02fb"
+      "text": "Каждый вводит число на своём телефоне. Оно появится на общем экране только после раскрытия.",
+      "spoken": "Каждый вводит число на своём телефоне. Оно появится на общем экране только после раскрытия.",
+      "segments": [
+        {
+          "text": "Каждый вводит число на своём телефоне.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Оно появится на общем экране только после раскрытия.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Каждый вводит число на своём телефоне.",
+          "pause_ms": 220,
+          "head_trim_ms": 250,
+          "tail_trim_ms": 0,
+          "seconds": 2.39
+        },
+        {
+          "text": "Оно появится на общем экране только после раскрытия.",
+          "pause_ms": 0,
+          "head_trim_ms": 300,
+          "tail_trim_ms": 0,
+          "seconds": 3.3
+        }
+      ],
+      "file": "classic-closest-rules-1.ogg",
+      "seconds": 6.0,
+      "sha256": "b9b1fa7149ee76b59f387d44e09ac68f677810ce363f658346e282bd3d01d347",
+      "text_sha256": "6171e86c1eaa020e86e574b50793cd9b5dd7340e9a17730c2f43e1dac0a62c37",
+      "spoken_sha256": "6171e86c1eaa020e86e574b50793cd9b5dd7340e9a17730c2f43e1dac0a62c37",
+      "take": "phone-rules"
     },
     "classic-closest-rules-2": {
       "host": "closest",
@@ -579,11 +706,40 @@
     "classic-quiz-rules-1": {
       "host": "quiz",
       "cue": "rules-1",
-      "text": "Ответьте вслух по очереди или запишите букву. Ведущий открывает верный вариант.",
-      "file": "quiz-rules-1.ogg",
-      "seconds": 6.6,
-      "sha256": "b837bca846f03cff4ee63cc1b1897f415b04c1be58dfc169350fddd5d8ac63f0",
-      "text_sha256": "e1a47b2feba3117f81ca7a5ad863b479983da7c0b633901bc8cb8e50abfdf250"
+      "text": "Выберите вариант на телефоне. Ответ откроется, когда все игроки закончат.",
+      "spoken": "Выберите вариант на телефоне. Ответ откроется, когда все игроки закончат.",
+      "segments": [
+        {
+          "text": "Выберите вариант на телефоне.",
+          "pause_ms": 220
+        },
+        {
+          "text": "Ответ откроется, когда все игроки закончат.",
+          "pause_ms": 0
+        }
+      ],
+      "render_segments": [
+        {
+          "text": "Выберите вариант на телефоне.",
+          "pause_ms": 220,
+          "head_trim_ms": 290,
+          "tail_trim_ms": 140,
+          "seconds": 1.73
+        },
+        {
+          "text": "Ответ откроется, когда все игроки закончат.",
+          "pause_ms": 0,
+          "head_trim_ms": 310,
+          "tail_trim_ms": 60,
+          "seconds": 3.15
+        }
+      ],
+      "file": "classic-quiz-rules-1.ogg",
+      "seconds": 5.1,
+      "sha256": "133c14d3665c630036f35a3005059faa856b3006f62d054cb76770874160e86a",
+      "text_sha256": "d27df415b7ce260a168c3c96633170ef8a8b576b983827043ecea54bd7340222",
+      "spoken_sha256": "d27df415b7ce260a168c3c96633170ef8a8b576b983827043ecea54bd7340222",
+      "take": "phone-rules"
     },
     "classic-quiz-rules-2": {
       "host": "quiz",
