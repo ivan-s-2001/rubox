@@ -1,7 +1,48 @@
 {
-  "name":"rubox","version":"0.1.3","private":true,"description":"RuBox — домашний игровой вечер","main":"electron.cjs","license":"MIT",
-  "scripts":{"start":"node src/server.cjs","desktop":"electron .","test":"node --test test/*.test.cjs","dist:win":"electron-builder --win portable --x64"},
-  "dependencies":{"qrcode":"^1.5.4"},
-  "devDependencies":{"electron":"^39.0.0","electron-builder":"^26.0.12"},
-  "build":{"appId":"ru.rubox.party","productName":"RuBox","artifactName":"RuBox-${version}.${ext}","files":["src/**/*","public/**/*","!public/assets/voice/references/**","!public/assets/voice/lip-sync/raw/**","electron.cjs","package.json"],"win":{"target":"portable","signAndEditExecutable":false},"directories":{"output":"dist"}}
+  "name": "rubox",
+  "version": "0.1.3",
+  "private": true,
+  "description": "RuBox — домашний игровой вечер",
+  "main": "electron.cjs",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/server.cjs",
+    "desktop": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ru.rubox.party",
+    "productName": "RuBox",
+    "artifactName": "RuBox-${version}.${ext}",
+    "files": [
+      "src/**/*",
+      "public/**/*",
+      "!public/assets/voice/references/**",
+      "!public/assets/voice/lip-sync/raw/**",
+      "electron.cjs",
+      "package.json",
+      "oss-party/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "oss-party-bin/party-hub.exe",
+        "to": "party-hub.exe"
+      }
+    ]
+  }
 }

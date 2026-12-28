@@ -1,0 +1,1 @@
+RuBoxOssEditor.mount({...RuBoxTimelineContent,game:'timeline',title:'Хронология',fields:[{key:'category',label:'Категория',type:'text',required:true,maxLength:40},{key:'text',label:'Событие (без года)',type:'text',required:true,maxLength:80},{key:'year',label:'Год',type:'number',required:true},{key:'detail',label:'Подсказка (необязательно)',type:'textarea',maxLength:70}]});

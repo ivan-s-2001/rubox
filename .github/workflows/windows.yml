@@ -2,7 +2,7 @@ name: RuBox — тесты и Windows
 on:
   workflow_dispatch:
   push:
-    branches: [main, studio-v001, studio-v002, word-remix-quality, classic-quality]
+    branches: [main, studio-v001, studio-v002, word-remix-quality, classic-quality, oss-pack-next]
 permissions:
   contents: read
 jobs:
@@ -61,6 +61,11 @@ jobs:
           node-version: 22
       - run: npm ci --no-audit --no-fund
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller==6.12.0
+      - run: python -m PyInstaller --onefile --clean --name party-hub --distpath oss-party-bin --add-data "oss-party/phone;phone" oss-party/server.py
       - run: npm run dist:win -- --publish never
       - name: Проверка запуска portable EXE
         shell: pwsh
@@ -91,6 +96,12 @@ jobs:
             }
             $started = Invoke-RestMethod -Uri $api -Method Post -ContentType "application/json" -Headers $headers -Body '{"action":"start","gameId":"word-remix"}'
             if ($started.game.id -ne "word-remix" -or $started.wordRemix.phase -ne "briefing" -or $started.players.Count -ne 4) { throw "Новая игра не запустилась из portable EXE" }
+            $health = Invoke-RestMethod -Uri "http://127.0.0.1:8787/health" -TimeoutSec 10
+            if (-not $health.ok) { throw "Игровой хаб не запустился" }
+            foreach ($slug in @("quizboard","doodle","baloney","whoami","timeline")) {
+              Invoke-WebRequest -UseBasicParsing -Uri ("http://127.0.0.1:8765/oss-games/" + $slug + "/index.html") -TimeoutSec 5 | Out-Null
+              Invoke-WebRequest -UseBasicParsing -Uri ("http://127.0.0.1:8765/oss-games/" + $slug + "/editor.html") -TimeoutSec 5 | Out-Null
+            }
             Write-Host "Portable EXE: лобби, ТВ, телефон, хост, три бота и новая игра доступны"
           } finally {
             if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }

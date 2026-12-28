@@ -1,0 +1,4 @@
+/* Preserve upstream sticker/acid-lime design. PC users have pointer and keyboard,
+   so Tizen colour-key legend is omitted from the audience composition. */
+body[data-rubox-pc=true] .tv-hints { visibility:hidden; pointer-events:none; }
+body[data-rubox-pc=true] .tv-hints .tv-keycap {display:none;}

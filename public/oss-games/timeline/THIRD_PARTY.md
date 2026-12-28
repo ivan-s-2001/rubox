@@ -1,0 +1,2 @@
+# Timeline / Хронология
+Code from https://github.com/duntik/tizen_game_timeline, MIT; native timeline engine, UI, party protocol and original procedural sound effects. Original upstream question databases are not redistributed. RuBox starter bank comprises independently phrased factual event titles and dates; editor supplies user-authored JSON packs. Optional internet content pack loading disabled. QR copyright included in vendor code.
