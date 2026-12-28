@@ -1,0 +1,491 @@
+{
+  "art": "Original human portrait medallions generated for RuBox from user-approved game-specific concept. Ten fixed identities, neutral/win/miss expression cels. 40px tested visual preview. No outside graphics.",
+  "normalization": "Source opacity threshold 200, connected medallion segmentation, fill internal holes and preserve one-pixel antialias contour, center into 384 x 384; WebP q94 alpha lossless.",
+  "states": [
+    "neutral",
+    "win",
+    "miss"
+  ],
+  "files": [
+    {
+      "file": "01.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        18,
+        18,
+        365,
+        366
+      ],
+      "sha256": "93ed6dedd2d35f9f610b2e47e61d6765e7b41a6a39e0a8077cbe663f82931e4a",
+      "bytes": 55554,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "01-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        18,
+        18,
+        365,
+        366
+      ],
+      "sha256": "3e3703c0a9b64f28e5e54cf115ae3f527e8e06528ab7d6bb2a1f23b08fdf3503",
+      "bytes": 52118,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "01-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        18,
+        18,
+        366,
+        366
+      ],
+      "sha256": "66ae3b2e46886ab82a8e1a5fd3e8574f7f3fc9f6c7a6d9af296371e4feef42b4",
+      "bytes": 52042,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "02.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        19,
+        18,
+        364,
+        366
+      ],
+      "sha256": "9b04b3302e3957d5d2348819a831da315d375bdb83f94474c8438b7c2a1f432a",
+      "bytes": 53678,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "02-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        19,
+        19,
+        365,
+        366
+      ],
+      "sha256": "cb6eb856be81b66bc047f2c61056242998e375ae50e8956cf5ff849a3d26d4d0",
+      "bytes": 49838,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "02-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        19,
+        18,
+        365,
+        366
+      ],
+      "sha256": "b2c6c9a70a60be45cc8df93c1ad79ba64222474275969064399fcfa15cc6fdf1",
+      "bytes": 50154,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "03.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        363,
+        366
+      ],
+      "sha256": "97e92250e94061bd292097f7c953aedd6a954ed595a5dff90e2f4077cd65a391",
+      "bytes": 54078,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "03-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        363,
+        366
+      ],
+      "sha256": "bed08c847462fd034f949900b084a45c5aac9c9f6b826eb22d21f686fadf5532",
+      "bytes": 50360,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "03-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "ad2264022d84d8d85d979cba0302b289bd209e2316c5f9ddc3c55691120a8a14",
+      "bytes": 50222,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "04.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        19,
+        18,
+        365,
+        366
+      ],
+      "sha256": "16acb5b85c0dcc68b0ccdc8150b0b3287f31c9d4221312d0ed98cfecea1f5bc2",
+      "bytes": 54940,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "04-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        19,
+        18,
+        365,
+        366
+      ],
+      "sha256": "45cd853083f7548b1239d81e7caf1610cac4a0a7dc90b40f67269aeed3f1308a",
+      "bytes": 50714,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "04-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        18,
+        18,
+        365,
+        366
+      ],
+      "sha256": "7709e1dc76f4e04c5579e3166321c358a2e8dcff92a12729ae6282ad8a7df604",
+      "bytes": 51296,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "05.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        18,
+        20,
+        366,
+        364
+      ],
+      "sha256": "16bd429f998c549d2ff6a423de18b46495fbd7a48cde9028f537f1471cbae80c",
+      "bytes": 55370,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "05-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        18,
+        18,
+        366,
+        366
+      ],
+      "sha256": "d3e9bc23b83aec7e0feb465fd09e02968072e01f3112f9fa295ecaf4a66f8d3d",
+      "bytes": 52828,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "05-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        18,
+        18,
+        366,
+        365
+      ],
+      "sha256": "e17a976a849fe11b38040ae977d5ed5d98d3b6805381f9b19af630103c36a529",
+      "bytes": 52662,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "06.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "519ffd1a8851255a3937a010a03484c30f40ef2648f3aa742dc58e4e9177b429",
+      "bytes": 57846,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "06-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "aa73fa647c8f7ef3ef6cc4e7cfc5ec94a3512d318bbe5120ad152b33d5fddf51",
+      "bytes": 52900,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "06-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "a669916993195adf502455f02c899173d91b4681b0acff2d9a236a30c0a9aed3",
+      "bytes": 52946,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "07.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "ab85c89c74cacb0455fdf2c14684357a12cf3b92b8e8b68e361381abf3dce941",
+      "bytes": 58754,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "07-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "87548819f39661deb08c0840bf5bd69d07c8445d0207f90a71b029e9f1aff409",
+      "bytes": 53548,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "07-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "eb72fd0f0169577276b532aa0ec3825985b8ce736ccb2570ac730098589dcf07",
+      "bytes": 53488,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "08.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        22,
+        18,
+        361,
+        366
+      ],
+      "sha256": "61953c59e61a08fe38e0c39a51341c3132e6afcd9b4a0bbc456e72bf4560fb3c",
+      "bytes": 55688,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "08-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        21,
+        18,
+        363,
+        366
+      ],
+      "sha256": "8cd7db633ed8ff78f14837add0f81241fdfc5df7e4957946518def727841e8cc",
+      "bytes": 51180,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "08-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        21,
+        18,
+        362,
+        366
+      ],
+      "sha256": "f7c6dd209a318fc0debd2a482adaaad0c4271b0bea6bcaddd99df83b651cd5c7",
+      "bytes": 51330,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "09.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        21,
+        18,
+        362,
+        366
+      ],
+      "sha256": "dffea85aca5b55311b87d95da3ba09848ae65b9e8c5b86ea3dc8c463fa3fcf86",
+      "bytes": 56112,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "09-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        363,
+        366
+      ],
+      "sha256": "3af13d8b3509a2af403b1708d6bcd8da23da52790512205a7d8b81237ab88afb",
+      "bytes": 51924,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "09-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        363,
+        366
+      ],
+      "sha256": "ab3a73b851cbc8dfe267a31fbc608cf5ab93a8a65cb1bf008de61294156a9c7d",
+      "bytes": 51778,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "10.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "77a98cbafae9dc340af5d6cf2e1d172a65b17fb1fee0c5579c67d7217f46fe88",
+      "bytes": 55508,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "10-win.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        19,
+        18,
+        364,
+        366
+      ],
+      "sha256": "b2a3e50defa28a2ca27a7eb57ae8195997778061f9f5a8e22f8a30645325e9d0",
+      "bytes": 50980,
+      "cornerAlpha": 0
+    },
+    {
+      "file": "10-miss.webp",
+      "size": [
+        384,
+        384
+      ],
+      "bounds": [
+        20,
+        18,
+        364,
+        366
+      ],
+      "sha256": "d5ceb691a7e03565c2e5953fbe6052df987a17e5536760e45c6c8a246d4f5f72",
+      "bytes": 51536,
+      "cornerAlpha": 0
+    }
+  ]
+}
