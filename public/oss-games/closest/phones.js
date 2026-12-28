@@ -160,10 +160,11 @@
       }
     });
   }
-  function closeRoom() {
-    if (room) { try { room.close(); } catch (e) { /* ignore */ } }
-    room = null; info = null; G = null; listener = null;
-    TV.store.remove('party');
+  function closeRoom(done) {
+    var old=room; room = null; info = null; G = null; listener = null; TV.store.remove('party');
+    if(!done){if(old)old.close();return;}
+    var fired=false; function finish(){if(!fired){fired=true;done();}}
+    if(old){try{old.close(finish);}catch(e){finish();}setTimeout(finish,4200);}else finish();
   }
   function resetGame() {
     var all = entries(), i;
@@ -432,7 +433,7 @@
         TV.dialog({
           title: L('Закрыть комнату?', 'Close the room?'),
           text: L('Игроки будут отключены, а счёт этой игры сбросится.', 'Players will be disconnected and the score of this game reset.'),
-          buttons: [{ label: L('Остаться', 'Stay'), primary: true }, { label: L('Закрыть и выйти', 'Close and leave'), onPick: function () { closeRoom(); TV.back(); } }]
+          buttons: [{ label: L('Остаться', 'Stay'), primary: true }, { label: L('Закрыть и выйти', 'Close and leave'), onPick: function () { closeRoom(function(){TV.back();}); } }]
         });
         return true;
       }
@@ -673,7 +674,7 @@
       if (s.kind === 'number') {
         var card = el('div', 'qz-number is-hidden', null, this.zone);
         this.numberBig = el('div', 'qz-number-big', '?', card);
-        this.numberNote = el('div', 'qz-number-note', L('Вводи ответ на телефоне', 'Type the answer on your phone') + (q.unit ? ' · ' + q.unit : ''), card);
+        this.numberNote = el('div', 'qz-number-note', L('Вводи ответ на телефоне', 'Type the answer on your phone') + ' · '+q.min+'–'+q.max+(q.unit ? ' '+ q.unit : ''), card);
         this.numberCard = card;
         this.guesses = el('div', 'qz-guesses', null, this.zone);
       } else {
@@ -975,6 +976,8 @@
       this.numberBig.style.fontSize = q.answer.toString().length > 8 ? '66px' : (q.answer.toString().length > 5 ? '100px' : '142px');
       this.numberNote.textContent = q.unit === 'г.' || q.unit === 'year' ? L('год', 'year') : (q.unit || L('правильный ответ', 'the right answer'));
       TV.clear(this.guesses);
+      this.guesses.dataset.count=String(rows.length);
+      if(rows.length){var head=el('div','closest-guess-head',null,this.guesses);['Игрок','Ответ','Разница','Очки'].forEach(function(t){el('span','',t,head);});}
       var range=el('div','closest-line',null,this.numberCard);
       var dot=el('i','closest-target',null,range); dot.style.left=((q.answer-q.min)/(q.max-q.min)*100)+'%';
       rows.forEach(function(r,i){var d=el('i','closest-guess-dot',null,range); d.style.left=((r.v-q.min)/(q.max-q.min)*100)+'%';d.style.setProperty('--lane',String(i%3));d.title=r.e.name;});
@@ -983,8 +986,8 @@
         r.style.animationDelay = (i * 90) + 'ms';
         el('span', 'qz-guess-name', rows[i].e.name, r);
         el('span', 'qz-guess-val', String(rows[i].v), r);
-        el('span', 'qz-guess-distance', 'Δ '+String(rows[i].d), r);
-        el('span', 'qz-guess-gain', rows[i].gain ? '+' + rows[i].gain : (rows[i].d === 0 ? '' : L('мимо', 'wrong')), r);
+        el('span', 'qz-guess-distance', String(rows[i].d), r);
+        el('span', 'qz-guess-gain', rows[i].gain ? '+' + rows[i].gain : '0', r);
       }
       if (!rows.length) { el('div', 'qz-guess qz-guess--none', L('Никто не ответил', 'Nobody answered'), this.guesses); }
       
@@ -1252,7 +1255,7 @@
         sub: L('Награждение', 'Awards'), eyebrow: G.teams ? L('Команды-победители', 'Winning teams') : L('Победители', 'Winners'), rows: rows, stats: stats,
         buttons: [
           { label: L('Ещё игра', 'Another game'), primary: true, onPick: function () { TV.replace('lobby'); } },
-          { label: L('В меню', 'Menu'), onPick: function () { closeRoom(); TV.home(); } }
+          { label: L('В меню', 'Menu'), onPick: function () { closeRoom(function(){TV.home();}); } }
         ],
         backHint: L('в лобби', 'to the lobby'),
         onBack: function () { TV.replace('lobby'); }
@@ -1269,7 +1272,7 @@
           buttons: [
             { label: L('Продолжить', 'Continue'), primary: true },
             { label: L('Закончить и показать итоги', 'End and show the results'), onPick: function () { self.token++; self.finish(); } },
-            { label: L('Закрыть комнату и выйти', 'Close the room and leave'), onPick: function () { closeRoom(); TV.home(); } }
+            { label: L('Закрыть комнату и выйти', 'Close the room and leave'), onPick: function () { closeRoom(function(){TV.home();}); } }
           ],
           column: true
         });
@@ -1296,7 +1299,7 @@
     state: function () { return G; },
     room: function () { return room; },
     info: function () { return info; },
-    close: function (done) { if (room) { var old=room; room=null; info=null; G=null; listener=null; TV.store.remove('party'); old.close(done); } else if(done) done(); },
+    close: closeRoom,
     /* a game that can be continued after a TV restart: {fest: bool} or null */
     buildPlan: function () { return buildPlan(); },      /* test hook */
     resumable: function () {

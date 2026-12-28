@@ -111,6 +111,60 @@
       "unit": "км",
       "comment": "",
       "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "question": "В каком году впервые по телевидению показали «Иронию судьбы, или С лёгким паром!»?",
+      "answer": 1976,
+      "min": 1950,
+      "max": 2000,
+      "unit": "год",
+      "comment": "Премьера состоялась 1 января.",
+      "source": "https://www.mosfilm.ru/about/news/novaya-ekspozitsiya-v-ekskursionnom-marshrute/"
+    },
+    {
+      "question": "В каком году вышел фильм «Карнавальная ночь»?",
+      "answer": 1956,
+      "min": 1930,
+      "max": 1980,
+      "unit": "год",
+      "comment": "",
+      "source": "https://www.mosfilm.ru/cinema/films/karnavalnaya-noch/"
+    },
+    {
+      "question": "В каком году открыли первую очередь Московского метрополитена?",
+      "answer": 1935,
+      "min": 1900,
+      "max": 1960,
+      "unit": "год",
+      "comment": "Открытие состоялось 15 мая.",
+      "source": "https://www.mos.ru/upload/documents/files/4128/RIOT_Standart_Kniga_1_Red_06042017_.pdf#page=65"
+    },
+    {
+      "question": "В каком году впервые представили iPhone на выставке в Сан-Франциско?",
+      "answer": 2007,
+      "min": 1998,
+      "max": 2020,
+      "unit": "год",
+      "comment": "",
+      "source": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html"
+    },
+    {
+      "question": "Сколько комплектов медалей разыграли на зимних Олимпийских играх в Сочи?",
+      "answer": 98,
+      "min": 20,
+      "max": 200,
+      "unit": "комплектов",
+      "comment": "",
+      "source": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf#page=8"
+    },
+    {
+      "question": "Сколько медальных соревнований было на зимних Олимпийских играх в Пекине в 2022 году?",
+      "answer": 109,
+      "min": 20,
+      "max": 200,
+      "unit": "соревнований",
+      "comment": "",
+      "source": "https://www.olympics.com/ioc/news/beijing-2022-historic-olympic-winter-games-on-and-off-the-field"
     }
   ]
 }
