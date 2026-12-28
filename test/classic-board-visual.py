@@ -70,10 +70,13 @@ with sync_playwright() as pw:
         assert all(b[4]>0 and b[0]>=0 and b[2]<=size[0]+1 and b[1]>=0 and b[3]<=size[1]+1 for b in env_rects),env_rects
         tv.screenshot(path=str(OUT/f"final-{count}-auction.png"))
         for i,p in enumerate(phones):form(p,"board-bid",400) if i==0 else action(p,"board-bid",'[data-value="0"]')
-        phase(phones[0],code,"auction-resolve");tv.wait_for_timeout(200)
+        tv.locator(".auction-register.winner-register").wait_for(timeout=10000)
         contact=tv.evaluate("""()=>{const a=document.querySelector('.auction-hand').getBoundingClientRect(),b=document.querySelector('.auction-contact-block').getBoundingClientRect(),c=document.querySelector('.auction-canvas').getBoundingClientRect();const x=a.x+a.width*(1390-1227.3646)/692.6354,y=a.y+a.height*(530+97.5812)/692.6354;return {dx:Math.abs(x-(b.x+b.width*.5)),dy:Math.abs(y-(b.y+b.height*(80/280))),ratio:a.width/a.height,canvas:c.width/c.height}}""")
         assert contact["dx"]<3 and contact["dy"]<3 and abs(contact["ratio"]-1)<.01 and abs(contact["canvas"]-16/9)<.02,contact
         print("Actual gavel strike contact",size,contact,flush=True)
+        tv.wait_for_function("()=>{const p=document.querySelector('.auction-register.winner-register');return !!p&&getComputedStyle(p).opacity==='1'}",timeout=1200)
+        reg=tv.evaluate("""()=>{const p=document.querySelector('.auction-register'),r=p.getBoundingClientRect();return {outer:[r.left,r.top,r.right,r.bottom,r.width,r.height],small:[...p.querySelectorAll('div>small')].map(e=>{let b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]}),strong:[...p.querySelectorAll('div>strong')].map(e=>{let b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]}),opacity:getComputedStyle(p).opacity}}""")
+        assert reg['opacity']=='1' and all(b[0]>=reg['outer'][0]+.04*reg['outer'][4]-1 and b[2]<=reg['outer'][2]-.04*reg['outer'][4]+1 and b[1]>=reg['outer'][1]+.10*reg['outer'][5]-1 and b[3]<=reg['outer'][1]+.78*reg['outer'][5]+1 for b in reg['small']+reg['strong']),reg
         tv.screenshot(path=str(OUT/f"final-{count}-auction-strike.png"))
         phase(phones[0],code,"answer");form(phones[0],"board-answer","Иван царевич");phase(phones[0],code,"result")
         action(phones[0],"finish");tv.locator(".phase-final").wait_for();tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/f"final-{count}-final.png"))
@@ -103,6 +106,8 @@ with sync_playwright() as pw:
     for i,p in enumerate(phones):expect(p.locator('.phone-seat-number')).to_have_text(f"{i+1:02d}")
     tv.set_viewport_size({"width":800,"height":600});select(phones[0],code,themes[0],100);phase(phones[0],code,"bid");tv.wait_for_timeout(200)
     form(phones[-1],"board-bid",100);expect(tv.locator('.auction-envelope.sealed .envelope-seat')).to_have_text("10");assert tv.locator('.auction-envelope.sealed').count()==1;assert tv.locator('.envelope-seat').all_inner_texts()==[f"{i+1:02d}" for i in range(10)];tv.wait_for_timeout(350);tv.screenshot(path=str(OUT/"procedural-long-names-one-sealed.png"));print("PASS exact unique seats and one acknowledged sealed envelope",flush=True)
+    for p in phones[:-1]:action(p,"board-bid",'[data-value="0"]')
+    tv.locator(".auction-register.winner-register").wait_for(timeout=10000);tv.wait_for_function("()=>{const p=document.querySelector('.auction-register.winner-register');return !!p&&getComputedStyle(p).opacity==='1'}",timeout=1200);expect(tv.locator('.register-person strong')).to_have_text("ДЛИННОЕИМЯВАНЯ10ХВОСТИК");assert tv.evaluate("()=>{const p=document.querySelector('.auction-register').getBoundingClientRect(),n=document.querySelector('.register-person strong').getBoundingClientRect(),v=document.querySelector('.register-stake strong').getBoundingClientRect();return n.right<=v.left+1&&n.top>=p.top+.1*p.height-1&&n.bottom<=p.top+.8*p.height+1&&v.bottom<=p.top+.8*p.height+1}");tv.screenshot(path=str(OUT/"procedural-long-names-auction-winner.png"));print("PASS long-name winner register safe at 800x600",flush=True)
     for ctx in contexts:ctx.close()
     tc.close();browser.close()
 assert not errors,errors
