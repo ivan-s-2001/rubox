@@ -17,7 +17,9 @@ try:
   if real:assert '127.0.0.1' not in join and 'localhost' not in join
   for i in range(6):
    ctx=browser.new_context(viewport={'width':320,'height':568},has_touch=True,is_mobile=True);phone=ctx.new_page();phone.on('pageerror',lambda e:errors.append(str(e)));phone.goto(join);phone.locator('#name').fill('Игрок '+str(i+1));phone.locator('#join button').click();phone.locator('#ready').click();phone.get_by_role('button',name='Отменить готовность').wait_for();ps.append(phone)
-  host.locator('#pack-mode').select_option('classic');host.wait_for_timeout(500);host.locator('#special-mode').select_option('abilities');host.wait_for_timeout(500);host.locator('#start').click();host.locator('.bunker-tv[data-beat=catastrophe]').wait_for();assert all(p.locator('.bp-ability').count()==0 for p in ps)
+  host.locator('#pack-mode').select_option('classic');host.wait_for_timeout(500);host.locator('#special-mode').select_option('abilities');host.wait_for_timeout(500);
+  if os.getenv('RUBOX_VOICE_STYLE')=='duty':host.locator('#voice-style').select_option('duty');host.wait_for_timeout(500)
+  host.locator('#start').click();host.locator('.bunker-tv[data-beat=catastrophe]').wait_for();assert all(p.locator('.bp-ability').count()==0 for p in ps)
   for beat in ('shelter','briefing'):
    host.locator('.bkr-next').click();host.locator('.bunker-tv[data-beat='+beat+']').wait_for()
   titles={};expected={'Козырь на стол','Без секретов','Переписать досье','Чужой секрет','Секретный обмен','Весомый голос'}

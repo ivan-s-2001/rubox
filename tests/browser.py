@@ -33,6 +33,8 @@ try:
   for i in range(5):
    ctx=browser.new_context(viewport={'width':320,'height':568},has_touch=True,is_mobile=True);phone=ctx.new_page();phone.on('pageerror',lambda e:errors.append(str(e)));phone.goto(join);phone.locator('#name').fill('Игрок '+str(i+1));phone.locator('#join button').click();phone.locator('#ready').click();phone.get_by_role('button',name='Отменить готовность').wait_for();ps.append(phone)
   assert host.locator('#speech-duration,#debate-duration').count()==0;host.screenshot(path=str(shots/'bunker-lobby.png'))
+  
+  if os.getenv('RUBOX_VOICE_STYLE')=='duty':host.locator('#voice-style').select_option('duty');host.wait_for_timeout(500)
   host.locator('#start').click();host.locator('.bunker-tv[data-phase=intro]').wait_for()
   host.locator('.bunker-tv[data-beat=catastrophe]').wait_for(timeout=10000);host.screenshot(path=str(shots/'bunker-catastrophe.png'))
   assert all(phone.locator('.bp-card-text,.bp-goal,.bp-ability').count()==0 for phone in ps),'private cards before briefing'
