@@ -201,3 +201,24 @@ test("LAN board: selection, buzz lock, secret answer, judge only host",async t=>
  assertPrivate(await phoneState(api,r,outsider));
  good(await send(api,r,r.host,"board-judge",{correct:true},judge.epoch));
 });
+
+test("LAN avatar identity: game-specific immutable ownership after start and stable reconnect",async t=>{
+ const api=await setup(t),r=await room(api,"word",1);
+ const explicit=good(await api.action({action:"join",code:r.code,name:names[1],avatarId:"word-10"}));r.phones.push(explicit);
+ assert.equal(stateOf(explicit).me.avatarId,"word-10");
+ bad(await api.action({action:"join",code:r.code,name:"QA Чужой",avatarId:"word-10"}),"join claimed avatar");
+ for(let i=2;i<4;i++)r.phones.push(good(await api.action({action:"join",code:r.code,name:names[i]})));
+ const current=await tvState(api,r),ids=current.players.map(p=>p.avatarId);assert(ids.every(id=>/^word-(?:0[1-9]|10)$/.test(id)));assert.equal(new Set(ids).size,4);
+ const p=r.phones[1],pid=playerId(p),claimed=ids[0],free=Array.from({length:10},(_,i)=>"word-"+String(i+1).padStart(2,"0")).find(id=>!ids.includes(id));
+ bad(await api.action({action:"avatar-select",code:r.code,avatarId:claimed},p.token),"claimed avatar");
+ bad(await api.action({action:"avatar-select",code:r.code,avatarId:"quiz-01"},p.token),"foreign game avatar");
+ bad(await api.action({action:"avatar-select",code:r.code,avatarId:free},r.tv.token),"TV token cannot change player avatar");
+ good(await api.action({action:"avatar-select",code:r.code,avatarId:free},p.token),"authenticated player changes own avatar");
+ await api.action({action:"avatar-select",code:r.code,avatarId:free,playerId:playerId(r.host)},p.token); // reject or no-op; cannot change another identity
+ const same=await phoneState(api,r,p);assert.equal(same.me.id,pid);assert.equal(same.me.avatarId,free);assert.equal(same.players.find(x=>x.id===playerId(r.host)).avatarId,claimed);
+ assert.equal(same.players.find(x=>x.id===pid).avatarId,free);assert.equal(new Set(same.players.map(x=>x.avatarId)).size,4);
+ const fresh=await tvState(api,r);good(await send(api,r,r.host,"start",undefined,fresh.epoch));bad(await api.action({action:"avatar-select",code:r.code,avatarId:ids[1]},p.token),"avatar change after start queued");
+ const startq=await tvState(api,r),intro=await publish(api,r,makeSnapshot(startq,"intro"),highestSeq(startq));
+ bad(await api.action({action:"avatar-select",code:r.code,avatarId:ids[1]},p.token),"avatar change after lobby");
+ const reconnected=await phoneState(api,r,p);assert.equal(reconnected.me.id,pid);assert.equal(reconnected.me.avatarId,free);
+});
