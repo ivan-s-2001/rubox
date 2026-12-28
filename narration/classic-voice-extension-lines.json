@@ -1,0 +1,1117 @@
+{
+  "schema": 1,
+  "language": "Russian",
+  "voices": {
+    "board": {
+      "name": "Аркадий",
+      "description": "Original fictional male Russian-language TV trivia host, Arcady, a dignified learned owl. A warm, resonant mature baritone, confident, unhurried and articulate, with precise native Russian pronunciation, a gentle intelligent smile, subtly dry wit, meaningful dramatic pauses, strong but never overblown emphasis and a welcoming conversational cadence. Natural human speaking, no caricature or shouting; original voice, no real person imitation.",
+      "reference": "Добрый вечер, друзья. Сегодня наш зал открыт для любопытных и смелых. Помните, что даже самый трудный вопрос начинается с маленькой подсказки. Итак, ваша очередь."
+    },
+    "word": {
+      "name": "Лекса",
+      "description": "Original fictional female Russian-language word-game host, Lex, a clever mischievous fox. A nimble light mezzo, slightly airy and sly, precise native Russian vowels, playful conspiratorial sparkle, swift yet clear articulation and beautifully timed short pauses. A friendly half-smile, quick changes in emphasis, never a childish squeak and never a commercial announcer. Natural human speech; original voice, no imitation.",
+      "reference": "Есть вещи, которые прячутся прямо у нас под носом. Например, это слово. Давайте одну букву. Только не спешите, хитрость иногда полезнее удачи."
+    },
+    "popular": {
+      "name": "Граф",
+      "description": "Original fictional female Russian-language family quiz host, Mila, a warm witty raven in a vintage show studio. Mature mid-low contralto, softly textured, intimate and wry, confident native Russian articulation. Lounging conversational delivery with friendly amused inflections, brief expressive pauses and a gentle lowered tone on punchlines, a sort of affectionate knowing smile. A lively real human voice rather than a caricature or shouting; no real person imitation.",
+      "reference": "Сейчас я спрошу, что обычно первым приходит в голову. Пожалуйста, не пытайтесь слишком долго быть оригинальными. Хотя, признаюсь, ваша компания меня ещё может удивить."
+    },
+    "closest": {
+      "name": "Профессор Мерный",
+      "description": "Original fictional male Russian-language game presenter Professor Merny, a charming calculator robot, but with a fully natural expressive human voice. Precise educated mid-low male register, quietly deadpan and curious, slightly clipped deliberate articulation, clear number diction, tiny comic pauses, a subtle dry smile. Warm and nuanced with natural breathing and lively human phrasing, never flat robotic or artificial, never impersonating a real person.",
+      "reference": "Я произвёл необходимые вычисления. Вероятность того, что вы удивите меня, весьма велика. Ваше чутьё тоже считается методом. Начнём эксперимент."
+    },
+    "quiz": {
+      "name": "Рита",
+      "description": "Original fictional female Russian-language quiz show host, Rita, a bright confident squirrel. Young-adult warm clear upper-mid register, intelligent enthusiastic energy, vivid natural inflection, articulate native Russian pronunciation, strong friendly rhythmic accents, a cheeky upbeat smile and brief little pauses. A charming experienced TV performer, not childish, not screaming or advertising; original human-like voice, no real person imitation.",
+      "reference": "Как я рада вас видеть! Сегодня у нас четыре варианта и ровно одна маленькая проблема: только один правильный. Готовы? Тогда скорее начнём."
+    }
+  },
+  "lines": [
+    {
+      "id": "classic-board-select",
+      "host": "board",
+      "kind": "board",
+      "cue": "select",
+      "text": "Выбран вопрос. Слушаем!"
+    },
+    {
+      "id": "classic-board-award",
+      "host": "board",
+      "kind": "board",
+      "cue": "award",
+      "text": "Верно! Очки заслужены."
+    },
+    {
+      "id": "classic-board-penalty",
+      "host": "board",
+      "kind": "board",
+      "cue": "penalty",
+      "text": "Ответ не принят."
+    },
+    {
+      "id": "classic-board-undo",
+      "host": "board",
+      "kind": "board",
+      "cue": "undo",
+      "text": "Отменяем последнее действие."
+    },
+    {
+      "id": "classic-word-letter-hit",
+      "host": "word",
+      "kind": "word",
+      "cue": "letter-hit",
+      "text": "Есть такая буква!"
+    },
+    {
+      "id": "classic-word-letter-miss",
+      "host": "word",
+      "kind": "word",
+      "cue": "letter-miss",
+      "text": "Такой буквы нет. Ход переходит дальше."
+    },
+    {
+      "id": "classic-word-award",
+      "host": "word",
+      "kind": "word",
+      "cue": "award",
+      "text": "Слово угадано! Отлично!"
+    },
+    {
+      "id": "classic-word-turn",
+      "host": "word",
+      "kind": "word",
+      "cue": "turn",
+      "text": "Следующий ход за вами."
+    },
+    {
+      "id": "classic-word-undo",
+      "host": "word",
+      "kind": "word",
+      "cue": "undo",
+      "text": "Отменяем последнее действие."
+    },
+    {
+      "id": "classic-popular-answer-hit",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "answer-hit",
+      "text": "Есть на табло!"
+    },
+    {
+      "id": "classic-popular-answer-miss",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "answer-miss",
+      "text": "Такого ответа на табло нет."
+    },
+    {
+      "id": "classic-popular-answer-repeat",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "answer-repeat",
+      "text": "Этот ответ уже открыт. Пробуем ещё!"
+    },
+    {
+      "id": "classic-popular-turn",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "turn",
+      "text": "Следующий ход за вами."
+    },
+    {
+      "id": "classic-popular-undo",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "undo",
+      "text": "Отменяем последнее действие."
+    },
+    {
+      "id": "classic-closest-number-in",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "number-in",
+      "text": "Оценка принята."
+    },
+    {
+      "id": "classic-closest-number-cleared",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "number-cleared",
+      "text": "Число удалено. Можно записать новое."
+    },
+    {
+      "id": "classic-closest-closest-result",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "closest-result",
+      "text": "Сравним числа. Кто оказался ближе?"
+    },
+    {
+      "id": "classic-closest-undo",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "undo",
+      "text": "Отменяем последнее действие."
+    },
+    {
+      "id": "classic-quiz-award",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "award",
+      "text": "Правильно! Плюс сто очков."
+    },
+    {
+      "id": "classic-quiz-undo",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "undo",
+      "text": "Отменяем последнее действие."
+    },
+    {
+      "id": "classic-board-q-25154d27",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-25154d27",
+      "text": "Как называют последний день года?"
+    },
+    {
+      "id": "classic-board-a-1df696aa",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-1df696aa",
+      "text": "Правильный ответ: 31 декабря, канун Нового года.",
+      "spoken": "Правильный ответ: тридцать первое декабря, канун Нового года."
+    },
+    {
+      "id": "classic-board-q-e9c51c7b",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-e9c51c7b",
+      "text": "Что традиционно бьют в полночь на Спасской башне?"
+    },
+    {
+      "id": "classic-board-a-0407850b",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-0407850b",
+      "text": "Правильный ответ: Куранты."
+    },
+    {
+      "id": "classic-board-q-aa6aed65",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-aa6aed65",
+      "text": "В какие два месяца может начинаться китайский Новый год?"
+    },
+    {
+      "id": "classic-board-a-24bd5b33",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-24bd5b33",
+      "text": "Правильный ответ: В январе или феврале (дата меняется)."
+    },
+    {
+      "id": "classic-board-q-fb88412a",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-fb88412a",
+      "text": "Как называют ночь с 13 на 14 января?",
+      "spoken": "Как называют ночь с тринадцатого на четырнадцатое января?"
+    },
+    {
+      "id": "classic-board-a-1d7a627d",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-1d7a627d",
+      "text": "Правильный ответ: Старый Новый год."
+    },
+    {
+      "id": "classic-board-q-fdb1432d",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-fdb1432d",
+      "text": "В какой стране первой из перечисленных — России, Италии или Китае — по часовому поясу наступает Новый год в столице?"
+    },
+    {
+      "id": "classic-board-a-0f555bd5",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-0f555bd5",
+      "text": "Правильный ответ: Китай (Пекин, UTC+8).",
+      "spoken": "Правильный ответ: Китай. Пекин, часовой пояс плюс восемь."
+    },
+    {
+      "id": "classic-board-q-50f32cfa",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-50f32cfa",
+      "text": "Какой овощ дал имя герою сказки Чиполлино?"
+    },
+    {
+      "id": "classic-board-a-ac0a38fd",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-ac0a38fd",
+      "text": "Правильный ответ: Репчатый лук."
+    },
+    {
+      "id": "classic-board-q-1dcf3363",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-1dcf3363",
+      "text": "Что потеряла Золушка после бала?"
+    },
+    {
+      "id": "classic-board-a-dda91ac4",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-dda91ac4",
+      "text": "Правильный ответ: Хрустальную туфельку."
+    },
+    {
+      "id": "classic-board-q-285cf9fb",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-285cf9fb",
+      "text": "Как зовут кошку, которая дружит с Шариком и дядей Фёдором?"
+    },
+    {
+      "id": "classic-board-a-c9336023",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-c9336023",
+      "text": "Правильный ответ: Матроскин."
+    },
+    {
+      "id": "classic-board-q-c1fe56e7",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-c1fe56e7",
+      "text": "Кто в русской сказке добыл Жар-птицу и подружился с Серым Волком?"
+    },
+    {
+      "id": "classic-board-a-b6c943cf",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-b6c943cf",
+      "text": "Правильный ответ: Иван-царевич."
+    },
+    {
+      "id": "classic-board-q-4534f09a",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-4534f09a",
+      "text": "Как звали богатыря с прозвищем по городу Мурому?"
+    },
+    {
+      "id": "classic-board-a-6972902f",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-6972902f",
+      "text": "Правильный ответ: Илья Муромец."
+    },
+    {
+      "id": "classic-board-q-9111ac22",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-9111ac22",
+      "text": "Какая река протекает через Рыбинск?"
+    },
+    {
+      "id": "classic-board-a-7891d09a",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-7891d09a",
+      "text": "Правильный ответ: Волга."
+    },
+    {
+      "id": "classic-board-q-372f2419",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-372f2419",
+      "text": "Как называется столица Республики Татарстан?"
+    },
+    {
+      "id": "classic-board-a-16243ea5",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-16243ea5",
+      "text": "Правильный ответ: Казань."
+    },
+    {
+      "id": "classic-board-q-72c146ec",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-72c146ec",
+      "text": "На каком полуострове расположены знаменитые Долина гейзеров и вулкан Ключевская Сопка?"
+    },
+    {
+      "id": "classic-board-a-214bc8c3",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-214bc8c3",
+      "text": "Правильный ответ: Камчатка."
+    },
+    {
+      "id": "classic-board-q-6b3df857",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-6b3df857",
+      "text": "Как называется озеро, которое считается глубочайшим на Земле?"
+    },
+    {
+      "id": "classic-board-a-660e1d13",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-660e1d13",
+      "text": "Правильный ответ: Байкал."
+    },
+    {
+      "id": "classic-board-q-a6a8ee40",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-a6a8ee40",
+      "text": "Какой город известен историческим кремлём у слияния Оки и Волги?"
+    },
+    {
+      "id": "classic-board-a-667ef162",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-667ef162",
+      "text": "Правильный ответ: Нижний Новгород."
+    },
+    {
+      "id": "classic-board-q-5123a5f3",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-5123a5f3",
+      "text": "Сколько минут в двух с половиной часах?"
+    },
+    {
+      "id": "classic-board-a-7d723f28",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-7d723f28",
+      "text": "Правильный ответ: 150 минут.",
+      "spoken": "Правильный ответ: сто пятьдесят минут."
+    },
+    {
+      "id": "classic-board-q-e8f78130",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-e8f78130",
+      "text": "Какая планета ближе всего к Солнцу?"
+    },
+    {
+      "id": "classic-board-a-3fef0c48",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-3fef0c48",
+      "text": "Правильный ответ: Меркурий."
+    },
+    {
+      "id": "classic-board-q-2bfd948b",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-2bfd948b",
+      "text": "У семи братьев по одной сестре. Сколько всего детей?"
+    },
+    {
+      "id": "classic-board-a-d3392c26",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-d3392c26",
+      "text": "Правильный ответ: Восемь."
+    },
+    {
+      "id": "classic-board-q-99385d0d",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-99385d0d",
+      "text": "Что тяжелее: килограмм ваты или килограмм железа?"
+    },
+    {
+      "id": "classic-board-a-a19d6025",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-a19d6025",
+      "text": "Правильный ответ: Одинаково."
+    },
+    {
+      "id": "classic-board-q-fd430b44",
+      "host": "board",
+      "kind": "board",
+      "cue": "q-fd430b44",
+      "text": "Три кота ловят трёх мышей за три минуты. Сколько котов нужно для девяти мышей за девять минут, если скорость одинаковая?"
+    },
+    {
+      "id": "classic-board-a-5d73521c",
+      "host": "board",
+      "kind": "board",
+      "cue": "a-5d73521c",
+      "text": "Правильный ответ: Три кота."
+    },
+    {
+      "id": "classic-word-q-ef718983",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-ef718983",
+      "text": "Его вешают на ёлку, чтобы всё блестело."
+    },
+    {
+      "id": "classic-word-a-efa7af0d",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-efa7af0d",
+      "text": "Загаданное слово: гирлянда."
+    },
+    {
+      "id": "classic-word-q-93fe0270",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-93fe0270",
+      "text": "Маленький оранжевый символ новогоднего застолья."
+    },
+    {
+      "id": "classic-word-a-a956bddc",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-a956bddc",
+      "text": "Загаданное слово: мандарин."
+    },
+    {
+      "id": "classic-word-q-c9eabaef",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-c9eabaef",
+      "text": "Зимняя одежда, которую постоянно забывают дома."
+    },
+    {
+      "id": "classic-word-a-5b2e23b3",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-5b2e23b3",
+      "text": "Загаданное слово: варежки."
+    },
+    {
+      "id": "classic-word-q-6fa17dbf",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-6fa17dbf",
+      "text": "Зимнее место, где Волга встречается с Шексной."
+    },
+    {
+      "id": "classic-word-a-9ff43b9c",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-9ff43b9c",
+      "text": "Загаданное слово: рыбинск."
+    },
+    {
+      "id": "classic-word-q-a3ac8b1a",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-a3ac8b1a",
+      "text": "Праздничная вещь: потянул за верёвочку — сюрприз."
+    },
+    {
+      "id": "classic-word-a-947a2656",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-947a2656",
+      "text": "Загаданное слово: хлопушка."
+    },
+    {
+      "id": "classic-word-q-9750c99a",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-9750c99a",
+      "text": "В этом уютно сидят вечером с чаем."
+    },
+    {
+      "id": "classic-word-a-21c3b808",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-21c3b808",
+      "text": "Загаданное слово: кресло."
+    },
+    {
+      "id": "classic-word-q-28678014",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-28678014",
+      "text": "На них съезжают с горки."
+    },
+    {
+      "id": "classic-word-a-aa833626",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-aa833626",
+      "text": "Загаданное слово: санки."
+    },
+    {
+      "id": "classic-word-q-2e3e3d7a",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-2e3e3d7a",
+      "text": "Красивый узор из замёрзшей воды."
+    },
+    {
+      "id": "classic-word-a-29f77210",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-29f77210",
+      "text": "Загаданное слово: снежинка."
+    },
+    {
+      "id": "classic-word-q-7315eef1",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-7315eef1",
+      "text": "Их запускают в небо в честь праздника."
+    },
+    {
+      "id": "classic-word-a-683fdcc0",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-683fdcc0",
+      "text": "Загаданное слово: фейерверки."
+    },
+    {
+      "id": "classic-word-q-1d33f2a4",
+      "host": "word",
+      "kind": "word",
+      "cue": "q-1d33f2a4",
+      "text": "Салат, названный как цветок."
+    },
+    {
+      "id": "classic-word-a-9f40234e",
+      "host": "word",
+      "kind": "word",
+      "cue": "a-9f40234e",
+      "text": "Загаданное слово: мимоза."
+    },
+    {
+      "id": "classic-popular-q-fb5db411",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-fb5db411",
+      "text": "Что чаще всего забывают купить к застолью?"
+    },
+    {
+      "id": "classic-popular-a-5c78828c",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-5c78828c",
+      "text": "На табло: Хлеб, Напитки, Салфетки, Майонез, Мандарины."
+    },
+    {
+      "id": "classic-popular-q-6fa7f368",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-6fa7f368",
+      "text": "Что люди делают, когда пропадает электричество?"
+    },
+    {
+      "id": "classic-popular-a-500c133c",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-500c133c",
+      "text": "На табло: Включают фонарик, Смотрят в окно, Звонят соседям, Идут к щитку, Зажигают свечу."
+    },
+    {
+      "id": "classic-popular-q-f0597851",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-f0597851",
+      "text": "Что обязательно есть в зимнем дворе?"
+    },
+    {
+      "id": "classic-popular-a-46fbbce8",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-46fbbce8",
+      "text": "На табло: Снег, Лёд, Следы, Снеговик, Лопата."
+    },
+    {
+      "id": "classic-popular-q-765dd331",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-765dd331",
+      "text": "Что можно найти в кармане зимней куртки?"
+    },
+    {
+      "id": "classic-popular-a-6fd599e4",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-6fd599e4",
+      "text": "На табло: Ключи, Чек, Перчатки, Монеты, Конфета."
+    },
+    {
+      "id": "classic-popular-q-6455b5b4",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-6455b5b4",
+      "text": "Что говорят гости, когда приходят раньше времени?"
+    },
+    {
+      "id": "classic-popular-a-f15df8c8",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-f15df8c8",
+      "text": "На табло: Мы не рано?, Чем помочь?, Где раздеться?, Как пахнет вкусно!, А кто уже пришёл?."
+    },
+    {
+      "id": "classic-popular-q-5db44cc2",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-5db44cc2",
+      "text": "Что может разбудить человека утром первого января?"
+    },
+    {
+      "id": "classic-popular-a-993434e1",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-993434e1",
+      "text": "На табло: Телефон, Кот, Соседи, Солнце, Запах еды."
+    },
+    {
+      "id": "classic-popular-q-d609da64",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-d609da64",
+      "text": "Что кладут под ёлку?"
+    },
+    {
+      "id": "classic-popular-a-9415e357",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-9415e357",
+      "text": "На табло: Подарки, Игрушки, Деда Мороза, Конфеты, Письмо."
+    },
+    {
+      "id": "classic-popular-q-8b2105cd",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "q-8b2105cd",
+      "text": "Что берут на прогулку зимой?"
+    },
+    {
+      "id": "classic-popular-a-55390cac",
+      "host": "popular",
+      "kind": "popular",
+      "cue": "a-55390cac",
+      "text": "На табло: Шапку, Варежки, Шарф, Термос, Санки."
+    },
+    {
+      "id": "classic-closest-q-500eb785",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-500eb785",
+      "text": "Сколько секунд в одном часе?"
+    },
+    {
+      "id": "classic-closest-a-ec89650c",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-ec89650c",
+      "text": "Правильный ответ: 3600 сек..",
+      "spoken": "Правильный ответ: три тысячи шестьсот секунд."
+    },
+    {
+      "id": "classic-closest-q-644400b0",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-644400b0",
+      "text": "Сколько клеток на шахматной доске?"
+    },
+    {
+      "id": "classic-closest-a-61d736fb",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-61d736fb",
+      "text": "Правильный ответ: 64 клетки.",
+      "spoken": "Правильный ответ: шестьдесят четыре клетки."
+    },
+    {
+      "id": "classic-closest-q-2bc091ae",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-2bc091ae",
+      "text": "Сколько дней в високосном году?"
+    },
+    {
+      "id": "classic-closest-a-e022430a",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-e022430a",
+      "text": "Правильный ответ: 366 дней.",
+      "spoken": "Правильный ответ: триста шестьдесят шесть дней."
+    },
+    {
+      "id": "classic-closest-q-d1e5df60",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-d1e5df60",
+      "text": "Сколько сантиметров в 2,7 метра?",
+      "spoken": "Сколько сантиметров в двух целых семи десятых метра?"
+    },
+    {
+      "id": "classic-closest-a-57841031",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-57841031",
+      "text": "Правильный ответ: 270 см.",
+      "spoken": "Правильный ответ: двести семьдесят сантиметров."
+    },
+    {
+      "id": "classic-closest-q-90796fbc",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-90796fbc",
+      "text": "Сколько минут длится один обычный полный день?"
+    },
+    {
+      "id": "classic-closest-a-b614ddc0",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-b614ddc0",
+      "text": "Правильный ответ: 1440 мин..",
+      "spoken": "Правильный ответ: тысяча четыреста сорок минут."
+    },
+    {
+      "id": "classic-closest-q-26b9eaa9",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-26b9eaa9",
+      "text": "Сколько градусов в сумме углов треугольника на плоскости?"
+    },
+    {
+      "id": "classic-closest-a-997b17bb",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-997b17bb",
+      "text": "Правильный ответ: 180 °.",
+      "spoken": "Правильный ответ: сто восемьдесят градусов."
+    },
+    {
+      "id": "classic-closest-q-e2bbbf05",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-e2bbbf05",
+      "text": "Сколько планет в Солнечной системе?"
+    },
+    {
+      "id": "classic-closest-a-3743a6ef",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-3743a6ef",
+      "text": "Правильный ответ: 8 планет.",
+      "spoken": "Правильный ответ: восемь планет."
+    },
+    {
+      "id": "classic-closest-q-473c6935",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-473c6935",
+      "text": "Сколько граммов в трёх четвертях килограмма?"
+    },
+    {
+      "id": "classic-closest-a-13d4be69",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-13d4be69",
+      "text": "Правильный ответ: 750 г.",
+      "spoken": "Правильный ответ: семьсот пятьдесят граммов."
+    },
+    {
+      "id": "classic-closest-q-259d7455",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-259d7455",
+      "text": "Сколько лет отделяют 1900 год от 2027 года?",
+      "spoken": "Сколько лет отделяют тысяча девятисотый год от две тысячи двадцать седьмого года?"
+    },
+    {
+      "id": "classic-closest-a-16b730ed",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-16b730ed",
+      "text": "Правильный ответ: 127 лет.",
+      "spoken": "Правильный ответ: сто двадцать семь лет."
+    },
+    {
+      "id": "classic-closest-q-4a4edfe0",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-4a4edfe0",
+      "text": "Сколько часов в одной неделе?"
+    },
+    {
+      "id": "classic-closest-a-0d5ba2b3",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-0d5ba2b3",
+      "text": "Правильный ответ: 168 ч..",
+      "spoken": "Правильный ответ: сто шестьдесят восемь часов."
+    },
+    {
+      "id": "classic-closest-q-94760301",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-94760301",
+      "text": "Сколько букв в русском алфавите?"
+    },
+    {
+      "id": "classic-closest-a-414fcc85",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-414fcc85",
+      "text": "Правильный ответ: 33 буквы.",
+      "spoken": "Правильный ответ: тридцать три буквы."
+    },
+    {
+      "id": "classic-closest-q-81bb4c9b",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "q-81bb4c9b",
+      "text": "Сколько квадратных сантиметров в одном квадратном метре?"
+    },
+    {
+      "id": "classic-closest-a-0243f0e7",
+      "host": "closest",
+      "kind": "closest",
+      "cue": "a-0243f0e7",
+      "text": "Правильный ответ: 10000 см².",
+      "spoken": "Правильный ответ: десять тысяч квадратных сантиметров."
+    },
+    {
+      "id": "classic-quiz-q-7241b65d",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-7241b65d",
+      "text": "Какой из этих ингредиентов обычно кладут в салат «Мимоза»?"
+    },
+    {
+      "id": "classic-quiz-a-dc290f92",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-dc290f92",
+      "text": "Правильный ответ: Рыбные консервы."
+    },
+    {
+      "id": "classic-quiz-q-dc06868f",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-dc06868f",
+      "text": "Какой цвет имеет кожура спелого мандарина?"
+    },
+    {
+      "id": "classic-quiz-a-441fe71e",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-441fe71e",
+      "text": "Правильный ответ: Оранжевый."
+    },
+    {
+      "id": "classic-quiz-q-62f33bf4",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-62f33bf4",
+      "text": "Где находится город Рыбинск?"
+    },
+    {
+      "id": "classic-quiz-a-64f2995d",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-64f2995d",
+      "text": "Правильный ответ: Ярославская область."
+    },
+    {
+      "id": "classic-quiz-q-8acebf4c",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-8acebf4c",
+      "text": "Какая фигура не имеет углов?"
+    },
+    {
+      "id": "classic-quiz-a-30a92f54",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-30a92f54",
+      "text": "Правильный ответ: Круг."
+    },
+    {
+      "id": "classic-quiz-q-40763de2",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-40763de2",
+      "text": "Что из перечисленного — созвездие?"
+    },
+    {
+      "id": "classic-quiz-a-76e473d1",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-76e473d1",
+      "text": "Правильный ответ: Большая Медведица."
+    },
+    {
+      "id": "classic-quiz-q-cdf27868",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-cdf27868",
+      "text": "Какой литературный персонаж убежал от дедушки и бабушки?"
+    },
+    {
+      "id": "classic-quiz-a-3ae96af2",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-3ae96af2",
+      "text": "Правильный ответ: Колобок."
+    },
+    {
+      "id": "classic-quiz-q-580cd273",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-580cd273",
+      "text": "Какой овощ обычно не входит в классический винегрет?"
+    },
+    {
+      "id": "classic-quiz-a-c327b8c9",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-c327b8c9",
+      "text": "Правильный ответ: Баклажан."
+    },
+    {
+      "id": "classic-quiz-q-6e7abf08",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-6e7abf08",
+      "text": "Как называют учёного, изучающего погоду?"
+    },
+    {
+      "id": "classic-quiz-a-95d7ef32",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-95d7ef32",
+      "text": "Правильный ответ: Метеоролог."
+    },
+    {
+      "id": "classic-quiz-q-c62d08ec",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-c62d08ec",
+      "text": "Какой океан самый большой по площади?"
+    },
+    {
+      "id": "classic-quiz-a-228a3aeb",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-228a3aeb",
+      "text": "Правильный ответ: Тихий."
+    },
+    {
+      "id": "classic-quiz-q-539dd6ad",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-539dd6ad",
+      "text": "Какой инструмент имеет клавиши, струны и молоточки?"
+    },
+    {
+      "id": "classic-quiz-a-8682c3db",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-8682c3db",
+      "text": "Правильный ответ: Фортепиано."
+    },
+    {
+      "id": "classic-quiz-q-cebe1515",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-cebe1515",
+      "text": "Какое животное изображено на гербе Ярославля?"
+    },
+    {
+      "id": "classic-quiz-a-a8c5a587",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-a8c5a587",
+      "text": "Правильный ответ: Медведь."
+    },
+    {
+      "id": "classic-quiz-q-75969df9",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-75969df9",
+      "text": "Как называется явление, когда водяной пар превращается в капли?"
+    },
+    {
+      "id": "classic-quiz-a-fb79a720",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-fb79a720",
+      "text": "Правильный ответ: Конденсация."
+    },
+    {
+      "id": "classic-quiz-q-b1aa0572",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-b1aa0572",
+      "text": "Что из перечисленного является единицей времени?"
+    },
+    {
+      "id": "classic-quiz-a-fc130e7e",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-fc130e7e",
+      "text": "Правильный ответ: Минута."
+    },
+    {
+      "id": "classic-quiz-q-a2180df9",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-a2180df9",
+      "text": "Как называется мост через реку или овраг для железной дороги?"
+    },
+    {
+      "id": "classic-quiz-a-cb080ece",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-cb080ece",
+      "text": "Правильный ответ: Виадук."
+    },
+    {
+      "id": "classic-quiz-q-725d9208",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-725d9208",
+      "text": "Какая птица не летает?"
+    },
+    {
+      "id": "classic-quiz-a-25f40a9f",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-25f40a9f",
+      "text": "Правильный ответ: Страус."
+    },
+    {
+      "id": "classic-quiz-q-1094c4cf",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "q-1094c4cf",
+      "text": "Что надо добавить к числу 27, чтобы получить 100?",
+      "spoken": "Что надо добавить к числу двадцать семь, чтобы получить сто?"
+    },
+    {
+      "id": "classic-quiz-a-cd6b37c0",
+      "host": "quiz",
+      "kind": "quiz",
+      "cue": "a-cd6b37c0",
+      "text": "Правильный ответ: 73.",
+      "spoken": "Правильный ответ: семьдесят три."
+    }
+  ]
+}

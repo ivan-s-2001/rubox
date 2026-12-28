@@ -1,0 +1,76 @@
+name: RuBox — полная озвучка пяти телеигр
+on:
+  push:
+    branches: [classic-voices-full-v013]
+    paths: ['narration/classic-voice-extension-lines.json', 'scripts/generate-classic-voice-extension.py', 'scripts/merge-classic-full-voice.py', '.github/workflows/classic-voice-extension.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  voices:
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [board, word, popular, closest, quiz]
+        shard: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверка плана
+        run: python scripts/generate-classic-voice-extension.py --validate-only
+      - name: Проверенный синтетический образец того же ведущего
+        uses: actions/download-artifact@v4
+        with:
+          name: classic-voice-${{ matrix.voice }}
+          path: reference
+          run-id: 52232891279
+          github-token: ${{ github.token }}
+      - name: Локальный движок речи на CPU
+        run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 soundfile librosa scipy huggingface_hub
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg sox
+      - name: Синтез событий и всех заданий исходного набора
+        run: |
+          python scripts/generate-classic-voice-extension.py --voice ${{ matrix.voice }} --threads 4 --reference-manifest reference/manifest.json --shards 2 --shard ${{ matrix.shard }} --out "output/${{ matrix.voice }}-${{ matrix.shard }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classic-ext-${{ matrix.voice }}-${{ matrix.shard }}
+          path: output/${{ matrix.voice }}-${{ matrix.shard }}/
+          if-no-files-found: error
+  pack:
+    needs: voices
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: rubox-classic-voice
+          path: output/base
+          run-id: 52232891279
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: classic-ext-*
+          path: output/extension
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Полнота, неизменность тембров, звук, лицензии и SHA256
+        run: python scripts/merge-classic-full-voice.py --base output/base --ext output/extension --out output/public/classic/voice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubox-classic-voice-full
+          path: output/public/classic/voice/
+          if-no-files-found: error
