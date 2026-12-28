@@ -1,0 +1,98 @@
+{
+  "think": {
+    "models": [
+      {
+        "model": "01-shurup",
+        "height": 0.3479999899864197,
+        "meshCount": 33,
+        "handBottom": 0.14773022373656391,
+        "handMaxZ": 0.09817158950383592,
+        "handMinZ": 0.06144446528626836,
+        "floor": 0
+      }
+    ],
+    "triangles": 2766,
+    "calls": 34
+  },
+  "type": {
+    "models": [
+      {
+        "model": "01-shurup",
+        "height": 0.3479999899864197,
+        "meshCount": 33,
+        "handBottom": 0.1277636003943018,
+        "handMaxZ": 0.07940220544984468,
+        "handMinZ": 0.05440220507731564,
+        "floor": 0
+      }
+    ],
+    "triangles": 3246,
+    "calls": 74
+  },
+  "ready": {
+    "models": [
+      {
+        "model": "01-shurup",
+        "height": 0.3479999899864197,
+        "meshCount": 33,
+        "handBottom": 0.17842548417832457,
+        "handMaxZ": 0.06181434083739737,
+        "handMinZ": 0.019036911400658385,
+        "floor": 0
+      }
+    ],
+    "triangles": 2766,
+    "calls": 34
+  },
+  "lineup": {
+    "models": [
+      {
+        "model": "01-shurup",
+        "height": 0.3479999899864197,
+        "meshCount": 33,
+        "handBottom": 0.14773022373656391,
+        "handMaxZ": 0.09817158950383592,
+        "handMinZ": 0.06144446528626836,
+        "floor": 0
+      },
+      {
+        "model": "02-linza",
+        "height": 0.33500000834465027,
+        "meshCount": 33,
+        "handBottom": 0.14773022373656391,
+        "handMaxZ": 0.09817158950383592,
+        "handMinZ": 0.06144446528626836,
+        "floor": 0
+      },
+      {
+        "model": "03-vertik",
+        "height": 0.3849999904632568,
+        "meshCount": 33,
+        "handBottom": 0.14773022373656391,
+        "handMaxZ": 0.09817158950383592,
+        "handMinZ": 0.06144446528626836,
+        "floor": 0
+      },
+      {
+        "model": "04-kolpak",
+        "height": 0.35100001096725464,
+        "meshCount": 33,
+        "handBottom": 0.14773022373656391,
+        "handMaxZ": 0.09817158950383592,
+        "handMinZ": 0.06144446528626836,
+        "floor": 0
+      },
+      {
+        "model": "05-klyuch",
+        "height": 0.335999995470047,
+        "meshCount": 33,
+        "handBottom": 0.14773022373656391,
+        "handMaxZ": 0.09817158950383592,
+        "handMinZ": 0.06144446528626836,
+        "floor": 0
+      }
+    ],
+    "triangles": 14042,
+    "calls": 166
+  }
+}
