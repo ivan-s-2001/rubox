@@ -192,3 +192,44 @@ body[data-rubox-pc=true] .board-play .player-rail .pt{height:156px;}
 body[data-rubox-pc=true] .board-play .rail-double .pt{height:120px;}
 body[data-rubox-pc=true] .board-play .player-rail .pt-name{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.04;font-size:30px;}
 body[data-rubox-pc=true] .board-play .rail-double .pt-name{font-size:26px;}
+/* Warm editorial palette. Blue index sticker + amber type; green/red reserved
+   for the actual yes/no and correct/wrong semantic events. Fonts bundled OFL. */
+body[data-rubox-pc=true] .tv-stage{
+  --bg:#202020;--surface:#292927;--surface-2:#383735;--line:#55524c;
+  --text:#f4efe4;--text-dim:#c8c3ba;--text-faint:#aaa49a;
+  --accent:#f4b65b;--note:#f4b65b;--accent-ink:#26180a;
+  --font:Golos,"Arial","Liberation Sans",sans-serif;
+}
+body[data-rubox-pc=true] .home-left::before{background:#9dbfff;color:#152446;}
+body[data-rubox-pc=true] .home-title{
+  font-family:Podkova,Golos,serif;font-weight:800;font-size:210px;letter-spacing:-.07em;
+}
+body[data-rubox-pc=true] .home-title b{font-weight:800;}
+body[data-rubox-pc=true] .home-right .mode-tile.is-focus{color:#2c2520;--text:#2c2520;--text-dim:#5a5248;background:#f2ecdc;box-shadow:inset 8px 0 #f4b65b;}
+body[data-rubox-pc=true] .home-right .mode-tile.is-focus .mode-sub{color:#5a5248;}
+body[data-rubox-pc=true] .home-right .mode-mark{background:#34302a;border-radius:4px;}
+body[data-rubox-pc=true] .home-right .mode-tile.is-focus .mode-mark{background:#f4b65b;color:#26180a;}
+body[data-rubox-pc=true] .qr-card{border-color:#b99562;}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .deal{--accent:#925118;--text:#29221b;--text-dim:#66584b;background:#f4edde;color:#29221b;}
+body[data-rubox-pc=true] .tv-stage .board-play .stage-shot{--text:#f4efe4;--text-dim:#c8c3ba;--text-faint:#aaa49a;}
+body[data-rubox-pc=true] .board-play .stage-shot::before{background:#f4edde;box-shadow:0 8px #c1b09b;}
+body[data-rubox-pc=true] .tv-stage .board-play .stage-shot .stage-text{--text:#29221b;--text-dim:#66584b;--text-faint:#76695c;--accent:#925118;color:#29221b;}
+body[data-rubox-pc=true] .tv-stage .board-play .stage-shot .stage-kicker:not(.stage-kicker--bad){color:#925118;}
+body[data-rubox-pc=true] .board-play .stage-shot .stage-timer,.tv-num,.pstep-base{font-family:Oswald,Golos,sans-serif;font-weight:700;letter-spacing:-.025em;}
+body[data-rubox-pc=true] .board-play .stage-shot .stage-name{font-family:Golos,Arial,sans-serif;font-weight:800;}
+body[data-rubox-pc=true] .board-play .stage-shot.stage-reveal .reveal-card{background:#f4b65b;color:#29221b;}
+body[data-rubox-pc=true] .board-play .stage-shot.stage-reveal .reveal-card.is-gave{background:#ddd5c5;}
+body[data-rubox-pc=true] .board-play .player-rail{border-top-color:#6a655b;}
+body[data-rubox-pc=true] .board-play .player-rail .pt.is-turn{background:#342e26;box-shadow:inset 4px 0 var(--c);}
+body[data-rubox-pc=true] .result .result-side>.tv-eyebrow{color:#f4b65b;}
+body[data-rubox-pc=true] .result .podium-title{font-family:Podkova,Golos,serif;font-weight:800;}
+/* Cyrillic spacing and stable live numerals. */
+body[data-rubox-pc=true] .home-title{letter-spacing:-.032em;}
+body[data-rubox-pc=true] .tv-stage .board-play .stage-shot .stage-name{letter-spacing:-.016em;font-weight:750;}
+body[data-rubox-pc=true] .tv-stage .board-play .stage-shot .stage-kicker{font-family:Oswald,Golos,sans-serif;font-weight:700;letter-spacing:.045em;}
+body[data-rubox-pc=true] .tv-stage .board-play .stage-shot .stage-timer,
+body[data-rubox-pc=true] .tv-stage .deal-num,
+body[data-rubox-pc=true] .tv-stage .pt-pts,
+body[data-rubox-pc=true] .tv-stage .rl-pts{
+  font-family:Golos,Arial,sans-serif;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.015em;
+}
