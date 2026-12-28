@@ -184,9 +184,17 @@ function publicResult(g:Game){if(!g.result||!['reveal','score'].includes(g.phase
  if(t.kind==='difference')return {answer:Math.abs(t.left.answer-t.right.answer),explanation:'Разница между двумя величинами.',source:'',comparison:{direction:correctDirection(t.left.answer,t.right.answer),left:{answer:t.left.answer,explanation:t.left.explanation,source:t.left.source},right:{answer:t.right.answer,explanation:t.right.explanation,source:t.right.source}},rows};
  return {answer:t.item.answer,explanation:t.item.explanation,source:t.item.source,rows};}
 function isSubmitted(g:Game,id:string){return g.phase==='revise'?own(g.revisions,id):own(g.guesses,id);}
+/** Public readiness only; never returns values or accuracy before reveal. */
+function publicStatus(g:Game,id:string):'thinking'|'accepted'|'skipped'|'done'{
+ if(g.phase==='final')return 'done';
+ if(g.phase==='prompt')return own(g.guesses,id)?'accepted':'thinking';
+ if(g.phase==='hint')return own(g.guesses,id)?'accepted':'skipped';
+ if(g.phase==='revise')return !own(g.guesses,id)?'skipped':own(g.revisions,id)?'accepted':'thinking';
+ return own(g.guesses,id)?'accepted':'skipped';
+}
 function shared(g:Game){return {phase:g.phase,phaseId:g.phaseId,round:g.round,totalRounds:g.totalRounds,deadlineAt:g.deadlineAt,multiplier:current(g).kind==='difference'?2:1,roundKind:current(g).kind,question:g.phase==='final'?undefined:question(g),hint:['hint','revise'].includes(g.phase)&&current(g).kind==='recheck'?hint(g):undefined};}
 export function getPublicView(g:Game,roster:readonly RosterEntry[]){
- return {...shared(g),players:g.playerIds.map((id,i)=>{const entry=roster.find(r=>r.id===id);return {id,name:entry?.name??'Игрок '+(i+1),seat:entry?.seat??i,submitted:isSubmitted(g,id),score:g.scores[id]};}),result:publicResult(g),ranks:ranks(g)};
+ return {...shared(g),players:g.playerIds.map((id,i)=>{const entry=roster.find(r=>r.id===id);return {id,name:entry?.name??'Игрок '+(i+1),seat:entry?.seat??i,submitted:isSubmitted(g,id),status:publicStatus(g,id),score:g.scores[id]};}),result:publicResult(g),ranks:ranks(g)};
 }
 export function getPlayerView(g:Game,id:string){
  if(!g.playerIds.includes(id))throw Error('Игрок не участвует в партии');
@@ -196,3 +204,4 @@ export function getPlayerView(g:Game,id:string){
  const canSubmit=g.phase==='prompt'?!submitted:g.phase==='revise'&&numberOK(first)&&!submitted;
  return {...shared(g),submitted,canSubmit,guess,range,direction,firstGuess,retained:t.kind==='recheck'&&numberOK(first)&&(!own(g.revisions,id)||!!g.kept[id]),score:g.scores[id],result:publicResult(g),ranks:g.phase==='final'?ranks(g):undefined};
 }
+

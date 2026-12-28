@@ -34,3 +34,10 @@ jobs:
           RUBOX_TV_WIDTH: '800'
           RUBOX_TV_HEIGHT: '600'
 
+      - name: Actual 5/10 graphical status rail and approved portrait geometry
+        run: python tests/status-browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: na-glaz-status-rail-proof
+          path: /tmp/rubox-status-*.png
+          if-no-files-found: error

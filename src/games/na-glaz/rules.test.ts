@@ -120,3 +120,9 @@ test('1500 deterministic randomized range/single invariants (4–10 players)',()
  for(const row of rs){if(!row.range?.hit){assert.equal(row.points,0);continue;}assert.equal(row.points,1+rs.filter(other=>other.range?.hit&&other.range.width>row.range!.width).length+(row.exact?2:0));}
  }
 });
+
+test('public readiness rail distinguishes submission, skipped and recheck eligibility with no values',()=>{
+ const status=(g:Game,id:string)=>getPublicView(g,[]).players.find(p=>p.id===id)!.status;
+ let g=gotoRange();assert.equal(status(g,ids[0]),'thinking');g=submit(g,ids[0],{lower:-1000000000,upper:-1000000000});assert.equal(status(g,ids[0]),'accepted');assert.equal(status(g,ids[1]),'thinking');g=tick(g);assert.equal(status(g,ids[0]),'accepted');assert.equal(status(g,ids[1]),'skipped');
+ g=gotoRecheck();for(const id of ids.slice(0,3))g=submit(g,id,123);g=tick(g);assert.equal(g.phase,'hint');assert.equal(status(g,ids[0]),'accepted');assert.equal(status(g,ids[3]),'skipped');g=tick(g);assert.equal(g.phase,'revise');assert.equal(status(g,ids[0]),'thinking');assert.equal(status(g,ids[3]),'skipped');g=keep(g,ids[0]);assert.equal(status(g,ids[0]),'accepted');g=tick(g);assert.equal(status(g,ids[1]),'accepted');assert.equal(status(g,ids[3]),'skipped');while(g.deadlineAt!==null)g=tick(g);assert.equal(status(g,ids[3]),'done');
+});

@@ -1,0 +1,106 @@
+[
+  {
+    "file": "analog-calibrator.glb",
+    "triangles": 7968,
+    "bytes": 395404,
+    "bounds_blender_m": {
+      "min": [
+        -0.3199999928474426,
+        -0.21899999678134918,
+        0
+      ],
+      "max": [
+        0.4475000202655792,
+        0.3007827699184418,
+        0.5444999933242798
+      ]
+    },
+    "size_m": [
+      0.7675000131130219,
+      0.519782766699791,
+      0.5444999933242798
+    ],
+    "axis": "glTF +Y up, +Z front; origin ground, meters",
+    "gitBlob": "93177846f784969abf75ce5b2c4002a39c897b81",
+    "primitives": 12,
+    "textures": 0
+  },
+  {
+    "file": "calibration-rule.glb",
+    "triangles": 2378,
+    "bytes": 134104,
+    "bounds_blender_m": {
+      "min": [
+        -0.4300000071525574,
+        -0.14499999582767487,
+        0
+      ],
+      "max": [
+        0.4300000071525574,
+        0.14499999582767487,
+        0.09549999982118607
+      ]
+    },
+    "size_m": [
+      0.8600000143051147,
+      0.28999999165534973,
+      0.09549999982118607
+    ],
+    "axis": "glTF +Y up, +Z front; origin ground, meters",
+    "gitBlob": "05d09a1b172e974ead41406d5e1c0035c6020c24",
+    "primitives": 8,
+    "textures": 0
+  },
+  {
+    "file": "calibration-clipboard.glb",
+    "triangles": 1978,
+    "bytes": 117428,
+    "bounds_blender_m": {
+      "min": [
+        -0.1550000011920929,
+        -0.2150000035762787,
+        0
+      ],
+      "max": [
+        0.1550000011920929,
+        0.2150000035762787,
+        0.08500000089406967
+      ]
+    },
+    "size_m": [
+      0.3100000023841858,
+      0.4300000071525574,
+      0.08500000089406967
+    ],
+    "axis": "glTF +Y up, +Z front; origin ground, meters",
+    "gitBlob": "645c0c52df97937b6b245418e7882c9fa07e3607",
+    "primitives": 10,
+    "textures": 0
+  },
+  {
+    "file": "indicator-junction.glb",
+    "triangles": 5924,
+    "bytes": 258132,
+    "bounds_blender_m": {
+      "min": [
+        -0.3375000059604645,
+        -0.29229336977005005,
+        0
+      ],
+      "max": [
+        0.26499998569488525,
+        0.14000000059604645,
+        0.21299999952316284
+      ]
+    },
+    "size_m": [
+      0.6024999916553497,
+      0.4322933703660965,
+      0.21299999952316284
+    ],
+    "axis": "glTF +Y up, +Z front; origin ground, meters",
+    "gitBlob": "0de703c66936c2ebdcc2ed963da2ee161337fbae",
+    "primitives": 8,
+    "textures": 0
+  }
+]
