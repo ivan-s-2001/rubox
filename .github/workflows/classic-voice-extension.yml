@@ -26,6 +26,19 @@ jobs:
           python-version: "3.12"
       - name: Проверка плана
         run: python scripts/generate-classic-voice-extension.py --validate-only
+      - name: Дождаться исходного проверенного тембра этого ведущего
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOST: ${{ matrix.voice }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 100); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52232891279/jobs" --jq ".jobs[] | select(.name==\"voices ($HOST)\") | .conclusion")
+            if [ "$result" = failure ] || [ "$result" = cancelled ]; then exit 1; fi
+            if [ "$result" = success ]; then exit 0; fi
+            sleep 15
+          done
+          exit 1
       - name: Проверенный синтетический образец того же ведущего
         uses: actions/download-artifact@v4
         with:
