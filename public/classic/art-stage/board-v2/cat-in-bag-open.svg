@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="500" viewBox="0 0 440 500"><title>RuBox secret bag, open, cat peeking</title>
+<ellipse cx="220" cy="468" rx="157" ry="17" fill="#071C2A" opacity=".7"/>
+<path d="M92 174Q96 118 130 111Q220 80 310 111Q344 118 348 174Q373 213 369 301Q397 404 335 440Q219 483 103 440Q41 411 70 301Q67 225 92 174Z" fill="#B98443" stroke="#10263B" stroke-width="8" stroke-linejoin="round"/>
+<path d="M93 177Q220 224 347 177Q362 237 337 370Q320 427 252 437Q173 447 111 410Q60 363 93 263Z" fill="#D6A75F"/>
+<ellipse cx="220" cy="144" rx="115" ry="45" fill="#6F4A2D" stroke="#10263B" stroke-width="7"/>
+<path d="M149 133L145 66Q149 52 159 61L192 93Q220 82 247 93L281 60Q293 52 296 67L290 133Q284 158 270 165L170 165Q156 155 149 133Z" fill="#253C4C" stroke="#10263B" stroke-width="7" stroke-linejoin="round"/>
+<path d="M157 79L179 99L160 108ZM284 80L262 99L281 108Z" fill="#E96B58"/>
+<ellipse cx="193" cy="134" rx="12" ry="15" fill="#FFF0CF"/><ellipse cx="248" cy="134" rx="12" ry="15" fill="#FFF0CF"/><ellipse cx="196" cy="135" rx="5" ry="9" fill="#10263B"/><ellipse cx="245" cy="135" rx="5" ry="9" fill="#10263B"/>
+<path d="M213 150Q220 144 227 150L220 156Z" fill="#E96B58"/><path d="M213 159Q220 164 228 159" fill="none" stroke="#10263B" stroke-width="3" stroke-linecap="round"/>
+<path d="M92 156Q139 180 220 181Q296 181 348 156L351 183Q219 225 89 184Z" fill="#E9BD66" stroke="#10263B" stroke-width="6" stroke-linejoin="round"/>
+<path d="M157 179Q157 160 170 160Q181 160 182 175Q186 159 197 164Q206 167 201 189Q194 198 174 197Q161 195 157 179Z" fill="#253C4C" stroke="#10263B" stroke-width="5"/>
+<path d="M238 179Q238 160 251 160Q262 160 263 175Q267 159 278 164Q287 167 282 189Q275 198 255 197Q242 195 238 179Z" fill="#253C4C" stroke="#10263B" stroke-width="5"/>
+<path d="M294 181Q314 194 316 222Q321 248 337 255M294 181Q278 212 287 245" fill="none" stroke="#10263B" stroke-width="9" stroke-linecap="round"/>
+<path d="M294 181Q314 194 316 222Q321 248 337 255M294 181Q278 212 287 245" fill="none" stroke="#E9BD66" stroke-width="5" stroke-linecap="round"/>
+<path d="M113 337Q106 385 131 416M326 306Q346 381 301 421M155 435Q170 451 195 453M166 227Q153 275 170 307M270 227Q294 275 274 307" fill="none" stroke="#AC773D" stroke-width="5" stroke-linecap="round"/>
+</svg>
