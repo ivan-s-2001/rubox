@@ -1,0 +1,43 @@
+{
+  "source": "Original generated RuBox typography, based on approved RuBox reference. No third-party art.",
+  "artDirection": "Cream/coral screenprint, teal ink, neutral board-only",
+  "files": [
+    {
+      "id": "opening",
+      "label": "Своя игра",
+      "width": 601,
+      "height": 393
+    },
+    {
+      "id": "cat",
+      "label": "Кот в мешке",
+      "width": 669,
+      "height": 371
+    },
+    {
+      "id": "auction",
+      "label": "Аукцион",
+      "width": 687,
+      "height": 301
+    },
+    {
+      "id": "intercept",
+      "label": "Перехват",
+      "width": 703,
+      "height": 290
+    },
+    {
+      "id": "final",
+      "label": "Финал",
+      "width": 639,
+      "height": 338
+    },
+    {
+      "id": "winner",
+      "label": "Победитель",
+      "width": 768,
+      "height": 297
+    }
+  ],
+  "instructions": "Six individual lossless WebP RGBA assets. Use with alt or accessible headings. Render in scene, not background; dynamic category, question, score player/name remains actual DOM. Preserve aspect ratio. Alpha border checked zero on all four sides. Animate each independent title with event-driven cue; no reactivation after reconnect."
+}
