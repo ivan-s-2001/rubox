@@ -1,0 +1,7 @@
+const {app,BrowserWindow,dialog,session}=require('electron');const path=require('node:path');
+let server,win,closing=false;
+if(!app.requestSingleInstanceLock())app.quit();else{
+ app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
+ app.whenReady().then(async()=>{try{const {startServer}=await import('./app/party/server.mjs');server=await startServer({port:8787,rootDir:path.join(__dirname,'app')});const origin='http://127.0.0.1:'+server.port;session.defaultSession.setPermissionRequestHandler((_w,_p,cb)=>cb(false));win=new BrowserWindow({title:'RuBox · Новый год',width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#101a2d',webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',(e,url)=>{if(new URL(url).origin!==origin)e.preventDefault()});win.webContents.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){e.preventDefault();win.setFullScreen(!win.isFullScreen())}});win.maximize();await win.loadURL(origin+'/')}catch(e){dialog.showErrorBox('RuBox не запустился',String(e.message||e));app.quit()}});
+ app.on('window-all-closed',()=>app.quit());app.on('before-quit',e=>{if(closing||!server)return;closing=true;e.preventDefault();const watchdog=setTimeout(()=>app.quit(),2500);server.close().catch(()=>{}).finally(()=>{clearTimeout(watchdog);app.quit()})});
+}
