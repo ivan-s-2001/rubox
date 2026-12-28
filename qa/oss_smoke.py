@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 GAME = {
     'quizboard': ('[data-id="phones"]', '.sv-qr-code', '.sv-qr-img svg', '[data-id="start"]'),
     'doodle': ('[data-id="mode-classic"]', '.join-code', '.join-qr svg', '[data-id="start"]'),
-    'baloney': ('[data-id="play"]', '.join-code, .qr-code, .room-code, .party-code, .sv-qr-code, .pt-code', '.join-qr svg, .qr-img svg, .qr svg, svg[role="img"]', '[data-id="start"]'),
+    'baloney': ('[data-id="play"]', '.bn-code', '.bn-qr svg', '[data-id="start"]'),
     'whoami': ('[data-id="mode-classic"]', '.qr-code', '.qr-img svg', '[data-id="start"]'),
     'timeline': ('[data-id="party"]', '.pt-code', '.pt-qr svg', '[data-id="main"]'),
 }
@@ -143,7 +143,7 @@ def phase(tv,expr):
 
 def first_action(game,tv,phones,result):
     if game=='quizboard':
-        until(lambda:phase(tv,'()=>!!SVOYA.G()&&SVOYA.G().phase==="pick"') or phase(tv,'()=>!!SVOYA.G()'))
+        until(lambda:phase(tv,'()=>!!SVOYA.G()&&SVOYA.G().phase==="board"'))
         picker=until(lambda:next((p for p in phones if alive(p,'#view .opts .btn')),None))
         cell=phase(tv,"""()=>{let G=SVOYA.G(),R=G.rounds[G.round];for(let row of R.rows){let c=row.cells.find(x=>!x.done&&!x.kind);if(c)return [row.title,String(c.price),c.a]}}""")
         assert cell
@@ -169,6 +169,9 @@ def first_action(game,tv,phones,result):
         for p in others:
             p.locator('#view input.input').fill(word); p.locator('#view input.input').press('Enter')
         until(lambda:phase(tv,'()=>RisoApp.state().turn.phase==="reveal"'))
+        tv.wait_for_timeout(350)
+        short=tv.evaluate('''()=>[...document.querySelectorAll('.feed-line')].filter(e=>e.getBoundingClientRect().height>0&&e.getBoundingClientRect().height+2<parseFloat(getComputedStyle(e).lineHeight)).map(e=>({text:e.innerText,height:e.getBoundingClientRect().height,line:getComputedStyle(e).lineHeight}))''')
+        assert not short,('Doodle feed text vertically clipped',short)
         result['first_action']='live touch/pointer stroke, private word, four guesses, reveal'
     elif game=='baloney':
         until(lambda:phase(tv,'()=>Brek.party.state().phase==="pick"') or phase(tv,'()=>Brek.party.state().phase==="write"'))
@@ -181,9 +184,15 @@ def first_action(game,tv,phones,result):
         until(lambda:phase(tv,'()=>Brek.party.state().phase==="vote"'))
         result['first_action']='five distinct submitted lies, voting opened'
     elif game=='whoami':
-        until(lambda:phase(tv,'()=>!!WhoApp.state()') if phase(tv,'()=>typeof WhoApp.state==="function"') else len(tv.locator('.tv-stage').inner_text())>0)
+        until(lambda:phase(tv,'()=>!!WhoApp.state()'))
+        if alive(tv,'[data-id="deal-go"]'):tv.locator('[data-id="deal-go"]').click()
+        until(lambda:phase(tv,'()=>WhoApp.state().phase==="play"'),timeout=35)
+        cards=phase(tv,'()=>Object.values(WhoApp.state().P).map(p=>[p.name,p.card.t])')
+        assert len(cards)==5 and all(c[1] for c in cards)
+        for p,(name,word) in zip(phones,cards):
+            assert word not in tv.locator('.tv-stage').inner_text(),('Whoami card exposed on TV',word)
         until(lambda:all(p.locator('#view').inner_text().strip() for p in phones))
-        result['first_action']='game started, all five personal views rendered (card privacy in adapter tests required)'
+        result['first_action']='all five secret cards dealt; names hidden on TV during play'
     elif game=='timeline':
         until(lambda:all(p.locator('.row .lbl').count()>=4 for p in phones))
         assert not tv.evaluate("()=>[...document.querySelectorAll('.pt-card-year')].some(e=>e.textContent.trim())")
@@ -191,6 +200,8 @@ def first_action(game,tv,phones,result):
             assert p.locator('.row .lbl').count()>=4
             p.locator('#view > .btn.primary').click()
         until(lambda:phase(tv,'()=>Timeline.party().phase==="reveal"'))
+        until(lambda:tv.evaluate("()=>[...document.querySelectorAll('.pt-card-year')].length>=4&&[...document.querySelectorAll('.pt-card-year')].every(e=>e.textContent.trim())"),timeout=10)
+        tv.wait_for_timeout(350)
         result['first_action']='five independent orders submitted, years hidden until reveal'
 
 def run(browser,args,game):
@@ -203,8 +214,8 @@ def run(browser,args,game):
         ctx=browser.new_context(viewport={'width':1920,'height':1080},device_scale_factor=1,accept_downloads=True)
         contexts.append(ctx)
         tv=ctx.new_page(); watch(tv,errors,'tv')
-        hub=launcher(tv,args);allowed.add(urlparse(hub).netloc)
         request_guard(ctx,allowed,errors,'tv')
+        hub=launcher(tv,args);allowed.add(urlparse(hub).netloc)
         editor(ctx,tv,args,game,result)
         hub=launcher(tv,args)
     except Exception as e:
