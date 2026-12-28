@@ -20,5 +20,14 @@
     try{TV.store.set('ruboxPackSnapshot',{data:data,source:source});}catch(e){}
   }
   Brek.setData(data, source);
+  // This is a RuBox browser page, never close the browser or platform app.
+  var leaving=false;
+  TV.exit=function(){
+    if(leaving)return;leaving=true;
+    var finished=false;
+    function done(){if(finished)return;finished=true;window.location.assign('/oss-games/');}
+    try{Brek.party.closeRoom(done);}catch(error){done();}
+    window.setTimeout(done,4500);
+  };
   TV.go('home');
 })();

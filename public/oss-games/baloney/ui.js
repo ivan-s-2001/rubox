@@ -126,6 +126,7 @@
     render: function (root) {
       root.classList.add('bn-home-screen');
       var ui = TV.layout(root, { hints: [['◀ ▶ ▲ ▼', L('выбор', 'select')], ['OK', L('открыть', 'open')], [L('Назад', 'Back'), L('выход', 'exit')]] });
+      ui.right.appendChild(TV.button(L('← Сборник','← Collection'),function(){TV.back();},'tv-btn--small',{id:'collection'}));
       ui.right.appendChild(langButton('tv-btn--small bn-lang'));
       this.chipHub = el('div', 'tv-chip bn-hubchip', L('Хаб: проверяем…', 'Hub: checking…'), ui.right);
       var home = el('div', 'bn-home', null, ui.body);
