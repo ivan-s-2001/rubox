@@ -353,8 +353,9 @@ var Brek = (function () {
     return out;
   };
   /* a question from these rubrics, preferring ones not played lately and not this game */
-  B.pickQuestion = function (cats, avoid, rng) {
+  B.pickQuestion = function (cats, avoid, rng, currentUsed) {
     var pool = B.itemsOf(cats), fresh = [], i;
+    if (currentUsed && currentUsed.length) { var unplayed = pool.filter(function(q) { return currentUsed.indexOf(q.id) < 0; }); if(unplayed.length) { pool=unplayed; } }
     for (i = 0; i < pool.length; i++) { if (avoid.indexOf(pool[i].id) < 0) { fresh.push(pool[i]); } }
     if (!fresh.length) { fresh = pool; }
     return fresh.length ? TV.pick(fresh, rng || Math.random) : null;

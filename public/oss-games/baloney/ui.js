@@ -289,6 +289,7 @@
       el('div', 'bn-side-kicker', L('Редакция', 'Newsroom'), side);
       this.bigEl = el('div', 'bn-side-big', '', side);
       this.dataEl = el('p', 'bn-side-text', '', side);
+      side.appendChild(TV.button(L('Редактор вопросов','Question editor'),function(){window.location.href='editor.html'+window.location.search;},'tv-btn--small',{id:'editor'}));
       el('div', 'bn-side-kicker tv-mt-2', L('Архив', 'Archive'), side);
       this.statEl = el('p', 'bn-side-text', '', side);
       this.paint();
@@ -308,8 +309,7 @@
       r.recent.note.textContent = recent.length ? L('сыграно ', 'played ') + recent.length : L('пусто', 'empty');
       var n = B.data.items.length;
       this.bigEl.textContent = n + ' ' + B.plural(n, L('факт', 'fact'), L('факта', 'facts'), L('фактов', 'facts'));
-      this.dataEl.textContent = (B.source === 'hub' ? L('Свежий набор с хаба.', 'A fresh set from the hub.') : (B.source === 'cache' ? L('Набор с хаба из памяти телевизора.', 'The hub\'s set from the TV\'s memory.') : L('Встроенный набор игры.', 'The game\'s built-in set.'))) +
-        L(' Свои вопросы можно добавить в brekhnya_facts.json на домашнем сервере.', ' You can add your own questions to brekhnya_facts.json on the home server.');
+      this.dataEl.textContent = (B.source === 'local' ? L('Пользовательский набор RuBox.','Custom RuBox question pack.') : L('Встроенный набор RuBox.','Built-in RuBox question pack.')) + L(' Свои вопросы редактируйте или импортируйте JSON в редакторе.','Edit your questions or import JSON in the editor.');
       this.statEl.textContent = st.games ? L('Игр: ', 'Games: ') + st.games + '.' + (st.best ? L(' Рекорд: ', ' Record: ') + st.best.name + ' — ' + B.fmt(st.best.score) + '.' : '') +
         (st.lastWinner ? L(' Последний главный брехун: ', ' Last Chief Fibber: ') + st.lastWinner + '.' : '') : L('Пока не сыграно ни одной игры с телефонами.', 'No games with phones played yet.');
     }

@@ -282,6 +282,8 @@
       G.fest = B.mode === 'fest';
       G.length = B.cfg.length;
       G.plan = B.plan(G.length);
+      var available=B.itemsOf(F.cats()).length;
+      if(available<G.plan.length){G.plan=G.plan.slice(0,Math.max(0,available-1)).concat(available?[{round:3,mult:3}]:[]);}
       G.qi = -1;
       G.used = [];
       F.nextQuestion();
@@ -292,7 +294,8 @@
       if (G.qi >= G.plan.length - 1) { F.finish(); return; }
       G.qi++;
       var step = G.plan[G.qi], list = present(), ids = list.slice(0, B.MAX_PLAYERS).map(function (e) { return e.id; });
-      var cats = F.cats();
+      var cats = F.cats().filter(function(cat){return B.itemsOf([cat]).some(function(q){return G.used.indexOf(q.id)<0;});});
+      if(!cats.length){F.finish();return;}
       G.Q = { n: G.qi + 1, round: step.round, mult: step.mult, roster: ids, chooser: ids[G.qi % ids.length], offer: [], cat: null, item: null,
               endsAt: 0, lies: {}, tries: {}, options: null, votes: {}, liked: {}, likes: {}, result: null, applied: false, step: 0, seq: 0 };
       cur = {};
@@ -310,7 +313,7 @@
     },
     pick: function (cat) {
       var Q = G.Q, recent = TV.store.get('recent', []) || [];
-      var item = B.pickQuestion([cat], G.used.concat(recent));
+      var item = B.pickQuestion([cat], G.used.concat(recent), null, G.used);
       Q.cat = cat;
       Q.item = item.id;
       G.used.push(item.id);
