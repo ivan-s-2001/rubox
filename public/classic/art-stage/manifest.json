@@ -614,8 +614,315 @@
           75
         ]
       }
+    },
+    "board/buzzer-podium.svg": {
+      "viewBox": [
+        0,
+        0,
+        440,
+        450
+      ],
+      "anchors": {
+        "base": [
+          220,
+          427
+        ],
+        "label": [
+          94,
+          135,
+          346,
+          175
+        ],
+        "score": [
+          183,
+          250,
+          257,
+          329
+        ],
+        "buzzer": [
+          220,
+          92
+        ]
+      }
+    },
+    "board/stage-arch-crown.svg": {
+      "viewBox": [
+        0,
+        0,
+        940,
+        350
+      ],
+      "anchors": {
+        "design": "overhead scenic crown only; open lower center",
+        "base": [
+          470,
+          342
+        ]
+      }
+    },
+    "word/letterpress-machine.svg": {
+      "viewBox": [
+        0,
+        0,
+        520,
+        450
+      ],
+      "anchors": {
+        "base": [
+          260,
+          433
+        ],
+        "pressPivot": [
+          245,
+          214
+        ],
+        "paperSurface": [
+          172,
+          316,
+          320,
+          343
+        ],
+        "leverPivot": [
+          378,
+          130
+        ],
+        "handle": [
+          463,
+          65
+        ]
+      }
+    },
+    "word/hanging-paper-scroll.svg": {
+      "viewBox": [
+        0,
+        0,
+        850,
+        280
+      ],
+      "anchors": {
+        "content": [
+          76,
+          80,
+          774,
+          217
+        ],
+        "hang": [
+          425,
+          17
+        ]
+      }
+    },
+    "popular/radio-tower-cabinet.svg": {
+      "viewBox": [
+        0,
+        0,
+        580,
+        770
+      ],
+      "anchors": {
+        "content": [
+          121,
+          212,
+          459,
+          629
+        ],
+        "bank": [
+          151,
+          144,
+          429,
+          177
+        ],
+        "base": [
+          290,
+          743
+        ]
+      }
+    },
+    "popular/broadcast-light.svg": {
+      "viewBox": [
+        0,
+        0,
+        220,
+        200
+      ],
+      "anchors": {
+        "base": [
+          110,
+          192
+        ],
+        "light": [
+          110,
+          101
+        ]
+      }
+    },
+    "closest/sweep-instrument.svg": {
+      "viewBox": [
+        0,
+        0,
+        620,
+        390
+      ],
+      "anchors": {
+        "needlePivot": [
+          310,
+          305
+        ],
+        "reading": [
+          149,
+          336,
+          471,
+          368
+        ],
+        "base": [
+          310,
+          376
+        ]
+      }
+    },
+    "closest/needle-standalone.svg": {
+      "viewBox": [
+        0,
+        0,
+        48,
+        224
+      ],
+      "anchors": {
+        "pivot": [
+          24,
+          207
+        ]
+      }
+    },
+    "quiz/studio-camera.svg": {
+      "viewBox": [
+        0,
+        0,
+        440,
+        400
+      ],
+      "anchors": {
+        "base": [
+          220,
+          372
+        ],
+        "lens": [
+          219,
+          180
+        ],
+        "cueLight": [
+          364,
+          47
+        ]
+      }
+    },
+    "quiz/clapper-top.svg": {
+      "viewBox": [
+        0,
+        0,
+        430,
+        170
+      ],
+      "anchors": {
+        "hinge": [
+          22,
+          126
+        ],
+        "tip": [
+          416,
+          62
+        ]
+      }
+    },
+    "quiz/clapper-body.svg": {
+      "viewBox": [
+        0,
+        0,
+        430,
+        180
+      ],
+      "anchors": {
+        "content": [
+          51,
+          47,
+          384,
+          132
+        ],
+        "hinge": [
+          24,
+          12
+        ]
+      }
+    },
+    "closest/round-dial-open.svg": {
+      "viewBox": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "anchors": {
+        "center": [
+          200,
+          184
+        ],
+        "clearRadius": 106,
+        "needlePivot": [
+          200,
+          184
+        ],
+        "base": [
+          200,
+          389
+        ],
+        "content": [
+          125,
+          109,
+          275,
+          259
+        ]
+      }
+    },
+    "popular/asymmetric-ranking-canopy.svg": {
+      "viewBox": [
+        0,
+        0,
+        760,
+        600
+      ],
+      "anchors": {
+        "content": [
+          139,
+          131,
+          658,
+          521
+        ],
+        "base": [
+          396,
+          581
+        ],
+        "header": [
+          117,
+          55,
+          652,
+          86
+        ],
+        "accentLeft": [
+          84,
+          220
+        ],
+        "bankOptional": [
+          700,
+          300
+        ]
+      }
     }
   },
   "preview": "preview.svg",
-  "previewPng": "preview.png"
+  "previewPng": "preview.png",
+  "optionalExtension": {
+    "preview": "preview-alt.svg",
+    "previewPng": "preview-alt.png",
+    "note": "Use by scene, not all at once. round-dial-open and asymmetric-ranking-canopy are requested by scene designer; other physical props optional. sweep-instrument does not bake a needle. Use needle-standalone at needlePivot. clapper-top is clipped to physical plate and pivots independently."
+  }
 }
