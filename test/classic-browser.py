@@ -1,6 +1,6 @@
 """Live host-only TV flow, editor, score, and viewport regression."""
 import os,json,pathlib,tempfile,subprocess,atexit,time,urllib.request,socket
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 URL=os.environ.get("RUBOX_TEST_URL","http://127.0.0.1:8877")
 OUT=pathlib.Path(os.environ.get("RUBOX_CLASSIC_QA","test-artifacts/classic"));OUT.mkdir(exist_ok=True,parents=True)
 if not os.environ.get("RUBOX_TEST_URL"):
@@ -128,7 +128,14 @@ def play_one(p,k,full=False,players=5,tag=''):
         if full:shot(p,tag+'popular-hit')
         p.locator('#spoken').fill('нет ответа');p.locator('#popular-form button').click();assert p.locator('.screen-host.mood-wrong').count()==1
         click(p,'reveal');geometry(p,k+' reveal')
-        if full:shot(p,tag+'popular-reveal')
+        assert p.locator('.word-note').inner_text()=='Все ответы открыты'
+        assert p.locator('.popular-row.open').count()==5
+        assert p.locator('.score-card.active').count()==0
+        if full:
+            p.screenshot(path=str(OUT/(tag+'popular-reveal-start.png')))
+            p.wait_for_timeout(150);p.screenshot(path=str(OUT/(tag+'popular-reveal-mid.png')))
+            shot(p,tag+'popular-reveal')
+            assert p.evaluate("() => Array.from(document.querySelectorAll('.popular-row')).every(e=>getComputedStyle(e).transform==='none'||getComputedStyle(e).transform==='matrix(1, 0, 0, 1, 0, 0)')")
         click(p,'next')
     elif k=='closest':
         for i in range(players):
@@ -138,7 +145,9 @@ def play_one(p,k,full=False,players=5,tag=''):
         assert p.locator('.numeric-status .accepted').count()==players
         click(p,'reveal');assert score(p,0)=="100";geometry(p,k+' reveal')
         if full:shot(p,tag+'closest-reveal')
-        assert p.locator('.guesses-grid .near').count()==1;click(p,'next')
+        assert p.locator('.guesses-grid .near').count()==1
+        assert p.locator('.score-card.active').count()==1 and p.locator('.score-card.active .score-name').inner_text()=='Игрок 1'
+        assert p.locator('.score-card.active').get_attribute('aria-disabled')=='true';click(p,'next')
     else:
         click(p,'reveal');geometry(p,k+' reveal')
         if full:shot(p,tag+'quiz-reveal')
@@ -186,14 +195,14 @@ with sync_playwright() as pw:
             with tempfile.NamedTemporaryFile(suffix=".json",mode="w",encoding="utf-8") as new:
                 json.dump(exported,new,ensure_ascii=False);new.flush()
                 page.locator('#import-file').set_input_files(new.name)
-                assert page.locator('[data-path="title"]').input_value()=="Импортированный набор"
+                expect(page.locator('[data-path="title"]')).to_have_value("Импортированный набор",timeout=5000)
                 click(page,'ed-save')
             assert page.locator("[data-pack-choice] option:checked").inner_text()=="Импортированный набор"
             assert page.locator("[data-pack-choice] option").count()==3
             page.locator("[data-pack-choice]").select_option("base")
             assert "стандартный" in page.locator("[data-pack-choice] option:checked").inner_text()
         ctx.close()
-    # Maximum editor dimensions, long player names and tied results on compact TV.
+    # Maximum editor dimensions, long player names and tied results on every TV ratio.
     question=(("Длинная формулировка вопроса для проверки телепередачи, которую все должны прочитать на общем экране. ")*3)[:240]
     answer=(("Подробный правильный ответ для проверки текста на телевизоре с большим количеством символов, без обрезания и наложений. ")*3)[:280]
     stress_packs={
@@ -203,19 +212,20 @@ with sync_playwright() as pw:
       "closest":{"title":"Испытание","items":[{"question":question,"answer":12345,"unit":"километров"}]},
       "quiz":{"title":"Испытание","items":[{"question":question,"options":[(f"Вариант {i} с длинной формулировкой ответа, которую должен прочитать игрок. ")[:80] for i in range(4)],"correct":2}]}}
     long_names=[f"И{i+1} Очень длинное имя" for i in range(10)]
-    for k,pack in stress_packs.items():
-        c=browser.new_context(viewport={"width":800,"height":600});p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)))
-        p.goto(URL+'/classic.html')
-        p.evaluate('([k,pack,names])=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{[k]:"stress"},libraries:{[k]:[{id:"stress",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(names))}',[k,pack,long_names]);p.reload()
-        p.locator(f'[data-action="choose"][data-kind="{k}"]').click();click(p,'start');click(p,'intro-skip');assert p.locator('.score-card').count()==10;geometry(p,k+' max initial')
-        if k=="board":p.locator('.board-cell').first.click();geometry(p,k+' max question')
-        if k=="closest":
-            for i in range(10):p.locator('#number').fill('12345');p.locator('#numeric-form button').click()
-        click(p,'reveal');geometry(p,k+' max reveal')
-        p.locator('.game-header [data-action="finish"]').click();p.locator('[data-confirm="yes"]').click();geometry(p,k+' max final')
-        assert p.locator('.rank-table>div').count()==10
-        assert p.locator('.rank-table>div.leader').count()==10;assert "10 лидеров" in p.locator('.winner-title').inner_text()
-        shot(p,f"stress-{k}-800x600");c.close()
+    for w,h in SIZES:
+        for k,pack in stress_packs.items():
+            c=browser.new_context(viewport={"width":w,"height":h});p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)))
+            p.goto(URL+'/classic.html')
+            p.evaluate('([k,pack,names])=>{localStorage.setItem("rubox-classic-packs-v2",JSON.stringify({active:{[k]:"stress"},libraries:{[k]:[{id:"stress",pack}]}}));localStorage.setItem("rubox-classic-names-v1",JSON.stringify(names))}',[k,pack,long_names]);p.reload()
+            p.locator(f'[data-action="choose"][data-kind="{k}"]').click();click(p,'start');click(p,'intro-skip');assert p.locator('.score-card').count()==10;geometry(p,k+' max initial')
+            if k=="board":p.locator('.board-cell').first.click();geometry(p,k+' max question')
+            if k=="closest":
+                for i in range(10):p.locator('#number').fill('12345');p.locator('#numeric-form button').click()
+            click(p,'reveal');geometry(p,k+' max reveal');shot(p,f"stress-{k}-reveal-{w}x{h}")
+            p.locator('.game-header [data-action="finish"]').click();p.locator('[data-confirm="yes"]').click();geometry(p,k+' max final')
+            assert p.locator('.rank-table>div').count()==10
+            assert p.locator('.rank-table>div.leader').count()==10;assert "10 лидеров" in p.locator('.winner-title').inner_text()
+            shot(p,f"stress-{k}-{w}x{h}");c.close()
     browser.close()
 assert not errors,errors
-print(f"PASS: {len(checks)} viewport/phase checks, 20 standard game runs (including whole 20-cell board), 5 maximal custom packs with 10 players, editor import/export + reload, no JS errors.")
+print(f"PASS: {len(checks)} viewport/phase checks, 20 standard game runs (including whole 20-cell board), 20 maximal custom pack runs with 10 players, editor import/export + reload, no JS errors.")

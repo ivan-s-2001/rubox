@@ -18,12 +18,12 @@ export function buildVoiceIndex(manifest){
   out.set(host+"\u0000"+v.text,{file:v.file,seconds,host,text:v.text});
  }return out
 }
-export function russianVoice(voices,host){const ru=(voices||[]).filter(v=>/^ru(?:[-_]|$)/i.test(v.lang||"")&&v.localService!==false);if(!ru.length)return null;
- const n=HOSTS.indexOf(host);const local=ru.filter(v=>v.localService);const choices=local.length?local:ru;return choices[Math.max(0,n)%choices.length]
+export function russianVoice(voices,host){const ru=(voices||[]).filter(v=>/^ru(?:[-_]|$)/i.test(v.lang||"")&&v.localService===true);if(!ru.length)return null;
+ const n=HOSTS.indexOf(host);return ru[Math.max(0,n)%ru.length]
 }
 export class ClassicNarrator{
  constructor({onStatus=()=>{},fetcher=globalThis.fetch?.bind(globalThis),audioFactory=()=>new Audio(),synth=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,base="/classic/voice/"}={}){
-  this.onStatus=onStatus;this.fetcher=fetcher;this.audioFactory=audioFactory;this.synth=synth;this.Utterance=Utterance;this.base=base;this.bank=new Map();this.enabled=false;this.volume=.7;this.generation=0;this.cancelCurrent=null;this.audio=null;this.status="off";this.ready=this.load();
+  this.onStatus=onStatus;this.fetcher=fetcher;this.audioFactory=audioFactory;this.synth=synth;this.Utterance=Utterance;this.base=base;this.bank=new Map();this.enabled=false;this.volume=.7;this.generation=0;this.cancelCurrent=null;this.audio=null;this.status="off";try{this.synth?.getVoices?.()}catch{}this.ready=this.load();
  }
  notify(status){this.status=status;this.onStatus(this)}
  async load(){if(!this.fetcher)return;try{const r=await this.fetcher(this.base+"manifest.json",{cache:"no-cache"});if(r.ok)this.bank=buildVoiceIndex(await r.json())}catch{}if(this.enabled&&this.status==="loading")this.notify("ready")}
