@@ -233,3 +233,8 @@
 .brand-lobby .qrcode.network-empty svg{width:42%;max-width:40px;height:auto}
 .tv.theme-word-remix .wr-poster-transition{position:fixed;left:0;top:0;width:720px;height:1080px;pointer-events:none;transform-origin:top left;z-index:40;will-change:transform,opacity;filter:drop-shadow(6px 6px 0 #17261d80)}
 .phone.theme-home .host-add-bot{justify-self:stretch;text-align:center;margin:0 0 4px;min-height:44px;background:var(--surface)}
+
+/* Classic presentation room; opens directly with no phone room. */
+.classic-entry{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#ffe8b7;color:#152444;text-decoration:none;word-break:normal;border:2px solid #fff4d8;border-radius:4px;box-shadow:0 4px 0 #0c1530;min-width:0}
+.classic-entry:hover{background:#fff4d8}.classic-entry:focus-visible{outline:3px solid #fff;outline-offset:3px}.classic-entry>span:nth-child(2){min-width:0;display:grid;gap:4px;flex:1}.classic-entry b{font-size:clamp(1.05rem,1.7vw,2rem);line-height:1.04}.classic-entry small{font-size:clamp(.75rem,1vw,1.04rem);font-weight:600}.classic-entry-icon{font-size:clamp(1.4rem,2.4vw,2.5rem);line-height:1}.classic-entry strong{font-size:1.5rem}
+@media(min-width:851px) and (max-height:750px){.classic-entry{padding:7px 12px;gap:9px}.classic-entry b{font-size:1rem}.classic-entry small{font-size:.77rem}}
