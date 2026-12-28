@@ -3,7 +3,7 @@ import os, re, subprocess, time, urllib.request, tempfile, json
 from playwright.sync_api import sync_playwright
 base='http://127.0.0.1:8787'
 real=os.getenv('RUBOX_REAL_LAN')=='1'; env={**os.environ,'RUBOX_DATA_DIR':tempfile.mkdtemp(prefix='rubox-test-')}
-if not real:env['RUBOX_LAN_IP']='192.168.137.1'
+if not real:env.update({'RUBOX_LAN_IP':'192.168.137.1','RUBOX_TEST_LAN':'1'})
 else:env.pop('RUBOX_LAN_IP',None)
 server=subprocess.Popen(['node','--import','tsx','server/index.ts'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env)
 try:

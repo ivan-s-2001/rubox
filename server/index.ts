@@ -1,23 +1,23 @@
 import {randomBytes} from 'node:crypto';
 import {PackStore} from './packs';
 import {createServer,type IncomingMessage,type ServerResponse} from 'node:http';
-import {networkInterfaces} from 'node:os';
-import {isIPv4} from 'node:net';
+import {discoverAdapters,usableAddress as usable,lanDiagnostic} from './network';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {Server} from 'socket.io';
 import QRCode from 'qrcode';
 import {Rooms} from './rooms';
 const port=Number(process.env.PORT||8787),root=resolve('dist');
-const usable=(ip:string)=>isIPv4(ip)&&!ip.startsWith('127.')&&!ip.startsWith('169.254.')&&!ip.startsWith('0.')&&Number(ip.split('.')[0])<224;
-const links=(code:string)=>{
- let adapters:{ip:string;name:string;priority:number}[]=[];try{for(const [name,entries] of Object.entries(networkInterfaces()))for(const x of entries||[])if(x.family==='IPv4'&&!x.internal&&usable(x.address)){
- const virtual=/vpn|tun|tap|wireguard|tailscale|virtual|vmware|vbox|hyper-v|wsl|docker|bridge|veth/i.test(name);
- const conventional=/wi-?fi|wlan|ethernet|^eth|^en[ops]|wireless/i.test(name);
- adapters.push({ip:x.address,name,priority:virtual?2:conventional?0:1})}}catch{/* Manual address fallback */}
- adapters.sort((a,b)=>a.priority-b.priority||a.name.localeCompare(b.name));const manual=process.env.RUBOX_LAN_IP;if(manual&&usable(manual))adapters.unshift({ip:manual,name:'Ручной адрес',priority:-1});
- return adapters.filter((a,i)=>adapters.findIndex(b=>b.ip===a.ip)===i).map(a=>({url:`http://${a.ip}:${port}/?join=${code}`,name:a.name,ip:a.ip}));
+const readAdapters=()=>{
+ const manual=process.env.RUBOX_LAN_IP;
+ const adapters=discoverAdapters(manual).map(a=>({...a,verified:true}));
+ // Synthetic addresses are enabled only by the explicit test harness. Production never advertises an unassigned IP.
+ const testIp=process.env.RUBOX_TEST_LAN==='1'&&manual&&usable(manual)?manual:undefined;
+ if(testIp&&!adapters.some(a=>a.ip===testIp))adapters.unshift({ip:testIp,name:'Тестовый адрес',priority:10000,virtual:false,physical:null,gateway:false,metric:0,kind:'unknown',verified:false});
+ return adapters;
 };
+let adapterCache=readAdapters();
+const links=(code:string)=>adapterCache.map(a=>({...a,url:`http://${a.ip}:${port}/?join=${code}`}));
 const urls=(code:string)=>links(code).map(a=>a.url);
 const packs=new PackStore(process.env.RUBOX_DATA_DIR?resolve(process.env.RUBOX_DATA_DIR,'na-glaz-pack.json'):undefined);await packs.init();
 const rooms=new Rooms(urls,4,10,()=>packs.get().items);
@@ -33,7 +33,7 @@ const server=createServer(async(req,res)=>{
  try {
   const u=new URL(req.url||'/', 'http://localhost');
   if(req.method==='GET'&&u.pathname==='/health')return json(res,200,{status:'ok'});
-  if(req.method==='GET'&&u.pathname==='/api/network'){if(!localHost(req))return json(res,403,{error:'Только на компьютере'});const code=u.searchParams.get('code')||'';if(!rooms.exists(code))return json(res,404,{error:'Комната не найдена'});return json(res,200,{adapters:links(code),port})}
+  if(req.method==='GET'&&u.pathname==='/api/network'){if(!localHost(req))return json(res,403,{error:'Только на компьютере'});const code=u.searchParams.get('code')||'';if(!rooms.exists(code))return json(res,404,{error:'Комната не найдена'});adapterCache=readAdapters();broadcast(code);return json(res,200,{...lanDiagnostic(adapterCache,port),adapters:links(code)})}
   if(req.method==='POST'&&u.pathname.startsWith('/api/')){
    if(!sameOrigin(req)||!req.headers['content-type']?.startsWith('application/json'))return json(res,403,{error:'Запрос отклонён'});
    if(u.pathname==='/api/editor'){if(!localHost(req))return json(res,403,{error:'Редактор доступен только на компьютере'});if(editorTokens.size>=64)editorTokens.delete(editorTokens.values().next().value!);const token=randomBytes(32).toString('base64url');editorTokens.add(token);return json(res,200,{token})}
