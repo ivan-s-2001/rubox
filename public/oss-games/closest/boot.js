@@ -1,0 +1,1 @@
+(function(){let p=new URLSearchParams(location.search);p.set('lang','ru');history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);})();

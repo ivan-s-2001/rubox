@@ -1,0 +1,40 @@
+@import url('/fonts/fonts.css');
+@import url('/fonts/oss-2026/fonts.css');
+:root{--bg:#291d31;--surface:#392941;--surface-2:#51344e;--line:#775b70;--gold:#ffad75;--accent:#ffad75;--accent-ink:#291d31;--text:#fff1df;--text-dim:#d6b9c9;--text-faint:#b08ca1;--r-s:4px;--r-m:7px;--r-l:10px;--r-pill:8px;--font:Golos,Arial,sans-serif}
+.tv-stage{background:var(--bg)}.tv-stage::before,.tv-stage::after,.qz-beam{display:none!important}.tv-btn,.tv-card,.tv-dialog,.tv-tile{border-radius:8px;--focus-scale:1;--focus-lift:0px}.tv-title{font-weight:750}.tv-chip{border-radius:4px}.tv-btn.is-focus{background:#ffad75;color:#291d31}.tv-btn.is-focus small{color:#291d31}
+.closest-home-wrap{display:grid;grid-template-columns:1.03fr .97fr;gap:100px;align-items:center;flex:1;padding:20px 70px}
+.closest-kicker{font-size:30px;font-weight:800;letter-spacing:.07em;color:#ffad75}
+.closest-title{font-family:Oswald,Golos,sans-serif;font-size:180px;line-height:.98;font-weight:600;white-space:pre-line;margin:20px 0 42px;color:#ffad75;letter-spacing:-.03em}
+.closest-rule{font-size:34px;line-height:1.28;max-width:760px;margin:0;color:#fff1df}
+.closest-range-art{margin:50px 0 0;display:flex;align-items:center;justify-content:space-between;border-top:3px solid #e6a184;padding-top:20px;font-size:30px;gap:20px;color:#ffad75}
+.closest-range-art i{height:20px;width:3px;background:#e6a184}.closest-range-art b{font-size:58px;color:#fff1df}
+.closest-choices{display:flex;flex-direction:column;gap:26px}
+.closest-mode{display:flex!important;align-items:flex-start!important;flex-direction:column!important;justify-content:center!important;min-height:180px;padding:36px 48px!important;font-size:48px!important;text-align:left;background:#402d48;border:2px solid #775b70}
+.closest-mode small{font-size:29px;line-height:1.2;font-weight:500;display:block;margin-top:12px;color:#d6b9c9;white-space:normal}
+.closest-home-links,.closest-final-buttons{display:flex;gap:18px;justify-content:flex-end}
+.qz-intro--special{background:#392941;border:2px solid #775b70;border-radius:8px}.qz-intro--special .qz-intro-title{font-family:Oswald,Golos,sans-serif;font-weight:650;font-size:124px}
+.qz-q-top{min-height:170px}.qz-q-text{font-weight:700;line-height:1.15}.qz-zone{display:flex;gap:32px;align-items:flex-start;min-height:335px}
+.qz-number{border:3px solid #ffad75;border-radius:8px;background:#fff0d9;color:#291d31;width:600px;height:340px;flex:none;position:relative;padding:28px 30px}
+.qz-number-big{font-family:Golos,Arial,sans-serif;color:#9c735f;font-size:142px;font-weight:850;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere;line-height:1.03}
+.qz-number-big.is-shown{color:#392941}.qz-number-note{color:#624955;font-weight:650;text-align:center;line-height:1.1}
+.closest-line{position:relative;width:100%;height:28px;border-top:3px solid #a4776a;margin-top:29px}.closest-line i{position:absolute;transform:translateX(-50%);border-radius:50%;width:13px;height:13px;top:-7px;background:#8b5579}.closest-line .closest-target{width:24px;height:24px;top:-13px;background:#e2673c;z-index:2;border:3px solid #fff0d9}.closest-line .closest-guess-dot{top:calc(-7px + var(--lane) * 9px)}
+.qz-guesses{position:static;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.qz-guess{height:37px;min-height:37px;margin:0;padding:0 12px;border:1px solid #775b70;border-radius:4px;gap:14px;font-size:23px}
+.qz-guess-name{flex:1;min-width:105px}.qz-guess-val{width:30%;font-size:23px}.qz-guess-distance{width:30%;font-size:22px;text-align:right;color:#d6b9c9}.qz-guess-gain{width:12%;font-size:24px}
+.qz-guess.is-won{border-color:#ffad75;background:#4b3047}.qz-expl{font-size:30px;line-height:1.16;margin-top:20px}
+.qz-board:not(.qz-board--big) .qz-row{height:55px;font-size:29px}.qz-board:not(.qz-board--big) .qz-row-place{font-size:27px}
+.qz-pchip{border-radius:4px}.qz-row{border-radius:6px}.qz-row.is-lead{border-color:#ffad75}
+.closest-final-top{text-align:center;margin:15px 0 25px}.closest-winner{font-size:62px;line-height:1.14;margin:12px auto;max-width:1460px;overflow-wrap:anywhere}.closest-win-score{font-size:42px;font-weight:800;color:#ffad75}
+.closest-final-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1450px;width:100%;margin:auto}
+.closest-final-row{display:flex;align-items:center;gap:20px;padding:18px 24px;border:1px solid #775b70;background:#392941;font-size:33px;font-weight:700;min-width:0}.closest-final-row b{color:#ffad75;font-size:36px;min-width:50px}.closest-final-row span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.closest-final-row strong{font-variant-numeric:tabular-nums}.closest-final-row.is-first{background:#ffad75;color:#291d31}.closest-final-row.is-first b{color:#291d31}
+.closest-final-buttons{margin:24px 0 8px;justify-content:center}
+
+.closest-guess-head{display:flex;align-items:center;padding:0 12px;gap:14px;font-size:23px;font-weight:700;color:#d6b9c9;text-transform:uppercase;letter-spacing:.035em;margin:0 0 6px}
+.closest-guess-head span:first-child{flex:1;min-width:105px}.closest-guess-head span:nth-child(2),.closest-guess-head span:nth-child(3){width:30%;text-align:right}.closest-guess-head span:last-child{width:12%;text-align:right}
+.qz-guesses:not([data-count]):empty::before{content:'ОТВЕТЫ ПОКА ЗАКРЫТЫ';display:block;text-align:center;padding:120px 25px;color:#d6b9c9;font-weight:750;font-size:38px;letter-spacing:.04em}
+.qz-guesses[data-count="1"] .qz-guess,.qz-guesses[data-count="2"] .qz-guess,.qz-guesses[data-count="3"] .qz-guess,.qz-guesses[data-count="4"] .qz-guess,.qz-guesses[data-count="5"] .qz-guess{height:56px;min-height:56px;font-size:31px}
+.qz-guesses[data-count="1"] .qz-guess span,.qz-guesses[data-count="2"] .qz-guess span,.qz-guesses[data-count="3"] .qz-guess span,.qz-guesses[data-count="4"] .qz-guess span,.qz-guesses[data-count="5"] .qz-guess span{font-size:29px}
+.qz-show:has(.qz-number-big.is-shown) .qz-strip{visibility:hidden}
+.closest-title,.qz-intro--special .qz-intro-title{font-family:Tektur,Oswald,Golos,sans-serif}
+
+.qz-number-big{white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}

@@ -1,0 +1,170 @@
+{
+  "schema": "rubox-oss-pack",
+  "version": 1,
+  "game": "closest",
+  "title": "Ближе всех: необычные факты",
+  "items": [
+    {
+      "question": "Какой высоты была снежная женщина, сооружённая в Бетеле в феврале 2008 года?",
+      "answer": 3721,
+      "min": 100,
+      "max": 10000,
+      "unit": "см",
+      "comment": "Рекордный снеговик получил имя Олимпия.",
+      "source": "https://www.guinnessworldrecords.com/world-records/tallest-snowman"
+    },
+    {
+      "question": "Сколько ступеней ведут от земли до самой верхушки Эйфелевой башни, включая закрытые для посетителей?",
+      "answer": 1665,
+      "min": 100,
+      "max": 5000,
+      "unit": "ступеней",
+      "comment": "Посетителям разрешено пройти пешком только до второго уровня.",
+      "source": "https://www.toureiffel.paris/en/faq/spot/how-can-you-walk-eiffel-tower-foot"
+    },
+    {
+      "question": "Сколько саней соединяли в одну цепочку в Брамберге в январе 2017 года?",
+      "answer": 508,
+      "min": 10,
+      "max": 3000,
+      "unit": "саней",
+      "comment": "",
+      "source": "https://www.guinnessworldrecords.com/world-records/103113-longest-chain-of-sleds"
+    },
+    {
+      "question": "Сколько длился первый полёт Юрия Гагарина в космос?",
+      "answer": 108,
+      "min": 1,
+      "max": 1440,
+      "unit": "мин",
+      "comment": "Полёт состоялся 12 апреля 1961 года.",
+      "source": "https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/"
+    },
+    {
+      "question": "Сколько метров составляет официальная марафонская дистанция?",
+      "answer": 42195,
+      "min": 1000,
+      "max": 100000,
+      "unit": "м",
+      "comment": "",
+      "source": "https://www.worldathletics.org/en/disciplines/road-running/marathon"
+    },
+    {
+      "question": "Сколько снежных шаров насчитали в коллекции Венди Суэн в 2016 году?",
+      "answer": 4059,
+      "min": 10,
+      "max": 20000,
+      "unit": "шт.",
+      "comment": "",
+      "source": "https://kids.guinnessworldrecords.com/news/2025/1/5-cool-snow-records-1-you-can-break-774733"
+    },
+    {
+      "question": "Сколько фигурок и предметов-снеговиков было в коллекции Карен Шмидт в марте 2013 года?",
+      "answer": 5127,
+      "min": 100,
+      "max": 30000,
+      "unit": "шт.",
+      "comment": "",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-collection-of-snowmen"
+    },
+    {
+      "question": "Сколько конфет-тросточек закрепил Джоэл Страссер в бороде 16 декабря 2024 года?",
+      "answer": 200,
+      "min": 1,
+      "max": 2000,
+      "unit": "шт.",
+      "comment": "",
+      "source": "https://www.guinnessworldrecords.com/world-records/740808-most-candy-canes-in-a-beard"
+    },
+    {
+      "question": "Каково среднее расстояние от Земли до Луны?",
+      "answer": 384400,
+      "min": 10000,
+      "max": 1000000,
+      "unit": "км",
+      "comment": "",
+      "source": "https://cneos.jpl.nasa.gov/glossary/LD.html"
+    },
+    {
+      "question": "Сколькими способами можно соединить шесть одноцветных деталей LEGO размером 2 × 4?",
+      "answer": 915103765,
+      "min": 100000,
+      "max": 1000000000,
+      "unit": "способов",
+      "comment": "",
+      "source": "https://www.lego.com/cdn/cs/aboutus/assets/blt4ee78e0776fce92f/LEGO_Company_Profile.pdf"
+    },
+    {
+      "question": "Какова глубина Бездны Челленджера по исследованию 2020 года?",
+      "answer": 10935,
+      "min": 1000,
+      "max": 20000,
+      "unit": "м",
+      "comment": "Это оценка указанного исследования, а не утверждение о единственном возможном измерении.",
+      "source": "https://repository.library.noaa.gov/view/noaa/33477"
+    },
+    {
+      "question": "Каков диаметр Марса по таблице планет НАСА?",
+      "answer": 6792,
+      "min": 100,
+      "max": 50000,
+      "unit": "км",
+      "comment": "",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "question": "В каком году впервые по телевидению показали «Иронию судьбы, или С лёгким паром!»?",
+      "answer": 1976,
+      "min": 1950,
+      "max": 2000,
+      "unit": "год",
+      "comment": "Премьера состоялась 1 января.",
+      "source": "https://www.mosfilm.ru/about/news/novaya-ekspozitsiya-v-ekskursionnom-marshrute/"
+    },
+    {
+      "question": "В каком году вышел фильм «Карнавальная ночь»?",
+      "answer": 1956,
+      "min": 1930,
+      "max": 1980,
+      "unit": "год",
+      "comment": "",
+      "source": "https://www.mosfilm.ru/cinema/films/karnavalnaya-noch/"
+    },
+    {
+      "question": "В каком году открыли первую очередь Московского метрополитена?",
+      "answer": 1935,
+      "min": 1900,
+      "max": 1960,
+      "unit": "год",
+      "comment": "Открытие состоялось 15 мая.",
+      "source": "https://www.mos.ru/upload/documents/files/4128/RIOT_Standart_Kniga_1_Red_06042017_.pdf#page=65"
+    },
+    {
+      "question": "В каком году впервые представили iPhone на выставке в Сан-Франциско?",
+      "answer": 2007,
+      "min": 1998,
+      "max": 2020,
+      "unit": "год",
+      "comment": "",
+      "source": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html"
+    },
+    {
+      "question": "Сколько комплектов медалей разыграли на зимних Олимпийских играх в Сочи?",
+      "answer": 98,
+      "min": 20,
+      "max": 200,
+      "unit": "комплектов",
+      "comment": "",
+      "source": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf#page=8"
+    },
+    {
+      "question": "Сколько медальных соревнований было на зимних Олимпийских играх в Пекине в 2022 году?",
+      "answer": 109,
+      "min": 20,
+      "max": 200,
+      "unit": "соревнований",
+      "comment": "",
+      "source": "https://www.olympics.com/ioc/news/beijing-2022-historic-olympic-winter-games-on-and-off-the-field"
+    }
+  ]
+}
