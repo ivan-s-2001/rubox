@@ -13,7 +13,7 @@ const fmt=(x:number|null|undefined)=>finite(x)?new Intl.NumberFormat('ru-RU',{ma
 const ease=(t:number)=>{let x=Math.max(0,Math.min(1,t));return x*x*(3-2*x)};
 function roundShape(w:number,h:number,r:number){let s=new THREE.Shape(),a=w/2,b=h/2;r=Math.min(w/2,h/2,r);s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s}
 type TextFace={mesh:THREE.Mesh;set(lines:string[],color?:string,size?:number):void};
-type Motion={start:number;terminal:number;from:THREE.Vector3;to:THREE.Vector3};
+type Motion={start:number;terminal:number;from:THREE.Vector3;to:THREE.Vector3;progress:number};
 type Actor={id:string;seat:number;color:number;root:THREE.Group;body:THREE.Group;head:THREE.Group;arms:THREE.Group[];legs:THREE.Group[];label:TextFace;lamp:THREE.MeshStandardMaterial;motion:Motion|null;stage:'thinking'|'queued'|'walk'|'typing'|'leaving'|'ready';lastSubmitted:boolean;lastRound:string;wait:THREE.Vector3;done:THREE.Vector3;target:THREE.Vector3};
 const WIDTH=2048,HEIGHT=944;
 const phaseAllowed=(p:FactoryPhase)=>['reveal','score','final'].includes(p);
@@ -54,10 +54,10 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
  const screenCanvas=document.createElement('canvas');screenCanvas.width=WIDTH;screenCanvas.height=HEIGHT;const ctx=screenCanvas.getContext('2d')!,screenTex=new THREE.CanvasTexture(screenCanvas);screenTex.colorSpace=THREE.SRGBColorSpace;screenTex.minFilter=THREE.LinearFilter;screenTex.magFilter=THREE.LinearFilter;textures.add(screenTex);const screenMat=new THREE.MeshBasicMaterial({map:screenTex});mats.add(screenMat);const screen=mesh(monitor,new THREE.PlaneGeometry(15.10,4.91),screenMat,0,0,.935);screen.renderOrder=1;batch(monitor);
  // Two physical stepped zones, left waiting / right accepted, 3 independent computers.
  const zones:{label:TextFace;sign:THREE.Group}[]=[];
- for(let s of [-1,1]){const x=s*5.5;box(root,5.35,.17,3.40,s<0?blue:metal,x,.27,2.0);box(root,5.35,.13,1.40,s<0?blue:metal,x,.75,.73);box(root,5.35,.08,.15,brass,x,.89,1.39);
-  let tag=new THREE.Group();root.add(tag);tag.position.set(x,.45,3.83);bevel(tag,5.12,.50,.15,.13,ink);const t=label(tag,4.98,.44,0,0,.126,640,110);t.set([s<0?'ДУМАЮТ':'ГОТОВЫ'],'#fff2d6',76);zones.push({label:t,sign:tag});}
+ for(let s of [-1,1]){const x=s*5.5;box(root,5.35,.17,3.40,s<0?blue:metal,x,.27,2.0);box(root,5.35,.55,1.40,s<0?blue:metal,x,.87,.73);box(root,5.35,.08,.15,brass,x,1.18,1.39);
+  let tag=new THREE.Group();root.add(tag);tag.position.set(x,.25,3.65);bevel(tag,4.95,.38,.15,.10,ink);const t=label(tag,4.80,.33,0,0,.126,640,110);t.set([s<0?'ДУМАЮТ':'ГОТОВЫ'],'#fff2d6',76);zones.push({label:t,sign:tag});}
  const terminalsX=[-1.6,0,1.6],terminalLamps:THREE.MeshStandardMaterial[]=[],terminalFaces:TextFace[]=[];
- const terminalFree=[0,0,0];
+ const terminalFree=[0,0,0];let lastFrame=0;
  for(let i=0;i<3;i++){let g=new THREE.Group();terminals.add(g);g.position.set(terminalsX[i],.18,.72);
   contact(g,1.5,1.55,0,.012,.10);bevel(g,1.16,.22,1.08,.12,metal,0,.12,.03);for(let s of [-1,1])cyl(g,.085,.12,.68,blue,s*.43,.47,.05,12);
   bevel(g,1.37,.15,1.18,.09,cream,0,.88,.03);bevel(g,1.06,.83,.44,.17,cobalt,0,1.46,-.30);bevel(g,.88,.65,.055,.10,ink,0,1.46,-.05);
@@ -78,7 +78,7 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
   if(v===0||v===3){cyl(head,.035,.035,.25,metal,0,.60,0,10);sphere(head,.085,accent,0,.73)}if(v===1){let top=bevel(head,.54,.16,.56,.08,cream,0,.54);top.rotation.z=-.1}if(v===2)torus(head,.17,.037,brass,0,.61).rotation.x=.20;if(v===4)for(let s of [-1,1])sphere(head,.14,cream,s*.25,.54,0,1,1,.7);
   const arms:THREE.Group[]=[];for(let s of [-1,1]){let arm=new THREE.Group();body.add(arm);arm.position.set(s*.37,1.09,0);sphere(arm,.1,metal);cyl(arm,.065,.075,.24,accent,0,-.12,0,14);sphere(arm,.075,metal,0,-.25);sphere(arm,.1,cream,0,-.36,0,.92,1.22,.84);arm.rotation.z=s*.19;batch(arm);arms.push(arm)}
   // Small nameplate fixed to root, never turns away with the actor while typing.
-  bevel(a,1.11,.31,.06,.07,ink,0,.26,.46);const labelFace=label(a,1.05,.26,0,.26,.52,384,100);labelFace.set([p.name],'#fff3d4',84);batch(body);batch(head);
+  bevel(a,1.11,.28,.06,.07,ink,0,.43,.46);const labelFace=label(a,1.05,.24,0,.43,.52,384,100);labelFace.set([p.name],'#fff3d4',84);batch(body);batch(head);
   const obj:Actor={id:p.id,seat,color,root:a,body,head,arms,legs,label:labelFace,lamp,motion:null,stage:'thinking',lastSubmitted:false,lastRound:'',wait:new THREE.Vector3(),done:new THREE.Vector3(),target:new THREE.Vector3()};actors.set(p.id,obj);return obj
  }
  // Public state only, plus bounded local receipt animation. Names/values are
@@ -86,16 +86,15 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
  let renderer:THREE.WebGLRenderer|null=null,disposed=false,raf=0,timerTick:number|undefined,dirty=true,view:FactoryView={phase:'lobby',players:[]},phase:FactoryPhase='lobby',phaseKey='',roundKey='',publicAnswer=false,hasSnapshot=false;
  const reduced=options.reducedMotion??window.matchMedia('(prefers-reduced-motion: reduce)').matches,low=options.quality==='low',high=options.quality==='high';
  const input=(v:FactoryView)=>['prompt','question','answer'].includes(v.phase),duration=1750;
- function zonePosition(i:number,n:number,right:boolean){const row=Math.floor(i/5),col=i%5,cols=Math.min(n,5),x=(right?5.5:-5.5)+(col-(cols-1)/2)*.94;
+ function zonePosition(i:number,n:number,right:boolean){const row=Math.floor(i/5),col=i%5,cols=Math.min(n,5),x=(right?5.5:-5.5)+(col-(cols-1)/2)*.94+(row?.13:0);
   // rear riser raises faces above the front row, avoiding overlap at 10 seats.
-  return new THREE.Vector3(x,row===0?.37:.81,row===0?2.45:.66)}
- function updateRoster(v:FactoryView,newRound:boolean){const list=v.players.slice(0,10),ids=new Set(list.map(p=>p.id)),now=performance.now();for(let [id,a] of actors)if(!ids.has(id))a.root.visible=false;
+  return new THREE.Vector3(x,row===0?.37:1.15,row===0?2.45:.57)}
+ function updateRoster(v:FactoryView,newRound:boolean){const list=v.players.slice(0,10),ids=new Set(list.map(p=>p.id)),now=performance.now();for(let [id,a] of actors)if(!ids.has(id)){if(a.motion&&a.motion.terminal>=0)terminalFree[a.motion.terminal]=0;a.motion=null;a.root.visible=false;}
   for(let i=0;i<list.length;i++){let p=list[i],a=actors.get(p.id),fresh=!a;if(!a)a=createActor(p,i);a.root.visible=true;a.root.scale.setScalar(list.length>6?.64:.80);a.wait.copy(zonePosition(i,list.length,false));a.done.copy(zonePosition(i,list.length,true));let name=p.name.trim()||'Игрок';if(name.length>13)name=name.slice(0,12)+'…';a.label.set([name],'#fff3d4',84);
    const submitted=!!p.submitted||(!input(v)&&!!p.ready);if(newRound||fresh){a.lastSubmitted=submitted;a.lastRound=roundKey;a.motion=null;a.stage=submitted?'ready':'thinking';a.root.position.copy(submitted?a.done:a.wait);a.target.copy(a.root.position);a.body.rotation.y=0;}
    else if(input(v)&&submitted&&!a.lastSubmitted){a.lastSubmitted=true;
     if(reduced||!hasSnapshot){a.stage='ready';a.root.position.copy(a.done);a.motion=null}
-    else{let idx=terminalFree.indexOf(Math.min(...terminalFree)),start=Math.max(now,terminalFree[idx]);terminalFree[idx]=start+duration+140;
-      a.motion={start,terminal:idx,from:a.root.position.clone(),to:a.done.clone()};a.stage='queued';}
+    else{a.motion={start:now,terminal:-1,from:a.root.position.clone(),to:a.done.clone(),progress:0};a.stage='queued';}
    }else if(!input(v)&&submitted&&!a.lastSubmitted){a.lastSubmitted=true;a.stage='ready';a.motion=null;a.root.position.copy(a.done)}
    a.lamp.emissiveIntensity=a.lastSubmitted?.55:.04;
   }
@@ -113,11 +112,11 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
  let lastScreen='';
  function monitorDraw(){const rows=new Map((view.result?.rows||[]).map(r=>[r.id,r])),ranks=new Map((view.ranks||[]).map(r=>[r.id,r])),seconds=finite(view.deadlineAt)?Math.max(0,Math.ceil((view.deadlineAt-Date.now())/1000)):null,submitted=view.players.filter(p=>p.submitted).length,key=JSON.stringify([phase,view.phaseId,view.round,view.question,view.players.map(p=>[p.id,p.name,p.submitted,p.score]),view.result,view.ranks,seconds]);
   if(key===lastScreen)return;lastScreen=key;rect(0,0,WIDTH,HEIGHT,'#f8ead0');rect(0,0,WIDTH,104,'#172a43');text('НА ГЛАЗ!',76,53,49,'#fff2d5');text(view.round?'РАУНД '+view.round+(view.totalRounds?' / '+view.totalRounds:''):'ПОДКЛЮЧЕНИЕ',WIDTH/2,53,42,'#e9d8b8','center',700);
-  if(input(view)){text((seconds==null?'':seconds+' с · ')+submitted+' / '+view.players.length,WIDTH-76,53,50,'#ffcb71','right');const question=view.question?.text||'Приготовьтесь к оценке';let q=wrap(question,1790,112,4),y=355-(q.lines.length-1)*q.size*.56;q.lines.forEach((s,i)=>text(s,WIDTH/2,y+i*q.size*1.13,q.size,'#172a43','center'));line(120,650,WIDTH-120,650,'#c7aa72',6);text(view.question?.unit?'Ответ в '+view.question.unit:'Введите число на телефоне',WIDTH/2,738,56,'#66513b','center',700);text('Оценки скрыты до раскрытия',WIDTH/2,833,41,'#76654c','center',600);}
+  if(input(view)){text((seconds==null?'':seconds+' с · ')+submitted+' / '+view.players.length,WIDTH-76,53,50,'#ffcb71','right');const question=view.question?.text||'Приготовьтесь к оценке';let q=wrap(question,1790,112,4),y=355-(q.lines.length-1)*q.size*.56;q.lines.forEach((s,i)=>text(s,WIDTH/2,y+i*q.size*1.13,q.size,'#172a43','center'));line(120,650,WIDTH-120,650,'#c7aa72',6);text(view.question?.unit?'Единица ответа: '+view.question.unit:'Введите число на телефоне',WIDTH/2,738,56,'#66513b','center',700);text('Оценки скрыты до раскрытия',WIDTH/2,833,41,'#76654c','center',600);}
   else if(phase==='lobby'){text('Подключайтесь',WIDTH/2,385,132,'#172a43','center');text('Собираем компанию',WIDTH/2,575,68,'#70583b','center');}
-  else if(phase==='reveal'&&publicAnswer&&view.result){const answer=view.result.answer,guesses=view.players.map((p,i)=>({p,i,value:rows.get(p.id)?.guess})).filter(x=>finite(x.value)) as {p:FactoryPlayer;i:number;value:number}[];let vals=[answer,...guesses.map(x=>x.value)],lo=Math.min(...vals),hi=Math.max(...vals);let pad=hi===lo?Math.max(.5,Math.abs(hi)*.08):Math.max((hi-lo)*.085,1e-8);lo-=pad;hi+=pad;const X=(value:number)=>140+(value-lo)/(hi-lo)*(WIDTH-280),y=475;
+  else if(phase==='reveal'&&publicAnswer&&view.result){const answer=view.result.answer,guesses=view.players.map((p,i)=>({p,i,value:rows.get(p.id)?.guess})).filter(x=>finite(x.value)) as {p:FactoryPlayer;i:number;value:number}[];let vals=[answer,...guesses.map(x=>x.value)],lo=Math.min(...vals),hi=Math.max(...vals);let pad=hi===lo?Math.max(.5,Math.abs(hi)*.08):Math.max((hi-lo)*.055,1e-8);const raw=(hi-lo+2*pad)/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=([1,2,2.5,5,10].find(v=>v*mag>=raw)??10)*mag;lo=Math.floor((lo-pad)/step)*step;hi=Math.ceil((hi+pad)/step)*step;if(!(hi>lo))hi=lo+step;const X=(value:number)=>140+(value-lo)/(hi-lo)*(WIDTH-280),y=475;
    text('ПРАВИЛЬНЫЙ ОТВЕТ',76,161,39,'#9b593c');fitText(fmt(answer)+(view.question?.unit?' '+view.question.unit:''),WIDTH/2,235,1800,102,'#172a43','center');
-   line(140,y,WIDTH-140,y,'#273b50',12);for(let i=0;i<5;i++){const f=i/4,x=140+f*(WIDTH-280),value=lo+f*(hi-lo);line(x,y-15,x,y+22,'#273b50',4);fitText(fmt(value),x,y+65,280,34,'#5d655e','center')}
+   line(140,y,WIDTH-140,y,'#273b50',12);for(let i=0;i<=Math.round((hi-lo)/step);i++){const value=lo+i*step,x=X(value);line(x,y-15,x,y+22,'#273b50',4);fitText(new Intl.NumberFormat('ru-RU',{maximumFractionDigits:Math.min(9,Math.max(0,Math.ceil(-Math.log10(step))+1))}).format(value),x,y+65,280,38,'#5d655e','center')}
    // Exact truth marker plus color-coded value ticks. Label groups are derived
    // from pixel proximity only and use an explicit aggregate count.
    let ax=X(answer);line(ax,y-132,ax,y+21,'#e85848',12);ctx.fillStyle='#e85848';ctx.beginPath();ctx.moveTo(ax-17,y-135);ctx.lineTo(ax+17,y-135);ctx.lineTo(ax,y-103);ctx.closePath();ctx.fill();
@@ -132,26 +131,26 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
   screenTex.needsUpdate=true;
  }
  // Stable camera: tiny deliberate move by phase, keeps monitor & lower blocking in frame.
- const target=new THREE.Vector3(0,4.6,-.5),cameraFrom=new THREE.Vector3(0,10.3,25),cameraTo=cameraFrom.clone();camera.position.copy(cameraFrom);camera.lookAt(target);let camAt=0;
+ const target=new THREE.Vector3(0,4.65,-.5),cameraFrom=new THREE.Vector3(0,10.3,25),cameraTo=cameraFrom.clone();camera.position.copy(cameraFrom);camera.lookAt(target);let camAt=0;
  function setState(next:FactoryView){if(disposed||!next||!Array.isArray(next.players)||!['lobby','prompt','question','answer','reveal','score','final'].includes(next.phase))return;let allowed=phaseAllowed(next.phase);view={...next,result:allowed?next.result:undefined,ranks:allowed?next.ranks:undefined};phase=view.phase;publicAnswer=allowed&&!!view.result&&finite(view.result.answer);const key=phase+'|'+(view.phaseId??view.round??''),rk=String(view.round??'lobby'),newRound=rk!==roundKey||!hasSnapshot;roundKey=rk;if(newRound)terminalFree.fill(0);if(key!==phaseKey){cameraFrom.copy(camera.position);cameraTo.set(0,phase==='reveal'?9.8:10.3,phase==='reveal'?24.5:25);camAt=performance.now();phaseKey=key}
   updateRoster(view,newRound);hasSnapshot=true;monitorDraw();if(timerTick!==undefined)clearInterval(timerTick);timerTick=undefined;if(input(view)&&finite(view.deadlineAt))timerTick=window.setInterval(()=>{monitorDraw();invalidate()},1000);invalidate()
  }
- function animateActor(a:Actor,now:number){let m=a.motion;if(!m){a.root.position.copy(a.lastSubmitted?a.done:a.wait);a.stage=a.lastSubmitted?'ready':'thinking';a.body.rotation.y=0;a.head.rotation.set(a.lastSubmitted?0:-.08,0,a.lastSubmitted?0:.10);a.arms[0].rotation.set(a.lastSubmitted?0:-.42,0,-.19);a.arms[1].rotation.set(0,0,a.lastSubmitted?.25:.19);a.legs.forEach(l=>l.rotation.x=0);return false}
-  let t=(now-m.start)/duration;if(t<0){a.stage='queued';return true}if(t>=1){a.motion=null;a.stage='ready';a.root.position.copy(m.to);a.body.rotation.y=0;a.head.rotation.set(0,0,0);a.arms.forEach((arm,j)=>arm.rotation.set(0,0,j? .19:-.19));a.legs.forEach(l=>l.rotation.x=0);return false}
+ function animateActor(a:Actor,now:number,dt:number){let m=a.motion;if(!m){a.root.position.copy(a.lastSubmitted?a.done:a.wait);a.stage=a.lastSubmitted?'ready':'thinking';a.body.rotation.y=0;a.head.rotation.set(a.lastSubmitted?0:-.08,0,a.lastSubmitted?0:.10);a.arms[0].rotation.set(a.lastSubmitted?0:-.42,0,-.19);a.arms[1].rotation.set(0,0,a.lastSubmitted?.25:.19);a.legs.forEach(l=>l.rotation.x=0);return false}
+  if(m.terminal<0){const idx=terminalFree.indexOf(0);if(idx<0){a.stage='queued';return true;}m.terminal=idx;terminalFree[idx]=1;m.start=now;}m.progress+=dt;let t=m.progress/duration;if(t>=1){terminalFree[m.terminal]=0;a.motion=null;a.stage='ready';a.root.position.copy(m.to);a.body.rotation.y=0;a.head.rotation.set(0,0,0);a.arms.forEach((arm,j)=>arm.rotation.set(0,0,j? .19:-.19));a.legs.forEach(l=>l.rotation.x=0);return false}
   const tx=terminalsX[m.terminal],dest=new THREE.Vector3(tx,.18,1.72),slotZ=2.90-m.terminal*.58;
   if(t<.34){a.stage='walk';let f=ease(t/.34),mid=new THREE.Vector3(m.from.x+.9,.18,slotZ);if(f<.45)a.root.position.lerpVectors(m.from,mid,f/.45);else a.root.position.lerpVectors(mid,dest,(f-.45)/.55);a.body.rotation.y=Math.PI/2;let w=Math.sin(f*Math.PI*4);a.legs[0].rotation.x=.36*w;a.legs[1].rotation.x=-.36*w;a.arms[0].rotation.x=-.22*w;a.arms[1].rotation.x=.22*w;a.head.rotation.set(0,0,0)}
   else if(t<.68){a.stage='typing';a.root.position.copy(dest);a.body.rotation.y=Math.PI;a.head.rotation.x=.14;a.legs.forEach(l=>l.rotation.x=0);let q=(t-.34)/.34;a.arms[0].rotation.x=-1.24+.19*Math.sin(q*Math.PI*9);a.arms[1].rotation.x=-1.24-.19*Math.sin(q*Math.PI*9);terminalLamps[m.terminal].emissiveIntensity=.8;terminalFaces[m.terminal].set(['···'],'#a1f2ba',104)}
   else{a.stage='leaving';let f=ease((t-.68)/.32),mid=new THREE.Vector3(m.to.x-.9,.18,slotZ);if(f<.65)a.root.position.lerpVectors(dest,mid,f/.65);else a.root.position.lerpVectors(mid,m.to,(f-.65)/.35);a.body.rotation.y=Math.PI/2;let w=Math.sin(f*Math.PI*4);a.legs[0].rotation.x=.36*w;a.legs[1].rotation.x=-.36*w;a.arms[0].rotation.x=-.22*w;a.arms[1].rotation.x=.22*w;a.head.rotation.set(0,0,0)}
   return true
  }
- function render(now:number){raf=0;if(!renderer||disposed||document.hidden)return;let moving=false;const u=reduced?1:ease((now-camAt)/480);camera.position.lerpVectors(cameraFrom,cameraTo,u);camera.lookAt(target);moving||=u<1;
+ function render(now:number){raf=0;if(!renderer||disposed||document.hidden)return;let dt=lastFrame?Math.max(8,Math.min(190,now-lastFrame)):16;lastFrame=now;let moving=false;const u=reduced?1:ease((now-camAt)/480);camera.position.lerpVectors(cameraFrom,cameraTo,u);camera.lookAt(target);moving||=u<1;
   for(let i=0;i<3;i++){terminalLamps[i].emissiveIntensity=.08;terminalFaces[i].set(['···'],'#8dc6c0',98)}
-  for(let a of actors.values())if(a.root.visible)moving=animateActor(a,now)||moving;
+  for(let a of actors.values())if(a.root.visible)moving=animateActor(a,now,dt)||moving;
   const population=[...actors.values()].filter(a=>a.root.visible),waiting=population.filter(a=>a.stage==='thinking'||a.stage==='queued').length,ready=population.filter(a=>a.stage==='ready').length;zones[0].label.set(['ДУМАЮТ · '+waiting],'#fff2d6',78);zones[1].label.set(['ГОТОВЫ · '+ready],'#fff2d6',78);
-  if(dirty||moving){renderer.render(scene,camera);dirty=false}if(moving)raf=requestAnimationFrame(render)
+  if(dirty||moving){renderer.render(scene,camera);dirty=false}if(moving)raf=requestAnimationFrame(render);else lastFrame=0
  }
  function invalidate(){dirty=true;if(renderer&&!disposed&&!raf)raf=requestAnimationFrame(render)}
- function resize(){if(!renderer||disposed)return;let w=Math.max(1,mount.clientWidth),h=Math.max(1,mount.clientHeight),aspect=w/h,hh=Math.max(10.65,18.8/aspect)/2;camera.left=-hh*aspect;camera.right=hh*aspect;camera.top=hh;camera.bottom=-hh;camera.updateProjectionMatrix();renderer.setSize(w,h,false);invalidate()}
+ function resize(){if(!renderer||disposed)return;let w=Math.max(1,mount.clientWidth),h=Math.max(1,mount.clientHeight),aspect=w/h,hh=Math.max(11.45,19.5/aspect)/2;camera.left=-hh*aspect;camera.right=hh*aspect;camera.top=hh;camera.bottom=-hh;camera.updateProjectionMatrix();renderer.setSize(w,h,false);invalidate()}
  let observer:ResizeObserver|null=null;function onVisible(){if(!document.hidden){monitorDraw();invalidate()}}
  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);if(timerTick!==undefined)clearInterval(timerTick);observer?.disconnect();document.removeEventListener('visibilitychange',onVisible);window.removeEventListener('resize',resize);for(let x of geos)x.dispose();for(let x of mats)x.dispose();for(let x of textures)x.dispose();renderer?.dispose();renderer?.domElement.remove();renderer=null}
  try{renderer=new THREE.WebGLRenderer({antialias:!low,alpha:false,powerPreference:low?'low-power':'default'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,low?1:high?1.5:1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.domElement.style.cssText='display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none';renderer.domElement.setAttribute('aria-hidden','true');renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;mount.dataset.scene='fallback'});mount.prepend(renderer.domElement);mount.dataset.scene='factory';observer=new ResizeObserver(resize);observer.observe(mount);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',onVisible);resize();setState(view)}catch(e){mount.dataset.scene='fallback';console.warn('3D factory unavailable',e);renderer=null}
