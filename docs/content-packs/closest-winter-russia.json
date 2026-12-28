@@ -1,0 +1,314 @@
+{
+  "schema": "rubox-oss-pack",
+  "version": 1,
+  "game": "closest",
+  "title": "Ближе всех: зимние вопросы и Россия",
+  "items": [
+    {
+      "question": "Какой высоты была снежная женщина, сооружённая в Бетеле в феврале 2008 года?",
+      "answer": 3721,
+      "min": 100,
+      "max": 10000,
+      "unit": "см",
+      "comment": "Рекордный снеговик получил имя Олимпия.",
+      "source": "https://www.guinnessworldrecords.com/world-records/tallest-snowman"
+    },
+    {
+      "question": "Сколько ступеней ведут от земли до самой верхушки Эйфелевой башни, включая закрытые для посетителей?",
+      "answer": 1665,
+      "min": 100,
+      "max": 5000,
+      "unit": "ступеней",
+      "comment": "Посетителям разрешено пройти пешком только до второго уровня.",
+      "source": "https://www.toureiffel.paris/en/faq/spot/how-can-you-walk-eiffel-tower-foot"
+    },
+    {
+      "question": "Сколько саней соединяли в одну цепочку в Брамберге в январе 2017 года?",
+      "answer": 508,
+      "min": 10,
+      "max": 3000,
+      "unit": "саней",
+      "comment": "",
+      "source": "https://www.guinnessworldrecords.com/world-records/103113-longest-chain-of-sleds"
+    },
+    {
+      "question": "Сколько длился первый полёт Юрия Гагарина в космос?",
+      "answer": 108,
+      "min": 1,
+      "max": 1440,
+      "unit": "мин",
+      "comment": "Полёт состоялся 12 апреля 1961 года.",
+      "source": "https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/"
+    },
+    {
+      "question": "Сколько метров составляет официальная марафонская дистанция?",
+      "answer": 42195,
+      "min": 1000,
+      "max": 100000,
+      "unit": "м",
+      "comment": "",
+      "source": "https://www.worldathletics.org/en/disciplines/road-running/marathon"
+    },
+    {
+      "question": "Сколько снежных шаров насчитали в коллекции Венди Суэн в 2016 году?",
+      "answer": 4059,
+      "min": 10,
+      "max": 20000,
+      "unit": "шт.",
+      "comment": "",
+      "source": "https://kids.guinnessworldrecords.com/news/2025/1/5-cool-snow-records-1-you-can-break-774733"
+    },
+    {
+      "question": "Сколько фигурок и предметов-снеговиков было в коллекции Карен Шмидт в марте 2013 года?",
+      "answer": 5127,
+      "min": 100,
+      "max": 30000,
+      "unit": "шт.",
+      "comment": "",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-collection-of-snowmen"
+    },
+    {
+      "question": "Сколько конфет-тросточек закрепил Джоэл Страссер в бороде 16 декабря 2024 года?",
+      "answer": 200,
+      "min": 1,
+      "max": 2000,
+      "unit": "шт.",
+      "comment": "",
+      "source": "https://www.guinnessworldrecords.com/world-records/740808-most-candy-canes-in-a-beard"
+    },
+    {
+      "question": "Каково среднее расстояние от Земли до Луны?",
+      "answer": 384400,
+      "min": 10000,
+      "max": 1000000,
+      "unit": "км",
+      "comment": "",
+      "source": "https://cneos.jpl.nasa.gov/glossary/LD.html"
+    },
+    {
+      "question": "Сколькими способами можно соединить шесть одноцветных деталей LEGO размером 2 × 4?",
+      "answer": 915103765,
+      "min": 100000,
+      "max": 1000000000,
+      "unit": "способов",
+      "comment": "",
+      "source": "https://www.lego.com/cdn/cs/aboutus/assets/blt4ee78e0776fce92f/LEGO_Company_Profile.pdf"
+    },
+    {
+      "question": "Какова глубина Бездны Челленджера по исследованию 2020 года?",
+      "answer": 10935,
+      "min": 1000,
+      "max": 20000,
+      "unit": "м",
+      "comment": "Это оценка указанного исследования, а не утверждение о единственном возможном измерении.",
+      "source": "https://repository.library.noaa.gov/view/noaa/33477"
+    },
+    {
+      "question": "Каков диаметр Марса по таблице планет НАСА?",
+      "answer": 6792,
+      "min": 100,
+      "max": 50000,
+      "unit": "км",
+      "comment": "",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "question": "Сколько кукол помещалось в самой первой русской матрёшке, включая наружную?",
+      "answer": 8,
+      "min": 1,
+      "max": 25,
+      "unit": "кукол",
+      "comment": "Восьмиместную игрушку вырезал токарь Василий Звездочкин.",
+      "source": "https://ar.culture.ru/kv/subject/matreshka-devochka-s-petuhom"
+    },
+    {
+      "question": "Сколько разных форм фигур было в классическом Тетрисе Алексея Пажитнова?",
+      "answer": 7,
+      "min": 1,
+      "max": 30,
+      "unit": "фигур",
+      "comment": "Каждая такая фигура состоит из четырёх квадратов.",
+      "source": "https://tetris.com/about"
+    },
+    {
+      "question": "Сколько минут длится «Ирония судьбы» по официальному каталогу Мосфильма?",
+      "answer": 195,
+      "min": 30,
+      "max": 360,
+      "unit": "мин",
+      "comment": "Это продолжительность двухсерийного телефильма.",
+      "source": "https://www.mosfilm.ru/cinema/films/ironiya-sudby-ili-s-legkim-parom/"
+    },
+    {
+      "question": "Сколько минут длится «Карнавальная ночь» по каталогу Мосфильма?",
+      "answer": 73,
+      "min": 20,
+      "max": 180,
+      "unit": "мин",
+      "comment": "Новогодняя комедия Эльдара Рязанова.",
+      "source": "https://www.mosfilm.ru/cinema/films/karnavalnaya-noch/"
+    },
+    {
+      "question": "Сколько минут длится фильм «Зигзаг удачи» по каталогу Мосфильма?",
+      "answer": 85,
+      "min": 30,
+      "max": 180,
+      "unit": "мин",
+      "comment": "Комедия о крупном выигрыше в лотерею.",
+      "source": "https://www.mosfilm.ru/cinema/films/zigzag-udachi/"
+    },
+    {
+      "question": "Сколько дней составляла разница календарей при переходе России на новый стиль в 1918 году?",
+      "answer": 13,
+      "min": 0,
+      "max": 45,
+      "unit": "дней",
+      "comment": "После 31 января сразу наступило 14 февраля.",
+      "source": "https://www.prlib.ru/node/619010"
+    },
+    {
+      "question": "До какого числа января включительно Пётр I велел держать праздничные украшения в указе о встрече 1700 года?",
+      "answer": 7,
+      "min": 1,
+      "max": 31,
+      "unit": "число",
+      "comment": "В указе упомянуты хвойные ветви и украшения у домов.",
+      "source": "https://www.prlib.ru/node/1738041"
+    },
+    {
+      "question": "Каков был внутренний диаметр огромного снежного иглу, построенного в швейцарском Церматте в 2016 году?",
+      "answer": 1290,
+      "min": 100,
+      "max": 5000,
+      "unit": "см",
+      "comment": "Внутри поместилось бы немало гостей новогодней вечеринки.",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-dome-igloo-%28snow%29"
+    },
+    {
+      "question": "Сколько человек одновременно делали снежных ангелов в Бисмарке 17 февраля 2007 года?",
+      "answer": 8962,
+      "min": 10,
+      "max": 30000,
+      "unit": "чел.",
+      "comment": "Участники собрались у капитолия штата Северная Дакота.",
+      "source": "https://www.guinnessworldrecords.com/world-records/most-people-making-snow-angels-simultaneously"
+    },
+    {
+      "question": "Сколько человек в костюмах Санта-Клауса собралось вместе в индийском городе Триссур 27 декабря 2014 года?",
+      "answer": 18112,
+      "min": 100,
+      "max": 50000,
+      "unit": "чел.",
+      "comment": "Рекорд установили на благотворительном праздничном мероприятии.",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-gathering-of-santa-claus"
+    },
+    {
+      "question": "Сколько домиков было в пряничной деревне Джона Ловитча, выставленной в Нью-Йорке 6 января 2017 года?",
+      "answer": 1251,
+      "min": 10,
+      "max": 10000,
+      "unit": "домиков",
+      "comment": "Коллекцию выставили в музее науки.",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-gingerbread-village"
+    },
+    {
+      "question": "Сколько весил гигантский пряничный человечек, испечённый в Осло в ноябре 2009 года?",
+      "answer": 651,
+      "min": 1,
+      "max": 2000,
+      "unit": "кг",
+      "comment": "Его испекли целиком.",
+      "source": "https://www.guinnessworldrecords.com/world-records/largest-gingerbread-man"
+    },
+    {
+      "question": "Каков размер снежинки-украшения, изготовленной Филом Трантером в декабре 2025 года?",
+      "answer": 503,
+      "min": 10,
+      "max": 2000,
+      "unit": "см",
+      "comment": "Работа над украшением заняла несколько месяцев.",
+      "source": "https://www.guinnessworldrecords.com/world-records/585714-largest-christmas-snowflake-ornament"
+    },
+    {
+      "question": "Какого размера был одиночный кристалл снега, измеренный Кеннетом Либбрехтом 30 декабря 2003 года?",
+      "answer": 10,
+      "min": 1,
+      "max": 100,
+      "unit": "мм",
+      "comment": "Измеряли расстояние между крайними лучами одного кристалла.",
+      "source": "https://www.guinnessworldrecords.com/world-records/737227-largest-snow-crystal"
+    },
+    {
+      "question": "Сколько гирляндных огоньков зажгли на искусственной ёлке Дэвида Ричардса в 2015 году (по числу отдельных ламп)?",
+      "answer": 518838,
+      "min": 1000,
+      "max": 1000000,
+      "unit": "шт.",
+      "comment": "Это количество отдельных огней, а не число гирлянд.",
+      "source": "https://www.guinnessworldrecords.com/news/2020/12/8-records-that-embody-the-ultimate-holiday-spirit-642202"
+    },
+    {
+      "question": "Сколько участников пробежали праздничный забег в костюмах Санта-Клауса в Вирджиния-Бич 17 декабря 2016 года?",
+      "answer": 4983,
+      "min": 10,
+      "max": 20000,
+      "unit": "чел.",
+      "comment": "Организатором забега выступила J&A Racing.",
+      "source": "https://www.guinnessworldrecords.com/world-records/89627-largest-santa-claus-run"
+    },
+    {
+      "question": "На сколько участников была рассчитана «живая ёлка», которую выстроили в Лакомбе 29 ноября 2013 года?",
+      "answer": 889,
+      "min": 10,
+      "max": 5000,
+      "unit": "чел.",
+      "comment": "Люди расположились в виде праздничного дерева.",
+      "source": "https://www.guinnessworldrecords.com/news/2013/12/merry-christmas-from-guinness-world-records%21-54112"
+    },
+    {
+      "question": "Сколько желаний содержал список, доставленный Санта-Клаусу в Рованиеми 5 декабря 2012 года?",
+      "answer": 75954,
+      "min": 100,
+      "max": 200000,
+      "unit": "желаний",
+      "comment": "Это рекорд именно на указанную дату.",
+      "source": "https://www.guinnessworldrecords.com/news/2013/12/merry-christmas-from-guinness-world-records%21-54112"
+    },
+    {
+      "question": "Какова была высота большой фигуры Санта-Клауса в португальском Агеде в декабре 2016 года?",
+      "answer": 2108,
+      "min": 100,
+      "max": 5000,
+      "unit": "см",
+      "comment": "Высоту измеряли без каких-либо округлений до целых метров.",
+      "source": "https://www.guinnessworldrecords.com/news/2017/12/8-santa-claus-records-that-will-make-you-ho-ho-ho-505581"
+    },
+    {
+      "question": "Сколько минут отделяют 18:25 31 декабря от полуночи?",
+      "answer": 335,
+      "min": 0,
+      "max": 1440,
+      "unit": "мин",
+      "comment": "С 18:25 до 19:00 — 35 минут, затем ещё 300.",
+      "source": ""
+    },
+    {
+      "question": "Сколько секунд осталось до полуночи, если часы показывают 23:42:15?",
+      "answer": 1065,
+      "min": 0,
+      "max": 3600,
+      "unit": "с",
+      "comment": "17 минут и 45 секунд: 17 × 60 + 45.",
+      "source": ""
+    },
+    {
+      "question": "Если пятеро друзей упаковывают по подарку для каждого другого друга, сколько подарков получается?",
+      "answer": 20,
+      "min": 1,
+      "max": 100,
+      "unit": "шт.",
+      "comment": "Каждый из пяти готовит четыре подарка.",
+      "source": ""
+    }
+  ]
+}
