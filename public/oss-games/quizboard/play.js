@@ -620,6 +620,7 @@
   function plate(pid, parent) {
     var g = A.G, p = g.P[pid], C = g.cur;
     var d = el('div', 'sv-plate', null, parent);
+    d.setAttribute('data-player-id',pid);
     d.style.setProperty('--c', p.color);
     var state = '';
     if (g.phase === 'board' && g.picker === pid) { state = ' is-picker'; }
@@ -915,6 +916,7 @@
       for (var i = 0; i < st.length; i++) {
         var p = g.P[st[i]], r = el('div', 'sv-stand', null, list);
         r.style.setProperty('--c', p.color);
+        r.setAttribute('data-player-id',st[i]);
         el('span', 'sv-stand-place', String(i + 1), r);
         el('span', 'sv-stand-name', p.name, r);
         el('span', 'sv-stand-score' + (p.score < 0 ? ' is-neg' : ''), S.fmt(p.score), r);

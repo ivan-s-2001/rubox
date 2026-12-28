@@ -246,7 +246,7 @@
       var right = el('div', 'sv-lobby-right', null, wrap);
       var head = el('div', 'sv-lobby-head', null, right);
       this.count = el('h2', 'tv-h2', '', head);
-      el('span', 'tv-lead sv-lobby-sub', L('от 2 до 8 игроков — или команд, по телефону на команду', '2 to 8 players — or teams, one phone per team'), head);
+      el('span', 'tv-lead sv-lobby-sub', L('от 2 до 8 игроков, каждый за себя', '2 to 8 players — or teams, one phone per team'), head);
       this.list = el('div', 'tv-chips sv-plist', null, right);
       this.tip = el('div', 'sv-tip', null, right);
       var opts = el('div', 'sv-opts', null, right);
@@ -436,6 +436,7 @@
         if (!pid) { continue; }
         var p = g.P[pid], col = el('div', 'sv-pod sv-pod--' + (order[i] + 1) + ' tv-anim-rise', null, pod);
         col.style.setProperty('--c', p.color);
+        col.setAttribute('data-player-id',pid);
         el('div', 'sv-pod-name', p.name, col);
         el('div', 'sv-pod-score' + (p.score < 0 ? ' is-neg' : ''), S.fmt(p.score), col);
         el('div', 'sv-pod-block', String(order[i] + 1), col);
@@ -448,6 +449,7 @@
       for (var j = 3; j < st.length; j++) {
         var q = g.P[st[j]], r = el('div', 'sv-stand', null, rest);
         r.style.setProperty('--c', q.color);
+        r.setAttribute('data-player-id',st[j]);
         el('span', 'sv-stand-place', String(j + 1), r);
         el('span', 'sv-stand-name', q.name, r);
         el('span', 'sv-stand-score' + (q.score < 0 ? ' is-neg' : ''), S.fmt(q.score), r);

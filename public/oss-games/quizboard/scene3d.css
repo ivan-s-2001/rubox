@@ -1,18 +1,38 @@
-/* The 2D screen remains complete; transparent fill is enabled only after WebGL
-   succeeds, so unsupported contexts retain the original independent game. */
+/* Native TV is the fallback and input authority. In a supported world, the
+   original game/layout is visually hidden; the new 3D stage owns composition.
+   Settings/advanced screens and dialogs retain their original accessible UI. */
 .sv-world{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.sv-world canvas{display:block;width:100%;height:100%}
-.tv-stage.sv-3d-ready .tv-screen{z-index:1}
-.tv-stage.sv-3d-ready .tv-dialog-layer,.tv-stage.sv-3d-ready .tv-toast{z-index:10}
-.tv-stage.sv-3d-ready :is(.sv-board,.sv-cell:not(.is-none),.sv-theme,.sv-q,.sv-answer,.sv-plate,.sv-pod-block,.sv-ftheme,.sv-fcard,.sv-bid,.sv-stand){background:transparent!important;border-color:transparent!important;box-shadow:none}
-.tv-stage.sv-3d-ready .sv-cell.is-focus .sv-price{color:#111b26;text-shadow:none}
-.tv-stage.sv-3d-ready .sv-price{text-shadow:0 1px 2px #14283a}
-.tv-stage.sv-3d-ready .sv-answer-text,.tv-stage.sv-3d-ready .sv-answer-label{color:#151c27}
-.tv-stage.sv-3d-ready .sv-answer-alt,.tv-stage.sv-3d-ready .sv-answer-c{color:#253044}
-.tv-stage.sv-3d-ready .sv-q .tv-btn{background-color:#15334b}
-.tv-stage.sv-3d-ready .sv-q .tv-btn.is-focus{background:var(--accent)}
-.tv-stage.sv-3d-ready .sv-game .tv-title{color:#f5e9d1;text-shadow:0 2px 6px #050c16}
-/* A long player nickname never runs underneath the current-role tag. */
-.tv-stage.sv-3d-ready .sv-plate-tag{font-size:23px;top:auto;bottom:10px;right:14px}
-.tv-stage.sv-3d-ready .sv-pod-name{white-space:normal;overflow-wrap:anywhere;line-height:1.04;font-size:30px;min-height:62px;display:flex;align-items:flex-end;justify-content:center}
-.tv-stage.sv-3d-ready .sv-res-title{font-size:70px;line-height:1.08;white-space:normal;overflow-wrap:anywhere}
+.sv-world-ui{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;font-family:Golos,"Segoe UI",Arial,sans-serif}
+.sv-world-ui[hidden]{display:none}
+.tv-stage.sv-world-active .tv-screen:not([hidden]){opacity:0!important;pointer-events:none;animation:none!important}
+.tv-stage.sv-world-active .tv-dialog-layer,.tv-stage.sv-world-active .tv-toast{z-index:50}
+.sv-world-label{position:absolute;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center;text-align:center;line-height:1.13;color:#f8f2e6;font-weight:650;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 2px 3px #07111b;white-space:normal;padding:0 5px}
+.sv-world-label.left{text-align:left;justify-content:flex-start}
+.sv-world-action{pointer-events:auto;background:none;border:0;border-radius:4px;padding:4px;color:#f8f2e6;cursor:pointer;outline:0;font:inherit;line-height:1.16;text-shadow:0 2px 3px #07111b}
+.sv-world-action:hover,.sv-world-action:focus-visible{outline:2px solid #f3d9a1;outline-offset:-3px}
+.sv-world-action[disabled]{opacity:.5;cursor:default}
+.sv-world-goldtext{color:#142339!important;text-shadow:none!important}
+.sv-world-title{font-family:Oswald,Golos,sans-serif;font-size:43px;letter-spacing:.075em;color:#eccc88;justify-content:flex-start;text-align:left}
+.sv-world-kicker{font-size:30px;text-transform:uppercase;letter-spacing:.04em}
+.sv-world-logo{font-family:Oswald,Golos,sans-serif;font-size:84px;font-weight:750;color:#f1d190;line-height:1.04;letter-spacing:.015em}
+.sv-world-head{font-family:Oswald,Golos,sans-serif;font-size:44px;font-weight:720}
+.sv-world-subtitle{font-size:35px;font-weight:550;color:#e0e6ea}
+.sv-world-theme{font-size:28px;font-weight:750;line-height:1.08;justify-content:flex-start;text-align:left;padding-left:13px}
+.sv-world-price{font-family:Oswald,Golos,sans-serif;font-size:47px;font-weight:680;letter-spacing:.02em;color:#f2d18a;font-variant-numeric:tabular-nums}
+.sv-world-status{font-size:29px;font-weight:650;color:#ede4cf;line-height:1.18}
+.sv-world-question{font-size:58px;font-weight:730;line-height:1.16}
+.sv-world-compact-text{font-size:41px;line-height:1.22}
+.sv-world-player-name{font-size:23px;font-weight:750;color:#f2eee4;line-height:1.04}
+.sv-world-score{font-family:Oswald,Golos,sans-serif;font-size:37px;font-weight:680;color:#f0d192}
+.sv-world-tag{font-size:21px;color:#f4d18c;font-weight:700}
+.sv-world-control{font-size:25px;font-weight:750;line-height:1.13}
+.sv-world-mainbutton{font-size:34px;font-weight:750}
+.sv-world-caption{font-size:24px;color:#e2e8ef}
+.sv-world-code{font-family:Oswald,Golos,sans-serif;font-size:72px;letter-spacing:.15em;color:#f2d18a}
+.sv-world-qr{background:#fff;text-shadow:none;border:6px solid #fff}
+.sv-world-qr svg{display:block;width:100%;height:100%;flex:none}
+.sv-world-answer-kicker{font-size:23px;color:#182538;letter-spacing:.11em;text-shadow:none}
+.sv-world-answer{font-size:55px;font-weight:850;color:#152438;text-shadow:none}
+.sv-world-answer-note{font-size:21px;color:#26364b;text-shadow:none}
+.sv-world-bid{font-size:22px;justify-content:flex-start;text-align:left}
+.sv-world-clock{font:650 34px Oswald,Golos,sans-serif;color:#f2cf86}
