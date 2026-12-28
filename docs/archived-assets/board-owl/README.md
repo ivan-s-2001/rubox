@@ -1,0 +1,3 @@
+# Archived alternate character
+
+Original full-body owl generation approved for anatomy/pose but superseded by the approved human Arkady visual direction. **Do not integrate into runtime.** 12 normalized lossless RGBA sprites 480×512; feet anchor (180,488); console fingertip (295,320). Intro, console, risk each three cels; miss/success/final are independent shots. All source art original generated from prior RuBox mascot; no third-party art. Retained separately for possible later reference only.
