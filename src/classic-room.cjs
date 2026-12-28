@@ -16,6 +16,7 @@ const error=(message,status=400)=>Object.assign(Error(message),{status});
 const normalize=v=>String(v??"").trim().toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z0-9]+/g," ").trim().replace(/\s+/g," ");
 function decimalInteger(v){const [mantissa,exponent="0"]=String(v).toLowerCase().split("e");const negative=mantissa.startsWith("-"),[whole,fraction=""]=mantissa.replace(/^-/,"").split(".");const digits=BigInt(whole+fraction);if(digits===0n)return 0n;const power=324+Number(exponent)-fraction.length;if(!Number.isInteger(power)||power<0||power>400)throw Error("bad precision");return (negative?-1n:1n)*digits*10n**BigInt(power)}
 const loopback=req=>["127.0.0.1","::1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress);
+const avatarIds=kind=>Array.from({length:MAX_PLAYERS},(_,i)=>kind+"-"+String(i+1).padStart(2,"0"));
 const roomCode=()=>crypto.randomBytes(3).toString("hex").toUpperCase();
 const auth=req=>String(req.headers.authorization||"").replace(/^Bearer /,"");
 
@@ -61,16 +62,18 @@ function createClassicRoomHandler({networkAddresses,port}){
    result,unit:r.kind==="closest"&&live?text(raw.unit,18):""
   }
  }
+ function validAvatar(r,id,owner=null){if(!avatarIds(r.kind).includes(id))throw error("Персонаж другой игры или не найден.");if(r.players.some(p=>p.id!==owner&&p.avatarId===id))throw error("Этот персонаж уже занят.",409);return id}
  function project(r,t){
   const who=identity(r,t),s={...r.snapshot},p=who.p;
   // Only TV, adjudicating host or author sees the submitted board response.
   if(!who.tv&&(!p||(!p.host&&p.id!==s.buzzPlayer)))s.boardAnswer="";
-  const players=r.players.map(x=>({id:x.id,name:x.name,host:x.host,score:x.score,ready:Date.now()-x.seen<15000}));
-  const current=p?{id:p.id,name:p.name,host:p.host}:null;
+  const players=r.players.map(x=>({id:x.id,name:x.name,avatarId:x.avatarId,host:x.host,score:x.score,ready:Date.now()-x.seen<15000}));
+  const current=p?{id:p.id,name:p.name,avatarId:p.avatarId,host:p.host}:null;
   const pending=p?r.actions.some(a=>a.playerId===p.id&&a.epoch===s.epoch&&!ADMIN.has(a.kind)):false;
   // Locks must survive an acknowledgement until the round/window changes.
   const locked=p?[...r.locks].filter(k=>k.startsWith(p.id+":")).map(k=>k.slice(p.id.length+1)):[];
-  const publicState={code:r.code,kind:r.kind,epoch:s.epoch,phase:s.phase,rev:r.rev,players,me:current,snapshot:s,actionsPending:pending,locked,boardBuzzPending:s.phase==="prompt"&&r.locks.has("global:board-buzz"),minPlayers:MIN_PLAYERS,maxPlayers:MAX_PLAYERS,serverNow:Date.now()};
+  const progress={numeric:new Set([...s.numericSubmitted,...r.players.filter(p=>r.locks.has(p.id+":numeric")).map(p=>p.id)]).size,quiz:new Set([...s.quizSubmitted,...r.players.filter(p=>r.locks.has(p.id+":quiz-choice")).map(p=>p.id)]).size};
+  const publicState={code:r.code,kind:r.kind,epoch:s.epoch,phase:s.phase,rev:r.rev,players,me:current,snapshot:s,progress,actionsPending:pending,hostActionsPending:!!p&&r.actions.some(a=>a.playerId===p.id&&a.epoch===s.epoch&&ADMIN.has(a.kind)),locked,boardBuzzPending:s.phase==="prompt"&&r.locks.has("global:board-buzz"),minPlayers:MIN_PLAYERS,maxPlayers:MAX_PLAYERS,serverNow:Date.now()};
   if(who.tv)publicState.actions=r.actions.map(a=>({...a}));
   return publicState
  }
@@ -149,7 +152,8 @@ function createClassicRoomHandler({networkAddresses,port}){
     if(r.players.length>=MAX_PLAYERS)throw error("Комната заполнена.");
     const name=typeof v.name==="string"?v.name.trim():"";if(!name||name.length>24||!/[\p{L}\p{N}]/u.test(name))throw error("Укажите имя: от 1 до 24 символов.");
     if(r.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))throw error("Это имя уже занято.");
-    const player={id:crypto.randomUUID(),token:token(),name,host:r.players.length===0,score:0,seen:Date.now()};r.players.push(player);r.rev++;
+    const avatarId=v.avatarId===undefined||v.avatarId===null||v.avatarId===""?avatarIds(r.kind).find(id=>!r.players.some(p=>p.avatarId===id)):validAvatar(r,v.avatarId);
+    const player={id:crypto.randomUUID(),token:token(),name,avatarId,host:r.players.length===0,score:0,seen:Date.now()};r.players.push(player);r.rev++;
     json(res,{code:r.code,token:player.token,role:"player",playerId:player.id,state:project(r,player.token)});return true
    }
    if(v.action==="publish"){
@@ -160,6 +164,7 @@ function createClassicRoomHandler({networkAddresses,port}){
     r.snapshot=next;r.acked=v.ackThrough;r.actions=r.actions.filter(a=>a.seq>r.acked);
     r.rev++;json(res,{state:project(r,t)});return true
    }
+   if(v.action==="avatar-select"){const who=identity(r,t);if(!who.p)throw error("Сеанс игрока больше недоступен.",401);if(r.snapshot.phase!=="lobby"||r.actions.some(a=>a.kind==="start"))throw error("Выбор персонажа уже завершён.",409);who.p.avatarId=validAvatar(r,v.avatarId,who.p.id);who.p.seen=Date.now();r.rev++;json(res,{state:project(r,t)});return true}
    if(v.action==="close"){assertTV(r,t,req);rooms.delete(r.code);json(res,{closed:true});return true}
    if(v.action==="input"){const who=identity(r,t);if(!who.p)throw error("Сеанс игрока больше недоступен.",401);who.p.seen=Date.now();advanceInput(r,who.p,v);json(res,{state:project(r,t)});return true}
    throw error("Неизвестная команда.");

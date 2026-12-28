@@ -68,3 +68,53 @@ body[data-game=word] .tile:not(:disabled){color:var(--ink);box-shadow:0 3px 0 #9
 .loading{text-align:center;color:var(--muted)}
 @media(max-width:350px){#classic-phone{padding-left:12px;padding-right:12px}.phone-head{gap:6px}.game-name{font-size:12px}.alphabet{gap:4px}.alphabet .tile{min-height:44px}.board-picks section{padding:6px}.board-picks section>div{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}button:active{transform:none!important}}
+
+/* Original stage props translated to touch controls, not a duplicate TV scene.
+   All labels remain accessible HTML; the SVG is only the artwork. */
+body[data-game=board] .board-picks .tile{background:#2257a0 url("/classic/art-stage/board/tile-ready.svg") center/100% 100% no-repeat;border-color:#102a64;color:#ffe4aa}
+body[data-game=board] .board-picks .tile:disabled{background-image:url("/classic/art-stage/board/tile-spent.svg");opacity:.6}
+body[data-game=board] .buzzer{padding-left:78px;background:#f3c45f url("/classic/art-stage/board/lamp-on.svg") 14px center/62px auto no-repeat;text-align:left}
+body[data-game=board] .buzzer:disabled{background-image:url("/classic/art-stage/board/lamp-off.svg")}
+body[data-game=word] .alphabet .tile{background:#dcbb88 url("/classic/art-stage/word/letter-blank.svg") center/100% 100% no-repeat;border:none;box-shadow:none;padding-bottom:10px}
+body[data-game=word] .alphabet .tile:disabled{background-image:url("/classic/art-stage/word/letter-inked.svg");opacity:.5}
+body[data-game=word] .word-mask span:not(.space){background:#d7b179 url("/classic/art-stage/word/letter-blank.svg") center/100% 100% no-repeat;border:0;padding-bottom:4px}
+body[data-game=word] .word-mask span.inked{background:#e8d19b url("/classic/art-stage/word/letter-inked.svg") center/100% 100% no-repeat}
+body[data-game=popular] .question{padding-left:52px;background:url("/classic/art-stage/popular/microphone.svg") left center/38px auto no-repeat;min-height:57px;display:grid;align-content:center}
+body[data-game=popular] .answer-list>div{background:#65263a url("/classic/art-stage/popular/slot-closed.svg") center/100% 100% no-repeat;padding:10px 18px}
+body[data-game=popular] .answer-list>div.open{background:#fce6ab url("/classic/art-stage/popular/slot-open.svg") center/100% 100% no-repeat;color:#36152b}
+body[data-game=popular] .answer-list>div.open :is(span,strong){color:#36152b}
+body[data-game=closest] .submit-stat{min-height:54px;padding:8px 0 8px 56px;background:url("/classic/art-stage/closest/round-dial-open.svg") left center/48px auto no-repeat}
+body[data-game=quiz] .choice{padding:14px 20px 19px;background:#f8e9cc url("/classic/art-stage/quiz/answer-neutral.svg") center/100% 100% no-repeat;color:#39255b;border:none;border-radius:4px;box-shadow:none}
+body[data-game=quiz] .choice::before{background:#d994c5 url("/classic/art-stage/quiz/letter-tab.svg") center/100% 100% no-repeat;border-radius:0;color:#39255b;padding:2px 3px 4px 1px}
+@media(max-width:350px){.alphabet{grid-template-columns:repeat(5,minmax(0,1fr))}.alphabet .tile{min-height:48px}}
+
+.waiting{border:none;background:none;min-height:145px;justify-items:center;align-content:center}
+.wait-mark{display:block;width:64px;height:64px;background:url("/assets/shursh.webp") center/contain no-repeat;margin-bottom:8px}
+body[data-game=board] .wait-mark{background-image:url("/classic/art-stage/board/score-coin.svg")}
+body[data-game=word] .wait-mark{background-image:url("/classic/art-stage/word/stamp-handle.svg")}
+body[data-game=popular] .wait-mark{background-image:url("/classic/art-stage/popular/microphone.svg")}
+body[data-game=closest] .wait-mark{background-image:url("/classic/art-stage/closest/bulb-on.svg")}
+body[data-game=quiz] .wait-mark{background-image:url("/classic/art-stage/quiz/applause-star.svg")}
+.receipt{color:var(--ink);font-weight:750;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%}
+.quiet{color:var(--muted);background:transparent!important;border:none!important;text-decoration:underline;font-size:14px}
+
+/* Personal cast picker: ten distinct game-specific character identities. */
+.avatar-picker{border:0;margin:20px 0;padding:0;min-width:0}
+.avatar-picker legend{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:10px}
+.avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.avatar-choice{position:relative;display:grid;grid-template-rows:auto minmax(30px,auto);align-items:start;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--paper);min-width:0;min-height:76px;color:var(--ink);text-align:center;cursor:pointer}
+.avatar-choice input{position:absolute;width:1px;height:1px;opacity:0;min-height:0;inset:0}
+.avatar-choice:has(input:checked),.avatar-choice.selected{border:2px solid var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.avatar-choice:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.avatar-choice.taken,.avatar-choice:disabled{opacity:.42;cursor:not-allowed}
+.avatar-image,.roster-avatar,.mini-avatar{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-radius:8px;background:color-mix(in srgb,var(--paper) 65%,var(--accent))}
+.avatar-image{width:100%;min-height:40px}
+.avatar-image img,.roster-avatar img,.mini-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.avatar-fallback{font-size:20px;font-weight:900;color:var(--ink)}
+.avatar-label{font-size:10px;line-height:1.15;overflow-wrap:anywhere;align-self:start;font-weight:700}
+.player-identity{display:flex;align-items:center;gap:5px;max-width:31vw;min-width:0}
+.mini-avatar{width:30px;flex-shrink:0}.mini-avatar .avatar-fallback{font-size:13px}
+.roster-avatar{width:35px;flex-shrink:0}.roster-avatar .avatar-fallback{font-size:14px}
+@media(max-width:350px){.avatar-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body[data-game=popular] .answer-list>div{padding-inline:30px}
+.admin .admin-pending{padding:9px 0;color:var(--muted);font-size:14px}
