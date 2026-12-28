@@ -10,7 +10,7 @@ import {Rooms} from './rooms';
 import {VoiceStore} from './voice';
 import {narrationCue,narrationCues,estimateSpeechMs} from '../src/games/bunker/narration-text';
 import {getPublicView,validatePack} from '../src/games/bunker/rules';
-export interface ServerOptions{port?:number;root?:string;defaults?:string;dataDir?:string;voiceDir?:string;winter?:string}
+export interface ServerOptions{port?:number;root?:string;defaults?:string;dataDir?:string;voiceDir?:string;winter?:string;classic?:string}
 export async function startServer(options:ServerOptions={}):Promise<{port:number;close:()=>Promise<void>}>{
 let port=options.port??Number(process.env.PORT||8787),root=resolve(options.root||'dist');
 if(!Number.isInteger(port)||port<0||port>65535)throw Error('Некорректный порт');
@@ -26,7 +26,7 @@ let adapterCache=readAdapters();
 const links=(code:string)=>adapterCache.map(a=>({...a,url:`http://${a.ip}:${port}/?join=${code}`}));
 const urls=(code:string)=>links(code).map(a=>a.url);
 const dataDir=options.dataDir||process.env.RUBOX_DATA_DIR;const packs=new PackStore(dataDir?resolve(dataDir,'bunker-pack.json'):undefined,options.defaults);await packs.init();
-const winter=validatePack(JSON.parse(await readFile(options.winter||resolve('src/games/bunker/winter.json'),'utf8')));const voices=await VoiceStore.load(options.voiceDir);const rooms=new Rooms(urls,4,10,mode=>mode==='winter'?winter:packs.get(),game=>{const cues=narrationCues(getPublicView(game,[]));return Math.min(180000,Math.max(12000,cues.reduce((n,c)=>n+(voices.duration(c)??estimateSpeechMs(c.text)),1200)))});
+const winter=validatePack(JSON.parse(await readFile(options.winter||resolve('src/games/bunker/winter.json'),'utf8')));const classic=validatePack(JSON.parse(await readFile(options.classic||resolve('src/games/bunker/classic.json'),'utf8')));const voices=await VoiceStore.load(options.voiceDir);const rooms=new Rooms(urls,4,10,mode=>mode==='winter'?winter:mode==='classic'?classic:packs.get(),game=>{const cues=narrationCues(getPublicView(game,[]));return Math.min(180000,Math.max(12000,cues.reduce((n,c)=>n+(voices.duration(c)??estimateSpeechMs(c.text)),1200)))});
 const editorTokens=new Set<string>();
 const json=(res:ServerResponse,status:number,body:unknown)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(body))};
 const loop=(req:IncomingMessage)=>['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress||'');

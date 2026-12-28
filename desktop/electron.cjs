@@ -8,7 +8,7 @@ if(!lock){app.quit()}else{
   try{
    app.setAppUserModelId('ru.rubox.bunker');
    const {startServer}=require('./server.cjs');
-   server=await startServer({port:8787,root:path.join(__dirname,'web'),defaults:path.join(__dirname,'defaults.json'),winter:path.join(__dirname,'winter.json'),voiceDir:path.join(__dirname,'voice'),dataDir:app.getPath('userData')});
+   server=await startServer({port:8787,root:path.join(__dirname,'web'),defaults:path.join(__dirname,'defaults.json'),winter:path.join(__dirname,'winter.json'),classic:path.join(__dirname,'classic.json'),voiceDir:path.join(__dirname,'voice'),dataDir:app.getPath('userData')});
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);
