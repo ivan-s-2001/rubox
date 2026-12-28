@@ -36,3 +36,5 @@
 .qz-guesses[data-count="1"] .qz-guess span,.qz-guesses[data-count="2"] .qz-guess span,.qz-guesses[data-count="3"] .qz-guess span,.qz-guesses[data-count="4"] .qz-guess span,.qz-guesses[data-count="5"] .qz-guess span{font-size:29px}
 .qz-show:has(.qz-number-big.is-shown) .qz-strip{visibility:hidden}
 .closest-title,.qz-intro--special .qz-intro-title{font-family:Tektur,Oswald,Golos,sans-serif}
+
+.qz-number-big{white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}

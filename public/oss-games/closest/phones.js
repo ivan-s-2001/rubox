@@ -973,7 +973,7 @@
 
       this.numberBig.textContent = (q.unit === 'г.' || q.unit === 'year' ? String(q.answer) : Q.fmt(q.answer));
       this.numberBig.classList.add('is-shown', 'tv-anim-pop');
-      this.numberBig.style.fontSize = q.answer.toString().length > 8 ? '66px' : (q.answer.toString().length > 5 ? '100px' : '142px');
+      this.numberBig.style.fontSize = q.answer.toString().length > 10 ? '50px' : (q.answer.toString().length > 8 ? '64px' : (q.answer.toString().length > 5 ? '92px' : '142px'));
       this.numberNote.textContent = q.unit === 'г.' || q.unit === 'year' ? L('год', 'year') : (q.unit || L('правильный ответ', 'the right answer'));
       TV.clear(this.guesses);
       this.guesses.dataset.count=String(rows.length);
