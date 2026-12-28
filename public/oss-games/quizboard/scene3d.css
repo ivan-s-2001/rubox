@@ -12,3 +12,7 @@
 .tv-stage.sv-3d-ready .sv-q .tv-btn{background-color:#15334b}
 .tv-stage.sv-3d-ready .sv-q .tv-btn.is-focus{background:var(--accent)}
 .tv-stage.sv-3d-ready .sv-game .tv-title{color:#f5e9d1;text-shadow:0 2px 6px #050c16}
+/* A long player nickname never runs underneath the current-role tag. */
+.tv-stage.sv-3d-ready .sv-plate-tag{font-size:23px;top:auto;bottom:10px;right:14px}
+.tv-stage.sv-3d-ready .sv-pod-name{white-space:normal;overflow-wrap:anywhere;line-height:1.04;font-size:30px;min-height:62px;display:flex;align-items:flex-end;justify-content:center}
+.tv-stage.sv-3d-ready .sv-res-title{font-size:70px;line-height:1.08;white-space:normal;overflow-wrap:anywhere}

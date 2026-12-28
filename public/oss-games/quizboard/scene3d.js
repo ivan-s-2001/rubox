@@ -2,7 +2,8 @@
  * focus, timers, controls, scores and game state. No engine reads or room writes. */
 import {THREE,createStage} from '/oss-3d/stage.js';
 const host=document.querySelector('.tv-stage');
-if(host) install(host);
+const renderMode=new URLSearchParams(location.search).get('render');
+if(host&&renderMode!=='2d') install(host);
 function install(host){
   const mount=document.createElement('div');
   mount.className='sv-world'; mount.setAttribute('aria-hidden','true');
@@ -17,10 +18,11 @@ function install(host){
     result:{position:[-3,8,24],target:[0,4,0],orthoHeight:12}
   };
   let stage;
-  try { stage=createStage({mount,camera:views.menu,background:0x07121f,quality:'low'}); }
+  try { stage=createStage({mount,camera:views.menu,background:0x07121f,quality:renderMode==='low'?'low':'auto'}); }
   catch(e){mount.remove(); return;}
   if(!stage?.available){stage?.dispose();mount.remove(); return;}
-  let active=true, cameraPhase='', tiles=[], revision='', pending=0, stopFrames=null;
+  let active=true, cameraPhase='', tiles=[], revision='', pending=0, stopFrames=null,lastTransition=null,revealAt=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const g=new THREE.BoxGeometry(1,1,1);
   // Four physical bevel strips around the lit face, with their own normals.
   // Rectangles stay aligned with the HTML while actual metal depth is shaded.
@@ -104,7 +106,8 @@ function install(host){
   }
   function queue(){if(!active||pending)return;pending=requestAnimationFrame(()=>{pending=0;update();});}
   const camera=stage.camera;
-  const cameraPos=new THREE.Vector3();
+  const cameraPos=new THREE.Vector3(),worldMatrix=new THREE.Matrix4();
+  let batches=[];
   function place(){
     if(!active)return;
     const width=camera.right-camera.left,height=camera.top-camera.bottom;
@@ -116,14 +119,25 @@ function install(host){
       const o=t.obj,b=t.bounds;
       o.position.set((b.x+b.w/2-.5)*width,(.5-b.y-b.h/2)*height, t.level);
       o.scale.set(b.w*width,b.h*height,1);
+      const p=reduced?1:Math.max(0,Math.min(1,(performance.now()-revealAt)/360));
+      if(b.kind==='answer'&&cameraPhase==='answer'){
+        const e=1-(1-p)**3;
+        o.rotation.y=.18*(1-e);
+        o.position.z=t.level-.45*(1-e);
+      }else{o.rotation.y=0;}
+      o.updateMatrix();
+      for(const part of t.parts){
+        part.batch.mesh.setMatrixAt(part.slot,worldMatrix.multiplyMatrices(o.matrix,part.matrix));
+      }
     }
+    for(const b of batches)b.mesh.instanceMatrix.needsUpdate=true;
   }
   function update(){
     if(!active)return;
     const root=host.querySelector('.tv-screen:not([hidden])');
     const nextPhase=phaseOf(root);
     if(nextPhase!==cameraPhase){
-      cameraPhase=nextPhase;stage.setCamera(views[nextPhase],.58);
+      cameraPhase=nextPhase;if(nextPhase==='answer')revealAt=performance.now();stage.setCamera(views[nextPhase],.58);
       // A warm reveal/auction cue and a cooler active question. The native
       // state and UI timing are unchanged; lights have no game authority.
       const warm=nextPhase==='answer'||nextPhase==='special'||nextPhase==='result';
@@ -131,23 +145,27 @@ function install(host){
       stage.lights.rim.intensity=warm?1.4:.55;
       stage.lights.fill.intensity=warm?.95:1.55;
       stopFrames?.();
-      const until=performance.now()+700;
+      const started=performance.now(),until=started+700; let frames=0;
       stopFrames=stage.onFrame(()=>{
-        place();
-        if(performance.now()>=until){stopFrames?.();stopFrames=null;queue();}
+        place();frames++;
+        if(performance.now()>=until){lastTransition={frames,seconds:(performance.now()-started)/1000};stopFrames?.();stopFrames=null;queue();}
       });
     }
-    const r=host.getBoundingClientRect();if(!root||!r.width||!r.height)return;
+    if(!root)return;
+    // The native screen has an 18px fade/slide entrance. Measure relative to
+    // its own stage-sized rectangle, not the fixed host, so the geometry does
+    // not inherit a transient y-offset if software rendering misses a frame.
+    const r=root.getBoundingClientRect();if(!r.width||!r.height)return;
     const bounds=[];
     for(const [sel,kind] of selectors) for(const el of root.querySelectorAll(sel)){
       const b=metrics(el,kind,r);if(b)bounds.push(b);
     }
     const sig=JSON.stringify(bounds.map(b=>[b.kind,b.face.id,b.edge.id,b.strip?.id,...['x','y','w','h'].map(k=>Math.round(b[k]*5000))]));
     if(sig!==revision){
-      revision=sig;screen.clear();tiles=[];
+      revision=sig;for(const b of batches)b.mesh.dispose();screen.clear();tiles=[];batches=[];const grouped=new Map();
       for(const b of bounds){
         const ob=new THREE.Group();
-        screen.add(ob);
+        
         const large=b.kind==='back'||b.kind==='question';
         const level=b.kind==='back'?-1.0:b.kind==='question'?-0.6:b.kind==='answer'?0.45:0;
         box(ob,1,1,.20,dark,0,-.015,-.09);
@@ -156,7 +174,24 @@ function install(host){
         const ew=large?.012:.054,eh=large?.030:.15;
         box(ob,1-ew,1-eh,.06,b.face,0,0,.161);
         if(b.strip)box(ob,.955,.07,.045,b.strip,0,.447,.21);
-        tiles.push({obj:ob,bounds:b,level});
+        const parts=[];
+        for(const mesh of ob.children){
+          mesh.updateMatrix();
+          const key=mesh.geometry.id+':'+mesh.material.id;
+          let batch=grouped.get(key);
+          if(!batch){batch={geometry:mesh.geometry,material:mesh.material,count:0,mesh:null};grouped.set(key,batch);}
+          parts.push({batch,slot:batch.count++,matrix:mesh.matrix.clone()});
+        }
+        // The group is used as a transform only. One GPU draw per shared
+        // geometry/material batch, not four draws for each of the 30 tiles.
+        ob.clear();
+        tiles.push({obj:ob,bounds:b,level,parts});
+      }
+      batches=[...grouped.values()];
+      for(const b of batches){
+        b.mesh=new THREE.InstancedMesh(b.geometry,b.material,b.count);
+        b.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        b.mesh.frustumCulled=false;screen.add(b.mesh);
       }
     }
     place();stage.invalidate();
@@ -172,11 +207,11 @@ function install(host){
     if(!active)return;active=false;host.classList.remove('sv-3d-ready');obs.disconnect();resize.disconnect();
     host.removeEventListener('animationend',settle);removeEventListener('resize',queue);stopFrames?.();cancelAnimationFrame(pending);
     g.dispose();bevel.dispose();largeBevel.dispose(); for(const m of [dark,deep,steel,brass,gold,navy,blue,mute,white,green,qBlue,inner,lamp,...colorCache.values()])m.dispose();
-    stage.dispose(); mount.remove();
+    for(const b of batches)b.mesh.dispose();stage.dispose(); mount.remove();
   }
   mount.addEventListener('rubox3dfallback',cleanup,{once:true});
   addEventListener('pagehide',cleanup,{once:true});
   // Inspector reports only presentation metadata, never questions/answers.
-  window.__ruboxQuizboard3d=()=>({available:active,phase:cameraPhase,solids:tiles.length,camera:camera.position.toArray()});
+  window.__ruboxQuizboard3d=()=>({available:active,phase:cameraPhase,solids:tiles.length,camera:camera.position.toArray(),calls:stage.renderer?.info.render.calls,triangles:stage.renderer?.info.render.triangles,lastTransition});
   queue();
 }
