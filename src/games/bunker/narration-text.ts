@@ -9,6 +9,7 @@ const fixed:Record<string,string>={
  'phase-elimination':'Решение принято. Состав убежища изменился.',
  'phase-threat':'Впереди последнее испытание. Предложите план действий.',
  'phase-final':'Отбор завершён. Вместе вы составили план. Посмотрим, кто оказался в убежище.',
+ 'goals-reveal':'Пора открыть тайные цели и проверить, кому удалось их выполнить.',
  'intro-briefing':'В каждом раунде откройте одну закрытую характеристику и объясните её пользу. После знакомства начнётся голосование. Голосуйте с телефона. Убежище вместит не всех.',
  'capacity-2':'В убежище два места.','capacity-3':'В убежище три места.','capacity-4':'В убежище четыре места.','capacity-5':'В убежище пять мест.',
  'speaker-choose':'Откройте одну характеристику.',
@@ -30,7 +31,7 @@ export function narrationCues(v:NarrationView):NarrationCue[]{
  case'reveal':if(v.speakerStage==='speaking'&&v.lastRevealed){const c=v.lastRevealed.card;return[{id:'card:'+c.id,text:c.title+'. '+c.text+(c.description?'. '+c.description:'')+'.'},cue('speaker-speaking')]}return [...(v.activeId===v.players.find(p=>p.alive)?.id&&fixed['round-'+v.round]?[cue('round-'+v.round)]:[]),cue('speaker-choose')];
  case'discussion':return[cue('phase-discussion'),...narrationAbilityCues(v).map(e=>e.cue)];case'vote':return[cue('phase-vote')];case'runoff':return[cue('phase-runoff')];case'elimination':return[cue('phase-elimination')];
  case'threat':return s.threat?[{id:'scenario-'+s.id+'-threat',text:'Новая задача. '+s.threat+(s.finalChallenge?' '+s.finalChallenge:'')}]:[cue('phase-threat')];
- case'final':return[cue('phase-final')];default:return[]
+ case'final':return[cue('phase-final'),...(v.goalResults.length?[cue('goals-reveal')]:[])];default:return[]
  }
 }
 export function narrationCue(v:NarrationView){return narrationCues(v)[0]??null}

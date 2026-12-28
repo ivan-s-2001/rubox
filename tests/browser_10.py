@@ -16,9 +16,11 @@ try:
   host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','800')),'height':int(os.getenv('RUBOX_TV_HEIGHT','600'))});host.on('pageerror',lambda e:errors.append(str(e)));host.goto(base);host.locator('#create').click();code=host.locator('.code').inner_text();ps=[]
   for i in range(10):
    ctx=browser.new_context(viewport={'width':320,'height':568},has_touch=True,is_mobile=True);phone=ctx.new_page();phone.on('pageerror',lambda e:errors.append(str(e)));phone.goto(base+'/?join='+code);phone.locator('#name').fill('Игрок '+str(i+1));phone.locator('#join button').click();phone.locator('#ready').click();phone.get_by_role('button',name='Отменить готовность').wait_for();ps.append(phone)
-  host.locator('#pack-mode').select_option('classic');host.wait_for_timeout(500);assert host.locator('#speech-duration,#debate-duration').count()==0;host.locator('#start').click();host.locator('.bunker-tv[data-beat=catastrophe]').wait_for();assert host.locator('.bkr-clock').count()==0
+  host.locator('#pack-mode').select_option('classic');host.wait_for_timeout(500);assert host.locator('#speech-duration,#debate-duration').count()==0;host.locator('#start').click();host.locator('.bunker-tv[data-beat=catastrophe]').wait_for();assert host.locator('.bkr-clock').count()==0;assert all(p.locator('.bp-goal,.bp-ability').count()==0 for p in ps)
   for beat in ('shelter','briefing'):
    host.locator('.bkr-next').click();host.locator('.bunker-tv[data-beat='+beat+']').wait_for()
+  for p in ps:p.locator('.bp-card-text').first.wait_for()
+  assert sum(p.locator('.bp-goal').count() for p in ps)==4;assert sum(p.locator('.bp-ability').count() for p in ps)==6
   host.locator('.bkr-next').click();host.locator('.bunker-tv[data-phase=reveal]').wait_for()
   reveals=0
   for round_no in range(2):
@@ -75,6 +77,7 @@ try:
     if phase()=='threat':host.locator('.bkr-next').click()
    else:raise AssertionError(stage)
   assert phase()=='final',(reveals,votes,phase());assert reveals==50 and votes==40,(reveals,votes);assert host.locator('.bkr-survivor-overview .bkr-survivor-name[data-player-id]').count()==5;assert host.locator('.bkr-clock').count()==0
+  for p in ps:p.locator('.bp-goal-results').wait_for();assert p.locator('.bp-goal-list li').count()==4
   host.screenshot(path=str(shots/'bunker10-final.png'));assert not errors,errors
   host.once('dialog',lambda d:d.accept());host.locator('#close').click();ps[0].locator('#join').wait_for();print('PASS 10 independent real phone contexts, 50 classic revealed cards, 40 votes, final 5 survivors visible, paging/compare/close, no errors',flush=True);browser.close()
 finally:

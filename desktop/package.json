@@ -1,7 +1,7 @@
 {
   "name": "rubox-bunker-desktop",
   "productName": "RuBox Bunker",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "private": true,
   "main": "electron.cjs",
   "description": "Локальная ролевая игра для компании",
