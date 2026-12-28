@@ -66,7 +66,7 @@ function boot(){
     if(active&&!reduce.matches&&quality!=='low'&&!stopSnow){stopSnow=st.onFrame((dt,elapsed)=>{if(elapsed-snowTime<.26)return false;const step=snowTime?Math.min(.5,elapsed-snowTime):.26;snowTime=elapsed;for(let i=0;i<40;i++){const n=i*3;snowPos[n]+=.015*Math.sin(i+elapsed);snowPos[n+1]-=snowSpeeds[i]*step;if(snowPos[n+1]<-6)snowPos[n+1]+=12;}snowGeo.attributes.position.needsUpdate=true;return true;});}
     if((!active||reduce.matches||quality==='low')&&stopSnow){stopSnow();stopSnow=null;}
   }
-  const plates=new Map(),select='.bn-paper,.bn-clip,.bn-row,.bn-sum-item,.bn-pod-step,.bn-tile,.bn-festcard,.bn-timer,.bn-opt';
+  const plates=new Map(),select='.bn-paper,.bn-clip,.bn-row,.bn-sum-item,.bn-pod-step,.bn-tile,.bn-festcard,.bn-timer,.bn-opt,.bn-rv-q,.bn-rv-why,.bn-rv-author';
   let phase='',raf=0,dead=false,stop=null,until=0,lastStamp=null,stampStarted=0;
   function show(n){return n.isConnected && !n.closest('[hidden]') && n.getClientRects().length!==0 && getComputedStyle(n).visibility!=='hidden';}
   function plateMode(n){

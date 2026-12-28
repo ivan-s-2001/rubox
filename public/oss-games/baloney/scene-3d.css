@@ -17,3 +17,11 @@
 .bn3d-live .bn3d-plate.bn-timer.is-urgent {border-color:var(--red);}
 
 .bn3d-live .bn3d-plate[data-focus].is-focus {border-color:var(--accent);box-shadow:0 0 0 var(--focus-gap) var(--bg),0 0 0 calc(var(--focus-gap) + var(--focus-ring)) var(--accent)!important;}
+
+/* Stamps stay entirely on the clipping. Reveal copy has its own dark print backing. */
+.bn-rv-card {padding-bottom:128px;}
+.bn-rv-card .bn-stamp {bottom:22px;right:36px;}
+.bn-rv-q,.bn-rv-why,.bn-rv-author {background:var(--surface);padding:16px 20px;border-radius:3px;}
+.bn-rv-why,.bn-rv-author {margin-top:16px;}
+/* URLs/source identifiers are retained in the editable pack, not a long decorative TV label. */
+.bn-src {display:none;}
