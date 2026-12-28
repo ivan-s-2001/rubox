@@ -95,3 +95,10 @@
 .closest-webgl .closest-mode.is-focus,.closest-webgl .closest-mode.is-focus small,
 .closest-webgl .closest-home-links .tv-btn.is-focus,
 .closest-webgl .closest-final-buttons .tv-btn.is-focus{color:#291d31}
+
+.closest-webgl .qz-guess-val,.closest-webgl .qz-guess-distance,.closest-webgl .qz-guess-gain{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.closest-webgl .qz-guess-val::before,.closest-webgl .qz-guess-distance::before{content:none}
+.closest-webgl .qz-guesses .closest-guess-head{display:grid!important;grid-template-columns:1fr 1fr;gap:20px;grid-column:1/-1;background:none;padding:0 12px;margin:0;font:700 16px/1 Golos,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#ebd1da}
+.closest-webgl .closest-guess-head span{display:none!important}
+.closest-webgl .qz-guesses .closest-guess-head::before,.closest-webgl .qz-guesses .closest-guess-head::after{content:'Игрок  ·  Ответ  ·  Разница  ·  Очки';display:block;text-align:right}
+.closest-webgl .qz-guess,.closest-webgl .qz-guesses[data-count] .qz-guess{height:39px;min-height:39px}

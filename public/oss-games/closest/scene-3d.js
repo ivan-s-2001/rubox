@@ -56,13 +56,13 @@ let M;
 function build(){
  M={paint:material(0x56374e),steel:material(0xc8b6bf,.6,.35),edge:material(0x836974,.65,.3),dark:material(0x352438),brass:material(0xffcd86,.35,.34),deck:material(0x29202f),rubber:material(0x211c29),ink:material(0x3c2b43,.1,.7),white:material(0xf6e8cb,.1,.58),shadow:new THREE.MeshBasicMaterial({color:0x211c29,opacity:.22,transparent:true,depthWrite:false})};
  world=new THREE.Group();stage.scene.add(world);
- box(world,42,.24,26,M.deck,0,-.24,0);bevelBox(world,13,.4,3.15,M.rubber,0,0,0);bevelBox(world,12.85,.30,2.97,M.paint,0,.26,0);bevelBox(world,12.54,.12,2.63,M.steel,0,.47,0);box(world,12.42,.065,2.48,M.white,0,.56,0);
+ box(world,80,.24,80,M.deck,0,-.24,0);bevelBox(world,13,.4,3.15,M.rubber,0,0,0);bevelBox(world,12.85,.30,2.97,M.paint,0,.26,0);bevelBox(world,12.54,.12,2.63,M.steel,0,.47,0);box(world,12.42,.065,2.48,M.white,0,.56,0);
  for(let v of [-1,1]){box(world,12.85,.10,.12,M.edge,0,.57,v*1.35);box(world,.35,.44,3,M.brass,v*6.28,.27,0);cy(world,.12,.038,M.ink,v*6.28,.51,-1);cy(world,.12,.038,M.ink,v*6.28,.51,1);}
  for(let major of [false,true]){const n=major?11:40,w=major?.048:.024,d=major?.36:.17;let im=new THREE.InstancedMesh(new THREE.BoxGeometry(w,.018,d),M.ink,n),j=0;for(let i=0;i<=50;i++){if((i%5===0)!==major)continue;im.setMatrixAt(j++,new THREE.Matrix4().makeTranslation(-6+12*i/50,.61,1.18-d/2));}world.add(im);}
  box(world,12,.02,.055,M.edge,0,.605,-.9);
  for(let x of [-5.7,5.7])for(let z of [-1,1])box(world,.40,.20,.43,M.rubber,x,-.06,z);
  box(world,2.4,.28,.65,M.paint,0,.18,-2.15);for(let i=0;i<5;i++)cy(world,.085,.03,M.brass,-.75+.375*i,.34,-2.15);
- rankWorld=new THREE.Group();rankWorld.visible=false;stage.scene.add(rankWorld);box(rankWorld,42,.24,26,M.deck,0,-.24,0);
+ rankWorld=new THREE.Group();rankWorld.visible=false;stage.scene.add(rankWorld);box(rankWorld,80,.24,80,M.deck,0,-.24,0);
  initPanels();
 }
 /* TV labels remain semantic HTML, but their visible plates are real meshes.
@@ -126,6 +126,7 @@ function clear(){
 }
 function projectLabels(){if(!labelLayer||!stage?.camera)return;for(const o of labelObjects){const p=o.world.clone().project(stage.camera);o.node.style.left=(p.x*.5+.5)*labelLayer.clientWidth+'px';o.node.style.top=(-p.y*.5+.5)*labelLayer.clientHeight+'px';}}
 function label(text,x,y,z,cls){const node=document.createElement('span');node.className='closest-3d-label '+cls;node.textContent=text;labelLayer?.append(node);labelObjects.push({node,world:new THREE.Vector3(x,y,z)});}
+function nPlayers(n){const a=Math.abs(n)%100,b=a%10;return n+' '+(a>=11&&a<=14?'игроков':b===1?'игрок':b>=2&&b<=4?'игрока':'игроков');}
 function numeric(text){const clean=String(text).replace(/[^0-9]/g,'');return clean?Number(clean):0;}
 function layoutResult(state){
  const result=state.result,values=[numeric(result.label),...result.markers.map(r=>numeric(r.guess))];let lo=Math.min(...values),hi=Math.max(...values);
@@ -144,7 +145,7 @@ function layoutResult(state){
    const cx=a.reduce((sum,p)=>sum+p.x,0)/a.length;
    marker(cx,.8,'#ffb878',0,.86);groups.push(a.length);
    for(let j=0;j<a.length;j++){const p=a[j],z=-1+1.5*j/(a.length-1),g=new THREE.Group(),pm=material(COLORS[p.i%COLORS.length],.15,.5);g.position.set(p.x,.61,z);cy(g,.065,.30,pm,0,.15,0,12);world.add(g);markers.push(g);}
-   label(a.length+' игроков',cx,1.4,.8,'group');
+   label(nPlayers(a.length),cx,1.4,.8,'group');
  }
  target(x(numeric(result.label)));
  const screen=window.TV.current()?.root;
@@ -167,7 +168,7 @@ function layoutRanks(state){
    cy(g,.37,.11,M.dark,0,h+.17,0);cy(g,.28,.42,medal,0,h+.43,0);
    mesh(g,new THREE.SphereGeometry(.31,16,10),medal,0,h+.78,0);
    label(String(rank),x,h*.50,.83,'rank');
-   if(n>1)label(n+' игроков',x,h+1.25,0,'group');
+   if(n>1)label(nPlayers(n),x,h+1.25,0,'group');
  });
  projectLabels();
  if(!reduce){const started=performance.now();stopMotion=stage.onFrame(()=>{projectLabels();stage.invalidate();if(performance.now()-started>=720){stopMotion?.();stopMotion=null;}});}
