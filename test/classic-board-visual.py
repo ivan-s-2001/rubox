@@ -53,12 +53,22 @@ with sync_playwright() as pw:
         alignment=tv.evaluate("""()=>[...document.querySelectorAll('.board-score-rail .score-card')].map(e=>{const r=e.getBoundingClientRect(),c=e.querySelector('.coin-rim').getBoundingClientRect(),n=e.querySelector('.score-name').getBoundingClientRect(),s=e.querySelector(':scope>strong').getBoundingClientRect();return {active:e.classList.contains('active'),offset:Math.abs((s.left+s.right-r.left-r.right)/2),ordered:c.bottom<=n.top+2&&n.bottom<=s.top+2}})""")
         assert all(x["offset"]<3 and x["ordered"] for x in alignment),alignment
         assert tv.locator(".board-turn-token img").count()==1
-        tv.wait_for_function("()=>[...document.querySelectorAll('.board-turn-token img,.board-stand-art,.board-console img')].every(i=>i.complete&&i.naturalWidth>0)")
+        tv.wait_for_function("()=>[...document.querySelectorAll('.board-turn-token img,.board-console img')].every(i=>i.complete&&i.naturalWidth>0)")
+        assert tv.locator('.board-rows[data-procedural=true]').count()==1
+        assert tv.locator('.board-row:not(.board-head) .board-cell .board-material').count()==20
+        assert tv.locator('.board-stand-art .material-center').count()==count
+        assert tv.evaluate("()=>[...document.querySelectorAll('.score-name')].every(e=>e.scrollWidth<=e.clientWidth+1)")
+        assert len(set(tv.locator('.score-name').all_inner_texts()))==count
+        assert tv.evaluate("()=>[...document.querySelectorAll('.board-row .material-center,.board-stand-art .material-center')].every(e=>{let b=e.getBoundingClientRect();return b.width>0&&b.height>0&&getComputedStyle(e).backgroundRepeat.includes('repeat-x')})")
+        if count==10:assert len(set(tv.evaluate("()=>[...document.querySelectorAll('.board-score-rail .score-card')].map(e=>Math.round(e.getBoundingClientRect().top))")))==2
         print("Aligned all medallions",size,alignment,flush=True)
         select(phones[0],code,"Новый год",300);phase(phones[0],code,"transfer");tv.wait_for_timeout(600);tv.screenshot(path=str(OUT/f"final-{count}-cat.png"))
         target=state(phones[1],code)["me"]["id"];action(phones[0],"board-transfer",f'[data-value="{target}"]');phase(phones[1],code,"cat-open");tv.wait_for_timeout(350);tv.screenshot(path=str(OUT/f"final-{count}-cat-open.png"))
         phase(phones[1],code,"answer");form(phones[1],"board-answer","январь и февраль");phase(phones[0],code,"result");tv.wait_for_timeout(700);tv.screenshot(path=str(OUT/f"final-{count}-reveal.png"));finish_round(phones[0],code)
-        select(phones[1],code,"Кино и сказки",400);phase(phones[0],code,"bid");tv.wait_for_function("()=>[...document.querySelectorAll('.auction-canvas img')].every(i=>i.complete&&i.naturalWidth>0)");tv.wait_for_timeout(450);tv.screenshot(path=str(OUT/f"final-{count}-auction.png"))
+        select(phones[1],code,"Кино и сказки",400);phase(phones[0],code,"bid");tv.wait_for_function("()=>[...document.querySelectorAll('.auction-canvas img')].every(i=>i.complete&&i.naturalWidth>0)");tv.wait_for_timeout(450);assert tv.locator('.auction-envelope-array[data-procedural=true]').count()==1
+        env_rects=tv.evaluate("()=>[...document.querySelectorAll('.auction-envelope')].map(e=>{let b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom,b.width]})")
+        assert all(b[4]>0 and b[0]>=0 and b[2]<=size[0]+1 and b[1]>=0 and b[3]<=size[1]+1 for b in env_rects),env_rects
+        tv.screenshot(path=str(OUT/f"final-{count}-auction.png"))
         for i,p in enumerate(phones):form(p,"board-bid",400) if i==0 else action(p,"board-bid",'[data-value="0"]')
         phase(phones[0],code,"auction-resolve");tv.wait_for_timeout(200)
         contact=tv.evaluate("""()=>{const a=document.querySelector('.auction-hand').getBoundingClientRect(),b=document.querySelector('.auction-contact-block').getBoundingClientRect(),c=document.querySelector('.auction-canvas').getBoundingClientRect();const x=a.x+a.width*(1390-1227.3646)/692.6354,y=a.y+a.height*(530+97.5812)/692.6354;return {dx:Math.abs(x-(b.x+b.width*.5)),dy:Math.abs(y-(b.y+b.height*(80/280))),ratio:a.width/a.height,canvas:c.width/c.height}}""")
@@ -70,6 +80,26 @@ with sync_playwright() as pw:
         assert tv.evaluate("()=>[...document.querySelectorAll('.board-final-ranking>div,.board-show-caption')].every(e=>{let r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1})")
         for ctx in contexts:ctx.close()
         tc.close();print(f"PASS {count} board visual geometry, actual 5x4, cat/auction, compact finale",flush=True)
-    browser.close()
+    # Largest permitted board with ten 24-character names on compact TV.
+    themes=["Очень длинное название темы "+str(i) for i in range(1,7)]
+    pack={"title":"Максимальная доска","items":[{"category":theme,"points":(j+1)*100,"question":f"Проверочный вопрос {i+1}-{j+1}?","answer":f"Ответ {i+1}-{j+1}"} for i,theme in enumerate(themes) for j in range(6)],"settings":{"categoryCount":6,"rows":6}}
+    tc=browser.new_context(viewport={"width":800,"height":600});tv=tc.new_page();tv.on("pageerror",lambda e:errors.append(str(e)));tv.goto(URL+"/classic.html")
+    tv.evaluate("async pack=>{localStorage.setItem('rubox-classic-voice-enabled','false');const m=await import('/classic/catalog.js');await m.saveCatalog('board',pack)}",pack);tv.reload();tv.locator('[data-action=choose][data-kind=board]').click();tv.locator(".phone-join strong").wait_for();code=tv.locator(".phone-join strong").inner_text()
+    contexts=[];phones=[]
+    for i in range(10):
+        ctx=browser.new_context(viewport={"width":320,"height":568},is_mobile=True,has_touch=True);p=ctx.new_page();p.goto(URL+"/classic-play.html?room="+code);p.locator('[data-form=join] input[name=name]').fill(f"Очень Длинное Имя {i+1}");p.locator('[data-form=join] button').click();p.locator(".phone-head").wait_for();phones.append(p);contexts.append(ctx)
+    expect(tv.locator(".phone-roster>div>span")).to_have_count(10,timeout=10000);action(phones[0],"start");tv.locator(".board-live-intro").wait_for();action(phones[0],"intro-skip");phase(phones[0],code,"select");tv.wait_for_timeout(500)
+    for w,h in [(800,600),(1920,1080),(1280,720)]:
+        tv.set_viewport_size({"width":w,"height":h});tv.wait_for_timeout(250)
+        geom=tv.evaluate("""()=>{const r=e=>{let b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom,b.width,b.height]};return {board:r(document.querySelector('.board-rows')),rail:r(document.querySelector('.board-score-rail')),cells:[...document.querySelectorAll('.board-row:not(.board-head)>.board-cell')].map(r),names:[...document.querySelectorAll('.score-name')].map(e=>[e.textContent,e.title,e.scrollWidth,e.clientWidth]),labels:[...document.querySelectorAll('.board-row:not(.board-head)>h2>.material-label')].map(e=>[r(e),r(e.parentElement),e.scrollHeight,e.clientHeight])}}""")
+        assert len(geom["cells"])==36 and len(geom["names"])==10,geom
+        assert geom["board"][3]<=geom["rail"][1]+1 and geom["rail"][3]<=h+1,geom
+        assert all(c[0]>=geom["board"][0] and c[2]<=geom["board"][2]+1 and c[1]>=geom["board"][1] and c[3]<=geom["board"][3]+1 and c[4]>10 and c[5]>10 for c in geom["cells"]),geom
+        assert len(set(x[0] for x in geom["names"]))==10 and all(x[2]<=x[3]+1 for x in geom["names"]),geom
+        assert all(l[0][1]>=l[1][1]-1 and l[0][3]<=l[1][3]+1 and l[2]<=l[3]+1 for l in geom["labels"]),geom
+        assert all(geom["cells"][i*6][3]<=geom["cells"][(i+1)*6][1]+1 for i in range(5)),geom
+        tv.screenshot(path=str(OUT/f"procedural-max-{w}x{h}.png"));print(f"PASS maximum 6x6 board, 10 long names, {w}x{h}",flush=True)
+    for ctx in contexts:ctx.close()
+    tc.close();browser.close()
 assert not errors,errors
 assert not asset_errors,asset_errors

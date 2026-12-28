@@ -301,3 +301,77 @@
 .auction-envelope-array:is(.n-6,.n-7,.n-8,.n-9,.n-10) .auction-envelope:nth-child(n+6) .auction-envelope-paper{width:78%}
 @media(max-height:700px){.auction-status-v2{gap:3px}.auction-status-v2 p{font-size:clamp(.85rem,2.6vw,1.5rem)}.auction-status-v2 small{font-size:.66rem}.auction-status-v2 .board-clock{font-size:.7rem;min-width:40px;padding:2px 6px}.auction-envelope>small{font-size:.62rem}.auction-envelope-array:is(.n-6,.n-7,.n-8,.n-9,.n-10){top:59%;bottom:0}}
 @media(prefers-reduced-motion:reduce){.auction-hand>img,.auction-seal{animation:none!important}}
+
+/* RuBox board material renderer: the caps are never stretched on the X axis;
+   engraved repeated centers, independent corners and foot retain physical scale. */
+.board-material{position:absolute!important;inset:0;display:block!important;pointer-events:none;container-type:size;z-index:0;overflow:hidden;padding:0!important;transform:none!important}
+.board-material>.material-center,.board-material>.material-caps{position:absolute;display:block;inset:0;pointer-events:none}
+.board-material>.material-center{inset-inline:var(--material-cap);background:var(--material-repeat) center/auto 100% repeat-x}
+.board-material>.material-caps{background:var(--material-left) left center/auto 100% no-repeat,var(--material-right) right center/auto 100% no-repeat}
+.material-price-ready{--material-cap:calc(100cqh * 92 / 216);--material-left:url("/classic/art-stage/board/show/procedural/price-ready-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/price-ready-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/price-ready-right.webp");}
+.material-price-selected{--material-cap:calc(100cqh * 92 / 216);--material-left:url("/classic/art-stage/board/show/procedural/price-selected-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/price-selected-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/price-selected-right.webp");}
+.material-price-spent{--material-cap:calc(100cqh * 92 / 216);--material-left:url("/classic/art-stage/board/show/procedural/price-spent-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/price-spent-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/price-spent-right.webp");}
+.material-category-plate{--material-cap:calc(100cqh * 92 / 216);--material-left:url("/classic/art-stage/board/show/procedural/category-plate-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/category-plate-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/category-plate-right.webp");}
+.material-primary{--material-cap:calc(100cqh * 195 / 284);--material-left:url("/classic/art-stage/board/show/procedural/primary-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/primary-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/primary-right.webp");}
+.material-primary-active{--material-cap:calc(100cqh * 195 / 284);--material-left:url("/classic/art-stage/board/show/procedural/primary-active-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/primary-active-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/primary-active-right.webp");}
+.material-secondary{--material-cap:calc(100cqh * 195 / 284);--material-left:url("/classic/art-stage/board/show/procedural/secondary-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/secondary-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/secondary-right.webp");}
+.material-score-stand{--material-cap:calc(100cqh * 104 / 246);--material-left:url("/classic/art-stage/board/show/procedural/score-stand-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/score-stand-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/score-stand-right.webp");}
+.material-score-stand-active{--material-cap:calc(100cqh * 104 / 246);--material-left:url("/classic/art-stage/board/show/procedural/score-stand-active-left.webp");--material-repeat:url("/classic/art-stage/board/show/procedural/score-stand-active-repeat.webp");--material-right:url("/classic/art-stage/board/show/procedural/score-stand-active-right.webp");}
+
+.broadcast.theme-blue.board-live-show .board-show-grid .board-rows{--frame:clamp(12px,1.35vw,25px);background:#123c3c url('/classic/art-stage/board/show/procedural/cabinet-center-repeat.webp') center/clamp(100px,17vw,270px) auto repeat;background-clip:padding-box;border:var(--frame) solid transparent;border-image:url('/classic/art-stage/board/show/procedural/cabinet-border-atlas.webp') 96 / var(--frame) round;border-radius:20px;box-shadow:none;padding:clamp(2px,.4vw,7px);}
+.broadcast.theme-blue.board-live-show .board-row{grid-template-columns:minmax(0,var(--board-grid-category,1.65fr)) repeat(var(--board-columns),minmax(0,1fr))}
+.broadcast.theme-blue.board-live-show .board-row> :is(h2,b,.board-cell){position:relative;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;min-width:0;padding:0;overflow:hidden;display:grid;place-items:center;}
+.broadcast.theme-blue.board-live-show .board-row> :is(h2,b,.board-cell)>.material-label{position:relative;z-index:1;display:block;max-width:100%;min-width:0;text-align:center;padding:0 6%;line-height:1;overflow-wrap:normal;}
+.broadcast.theme-blue.board-live-show .board-row:not(.board-head)>h2{padding:0;text-align:left;justify-items:stretch}
+.broadcast.theme-blue.board-live-show .board-row:not(.board-head)>h2>.material-label{padding:0 max(14px,10%) 0 max(18px,12%);text-align:left;overflow-wrap:anywhere;line-height:1.04;font-size:clamp(.65rem,1.5vw,1.75rem)}
+.broadcast.theme-blue.board-live-show .board-head>h2{color:#133537;text-align:center}
+.broadcast.theme-blue.board-live-show .board-head>b{color:#16373a;text-shadow:none}
+.broadcast.theme-blue.board-live-show .board-row>.board-cell>.material-label{white-space:nowrap;}
+.broadcast.theme-blue.board-live-show .board-row .board-cell[data-selected=true]>.board-material{--material-left:url('/classic/art-stage/board/show/procedural/price-selected-left.webp');--material-repeat:url('/classic/art-stage/board/show/procedural/price-selected-repeat.webp');--material-right:url('/classic/art-stage/board/show/procedural/price-selected-right.webp')}
+.board-live-show .board-answer-paper{--paper-edge:clamp(15px,2.4vw,42px);background:#efd9a5 url('/classic/art-stage/board/show/procedural/paper-center-repeat.webp') center/clamp(150px,18vw,290px) auto repeat!important;background-clip:padding-box!important;border:var(--paper-edge) solid transparent!important;border-image:url('/classic/art-stage/board/show/procedural/paper-border-atlas.webp') 128 / var(--paper-edge) round!important;padding:clamp(6px,1vw,18px) clamp(12px,2vw,34px)!important;}
+.board-intro-controls{padding-bottom:clamp(12px,1.7vh,20px);}
+.board-intro-controls .board-hud-wide>.board-material{position:absolute!important;inset:0;width:100%;height:100%;}
+.board-intro-controls .board-hud-wide>.hud-label{position:absolute;top:40%;left:0;right:0;transform:translateY(-50%);z-index:2;}
+.board-hud-button:active .board-material.hud-normal:has(+.hud-pressed){opacity:0}
+.board-hud-button .board-material.hud-pressed{opacity:0}.board-hud-button:active .board-material.hud-pressed{opacity:1}
+.board-stand-art{width:min(100%,190px);height:var(--stand-h);container-type:size;display:block;overflow:visible}
+.board-stand-art>.board-material{inset:0 0 20.39%;height:79.61%;width:100%;}
+.stand-foot{position:absolute;left:50%;top:77.02%;width:calc(100cqh * 322 / 309);height:calc(100cqh * 71 / 309);transform:translateX(-50%);background:var(--foot) center/contain no-repeat;}
+.material-score-stand{--foot:url('/classic/art-stage/board/show/procedural/score-stand-foot.webp')}.material-score-stand-active{--foot:url('/classic/art-stage/board/show/procedural/score-stand-active-foot.webp')}
+.broadcast.theme-blue.board-live-show .board-score-rail .score-card{grid-template-rows:auto calc(var(--stand-h)*.40) calc(var(--stand-h)*.26) calc(var(--stand-h)*.34);}
+.broadcast.theme-blue.board-live-show .board-score-rail .score-card>strong{font-size:clamp(.88rem,1.8vw,1.9rem);line-height:1;}
+.board-live-show .auction-perspective{position:fixed;inset:0;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;z-index:1;}
+.auction-status-v2{top:40.8%;display:grid;grid-template-columns:max-content auto;justify-content:start;align-items:center;gap:3px 12px;}
+.auction-status-v2>p{grid-column:1/-1}.auction-status-v2>small{grid-row:2;grid-column:1}.auction-status-v2>.board-clock{grid-row:2;grid-column:2;}
+.auction-envelope-array[data-procedural=true]{position:absolute;inset:0;display:block;}
+.auction-envelope-array[data-procedural=true]>.auction-envelope{position:absolute;left:var(--envelope-x);top:var(--envelope-y);width:var(--envelope-w);height:auto;display:grid;gap:2px;}
+.auction-envelope-array[data-procedural=true]>.auction-envelope>.auction-envelope-paper{width:100%!important;height:auto;aspect-ratio:640/390;}
+.auction-envelope-array[data-procedural=true]>.auction-envelope>small{position:relative;width:100%;text-align:center;max-width:100%;font-size:clamp(.63rem,1vw,1.1rem);}
+@media(max-height:700px){
+ .broadcast.theme-blue.board-live-show .board-show-grid .board-rows{--frame:12px;padding:2px;}
+ .broadcast.theme-blue.board-live-show .board-row:not(.board-head)>h2>.material-label{font-size:clamp(.62rem,1.48vw,1rem);padding-inline:13%;}
+ .broadcast.theme-blue.board-live-show .board-score-rail:is(.n-6,.n-7,.n-8,.n-9,.n-10){grid-template-columns:repeat(5,minmax(0,1fr));width:94%;gap:15px 8px;padding-top:14px;}
+ .broadcast.theme-blue.board-live-show .board-score-rail:is(.n-6,.n-7,.n-8,.n-9,.n-10) .score-card{--stand-h:39px;min-height:0;}
+ .broadcast.theme-blue.board-live-show .board-score-rail:is(.n-6,.n-7,.n-8,.n-9,.n-10) .coin-rim{width:35px;}
+ .broadcast.theme-blue.board-live-show .board-score-rail .score-card>strong{font-size:.77rem;}
+ .auction-status-v2{gap:2px 6px;top:40.6%;}
+ .auction-envelope-array[data-procedural=true]>.auction-envelope>small{font-size:.62rem;}
+}
+/* The auction has its own full-frame 16:9 camera; HUD is over the scene,
+   not a parent padding or a second clipped rectangle. */
+.broadcast.theme-blue.board-live-show:is(.board-phase-bid,.board-phase-auction-resolve){padding:0!important;grid-template-rows:minmax(0,1fr)!important;gap:0;}
+.board-live-show:is(.board-phase-bid,.board-phase-auction-resolve)>.board-show-header{position:absolute;top:clamp(7px,2vh,28px);left:clamp(14px,3vw,72px);right:clamp(14px,3vw,72px);z-index:7;}
+.broadcast.theme-blue.board-live-show:is(.board-phase-bid,.board-phase-auction-resolve) .stage-layout{grid-row:1;width:100%;height:100%;}
+.board-live-show .auction-perspective{position:absolute;inset:0;width:100%!important;height:100%!important;}
+
+.board-show-progress,.board-category-cut>strong{position:relative;isolation:isolate;background:none!important;}
+.board-show-progress>.material-label,.board-category-cut>strong>.material-label{position:relative;z-index:1;}
+.board-category-cut>strong>.material-label{font:inherit;color:inherit;}
+
+/* Density is derived from the runtime bank (six category rows need a
+   smaller vertical cell, otherwise legacy minimum heights overlap). */
+.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row>.board-cell{min-height:clamp(30px,7.6vh,82px);}
+.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row:not(.board-head)>h2>.material-label{line-height:1.2;font-size:clamp(.65rem,1.35vw,1.6rem);}
+@media(max-height:700px){.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row>.board-cell{min-height:30px;}.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row:not(.board-head)>h2>.material-label{font-size:clamp(.58rem,1.3vw,.9rem);line-height:1.2;}}
+.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row:not(.board-head)>h2>.material-label{padding-block:3px 6px;line-height:1.15;}
+@media(max-height:700px){.broadcast.theme-blue.board-live-show .board-rows[data-row-count="6"] .board-row:not(.board-head)>h2>.material-label{padding-block:1px 3px;}}
