@@ -414,3 +414,91 @@ body.bn-fest .bn-burst::before { background: var(--gold); }
 .bn-final-side .bn-vote { margin-top: auto; text-align: left; }
 .bn-final-side .bn-vote + .bn-final-btns { margin-top: 14px; }
 .bn-lobby-btns .party-next { align-self: center; }
+
+/* RuBox editorial pass — preserve the upstream newspaper layout and game states.
+   Flat print colors, one visible focus ring, restrained details; no new assets. */
+:root {
+  --bg: #171512;
+  --surface: #211e1a;
+  --surface-2: #2b2721;
+  --line: #5a5144;
+  --text-dim: #c1b6a4;
+  --accent: #e5bf70;
+  --accent-ink: #1b150e;
+  --red: #b83b32;
+  --red-ink: #fff7e8;
+  --paper: #f0e7d0;
+  --paper-2: #e7dcc1;
+  --paper-ink: #17130e;
+  --paper-dim: #675a48;
+  --truth: #236a43;
+  --gold: #d3ac62;
+  --r-s: 4px;
+  --r-m: 5px;
+  --r-l: 8px;
+  --r-pill: 4px;
+  --focus-ring: 4px;
+  --focus-gap: 3px;
+}
+.tv-stage {
+  background: var(--bg);
+}
+.bn-paper {
+  border-radius: 2px;
+  box-shadow: 0 5px 0 rgba(0,0,0,.32);
+}
+.bn-mast-wrap {
+  transform: rotate(-.8deg);
+}
+.bn-mast-strip {
+  border-radius: 2px 2px 0 0;
+  background: var(--red);
+}
+.bn-mast-rule {
+  border-top-width: 5px;
+  border-bottom-width: 1px;
+}
+.bn-burst {
+  right: -24px;
+  bottom: -34px;
+  width: 184px;
+  height: 118px;
+  transform: rotate(7deg);
+}
+.bn-burst::before {
+  clip-path: none;
+  background: var(--paper);
+  border: 4px solid var(--red);
+}
+.bn-burst-text {
+  color: var(--red);
+}
+.bn-burst-text b { font-size: 47px; }
+.bn-burst-text span { font-size: 23px; }
+.bn-tile--main { --focus-scale: 1.012; }
+.bn-tile--main .tv-tile-title { letter-spacing: -.025em; }
+.bn-tile .tv-tile-mark { box-shadow: none; }
+.bn-tile--main .tv-tile-mark, .bn-tile.is-focus .tv-tile-mark {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.bn-festcard {
+  background: var(--surface);
+  border-width: 2px;
+  border-color: var(--gold);
+}
+.bn-blank, .bn-blank.is-filled { border-radius: 1px; }
+.bn-stamp {
+  border-width: 5px;
+  border-radius: 1px;
+}
+.bn-letter {
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: 0 1px 2px #282018;
+}
+.bn-clip {
+  border-radius: 2px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.25);
+}
+.bn-howto-n { border-radius: 4px; }
