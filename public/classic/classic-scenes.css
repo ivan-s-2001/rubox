@@ -232,3 +232,40 @@
 @keyframes rb-player-neutral{0%,12%{opacity:1}13%,79%{opacity:0}80%,100%{opacity:1}}
 @keyframes rb-ready-pulse{0%,100%{filter:none}50%{filter:brightness(1.45)}}
 .player-avatar[hidden],.player-avatar-reaction[hidden]{display:none!important}
+/* LAN lobby: keep all ten individual players and the start action visible. */
+.phone-join.no-lan{grid-template-columns:1fr}
+.phone-join .subtle{justify-self:start;min-height:28px;padding:4px 9px;font-size:.75rem}
+.phone-roster>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.phone-roster>div>span{min-width:0;gap:6px;overflow:hidden}
+.phone-roster .roster-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.phone-roster>div>span>small{font-size:.55rem;color:var(--accent);flex:none}
+.phone-room-form .phone-error:empty{display:none}
+.qr-unavailable{font-size:.8rem;color:var(--muted)}
+@media(max-height:760px),(max-width:1000px){
+.phone-room-shell{padding:14px;gap:10px}
+.phone-room-shell .setup-layout{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:14px}
+.phone-room-shell .setup-show{padding:15px;gap:8px;justify-content:center;overflow:hidden}
+.phone-room-shell .setup-art{height:clamp(72px,19vh,145px);overflow:hidden;margin:0}
+.phone-room-shell .setup-portrait{height:100%;width:100%;max-width:145px}
+.phone-room-shell .setup-show h1{font-size:clamp(1.7rem,3.8vw,3rem)}
+.phone-room-shell .setup-show>p:last-child{font-size:.85rem}
+.phone-room-form{gap:7px;align-content:center;padding:0}
+.phone-room-form h2{font-size:clamp(1.15rem,2.4vw,2rem);margin:2px 0}
+.phone-room-form .muted{font-size:.72rem}
+.phone-room-form .kicker{font-size:.66rem}
+.phone-join{grid-template-columns:90px minmax(0,1fr);padding:0;gap:10px}
+.phone-join strong{font-size:2rem}
+.phone-join .subtle{padding:3px 7px;min-height:22px}
+.phone-roster>div{gap:4px;min-height:0}
+.phone-roster>div>span{padding:2px 4px;min-height:25px;font-size:.72rem}
+.phone-roster .player-avatar-wrap{width:24px;height:24px;padding:0;flex:0 0 24px;border:0}
+.phone-roster .player-avatar{width:24px;height:24px}
+.phone-room-form .pack-line{padding-top:5px}
+.phone-room-form .pack-line>div{gap:3px}
+.phone-room-form .pack-line button,.phone-room-form .setup-actions button{min-height:34px;padding:6px 12px}
+}
+@media(max-width:650px){.phone-room-shell .setup-layout{grid-template-columns:1fr}.phone-room-shell .setup-show{display:none}}
+/* Keep the analog instrument visible beside the submission readout. */
+.broadcast.theme-gold .estimate-prompt{background-position:left center;background-size:auto 100%;justify-content:flex-end;padding-left:min(32%,240px)}
+.broadcast.theme-gold .estimate-prompt p{max-width:65%;margin:auto 0 auto auto}
+@media(max-width:850px){.broadcast.theme-gold .estimate-prompt{padding-left:0;background-image:none}.broadcast.theme-gold .estimate-prompt p{max-width:100%;margin:auto}}

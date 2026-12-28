@@ -6,7 +6,7 @@ OUT=pathlib.Path("test-artifacts/classic-phone");OUT.mkdir(parents=True,exist_ok
 tmp=tempfile.TemporaryDirectory();atexit.register(tmp.cleanup)
 sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1];sock.close()
 URL=f"http://127.0.0.1:{port}"
-proc=subprocess.Popen(["node","-e","require('./src/server.cjs').createServer({file:process.argv[1],port:Number(process.argv[2])}).start()",str(pathlib.Path(tmp.name)/"session.json"),str(port)],cwd=ROOT);atexit.register(proc.terminate)
+proc=subprocess.Popen(["node","-e","require('./src/server.cjs').createServer({file:process.argv[1],port:Number(process.argv[2]),networkAddresses:()=>['192.168.1.40']}).start()",str(pathlib.Path(tmp.name)/"session.json"),str(port)],cwd=ROOT);atexit.register(proc.terminate)
 for _ in range(50):
     try:urllib.request.urlopen(URL+"/classic.html",timeout=1).close();break
     except OSError:time.sleep(.1)
