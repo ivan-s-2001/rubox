@@ -476,3 +476,5 @@ html,body,.tv-stage{overflow:clip}
 .pt-reveal-scene .pt-card-text{font-size:32px}.pt-reveal-scene .pt-card-text.is-long{font-size:28px}
 
 .pt-timer .tv-num,.pt-line-score{font-family:Golos,Arial,sans-serif;font-variant-numeric:tabular-nums}
+
+.home-menu .tv-grid{grid-template-columns:1fr}.home-menu .tv-tile{min-height:290px}.home-menu .tv-tile-title{font-size:58px}.home-menu .tv-tile-sub{font-size:30px}

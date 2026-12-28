@@ -439,17 +439,17 @@
 
       var menu = TV.el('div', 'home-menu', null, home);
       var grid = TV.el('div', 'tv-grid tv-stagger', null, menu);
-      grid.appendChild(tile('I', L('Играть', 'Play'), L('Три жизни. Сколько карт поставишь?', 'Three lives. How many cards can you place?'), 'play', true));
+      // RuBox is party-only; native solo engine retained but not visible.
       this.dailyTile = tile(L('№', '#'), L('Игра дня', 'Daily game'), '', 'daily');
-      grid.appendChild(this.dailyTile);
+      // Daily mode remains outside the party collection UI.
       var pt = tile('QR', L('С телефонами', 'With phones'), partySub(), 'party');
       this.partyTile = pt;
       if (HUB.ok === false) { pt.classList.add('is-off'); }
       grid.appendChild(pt);
-      grid.appendChild(tile('?', L('Как играть', 'How to play'), L('Правила за полминуты', 'The rules in half a minute'), 'how'));
+      // Party-specific rules are displayed in the joining scene.
       var more = TV.el('div', 'home-more', null, menu);
-      var sb = TV.button(L('Настройки', 'Settings'), null, '', { id: 'settings' });
-      sb.setAttribute('data-action', 'settings');
+      var sb = TV.button('Правила', function(){TV.dialog({title:'Как играть',text:'Телефоны подключаются к общей комнате. Все расставляют одни и те же события от раннего к позднему. За каждое точное место — очко, за безупречный порядок — ещё два.',buttons:[{label:'Понятно',primary:true}]})}, '', { id: 'party-rules' });
+      
       more.appendChild(sb);
       more.appendChild(TV.button('Сборник', function(){ TV.exit(); }, '', {id:'collection'}));
       this.paintDyn();
@@ -469,7 +469,7 @@
       this.eyebrow.textContent = on ? L('Новогодний зал открыт · ', 'The festive hall is open · ') + nEvents(NY.length) : L('Музей одной ленты · ', 'A museum on one timeline · ') + nEvents(POOL.length);
       this.lead.textContent = on ? L('Что было раньше — «Карнавальная ночь» или «Один дома»? Кино, песни, сказки и зимние рекорды — на одной ленте.', 'Films, songs, stories and winter records — the festive hall puts them all on one timeline.')
         : L('Что было раньше — полёт Гагарина или первый «Оскар»? Ставь события на ленту времени в правильном порядке.', 'What came first — Gagarin’s flight or the first Oscars? Put events on the timeline in the right order.');
-      if (on) { this.nyBox.removeAttribute('hidden'); this.rail.setAttribute('hidden', ''); } else { this.nyBox.setAttribute('hidden', ''); this.rail.removeAttribute('hidden'); }
+      this.nyBox.setAttribute('hidden','');this.rail.removeAttribute('hidden');
       var nr = recs()[NY_ID];
       this.nyPlaySub.textContent = nr ? L('Рекорд: ', 'Record: ') + nCards(nr) : L('Классика · три жизни', 'Classic · three lives');
       var done = nyDone();
@@ -479,9 +479,9 @@
     onShow: function () {
       var self = this;
       self.paintDyn();
-      look(festive() ? 'season' : null);
+      look(null);
       var f = TV.focused();
-      if (!f || !f.getClientRects().length) { TV.focus('[data-id="' + (festive() ? 'nyplay' : 'play') + '"]', true); }
+      if (!f || !f.getClientRects().length) { TV.focus('[data-id="' + 'party' + '"]', true); }
       self.paintParty();
       checkHub(function () { self.paintParty(); });
     },
@@ -599,7 +599,7 @@
       this.grid = grid;
     },
     onShow: function () {
-      look(festive() ? 'season' : null);
+      look(null);
       var r = recs(), tiles = this.grid.children, i, id;
       for (i = 0; i < tiles.length; i++) {
         id = tiles[i].getAttribute('data-value');
@@ -692,7 +692,7 @@
       TV.el('div', 'set-note', L('Адрес хаба: ', 'Hub address: ') + Party.url().replace(/^https?:\/\//, '') + L('. Хаб раздаёт телефонам страницу пульта и подгружает свежие события из Викиданных. Без него игра работает на встроенном наборе.', '. The hub serves the controller page to phones and loads fresh events from Wikidata. Without it the game uses its built-in set.'), box);
     },
     onShow: function () {
-      look(festive() ? 'season' : null);
+      look(null);
       if (HUB.ok === null && !HUB.checking) { checkHub(function () { repaintIf('settings'); }); }
     },
     actions: {
@@ -701,12 +701,12 @@
         var m = nyMode();
         TV.store.set('festive', m === 'auto' ? 'on' : m === 'on' ? 'off' : 'auto');
         TV.refresh();
-        look(festive() ? 'season' : null);
+        look(null);
       },
       snow: function () {
         TV.store.set('snow', !snowOn());
         TV.refresh();
-        look(festive() ? 'season' : null);
+        look(null);
       },
       hub: function () {
         HUB.ok = null;

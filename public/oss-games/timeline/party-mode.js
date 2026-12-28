@@ -403,7 +403,7 @@
       var main = TV.el('div', 'pt-main', null, lob);
       TV.el('div', 'tv-eyebrow', L('Игра с телефонами', 'Playing with phones'), main);
       TV.el('h1', 'pt-h1', P.round ? L('Продолжим?', 'Shall we carry on?') : L('Собираем компанию', 'Gathering the players'), main);
-      TV.el('p', 'pt-lead', L('Каждый раунд все получают одни и те же события и расставляют их по порядку на своём телефоне. Очко за каждое событие на своём месте и ещё два — за безупречный порядок.', 'Each round everyone gets the same events and puts them in order on their phone. A point for every event in its place and two more for a perfect order.'), main);
+      TV.el('p', 'pt-lead', L('Каждый раунд все получают одни и те же события и расставляют их по порядку на своём телефоне. Очко за каждое событие на своём месте и ещё два — за безупречный порядок. При равном счёте решает скорость.', 'Each round everyone gets the same events and puts them in order on their phone. A point for every event in its place and two more for a perfect order.'), main);
       self.playersCap = TV.el('div', 'pt-players-cap', L('Игроки', 'Players'), main);
       self.playersBox = TV.el('div', 'pt-players', null, main);
       var act = TV.el('div', 'pt-actions', null, main);
@@ -516,6 +516,7 @@
       if (quiet) { return; }
       var correct = P.cur.correct, w = self.cardW, els = self.cardEls;
       TV.after(700, function () {
+        var screen=box.closest('.tl-3d-active');if(screen)screen.dataset.timelineReorder='moving';
         for (var i = 0; i < correct.length; i++) { if (els[correct[i]]) { els[correct[i]].style.transform = 'translateX(' + i * (w + ROW_GAP) + 'px)'; } }
         var rail=box.querySelector('.pt-row');if(rail){rail.setAttribute('data-timeline-state','ordered');rail.querySelector('.pt-track-start').textContent='Раньше';rail.querySelector('.pt-track-end').textContent='Позже →';}
         TV.sfx('move');
@@ -568,7 +569,7 @@
         TV.el('div', 'pt-pod-block', num[i], col);
       }
       var side = TV.el('div', 'pt-final-side', null, fin);
-      TV.el('div', 'tv-eyebrow', L('Итоги · ', 'Results · ') + P.rounds + ' ' + T.plural(P.rounds, 'раунд', 'раунда', 'раундов', 'round', 'rounds'), side);
+      TV.el('div', 'tv-eyebrow', L('Итоги · ', 'Results · ') + P.rounds + ' ' + T.plural(P.rounds, 'раунд', 'раунда', 'раундов', 'round', 'rounds') + ' · при равенстве — скорость', side);
       TV.el('h1', 'pt-h1', rank.length ? (rank.length > 1 && rank[1].place === 1 ? L('Ничья наверху!', 'A tie at the top!') : L('Победа: ', 'Winner: ') + rank[0].name) : L('Игра окончена', 'Game over'), side);
       var rest = TV.el('div', 'pt-rest', null, side);
       for (i = 3; i < rank.length && i < 10; i++) {

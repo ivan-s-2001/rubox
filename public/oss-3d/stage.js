@@ -27,8 +27,9 @@ export function createStage({mount,camera:spec=DEFAULT_CAMERA,background=null,qu
  scene.background=background==null?null:new THREE.Color(background);
  const ambient=new THREE.HemisphereLight(0xfff0da,0x29354a,2.0),key=new THREE.DirectionalLight(0xffedda,3.0),fill=new THREE.DirectionalLight(0xc8e1ff,1.3),rim=new THREE.DirectionalLight(0xffc478,.8);
  key.position.set(-5,9,8);fill.position.set(6,4,-3);rim.position.set(1,8,-9);scene.add(ambient,key,fill,rim);
- const lights={ambient,key,fill,rim};let renderer=null,available=false,disposed=false,raf=0,observer=null,animation=null,current=cameraSpec(spec),last=0,elapsed=0,aspect=16/9,dirty=true;
- const callbacks=new Set(),low=quality==='low'||quality?.low===true,high=quality==='high'||quality?.high===true,
+ const lights={ambient,key,fill,rim};let renderer=null,available=false,disposed=false,raf=0,observer=null,animation=null,current=cameraSpec(spec),last=0,elapsed=0,aspect=16/9,dirty=true,frames=0,slowStreak=0;
+ let selected='auto';try{selected=new URLSearchParams(location.search).get('render')||localStorage.getItem('rubox.oss.render')||'auto'}catch{}
+ const callbacks=new Set();let low=selected==='low'||quality==='low'||quality?.low===true,high=selected==='high'||quality==='high'||quality?.high===true,
  maxDpr=Math.max(1,Math.min(2,Number(quality?.pixelRatio)|| (low?1:high?1.5:1.25))),
  maxPixels=low?1280*720:high?2560*1440:1920*1080;
  function applyCamera(){
@@ -54,27 +55,33 @@ export function createStage({mount,camera:spec=DEFAULT_CAMERA,background=null,qu
  function frame(ts){
   raf=0;if(!available||disposed||document.hidden)return;
   if(low&&last&&ts-last<31){schedule();return}
-  let dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;elapsed+=dt;
+  const raw=last?Math.max(0,(ts-last)/1000):0,dt=Math.min(.25,raw);last=ts;elapsed+=raw;
+  if(frames>=3&&raw>.18)slowStreak++;else if(raw>0)slowStreak=Math.max(0,slowStreak-1);
+  if(slowStreak>=3&&!low){low=true;maxDpr=1;maxPixels=1280*720;renderer.shadowMap.enabled=false;slowStreak=0;fit()}
+  if(slowStreak>=6&&low){fallback('performance');return}
+  const snap=slowStreak>=2&&raw>.18;
+  if(snap&&animation){current=animation.to;animation=null;applyCamera();dirty=true}
   if(animation){
    const f=Math.min(1,(ts-animation.start)/animation.ms),u=f*f*(3-2*f),from=animation.from,to=animation.to;
    const mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*u);
    current={position:mix(from.position,to.position),target:mix(from.target,to.target),up:mix(from.up,to.up),orthoHeight:from.orthoHeight+(to.orthoHeight-from.orthoHeight)*u};
    applyCamera();dirty=true;if(f>=1){current=to;applyCamera();animation=null}
   }
-  for(const fn of callbacks){try{if(fn(dt,elapsed)!==false)dirty=true}catch(error){console.warn('Ошибка кадра 3D',error);callbacks.delete(fn)}}
-  if(dirty){try{renderer.render(scene,camera);dirty=false}catch(error){console.warn('Ошибка рендера 3D',error);fallback('render-error');return}}
+  for(const fn of callbacks){try{if(fn(dt,elapsed,{wallDt:raw,snap,low,reduced:mq()})!==false)dirty=true}catch(error){console.warn('Ошибка кадра 3D',error);callbacks.delete(fn)}}
+  if(dirty){try{renderer.render(scene,camera);dirty=false;frames++}catch(error){console.warn('Ошибка рендера 3D',error);fallback('render-error');return}}
   if(animation||callbacks.size)schedule();else last=0;
  }
  function setCamera(target,seconds=.6){
   const to=cameraSpec(target,current);if(!available||disposed)return;
-  if(mq()||seconds<=0){animation=null;current=to;applyCamera();invalidate();return}
+  if(mq()||seconds<=0||slowStreak>=2){animation=null;current=to;applyCamera();invalidate();return}
   animation={from:cameraSpec(current),to,start:performance.now(),ms:Math.min(4000,Math.max(1,seconds*1000))};schedule();
  }
  function onFrame(fn){if(typeof fn!=='function')throw new TypeError('Нужна функция кадра');if(!available||disposed)return ()=>{};callbacks.add(fn);schedule();return ()=>callbacks.delete(fn)}
  function fallback(reason){
   if(disposed)return;available=false;mount.dataset.rubox3d='fallback';canvas.hidden=true;canvas.style.display='none';
   if(raf)cancelAnimationFrame(raf);raf=0;animation=null;callbacks.clear();
-  mount.dispatchEvent(new CustomEvent('rubox3dfallback',{detail:{reason}}));
+  mount.dispatchEvent(new CustomEvent('rubox3dfallback',{detail:{reason},bubbles:true}));
+  if(reason==='performance'||reason==='context-lost')try{window.TV?.toast?.('3D недоступно · обычная сцена',2500)}catch{}
  }
  function visibility(){if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0}else fit()}
  function lost(e){e.preventDefault();fallback('context-lost')}
@@ -85,14 +92,17 @@ export function createStage({mount,camera:spec=DEFAULT_CAMERA,background=null,qu
   canvas.remove();delete mount.dataset.rubox3d;mount.style.position=priorPosition;
  }
  try{
+  if(selected==='2d'||selected==='off')throw new Error('Выбран обычный режим');
   const context=canvas.getContext('webgl2',{alpha:background==null,antialias:!low,depth:true,stencil:false,powerPreference:low?'low-power':'default'});
   if(!context)throw new Error('WebGL2 недоступен');
+  const debug=context.getExtension('WEBGL_debug_renderer_info');const info=debug?String(context.getParameter(debug.UNMASKED_RENDERER_WEBGL)):' ';
+  if(selected!=='high'&&!high&&/swiftshader|llvmpipe|software/i.test(info)){low=true;maxDpr=1;maxPixels=1280*720;}
   renderer=new THREE.WebGLRenderer({canvas,context,alpha:background==null,antialias:!low});
   renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
   if(quality?.shadows===true&&!low){renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;key.castShadow=true;key.shadow.mapSize.set(high?2048:1024,high?2048:1024);key.shadow.camera.left=-12;key.shadow.camera.right=12;key.shadow.camera.top=12;key.shadow.camera.bottom=-12}
   mount.prepend(canvas);canvas.addEventListener('webglcontextlost',lost);
   available=true;mount.dataset.rubox3d='active';observer=new ResizeObserver(fit);observer.observe(mount);window.addEventListener('resize',fit);document.addEventListener('visibilitychange',visibility);fit();
- }catch(error){console.warn('3D недоступно, используется обычная сцена',error);fallback('unsupported')}
+ }catch(error){console.warn('3D недоступно, используется обычная сцена',error);fallback(selected==='2d'||selected==='off'?'opt-out':'unsupported')}
  return {scene,camera,lights,canvas,get renderer(){return renderer},get available(){return available},setCamera,onFrame,invalidate,dispose};
 }

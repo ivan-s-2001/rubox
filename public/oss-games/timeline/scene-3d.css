@@ -1,0 +1,32 @@
+/* Full-screen WebGL world. Visible text and semantic native controls are separate. */
+.tl-3d-world{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.tv-stage.tl-3d-full::before{display:none}
+.tv-stage.tl-3d-full>.tv-screen{z-index:1}
+.tl-3d-active .pt-card{background:transparent!important;border-color:transparent!important;border-top-color:transparent!important;box-shadow:none}
+.tl-3d-active .pt-card::before,.tl-3d-active .pt-card::after{display:none}
+.tl-3d-active .pt-track{background:transparent!important}
+.tl-3d-active .pt-board .pt-line,.tl-3d-active .pt-rest .pt-line{background:transparent;box-shadow:none}
+.tl-3d-active .pt-pod-block{background:transparent;border-color:transparent}
+.tl-3d-active .pt-pod--1 .pt-pod-block{color:#fff2df}
+.tl-3d-active .pt-join{background:transparent;border-color:transparent}
+.tl-3d-active .home-rail::before{opacity:0}
+
+/* Physical shutter swap: DOM labels do not sweep over another participant's card. */
+.tl-3d-active .pt-reveal-scene .pt-card{transition:none!important}
+.tl-3d-active[data-timeline-reorder=moving] .pt-reveal-scene .pt-card>*{opacity:0!important;transition:none!important}
+.tl-3d-active .pt-reveal-scene .pt-card-text,.tl-3d-active .pt-reveal-scene .pt-card-head{transition:opacity .13s ease}
+.tv-screen .pt-final-side .tv-btn{height:64px;font-size:27px;padding:0 20px;--focus-scale:1;--focus-lift:0}
+.tv-screen:has(.pt-final) .tv-hints,.tv-screen:has(.pt-lobby) .tv-hints{display:none}
+
+/* World-integrated score, room and host plates. Text stays live and accessible. */
+.tl-3d-active .tv-header{height:42px;margin-bottom:16px}
+.tl-3d-active .tv-title{font-size:23px;letter-spacing:.08em}
+.tl-3d-active .tv-title::before{height:28px;width:7px;margin-right:10px}
+.tl-3d-active .tv-title-sub{display:none}
+.tl-3d-active[data-timeline-phase=ask] .tv-title,.tl-3d-active[data-timeline-phase=reveal] .tv-title,.tl-3d-active[data-timeline-phase=final] .tv-title{visibility:hidden}
+.tl-3d-active .tv-header-right .tv-chip{font-size:21px;height:42px;border-color:transparent;background:transparent}
+.tl-3d-active .pt-chip,.tl-3d-active .pt-chip.is-done{background:transparent;border-color:transparent;box-shadow:none}
+.tl-3d-active .pt-actions .tv-btn,.tl-3d-active .pt-final-side>.tv-btn{background:transparent!important;border-color:transparent!important;box-shadow:none;--focus-scale:1;--focus-lift:0}
+.tl-3d-active .pt-actions .tv-btn--primary,.tl-3d-active .pt-final-side>.tv-btn--primary{color:#24180f}
+.tl-3d-active .pt-actions .tv-btn:not(.tv-btn--primary),.tl-3d-active .pt-final-side>.tv-btn:not(.tv-btn--primary){color:#fff2df}
+.tl-3d-active .pt-actions .tv-btn.is-focus,.tl-3d-active .pt-final-side>.tv-btn.is-focus{outline:2px solid #fff2df;outline-offset:3px}
