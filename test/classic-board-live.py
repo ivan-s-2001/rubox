@@ -53,7 +53,11 @@ with sync_playwright() as pw:
             form(p,"board-bid",200) if i==3 else action(p,"board-bid",'[data-value="0"]')
         phase(phones[3],code,"answer");form(phones[3],"board-answer","Ставка");phase(phones[0],code,"result");score(phones[3],400);finish_round(phones[0],code)
         select(phones[3],code,"Тема Б",200);phase(phones[0],code,"buzz");action(phones[0],"board-buzz");phase(phones[0],code,"answer");form(phones[0],"board-answer","2");phase(phones[0],code,"result");score(phones[0],200);finish_round(phones[0],code)
-        s=phase(phones[0],code,"final-bid");assert s["snapshot"]["question"]=="" and s["snapshot"]["boardState"]["category"]=="Финал тайна";tv.screenshot(path=str(OUT/f"{count}-final-wager.png"))
+        s=phase(phones[0],code,"final-bid");assert s["snapshot"]["question"]=="" and s["snapshot"]["boardState"]["category"]=="Финал тайна";tv.locator('.final-wager-v2 .auction-canvas').wait_for();tv.wait_for_timeout(200)
+        assert tv.locator('.final-wager-v2 .auction-envelope').count()==count and tv.locator('.final-wager-v2 .envelope-seat').all_inner_texts()==[f"{i+1:02d}" for i in range(count)]
+        plane=tv.evaluate("""()=>{const p=document.querySelector('.final-wager-v2 .auction-canvas').getBoundingClientRect();return [...document.querySelectorAll('.final-wager-v2 .auction-envelope')].map(e=>{let b=e.getBoundingClientRect();return [(b.left-p.left)/p.width,(b.top-p.top)/p.height,(b.right-p.left)/p.width,(b.bottom-p.top)/p.height]})}""")
+        assert all(0<=a[0]<a[2]<=1.001 and .54<=a[1]<a[3]<=.985 for a in plane),plane
+        tv.screenshot(path=str(OUT/f"{count}-final-wager.png"))
         for i,p in enumerate(phones):
             form(p,"board-bid",100 if i<2 else 0)
         phase(phones[0],code,"final-answer");old=state(phones[1],code)["me"]["id"];phones[1].reload();phones[1].locator(".phone-head").wait_for();assert state(phones[1],code)["me"]["id"]==old

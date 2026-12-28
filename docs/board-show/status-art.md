@@ -1,0 +1,26 @@
+# Board — significant status as a physical object
+
+Board only. Current approved engraved green/brass/cream/coral art. Reuse 33 existing slices; there is no benefit in creating a sixth decorative frame: all necessary material already exists. This contract does not alter game state or core. Text is live DOM and never painted into individual texture files. The attached diagnostic composite was made from existing actual screenshots and existing procedural slices; it is not a new running game.
+
+## Hierarchy and positions (1920×1080 camera)
+| State | Primary visual | Secondary | No longer use |
+|---|---|---|---|
+| Selection | Cabinet + a single concise engraved turn strip above cabinet, center x960, y~105 | Existing red ХОД badge physically above active score medallion | Tiny "Участник 1 выбирает тему" separately repeated |
+| Question | Existing category plate for theme and amount above the question paper. Question is largest live text. | One active answer/turn physical plaque if the phase requires it. | Continuous tiny narration and duplicate role/prompt text |
+| Auction input | Large rendered АУКЦИОН title; one mounted brass primary stand left on tabletop (x100,y~415,w860,h~200). On stand: accepted count ("3 ИЗ 5") and minimum stake, if applicable. Dynamic sealed envelope marks carry readiness per player. | Small timer separate, never on rim. | Separate "ставка принята" lines on shared screen, any submitted bid amount before resolution. |
+| Auction closed / winner | Same stand switches to coral primary-active only after gavel impact; now player name largest on left, big wager right, label СТАВКА above. | Existing portrait medal may replace left label where enough width. Winner's seal or envelope focus; other seats remain visible. | "Участник 1 · 400 очков" as a single small running line. |
+| Final wager | Same original paper and tabletop. Single mounted tally with locked/eligible count. | Individual envelopes/seals. Never expose private wagers. | Per-player textual readiness messages and duplicate count. |
+| Final reveal | Existing cue-paper for answer, plus one focal player at a time (if actual reveal timeline supports it): portrait, name, answer, large signed delta. | Summary result tiles after reveals may use existing selected/ready plate slices; delta and sign readable independent of color. Score roster already present. | Plain tiny flat 5/10 cards under answer. |
+| Ranking | Winner portrait and prominent score; compact ranking readable at 800×600. | One or two columns of engraved rows, only one winner sash. | Five identical generic bordered cards for every event. |
+
+## Physical component contracts
+- Path prefix: `public/classic/art-stage/board/show/procedural/`.
+- **primary / primary-active** 3-slice x: 195px source caps, 284px height, uniform scale; render cap = h×195/284. Left/right full-height, center texture repeated at same scale, clipped to mid. No whole-image stretch. Stand has built-in pedestal; lower edge must be visibly grounded on tabletop. Preferred x100,y415,w860,h200 in 1920 camera, position title so the lower coral silhouette is above panel. On narrow screen fit available area, not crop.
+- Safe content x=12–88%, y=18–63% of full panel height. Keep text above plate rim/pedestal. Use layout `display:grid;grid-template-columns:minmax(0,1fr) max-content`, align items center. Text left max 62% (two lines if absolutely needed); value right no wrapping. Font Oswald bold for numerals and headline, Golos/PODKOVA for explanatory phrases. Primary dark ink #0b3436, cream #fbe9c7, red #983e2b. Main numeric 78–90 at 1080p only when single-line field and panel height permits; name 42–56, label 22–26. If 800×600, target number ≥26 CSS px, labels ≥12, name ≥18; use measured fit. No ellipsis that loses player identity. A seat number is a separate stable ID.
+- **category-plate** 3-slice x: cap 92 source / h216. Use only a single short role or theme strip (e.g. active role or theme + amount); safe text x=12–88%, y=25–70%; never use as a second decorative wall.
+- **price-selected / price-ready** same 92/216 cap. One signed delta/event summary per player, reuse as a physical reveal row where needed. Delta sign conveyed in characters, not hue alone; darker face with cream type vs cream face and dark type maintain contrast.
+- **turn.webp** existing authored red token. Anchor center above active medallion; no generic active ring, no duplicate permanent label.
+- Existing `auction-v2/seal-*.webp` per-player readiness. Once a bid is locked, stamp appears at physical envelope seal point; single 250–350ms motion. Lock of one player's bid can be reported privately on phone and need not produce text on TV.
+- Winner plate swap only once on authoritative resolved event; gavel impact comes before large reveal. Do not restart animation on polling. Public auction input must not expose submitted values. 
+- Keep compact 6×6 board and 10-person 800×600 safe geometry from existing production; additional elements may replace existing text rather than add extra height. 
+- Visual QA: 4/5/10 seats, 6×6, input / partial locks / final lock / winner reveal / final wager / final reveal / ranking, default and absurdly long names. Verify no generic duplicate lines, no ellipse ambiguity, no physical intersection, no missing fallback, no spoilers.

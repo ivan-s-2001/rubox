@@ -499,3 +499,19 @@
 .board-live-show .final-board-outcomes>.delta-plate>b{font-size:clamp(.7rem,1.05vw,1.2rem);line-height:1.1;}
 .board-live-show .final-board-outcomes>.delta-plate>strong{font:800 clamp(1.2rem,2.75vw,3rem)/1.08 Oswald,Golos,sans-serif;}
 @media(max-height:700px){.board-active-answer.status-register,.board-result-mark.status-register,.board-review-player.status-register{min-height:60px;padding:8px 7%;}.board-review-player .review-person>h2{font-size:1.03rem;}.board-review-player .review-person>p{font-size:.77rem;}.board-live-show .final-board-outcomes>.delta-plate{min-height:46px;padding:6px 10%;}.board-live-show .final-board-outcomes>.delta-plate>b{font-size:.63rem;}.board-live-show .final-board-outcomes>.delta-plate>strong{font-size:1.2rem;}}
+/* Legacy shared outcome rule is !important; make this board-specific value
+   the primary readable element on the mechanical final delta plate. */
+.board-live-show .final-board-outcomes>.delta-plate>strong{font-size:clamp(1.2rem,2.4vw,2.7rem)!important;}
+@media(max-height:700px){.board-live-show .final-board-outcomes>.delta-plate>strong{font-size:1.15rem!important;}}
+/* The finale shares the table's actual overhead perspective, not the old
+   fluted desk facade. The same count-derived envelope anchors stay on top. */
+.broadcast.theme-blue.board-live-show.board-phase-final-bid{padding:0!important;grid-template-rows:minmax(0,1fr)!important;gap:0;}
+.board-live-show.board-phase-final-bid>.board-show-header{position:absolute;top:clamp(7px,2vh,28px);left:clamp(14px,3vw,72px);right:clamp(14px,3vw,72px);z-index:7;}
+.broadcast.theme-blue.board-live-show.board-phase-final-bid .stage-layout{grid-row:1;width:100%;height:100%;}
+.final-wager-v2 .board-title-art{left:5.2%;top:5.4%;width:48%;height:40%;}
+.final-wager-v2 .final-category-register{position:absolute;left:54%;top:12%;width:40%;height:19%;isolation:isolate;display:grid;align-content:center;justify-items:center;gap:1cqh;padding:2.4cqh 4.5cqw;color:#14373c;text-align:center;z-index:3;}
+.final-wager-v2 .final-category-register>:not(.board-material){position:relative;z-index:1;}
+.final-wager-v2 .final-category-register>small{font:800 clamp(.7rem,1.35cqw,1.6rem)/1 Oswald,Golos,sans-serif;letter-spacing:.08em;color:#8b542f;}
+.final-wager-v2 .final-category-register>h2{position:relative;top:auto;width:100%;color:#14373c;font:800 clamp(.9rem,2.4cqw,3rem)/1.08 Oswald,Golos,sans-serif;overflow-wrap:anywhere;}
+.final-wager-v2 .auction-register.final-wager-register{left:55%;top:38.2%;width:39%;grid-template-columns:1fr;text-align:center;justify-items:center;}
+.final-wager-v2 .final-wager-register .register-count{justify-items:center;}
