@@ -65,3 +65,4 @@ export function mountBunkerTV(container:HTMLElement,actions:BunkerTVActions={}){
  }
  return{render,dispose(){disposed=true;window.clearInterval(timer);abilityTV.dispose();root.remove()}};
 }
+

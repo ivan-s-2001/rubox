@@ -23,3 +23,8 @@
 .bkr-ability-dialog .bkr-modal-title{font:700 clamp(20px,2.4vw,36px)/1.08 'Plex Display',sans-serif;color:#f5e3b9;margin:0}
 .bkr-ability-selected .bkr-ability-card{grid-template-rows:auto minmax(70px,1fr) auto auto auto;max-height:70dvh}
 @media(max-width:1000px){.bunker-tv .bkr-fact-modal.bkr-ability-dialog{width:min(700px,91vw);padding:11px}.bkr-ability-history-body{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:8px}.bkr-ability-selected .bkr-ability-card{width:min(100%,290px);max-height:71dvh;gap:4px;padding:10px;grid-template-rows:auto minmax(50px,1fr) auto auto auto}.bkr-ability-selected .bkr-ability-art{max-height:83px;min-height:45px}.bkr-ability-selected .bkr-ability-title{font-size:20px}.bkr-ability-selected .bkr-ability-effect{font-size:15px}.bkr-ability-selected .bkr-ability-meta{font-size:11px}}
+
+/* Enlarge the real illustration instead of leaving an empty portrait card field. */
+.bkr-ability-art{max-height:210px}
+@media(max-width:1000px){.bkr-ability-art{max-height:184px}.bkr-ability-selected .bkr-ability-art{max-height:156px}}
+
