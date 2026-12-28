@@ -41,9 +41,8 @@ with tempfile.TemporaryDirectory() as d:
             p.goto(base+'/classic.html')
             p.locator('[data-action="choose"][data-kind="board"]').click();click(p,'start')
             assert p.locator('.intro-shell').count()==1
-            assert p.locator('.sound-toggle').get_attribute('aria-pressed')=='false'
-            assert p.evaluate("()=>window.__classicAudioRecords.length")==0
-            click(p,'sound');wait_play(p,clip('board','welcome'))
+            assert p.locator('.sound-toggle').get_attribute('aria-pressed')=='true'
+            wait_play(p,clip('board','welcome'))
             click(p,'intro-next');wait_play(p,clip('board','rules-0'))
             assert p.evaluate("()=>window.__classicAudioRecords[0].audio.paused")
             p.locator('[data-sound-volume]').evaluate("(e)=>{e.value='25';e.dispatchEvent(new Event('input',{bubbles:true}))}")

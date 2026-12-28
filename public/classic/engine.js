@@ -76,14 +76,20 @@ export function ranking(s){return [...s.players].sort((a,b)=>b.score-a.score||a.
 export function numericAxis(s){
  const answer=current(s).answer,marks=s.players.flatMap((p,i)=>Object.hasOwn(s.guesses,p.id)?[{id:p.id,index:i+1,value:s.guesses[p.id],winner:s.awarded.includes(p.id)}]:[]);
  const values=[answer,...marks.map(m=>m.value)],low=Math.min(...values),high=Math.max(...values);
- const span=high-low,ratio=v=>span===0?.5:(v-low)/span,lanes=[];
+ const span=high-low,ratio=v=>span===0?.5:(v-low)/span,groups=[];
  for(const m of [...marks].sort((a,b)=>a.value-b.value||a.index-b.index)){
    m.ratio=ratio(m.value);
-   let lane=lanes.findIndex(x=>m.ratio-x>=.052);
-   if(lane===-1)lane=lanes.length;
-   lanes[lane]=m.ratio;m.lane=lane;
+   let g=groups.at(-1);
+   // One readable label for points that cannot be separated visually. Actual
+   // individual marker ticks remain at the true x, not the cluster midpoint.
+   if(!g||m.ratio-g.first>=.055){g={first:m.ratio,marks:[]};groups.push(g)}
+   m.lane=g.marks.length;
+   g.marks.push(m);
+   g.ratio=g.marks.reduce((sum,p)=>sum+p.ratio,0)/g.marks.length;
+   g.winner=g.marks.some(p=>p.winner);
  }
- return {low,high,answer,answerRatio:ratio(answer),marks,lanes:Math.max(1,lanes.length)};
+ return {low,high,answer,answerRatio:ratio(answer),marks,groups,lanes:Math.max(1,...groups.map(g=>g.marks.length))};
+
 }
 
 function decimalInteger(n){
@@ -101,3 +107,5 @@ export function displayDistance(a,b){
  if(whole==="0"&&fraction.length>18){const at=fraction.search(/[1-9]/),significant=fraction.slice(at);return significant[0]+(significant.length>1?","+significant.slice(1):"")+"e-"+(at+1)}
  return grouped+","+fraction;
 }
+
+export function compactDistance(a,b){const exact=displayDistance(a,b);if(exact.length<=24)return {text:exact,exact};const approximate=Number(exact.replace(/\s/g,"").replace(",","."));const compact=approximate.toLocaleString("ru-RU",{maximumSignificantDigits:9});return {text:"≈ "+(compact.length>21||approximate<1e-6?approximate.toExponential(6).replace(".",","):compact),exact}}

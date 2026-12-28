@@ -692,3 +692,11 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
 @keyframes nearest-pip{from{fill:#c5e0dc;stroke:#172d32}to{fill:#ffce6c;stroke:#ffedab}}
 @keyframes nearest-card{from{background:#244751;color:var(--ink)}to{background:#ffce6c;color:var(--dark)}}
 @media(prefers-reduced-motion:reduce){.broadcast.theme-gold.scene-changed .axis-marker.near circle,.broadcast.theme-gold.scene-changed .guesses-grid>div.near{animation:none!important}}
+.numeric-axis .axis-cluster rect{fill:#c5e0dc;stroke:#172d32;stroke-width:2}
+.numeric-axis .axis-cluster.near rect{fill:#ffce6c;stroke:#ffedab}
+.numeric-axis .axis-cluster text{fill:#172d32;font:800 16px ui-monospace,monospace}
+.numeric-axis .axis-key{flex:none}
+.broadcast.theme-gold.scene-changed .axis-cluster{animation:mark-in .3s .28s steps(3,jump-none) both}
+.broadcast.theme-gold.scene-changed .axis-cluster.near rect{animation:nearest-pip .15s .64s steps(2,jump-none) both}
+@media(max-height:700px){.numeric-axis svg{max-height:90px}}
+@media(prefers-reduced-motion:reduce){.broadcast.theme-gold.scene-changed .axis-cluster,.broadcast.theme-gold.scene-changed .axis-cluster.near rect{animation:none!important}}
