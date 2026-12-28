@@ -55,7 +55,7 @@ export function createFactoryScene(mount:HTMLElement,options:{quality?:'low'|'au
  // Two physical stepped zones, left waiting / right accepted, 3 independent computers.
  const zones:{label:TextFace;sign:THREE.Group}[]=[];
  for(let s of [-1,1]){const x=s*5.5;box(root,5.35,.17,3.40,s<0?blue:metal,x,.27,2.0);box(root,5.35,.55,1.40,s<0?blue:metal,x,.87,.73);box(root,5.35,.08,.15,brass,x,1.18,1.39);
-  let tag=new THREE.Group();root.add(tag);tag.position.set(x,.25,3.65);bevel(tag,4.95,.38,.15,.10,ink);const t=label(tag,4.80,.33,0,0,.126,640,110);t.set([s<0?'ДУМАЮТ':'ГОТОВЫ'],'#fff2d6',76);zones.push({label:t,sign:tag});}
+  let tag=new THREE.Group();root.add(tag);tag.position.set(x,.39,3.96);bevel(tag,4.95,.38,.15,.10,ink);const t=label(tag,4.80,.33,0,0,.126,640,110);t.set([s<0?'ДУМАЮТ':'ГОТОВЫ'],'#fff2d6',76);zones.push({label:t,sign:tag});}
  const terminalsX=[-1.6,0,1.6],terminalLamps:THREE.MeshStandardMaterial[]=[],terminalFaces:TextFace[]=[];
  const terminalFree=[0,0,0];let lastFrame=0;
  for(let i=0;i<3;i++){let g=new THREE.Group();terminals.add(g);g.position.set(terminalsX[i],.18,.72);
