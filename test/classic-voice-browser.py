@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory() as d:
             p=ctx.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
             p.goto(base+'/classic.html?practice=1')
             p.locator('[data-action="choose"][data-kind="board"]').click();click(p,'start')
-            assert p.locator('.intro-shell').count()==1
+            p.locator('.intro-shell').wait_for()
             assert p.locator('.sound-toggle').get_attribute('aria-pressed')=='true'
             wait_play(p,clip('board','welcome'))
             assert p.locator('.broadcast-intro').get_attribute('data-voice-active')=='true'
@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory() as d:
             click(p,'sound');p.wait_for_timeout(80);assert active(p)==0
             click(p,'exit');p.locator('[data-confirm="yes"]').click();click(p,'home')
             for k in ['word','popular','closest','quiz']:
-                p.locator(f'[data-action="choose"][data-kind="{k}"]').click();click(p,'start');click(p,'sound');wait_play(p,clip(k,'welcome'));click(p,'sound');p.wait_for_timeout(50);assert active(p)==0;click(p,'setup');click(p,'home')
+                p.locator(f'[data-action="choose"][data-kind="{k}"]').click();click(p,'start');p.locator('.intro-shell').wait_for();click(p,'sound');wait_play(p,clip(k,'welcome'));click(p,'sound');p.wait_for_timeout(50);assert active(p)==0;click(p,'setup');click(p,'home')
             assert not errs,errs;assert p.evaluate("()=>window.__classicMaxActive")<=1
             print("Classic voice browser PASS: 5 hosts actually played; exact question/answer; cancellation, no early answer, volume/mute, max simultaneous audio=1.")
             b.close()

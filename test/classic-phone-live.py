@@ -46,8 +46,11 @@ with sync_playwright() as pw:
             c=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)));p.goto(URL+"/classic-play.html?room="+code)
             p.locator('[data-form=join] input[name=name]').fill(f"Участник {i+1}")
-            p.locator('[data-form=join] button').click();ready(p);phones.append(p);contexts.append(c)
+            p.locator('[data-form=join] button').click();ready(p);chosen=f"{k}-{i+6:02d}";p.locator(f'[data-avatar="{chosen}"]').click();expect(p.locator(f'[data-avatar="{chosen}"]')).to_have_attribute("aria-pressed","true",timeout=10000);assert public_state(p,code)["me"]["avatarId"]==chosen;phones.append(p);contexts.append(c)
         expect(tv.locator(".phone-roster>div>span")).to_have_count(4,timeout=10000)
+        tv.wait_for_function("()=>[...document.querySelectorAll('.phone-roster .player-avatar')].length===4&&[...document.querySelectorAll('.phone-roster .player-avatar')].every(i=>i.complete&&i.naturalWidth===384)")
+        phones[0].wait_for_function("()=>[...document.querySelectorAll('.avatar-picker img')].length===10&&[...document.querySelectorAll('.avatar-picker img')].every(i=>i.complete&&i.naturalWidth===384)")
+        phones[0].screenshot(path=str(OUT/(k+"-picker.png")))
         tv.screenshot(path=str(OUT/(k+"-lobby.png")))
         assert public_state(phones[0],code)["me"]["host"] is True
         assert all(not public_state(p,code)["me"]["host"] for p in phones[1:])
@@ -55,6 +58,8 @@ with sync_playwright() as pw:
         tv.locator(".intro-shell").wait_for(timeout=10000)
         action(phones[0],"intro-skip")
         wait_phase(tv,"board" if k=="board" else "prompt")
+        tv.wait_for_timeout(350);tv.screenshot(path=str(OUT/(k+"-announcement.png")))
+        phones[0].wait_for_timeout(450);phones[0].screenshot(path=str(OUT/(k+"-active-phone.png")));tv.wait_for_timeout(700);tv.screenshot(path=str(OUT/(k+"-active-tv.png")))
         if k=="board":
             action(phones[0],"board-select");wait_phase(tv,"prompt")
             raw=public_state(phones[1],code);assert not raw["snapshot"]["result"]
@@ -64,6 +69,8 @@ with sync_playwright() as pw:
             assert public_state(phones[1],code)["snapshot"]["boardAnswer"]==""
             phones[0].locator('[data-kind=board-judge][data-correct=true]').click()
             phone_score(phones[2],100)
+            assert tv.locator(".score-card").nth(2).locator("[data-reaction-state=win]").count()==1
+            assert tv.locator(".score-card").nth(0).locator("[data-reaction-state=win]").count()==0
         elif k=="word":
             phones[0].locator('[data-kind=letter][data-value="Г"]').click()
             phone_score(phones[0],100)
@@ -81,6 +88,8 @@ with sync_playwright() as pw:
         else:
             for i,v in enumerate([1,1,1,0]):phones[i].locator(f'[data-kind=quiz-choice][data-value="{v}"]').click()
             wait_phase(tv,"revealed");phone_score(phones[0],100);phone_score(phones[1],100);phone_score(phones[2],100);phone_score(phones[3],0)
+            assert tv.locator(".score-card [data-reaction-state=win]").count()==3
+            assert tv.locator(".score-card [data-reaction-state=miss]").count()==1
         # Reconnect keeps identity and score, TV reload does not replay inputs.
         old=public_state(phones[2],code)["me"]["id"];phones[2].reload();ready(phones[2]);assert public_state(phones[2],code)["me"]["id"]==old
         tv.wait_for_timeout(1300);tv.screenshot(path=str(OUT/(k+"-reveal.png")));phones[0].screenshot(path=str(OUT/(k+"-phone.png")))

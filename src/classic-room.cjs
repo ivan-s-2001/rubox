@@ -151,7 +151,7 @@ function createClassicRoomHandler({networkAddresses,port}){
     if(r.snapshot.phase!=="lobby"||r.actions.some(a=>a.kind==="start"))throw error("Игра уже начинается. Можно только переподключиться.",409);
     if(r.players.length>=MAX_PLAYERS)throw error("Комната заполнена.");
     const name=typeof v.name==="string"?v.name.trim():"";if(!name||name.length>24||!/[\p{L}\p{N}]/u.test(name))throw error("Укажите имя: от 1 до 24 символов.");
-    if(r.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))throw error("Это имя уже занято.");
+    if(r.players.some(p=>normalize(p.name)===normalize(name)))throw error("Это имя уже занято.");
     const avatarId=v.avatarId===undefined||v.avatarId===null||v.avatarId===""?avatarIds(r.kind).find(id=>!r.players.some(p=>p.avatarId===id)):validAvatar(r,v.avatarId);
     const player={id:crypto.randomUUID(),token:token(),name,avatarId,host:r.players.length===0,score:0,seen:Date.now()};r.players.push(player);r.rev++;
     json(res,{code:r.code,token:player.token,role:"player",playerId:player.id,state:project(r,player.token)});return true

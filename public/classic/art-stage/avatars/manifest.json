@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "license": "CC0-1.0",
+  "format": "webp",
+  "normalization": {
+    "canvas": [
+      384,
+      384
+    ],
+    "baseY": 360,
+    "padding": "at least 24px on long dimension",
+    "crop": "alpha-gutter aware, connected component cleanup"
+  },
+  "games": {
+    "board": [
+      {
+        "id": "board-01",
+        "label": "Лис-сыщик",
+        "src": "/classic/art-stage/avatars/board/01.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-02",
+        "label": "Кролик",
+        "src": "/classic/art-stage/avatars/board/02.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-03",
+        "label": "Медведь",
+        "src": "/classic/art-stage/avatars/board/03.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-04",
+        "label": "Кошка-фокусница",
+        "src": "/classic/art-stage/avatars/board/04.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-05",
+        "label": "Пёс-репортёр",
+        "src": "/classic/art-stage/avatars/board/05.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-06",
+        "label": "Пингвин",
+        "src": "/classic/art-stage/avatars/board/06.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-07",
+        "label": "Енот-механик",
+        "src": "/classic/art-stage/avatars/board/07.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-08",
+        "label": "Ёж",
+        "src": "/classic/art-stage/avatars/board/08.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-09",
+        "label": "Лань",
+        "src": "/classic/art-stage/avatars/board/09.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "board-10",
+        "label": "Лягушонок",
+        "src": "/classic/art-stage/avatars/board/10.webp",
+        "w": 384,
+        "h": 384
+      }
+    ],
+    "word": [
+      {
+        "id": "word-01",
+        "label": "Машинка",
+        "src": "/classic/art-stage/avatars/word/01.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-02",
+        "label": "Чернильница",
+        "src": "/classic/art-stage/avatars/word/02.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-03",
+        "label": "Свиток",
+        "src": "/classic/art-stage/avatars/word/03.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-04",
+        "label": "Печать",
+        "src": "/classic/art-stage/avatars/word/04.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-05",
+        "label": "Карандаш",
+        "src": "/classic/art-stage/avatars/word/05.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-06",
+        "label": "Мышь",
+        "src": "/classic/art-stage/avatars/word/06.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-07",
+        "label": "Совёнок",
+        "src": "/classic/art-stage/avatars/word/07.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-08",
+        "label": "Крот",
+        "src": "/classic/art-stage/avatars/word/08.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-09",
+        "label": "Заяц",
+        "src": "/classic/art-stage/avatars/word/09.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "word-10",
+        "label": "Белка",
+        "src": "/classic/art-stage/avatars/word/10.webp",
+        "w": 384,
+        "h": 384
+      }
+    ],
+    "popular": [
+      {
+        "id": "popular-01",
+        "label": "Граммофон",
+        "src": "/classic/art-stage/avatars/popular/01.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-02",
+        "label": "Радио",
+        "src": "/classic/art-stage/avatars/popular/02.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-03",
+        "label": "Труба",
+        "src": "/classic/art-stage/avatars/popular/03.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-04",
+        "label": "Микрофон",
+        "src": "/classic/art-stage/avatars/popular/04.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-05",
+        "label": "Динамик",
+        "src": "/classic/art-stage/avatars/popular/05.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-06",
+        "label": "Пластинка",
+        "src": "/classic/art-stage/avatars/popular/06.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-07",
+        "label": "Телефонистка",
+        "src": "/classic/art-stage/avatars/popular/07.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-08",
+        "label": "Груша",
+        "src": "/classic/art-stage/avatars/popular/08.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-09",
+        "label": "Репортёр",
+        "src": "/classic/art-stage/avatars/popular/09.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "popular-10",
+        "label": "Звезда",
+        "src": "/classic/art-stage/avatars/popular/10.webp",
+        "w": 384,
+        "h": 384
+      }
+    ],
+    "closest": [
+      {
+        "id": "closest-01",
+        "label": "Робот-шар",
+        "src": "/classic/art-stage/avatars/closest/01.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-02",
+        "label": "Калькулятор",
+        "src": "/classic/art-stage/avatars/closest/02.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-03",
+        "label": "Измеритель",
+        "src": "/classic/art-stage/avatars/closest/03.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-04",
+        "label": "Колба",
+        "src": "/classic/art-stage/avatars/closest/04.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-05",
+        "label": "Микроскоп",
+        "src": "/classic/art-stage/avatars/closest/05.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-06",
+        "label": "Осциллограф",
+        "src": "/classic/art-stage/avatars/closest/06.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-07",
+        "label": "Манометр",
+        "src": "/classic/art-stage/avatars/closest/07.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-08",
+        "label": "Катушка",
+        "src": "/classic/art-stage/avatars/closest/08.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-09",
+        "label": "Атом",
+        "src": "/classic/art-stage/avatars/closest/09.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "closest-10",
+        "label": "Магнит",
+        "src": "/classic/art-stage/avatars/closest/10.webp",
+        "w": 384,
+        "h": 384
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-01",
+        "label": "Молния",
+        "src": "/classic/art-stage/avatars/quiz/01.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-02",
+        "label": "Облако",
+        "src": "/classic/art-stage/avatars/quiz/02.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-03",
+        "label": "Вишенки",
+        "src": "/classic/art-stage/avatars/quiz/03.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-04",
+        "label": "Телевизор",
+        "src": "/classic/art-stage/avatars/quiz/04.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-05",
+        "label": "Звезда",
+        "src": "/classic/art-stage/avatars/quiz/05.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-06",
+        "label": "Губки",
+        "src": "/classic/art-stage/avatars/quiz/06.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-07",
+        "label": "Кассета",
+        "src": "/classic/art-stage/avatars/quiz/07.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-08",
+        "label": "Груша",
+        "src": "/classic/art-stage/avatars/quiz/08.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-09",
+        "label": "Цветок",
+        "src": "/classic/art-stage/avatars/quiz/09.webp",
+        "w": 384,
+        "h": 384
+      },
+      {
+        "id": "quiz-10",
+        "label": "Трапеция",
+        "src": "/classic/art-stage/avatars/quiz/10.webp",
+        "w": 384,
+        "h": 384
+      }
+    ]
+  }
+}

@@ -116,5 +116,5 @@ body[data-game=quiz] .wait-mark{background-image:url("/classic/art-stage/quiz/ap
 .mini-avatar{width:30px;flex-shrink:0}.mini-avatar .avatar-fallback{font-size:13px}
 .roster-avatar{width:35px;flex-shrink:0}.roster-avatar .avatar-fallback{font-size:14px}
 @media(max-width:350px){.avatar-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-body[data-game=popular] .answer-list>div{padding-inline:30px}
+body[data-game=popular] .answer-list>div{padding-inline:40px}
 .admin .admin-pending{padding:9px 0;color:var(--muted);font-size:14px}

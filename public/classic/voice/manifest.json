@@ -322,12 +322,8 @@
       "spoken": "Знаете слово? Введите его целиком. Верный ответ приносит пятьсот очков.",
       "segments": [
         {
-          "text": "Знаете слово?",
-          "pause_ms": 220
-        },
-        {
-          "text": "Введите его целиком.",
-          "pause_ms": 220
+          "text": "Знаете слово? Введите его целиком.",
+          "pause_ms": 200
         },
         {
           "text": "Верный ответ приносит пятьсот очков.",
@@ -336,33 +332,26 @@
       ],
       "render_segments": [
         {
-          "text": "Знаете слово?",
-          "pause_ms": 220,
-          "head_trim_ms": 230,
-          "tail_trim_ms": 120,
-          "seconds": 0.93
-        },
-        {
-          "text": "Введите его целиком.",
-          "pause_ms": 220,
-          "head_trim_ms": 190,
-          "tail_trim_ms": 110,
-          "seconds": 1.38
+          "text": "Знаете слово? Введите его целиком.",
+          "pause_ms": 200,
+          "head_trim_ms": 210,
+          "tail_trim_ms": 80,
+          "seconds": 2.83
         },
         {
           "text": "Верный ответ приносит пятьсот очков.",
           "pause_ms": 0,
-          "head_trim_ms": 360,
-          "tail_trim_ms": 70,
-          "seconds": 2.61
+          "head_trim_ms": 230,
+          "tail_trim_ms": 0,
+          "seconds": 2.57
         }
       ],
       "file": "classic-word-rules-2.ogg",
-      "seconds": 5.4,
-      "sha256": "6bd66d2328318b7f426183dac37ecdad4ad45b0006b37f6a7945e2a0c27225ae",
+      "seconds": 5.6,
+      "sha256": "84e283ac45bfd135756077bc09f4edc62b524bf6faff03d196291d0038bab99a",
       "text_sha256": "b1af573aea599e18495b5b8378ad92a09894c42f21e693912c6458dffbafd4ad",
       "spoken_sha256": "63a972b35c1c684e1e1714851cfa37b955ea91be95251f97738a3642bdda7f1f",
-      "take": "phone-rules"
+      "take": "phone-rules-prosody-retake"
     },
     "classic-word-open": {
       "host": "word",

@@ -2,6 +2,7 @@
 import os,json,pathlib,tempfile,subprocess,atexit,time,urllib.request,socket
 from playwright.sync_api import sync_playwright,expect
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+OUT=ROOT/"test-artifacts"/"classic-catalog";OUT.mkdir(parents=True,exist_ok=True)
 URL=os.environ.get("RUBOX_TEST_URL")
 if not URL:
     tmp=tempfile.TemporaryDirectory();atexit.register(tmp.cleanup)
@@ -40,7 +41,7 @@ with sync_playwright() as pw:
         expect(page.locator("#item-form")).to_be_visible(timeout=5000)
         data=make(k);upload(page,data)
         expect(page.locator("#bank-count")).to_have_text("1 000",timeout=5000)
-        geom(page)
+        geom(page);page.screenshot(path=str(OUT/(k+"-1000.png")))
         page.locator("#search").fill("Тестовый вопрос 999")
         expect(page.locator("#items li")).to_have_count(1)
         page.locator("#items li button").click()
@@ -60,7 +61,7 @@ with sync_playwright() as pw:
         bad=make(k);bad["items"][1]["question"]=bad["items"][0]["question"];upload(page,bad)
         expect(page.locator("#bank-error")).to_contain_text("items[2]")
         expect(page.locator("#bank-count")).to_have_text("1 000")
-        page.set_viewport_size({"width":800,"height":600});geom(page)
+        page.set_viewport_size({"width":800,"height":600});geom(page);page.screenshot(path=str(OUT/(k+"-invalid-800x600.png")))
         page.set_viewport_size({"width":1280,"height":720})
     assert not failures,failures
     browser.close()

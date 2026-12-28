@@ -219,3 +219,16 @@
 .broadcast .scores.n-8 .player-avatar,.broadcast .scores.n-9 .player-avatar,.broadcast .scores.n-10 .player-avatar{width:clamp(17px,1.55vw,28px)}
 .broadcast .rank-table .player-avatar{width:clamp(20px,2.35vw,40px)}
 @media(max-width:999px){.broadcast .score-card .player-avatar{width:19px}}
+.player-avatar-wrap{position:relative;display:inline-grid;place-items:center;vertical-align:middle;line-height:1;margin-right:.32em;flex:none}
+.player-avatar-wrap .player-avatar{margin-right:0;grid-area:1/1}
+.player-avatar-wrap .player-avatar-reaction{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+.player-avatar-wrap .player-avatar-reaction[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .player-avatar-wrap[data-reaction-ready=true] .player-avatar-reaction{animation:rb-player-emotion 770ms steps(1,end) 1}
+ .player-avatar-wrap[data-reaction-ready=true] .player-avatar{animation:rb-player-neutral 770ms steps(1,end) 1}
+ .player-ready.fresh-ready{animation:rb-ready-pulse 500ms steps(2,end) 1}
+}
+@keyframes rb-player-emotion{0%,12%{opacity:0}13%,79%{opacity:1}80%,100%{opacity:0}}
+@keyframes rb-player-neutral{0%,12%{opacity:1}13%,79%{opacity:0}80%,100%{opacity:1}}
+@keyframes rb-ready-pulse{0%,100%{filter:none}50%{filter:brightness(1.45)}}
+.player-avatar[hidden],.player-avatar-reaction[hidden]{display:none!important}
