@@ -1,0 +1,1132 @@
+{
+  "scenario-white-week-intro": {
+    "file": "scenario-white-week-intro.mp3",
+    "durationMs": 18338,
+    "text": "Белая неделя. За ночь перед Новым годом снег засыпал дороги маленького волжского города. Метель возвращается волнами, помощь задерживается до весны. Ваше убежище. Укрытие под старым спорткомплексом; теплообменник, мастерская, настольный хоккей. Праздничные припасы на исходе."
+  },
+  "scenario-white-week-threat": {
+    "file": "scenario-white-week-threat.mp3",
+    "durationMs": 12016,
+    "text": "Новая задача. Снегопады, редкие вылазки и поломки старых коммуникаций. Весной ваши выжившие должны открыть общий городской пункт помощи. Как распределите обязанности?"
+  },
+  "scenario-silent-city-intro": {
+    "file": "scenario-silent-city-intro.mp3",
+    "durationMs": 19984,
+    "text": "Последняя гирлянда. 31 декабря по всей стране погасли цифровые сети и остановилась автоматика. Районы города остались без привычной связи, но праздновать никто не запретил. Ваше убежище. Убежище под архивом, ручные инструменты, бумага, ёлочные украшения. Электропитание ограничено."
+  },
+  "scenario-silent-city-threat": {
+    "file": "scenario-silent-city-threat.mp3",
+    "durationMs": 13087,
+    "text": "Новая задача. Нет интернета и централизованных поставок; есть только местная связь. Нужно передать соседнему укрытию приглашение на общий новогодний вечер без интернета. Какой навык каждого пригодится?"
+  },
+  "scenario-long-night-intro": {
+    "file": "scenario-long-night-intro.mp3",
+    "durationMs": 17136,
+    "text": "Полярная пауза. После зимнего солнцестояния наступили необычно долгие сумерки. Мороз усиливается, растения растут хуже, все забывают, какой сегодня день. Ваше убежище. Научный комплекс с теплицей, батареями, одной лампой выращивания и огромным календарём."
+  },
+  "scenario-long-night-threat": {
+    "file": "scenario-long-night-threat.mp3",
+    "durationMs": 11363,
+    "text": "Новая задача. Мало света, сбитый распорядок жизни и непривычная зима. Теплица дала первый урожай к Старому Новому году, которого не хватит на всех. Как договоритесь?"
+  },
+  "scenario-water-map-intro": {
+    "file": "scenario-water-map-intro.mp3",
+    "durationMs": 17633,
+    "text": "Волга подо льдом. Сильная оттепель сменилась морозом, изменила береговую линию и отрезала привычные дороги. Дальние поездки невозможны до весны. Ваше убежище. Сухой этаж старой гидростанции, ручные насосы, маленький склад и ёлка из кабинета директора."
+  },
+  "scenario-water-map-threat": {
+    "file": "scenario-water-map-threat.mp3",
+    "durationMs": 12121,
+    "text": "Новая задача. Новые маршруты и медленная доставка запасов, пока Волга снова не откроется. Нужно составить маршрут доставки зимних припасов соседям. Кто отвечает за подготовку?"
+  },
+  "scenario-seed-season-intro": {
+    "file": "scenario-seed-season-intro.mp3",
+    "durationMs": 18782,
+    "text": "Оливье без картошки. Перед Новым годом болезнь растений уничтожила значительную часть запасов овощей. Уцелевшие семена берегут до весны, а праздничный стол становится задачей на изобретательность. Ваше убежище. Семенной архив с маленькой теплицей, запасом круп, библиотекой и записной книжкой местного повара."
+  },
+  "scenario-seed-season-threat": {
+    "file": "scenario-seed-season-threat.mp3",
+    "durationMs": 12434,
+    "text": "Новая задача. Недостаток разнообразной еды и долгий путь до урожая. Из оставшихся продуктов придумайте праздничное меню, а затем решите, что выращивать первым. Как распределите работу?"
+  },
+  "scenario-cold-switch-intro": {
+    "file": "scenario-cold-switch-intro.mp3",
+    "durationMs": 19252,
+    "text": "Мороз и тишина. В новогоднюю ночь остановилась большая часть инфраструктуры Рыбинска. Внешние службы недоступны на несколько месяцев; нужно сохранить привычный быт и позже восстановить район. Ваше убежище. Подземное помещение старого холодильного предприятия, аварийное тепло, столовая и ремонтные материалы."
+  },
+  "scenario-cold-switch-threat": {
+    "file": "scenario-cold-switch-threat.mp3",
+    "durationMs": 10475,
+    "text": "Новая задача. Мороз, слабая связь и зависимость от запасов. Ровно полночь, тепло работает, но гирлянды нет. Как устроите праздник без лишних ресурсов?"
+  },
+  "scenario-fog-circle-intro": {
+    "file": "scenario-fog-circle-intro.mp3",
+    "durationMs": 18808,
+    "text": "Туман над Волгой. В канун Нового года необычный ледяной туман накрыл город и окрестности. В нескольких уцелевших посёлках сложно обмениваться товарами и сведениями. Ваше убежище. Подземный комплекс с навигационной картой, комнатой связи, складом зимней одежды и коробкой бенгальских огней без спичек."
+  },
+  "scenario-fog-circle-threat": {
+    "file": "scenario-fog-circle-threat.mp3",
+    "durationMs": 11938,
+    "text": "Новая задача. Редкий обмен с соседними поселениями в долгие зимние недели. Пришло короткое сообщение от соседей. Как выясните, что они могут предложить в обмен на ваш праздничный набор?"
+  },
+  "scenario-quiet-air-intro": {
+    "file": "scenario-quiet-air-intro.mp3",
+    "durationMs": 20584,
+    "text": "Январь без ветра. После курантов местность надолго лишилась привычных воздушных потоков. Погода и работа энергосистем изменились, мороз держится, освобождённые дороги снова замерзают. Ваше убежище. Старая метеостанция под землёй: резервное питание, санитарный блок, тесная общая комната с новогодним плакатом."
+  },
+  "scenario-quiet-air-threat": {
+    "file": "scenario-quiet-air-threat.mp3",
+    "durationMs": 12382,
+    "text": "Новая задача. Нестабильная погода и нехватка привычных источников энергии. На общий ремонт не хватает свободного времени, а впереди Рождество. Как организуете рабочие смены и отдых?"
+  },
+  "phase-discussion": {
+    "file": "phase-discussion.mp3",
+    "durationMs": 6060,
+    "text": "Время обсудить выбор. Кто поможет группе? У кого есть скрытые преимущества?"
+  },
+  "phase-vote": {
+    "file": "phase-vote.mp3",
+    "durationMs": 6870,
+    "text": "Голосуем. Выберите того, кому не достанется место в убежище. Чужие голоса пока скрыты."
+  },
+  "phase-runoff": {
+    "file": "phase-runoff.mp3",
+    "durationMs": 4859,
+    "text": "Голоса разделились. Повторное голосование между претендентами."
+  },
+  "phase-elimination": {
+    "file": "phase-elimination.mp3",
+    "durationMs": 4049,
+    "text": "Решение принято. Состав убежища изменился."
+  },
+  "phase-threat": {
+    "file": "phase-threat.mp3",
+    "durationMs": 4284,
+    "text": "Впереди последнее испытание. Предложите план действий."
+  },
+  "phase-final": {
+    "file": "phase-final.mp3",
+    "durationMs": 6165,
+    "text": "Отбор завершён. Вместе вы составили план. Посмотрим, кто оказался в убежище."
+  },
+  "speaker-choose": {
+    "file": "speaker-choose.mp3",
+    "durationMs": 2273,
+    "text": "Откройте одну характеристику."
+  },
+  "speaker-speaking": {
+    "file": "speaker-speaking.mp3",
+    "durationMs": 2612,
+    "text": "Теперь объясните, чем вы будете полезны."
+  },
+  "round-1": {
+    "file": "round-1.mp3",
+    "durationMs": 3082,
+    "text": "Первый раунд. Познакомимся."
+  },
+  "round-2": {
+    "file": "round-2.mp3",
+    "durationMs": 3344,
+    "text": "Второй раунд. Пора принимать решения."
+  },
+  "round-3": {
+    "file": "round-3.mp3",
+    "durationMs": 3422,
+    "text": "Третий раунд. Мест становится меньше."
+  },
+  "round-4": {
+    "file": "round-4.mp3",
+    "durationMs": 3736,
+    "text": "Четвёртый раунд. Слушайте друг друга."
+  },
+  "round-5": {
+    "file": "round-5.mp3",
+    "durationMs": 3161,
+    "text": "Пятый раунд. Решающий выбор."
+  },
+  "round-6": {
+    "file": "round-6.mp3",
+    "durationMs": 3213,
+    "text": "Шестой раунд. Последний выбор."
+  },
+  "card:profession:profession-01": {
+    "file": "card-profession-profession-01.mp3",
+    "durationMs": 3291,
+    "text": "Профессия. Фельдшер скорой помощи."
+  },
+  "card:profession:profession-02": {
+    "file": "card-profession-profession-02.mp3",
+    "durationMs": 3396,
+    "text": "Профессия. Инженер по вентиляции."
+  },
+  "card:profession:profession-03": {
+    "file": "card-profession-profession-03.mp3",
+    "durationMs": 3892,
+    "text": "Профессия. Технолог пищевого производства."
+  },
+  "card:profession:profession-04": {
+    "file": "card-profession-profession-04.mp3",
+    "durationMs": 3788,
+    "text": "Профессия. Специалист по водоснабжению."
+  },
+  "card:profession:profession-05": {
+    "file": "card-profession-profession-05.mp3",
+    "durationMs": 3657,
+    "text": "Профессия. Реставратор деревянных зданий."
+  },
+  "card:profession:profession-06": {
+    "file": "card-profession-profession-06.mp3",
+    "durationMs": 3135,
+    "text": "Профессия. Оператор котельной."
+  },
+  "card:profession:profession-07": {
+    "file": "card-profession-profession-07.mp3",
+    "durationMs": 3422,
+    "text": "Профессия. Механик велосипедов."
+  },
+  "card:profession:profession-08": {
+    "file": "card-profession-profession-08.mp3",
+    "durationMs": 3448,
+    "text": "Профессия. Учитель начальных классов."
+  },
+  "card:profession:profession-09": {
+    "file": "card-profession-profession-09.mp3",
+    "durationMs": 2952,
+    "text": "Профессия. Повар столовой."
+  },
+  "card:profession:profession-10": {
+    "file": "card-profession-profession-10.mp3",
+    "durationMs": 3971,
+    "text": "Профессия. Мастер по ремонту бытовой техники."
+  },
+  "card:profession:profession-11": {
+    "file": "card-profession-profession-11.mp3",
+    "durationMs": 3657,
+    "text": "Профессия. Лаборант молочного завода."
+  },
+  "card:profession:profession-12": {
+    "file": "card-profession-profession-12.mp3",
+    "durationMs": 3527,
+    "text": "Профессия. Психолог кризисной помощи."
+  },
+  "card:profession:profession-13": {
+    "file": "card-profession-profession-13.mp3",
+    "durationMs": 2821,
+    "text": "Профессия. Картограф."
+  },
+  "card:profession:profession-14": {
+    "file": "card-profession-profession-14.mp3",
+    "durationMs": 3631,
+    "text": "Профессия. Кладовщик большого склада."
+  },
+  "card:profession:profession-15": {
+    "file": "card-profession-profession-15.mp3",
+    "durationMs": 2873,
+    "text": "Профессия. Метеоролог."
+  },
+  "card:profession:profession-16": {
+    "file": "card-profession-profession-16.mp3",
+    "durationMs": 3814,
+    "text": "Профессия. Экскурсовод по старому городу."
+  },
+  "card:profession:profession-17": {
+    "file": "card-profession-profession-17.mp3",
+    "durationMs": 2612,
+    "text": "Профессия. Пекарь."
+  },
+  "card:profession:profession-18": {
+    "file": "card-profession-profession-18.mp3",
+    "durationMs": 3892,
+    "text": "Профессия. Садовник тепличного хозяйства."
+  },
+  "card:profession:profession-19": {
+    "file": "card-profession-profession-19.mp3",
+    "durationMs": 3553,
+    "text": "Профессия. Швея театральных костюмов."
+  },
+  "card:profession:profession-20": {
+    "file": "card-profession-profession-20.mp3",
+    "durationMs": 3004,
+    "text": "Профессия. Библиотекарь."
+  },
+  "card:profession:profession-21": {
+    "file": "card-profession-profession-21.mp3",
+    "durationMs": 3396,
+    "text": "Профессия. Ветеринарный ассистент."
+  },
+  "card:profession:profession-22": {
+    "file": "card-profession-profession-22.mp3",
+    "durationMs": 2717,
+    "text": "Профессия. Сварщик."
+  },
+  "card:profession:profession-23": {
+    "file": "card-profession-profession-23.mp3",
+    "durationMs": 3291,
+    "text": "Профессия. Диспетчер такси."
+  },
+  "card:profession:profession-24": {
+    "file": "card-profession-profession-24.mp3",
+    "durationMs": 3762,
+    "text": "Профессия. Радиоведущий ночного эфира."
+  },
+  "card:profession:profession-25": {
+    "file": "card-profession-profession-25.mp3",
+    "durationMs": 2743,
+    "text": "Профессия. Кондитер."
+  },
+  "card:profession:profession-26": {
+    "file": "card-profession-profession-26.mp3",
+    "durationMs": 3396,
+    "text": "Профессия. Курьер на велосипеде."
+  },
+  "card:profession:profession-27": {
+    "file": "card-profession-profession-27.mp3",
+    "durationMs": 3082,
+    "text": "Профессия. Радиомонтажник."
+  },
+  "card:profession:profession-28": {
+    "file": "card-profession-profession-28.mp3",
+    "durationMs": 3657,
+    "text": "Профессия. Дирижёр любительского хора."
+  },
+  "card:profession:profession-29": {
+    "file": "card-profession-profession-29.mp3",
+    "durationMs": 3657,
+    "text": "Профессия. Мастер по настройке часов."
+  },
+  "card:profession:profession-30": {
+    "file": "card-profession-profession-30.mp3",
+    "durationMs": 4101,
+    "text": "Профессия. Переводчик технической документации."
+  },
+  "card:profession:profession-31": {
+    "file": "card-profession-profession-31.mp3",
+    "durationMs": 3370,
+    "text": "Профессия. Организатор праздников."
+  },
+  "card:profession:profession-32": {
+    "file": "card-profession-profession-32.mp3",
+    "durationMs": 3448,
+    "text": "Профессия. Системный администратор."
+  },
+  "card:profession:profession-33": {
+    "file": "card-profession-profession-33.mp3",
+    "durationMs": 3422,
+    "text": "Профессия. Инструктор по плаванию."
+  },
+  "card:profession:profession-34": {
+    "file": "card-profession-profession-34.mp3",
+    "durationMs": 3056,
+    "text": "Профессия. Звукооператор."
+  },
+  "card:profession:profession-35": {
+    "file": "card-profession-profession-35.mp3",
+    "durationMs": 2900,
+    "text": "Профессия. Геодезист."
+  },
+  "card:profession:profession-36": {
+    "file": "card-profession-profession-36.mp3",
+    "durationMs": 3866,
+    "text": "Профессия. Мастер по изготовлению мебели."
+  },
+  "card:biology:biology-01": {
+    "file": "card-biology-biology-01.mp3",
+    "durationMs": 4728,
+    "text": "Возраст и особенности. 19 лет, привык рано вставать."
+  },
+  "card:biology:biology-02": {
+    "file": "card-biology-biology-02.mp3",
+    "durationMs": 5277,
+    "text": "Возраст и особенности. 24 года, легко переносит холод."
+  },
+  "card:biology:biology-03": {
+    "file": "card-biology-biology-03.mp3",
+    "durationMs": 5695,
+    "text": "Возраст и особенности. 26 лет, прекрасное чувство равновесия."
+  },
+  "card:biology:biology-04": {
+    "file": "card-biology-biology-04.mp3",
+    "durationMs": 6374,
+    "text": "Возраст и особенности. 29 лет, одинаково ловко работает обеими руками."
+  },
+  "card:biology:biology-05": {
+    "file": "card-biology-biology-05.mp3",
+    "durationMs": 4362,
+    "text": "Возраст и особенности. 32 года, чуткий сон."
+  },
+  "card:biology:biology-06": {
+    "file": "card-biology-biology-06.mp3",
+    "durationMs": 5094,
+    "text": "Возраст и особенности. 34 года, отличное чувство ритма."
+  },
+  "card:biology:biology-07": {
+    "file": "card-biology-biology-07.mp3",
+    "durationMs": 4807,
+    "text": "Возраст и особенности. 37 лет, хорошо различает запахи."
+  },
+  "card:biology:biology-08": {
+    "file": "card-biology-biology-08.mp3",
+    "durationMs": 4833,
+    "text": "Возраст и особенности. 41 год, привычка к ночным сменам."
+  },
+  "card:biology:biology-09": {
+    "file": "card-biology-biology-09.mp3",
+    "durationMs": 4258,
+    "text": "Возраст и особенности. 46 лет, сильные руки."
+  },
+  "card:biology:biology-10": {
+    "file": "card-biology-biology-10.mp3",
+    "durationMs": 5277,
+    "text": "Возраст и особенности. 51 год, терпелив в монотонной работе."
+  },
+  "card:biology:biology-11": {
+    "file": "card-biology-biology-11.mp3",
+    "durationMs": 4989,
+    "text": "Возраст и особенности. 58 лет, хорошая мелкая моторика."
+  },
+  "card:biology:biology-12": {
+    "file": "card-biology-biology-12.mp3",
+    "durationMs": 5538,
+    "text": "Возраст и особенности. 64 года, активный велосипедист."
+  },
+  "card:biology:biology-13": {
+    "file": "card-biology-biology-13.mp3",
+    "durationMs": 5120,
+    "text": "Возраст и особенности. 22 года, спортивная выносливость."
+  },
+  "card:biology:biology-14": {
+    "file": "card-biology-biology-14.mp3",
+    "durationMs": 5172,
+    "text": "Возраст и особенности. 27 лет, быстро запоминает маршруты."
+  },
+  "card:biology:biology-15": {
+    "file": "card-biology-biology-15.mp3",
+    "durationMs": 5486,
+    "text": "Возраст и особенности. 31 год, быстро осваивает новые движения."
+  },
+  "card:biology:biology-16": {
+    "file": "card-biology-biology-16.mp3",
+    "durationMs": 5381,
+    "text": "Возраст и особенности. 39 лет, отлично ориентируется по звукам."
+  },
+  "card:biology:biology-17": {
+    "file": "card-biology-biology-17.mp3",
+    "durationMs": 5329,
+    "text": "Возраст и особенности. 44 года, предпочитает размеренный темп."
+  },
+  "card:biology:biology-18": {
+    "file": "card-biology-biology-18.mp3",
+    "durationMs": 5329,
+    "text": "Возраст и особенности. 48 лет, отлично слышит тихие звуки."
+  },
+  "card:biology:biology-19": {
+    "file": "card-biology-biology-19.mp3",
+    "durationMs": 4650,
+    "text": "Возраст и особенности. 53 года, высокая гибкость."
+  },
+  "card:biology:biology-20": {
+    "file": "card-biology-biology-20.mp3",
+    "durationMs": 4676,
+    "text": "Возраст и особенности. 60 лет, тренированная память."
+  },
+  "card:biology:biology-21": {
+    "file": "card-biology-biology-21.mp3",
+    "durationMs": 5303,
+    "text": "Возраст и особенности. 28 лет, легко засыпает при шуме."
+  },
+  "card:biology:biology-22": {
+    "file": "card-biology-biology-22.mp3",
+    "durationMs": 5956,
+    "text": "Возраст и особенности. 36 лет, хорошо переносит долгие пешие переходы."
+  },
+  "card:biology:biology-23": {
+    "file": "card-biology-biology-23.mp3",
+    "durationMs": 4598,
+    "text": "Возраст и особенности. 42 года, аккуратный почерк."
+  },
+  "card:biology:biology-24": {
+    "file": "card-biology-biology-24.mp3",
+    "durationMs": 5277,
+    "text": "Возраст и особенности. 56 лет, отлично различает цвета."
+  },
+  "card:health:health-01": {
+    "file": "card-health-health-01.mp3",
+    "durationMs": 4676,
+    "text": "Здоровье. Здоровье стабильное, регулярно проходит осмотры."
+  },
+  "card:health:health-02": {
+    "file": "card-health-health-02.mp3",
+    "durationMs": 3709,
+    "text": "Здоровье. Сезонная аллергия на пыльцу."
+  },
+  "card:health:health-03": {
+    "file": "card-health-health-03.mp3",
+    "durationMs": 4833,
+    "text": "Здоровье. Зрение корректируется очками; есть запасная пара."
+  },
+  "card:health:health-04": {
+    "file": "card-health-health-04.mp3",
+    "durationMs": 4493,
+    "text": "Здоровье. Иногда болит спина после долгого сидения."
+  },
+  "card:health:health-05": {
+    "file": "card-health-health-05.mp3",
+    "durationMs": 3500,
+    "text": "Здоровье. Нужно следить за режимом сна."
+  },
+  "card:health:health-06": {
+    "file": "card-health-health-06.mp3",
+    "durationMs": 3631,
+    "text": "Здоровье. Чувствительность к громким звукам."
+  },
+  "card:health:health-07": {
+    "file": "card-health-health-07.mp3",
+    "durationMs": 3997,
+    "text": "Здоровье. Мигрень; знает, как вовремя отдыхать."
+  },
+  "card:health:health-08": {
+    "file": "card-health-health-08.mp3",
+    "durationMs": 3344,
+    "text": "Здоровье. Не переносит лактозу."
+  },
+  "card:health:health-09": {
+    "file": "card-health-health-09.mp3",
+    "durationMs": 4415,
+    "text": "Здоровье. Растяжение запястья почти восстановилось."
+  },
+  "card:health:health-10": {
+    "file": "card-health-health-10.mp3",
+    "durationMs": 3553,
+    "text": "Здоровье. Аллергия на кошачью шерсть."
+  },
+  "card:health:health-11": {
+    "file": "card-health-health-11.mp3",
+    "durationMs": 3448,
+    "text": "Здоровье. Кариес, зуб пока не болит."
+  },
+  "card:health:health-12": {
+    "file": "card-health-health-12.mp3",
+    "durationMs": 4232,
+    "text": "Здоровье. Морская болезнь в движущемся транспорте."
+  },
+  "card:health:health-13": {
+    "file": "card-health-health-13.mp3",
+    "durationMs": 3579,
+    "text": "Здоровье. Чувствительность к яркому свету."
+  },
+  "card:health:health-14": {
+    "file": "card-health-health-14.mp3",
+    "durationMs": 4023,
+    "text": "Здоровье. Сухая кожа в холодном воздухе."
+  },
+  "card:health:health-15": {
+    "file": "card-health-health-15.mp3",
+    "durationMs": 4180,
+    "text": "Здоровье. Хроническая изжога, контролирует питание."
+  },
+  "card:health:health-16": {
+    "file": "card-health-health-16.mp3",
+    "durationMs": 4362,
+    "text": "Здоровье. Старая травма колена, полезны упражнения."
+  },
+  "card:health:health-17": {
+    "file": "card-health-health-17.mp3",
+    "durationMs": 3944,
+    "text": "Здоровье. Предпочитает тихое место для сна."
+  },
+  "card:health:health-18": {
+    "file": "card-health-health-18.mp3",
+    "durationMs": 3762,
+    "text": "Здоровье. Редкие приступы бессонницы."
+  },
+  "card:health:health-19": {
+    "file": "card-health-health-19.mp3",
+    "durationMs": 3553,
+    "text": "Здоровье. Слабо переносит духоту."
+  },
+  "card:health:health-20": {
+    "file": "card-health-health-20.mp3",
+    "durationMs": 4049,
+    "text": "Здоровье. Очень быстро устают глаза от экранов."
+  },
+  "card:health:health-21": {
+    "file": "card-health-health-21.mp3",
+    "durationMs": 5277,
+    "text": "Здоровье. Здоровье стабильное, недавно закончил курс реабилитации."
+  },
+  "card:health:health-22": {
+    "file": "card-health-health-22.mp3",
+    "durationMs": 4702,
+    "text": "Здоровье. Носит слуховой аппарат; имеет запас батареек."
+  },
+  "card:health:health-23": {
+    "file": "card-health-health-23.mp3",
+    "durationMs": 4206,
+    "text": "Здоровье. После операции полностью восстановился."
+  },
+  "card:health:health-24": {
+    "file": "card-health-health-24.mp3",
+    "durationMs": 3657,
+    "text": "Здоровье. Не переносит острую пищу."
+  },
+  "card:health:health-25": {
+    "file": "card-health-health-25.mp3",
+    "durationMs": 3500,
+    "text": "Здоровье. Часто мёрзнут пальцы рук."
+  },
+  "card:health:health-26": {
+    "file": "card-health-health-26.mp3",
+    "durationMs": 4702,
+    "text": "Здоровье. Легкая пищевая аллергия, знает перечень аллергенов."
+  },
+  "card:hobby:hobby-01": {
+    "file": "card-hobby-hobby-01.mp3",
+    "durationMs": 4493,
+    "text": "Увлечение. Выращивает зелёный лук к новогоднему столу."
+  },
+  "card:hobby:hobby-02": {
+    "file": "card-hobby-hobby-02.mp3",
+    "durationMs": 5564,
+    "text": "Увлечение. Каждый декабрь придумывает домашний чемпионат по настольным играм."
+  },
+  "card:hobby:hobby-03": {
+    "file": "card-hobby-hobby-03.mp3",
+    "durationMs": 4101,
+    "text": "Увлечение. Любит чинить старые радиоприёмники."
+  },
+  "card:hobby:hobby-04": {
+    "file": "card-hobby-hobby-04.mp3",
+    "durationMs": 4049,
+    "text": "Увлечение. Вяжет тёплые носки за один вечер."
+  },
+  "card:hobby:hobby-05": {
+    "file": "card-hobby-hobby-05.mp3",
+    "durationMs": 4833,
+    "text": "Увлечение. Снимает новогодние видеопоздравления соседям."
+  },
+  "card:hobby:hobby-06": {
+    "file": "card-hobby-hobby-06.mp3",
+    "durationMs": 4127,
+    "text": "Увлечение. Собирает бумажные карты городов."
+  },
+  "card:hobby:hobby-07": {
+    "file": "card-hobby-hobby-07.mp3",
+    "durationMs": 4101,
+    "text": "Увлечение. Учит трюки с обычной колодой карт."
+  },
+  "card:hobby:hobby-08": {
+    "file": "card-hobby-hobby-08.mp3",
+    "durationMs": 4545,
+    "text": "Увлечение. Печёт хлеб на закваске и имбирные пряники."
+  },
+  "card:hobby:hobby-09": {
+    "file": "card-hobby-hobby-09.mp3",
+    "durationMs": 5042,
+    "text": "Увлечение. Играет на гармони и знает шуточные зимние песни."
+  },
+  "card:hobby:hobby-10": {
+    "file": "card-hobby-hobby-10.mp3",
+    "durationMs": 4153,
+    "text": "Увлечение. Превращает остатки продуктов в ужин."
+  },
+  "card:hobby:hobby-11": {
+    "file": "card-hobby-hobby-11.mp3",
+    "durationMs": 4284,
+    "text": "Увлечение. Рисует комиксы о бытовых катастрофах."
+  },
+  "card:hobby:hobby-12": {
+    "file": "card-hobby-hobby-12.mp3",
+    "durationMs": 4650,
+    "text": "Увлечение. Мастерит ёлочные игрушки из ивовых прутьев."
+  },
+  "card:hobby:hobby-13": {
+    "file": "card-hobby-hobby-13.mp3",
+    "durationMs": 4415,
+    "text": "Увлечение. Пакует подарки так, что даже скотча не видно."
+  },
+  "card:hobby:hobby-14": {
+    "file": "card-hobby-hobby-14.mp3",
+    "durationMs": 3971,
+    "text": "Увлечение. Содержит комнатные растения."
+  },
+  "card:hobby:hobby-15": {
+    "file": "card-hobby-hobby-15.mp3",
+    "durationMs": 5486,
+    "text": "Увлечение. Решает кроссворды у телевизора вместо новогодних концертов."
+  },
+  "card:hobby:hobby-16": {
+    "file": "card-hobby-hobby-16.mp3",
+    "durationMs": 4441,
+    "text": "Увлечение. Наблюдает за звёздным небом в зимние ночи."
+  },
+  "card:hobby:hobby-17": {
+    "file": "card-hobby-hobby-17.mp3",
+    "durationMs": 4336,
+    "text": "Увлечение. Собирает миниатюрные модели поездов."
+  },
+  "card:hobby:hobby-18": {
+    "file": "card-hobby-hobby-18.mp3",
+    "durationMs": 4571,
+    "text": "Увлечение. Участвует в любительских театральных постановках."
+  },
+  "card:hobby:hobby-19": {
+    "file": "card-hobby-hobby-19.mp3",
+    "durationMs": 4127,
+    "text": "Увлечение. Фотографирует необычные вывески."
+  },
+  "card:hobby:hobby-20": {
+    "file": "card-hobby-hobby-20.mp3",
+    "durationMs": 4389,
+    "text": "Увлечение. Устраивает новогодние квартирные квесты."
+  },
+  "card:hobby:hobby-21": {
+    "file": "card-hobby-hobby-21.mp3",
+    "durationMs": 3527,
+    "text": "Увлечение. Занимается ориентированием."
+  },
+  "card:hobby:hobby-22": {
+    "file": "card-hobby-hobby-22.mp3",
+    "durationMs": 5433,
+    "text": "Увлечение. Ведёт бумажный дневник погоды и сравнивает снега по годам."
+  },
+  "card:hobby:hobby-23": {
+    "file": "card-hobby-hobby-23.mp3",
+    "durationMs": 4519,
+    "text": "Увлечение. Делает деревянных снеговиков и игрушки."
+  },
+  "card:hobby:hobby-24": {
+    "file": "card-hobby-hobby-24.mp3",
+    "durationMs": 4911,
+    "text": "Увлечение. Составляет семейные рецепты праздничных салатов."
+  },
+  "card:hobby:hobby-25": {
+    "file": "card-hobby-hobby-25.mp3",
+    "durationMs": 3788,
+    "text": "Увлечение. Коллекционирует смешные этикетки."
+  },
+  "card:hobby:hobby-26": {
+    "file": "card-hobby-hobby-26.mp3",
+    "durationMs": 5146,
+    "text": "Увлечение. Восстанавливает старые семейные фотографии Нового года."
+  },
+  "card:hobby:hobby-27": {
+    "file": "card-hobby-hobby-27.mp3",
+    "durationMs": 4519,
+    "text": "Увлечение. Смотрит трансляции шахматных турниров."
+  },
+  "card:hobby:hobby-28": {
+    "file": "card-hobby-hobby-28.mp3",
+    "durationMs": 4389,
+    "text": "Увлечение. Придумывает загадки для новогодних игр."
+  },
+  "card:hobby:hobby-29": {
+    "file": "card-hobby-hobby-29.mp3",
+    "durationMs": 3971,
+    "text": "Увлечение. Тренирует поисковых собак в клубе."
+  },
+  "card:hobby:hobby-30": {
+    "file": "card-hobby-hobby-30.mp3",
+    "durationMs": 3500,
+    "text": "Увлечение. Занимается каллиграфией."
+  },
+  "card:inventory:inventory-01": {
+    "file": "card-inventory-inventory-01.mp3",
+    "durationMs": 4807,
+    "text": "Багаж. Ручная кофемолка, килограмм кофе и пачка корицы."
+  },
+  "card:inventory:inventory-02": {
+    "file": "card-inventory-inventory-02.mp3",
+    "durationMs": 3709,
+    "text": "Багаж. Набор прочных иголок и ниток."
+  },
+  "card:inventory:inventory-03": {
+    "file": "card-inventory-inventory-03.mp3",
+    "durationMs": 4441,
+    "text": "Багаж. Тетрадь с семейными рецептами праздничного стола."
+  },
+  "card:inventory:inventory-04": {
+    "file": "card-inventory-inventory-04.mp3",
+    "durationMs": 3997,
+    "text": "Багаж. Пять метров плотной водостойкой ткани."
+  },
+  "card:inventory:inventory-05": {
+    "file": "card-inventory-inventory-05.mp3",
+    "durationMs": 4049,
+    "text": "Багаж. Десять упаковок семян огородных культур."
+  },
+  "card:inventory:inventory-06": {
+    "file": "card-inventory-inventory-06.mp3",
+    "durationMs": 4258,
+    "text": "Багаж. Пара налобных фонарей с запасными батарейками."
+  },
+  "card:inventory:inventory-07": {
+    "file": "card-inventory-inventory-07.mp3",
+    "durationMs": 4571,
+    "text": "Багаж. Ящик сухих специй для согревающих напитков."
+  },
+  "card:inventory:inventory-08": {
+    "file": "card-inventory-inventory-08.mp3",
+    "durationMs": 5120,
+    "text": "Багаж. Ножницы, скотч, бумага и пять испорченных подарочных бантов."
+  },
+  "card:inventory:inventory-09": {
+    "file": "card-inventory-inventory-09.mp3",
+    "durationMs": 4493,
+    "text": "Багаж. Большой справочник по устройству бытовых приборов."
+  },
+  "card:inventory:inventory-10": {
+    "file": "card-inventory-inventory-10.mp3",
+    "durationMs": 3605,
+    "text": "Багаж. Ручной насос и переходники."
+  },
+  "card:inventory:inventory-11": {
+    "file": "card-inventory-inventory-11.mp3",
+    "durationMs": 4180,
+    "text": "Багаж. Набор новогодних настольных головоломок."
+  },
+  "card:inventory:inventory-12": {
+    "file": "card-inventory-inventory-12.mp3",
+    "durationMs": 4754,
+    "text": "Багаж. Два термоса по литру, один с рисунком Деда Мороза."
+  },
+  "card:inventory:inventory-13": {
+    "file": "card-inventory-inventory-13.mp3",
+    "durationMs": 4624,
+    "text": "Багаж. Мешок сухого гороха и банка зелёного горошка."
+  },
+  "card:inventory:inventory-14": {
+    "file": "card-inventory-inventory-14.mp3",
+    "durationMs": 4702,
+    "text": "Багаж. Компактная солнечная панель и совместимый аккумулятор."
+  },
+  "card:inventory:inventory-15": {
+    "file": "card-inventory-inventory-15.mp3",
+    "durationMs": 3239,
+    "text": "Багаж. Набор мыла и щёток."
+  },
+  "card:inventory:inventory-16": {
+    "file": "card-inventory-inventory-16.mp3",
+    "durationMs": 4310,
+    "text": "Багаж. Запас прочных перчаток разных размеров."
+  },
+  "card:inventory:inventory-17": {
+    "file": "card-inventory-inventory-17.mp3",
+    "durationMs": 2926,
+    "text": "Багаж. Ручной метроном."
+  },
+  "card:inventory:inventory-18": {
+    "file": "card-inventory-inventory-18.mp3",
+    "durationMs": 3709,
+    "text": "Багаж. Разборная сушилка для белья."
+  },
+  "card:inventory:inventory-19": {
+    "file": "card-inventory-inventory-19.mp3",
+    "durationMs": 4362,
+    "text": "Багаж. Коробка мелков для рисования морозных узоров."
+  },
+  "card:inventory:inventory-20": {
+    "file": "card-inventory-inventory-20.mp3",
+    "durationMs": 4258,
+    "text": "Багаж. Коробка советских новогодних открыток."
+  },
+  "card:inventory:inventory-21": {
+    "file": "card-inventory-inventory-21.mp3",
+    "durationMs": 2821,
+    "text": "Багаж. Полевой бинокль."
+  },
+  "card:inventory:inventory-22": {
+    "file": "card-inventory-inventory-22.mp3",
+    "durationMs": 3579,
+    "text": "Багаж. Три рулона прозрачной плёнки."
+  },
+  "card:inventory:inventory-23": {
+    "file": "card-inventory-inventory-23.mp3",
+    "durationMs": 3500,
+    "text": "Багаж. Радиоприёмник на батарейках."
+  },
+  "card:inventory:inventory-24": {
+    "file": "card-inventory-inventory-24.mp3",
+    "durationMs": 3918,
+    "text": "Багаж. Дорожный набор посуды на шесть персон."
+  },
+  "card:inventory:inventory-25": {
+    "file": "card-inventory-inventory-25.mp3",
+    "durationMs": 3997,
+    "text": "Багаж. Пять мотков прочной лески для рукоделия."
+  },
+  "card:inventory:inventory-26": {
+    "file": "card-inventory-inventory-26.mp3",
+    "durationMs": 4937,
+    "text": "Багаж. Ручная тёрка и кухонные весы — для мимозы и не только."
+  },
+  "card:inventory:inventory-27": {
+    "file": "card-inventory-inventory-27.mp3",
+    "durationMs": 3971,
+    "text": "Багаж. Набор учебников по естествознанию."
+  },
+  "card:inventory:inventory-28": {
+    "file": "card-inventory-inventory-28.mp3",
+    "durationMs": 3736,
+    "text": "Багаж. Сумка с чистыми полотенцами."
+  },
+  "card:inventory:inventory-29": {
+    "file": "card-inventory-inventory-29.mp3",
+    "durationMs": 4310,
+    "text": "Багаж. 48 одинаковых кружек со снеговиками."
+  },
+  "card:inventory:inventory-30": {
+    "file": "card-inventory-inventory-30.mp3",
+    "durationMs": 5016,
+    "text": "Багаж. Портативная колонка без интернета и три запасных кабеля."
+  },
+  "card:inventory:inventory-31": {
+    "file": "card-inventory-inventory-31.mp3",
+    "durationMs": 5851,
+    "text": "Багаж. Один большой календарь на 2027 год с отмеченными праздниками."
+  },
+  "card:inventory:inventory-32": {
+    "file": "card-inventory-inventory-32.mp3",
+    "durationMs": 5355,
+    "text": "Багаж. Механический будильник, который слышит весь этаж и куранты заглушит."
+  },
+  "card:fact:fact-01": {
+    "file": "card-fact-fact-01.mp3",
+    "durationMs": 5747,
+    "text": "Личный факт. Обещает начать новую жизнь с первого января, но год не уточняет."
+  },
+  "card:fact:fact-02": {
+    "file": "card-fact-fact-02.mp3",
+    "durationMs": 5486,
+    "text": "Личный факт. Умеет назвать все остановки любимого маршрута, даже под снегом."
+  },
+  "card:fact:fact-03": {
+    "file": "card-fact-fact-03.mp3",
+    "durationMs": 4728,
+    "text": "Личный факт. В прошлом году устроил Новый год без электричества."
+  },
+  "card:fact:fact-04": {
+    "file": "card-fact-fact-04.mp3",
+    "durationMs": 4833,
+    "text": "Личный факт. Раз в месяц меняет расположение всех вещей дома."
+  },
+  "card:fact:fact-05": {
+    "file": "card-fact-fact-05.mp3",
+    "durationMs": 6034,
+    "text": "Личный факт. Выиграл домашний новогодний конкурс по объяснению бессмысленной инструкции."
+  },
+  "card:fact:fact-06": {
+    "file": "card-fact-fact-06.mp3",
+    "durationMs": 5433,
+    "text": "Личный факт. Ведёт список вещей, которые кто-то когда-нибудь обещал вернуть."
+  },
+  "card:fact:fact-07": {
+    "file": "card-fact-fact-07.mp3",
+    "durationMs": 5329,
+    "text": "Личный факт. Всегда приносит на застолье вдвое больше салата, чем нужно."
+  },
+  "card:fact:fact-08": {
+    "file": "card-fact-fact-08.mp3",
+    "durationMs": 4493,
+    "text": "Личный факт. Умеет договориться о скидке даже на барахолке."
+  },
+  "card:fact:fact-09": {
+    "file": "card-fact-fact-09.mp3",
+    "durationMs": 4807,
+    "text": "Личный факт. Путает право и лево, если пробирается по сугробам."
+  },
+  "card:fact:fact-10": {
+    "file": "card-fact-fact-10.mp3",
+    "durationMs": 5512,
+    "text": "Личный факт. Может два часа объяснять правила новой игры, даже после курантов."
+  },
+  "card:fact:fact-11": {
+    "file": "card-fact-fact-11.mp3",
+    "durationMs": 4676,
+    "text": "Личный факт. Делит продукты поровну до последнего мандарина."
+  },
+  "card:fact:fact-12": {
+    "file": "card-fact-fact-12.mp3",
+    "durationMs": 5355,
+    "text": "Личный факт. Не умеет хранить сюрприз дольше суток, а подарки до полуночи."
+  },
+  "card:fact:fact-13": {
+    "file": "card-fact-fact-13.mp3",
+    "durationMs": 5433,
+    "text": "Личный факт. Считает, что у каждой ёлочной игрушки должна быть своя коробочка."
+  },
+  "card:fact:fact-14": {
+    "file": "card-fact-fact-14.mp3",
+    "durationMs": 5016,
+    "text": "Личный факт. В свободное время помогает соседям с мелким ремонтом."
+  },
+  "card:fact:fact-15": {
+    "file": "card-fact-fact-15.mp3",
+    "durationMs": 4127,
+    "text": "Личный факт. Записывает все расходы до рубля."
+  },
+  "card:fact:fact-16": {
+    "file": "card-fact-fact-16.mp3",
+    "durationMs": 4937,
+    "text": "Личный факт. Никогда не выбрасывает коробки от подарков и техники."
+  },
+  "card:fact:fact-17": {
+    "file": "card-fact-fact-17.mp3",
+    "durationMs": 4206,
+    "text": "Личный факт. Хорошо помнит лица, но забывает имена."
+  },
+  "card:fact:fact-18": {
+    "file": "card-fact-fact-18.mp3",
+    "durationMs": 4467,
+    "text": "Личный факт. Семь лет живёт с одним комнатным растением."
+  },
+  "card:fact:fact-19": {
+    "file": "card-fact-fact-19.mp3",
+    "durationMs": 5512,
+    "text": "Личный факт. Распределяет ночные дежурства так, что никто не пропускает праздник."
+  },
+  "card:fact:fact-20": {
+    "file": "card-fact-fact-20.mp3",
+    "durationMs": 5355,
+    "text": "Личный факт. Может рассмешить человека без единого слова, даже в январе."
+  },
+  "card:fact:fact-21": {
+    "file": "card-fact-fact-21.mp3",
+    "durationMs": 4389,
+    "text": "Личный факт. В споре первым предлагает проголосовать."
+  },
+  "card:fact:fact-22": {
+    "file": "card-fact-fact-22.mp3",
+    "durationMs": 4075,
+    "text": "Личный факт. Читает инструкцию даже от хлопушки."
+  },
+  "card:fact:fact-23": {
+    "file": "card-fact-fact-23.mp3",
+    "durationMs": 4441,
+    "text": "Личный факт. Постоянно забывает, где оставил телефон."
+  },
+  "card:fact:fact-24": {
+    "file": "card-fact-fact-24.mp3",
+    "durationMs": 5146,
+    "text": "Личный факт. Знает, как помирить людей, спорящих о домашних обязанностях."
+  },
+  "card:fact:fact-25": {
+    "file": "card-fact-fact-25.mp3",
+    "durationMs": 5642,
+    "text": "Личный факт. Однажды провёл все январские праздники без интернета и не скучал."
+  },
+  "card:fact:fact-26": {
+    "file": "card-fact-fact-26.mp3",
+    "durationMs": 6060,
+    "text": "Личный факт. Считает, что лучшее время для уборки — когда уже пришли новогодние гости."
+  },
+  "card:fact:fact-27": {
+    "file": "card-fact-fact-27.mp3",
+    "durationMs": 5355,
+    "text": "Личный факт. Каждого нового знакомого спрашивает про любимый праздничный салат."
+  },
+  "card:fact:fact-28": {
+    "file": "card-fact-fact-28.mp3",
+    "durationMs": 4545,
+    "text": "Личный факт. Бывший капитан дворовой команды по снежкам."
+  },
+  "card:fact:fact-29": {
+    "file": "card-fact-fact-29.mp3",
+    "durationMs": 4676,
+    "text": "Личный факт. Хранит инструкцию даже от сломанной стиральной машины."
+  },
+  "card:fact:fact-30": {
+    "file": "card-fact-fact-30.mp3",
+    "durationMs": 5016,
+    "text": "Личный факт. Умеет придумывать смешные прозвища бытовым предметам."
+  },
+  "card:fact:fact-31": {
+    "file": "card-fact-fact-31.mp3",
+    "durationMs": 5224,
+    "text": "Личный факт. В трудные моменты включает режим «сначала чай и мандарин»."
+  },
+  "card:fact:fact-32": {
+    "file": "card-fact-fact-32.mp3",
+    "durationMs": 5224,
+    "text": "Личный факт. Всегда проверяет, закрыты ли окна перед выходом на салют."
+  },
+  "scenario-white-week-catastrophe": {
+    "file": "scenario-white-week-catastrophe.mp3",
+    "durationMs": 9900,
+    "text": "Белая неделя. За ночь перед Новым годом снег засыпал дороги маленького волжского города. Метель возвращается волнами, помощь задерживается до весны."
+  },
+  "scenario-white-week-shelter": {
+    "file": "scenario-white-week-shelter.mp3",
+    "durationMs": 8568,
+    "text": "Ваше убежище. Укрытие под старым спорткомплексом; теплообменник, мастерская, настольный хоккей. Праздничные припасы на исходе."
+  },
+  "scenario-silent-city-catastrophe": {
+    "file": "scenario-silent-city-catastrophe.mp3",
+    "durationMs": 11860,
+    "text": "Последняя гирлянда. 31 декабря по всей стране погасли цифровые сети и остановилась автоматика. Районы города остались без привычной связи, но праздновать никто не запретил."
+  },
+  "scenario-silent-city-shelter": {
+    "file": "scenario-silent-city-shelter.mp3",
+    "durationMs": 8255,
+    "text": "Ваше убежище. Убежище под архивом, ручные инструменты, бумага, ёлочные украшения. Электропитание ограничено."
+  },
+  "scenario-long-night-catastrophe": {
+    "file": "scenario-long-night-catastrophe.mp3",
+    "durationMs": 10475,
+    "text": "Полярная пауза. После зимнего солнцестояния наступили необычно долгие сумерки. Мороз усиливается, растения растут хуже, все забывают, какой сегодня день."
+  },
+  "scenario-long-night-shelter": {
+    "file": "scenario-long-night-shelter.mp3",
+    "durationMs": 6609,
+    "text": "Ваше убежище. Научный комплекс с теплицей, батареями, одной лампой выращивания и огромным календарём."
+  },
+  "scenario-water-map-catastrophe": {
+    "file": "scenario-water-map-catastrophe.mp3",
+    "durationMs": 10318,
+    "text": "Волга подо льдом. Сильная оттепель сменилась морозом, изменила береговую линию и отрезала привычные дороги. Дальние поездки невозможны до весны."
+  },
+  "scenario-water-map-shelter": {
+    "file": "scenario-water-map-shelter.mp3",
+    "durationMs": 7314,
+    "text": "Ваше убежище. Сухой этаж старой гидростанции, ручные насосы, маленький склад и ёлка из кабинета директора."
+  },
+  "scenario-seed-season-catastrophe": {
+    "file": "scenario-seed-season-catastrophe.mp3",
+    "durationMs": 11703,
+    "text": "Оливье без картошки. Перед Новым годом болезнь растений уничтожила значительную часть запасов овощей. Уцелевшие семена берегут до весны, а праздничный стол становится задачей на изобретательность."
+  },
+  "scenario-seed-season-shelter": {
+    "file": "scenario-seed-season-shelter.mp3",
+    "durationMs": 7497,
+    "text": "Ваше убежище. Семенной архив с маленькой теплицей, запасом круп, библиотекой и записной книжкой местного повара."
+  },
+  "scenario-cold-switch-catastrophe": {
+    "file": "scenario-cold-switch-catastrophe.mp3",
+    "durationMs": 11886,
+    "text": "Мороз и тишина. В новогоднюю ночь остановилась большая часть инфраструктуры Рыбинска. Внешние службы недоступны на несколько месяцев; нужно сохранить привычный быт и позже восстановить район."
+  },
+  "scenario-cold-switch-shelter": {
+    "file": "scenario-cold-switch-shelter.mp3",
+    "durationMs": 7471,
+    "text": "Ваше убежище. Подземное помещение старого холодильного предприятия, аварийное тепло, столовая и ремонтные материалы."
+  },
+  "scenario-fog-circle-catastrophe": {
+    "file": "scenario-fog-circle-catastrophe.mp3",
+    "durationMs": 10815,
+    "text": "Туман над Волгой. В канун Нового года необычный ледяной туман накрыл город и окрестности. В нескольких уцелевших посёлках сложно обмениваться товарами и сведениями."
+  },
+  "scenario-fog-circle-shelter": {
+    "file": "scenario-fog-circle-shelter.mp3",
+    "durationMs": 8072,
+    "text": "Ваше убежище. Подземный комплекс с навигационной картой, комнатой связи, складом зимней одежды и коробкой бенгальских огней без спичек."
+  },
+  "scenario-quiet-air-catastrophe": {
+    "file": "scenario-quiet-air-catastrophe.mp3",
+    "durationMs": 11781,
+    "text": "Январь без ветра. После курантов местность надолго лишилась привычных воздушных потоков. Погода и работа энергосистем изменились, мороз держится, освобождённые дороги снова замерзают."
+  },
+  "scenario-quiet-air-shelter": {
+    "file": "scenario-quiet-air-shelter.mp3",
+    "durationMs": 8882,
+    "text": "Ваше убежище. Старая метеостанция под землёй: резервное питание, санитарный блок, тесная общая комната с новогодним плакатом."
+  }
+}

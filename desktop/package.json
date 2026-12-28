@@ -24,6 +24,8 @@
       "server.cjs",
       "web/**/*",
       "defaults.json",
+      "voice/**/*",
+      "winter.json",
       "package.json"
     ],
     "directories": {
