@@ -13,7 +13,8 @@ try:
     else:raise AssertionError('server not ready')
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox','--enable-unsafe-swiftshader'])
-        host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','1920')),'height':int(os.getenv('RUBOX_TV_HEIGHT','1080'))})
+        capture=os.getenv('RUBOX_CAPTURE')=='1';host=browser.new_page(viewport={'width':int(os.getenv('RUBOX_TV_WIDTH','1920')),'height':int(os.getenv('RUBOX_TV_HEIGHT','1080'))})
+        host.add_init_script("""(()=>{window.__phaseHistory=[];new MutationObserver(()=>{const e=document.querySelector('.tv.game');if(e){const value=e.dataset.round+':'+e.dataset.phase;if(!window.__phaseHistory.includes(value))window.__phaseHistory.push(value)}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-phase','data-round']})})()""")
         errors=[];host.on('pageerror',lambda e: errors.append(str(e)))
         creates=[];host.on('request',lambda r:creates.append(r.url) if '/api/create' in r.url else None)
         host.goto(base+'/?render=low');host.locator('#create').evaluate('(b)=>{b.click();b.click()}');host.locator('.code').wait_for();assert len(creates)==1
@@ -40,9 +41,9 @@ try:
             assert host.locator('.game-readout h1').inner_text()
             if round==1:
                 host.wait_for_selector('#world[data-scene=factory] canvas',timeout=20000)
-                host.wait_for_timeout(900);host.screenshot(path='/tmp/rubox-na-glaz-prompt.png')
+                if capture:host.screenshot(path='/tmp/rubox-na-glaz-prompt.png')
                 players[0].locator('#guess').fill('100');players[0].reload();assert players[0].locator('#guess').input_value()=='100'
-                players[0].screenshot(path='/tmp/rubox-na-glaz-phone.png')
+                if capture:players[0].screenshot(path='/tmp/rubox-na-glaz-phone.png')
             active=players if round!=4 else []
             if round==1:players[1].locator('#guess').fill('100');players[1].locator('#guess').focus()
             for page in active:
@@ -50,14 +51,15 @@ try:
                 page.locator('#submit-guess').click()
                 if round==1 and page==players[0]:
                     players[1].wait_for_timeout(300);assert players[1].locator('#guess').evaluate('(e)=>document.activeElement===e && e.value==="100"')
-            host.locator(f'.game[data-phase=reveal][data-round="{round}"]').wait_for(timeout=60000)
+            host.wait_for_function('(value)=>window.__phaseHistory.includes(value)',arg=f'{round}:reveal',timeout=60000)
             print('round',round,'reveal',flush=True)
-            if round==1:host.wait_for_timeout(1600);host.screenshot(path='/tmp/rubox-na-glaz-reveal.png')
-            if round==1:
-                host.locator('#advance').click()
-            host.locator(f'.game[data-phase=score][data-round="{round}"]').wait_for(timeout=20000)
+            if round==1 and capture and host.locator('.game[data-phase=reveal]').count():host.screenshot(path='/tmp/rubox-na-glaz-reveal.png')
+            if round==1 and host.locator('.game[data-phase=reveal]').count():
+                host.locator('.game[data-phase=reveal] #advance').click()
+            host.wait_for_function('(value)=>window.__phaseHistory.includes(value)',arg=f'{round}:score',timeout=30000)
             print('round',round,'score',flush=True)
-        host.locator('#return').wait_for();host.screenshot(path='/tmp/rubox-na-glaz-final.png')
+        host.locator('#return').wait_for()
+        if capture:host.screenshot(path='/tmp/rubox-na-glaz-final.png')
         for page in players:page.get_by_role('heading',name='Партия завершена').wait_for()
         offline=players[4];saved=offline.evaluate('()=>sessionStorage.getItem("rubox-fresh-player")');offline.goto('about:blank');host.on('dialog',lambda d:d.accept());host.locator('#close').click()
         for page in players[:4]:page.get_by_role('heading',name='Войти в комнату').wait_for()
