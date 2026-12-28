@@ -38,7 +38,30 @@
       "audio_fetched": false,
       "group": "drawful2",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/442070/59626/d3c3729f26f2a809bd9322f833fd92711391bd39/1750531181/dash_h264.mpd?t=1466442432",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 62.2,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          23.256567,
+          32.399033,
+          38.772067,
+          38.872167,
+          40.206833,
+          50.6506
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/5054700/1929636341/f61c8ea390a843c8815b003c174548ec7b141d15/1794501444/dash_h264.mpd?t=1794501614",
@@ -49,7 +72,42 @@
       "audio_fetched": false,
       "group": "fakinxl",
       "trailer": "trailer-01",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/5054700/1929636341/f61c8ea390a843c8815b003c174548ec7b141d15/1794501444/dash_h264.mpd?t=1794501614",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 30,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.533333,
+          3.233333,
+          3.466667,
+          6.666667,
+          8.166667,
+          9.533333,
+          10.3,
+          11.833333,
+          13.766667,
+          15.8,
+          16.366667,
+          17.066667,
+          19.366667,
+          22.2,
+          24.366667,
+          25.266667,
+          25.366667,
+          28.066667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/5054700/152200783/4f3a1334270a47553b5bfb84f9cf9bd9bfe70e4e/1788413372/dash_h264.mpd?t=1794501615",
@@ -60,7 +118,44 @@
       "audio_fetched": false,
       "group": "fakinxl",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/5054700/152200783/4f3a1334270a47553b5bfb84f9cf9bd9bfe70e4e/1788413372/dash_h264.mpd?t=1794501615",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 55,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          4.8,
+          13.5,
+          14.666667,
+          16.366667,
+          17.766667,
+          19.166667,
+          20.6,
+          21.233333,
+          21.366667,
+          22.766667,
+          32.133333,
+          33.066667,
+          33.7,
+          34.566667,
+          35.666667,
+          35.733333,
+          36.966667,
+          43.366667,
+          46.633333,
+          47.8
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1111940/275754/13797ee57d60ef1f3708909d0b7e551d8e6ffba5/1750620525/dash_h264.mpd?t=1635966623",
@@ -71,7 +166,24 @@
       "audio_fetched": false,
       "group": "interlash",
       "trailer": "trailer-01",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1111940/275754/13797ee57d60ef1f3708909d0b7e551d8e6ffba5/1750620525/dash_h264.mpd?t=1635966623",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 70.3,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/734278/c0e616108483f7a5832cba808c4a0fa20dcfc12c/1750818036/dash_h264.mpd?t=1722530218",
@@ -82,7 +194,38 @@
       "audio_fetched": false,
       "group": "naughty",
       "trailer": "trailer-01",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/734278/c0e616108483f7a5832cba808c4a0fa20dcfc12c/1750818036/dash_h264.mpd?t=1722530218",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 59.9,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          5.9059,
+          7.4074,
+          14.848167,
+          16.4164,
+          18.385033,
+          24.457767,
+          31.898533,
+          33.1331,
+          35.2352,
+          42.609233,
+          43.1431,
+          43.676967,
+          44.010633,
+          49.7497
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/816900/86099da82bb52d2e89a9970b1ea4a2a61ab500d8/1750818039/dash_h264.mpd?t=1738692798",
@@ -93,7 +236,39 @@
       "audio_fetched": false,
       "group": "naughty",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/816900/86099da82bb52d2e89a9970b1ea4a2a61ab500d8/1750818039/dash_h264.mpd?t=1738692798",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 29.8,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.466667,
+          1.5,
+          2.6,
+          3.766667,
+          4.966667,
+          7.166667,
+          7.766667,
+          9.266667,
+          11.933333,
+          13.966667,
+          20.833333,
+          23.2,
+          24.6,
+          29.266667,
+          29.366667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/816362/39139e7cc2ac1e18fbd21bd3b16a292911457f7a/1750818038/dash_h264.mpd?t=1738692801",
@@ -104,7 +279,30 @@
       "audio_fetched": false,
       "group": "naughty",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/816362/39139e7cc2ac1e18fbd21bd3b16a292911457f7a/1750818038/dash_h264.mpd?t=1738692801",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 29.8,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          5.8,
+          8,
+          12.466667,
+          14.8,
+          19.8,
+          22.533333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/816901/a9c6704991c64f65e807e83e739691a0ec788403/1750818043/dash_h264.mpd?t=1738692803",
@@ -115,7 +313,34 @@
       "audio_fetched": false,
       "group": "naughty",
       "trailer": "trailer-04",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2652000/816901/a9c6704991c64f65e807e83e739691a0ec788403/1750818043/dash_h264.mpd?t=1738692803",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 23.5,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          5.066667,
+          7.3,
+          8.566667,
+          9.933333,
+          12.066667,
+          14.9,
+          17.666667,
+          17.7,
+          17.733333,
+          18.166667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27580/5267342d8486fee974216e4b33882f81612b1b43/1750509843/dash_h264.mpd?t=1447365115",
@@ -160,7 +385,48 @@
       "audio_fetched": false,
       "group": "pack01",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27583/689ff3bc8973f78e560cd1c85f15ba2cfaeb7788/1750509844/dash_h264.mpd?t=1447365116",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 60.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9,
+          3,
+          3.1,
+          3.2,
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          5.166667,
+          5.2,
+          7.733333,
+          16.033333,
+          25.233333,
+          31.033333,
+          37.2,
+          43.533333,
+          43.866667,
+          43.933333,
+          51.5
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27584/09b48f84e6f952881f8202e4015873b6b18335dc/1750509846/dash_h264.mpd?t=1447365118",
@@ -171,7 +437,36 @@
       "audio_fetched": false,
       "group": "pack01",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27584/09b48f84e6f952881f8202e4015873b6b18335dc/1750509846/dash_h264.mpd?t=1447365118",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 106.2,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          5.166667,
+          7.7,
+          10.9,
+          22.1,
+          33.933333,
+          64.6,
+          75.2,
+          78.233333,
+          89.466667,
+          97.233333,
+          99.633333,
+          99.766667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27585/c0106e801aeaa851da1c122e2b96497c32739f80/1750509847/dash_h264.mpd?t=1447365118",
@@ -182,7 +477,42 @@
       "audio_fetched": false,
       "group": "pack01",
       "trailer": "trailer-04",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27585/c0106e801aeaa851da1c122e2b96497c32739f80/1750509847/dash_h264.mpd?t=1447365118",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 59,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          4,
+          4.033333,
+          4.166667,
+          4.2,
+          4.266667,
+          4.333333,
+          7.966667,
+          8,
+          8.133333,
+          10.133333,
+          10.166667,
+          10.3,
+          22.6,
+          22.633333,
+          22.766667,
+          50.7,
+          50.733333,
+          50.833333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27586/6760bc7b84bb0f0142a6ba2afb952354ee8b566b/1750509865/dash_h264.mpd?t=1447365118",
@@ -193,7 +523,27 @@
       "audio_fetched": false,
       "group": "pack01",
       "trailer": "trailer-05",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27586/6760bc7b84bb0f0142a6ba2afb952354ee8b566b/1750509865/dash_h264.mpd?t=1447365118",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 55.5,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          4.466667,
+          22.8,
+          34.3
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27587/5e6b90685bec28795c6af2c0c45d219f14e0c454/1750509865/dash_h264.mpd?t=1447365119",
@@ -204,7 +554,30 @@
       "audio_fetched": false,
       "group": "pack01",
       "trailer": "trailer-06",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/331670/27587/5e6b90685bec28795c6af2c0c45d219f14e0c454/1750509865/dash_h264.mpd?t=1447365119",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 58.8,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          4.6,
+          12.133333,
+          21.8,
+          21.866667,
+          25.1,
+          47.766667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43985/a1522d164ae998d885a88bf54ef8e74d52446fb8/1750525684/dash_h264.mpd?t=1447378323",
@@ -255,7 +628,33 @@
       "audio_fetched": false,
       "group": "pack02",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43663/79a125b637acd0c5302c924c8f31f3afc6fca996/1750525678/dash_h264.mpd?t=1447378246",
+        "video_representation_id": "2",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 44.1,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.936267,
+          6.740067,
+          11.3113,
+          28.962267,
+          35.068367,
+          37.704333,
+          37.804433,
+          39.8398,
+          43.8438
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43662/8fbf284e78068bead1de9c82a22c2edeba81377b/1750525672/dash_h264.mpd?t=1447378246",
@@ -266,7 +665,33 @@
       "audio_fetched": false,
       "group": "pack02",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43662/8fbf284e78068bead1de9c82a22c2edeba81377b/1750525672/dash_h264.mpd?t=1447378246",
+        "video_representation_id": "2",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 58.4,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          0.0333667,
+          9.3093,
+          11.3113,
+          14.347667,
+          19.853167,
+          31.097733,
+          45.311933,
+          58.024633,
+          58.058
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43660/37b453a63241401aa1f1015a6dd849a9b1291374/1750525624/dash_h264.mpd?t=1447378246",
@@ -277,7 +702,44 @@
       "audio_fetched": false,
       "group": "pack02",
       "trailer": "trailer-04",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43660/37b453a63241401aa1f1015a6dd849a9b1291374/1750525624/dash_h264.mpd?t=1447378246",
+        "video_representation_id": "2",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 62.5,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          0.0333667,
+          0.233567,
+          4.371033,
+          4.4044,
+          4.571233,
+          7.8078,
+          7.841167,
+          8.041367,
+          15.448767,
+          22.8228,
+          22.856167,
+          22.989633,
+          27.293933,
+          27.4274,
+          42.709333,
+          50.8508,
+          51.3513,
+          56.723333,
+          56.7567,
+          62.128733
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43664/20f948889bf891e2ecf7a4cf0c61f3cf494b79da/1750525683/dash_h264.mpd?t=1447378247",
@@ -288,7 +750,30 @@
       "audio_fetched": false,
       "group": "pack02",
       "trailer": "trailer-05",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43664/20f948889bf891e2ecf7a4cf0c61f3cf494b79da/1750525683/dash_h264.mpd?t=1447378247",
+        "video_representation_id": "2",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 54.1,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          0.0333667,
+          3.3033,
+          8.775433,
+          30.03,
+          46.413033,
+          53.887167
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43661/aecd5e1d2197649e202e83c6732e09a355aeb149/1750525668/dash_h264.mpd?t=1447378246",
@@ -299,7 +784,39 @@
       "audio_fetched": false,
       "group": "pack02",
       "trailer": "trailer-06",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/397460/43661/aecd5e1d2197649e202e83c6732e09a355aeb149/1750525668/dash_h264.mpd?t=1447378246",
+        "video_representation_id": "2",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 43.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          4.7047,
+          7.574233,
+          10.2102,
+          10.443767,
+          12.645967,
+          12.679333,
+          19.052367,
+          20.5205,
+          23.757067,
+          28.094733,
+          33.199833,
+          37.6376,
+          37.9379,
+          43.410033,
+          43.4434
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/434170/72563/6c7f918be67b9b830651ec94099c72881b180b63/1750530543/dash_h264.mpd?t=1473966269",
@@ -452,7 +969,27 @@
       "audio_fetched": false,
       "group": "pack04",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/610180/122671/70657f4ad4f99ed02a0cd8a25fdcc9fcf2e35352/1750562028/dash_h264.mpd?t=1506363313",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 50,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          16.466667,
+          17.766667,
+          29.533333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/774461/187620/b268d84e95729952a67f52f3f29f7cfb638d0c9b/1750582378/dash_h264.mpd?t=1538151940",
@@ -502,7 +1039,36 @@
       "audio_fetched": false,
       "group": "pack05",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/774461/177399/b7e3555578a66edd4ad5375a648bcfce41bfcc5e/1750582373/dash_h264.mpd?t=1534797367",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 14.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.966667,
+          2.033333,
+          2.1,
+          3.933333,
+          4,
+          5.933333,
+          6,
+          8,
+          8.066667,
+          8.133333,
+          10,
+          10.066667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1005300/259763/b6dc8a6fe2537255591829853e4a0b03874947b7/1750605843/dash_h264.mpd?t=1577822418",
@@ -555,7 +1121,36 @@
       "audio_fetched": false,
       "group": "pack06",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1005300/243543/c1b8d5313b5667372f2da83f9808e04c1cae90e9/1750605836/dash_h264.mpd?t=1570497720",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 67.2,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          3.7,
+          25.233333,
+          26.833333,
+          30.6,
+          31.833333,
+          33.233333,
+          33.633333,
+          37.366667,
+          38.9,
+          46.366667,
+          46.4,
+          56.4
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/330779/6dfd8b778fabbc100a15801bd7de9c8b09e1e5f4/1750643489/dash_h264.mpd?t=1606862197",
@@ -623,7 +1218,49 @@
       "audio_fetched": false,
       "group": "pack07",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/306047/3b75eb461020b9971dc15dc5f068a51160ae9af1/1750643410/dash_h264.mpd?t=1599232257",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 62.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          6.266667,
+          11.55,
+          13.7,
+          20.6,
+          24.416667,
+          24.45,
+          24.483333,
+          24.533333,
+          24.633333,
+          27.466667,
+          28.9,
+          29.983333,
+          31.083333,
+          31.983333,
+          34.45,
+          42.9,
+          45.833333,
+          49.883333,
+          52.083333,
+          54.916667,
+          55,
+          58.1,
+          58.716667,
+          58.783333,
+          58.85
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/306049/b19d0504b4bcde26bd877578c17ab085a00a3295/1750643452/dash_h264.mpd?t=1599232276",
@@ -634,7 +1271,101 @@
       "audio_fetched": false,
       "group": "pack07",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/306049/b19d0504b4bcde26bd877578c17ab085a00a3295/1750643452/dash_h264.mpd?t=1599232276",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 63.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.783333,
+          5.466667,
+          6.5,
+          7.383333,
+          10.166667,
+          12.933333,
+          12.983333,
+          14.283333,
+          16.166667,
+          20.416667,
+          20.45,
+          22.2,
+          23.366667,
+          24.983333,
+          31.35,
+          31.433333,
+          31.566667,
+          31.716667,
+          31.85,
+          31.983333,
+          32.15,
+          32.25,
+          32.35,
+          32.833333,
+          32.866667,
+          32.916667,
+          33.166667,
+          33.216667,
+          35.5,
+          35.566667,
+          35.866667,
+          35.9,
+          35.95,
+          36.35,
+          36.383333,
+          36.416667,
+          36.483333,
+          36.516667,
+          36.55,
+          36.6,
+          36.633333,
+          36.7,
+          36.766667,
+          36.833333,
+          37.083333,
+          37.116667,
+          37.15,
+          37.216667,
+          37.45,
+          37.7,
+          37.733333,
+          38.5,
+          40.7,
+          41.666667,
+          42.283333,
+          42.316667,
+          42.35,
+          42.383333,
+          43.15,
+          47.816667,
+          48.2,
+          50.066667,
+          51.966667,
+          52.066667,
+          52.75,
+          53.783333,
+          58.65,
+          61.833333,
+          61.866667,
+          61.9,
+          61.933333,
+          62,
+          62.816667,
+          62.866667,
+          62.983333,
+          63.5,
+          63.6
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/310881/1f00fda1c4d905462bd861122d68701497aa09d3/1750643455/dash_h264.mpd?t=1599604614",
@@ -645,7 +1376,65 @@
       "audio_fetched": false,
       "group": "pack07",
       "trailer": "trailer-04",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/310881/1f00fda1c4d905462bd861122d68701497aa09d3/1750643455/dash_h264.mpd?t=1599604614",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 51.7,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          0.3,
+          0.383333,
+          0.45,
+          0.516667,
+          1.6,
+          4.516667,
+          5.633333,
+          6.6,
+          8.866667,
+          10.633333,
+          12.5,
+          13.433333,
+          14.85,
+          15.7,
+          20.033333,
+          22.7,
+          24.366667,
+          26.566667,
+          27.216667,
+          27.7,
+          28.05,
+          29.433333,
+          30.383333,
+          31.666667,
+          32.2,
+          32.766667,
+          33.883333,
+          35.3,
+          36.166667,
+          37.716667,
+          37.783333,
+          38.116667,
+          39.75,
+          40.716667,
+          41.75,
+          42.916667,
+          44.233333,
+          45.533333,
+          47.25,
+          49.616667,
+          50.3
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/306046/f493a840cebb44084aec48b9887bcbd669a2b25c/1750643393/dash_h264.mpd?t=1599232285",
@@ -656,7 +1445,53 @@
       "audio_fetched": false,
       "group": "pack07",
       "trailer": "trailer-05",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/306046/f493a840cebb44084aec48b9887bcbd669a2b25c/1750643393/dash_h264.mpd?t=1599232285",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 61.1,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.65,
+          5.6,
+          7.866667,
+          10.966667,
+          12.983333,
+          15.466667,
+          16.483333,
+          19.25,
+          21.116667,
+          22.6,
+          24.933333,
+          26.316667,
+          27.783333,
+          28.866667,
+          30.95,
+          32.366667,
+          33.816667,
+          35.066667,
+          37.383333,
+          38.75,
+          40.233333,
+          42,
+          42.033333,
+          42.066667,
+          42.1,
+          42.983333,
+          46.466667,
+          50.066667,
+          51.666667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/306048/f45873d8c612e1a95a7a6882e257f69a456ddf59/1750643412/dash_h264.mpd?t=1599232294",
@@ -667,7 +1502,53 @@
       "audio_fetched": false,
       "group": "pack07",
       "trailer": "trailer-06",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1211630/306048/f45873d8c612e1a95a7a6882e257f69a456ddf59/1750643412/dash_h264.mpd?t=1599232294",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "60/1"
+          }
+        ],
+        "duration_sec": 64,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.816667,
+          4.633333,
+          8.266667,
+          13.433333,
+          15.633333,
+          21.966667,
+          22,
+          22.033333,
+          22.066667,
+          23.483333,
+          27.75,
+          29.433333,
+          31.616667,
+          34.016667,
+          37.966667,
+          37.983333,
+          39.966667,
+          40.016667,
+          41.933333,
+          43.533333,
+          45.55,
+          47.933333,
+          50.966667,
+          53.516667,
+          53.55,
+          54.783333,
+          55.816667,
+          59.033333,
+          62.25
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1552350/399370/a7e2bb9a62aaa649083e1870cbd995e03df14b62/1750700768/dash_h264.mpd?t=1631298035",
@@ -814,7 +1695,33 @@
       "audio_fetched": false,
       "group": "pack10",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606972/cde251e865893b9c74fbfec059f3d52247a69c73/1750809560/dash_h264.mpd?t=1701805817",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 30.4,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          3.933333,
+          8,
+          11.866667,
+          15.8,
+          17.866667,
+          20.566667,
+          21.5,
+          24.666667,
+          24.766667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606974/d72ffdb55cf716e73ba8f957909f55dfdebfca82/1750809560/dash_h264.mpd?t=1701805822",
@@ -825,7 +1732,41 @@
       "audio_fetched": false,
       "group": "pack10",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606974/d72ffdb55cf716e73ba8f957909f55dfdebfca82/1750809560/dash_h264.mpd?t=1701805822",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 35.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.8,
+          1.866667,
+          1.966667,
+          2.133333,
+          4.7,
+          7.5,
+          7.566667,
+          7.633333,
+          7.666667,
+          9.033333,
+          10.133333,
+          13.533333,
+          17.066667,
+          19.5,
+          22.166667,
+          24.2,
+          26.766667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606973/544cda93bb574b8824f7984e09e861c41b1cea3c/1750809560/dash_h264.mpd?t=1701805826",
@@ -836,7 +1777,34 @@
       "audio_fetched": false,
       "group": "pack10",
       "trailer": "trailer-04",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606973/544cda93bb574b8824f7984e09e861c41b1cea3c/1750809560/dash_h264.mpd?t=1701805826",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 29.9,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.733333,
+          3.033333,
+          5.233333,
+          7.333333,
+          9.566667,
+          11.966667,
+          13.966667,
+          18.2,
+          20.6,
+          23.233333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606970/ef95c213610cf3c097261416d99ecb92ad960952/1750809559/dash_h264.mpd?t=1701805831",
@@ -847,7 +1815,34 @@
       "audio_fetched": false,
       "group": "pack10",
       "trailer": "trailer-05",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606970/ef95c213610cf3c097261416d99ecb92ad960952/1750809559/dash_h264.mpd?t=1701805831",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 27.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          3.3,
+          3.933333,
+          3.966667,
+          7.766667,
+          10.466667,
+          11.633333,
+          12.933333,
+          14.066667,
+          17.033333,
+          21.666667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606969/94453ae1ab5a1550efcc534789853ab20e376eca/1750809559/dash_h264.mpd?t=1701805835",
@@ -858,7 +1853,43 @@
       "audio_fetched": false,
       "group": "pack10",
       "trailer": "trailer-06",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/2216830/606969/94453ae1ab5a1550efcc534789853ab20e376eca/1750809559/dash_h264.mpd?t=1701805835",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 33,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.7,
+          5.6,
+          7.466667,
+          10.066667,
+          12.233333,
+          15.2,
+          17.7,
+          20.1,
+          22.666667,
+          23.033333,
+          23.633333,
+          23.966667,
+          24.266667,
+          24.766667,
+          27.2,
+          27.533333,
+          27.833333,
+          28.166667,
+          28.466667
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/891763058/3b1b8e42f8e9c464435b4472de65f5a8bea95118/1758577215/dash_h264.mpd?t=1758579579",
@@ -921,7 +1952,52 @@
       "audio_fetched": false,
       "group": "pack11",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/1427634364/01a0c7f3c7b41dcdeb4af9e4fa126264eb17e4f2/1755115127/dash_h264.mpd?t=1755118615",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 65.5,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          9.142467,
+          12.6126,
+          14.781433,
+          15.949267,
+          16.950267,
+          18.385033,
+          19.4194,
+          20.954267,
+          22.389033,
+          24.1241,
+          25.592233,
+          26.1261,
+          27.4274,
+          28.795433,
+          30.363667,
+          32.665967,
+          34.034,
+          35.8358,
+          36.770067,
+          38.471767,
+          40.774067,
+          42.075367,
+          43.376667,
+          45.178467,
+          49.816433,
+          50.8508,
+          56.589867,
+          61.294567
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/173928758/ea95ef5ed335ccd44bc6fb29882ab33287c6d5da/1750844192/dash_h264.mpd?t=1750094532",
@@ -932,7 +2008,30 @@
       "audio_fetched": false,
       "group": "pack11",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/173928758/ea95ef5ed335ccd44bc6fb29882ab33287c6d5da/1750844192/dash_h264.mpd?t=1750094532",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 52.4,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.5015,
+          23.757067,
+          29.8298,
+          32.866167,
+          34.968267,
+          41.2412
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/528835943/a9db9b59957e68230115bb262090c101e9277c17/1753289936/dash_h264.mpd?t=1758579581",
@@ -943,7 +2042,35 @@
       "audio_fetched": false,
       "group": "pack11",
       "trailer": "trailer-04",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/528835943/a9db9b59957e68230115bb262090c101e9277c17/1753289936/dash_h264.mpd?t=1758579581",
+        "video_representation_id": "2",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 47.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.002,
+          4.037367,
+          5.9059,
+          8.141467,
+          10.377033,
+          12.379033,
+          13.079733,
+          14.381033,
+          15.9159,
+          18.685333,
+          20.687333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/644128102/e1b041495ecc8c8a5fa73d3d5342350f15cf893a/1750844676/dash_h264.mpd?t=1750094537",
@@ -954,7 +2081,30 @@
       "audio_fetched": false,
       "group": "pack11",
       "trailer": "trailer-05",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/644128102/e1b041495ecc8c8a5fa73d3d5342350f15cf893a/1750844676/dash_h264.mpd?t=1750094537",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 42.3,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.5015,
+          7.7077,
+          11.077733,
+          15.849167,
+          24.858167,
+          29.562867
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/830609455/85b1d562007b110253b2208d9cb04bbdb2abbd63/1755115474/dash_h264.mpd?t=1755118618",
@@ -965,7 +2115,25 @@
       "audio_fetched": false,
       "group": "pack11",
       "trailer": "trailer-06",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/830609455/85b1d562007b110253b2208d9cb04bbdb2abbd63/1755115474/dash_h264.mpd?t=1755118618",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30000/1001"
+          }
+        ],
+        "duration_sec": 48.1,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          43.2432
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/1116169230/e33ad0afe494007275ba0016e5ae0ed8c4808916/1751306007/dash_h264.mpd?t=1751309484",
@@ -976,7 +2144,34 @@
       "audio_fetched": false,
       "group": "pack11",
       "trailer": "trailer-07",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3364070/1116169230/e33ad0afe494007275ba0016e5ae0ed8c4808916/1751306007/dash_h264.mpd?t=1751309484",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 31.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          7.566667,
+          8.666667,
+          9.666667,
+          10.666667,
+          11.633333,
+          12.533333,
+          13.466667,
+          14.4,
+          15.4,
+          20.8
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/4199960/1846569099/99d07c3da50eb8ada489e7705e08909a771279e1/1790867437/dash_h264.mpd?t=1790867822",
@@ -1057,7 +2252,37 @@
       "audio_fetched": false,
       "group": "pack12",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/4199960/355201558/0c7d38c27aa5e19f1e9401ae0bf7136bb4f5f7fc/1787800702/dash_h264.mpd?t=1787801194",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "24000/1001"
+          }
+        ],
+        "duration_sec": 60.1,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          0.417083,
+          4.75475,
+          9.217542,
+          10.635625,
+          16.558208,
+          21.855167,
+          25.567208,
+          26.901875,
+          33.28325,
+          33.78375,
+          38.747042,
+          40.665625,
+          54.429375
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/4199960/590122712/83057004bc638870a15837847b55c082896fc7cb/1782400576/dash_h264.mpd?t=1782401072",
@@ -1068,7 +2293,31 @@
       "audio_fetched": false,
       "group": "pack12",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/4199960/590122712/83057004bc638870a15837847b55c082896fc7cb/1782400576/dash_h264.mpd?t=1782401072",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 102,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          2.133333,
+          2.233333,
+          2.3,
+          2.433333,
+          18.2,
+          19.033333,
+          58.6
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/4199960/880877375/61237075b3436269c8affa0f8c0f39efe916793a/1778091535/dash_h264.mpd?t=1778092244",
@@ -1079,7 +2328,80 @@
       "audio_fetched": false,
       "group": "pack12",
       "trailer": "trailer-04",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/4199960/880877375/61237075b3436269c8affa0f8c0f39efe916793a/1778091535/dash_h264.mpd?t=1778092244",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "24000/1001"
+          }
+        ],
+        "duration_sec": 132.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          4.087417,
+          6.297958,
+          8.591917,
+          12.846167,
+          17.559208,
+          20.77075,
+          21.646625,
+          23.189833,
+          23.648625,
+          29.320958,
+          31.114417,
+          31.990292,
+          33.366667,
+          35.577208,
+          36.494792,
+          39.706333,
+          40.832458,
+          42.083708,
+          44.29425,
+          46.212833,
+          47.255542,
+          48.29825,
+          50.05,
+          51.342958,
+          52.886167,
+          53.80375,
+          54.888167,
+          55.80575,
+          56.639917,
+          57.474083,
+          58.433375,
+          59.142417,
+          59.976583,
+          60.685625,
+          61.019292,
+          61.436375,
+          61.770042,
+          62.103708,
+          62.520792,
+          63.688625,
+          64.522792,
+          64.773042,
+          65.106708,
+          65.440375,
+          65.732333,
+          66.483083,
+          68.068,
+          70.236833,
+          72.32225,
+          75.533792,
+          76.910167,
+          79.204125,
+          80.747333,
+          82.123708,
+          85.83575,
+          112.779333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/1755580/461609/e7d04ec4d0ca0cc895c578f1efe896265d3855aa/1750732559/dash_h264.mpd?t=1652130969",
@@ -1090,7 +2412,48 @@
       "audio_fetched": false,
       "group": "party-starter",
       "trailer": "trailer-01",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/1755580/461609/e7d04ec4d0ca0cc895c578f1efe896265d3855aa/1750732559/dash_h264.mpd?t=1652130969",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 60,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.033333,
+          3.666667,
+          6.333333,
+          9.666667,
+          13.5,
+          18.633333,
+          23.3,
+          23.366667,
+          23.433333,
+          23.633333,
+          28.866667,
+          31.866667,
+          33.866667,
+          37.233333,
+          39,
+          39.066667,
+          39.2,
+          39.366667,
+          42.8,
+          42.866667,
+          42.966667,
+          46.666667,
+          50.3,
+          53.833333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/351510/37365/a8a5213c6d81bf5d5add79931cafaa06fcf35b60/1750513922/dash_h264.mpd?t=1447376024",
@@ -1234,7 +2597,35 @@
       "audio_fetched": false,
       "group": "tmp3",
       "trailer": "trailer-02",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3048060/1989168106/05e66589fadef1e16c074495399d76e3e86ea049/1797619849/dash_h264.mpd?t=1797620299",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "30/1"
+          }
+        ],
+        "duration_sec": 35.6,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          0.7,
+          3.266667,
+          6.866667,
+          7.933333,
+          15.3,
+          17.766667,
+          19.866667,
+          22.433333,
+          28.233333,
+          29.2,
+          29.733333
+        ],
+        "audio_fetched": false
+      }
     },
     {
       "manifest": "https://video.akamai.steamstatic.com/store_trailers/3048060/1032485492/de573f11606932b04ecb091bff0071203bee2e4b/1782410126/dash_h264.mpd?t=1782410497",
@@ -1245,7 +2636,40 @@
       "audio_fetched": false,
       "group": "tmp3",
       "trailer": "trailer-03",
-      "cut_analysis": null
+      "cut_analysis": {
+        "manifest": "https://video.akamai.steamstatic.com/store_trailers/3048060/1032485492/de573f11606932b04ecb091bff0071203bee2e4b/1782410126/dash_h264.mpd?t=1782410497",
+        "video_representation_id": "3",
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 640,
+            "height": 360,
+            "avg_frame_rate": "24000/1001"
+          }
+        ],
+        "duration_sec": 40,
+        "scene_detection_threshold": 0.27,
+        "cut_timestamp_pts_sec": [
+          0,
+          1.668333,
+          3.5035,
+          4.421083,
+          6.715042,
+          8.550208,
+          18.810458,
+          24.649625
+        ],
+        "audio_fetched": false
+      }
     }
-  ]
+  ],
+  "summary": {
+    "trailers": 59,
+    "image_samples": 1132,
+    "image_duration_sec": 3318.5,
+    "video_analyses": 59,
+    "duration_sec": 3318.5,
+    "estimated_decoded_frames": 109702,
+    "change_candidates_including_start": 1068
+  }
 }
