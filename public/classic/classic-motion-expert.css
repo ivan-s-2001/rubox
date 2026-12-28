@@ -1,0 +1,363 @@
+/* RuBox motion expert layer.
+   Opt-in: link AFTER classic.css, then put data-motion="expert" on the game
+   shell. This file owns ONLY foreground presentation, never game state.
+   See docs/classic-motion-expert.md for the explicit fresh-event contract.
+   No dimensions, hit area, DOM ordering, hidden state or text are changed. */
+
+/* Stop the old entrance/reaction animations on only the elements replaced by
+   this layer. In particular a neutral render must not replay the former cue.
+   The closest game's independent stage motion stays untouched. */
+.broadcast[data-motion="expert"]:not(.theme-gold) .stage,
+.broadcast[data-motion="expert"]:not(.theme-gold) .question-text,
+.broadcast[data-motion="expert"]:not(.theme-gold) .board-category,
+.broadcast[data-motion="expert"]:not(.theme-gold) .board-cell,
+.broadcast[data-motion="expert"]:not(.theme-gold) .answer-card,
+.broadcast[data-motion="expert"]:not(.theme-gold) .letter-tile,
+.broadcast[data-motion="expert"]:not(.theme-gold) .popular-row,
+.broadcast[data-motion="expert"]:not(.theme-gold) .popular-weight-fill rect,
+.broadcast[data-motion="expert"]:not(.theme-gold) .popular-bank,
+.broadcast[data-motion="expert"]:not(.theme-gold) .popular-misses,
+.broadcast[data-motion="expert"]:not(.theme-gold) .quiz-option,
+.broadcast[data-motion="expert"] .score-card,
+.broadcast[data-motion="expert"] .game-header .host-portrait,
+.broadcast[data-motion="expert"] .game-header .host-portrait img,
+.broadcast[data-motion="expert"] .game-header .host-light i {
+  animation: none !important;
+}
+
+/* Optional original mouth-cel sheet from the character artist. The image
+   URL and a reserved square area belong to the integrating theme. This
+   class only sets the background sprite frame; no layout or pose changes.
+   On mute/end/error/reduced motion the idle frame 0 remains. */
+.broadcast[data-motion="expert"] .motion-talk-strip {
+  background-size: 300% 100%;
+  background-position: 0 50%;
+  background-repeat: no-repeat;
+  animation: none !important;
+}
+
+/* Small discrete delays. The caller supplies ordinal *among fresh targets*,
+   not answer content or screen coordinates. Cap at 150ms (including long words
+   or 10-player ranks); the decorative delay never blocks host controls. */
+.broadcast[data-motion="expert"] [data-motion-target] { --mx-delay: 0ms; }
+.broadcast[data-motion="expert"] [data-motion-target][data-motion-order="1"] { --mx-delay: 30ms; }
+.broadcast[data-motion="expert"] [data-motion-target][data-motion-order="2"] { --mx-delay: 60ms; }
+.broadcast[data-motion="expert"] [data-motion-target][data-motion-order="3"] { --mx-delay: 90ms; }
+.broadcast[data-motion="expert"] [data-motion-target][data-motion-order="4"] { --mx-delay: 120ms; }
+.broadcast[data-motion="expert"] [data-motion-target][data-motion-order="5"] { --mx-delay: 150ms; }
+
+/* All new motion lives in the positive motion-preference query. With reduced
+   motion the neutral reset above still runs, but none of these rules match.
+   Content appears in its final real semantic state from frame 0. Some
+   mechanical props briefly compress INSIDE their own box; nothing grows
+   beyond the reserved layout or crosses an interactive hit area. */
+@media (prefers-reduced-motion: no-preference) {
+  /* BLUE / quiz studio: price slate -> question -> answer -> used tile.
+     Physical continuity, not an all-screen dim/zoom every time. */
+  .broadcast.theme-blue[data-motion="expert"][data-event-epoch][data-event-kind="board-select"] [data-motion-target~="plaque"] {
+    animation: mx-blue-plaque 280ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-blue[data-motion="expert"][data-event-epoch][data-event-kind="board-select"] [data-motion-target~="question"] {
+    animation: mx-blue-question 280ms steps(3,end) 110ms 1 backwards !important;
+  }
+  .broadcast.theme-blue[data-motion="expert"][data-event-epoch][data-event-kind="board-reveal"] [data-motion-target~="answer"] {
+    animation: mx-blue-answer 320ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-blue[data-motion="expert"][data-event-epoch][data-event-kind="board-return"] .board-cell.used[data-motion-target~="return-cell"] {
+    animation: mx-blue-lock 300ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-blue[data-motion="expert"][data-event-epoch][data-event-kind="board-return"] .board-cell.used[data-motion-target~="return-cell"] .game-icon {
+    animation: mx-mark-stamp 240ms steps(3,end) 0ms 1 backwards !important;
+  }
+
+  /* GREEN / wooden word workshop: slate placement; just the newly discovered
+     tiles flip. A repeated letter or selecting another player cannot animate
+     previously opened letters. Full reveal may mark only unopened tiles. */
+  .broadcast.theme-green[data-motion="expert"][data-event-epoch][data-event-kind="word-start"] .letter-tile[data-motion-target~="tile"] {
+    animation: mx-green-slate 260ms steps(3,end) var(--mx-delay) 1 backwards !important;
+  }
+  .broadcast.theme-green[data-motion="expert"][data-event-epoch]:is([data-event-kind="word-hit"], [data-event-kind="word-reveal"]) .letter-tile.open[data-motion-target~="tile"] {
+    animation: mx-green-flip 330ms steps(3,end) var(--mx-delay) 1 backwards !important;
+  }
+  .broadcast.theme-green[data-motion="expert"][data-event-epoch][data-event-kind="word-miss"] .word-note[data-motion-target~="note"] {
+    animation: mx-green-miss 280ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-green[data-motion="expert"][data-event-epoch][data-event-kind="word-miss"] .score-card[data-motion-target~="turn"] {
+    animation: mx-turn-settle 330ms steps(3,end) 120ms 1 backwards !important;
+  }
+
+  /* ROSE / survey theatre: individual shutters, proportional SVG bar draws
+     within the track, bank only when it actually grew. The real rect width
+     is already in DOM; CSS never substitutes another value or reads scores. */
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch][data-event-kind="popular-start"] .popular-row[data-motion-target~="row"] {
+    animation: mx-rose-ready 260ms steps(3,end) var(--mx-delay) 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch]:is([data-event-kind="popular-hit"],[data-event-kind="popular-reveal"]) .popular-row.open[data-motion-target~="row"] {
+    animation: mx-rose-shutter 300ms steps(3,end) var(--mx-delay) 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch]:is([data-event-kind="popular-hit"],[data-event-kind="popular-reveal"]) .popular-row.open[data-motion-target~="row"] .popular-weight-fill rect {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: mx-rose-weight 320ms steps(3,end) calc(140ms + var(--mx-delay)) 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch][data-event-kind="popular-hit"] .popular-bank[data-motion-target~="bank"] strong {
+    animation: mx-bank-delta 300ms steps(3,end) 260ms 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch][data-event-kind="popular-miss"] :is(.popular-misses,.word-note)[data-motion-target~="miss"] {
+    animation: mx-rose-miss 320ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch][data-event-kind="popular-miss"] .score-card[data-motion-target~="turn"] {
+    animation: mx-turn-settle 330ms steps(3,end) 120ms 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch][data-event-kind="popular-repeat"] .word-note[data-motion-target~="repeat"] {
+    animation: mx-repeat-note 260ms steps(3,end) 0ms 1 backwards !important;
+  }
+
+  /* VIOLET / quiz stage: choices land once, correct prop gets spotlight.
+     Incorrect options remain visible at their normal revealed opacity.
+     Only host-adjudicated players receive score movement (below). */
+  .broadcast.theme-violet[data-motion="expert"][data-event-epoch][data-event-kind="quiz-start"] .quiz-option[data-motion-target~="option"] {
+    animation: mx-violet-card 280ms steps(3,end) var(--mx-delay) 1 backwards !important;
+  }
+  .broadcast.theme-violet[data-motion="expert"][data-event-epoch][data-event-kind="quiz-reveal"] .quiz-option.correct[data-motion-target~="correct"] {
+    animation: mx-violet-correct 380ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-violet[data-motion="expert"][data-event-epoch][data-event-kind="quiz-reveal"] .quiz-option.correct[data-motion-target~="correct"] .option-mark .game-icon {
+    animation: mx-mark-stamp 240ms steps(3,end) 80ms 1 backwards !important;
+  }
+  .broadcast.theme-violet[data-motion="expert"][data-event-epoch][data-event-kind="quiz-reveal"] .quiz-option.incorrect[data-motion-target~="incorrect"] {
+    animation: mx-violet-incorrect 280ms steps(3,end) 0ms 1 backwards !important;
+  }
+
+  /* SCORE / presentation of a real arithmetic delta. No synthetic ticker,
+     guessed number or delayed assignment of the underlying game score.
+     Mark the exact player on entry; neutral focus carries no marker. */
+  .broadcast[data-motion="expert"][data-event-epoch]:is([data-event-kind="score-award"],[data-event-kind="word-hit"],[data-event-kind="popular-hit"]) .score-card[data-motion-target~="score"] {
+    animation: mx-positive-score 310ms steps(3,end) 240ms 1 backwards !important;
+  }
+  .broadcast[data-motion="expert"][data-event-epoch][data-event-kind="score-penalty"] .score-card[data-motion-target~="score"] {
+    animation: mx-negative-score 310ms steps(3,end) 80ms 1 backwards !important;
+  }
+  .broadcast[data-motion="expert"][data-event-epoch]:is([data-event-kind="word-hit"],[data-event-kind="popular-hit"],[data-event-kind="score-award"],[data-event-kind="score-penalty"]) [data-motion-target~="delta"] {
+    animation: mx-delta-text 250ms steps(3,end) 100ms 1 backwards !important;
+  }
+
+  /* FINAL / show winner once, then settle the real ranking. A tie may mark
+     several leaders; rank ties and negative scores are already in DOM. */
+  .broadcast[data-motion="expert"][data-event-epoch][data-event-kind="final"] .winner-title[data-motion-target~="winner"] {
+    animation: mx-final-title 380ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast[data-motion="expert"][data-event-epoch][data-event-kind="final"] .rank-table [data-motion-target~="ranking"] {
+    animation: mx-final-row 300ms steps(3,end) calc(160ms + var(--mx-delay)) 1 backwards !important;
+  }
+
+  /* OPTIONAL native prop hooks for classic-art-stage-expert's CC0 SVG kit.
+     Apply marker to the reserved prop wrapper, not to the hit target or
+     interactive text. The pivot percentages are manifest viewBox anchors.
+     The correct on/off/printed/spent asset comes from state, never CSS. */
+  .broadcast.theme-blue[data-motion="expert"][data-event-epoch]:is([data-event-kind="board-select"],[data-event-kind="board-reveal"]) [data-motion-target~="board-lamp"] {
+    animation: mx-prop-lamp 280ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-blue[data-motion="expert"][data-event-epoch]:is([data-event-kind="score-award"],[data-event-kind="score-penalty"]) [data-motion-target~="board-coin"] {
+    transform-origin: 50% 46.875%;
+    animation: mx-prop-coin 300ms steps(3,end) 100ms 1 backwards !important;
+  }
+  .broadcast.theme-green[data-motion="expert"][data-event-epoch]:is([data-event-kind="word-hit"],[data-event-kind="word-reveal"]) [data-motion-target~="word-stamp"] {
+    transform-origin: 50% 69.3333%;
+    animation: mx-prop-stamp 300ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-green[data-motion="expert"][data-event-epoch]:is([data-event-kind="word-hit"],[data-event-kind="word-reveal"]) [data-motion-target~="word-ink"] {
+    transform-origin: center;
+    animation: mx-prop-ink 260ms steps(3,end) 110ms 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch][data-event-kind="popular-hit"] [data-motion-target~="rank-medal"] {
+    transform-origin: center;
+    animation: mx-prop-coin 300ms steps(3,end) 100ms 1 backwards !important;
+  }
+  .broadcast.theme-rose[data-motion="expert"][data-event-epoch][data-event-kind="popular-start"] [data-motion-target~="microphone"] {
+    transform-origin: 50% 96%;
+    animation: mx-prop-lamp 280ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast.theme-violet[data-motion="expert"][data-event-epoch][data-event-kind="quiz-reveal"] [data-motion-target~="quiz-burst"] {
+    transform-origin: center;
+    animation: mx-prop-burst 320ms steps(3,end) 80ms 1 backwards !important;
+  }
+  .broadcast.theme-violet[data-motion="expert"][data-event-epoch][data-event-kind="final"] [data-motion-target~="applause-star"] {
+    transform-origin: 48.6667% 50%;
+    animation: mx-prop-burst 320ms steps(3,end) 100ms 1 backwards !important;
+  }
+
+  /* HOST / explicit fresh gesture + truthful voice activity. No bobbing the
+     whole idle host and no pretend mouth animation. Legacy art has no
+     speaking-mouth cel: use the truth indicator unless the separately
+     generated original 3-cel sheet is explicitly wired by the theme.
+     data-voice-active must come from actual media/TTS playback, not pending
+     async play() or an old presenterCue. */
+  .broadcast[data-motion="expert"][data-event-epoch][data-event-kind]:not([data-event-kind="neutral"]) .screen-host[data-motion-target~="presenter"] .host-portrait {
+    animation: mx-presenter-gesture 360ms steps(3,end) 0ms 1 backwards !important;
+  }
+  .broadcast[data-motion="expert"][data-voice-active="true"] .motion-talk-strip {
+    animation: mx-mouth-cels 460ms steps(1,end) 0ms infinite !important;
+  }
+  .broadcast[data-motion="expert"][data-voice-active="true"] .game-header .host-light i:first-child {
+    animation: mx-voice-indicator 700ms steps(2,end) 0ms infinite alternate !important;
+  }
+}
+
+/* All transforms are centered, bounded and settle in their initial geometry;
+   no CSS reads a rect's width or changes dimensions. Box-shadow animation uses
+   inset shadows to avoid expanding the frame or obstructing any control. */
+@keyframes mx-blue-plaque {
+  0% { clip-path: inset(0 12% round 2px); filter: brightness(.82); }
+  55% { clip-path: inset(0 2% round 2px); filter: brightness(1.06); }
+  100% { clip-path: inset(0); filter: none; }
+}
+@keyframes mx-blue-question {
+  0% { transform: scale(.97); opacity: .76; }
+  55% { transform: scale(.992); opacity: .92; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes mx-blue-answer {
+  0% { transform: scaleY(.88); filter: brightness(.84); }
+  55% { transform: scaleY(.98); filter: brightness(1.06); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-blue-lock {
+  0% { filter: brightness(1.24); }
+  60% { filter: brightness(.96); }
+  100% { filter: none; }
+}
+@keyframes mx-mark-stamp {
+  0% { transform: scale(.72); opacity: .78; }
+  55% { transform: scale(.98); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes mx-green-slate {
+  0% { transform: scale(.91); filter: brightness(.88); }
+  55% { transform: scale(.98); filter: brightness(.98); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-green-flip {
+  0% { transform: scale(.95) rotateX(-45deg); filter: brightness(.78); }
+  55% { transform: scale(.99) rotateX(10deg); filter: brightness(1.04); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-green-miss {
+  0% { filter: brightness(.75); }
+  60% { filter: brightness(1.08); }
+  100% { filter: none; }
+}
+@keyframes mx-turn-settle {
+  0%,35% { box-shadow: inset 0 0 0 2px var(--accent); }
+  70% { box-shadow: inset 0 0 0 1px var(--accent); }
+  100% { box-shadow: inset 0 0 0 0 transparent; }
+}
+@keyframes mx-rose-ready {
+  0% { transform: scaleY(.92); filter: brightness(.88); }
+  55% { transform: scaleY(.98); filter: brightness(1.02); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-rose-shutter {
+  0% { transform: scaleY(.72); filter: brightness(.72); }
+  55% { transform: scaleY(.97); filter: brightness(1.05); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-rose-weight {
+  0% { transform: scaleX(.06); }
+  55% { transform: scaleX(.62); }
+  100% { transform: scaleX(1); }
+}
+@keyframes mx-bank-delta {
+  0% { transform: scale(.86); filter: brightness(.8); }
+  55% { transform: scale(.99); filter: brightness(1.14); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-rose-miss {
+  0%,50% { filter: brightness(1.36) saturate(1.12); }
+  100% { filter: none; }
+}
+@keyframes mx-repeat-note {
+  0% { transform: scale(.94); filter: brightness(.87); }
+  55% { transform: scale(.99); filter: brightness(1.08); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-violet-card {
+  0% { transform: scale(.94); opacity: .76; }
+  55% { transform: scale(.99); opacity: .94; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes mx-violet-correct {
+  0% { transform: scale(.96); filter: brightness(.91); }
+  55% { transform: scale(.995); filter: brightness(1.16); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-violet-incorrect {
+  0% { filter: brightness(1.13) saturate(.85); }
+  60% { filter: brightness(.91); }
+  100% { filter: none; }
+}
+@keyframes mx-positive-score {
+  0%,40% { box-shadow: inset 0 0 0 2px #aee1ad; filter: brightness(1.08); }
+  70% { box-shadow: inset 0 0 0 1px #aee1ad; filter: none; }
+  100% { box-shadow: inset 0 0 0 0 transparent; filter: none; }
+}
+@keyframes mx-negative-score {
+  0%,45% { box-shadow: inset 0 0 0 2px #ed9b96; filter: brightness(.9); }
+  70% { box-shadow: inset 0 0 0 1px #ed9b96; filter: none; }
+  100% { box-shadow: inset 0 0 0 0 transparent; filter: none; }
+}
+@keyframes mx-delta-text {
+  0% { transform: scale(.83); filter: brightness(.86); }
+  55% { transform: scale(.98); filter: brightness(1.1); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-final-title {
+  0% { transform: scale(.93); filter: brightness(.83); }
+  55% { transform: scale(.99); filter: brightness(1.1); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-final-row {
+  0% { transform: scaleY(.91); opacity: .82; }
+  55% { transform: scaleY(.99); opacity: .95; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes mx-presenter-gesture {
+  0% { transform: scale(.96); filter: brightness(.89); }
+  55% { transform: scale(.99); filter: brightness(1.04); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-voice-indicator {
+  from { opacity: .55; } to { opacity: 1; }
+}
+
+@keyframes mx-prop-lamp {
+  0% { filter: brightness(.84); }
+  55% { filter: brightness(1.11); }
+  100% { filter: none; }
+}
+@keyframes mx-prop-coin {
+  0% { transform: scale(.8); }
+  55% { transform: scale(.985); }
+  100% { transform: none; }
+}
+@keyframes mx-prop-stamp {
+  0% { transform: none; }
+  38% { transform: scaleY(.85); filter: brightness(.89); }
+  100% { transform: none; filter: none; }
+}
+@keyframes mx-prop-ink {
+  0% { transform: scale(.72); opacity: .76; }
+  55% { transform: scale(.97); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes mx-prop-burst {
+  0% { transform: scale(.63); opacity: .7; }
+  55% { transform: scale(.98); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes mx-mouth-cels {
+  0%,100% { background-position: 0 50%; }
+  25%,75% { background-position: 50% 50%; }
+  50% { background-position: 100% 50%; }
+}
