@@ -492,3 +492,86 @@ dialog{background:#1b283e;color:var(--ink);border:1px solid #52647e;border-radiu
  .broadcast.theme-green .letter-tile{font-size:clamp(1rem,4vh,2.2rem)}
  .broadcast.theme-green .word-stage.long-word .letter-tile{font-size:clamp(.82rem,3vh,1.9rem)}
 }
+/* Team podiums are larger than the individual score strip. Reserve enough
+   space for the actual condensed numeral ink as well as the text line box. */
+.broadcast.theme-rose .scores.n-2 .score-card{min-height:clamp(54px,7.5vh,84px)}
+.broadcast.theme-rose .scores.n-2 .score-card strong{line-height:1.13}
+@media(min-width:1000px){
+ .broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row{min-height:clamp(50px,6.6vh,76px)}
+ .broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-board{grid-template-rows:repeat(3,minmax(clamp(50px,6.6vh,76px),1fr))}
+}
+/* 100-to-1 ranking board: one horizontal ranked row per answer. The fill is
+   generated only after reveal, and the denominator is the sum of game weights. */
+.broadcast.theme-rose .popular-stage{max-width:1450px;gap:clamp(7px,1.35vh,16px);padding:4px 8px}
+.broadcast.theme-rose .popular-heading{display:grid;grid-template-columns:1fr auto auto;gap:clamp(12px,2.4vw,36px);align-items:center;width:100%;max-width:1320px}
+.broadcast.theme-rose .popular-note{display:grid;gap:3px;min-width:0}
+.broadcast.theme-rose .popular-note small{font-size:clamp(.65rem,.85vw,.95rem);color:#e5b7b2}
+.broadcast.theme-rose .popular-status{display:grid;gap:3px;color:#ffe0a6;text-align:right;font-size:clamp(.75rem,1.15vw,1.3rem)}
+.broadcast.theme-rose .popular-status b{font-size:inherit}
+.broadcast.theme-rose .popular-misses{font-size:.84em;color:#f2cbc0}
+.broadcast.theme-rose .popular-bank{display:grid;gap:2px;min-width:clamp(112px,11vw,190px);padding:5px 13px;background:#ffe7ab;color:#5a1935;border-radius:3px;text-align:right;box-shadow:0 3px 0 #ad6d56}
+.broadcast.theme-rose .popular-bank small{font-size:clamp(.59rem,.78vw,.88rem);font-weight:850;letter-spacing:.08em}
+.broadcast.theme-rose .popular-bank strong{font:650 clamp(1.6rem,3.8vw,4rem)/1 Oswald,Golos,sans-serif}
+.broadcast.theme-rose .popular-stage .question-text{font-size:clamp(1.45rem,3.15vw,3.85rem);line-height:1.12;max-width:1320px}
+.broadcast.theme-rose .popular-stage .question-text.long{font-size:clamp(1.06rem,2.2vw,2.65rem)}
+.broadcast.theme-rose .popular-board,.broadcast.theme-rose .popular-board.answers-4,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-board{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:clamp(4px,.75vh,9px);max-width:1320px;width:100%;background:transparent;padding:0;border:0;box-shadow:none}
+.broadcast.theme-rose .popular-row,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row{display:grid;grid-template-columns:clamp(28px,3vw,54px) minmax(0,1.35fr) minmax(76px,.95fr) minmax(2.4ch,auto);align-items:center;gap:clamp(7px,1.05vw,19px);padding:clamp(5px,.8vh,9px) clamp(9px,1vw,18px);min-height:clamp(43px,7.2vh,78px);border:1px solid #aa667a;background:#59163a;box-shadow:0 3px 0 #4b1330}
+.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row{min-height:clamp(39px,5.7vh,65px);padding-block:5px}
+.broadcast.theme-rose .popular-row>span,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row>span{min-width:0;width:100%;height:clamp(24px,3.8vh,42px);font-size:clamp(.95rem,1.7vw,2rem);line-height:1.12}
+.broadcast.theme-rose .popular-row>strong,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row>strong{font-size:clamp(1.05rem,2vw,2.5rem);line-height:1.14;min-width:0}
+.broadcast.theme-rose .popular-row>b,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row>b{font-size:clamp(1.12rem,2.25vw,2.65rem);line-height:1.1;text-align:right;min-width:2.5ch}
+.broadcast.theme-rose .popular-weight-track{position:relative;overflow:hidden;height:clamp(15px,3.35vh,35px);width:100%;border-radius:1px;background:#43152f;border:1px solid #a56a79}
+.broadcast.theme-rose .popular-weight-track::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#ffffff22 calc(25% - 1px) 25%)}
+.broadcast.theme-rose .popular-weight-fill{position:relative;display:block;width:var(--weight);height:100%;background:#a22d52;transform-origin:left center}
+.broadcast.theme-rose .popular-row.open{background:#ffefd0;color:#521a35;border:1px solid #f7dca7;box-shadow:0 3px 0 #b87967}
+.broadcast.theme-rose .popular-row.open .popular-weight-track{background:#d9bd9c;border-color:#c49c83}
+.broadcast.theme-rose .popular-row.open .popular-weight-track::after{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#62213e22 calc(25% - 1px) 25%)}
+.broadcast.theme-rose .popular-row.open .popular-weight-fill{background:#98304e}
+.broadcast.theme-rose .popular-row.missed{background:#63253e;border:1px dashed #bb7e84;box-shadow:none}
+.broadcast.theme-rose .popular-row.missed .popular-weight-track{background:#45162e;border-color:#9b6176}
+.broadcast.theme-rose .popular-row.missed .popular-weight-fill{background:#da91a1}
+.broadcast.theme-rose.cue-answer-hit .popular-row.latest .popular-weight-fill,.broadcast.theme-rose.scene-changed .popular-row.missed .popular-weight-fill{animation:weight-rise .42s steps(6,end) both}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(2) .popular-weight-fill{animation-delay:.06s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(3) .popular-weight-fill{animation-delay:.12s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(4) .popular-weight-fill{animation-delay:.18s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(5) .popular-weight-fill{animation-delay:.24s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(6) .popular-weight-fill{animation-delay:.30s}
+.broadcast.theme-rose.cue-answer-hit .popular-bank{animation:bank-pop .35s steps(3,jump-none)}
+.broadcast.theme-rose.cue-answer-miss .popular-misses{animation:miss-flash .5s steps(3,jump-none)}
+@keyframes weight-rise{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bank-pop{from{transform:scale(.94);filter:brightness(.7)}to{transform:scale(1);filter:none}}
+@keyframes miss-flash{0%,55%{color:#ff9797;transform:translateX(-2px)}100%{color:#f2cbc0;transform:none}}
+@media(max-height:760px){
+ .broadcast.theme-rose .popular-stage{gap:7px}
+ .broadcast.theme-rose .popular-row,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row{min-height:clamp(34px,5.3vh,44px);padding:3px 9px}
+ .broadcast.theme-rose .popular-row>span,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row>span{height:clamp(22px,3.5vh,29px);font-size:clamp(.85rem,1.6vw,1.5rem)}
+ .broadcast.theme-rose .popular-row>strong,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row>strong{font-size:clamp(.9rem,1.65vw,1.65rem)}
+ .broadcast.theme-rose .popular-row>b,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row>b{font-size:clamp(1rem,1.75vw,1.75rem)}
+ .broadcast.theme-rose .popular-bank{padding:4px 10px}
+ .broadcast.theme-rose .popular-bank strong{font-size:clamp(1.45rem,3.4vw,2.6rem)}
+ .broadcast.theme-rose .popular-weight-track{height:clamp(12px,2.8vh,23px)}
+}
+@media(max-width:999px){
+ .broadcast.theme-rose .popular-heading{gap:10px}
+ .broadcast.theme-rose .popular-note .kicker{font-size:.57rem}
+ .broadcast.theme-rose .popular-note small{font-size:.58rem}
+ .broadcast.theme-rose .popular-status b,.broadcast.theme-rose .popular-status .popular-misses{font-size:.7rem}
+ .broadcast.theme-rose .popular-bank{min-width:87px}
+ .broadcast.theme-rose .popular-bank small{font-size:.52rem}
+ .broadcast.theme-rose .popular-row,.broadcast.theme-rose .popular-stage:has(.popular-row:nth-child(6)) .popular-row{grid-template-columns:27px minmax(0,1.5fr) minmax(64px,.85fr) minmax(2.4ch,auto);gap:7px}
+ .broadcast.theme-rose .popular-stage .question-text{font-size:clamp(1.2rem,2.65vw,2.2rem)}
+ .broadcast.theme-rose .popular-stage .question-text.long{font-size:clamp(.98rem,2.15vw,1.9rem)}
+}
+@media(prefers-reduced-motion:reduce){.popular-weight-fill,.popular-bank,.popular-misses{animation:none!important}}
+/* A real SVG rectangle supplies the ratio under the existing strict CSP:
+   no inline CSS custom property or hidden answer data. */
+.broadcast.theme-rose svg.popular-weight-fill{width:100%;height:100%;background:none;animation:none!important;color:#98304e;overflow:hidden}
+.broadcast.theme-rose .popular-row.missed svg.popular-weight-fill{background:none;color:#da91a1}
+.broadcast.theme-rose .popular-weight-fill rect{fill:currentColor;transform-box:fill-box;transform-origin:left center}
+.broadcast.theme-rose.cue-answer-hit .popular-row.latest .popular-weight-fill rect,.broadcast.theme-rose.scene-changed .popular-row.missed .popular-weight-fill rect{animation:weight-rise .42s steps(6,end) both}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(2) .popular-weight-fill rect{animation-delay:.06s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(3) .popular-weight-fill rect{animation-delay:.12s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(4) .popular-weight-fill rect{animation-delay:.18s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(5) .popular-weight-fill rect{animation-delay:.24s}
+.broadcast.theme-rose.scene-changed .popular-row.missed:nth-child(6) .popular-weight-fill rect{animation-delay:.30s}
+@media(prefers-reduced-motion:reduce){.broadcast.theme-rose .popular-weight-fill rect{animation:none!important}}

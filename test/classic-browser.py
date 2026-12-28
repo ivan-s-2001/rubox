@@ -47,7 +47,7 @@ def geometry(p,phase):
       const caption=host.querySelector('.host-caption'),cr=caption.getBoundingClientRect();
       if(cr.top<hr.top-1||cr.bottom>hr.bottom+1||cr.left<hr.left-1||cr.right>hr.right+1||caption.scrollHeight>caption.clientHeight+3||caption.scrollWidth>caption.clientWidth+3)bad.push('host caption overflow');
       const portrait=host.querySelector('.host-portrait'),pr=portrait.getBoundingClientRect();if(pr.top<hr.top-1||pr.bottom>hr.bottom+1||pr.left<hr.left-1||pr.right>hr.right+1)bad.push('host portrait overflow');
-      for(const el of st.querySelectorAll('.question-text,.answer-card,.question-board,.word-tiles,.alphabet,.popular-board,.number-result,.numeric-status,.guesses-grid,.quiz-options,.rank-table,.winner-title')){
+      for(const el of st.querySelectorAll('.question-text,.answer-card,.question-board,.word-tiles,.alphabet,.popular-board,.popular-bank,.number-result,.numeric-status,.guesses-grid,.quiz-options,.rank-table,.winner-title')){
          const r=el.getBoundingClientRect();
          if(r.top<sr.top-1||r.bottom>sr.bottom+1||r.left<sr.left-1||r.right>sr.right+1)bad.push(el.className+' outside stage '+[r.top,r.bottom,sr.top,sr.bottom].map(Math.round));
          if(el.scrollWidth>el.clientWidth+3)bad.push(el.className+' horizontal overflow');
@@ -60,7 +60,7 @@ def geometry(p,phase):
     wait_images(p)
     checks.append((phase,p.viewport_size))
 def score(p,i):return p.locator('.score-card strong').nth(i).inner_text().replace('\u00a0','').replace('\u202f','').replace(' ','')
-def shot(p,name):p.wait_for_timeout(700);p.screenshot(path=str(OUT/(name+'.png')))
+def shot(p,name):p.wait_for_timeout(850);p.screenshot(path=str(OUT/(name+'.png')))
 def intro_geometry(p,k,step):
     issues=p.evaluate("""() => {
       const bad=[];const a=document.querySelector('.intro-stage'),r=a.getBoundingClientRect(),hr=document.querySelector('.intro-set').getBoundingClientRect(),sr=document.querySelector('.intro-story').getBoundingClientRect();
@@ -128,17 +128,27 @@ def play_one(p,k,full=False,players=5,tag=''):
         if full:shot(p,tag+'word-reveal')
         click(p,'award');assert score(p,0)=="600";click(p,'next');geometry(p,k+' next')
     elif k=='popular':
+        assert p.locator('.popular-weight-fill').count()==0
         p.locator('#spoken').fill('батон');p.locator('#popular-form button').click();assert score(p,0)=="30"
+        assert p.locator('.popular-bank strong').inner_text()=='30'
+        assert p.locator('.popular-weight-fill').count()==1
+        assert p.locator('.popular-weight-fill rect').get_attribute('width')=='30.00'
         assert p.locator('.popular-row.open').count()==1;assert p.locator('.screen-host.mood-cheer').count()==1;geometry(p,k+' guessed')
         if full:shot(p,tag+'popular-hit')
         p.locator('#spoken').fill('нет ответа');p.locator('#popular-form button').click();assert p.locator('.screen-host.mood-wrong').count()==1
         click(p,'reveal');geometry(p,k+' reveal')
         assert p.locator('.word-note').inner_text()=='Все ответы открыты'
         assert p.locator('.popular-row.open').count()==5
-        assert p.locator('.score-card.active').count()==0
+        assert p.locator('.popular-weight-fill').count()==5
+        assert p.locator('.popular-bank strong').inner_text()=='30'
         if full:
             p.screenshot(path=str(OUT/(tag+'popular-reveal-start.png')))
             p.wait_for_timeout(150);p.screenshot(path=str(OUT/(tag+'popular-reveal-mid.png')))
+        p.wait_for_timeout(800)
+        ratios=p.evaluate("""() => [...document.querySelectorAll('.popular-weight-fill rect')].map(e=>e.getBoundingClientRect().width/e.closest('svg').getBoundingClientRect().width)""")
+        assert all(abs(a-b)<.02 for a,b in zip(ratios,[.30,.25,.20,.15,.10])) and len(ratios)==5,ratios
+        assert p.locator('.score-card.active').count()==0
+        if full:
             shot(p,tag+'popular-reveal')
             assert p.evaluate("() => Array.from(document.querySelectorAll('.popular-row')).every(e=>getComputedStyle(e).transform==='none'||getComputedStyle(e).transform==='matrix(1, 0, 0, 1, 0, 0)')")
         click(p,'next')
