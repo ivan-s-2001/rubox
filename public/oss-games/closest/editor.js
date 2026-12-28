@@ -1,0 +1,3 @@
+RuBoxOssEditor.mount({game:'closest',title:'Ближе всех · Числовые вопросы',storageKey:ClosestContent.KEY,
+fields:[{key:'question',label:'Вопрос',type:'textarea',required:true,maxLength:240},{key:'answer',label:'Правильное целое число',type:'number',required:true},{key:'min',label:'Минимум (включительно)',type:'number',default:0,required:true},{key:'max',label:'Максимум (включительно)',type:'number',default:1000,required:true},{key:'unit',label:'Единица измерения',type:'text',maxLength:24},{key:'comment',label:'Пояснение после ответа',type:'textarea',maxLength:200},{key:'source',label:'Источник (необязательно)',type:'text',maxLength:500}],
+defaultItems:ClosestContent.validate(window.RUBOX_CLOSEST_BANK),validate:ClosestContent.validate});
