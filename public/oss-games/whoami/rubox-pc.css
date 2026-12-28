@@ -2,3 +2,56 @@
    so Tizen colour-key legend is omitted from the audience composition. */
 body[data-rubox-pc=true] .tv-hints { visibility:hidden; pointer-events:none; }
 body[data-rubox-pc=true] .tv-hints .tv-keycap {display:none;}
+/* Native browser pointer can auto-scroll overflow:hidden ancestors when controls
+   are replaced. TV safe frame must be a non-scrollable clipping viewport. */
+body[data-rubox-pc=true] .tv-stage { overflow:clip; }
+/* Editorial sticky note art direction for large screen, not a reskin of all games.
+   Original note and hero SVG, data states, sizes and motion remain intact. */
+body[data-rubox-pc=true] .tv-stage{
+  --bg:#181a17;--surface:#242722;--surface-2:#33362e;--line:#4b4d42;
+  --text:#f4efe0;--text-dim:#c6c6b7;--text-faint:#a1a494;
+  --r-s:4px;--r-m:5px;--r-l:6px;--focus-ring:4px;--focus-gap:3px;
+  --font:"Arial","Liberation Sans","Segoe UI",sans-serif;
+  --accent:#dfed65;--note:#dfed65;--glow:0;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny)::after{opacity:0}
+body[data-rubox-pc=true] .tv-stage.is-ny{--accent:#ffcf4a;--note:#ffcf4a}
+body[data-rubox-pc=true] .mode-tile{
+  background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;
+  --focus-scale:1;--focus-lift:0;
+}
+body[data-rubox-pc=true] .mode-tile.is-focus{
+  --text:#242820;--text-dim:#44483a; background:#f3efdc;color:#20251c;
+  box-shadow:inset 8px 0 var(--accent);border-bottom-color:#f3efdc;
+}
+body[data-rubox-pc=true] .mode-mark{background:#32362b;border-radius:4px}
+body[data-rubox-pc=true] .mode-tile.is-focus .mode-mark{background:var(--accent);color:#242820}
+body[data-rubox-pc=true] .mode-tile.is-focus .mode-sub{color:#44483a}
+body[data-rubox-pc=true] .mode-tile:not(.is-focus) .mode-sub{color:#c6c6b7}
+body[data-rubox-pc=true] .home-right > * + *{margin-top:16px}
+body[data-rubox-pc=true] .home-right > .home-warn+*{margin-top:0}
+body[data-rubox-pc=true] .home-title{letter-spacing:-.06em}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .stage,
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .deal{
+  --text:#20251c;--text-dim:#55594c;--text-faint:#626757;--accent:#536018;
+  --good:#186631;--bad:#a42e31;
+  background:#f2eddb;color:#20251c;border:0;border-radius:3px;
+  box-shadow:0 6px #b5b39a;
+}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .stage .tv-btn{background:transparent}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .stage .btn-yes.is-focus{background:#186631;color:#fff}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .stage .btn-no.is-focus{background:#a42e31;color:#fff}
+body[data-rubox-pc=true] .tv-stage:not(.is-ny) .stage .tv-btn:not(.btn-yes):not(.btn-no){color:#20251c;border-color:#626757}
+body[data-rubox-pc=true] .pt{
+  border:none;border-top:2px solid var(--line);border-radius:0;background:#242722;
+  --focus-scale:1;--focus-lift:0;
+}
+body[data-rubox-pc=true] .pt::before{height:5px;left:0;right:auto;width:64px}
+body[data-rubox-pc=true] .pt.is-turn{background:#35392c;box-shadow:inset 4px 0 var(--c)}
+body[data-rubox-pc=true] .pt.is-turn::before{width:100%}
+body[data-rubox-pc=true] .pt.is-focus{box-shadow:inset 0 0 0 3px var(--accent)}
+body[data-rubox-pc=true] .pl,body[data-rubox-pc=true] .rl{border-radius:3px}
+body[data-rubox-pc=true] .rl{background:transparent;border-bottom:2px solid var(--line)}
+body[data-rubox-pc=true] .qr-card{border:2px solid #9fa265;border-radius:4px}
+body[data-rubox-pc=true] .tv-btn{border-radius:4px}
+body[data-rubox-pc=true] .pstep-base{border-radius:2px 2px 0 0}
