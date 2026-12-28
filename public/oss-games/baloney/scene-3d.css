@@ -9,3 +9,11 @@
 .bn3d-live .bn3d-plate.bn-sum-item {border-color:transparent;}
 .bn3d-live .bn3d-plate.bn-sum-item.is-truth {border-color:var(--accent);}
 .bn3d-live .bn-phase .bn-pick-who,.bn3d-live .bn-phase .bn-instr,.bn3d-live .tv-hints {text-shadow:0 2px 3px #140b06;}
+
+/* Native snowfall must not show through the clear paper backing into text. */
+.bn3d-live .bn-snow {display:none;}
+.bn3d-live .bn3d-plate.bn-tile,.bn3d-live .bn3d-plate.bn-timer,.bn3d-live .bn3d-plate.bn-opt {border-color:var(--line);}
+.bn3d-live .bn3d-plate.bn-tile--main {border-color:var(--accent);}
+.bn3d-live .bn3d-plate.bn-timer.is-urgent {border-color:var(--red);}
+
+.bn3d-live .bn3d-plate[data-focus].is-focus {border-color:var(--accent);box-shadow:0 0 0 var(--focus-gap) var(--bg),0 0 0 calc(var(--focus-gap) + var(--focus-ring)) var(--accent)!important;}
