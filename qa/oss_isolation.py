@@ -23,30 +23,38 @@ def main():
             p=ctx.new_page(); p.on('dialog',lambda d:d.accept());watch(p,errors,'all')
             return p
         tv=page()
+        def ensure_launcher(tv):
+            tv.wait_for_timeout(300)
+            if '/oss-games/' in tv.url and tv.locator('.game[data-game]').count()==5:
+                tv.locator('#hub').select_option(args.hub.rstrip('/'))
+            else:
+                launcher(tv,args)
         for game in GAME:
-            launcher(tv,args)
+            ensure_launcher(tv)
             tv.locator(f'.game[data-game="{game}"] .edit').click();tv.locator('[data-a="export"]').wait_for()
             base=get_download(tv,'[data-a="export"]');new={**base,'title':'Isolation-'+game};import_pack(tv,new)
             until(lambda:'Сохранено' in tv.locator('[role=status]').inner_text())
             assert get_download(tv,'[data-a="export"]')['title']==new['title']
-            tv.locator('header a').first.click();tv.locator('.tv-stage').wait_for();time.sleep(.4)
-            explicit=tv.get_by_text('Сборник',exact=True)
+            tv.locator('header a').first.click();tv.locator('.tv-stage').wait_for();tv.wait_for_timeout(400)
+            explicit=tv.locator('[data-id="collection"]')
             if explicit.count() and explicit.first.is_visible(): explicit.first.click();mode='explicit'
-            else:
-                tv.keyboard.press('Escape');mode='escape'
-                if tv.get_by_text('Выйти',exact=True).count(): tv.get_by_text('Выйти',exact=True).last.click()
-            time.sleep(1)
+            else: tv.keyboard.press('Escape');mode='escape'
+            tv.wait_for_timeout(250)
+            if not tv.is_closed() and tv.get_by_text('Выйти',exact=True).count() and tv.get_by_text('Выйти',exact=True).last.is_visible():
+                tv.get_by_text('Выйти',exact=True).last.click()
+            if not tv.is_closed(): tv.wait_for_timeout(1500)
             returned=not tv.is_closed() and '/oss-games/' in tv.url and tv.locator('.game[data-game]').count()==5
             results[game]={'return_mode':mode,'returned_to_collection':returned}
+            print('RETURN',game,mode,returned,flush=True)
             if tv.is_closed(): tv=page()
-        launcher(tv,args)
+        ensure_launcher(tv)
         storage=tv.evaluate('''()=>Object.keys(localStorage).filter(k=>k.startsWith('rubox.oss.')&&k.endsWith('.pack.v1')).map(k=>{let p=JSON.parse(localStorage[k]);return [k,p.game,p.title,p.items.length]})''')
         assert len(storage)==5 and all(x[2]=='Isolation-'+x[1] for x in storage),storage
         for game in GAME:
             tv.locator(f'.game[data-game="{game}"] .edit').click();tv.locator('[data-a="export"]').wait_for()
             p=get_download(tv,'[data-a="export"]');assert p['title']=='Isolation-'+game
             results[game]['storage_isolated']=True;results[game]['items']=len(p['items'])
-            launcher(tv,args)
+            ensure_launcher(tv)
         out={'games':results,'storage':storage,'errors':errors}
         print(json.dumps(out,ensure_ascii=False,indent=2))
         args.out.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
