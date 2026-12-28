@@ -20,13 +20,15 @@ const fixed:Record<string,string>={
  'round-5':'Пятый раунд. Решающий выбор.',
  'round-6':'Шестой раунд. Последний выбор.'
 };
+export const abilityVoice:Record<string,string>={"ability-revealOwn-played":"Разыграна способность «Козырь на стол». Дополнительную характеристику теперь видят все.","ability-revealOther-played":"Разыграна способность «Без секретов». Теперь все видят дополнительную характеристику участника.","ability-rerollOwn-played":"Разыграна способность «Переписать досье». Одна закрытая характеристика заменена.","ability-peekOther-played":"Разыграна способность «Чужой секрет». Участник получил конфиденциальную информацию.","ability-swapHidden-played":"Разыграна способность «Секретный обмен». Две закрытые характеристики обменялись владельцами.","ability-doubleVote-played":"Разыграна способность «Весомый голос». Один голос в предстоящем голосовании будет иметь двойной вес."};
+export function narrationAbilityCues(v:NarrationView):Array<{eventId:string;cue:NarrationCue}>{if(v.phase!=='discussion')return[];return (v.abilityEvents??[]).filter(e=>e.round===v.round&&Object.hasOwn(abilityVoice,'ability-'+e.kind+'-played')).map(e=>{const id='ability-'+e.kind+'-played';return{eventId:e.id,cue:{id,text:abilityVoice[id]}}})}
 const cue=(id:string):NarrationCue=>({id,text:fixed[id]});
 export function narrationCues(v:NarrationView):NarrationCue[]{
  const s=v.scenario;
  switch(v.phase){
  case'intro':if(v.introBeat==='catastrophe')return[{id:'scenario-'+s.id+'-catastrophe',text:s.title+'. '+s.description}];if(v.introBeat==='shelter'&&s.shelter)return[{id:'scenario-'+s.id+'-shelter',text:'Ваше убежище. '+s.shelter},...(fixed['capacity-'+v.capacity]?[cue('capacity-'+v.capacity)]:[])];return[cue('intro-briefing')];
  case'reveal':if(v.speakerStage==='speaking'&&v.lastRevealed){const c=v.lastRevealed.card;return[{id:'card:'+c.id,text:c.title+'. '+c.text+(c.description?'. '+c.description:'')+'.'},cue('speaker-speaking')]}return [...(v.activeId===v.players.find(p=>p.alive)?.id&&fixed['round-'+v.round]?[cue('round-'+v.round)]:[]),cue('speaker-choose')];
- case'discussion':return[cue('phase-discussion')];case'vote':return[cue('phase-vote')];case'runoff':return[cue('phase-runoff')];case'elimination':return[cue('phase-elimination')];
+ case'discussion':return[cue('phase-discussion'),...narrationAbilityCues(v).map(e=>e.cue)];case'vote':return[cue('phase-vote')];case'runoff':return[cue('phase-runoff')];case'elimination':return[cue('phase-elimination')];
  case'threat':return s.threat?[{id:'scenario-'+s.id+'-threat',text:'Новая задача. '+s.threat+(s.finalChallenge?' '+s.finalChallenge:'')}]:[cue('phase-threat')];
  case'final':return[cue('phase-final')];default:return[]
  }
