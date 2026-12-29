@@ -48,6 +48,7 @@
   !define MUI_WELCOMEPAGE_TEXT "Удалится игра, её иллюстрации и встроенный голосовой движок.$\r$\n$\r$\nПеред удалением завершите партию и закройте игру. Системные файлы и другие приложения не затрагиваются."
   !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.ShlyuzWelcomeShown
   !insertmacro MUI_UNPAGE_WELCOME
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.ShlyuzProgressShown
 !macroend
 
 ; The stock assisted template inserts MUI_UNPAGE_FINISH after this hook.
@@ -57,6 +58,28 @@
   !define MUI_FINISHPAGE_BUTTON "Готово"
 !macroend
 
+; Use real native controls; no simulated progress. The measured dialog
+; contains nested page #32770, status 1006 and msctls_progress32 1004.
+; Keep native action buttons and status text intact.
+!macro ShlyuzProgressPalette
+  Push $0
+  Push $1
+  FindWindow $0 "#32770" "" $HWNDPARENT
+  SetCtlColors $0 EDE0C6 20282A
+  GetDlgItem $1 $0 1006
+  SetCtlColors $1 EDE0C6 20282A
+  GetDlgItem $1 $0 1004
+  System::Call 'uxtheme::SetWindowTheme(p r1,w "",w "") i'
+  SendMessage $1 0x2001 0 0x00434B4D
+  SendMessage $1 0x409 0 0x0045B5E4
+  GetDlgItem $1 $HWNDPARENT 1037
+  SetCtlColors $1 20282A E9E1CE
+  GetDlgItem $1 $HWNDPARENT 1038
+  SetCtlColors $1 20282A E9E1CE
+  Pop $1
+  Pop $0
+!macroend
+
 !macro customHeader
   !ifndef BUILD_UNINSTALLER
     Function ShlyuzWelcomeShown
@@ -64,15 +87,15 @@
       SendMessage $0 ${WM_SETTEXT} 0 "STR:Установить"
     FunctionEnd
     Function ShlyuzProgressShown
-      ; Standard progress widget, native progress values unchanged. Accent only.
-      FindWindow $0 "#32770" "" $HWNDPARENT
-      GetDlgItem $1 $0 1004
-      SendMessage $1 0x409 0 0x0045B5E4
+      !insertmacro ShlyuzProgressPalette
     FunctionEnd
   !else
     Function un.ShlyuzWelcomeShown
       GetDlgItem $0 $HWNDPARENT 1
       SendMessage $0 ${WM_SETTEXT} 0 "STR:Удалить"
+    FunctionEnd
+    Function un.ShlyuzProgressShown
+      !insertmacro ShlyuzProgressPalette
     FunctionEnd
   !endif
 !macroend
