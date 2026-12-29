@@ -8,7 +8,7 @@ const ctx = createContext({});
 for(const file of ["card-art.js","art.js"]) runInContext(readFileSync(new URL(file,base),"utf8"),ctx);
 const image = c => runInContext(`cardImage(${JSON.stringify(c)})`,ctx);
 const generic = {profession:"prop04.webp",biology:"c02.png",health:"c03.png",hobby:"c04.png",baggage:"c05.png",inventory:"c05.png",fact:"c06.png"};
-test("Все 240 карточек получают существующее и логичное изображение; 90 предметных",()=>{
+test("Все 363 исходные и семейные карточки получают существующее и логичное изображение; 90 предметных",()=>{
  let total=0,specific=0;
  for(const c of classic.categories) for(const card of c.cards) {
    const dealt={...card,id:c.id+":"+card.id,categoryId:c.id};
@@ -17,7 +17,7 @@ test("Все 240 карточек получают существующее и �
    total++; if(file!==generic[c.id]) specific++;
    assert.equal(image({...dealt,text:"Другой текст"}),generic[c.id]);
  }
- assert.equal(total,240); assert.equal(specific,90);
+ assert.equal(total,363); assert.equal(specific,90);
 });
 test("Неизвестный и импортированный текст не получает постороннюю иллюстрацию",()=>{
  assert.equal(image({id:"foo",categoryId:"fact",text:"Сломался генератор"}),"c06.png");

@@ -1,0 +1,1248 @@
+[
+  {
+    "id": "profession-family-v3-01",
+    "text": "Метеоролог",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-family-v3-02",
+    "text": "Лаборант водоканала",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-family-v3-03",
+    "text": "Оператор котельной",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-family-v3-04",
+    "text": "Почтальон",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-family-v3-05",
+    "text": "Сурдопереводчик",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-family-v3-06",
+    "text": "Технолог пищевого производства",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-family-v3-07",
+    "text": "Токарь",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-family-v3-08",
+    "text": "Картограф",
+    "category": "profession",
+    "audience": "family",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-01",
+    "text": "Дрессировщик в ночном цирке",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-02",
+    "text": "Ретушёр фотографий для некрологов",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-03",
+    "text": "Технолог колбасного цеха",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-04",
+    "text": "Критик фильмов категории Б",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-05",
+    "text": "Сборщик реквизита для мрачных квестов",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-06",
+    "text": "Адвокат ночных клубов",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-07",
+    "text": "Писатель бульварных романов",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-08",
+    "text": "Ведущий шоу для взрослых",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-09",
+    "text": "Мастер памятников",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "profession-adult-v3-10",
+    "text": "Ароматизатор в театре ужасов",
+    "category": "profession",
+    "audience": "adult",
+    "assetKey": "profession"
+  },
+  {
+    "id": "biology-family-v3-01",
+    "text": "Мужчина, 19 лет; левша",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-02",
+    "text": "Женщина, 19 лет; рост 183 см",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-03",
+    "text": "Мужчина, 20 лет; рано просыпается",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-04",
+    "text": "Женщина, 20 лет; быстро ходит пешком",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-05",
+    "text": "Мужчина, 22 года; рост 198 см",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-06",
+    "text": "Женщина, 22 года; гибкие суставы",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-07",
+    "text": "Мужчина, 25 лет; крупные ладони",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-08",
+    "text": "Женщина, 25 лет; рост 150 см",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-09",
+    "text": "Мужчина, 26 лет; прекрасно различает звуки",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-10",
+    "text": "Женщина, 26 лет; правша",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-11",
+    "text": "Мужчина, 30 лет; очень длинные ноги",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-12",
+    "text": "Женщина, 30 лет; хорошо переносит холод",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-13",
+    "text": "Мужчина, 33 года; быстро засыпает",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-14",
+    "text": "Женщина, 33 года; левша",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-15",
+    "text": "Мужчина, 35 лет; мелкий почерк",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-16",
+    "text": "Женщина, 35 лет; широкие плечи",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-17",
+    "text": "Мужчина, 38 лет; рост 162 см",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-18",
+    "text": "Женщина, 38 лет; высокий голос",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-19",
+    "text": "Мужчина, 40 лет; вес 105 кг",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-20",
+    "text": "Женщина, 40 лет; вес 51 кг",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-21",
+    "text": "Мужчина, 43 года; медленно привыкает к жаре",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-22",
+    "text": "Женщина, 43 года; крепкие мышцы рук",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-23",
+    "text": "Мужчина, 45 лет; редко чувствует жажду",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-24",
+    "text": "Женщина, 45 лет; легко различает оттенки",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-25",
+    "text": "Мужчина, 49 лет; ранняя седина",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-26",
+    "text": "Женщина, 49 лет; утренний хронотип",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-27",
+    "text": "Мужчина, 54 года; тонкие пальцы",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-28",
+    "text": "Женщина, 54 года; хорошо переносит высоту",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-29",
+    "text": "Мужчина, 59 лет; голос очень тихий",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-30",
+    "text": "Женщина, 59 лет; рост 174 см",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-family-v3-31",
+    "text": "Мужчина, 64 года; быстро замерзают кисти",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-family-v3-32",
+    "text": "Женщина, 64 года; легко держит равновесие",
+    "category": "biology",
+    "audience": "family",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-01",
+    "text": "Мужчина, 27 лет; усы как у злодея из кино",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-02",
+    "text": "Женщина, 29 лет; четыре татуировки с черепами",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-03",
+    "text": "Мужчина, 31 год; голос как у демона из кино",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-04",
+    "text": "Женщина, 34 года; очень громко смеётся",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-05",
+    "text": "Мужчина, 37 лет; бритая голова",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-06",
+    "text": "Женщина, 39 лет; волосы цвета бордо",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-07",
+    "text": "Мужчина, 42 года; потеет при любом споре",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-08",
+    "text": "Женщина, 46 лет; рост 190 см",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-09",
+    "text": "Мужчина, 50 лет; хриплый голос",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-10",
+    "text": "Женщина, 55 лет; голос как у барного барда",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-11",
+    "text": "Мужчина, 57 лет; нос как у старого боксёра",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-12",
+    "text": "Женщина, 60 лет; татуировка «Я ещё жива»",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-13",
+    "text": "Мужчина, 66 лет; седые брови до висков",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-14",
+    "text": "Женщина, 67 лет; острый слух на шёпот",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "biology-adult-v3-15",
+    "text": "Мужчина, 70 лет; лысина блестит при свете",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "male"
+  },
+  {
+    "id": "biology-adult-v3-16",
+    "text": "Женщина, 72 года; очень громкий зевок",
+    "category": "biology",
+    "audience": "adult",
+    "assetKey": "female"
+  },
+  {
+    "id": "health-family-v3-01",
+    "text": "Сухость глаз, помогает увлажнение",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-02",
+    "text": "Аллергия на пыльцу злаков",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-03",
+    "text": "Чувствительные зубы",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-04",
+    "text": "Носит ортопедические стельки",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-05",
+    "text": "Быстро устают кисти при письме",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-06",
+    "text": "Заложенность носа в очень сухом помещении",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-07",
+    "text": "Часто закладывает уши при перепадах давления",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-08",
+    "text": "Плохо переносит резкие запахи",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-09",
+    "text": "Скованность пальцев по утрам",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-10",
+    "text": "Быстро сохнет кожа рук",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-11",
+    "text": "Нужен регулярный отдых для голоса",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-12",
+    "text": "Шум в ушах при переутомлении",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-13",
+    "text": "Частые носовые кровотечения",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-14",
+    "text": "Временное растяжение запястья",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-15",
+    "text": "Старая травма лодыжки",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-16",
+    "text": "Плохо переносит яркий свет",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-17",
+    "text": "Чувствительность к громким звукам",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-18",
+    "text": "Аллергия на укусы насекомых",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-19",
+    "text": "Не переносит очень холодные напитки",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-20",
+    "text": "Непереносимость никеля",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-21",
+    "text": "Требуется щадящий режим после операции",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-22",
+    "text": "Контактные линзы, есть месячный запас",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-23",
+    "text": "Сухой кашель от сухого воздуха",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-24",
+    "text": "Пониженное давление",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-25",
+    "text": "Частые судороги икроножных мышц",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-26",
+    "text": "Боли в шее после долгого сидения",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-27",
+    "text": "Один глаз видит хуже другого",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-family-v3-28",
+    "text": "Быстро утомляется при подъёме по лестнице",
+    "category": "health",
+    "audience": "family",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-01",
+    "text": "Похмелье после вчерашнего банкета",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-02",
+    "text": "Повышенное газообразование после гороха",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-03",
+    "text": "Рефлюкс, острое вызывает изжогу",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-04",
+    "text": "Челюсть щёлкает при широком зевке",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-05",
+    "text": "Кожа краснеет от латексных перчаток",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-06",
+    "text": "Временно осип после ночного караоке",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-07",
+    "text": "Боится манекенов, но умеет собраться",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-08",
+    "text": "Проблемы с жеванием, нужны мягкие блюда",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-09",
+    "text": "После театральных дымов слезятся глаза",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "health-adult-v3-10",
+    "text": "Старый шрам мешает носить тугие манжеты",
+    "category": "health",
+    "audience": "adult",
+    "assetKey": "health"
+  },
+  {
+    "id": "hobby-family-v3-01",
+    "text": "Плетение корзин",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-02",
+    "text": "Сбор лекарственных растений",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-03",
+    "text": "Выращивание рассады",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-04",
+    "text": "Реставрация книг",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-05",
+    "text": "Моделирование из глины",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-06",
+    "text": "Настройка музыкальных инструментов",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-07",
+    "text": "Гравировка по металлу",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-08",
+    "text": "Постройка бумажных воздушных змеев",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-09",
+    "text": "Вышивка",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-10",
+    "text": "Сочинение сказок",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-11",
+    "text": "Составление путеводителей",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-12",
+    "text": "Наблюдение за птицами",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-13",
+    "text": "Изготовление свечей",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-14",
+    "text": "Генеалогия",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-15",
+    "text": "Любительская метеорология",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-16",
+    "text": "Коллекционирование старых карт",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-17",
+    "text": "Домашняя выпечка хлеба",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-18",
+    "text": "Изготовление игрушек",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-19",
+    "text": "Прыжки на скакалке",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-20",
+    "text": "Плетение рыболовных сетей",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-family-v3-21",
+    "text": "Сборка механических часов",
+    "category": "hobby",
+    "audience": "family",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-01",
+    "text": "Коллекционирует дурацкие надгробные эпитафии",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-02",
+    "text": "Монтирует пародии на рекламу спиртного",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-03",
+    "text": "Пишет детективы про воскресшие скелеты",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-04",
+    "text": "Придумывает матерные стишки",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-05",
+    "text": "Делает маски из папье-маше для хоррора",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-06",
+    "text": "Устраивает домашние дегустации горчицы",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-07",
+    "text": "Печёт печенье в виде костей",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-08",
+    "text": "Печатает абсурдные предупреждения на этикетках",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "hobby-adult-v3-09",
+    "text": "Рисует карикатуры на злодеев из ужастиков",
+    "category": "hobby",
+    "audience": "adult",
+    "assetKey": "hobby"
+  },
+  {
+    "id": "inventory-family-v3-01",
+    "text": "Ручная мясорубка",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-02",
+    "text": "Два рулона мешковины",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-03",
+    "text": "Складной таз",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-04",
+    "text": "Кухонные весы",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-05",
+    "text": "Набор контейнеров с крышками",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-06",
+    "text": "Металлическая лейка",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-07",
+    "text": "Механический термометр",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-08",
+    "text": "Десять мотков шпагата",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-09",
+    "text": "Набор наждачной бумаги",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-10",
+    "text": "Коврик для сна",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-11",
+    "text": "Коробка застёжек для сумок",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-12",
+    "text": "Пять пачек сухих дрожжей",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-13",
+    "text": "Складной табурет",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-14",
+    "text": "Магнитная доска и маркеры",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-15",
+    "text": "Набор кистей для ремонта",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-16",
+    "text": "Ручной фонарик с динамо",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-17",
+    "text": "Герметичная коробка для документов",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-family-v3-18",
+    "text": "Набор форм для отливки мыла",
+    "category": "inventory",
+    "audience": "family",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-01",
+    "text": "Надувной скелет в ремонтном комплекте",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-02",
+    "text": "Три коробки шоколадных зубов",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-03",
+    "text": "Костюм огромной офисной крысы",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-04",
+    "text": "Механическая рука для страшных розыгрышей",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-05",
+    "text": "Набор душистого мыла с запахом коньяка",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-06",
+    "text": "Складная ширма из ночного клуба",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-07",
+    "text": "Рулон предупреждающих табличек «Не лезь!»",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-08",
+    "text": "Книга коктейлей без ингредиентов",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "inventory-adult-v3-09",
+    "text": "Двадцать светящихся пластмассовых костей",
+    "category": "inventory",
+    "audience": "adult",
+    "assetKey": "inventory"
+  },
+  {
+    "id": "fact-family-v3-01",
+    "text": "Может составить карту местности по памяти",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-02",
+    "text": "Научился читать по губам в шумном цехе",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-03",
+    "text": "Ведёт список вещей, которые взял в дорогу",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-04",
+    "text": "Полгода жил в доме с печным отоплением",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-05",
+    "text": "Умеет работать с ручными инструментами",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-06",
+    "text": "Никогда не выбрасывает пригодные запчасти",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-07",
+    "text": "Организует обмен вещами между соседями",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-08",
+    "text": "Умеет распределять работу без споров",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-09",
+    "text": "Выиграл соревнование по сборке пазлов",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-10",
+    "text": "Легко замечает изменения в комнате",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-11",
+    "text": "Умеет различать растения по листьям",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-12",
+    "text": "Помнит маршруты общественного транспорта",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-13",
+    "text": "Разобрался в работе старых водяных часов",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-14",
+    "text": "Ведёт записи всех чужих просьб",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-15",
+    "text": "Умеет быстро обучать простым навыкам",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-family-v3-16",
+    "text": "Предпочитает сначала проверять план на бумаге",
+    "category": "fact",
+    "audience": "family",
+    "assetKey": "fact"
+  },
+  {
+    "id": "fact-adult-v3-01",
+    "text": "На корпоративе продал директору его же подарок",
+    "category": "fact",
+    "audience": "adult",
+    "assetKey": "fact"
+  }
+]

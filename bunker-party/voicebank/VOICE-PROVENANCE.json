@@ -7,26 +7,45 @@
   "license": "MIT (CIS base model exception; not NC Russian-only variant)",
   "licenseSource": "https://github.com/snakers4/silero-models/blob/master/LICENSE_CIS",
   "modelDocs": "https://github.com/snakers4/silero-models",
-  "sourceSegmentsSha256": "56f648ac87a530cadee8019da0ce6e8e545e9bdefa1c4f04b7bd30edce287753",
+  "sourceSegmentsSha256": "1afef405aabd3539a904e1bb5114065a0db085a06b2eb0f66b2d098bf843258a",
   "approvedBase": "ru_alexandr, PSOLA pitch -1.6 semitones, formant ratio 0.96, duration ratio 1.0; EQ +4dB153Hz, -3dB415Hz, +1.3dB2300Hz, HPF72Hz; dynamic de-ess, compressor 3:1 max4.5dB, gentle saturation and peak limiter; no baked room",
   "buildOnly": "CPython 3.12; CPU PyTorch; praat-parselmouth 0.4.6 (Praat GPL build tool, not distributed with bank); SciPy and NumPy; no raw model or dependencies shipped with PCM bank",
   "format": "PCM16 mono 24kHz; no added ambience; runtime room settings separately adjustable",
   "qualityCaveat": "Base voice user approved by audition. Some words and inflections can still be mispronounced by TTS; no claim that machine ASR proves professional diction. All segmented text from server-owned public game catalog.",
-  "bankManifestSha256": "158d49b901ff025bd06f10a450491b3a7a6fac197ef36fc9559bb1a87d1d5da0",
-  "bankChecksumListSha256": "d5633302ce80bbf855243335ec9c93fdfd3fd695141bc58cc9968d53e3741f57",
-  "clips": 1909,
-  "shards": 144,
-  "compressedPcmBytes": 225634262,
+  "bankManifestSha256": "e2046499574bdd4e73d3c2b9bf10b160795405896bb8685a675d15bb3d460448",
+  "bankChecksumListSha256": "1625dca6f1a2bc58b77ff231df500637ebee21dbe79c6e45cf96b58b3ed1a922",
+  "clips": 2087,
+  "shards": 156,
+  "compressedPcmBytes": 243231088,
   "quality": {
-    "count": 1909,
-    "total_seconds": 5441.762500000001,
-    "duration_min": 0.5,
-    "duration_max": 41.5375,
-    "peak_min_dbfs": -8.244558850135878,
-    "peak_max_dbfs": -2.047364225017781,
-    "rms_median_dbfs": -20.080785267959737,
-    "clipped_total": 0,
-    "invalid": [],
-    "elapsed_scan": 3.969752153000627
+    "original": {
+      "count": 1909,
+      "total_seconds": 5441.762500000001,
+      "duration_min": 0.5,
+      "duration_max": 41.5375,
+      "peak_min_dbfs": -8.244558850135878,
+      "peak_max_dbfs": -2.047364225017781,
+      "rms_median_dbfs": -20.080785267959737,
+      "clipped_total": 0,
+      "invalid": [],
+      "elapsed_scan": 3.969752153000627
+    },
+    "delta": {
+      "count": 178,
+      "duration": 433.8125,
+      "peak_min_dBFS": -7.5486319069090975,
+      "peak_max_dBFS": -2.047699762446137,
+      "bytes": 20830832,
+      "clipped": 0
+    },
+    "totalSeconds": 5875.575,
+    "clippedTotal": 0
+  },
+  "appendOnly": {
+    "priorManifestSha256": "158d49b901ff025bd06f10a450491b3a7a6fac197ef36fc9559bb1a87d1d5da0",
+    "priorChecksumListSha256": "d5633302ce80bbf855243335ec9c93fdfd3fd695141bc58cc9968d53e3741f57",
+    "addedClips": 178,
+    "addedShards": 12,
+    "deltaChecksumListSha256": "f1a3c6377b87e560030f971c2b2fc0cae3027b64adc5c2f10247e2f45a5fe3e9"
   }
 }

@@ -9,11 +9,12 @@ import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
 import { createLocalTTS, readTTSConfig } from "./local-tts.mjs";
 import { createVoiceBank, createBankTTS } from "./voice-bank.mjs";
+import { createHybridTTS, discoverVoiceRuntime } from "./hybrid-tts.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
 // The CLI, packaged desktop and transport tests all use this exact server.
-export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, narratorSelector } = {}) {
+export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, voiceRuntimeDir, narratorSelector } = {}) {
   if (!root) throw new Error("Укажите папку public");
   const host = { role: "host", id: "tv" },
     sessions = new Map();
@@ -56,17 +57,21 @@ const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
 // Neither starts nor contacts a provider before the leader explicitly enables it.
 let selector = narratorSelector, config = voiceConfig;
 // Production uses the instant local procedural director. A selector may only be explicitly injected by an operator/test.
-if (config === undefined) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
-let bank=null,tts;
-// A built-in read-only bank is the default in the installed game. Explicit
-// voiceConfig (including null in tests) overrides it; local worker is optional.
-if(voiceConfig===undefined&&!config){
-  try{const dir=resolve(root,"../voicebank");bank=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});}catch{/* incomplete/absent bank: safe captions, no forced beat */}
+let discovered=false;
+if (config === undefined) {
+ config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
+ if(!config){config=await discoverVoiceRuntime(voiceRuntimeDir??process.env.RUBOX_VOICE_RUNTIME_DIR);discovered=Boolean(config);}
 }
-try { tts=bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;tts=createLocalTTS(); }
-const builtInVoice=!!bank;
-if(builtInVoice)tts.setEnabled(true,true);
-const narrator=createNarrator({enabled:builtInVoice,selector,onCue:c=>tts.offer({...c,text:c.spokenText||c.text}),onClear:()=>tts.clear()});
+let bank=null,tts;
+// Built-in exact cache remains available during installed runtime pre-warm or
+// a failed local synthesis. Explicit injected test/operator config stays isolated.
+if(voiceConfig===undefined){
+  try{const dir=resolve(root,"../voicebank");bank=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});}catch{/* safe captions */}
+}
+try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;config=null;tts=createLocalTTS(); }
+const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice||discovered;
+if(autoVoice)tts.setEnabled(true,true);
+const narrator=createNarrator({enabled:autoVoice,selector,onCue:c=>tts.offer({...c,text:c.spokenText||c.text}),onClear:()=>tts.clear()});
 const observeNarration=()=>{try{narrator.observe(view(s,null));}catch{/* optional observer may never block the game */}};
 // The use of a presentation beat is exclusively a server decision, contingent
 // on a real initialized local voice. No client can add or remove that beat.
@@ -77,7 +82,7 @@ const withCardAnnouncement=a=>{
     let supported=true;
     if(bank&&s.game?.phase==="reveal"&&s.game.speakerStage==="choose"){
       const p=s.game.players.find(p=>p.id===s.game.activeId),c=clean.type==="reveal"?p?.cards.find(c=>clean.cardId?c.id===clean.cardId:c.categoryId===clean.categoryId):p?.cards.find(c=>!c.revealed&&(s.game.round!==1||c.categoryId==="profession"));
-      const text=c?.text||"";supported=Boolean(text&&bank.split(/[.!?…]$/u.test(text)?text:text+"."));
+      const text=c?.text||"";const spoken=/[.!?…]$/u.test(text)?text:text+".";supported=Boolean(text&&(tts.supportsText?tts.supportsText(spoken):bank.split(spoken)));
     }
     if(supported)clean.announceCard=true;
   }
@@ -236,7 +241,7 @@ const server = http.createServer(async (req, res) => {
             audioSettings={...audioSettings,...validatedAudioPatch(a.value)};s.revision++;
           } else if (a.type === "narration-nicknames") {
             if(id!==leader||view(s).phase!=="lobby"||a.phaseId!==view(s).phaseId||typeof a.value!=="boolean")throw Error("Озвучка имён настраивается только ведущим в лобби");
-            if(a.value&&builtInVoice)throw Error("Для игровых имён нужен отдельный локальный синтез");
+            if(a.value&&builtInVoice&&!liveVoice)throw Error("Для игровых имён нужен отдельный локальный синтез");
             narrator.setNicknames(a.value,true);s.revision++;
           } else if (a.type === "narration") {
             if(id!==leader || a.phaseId!==view(s).phaseId || typeof a.value!=="boolean")throw Error("Настройка доступна только ведущему текущего этапа");
@@ -294,7 +299,7 @@ const server = http.createServer(async (req, res) => {
             tv,
             leader,
             stamp,
-            ...(tv ? {narrator:narrator.snapshot(),narration:tts.status({tv:true})} : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:!builtInVoice,voiceSource:builtInVoice?"built-in":config?"local":"none",mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
+            ...(tv ? {narrator:narrator.snapshot(),narration:tts.status({tv:true})} : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice||!builtInVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
             ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
             ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true,voiceSpace:tts.status().available}}:{}),
             clock: Date.now(),

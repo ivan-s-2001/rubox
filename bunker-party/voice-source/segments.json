@@ -122,6 +122,14 @@
       "pauseMs": 140
     },
     {
+      "id": "02698092a97c3e5ea8682146e213c721d9716e6d3c3b4bac674dc93117bf5529",
+      "text": "Любительская метеорология.",
+      "kind": "card",
+      "audioId": "02698092a97c3e5ea8682146e213c721d9716e6d3c3b4bac674dc93117bf5529",
+      "renderText": "Любительская метеорология.",
+      "pauseMs": 140
+    },
+    {
       "id": "027b32dbb81fd274863519459e63ef9eb4080c35772c2537c65ccbb62f9c277e",
       "text": "Держим в уме остальные характеристики.",
       "kind": "reaction",
@@ -216,6 +224,14 @@
       "audioId": "035d15a3a8c780413cc271860a6fa93744de348d38ba2256cdd618763646c24d",
       "renderText": "105 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "037a237f95864c9a59a73d211f80df43572401cf9a5ba44610035460f018a328",
+      "text": "Металлическая лейка.",
+      "kind": "card",
+      "audioId": "037a237f95864c9a59a73d211f80df43572401cf9a5ba44610035460f018a328",
+      "renderText": "Металлическая лейка.",
+      "pauseMs": 140
     },
     {
       "id": "0388595a1ca8454a32463bbee2ec73834691bc801250c6497ed4a3e2336f9062",
@@ -327,6 +343,14 @@
       "kind": "room",
       "audioId": "fe588bdbfc235d6e54bd4b5f3383064064b5815878d04c5f00edcdacc8271afd",
       "renderText": "(требуется ремонт)",
+      "pauseMs": 140
+    },
+    {
+      "id": "04ac7c746a248f9d08e30d05da465624c4ad21a453046296c42a0b0df351e9d1",
+      "text": "Женщина, 22 года; гибкие суставы.",
+      "kind": "card",
+      "audioId": "04ac7c746a248f9d08e30d05da465624c4ad21a453046296c42a0b0df351e9d1",
+      "renderText": "Женщина, 22 года; гибкие суставы.",
       "pauseMs": 140
     },
     {
@@ -514,6 +538,14 @@
       "pauseMs": 140
     },
     {
+      "id": "06fb4ed3966c0a912994d964f492f264368afbdaa8ee184f87ccc9ec0ee8b7e8",
+      "text": "Технолог пищевого производства.",
+      "kind": "card",
+      "audioId": "06fb4ed3966c0a912994d964f492f264368afbdaa8ee184f87ccc9ec0ee8b7e8",
+      "renderText": "Технолог пищевого производства.",
+      "pauseMs": 140
+    },
+    {
       "id": "073eaeb3ddee72a92d18bfbe04fec930e8c81f0f7218ea208302942f7dd5b38f",
       "text": "Генератор выдаёт 70% мощности.",
       "kind": "risk",
@@ -674,6 +706,14 @@
       "pauseMs": 140
     },
     {
+      "id": "097291883ac556153cebe886133220df70e441f23b8821409a7d390beeaeb71b",
+      "text": "Частые судороги икроножных мышц.",
+      "kind": "card",
+      "audioId": "097291883ac556153cebe886133220df70e441f23b8821409a7d390beeaeb71b",
+      "renderText": "Частые судороги икроножных мышц.",
+      "pauseMs": 140
+    },
+    {
       "id": "0994741b8c83b9a9e905dfe9e848fa6256805bc79d08d485b76d839a17b99a26",
       "text": "450 квадратных метров.",
       "kind": "shelter",
@@ -746,6 +786,14 @@
       "pauseMs": 140
     },
     {
+      "id": "0a6e97a870742b38afdd5892ba2e9db15d10d17d54fd186be93141a4ddfb5898",
+      "text": "Женщина, 59 лет; рост 174 см.",
+      "kind": "card",
+      "audioId": "0a6e97a870742b38afdd5892ba2e9db15d10d17d54fd186be93141a4ddfb5898",
+      "renderText": "Женщина, 59 лет; рост 174 см.",
+      "pauseMs": 140
+    },
+    {
       "id": "0ab81bb9035ba8d928fcd917b793af8570af4a12410b33bc198e4d80100c7d01",
       "text": "167 лет",
       "kind": "duration",
@@ -762,6 +810,14 @@
       "pauseMs": 140
     },
     {
+      "id": "0aee67be5a581d6dea663330e662c442ca018c39e0269351a87fabe10d430ca7",
+      "text": "Носит ортопедические стельки.",
+      "kind": "card",
+      "audioId": "0aee67be5a581d6dea663330e662c442ca018c39e0269351a87fabe10d430ca7",
+      "renderText": "Носит ортопедические стельки.",
+      "pauseMs": 140
+    },
+    {
       "id": "0b0ea0d79080e6718420132e0bc3b21d02d537fe727ac58604eb82104b39cc64",
       "text": "Решение принимается лично.",
       "kind": "reaction",
@@ -775,6 +831,14 @@
       "kind": "reaction",
       "audioId": "0b3738088a69a526bbdee33e4d80eed4d32eaa3971ea199020df186ffdd9a049",
       "renderText": "У любого условия есть контекст.",
+      "pauseMs": 140
+    },
+    {
+      "id": "0b5a76d69759772f845a09b37ec2a541d69b9943549581527bf0ccd544387ba7",
+      "text": "Непереносимость никеля.",
+      "kind": "card",
+      "audioId": "0b5a76d69759772f845a09b37ec2a541d69b9943549581527bf0ccd544387ba7",
+      "renderText": "Непереносимость никеля.",
       "pauseMs": 140
     },
     {
@@ -1138,6 +1202,14 @@
       "pauseMs": 65
     },
     {
+      "id": "10b88468e68881d92e5b5db76b12ae38075e6ba00a7753a013ffd842ef55a99c",
+      "text": "Рефлюкс, острое вызывает изжогу.",
+      "kind": "card",
+      "audioId": "10b88468e68881d92e5b5db76b12ae38075e6ba00a7753a013ffd842ef55a99c",
+      "renderText": "Рефлюкс, острое вызывает изжогу.",
+      "pauseMs": 140
+    },
+    {
       "id": "10ba7f9bdcfe3e419b766c34ee4ef370c3bae4a75b541a42afaf795eba9a420c",
       "text": "Лифт, ведущий под землю, но куда?,",
       "kind": "room",
@@ -1175,6 +1247,30 @@
       "kind": "duration",
       "audioId": "eca8c73625d419a2baa9de4fe2590819a1d7f48d57b80dc060a7a9d54cbfd0a7",
       "renderText": "6 месяцев",
+      "pauseMs": 140
+    },
+    {
+      "id": "112b3f7421391a141ba9e1784897f489a6426d68f859b537935dcd4433950300",
+      "text": "Челюсть щёлкает при широком зевке.",
+      "kind": "card",
+      "audioId": "112b3f7421391a141ba9e1784897f489a6426d68f859b537935dcd4433950300",
+      "renderText": "Челюсть щёлкает при широком зевке.",
+      "pauseMs": 140
+    },
+    {
+      "id": "113e67adf7bfd62dcdd11ae1184c7d0422af6e3bc75e64bc362300eae74a0e5a",
+      "text": "Кожа краснеет от латексных перчаток.",
+      "kind": "card",
+      "audioId": "113e67adf7bfd62dcdd11ae1184c7d0422af6e3bc75e64bc362300eae74a0e5a",
+      "renderText": "Кожа краснеет от латексных перчаток.",
+      "pauseMs": 140
+    },
+    {
+      "id": "115b5cfff5ef1f7d2da0418b075207305d6997207b6e5d310d4da644d34e4b38",
+      "text": "Женщина, 35 лет; широкие плечи.",
+      "kind": "card",
+      "audioId": "115b5cfff5ef1f7d2da0418b075207305d6997207b6e5d310d4da644d34e4b38",
+      "renderText": "Женщина, 35 лет; широкие плечи.",
       "pauseMs": 140
     },
     {
@@ -1354,6 +1450,14 @@
       "pauseMs": 140
     },
     {
+      "id": "13cbce46aed4c44b557c3854222e738af69e5a35b7f732334bae181211cc67c3",
+      "text": "Монтирует пародии на рекламу спиртного.",
+      "kind": "card",
+      "audioId": "13cbce46aed4c44b557c3854222e738af69e5a35b7f732334bae181211cc67c3",
+      "renderText": "Монтирует пародии на рекламу спиртного.",
+      "pauseMs": 140
+    },
+    {
       "id": "13e21be50e76f4661e380457f1fc4256c668c08018313d3a16e54e6ee57835df",
       "text": "Попробуйте найти разумное решение для всей группы.",
       "kind": "reaction",
@@ -1442,6 +1546,14 @@
       "pauseMs": 140
     },
     {
+      "id": "14cf139d17165e4a8051d472eed06eae63aeef341abcb4d125acf6590ee9ae0a",
+      "text": "Сбор лекарственных растений.",
+      "kind": "card",
+      "audioId": "14cf139d17165e4a8051d472eed06eae63aeef341abcb4d125acf6590ee9ae0a",
+      "renderText": "Сбор лекарственных растений.",
+      "pauseMs": 140
+    },
+    {
       "id": "14e93c24eee94f626e049eecfd291adbb4da4ccea563a079d35706b13f60f5bb",
       "text": "Теплица с подсветкой (требуется ремонт).",
       "kind": "room",
@@ -1464,6 +1576,14 @@
       "audioId": "bd69ccc57c745ba8c08425eb99ca756522b39b4e14a88c63fbff0f8b9afdc93a",
       "renderText": "Комната с фольгированными стенами (требуется ремонт)",
       "pauseMs": 65
+    },
+    {
+      "id": "1522c5686ef2d1011fb371c244c34d82d2dfdd6deab954adb1efd01839f644bc",
+      "text": "Механическая рука для страшных розыгрышей.",
+      "kind": "card",
+      "audioId": "1522c5686ef2d1011fb371c244c34d82d2dfdd6deab954adb1efd01839f644bc",
+      "renderText": "Механическая рука для страшных розыгрышей.",
+      "pauseMs": 140
     },
     {
       "id": "152aa86eef223cef8095fec3d88b1c8c6eb4b50c5dcc730272fa4a507681cf85",
@@ -1575,6 +1695,14 @@
       "kind": "reaction",
       "audioId": "168466d0b47ac4b49452e1dc1a83b5af22dd625ab4368fcfcc08dec48dbe690f",
       "renderText": "Итог относится к сценарию.",
+      "pauseMs": 140
+    },
+    {
+      "id": "168af46a8e30b6aa3e6174911a7e2c469bd248c0dc55af3b4918ae5f49066166",
+      "text": "Выращивание рассады.",
+      "kind": "card",
+      "audioId": "168af46a8e30b6aa3e6174911a7e2c469bd248c0dc55af3b4918ae5f49066166",
+      "renderText": "Выращивание рассады.",
       "pauseMs": 140
     },
     {
@@ -2074,6 +2202,14 @@
       "pauseMs": 140
     },
     {
+      "id": "1c05a95f3ad08f784279d014349950772b35a7832b9187e3a05b56c28d0113e8",
+      "text": "Заложенность носа в очень сухом помещении.",
+      "kind": "card",
+      "audioId": "1c05a95f3ad08f784279d014349950772b35a7832b9187e3a05b56c28d0113e8",
+      "renderText": "Заложенность носа в очень сухом помещении.",
+      "pauseMs": 140
+    },
+    {
       "id": "1c1d03253e972a7dbe69ae9e6b3955364dd4cc4b977432f5328fce62ddf7b18c",
       "text": "Проверьте, что понадобится для связи или питания устройства.",
       "kind": "reaction",
@@ -2290,6 +2426,14 @@
       "pauseMs": 140
     },
     {
+      "id": "1e3a52628bd87feee03de8b53cab106d8043a3cd01f21e3d5249c66eae4b8af7",
+      "text": "Проблемы с жеванием, нужны мягкие блюда.",
+      "kind": "card",
+      "audioId": "1e3a52628bd87feee03de8b53cab106d8043a3cd01f21e3d5249c66eae4b8af7",
+      "renderText": "Проблемы с жеванием, нужны мягкие блюда.",
+      "pauseMs": 140
+    },
+    {
       "id": "1e66317e30ff90a725cdb8b59ac3219bbabd78a146832505c7c15e23fc19042f",
       "text": "Сервер с ИИ и ограниченным доступом.",
       "kind": "room",
@@ -2386,11 +2530,27 @@
       "pauseMs": 35
     },
     {
+      "id": "1f7e889cc8c1b3c0b0c073318808a69dcf08380e76106e63b2d864dc73b336bf",
+      "text": "Быстро утомляется при подъёме по лестнице.",
+      "kind": "card",
+      "audioId": "1f7e889cc8c1b3c0b0c073318808a69dcf08380e76106e63b2d864dc73b336bf",
+      "renderText": "Быстро утомляется при подъёме по лестнице.",
+      "pauseMs": 140
+    },
+    {
       "id": "1f88f8d842bf7a983296b7938c623feff147b5d44a1920ac1141b0f953b47515",
       "text": "Геотермальная станция для генерации энергии.",
       "kind": "room",
       "audioId": "9b671c3dcac7fa2dd0f7bc96b304f489d19d95db7dc44760b9b1c0859ab0210c",
       "renderText": "Геотермальная станция для генерации энергии",
+      "pauseMs": 140
+    },
+    {
+      "id": "1f956f695a60b8962714cb27ce2f5e5906cf7e61cb89cf6af58edcd3ba0477d8",
+      "text": "Вышивка.",
+      "kind": "card",
+      "audioId": "1f956f695a60b8962714cb27ce2f5e5906cf7e61cb89cf6af58edcd3ba0477d8",
+      "renderText": "Вышивка.",
       "pauseMs": 140
     },
     {
@@ -2450,6 +2610,14 @@
       "pauseMs": 140
     },
     {
+      "id": "2045b73e55ed35f93054fc9697ff5b61ac01b3f5b1bec946983ae340d3f2b1e9",
+      "text": "Надувной скелет в ремонтном комплекте.",
+      "kind": "card",
+      "audioId": "2045b73e55ed35f93054fc9697ff5b61ac01b3f5b1bec946983ae340d3f2b1e9",
+      "renderText": "Надувной скелет в ремонтном комплекте.",
+      "pauseMs": 140
+    },
+    {
       "id": "204dea0760d60ddc8be79c87470fc750190768080a9cb50c711de2d5beb2b601",
       "text": "Началось повторное голосование.",
       "kind": "fact",
@@ -2463,6 +2631,14 @@
       "kind": "reaction",
       "audioId": "2062d57ad288c429d8bfb08bf78b76521498fe61afa9e369e3202cf97d4a9325",
       "renderText": "Посмотрите, какие инструменты уже обнаружены.",
+      "pauseMs": 140
+    },
+    {
+      "id": "206599790840f8cb7495e8d7d2ca3c8f94008a6ad75a41dcaf33833133c6dab0",
+      "text": "Коллекционирование старых карт.",
+      "kind": "card",
+      "audioId": "206599790840f8cb7495e8d7d2ca3c8f94008a6ad75a41dcaf33833133c6dab0",
+      "renderText": "Коллекционирование старых карт.",
       "pauseMs": 140
     },
     {
@@ -2778,6 +2954,14 @@
       "pauseMs": 140
     },
     {
+      "id": "250b9346f1ce64ea7065a33de194ea31f712b0103349faae8e6ce4d750d8254e",
+      "text": "Похмелье после вчерашнего банкета.",
+      "kind": "card",
+      "audioId": "250b9346f1ce64ea7065a33de194ea31f712b0103349faae8e6ce4d750d8254e",
+      "renderText": "Похмелье после вчерашнего банкета.",
+      "pauseMs": 140
+    },
+    {
       "id": "250ed20592367c77e5d6c01fd4c24b305c6bc3c6595fa0da2456c55dc3f5755f",
       "text": "Мед-комплекс с препаратами от радиации (требуется ремонт),",
       "kind": "room",
@@ -2927,6 +3111,14 @@
       "kind": "room",
       "audioId": "d728a9ac0a955fff29dc51df7d3904c92abda592d88acfac8e3a6dc1cad167a0",
       "renderText": "Студия звукозаписи",
+      "pauseMs": 140
+    },
+    {
+      "id": "262d5b012c7228e1e9b36ff79081f753608653105c1cfb9a199341132e624ae0",
+      "text": "Набор душистого мыла с запахом коньяка.",
+      "kind": "card",
+      "audioId": "262d5b012c7228e1e9b36ff79081f753608653105c1cfb9a199341132e624ae0",
+      "renderText": "Набор душистого мыла с запахом коньяка.",
       "pauseMs": 140
     },
     {
@@ -3290,6 +3482,14 @@
       "pauseMs": 140
     },
     {
+      "id": "2a55305762c712e60b5fe14129aee3567bac48b28e64dd2872215d383367c836",
+      "text": "Складной таз.",
+      "kind": "card",
+      "audioId": "2a55305762c712e60b5fe14129aee3567bac48b28e64dd2872215d383367c836",
+      "renderText": "Складной таз.",
+      "pauseMs": 140
+    },
+    {
       "id": "2a59b4b05b4d9789bc2b8820b03849bf82ffb2d614103f967080f58fae4f5bc7",
       "text": "77 лет.",
       "kind": "duration",
@@ -3336,6 +3536,14 @@
       "audioId": "5365227f6722ec12cb16d8a2f376715958414f71eb0200c7acb5626f094bc1bc",
       "renderText": "Зал медитации",
       "pauseMs": 65
+    },
+    {
+      "id": "2af7b7ae2f071fc50fff22b47802c452e02d0012429380545b3854d8570a2158",
+      "text": "Временно осип после ночного караоке.",
+      "kind": "card",
+      "audioId": "2af7b7ae2f071fc50fff22b47802c452e02d0012429380545b3854d8570a2158",
+      "renderText": "Временно осип после ночного караоке.",
+      "pauseMs": 140
     },
     {
       "id": "2b2cf47b7fedaef6a21ee9b576461c84482757fa701c58c0db8c904761989145",
@@ -3802,6 +4010,22 @@
       "pauseMs": 140
     },
     {
+      "id": "31241f8c80ea28d1c7750f17240dfddbe8dc11d537e51146eda625b55162d3ee",
+      "text": "Мастер памятников.",
+      "kind": "card",
+      "audioId": "31241f8c80ea28d1c7750f17240dfddbe8dc11d537e51146eda625b55162d3ee",
+      "renderText": "Мастер памятников.",
+      "pauseMs": 140
+    },
+    {
+      "id": "31400220efffd3bc7fa81bd4cd36050e93e38f51b59885616f54b445d02f70d8",
+      "text": "Мужчина, 38 лет; рост 162 см.",
+      "kind": "card",
+      "audioId": "31400220efffd3bc7fa81bd4cd36050e93e38f51b59885616f54b445d02f70d8",
+      "renderText": "Мужчина, 38 лет; рост 162 см.",
+      "pauseMs": 140
+    },
+    {
       "id": "31692d0a7a5089e4b12980c686903f184a84666e101f2fb6e484248148b7ba6d",
       "text": "Экосистема внезапно стала слишком умной и слишком прожорливой. Грибы выросли до размеров домов, растения разбрасывают липкие семена, а некоторые звери смотрят на людей как на заблудившийся обед. Землю покрывает мерзкая слизь, зато урожаи могут вырасти огромными, если с ними обращаться осторожно. Под землёй есть шанс сохранить еду и научиться жить рядом с новой природой. Ваша группа должна выбирать полезные навыки, а не хватать первого героя с красивой легендой.",
       "kind": "scenario",
@@ -3864,6 +4088,14 @@
       "audioId": "31aa12221697473a311ba4e5425a42d6d81c1264b6ea8b0a302e8473beb76a61",
       "renderText": "199 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "31cc2fd41ed993d36d9c41219b2581ecfdeb5db1f9cd8926d6dc569f6687d520",
+      "text": "Помнит маршруты общественного транспорта.",
+      "kind": "card",
+      "audioId": "31cc2fd41ed993d36d9c41219b2581ecfdeb5db1f9cd8926d6dc569f6687d520",
+      "renderText": "Помнит маршруты общественного транспорта.",
+      "pauseMs": 140
     },
     {
       "id": "31ddcb87903da9318a4d6e76a73c1e341b0043b2f771e2a9c5184d51c4c67e78",
@@ -3938,6 +4170,14 @@
       "pauseMs": 140
     },
     {
+      "id": "3308ab19e7bb4452cac2343b21049c0e580d2dd7889d8c4933d959c91ec937b3",
+      "text": "Мужчина, 54 года; тонкие пальцы.",
+      "kind": "card",
+      "audioId": "3308ab19e7bb4452cac2343b21049c0e580d2dd7889d8c4933d959c91ec937b3",
+      "renderText": "Мужчина, 54 года; тонкие пальцы.",
+      "pauseMs": 140
+    },
+    {
       "id": "330df7d436160806ebc60d3c3a83fc2e76082ffc7694440b245d7810fe08dbad",
       "text": "Разведывательные дроны,",
       "kind": "room",
@@ -3960,6 +4200,14 @@
       "audioId": "332be7ea6d8e2d6e4102d43974cd47ac03f6072cddfd5e2e968921d239d1a1b4",
       "renderText": "8 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "33825a0069e089bc5a4137a369583c9476eb05595fabc12948ea755d16394419",
+      "text": "Умеет распределять работу без споров.",
+      "kind": "card",
+      "audioId": "33825a0069e089bc5a4137a369583c9476eb05595fabc12948ea755d16394419",
+      "renderText": "Умеет распределять работу без споров.",
+      "pauseMs": 140
     },
     {
       "id": "33cffc17faaae1dceed1846ad06c5937d0fcff6c25957f0ddc376ee1ca1a1149",
@@ -4007,6 +4255,14 @@
       "kind": "reaction",
       "audioId": "342e7c21d128f74c39cc7f64fac29687cd5ffa1bf1ef3d71cf8c683c18a32baa",
       "renderText": "Важно не только чем занимается человек, но и что он умеет.",
+      "pauseMs": 140
+    },
+    {
+      "id": "344df384df62e7f71aeb7d5b509fb173246e5fc25fa1c90250040ba821be9659",
+      "text": "Изготовление свечей.",
+      "kind": "card",
+      "audioId": "344df384df62e7f71aeb7d5b509fb173246e5fc25fa1c90250040ba821be9659",
+      "renderText": "Изготовление свечей.",
       "pauseMs": 140
     },
     {
@@ -4130,6 +4386,14 @@
       "pauseMs": 140
     },
     {
+      "id": "37127802df9716bbf986684d9d940031b2b7546e5fc4684c2383652331ad2900",
+      "text": "Дрессировщик в ночном цирке.",
+      "kind": "card",
+      "audioId": "37127802df9716bbf986684d9d940031b2b7546e5fc4684c2383652331ad2900",
+      "renderText": "Дрессировщик в ночном цирке.",
+      "pauseMs": 140
+    },
+    {
       "id": "3728ac952add689c2152887e45d8c9fb637190385522f60a1ff181d53188d2d8",
       "text": "Заражение мирового океана.",
       "kind": "scenario-title",
@@ -4143,6 +4407,14 @@
       "kind": "card",
       "audioId": "3746bbc308cfaac4aa2a551a823464aa928c97794b10c0eae7cfa8b0da86589f",
       "renderText": "Сумка театральных костюмов.",
+      "pauseMs": 140
+    },
+    {
+      "id": "375ec31411dc384cd42ae2b7098500f31d30eb796d64c0d04e03a64800b48237",
+      "text": "Оператор котельной.",
+      "kind": "card",
+      "audioId": "375ec31411dc384cd42ae2b7098500f31d30eb796d64c0d04e03a64800b48237",
+      "renderText": "Оператор котельной.",
       "pauseMs": 140
     },
     {
@@ -4394,11 +4666,27 @@
       "pauseMs": 140
     },
     {
+      "id": "3aaea8b7992b753ad3eaf598f81795c39a57ddf767a5a62b9a99430782599303",
+      "text": "Старая травма лодыжки.",
+      "kind": "card",
+      "audioId": "3aaea8b7992b753ad3eaf598f81795c39a57ddf767a5a62b9a99430782599303",
+      "renderText": "Старая травма лодыжки.",
+      "pauseMs": 140
+    },
+    {
       "id": "3accc61cd5b7d606606128fba8a2cff37e383147db489dbae1261f744d2f29a2",
       "text": "Склад наноботов в спящем режиме.",
       "kind": "room",
       "audioId": "83642299404cb21c54f8ea4548baf4bc2ea0bd25a6a09b64b28d88b8418138a7",
       "renderText": "Склад наноботов в спящем режиме",
+      "pauseMs": 140
+    },
+    {
+      "id": "3ad41d4ade87f8477430be43675633c13fc2972f1317116404a4b706556c7413",
+      "text": "Легко замечает изменения в комнате.",
+      "kind": "card",
+      "audioId": "3ad41d4ade87f8477430be43675633c13fc2972f1317116404a4b706556c7413",
+      "renderText": "Легко замечает изменения в комнате.",
       "pauseMs": 140
     },
     {
@@ -4722,6 +5010,14 @@
       "pauseMs": 140
     },
     {
+      "id": "3f42726658d18e09dfbd02fbe320ccbccafb6789b70fb56ebdb44d63030dbf97",
+      "text": "Временное растяжение запястья.",
+      "kind": "card",
+      "audioId": "3f42726658d18e09dfbd02fbe320ccbccafb6789b70fb56ebdb44d63030dbf97",
+      "renderText": "Временное растяжение запястья.",
+      "pauseMs": 140
+    },
+    {
       "id": "3f558dcebc9d21e8497d87d1ba8ba57a4461316902f269e69c340457b05bbf83",
       "text": "Сделайте выбор обдуманно.",
       "kind": "reaction",
@@ -4784,6 +5080,14 @@
       "audioId": "4053e7cfa9b80be336681318452d342dfe5c5b2721908b831e745e5b9bd22ff8",
       "renderText": "133 года",
       "pauseMs": 35
+    },
+    {
+      "id": "4066daffa59dfed95c1a9288f296e4ff18f9cfaa0dde4658c493969f563eed82",
+      "text": "Генеалогия.",
+      "kind": "card",
+      "audioId": "4066daffa59dfed95c1a9288f296e4ff18f9cfaa0dde4658c493969f563eed82",
+      "renderText": "Генеалогия.",
+      "pauseMs": 140
     },
     {
       "id": "4082498fa8aa440274b17da43dcb06220c5f90268dabe321112a82f9ecc0d687",
@@ -4954,6 +5258,14 @@
       "pauseMs": 140
     },
     {
+      "id": "437062f487ab655d1721816b3267b3fa0f4e426547838dad8eea82a4a9669272",
+      "text": "Герметичная коробка для документов.",
+      "kind": "card",
+      "audioId": "437062f487ab655d1721816b3267b3fa0f4e426547838dad8eea82a4a9669272",
+      "renderText": "Герметичная коробка для документов.",
+      "pauseMs": 140
+    },
+    {
       "id": "4372cf1ac0621c032db3e3d98d025b4d1f6e1fd10870e85946680f5a72762568",
       "text": "Биолаборатория.",
       "kind": "room",
@@ -5031,6 +5343,14 @@
       "kind": "card",
       "audioId": "44292a79c4d2cd83ff4b81329c01836990aa943f2c8aaf328c10321314d0d8d1",
       "renderText": "Часто берётся за несколько дел сразу.",
+      "pauseMs": 140
+    },
+    {
+      "id": "443a9f66b1af0d2e6420daaaec9b160fbad8c17a6524f63bc799a95d5300297d",
+      "text": "Коврик для сна.",
+      "kind": "card",
+      "audioId": "443a9f66b1af0d2e6420daaaec9b160fbad8c17a6524f63bc799a95d5300297d",
+      "renderText": "Коврик для сна.",
       "pauseMs": 140
     },
     {
@@ -5210,6 +5530,14 @@
       "pauseMs": 35
     },
     {
+      "id": "46498a21e13036cb17f97f3481876d05b79e7e18e83e175dc99e564e0798d175",
+      "text": "Предпочитает сначала проверять план на бумаге.",
+      "kind": "card",
+      "audioId": "46498a21e13036cb17f97f3481876d05b79e7e18e83e175dc99e564e0798d175",
+      "renderText": "Предпочитает сначала проверять план на бумаге.",
+      "pauseMs": 140
+    },
+    {
       "id": "464a8b1812d239eab49d87c7ba04bb41578f62f5cc49f1b9c296ccb34464027e",
       "text": "Комната с запасом шапок из фольги (требуется ремонт).",
       "kind": "room",
@@ -5279,6 +5607,14 @@
       "kind": "card",
       "audioId": "46bbc33296a90fe050abf14f7ba5ed0a68269c0c43a4c0ee515d04a4a567b0eb",
       "renderText": "Врач-терапевт.",
+      "pauseMs": 140
+    },
+    {
+      "id": "46c646821e560151d451384407252f2aeb57adb5c6c4e5c9048b8657c6efe2b1",
+      "text": "Мужчина, 37 лет; бритая голова.",
+      "kind": "card",
+      "audioId": "46c646821e560151d451384407252f2aeb57adb5c6c4e5c9048b8657c6efe2b1",
+      "renderText": "Мужчина, 37 лет; бритая голова.",
       "pauseMs": 140
     },
     {
@@ -5442,6 +5778,14 @@
       "pauseMs": 140
     },
     {
+      "id": "48bf527a74e3fd8c396b1d59400c8910d28c5d3809f534e10d7b5dca0dcd60fb",
+      "text": "Ведущий шоу для взрослых.",
+      "kind": "card",
+      "audioId": "48bf527a74e3fd8c396b1d59400c8910d28c5d3809f534e10d7b5dca0dcd60fb",
+      "renderText": "Ведущий шоу для взрослых.",
+      "pauseMs": 140
+    },
+    {
       "id": "48c88357c734e990d8f7701f8820b2cb12dc2c50989e7a9edbbd8916ddffa22e",
       "text": "Архив зарисованных миражей,",
       "kind": "room",
@@ -5511,6 +5855,14 @@
       "kind": "room",
       "audioId": "53d7fc72a76baccd29f57221c8d1c41c357f3c80957d9ea2eac2be7050d90662",
       "renderText": "Спальные капсулы",
+      "pauseMs": 140
+    },
+    {
+      "id": "4a08b62131910bb4db2cb81b0d08a47c817b7729dafb5f4e24bc0d3657bff636",
+      "text": "Ведёт записи всех чужих просьб.",
+      "kind": "card",
+      "audioId": "4a08b62131910bb4db2cb81b0d08a47c817b7729dafb5f4e24bc0d3657bff636",
+      "renderText": "Ведёт записи всех чужих просьб.",
       "pauseMs": 140
     },
     {
@@ -5626,11 +5978,27 @@
       "pauseMs": 140
     },
     {
+      "id": "4be0c99e2e6d0f2ea14d2d3d996e7de09badf3c9c8c646a80171c593cb58b423",
+      "text": "Набор форм для отливки мыла.",
+      "kind": "card",
+      "audioId": "4be0c99e2e6d0f2ea14d2d3d996e7de09badf3c9c8c646a80171c593cb58b423",
+      "renderText": "Набор форм для отливки мыла.",
+      "pauseMs": 140
+    },
+    {
       "id": "4be3687c9867fcdc75f9e5d8039ca93415c4452a95b91536c68ef450079cb778",
       "text": "96 лет.",
       "kind": "duration",
       "audioId": "cf901e722c11537fa74c9edc7f442edfa8ab43522aefeb0f5946a4d5405b3a00",
       "renderText": "96 лет",
+      "pauseMs": 140
+    },
+    {
+      "id": "4be5dd91edde4b86dcce61e6b2ce7bb449378138bf0c5f7e8e87beebe9090b05",
+      "text": "После театральных дымов слезятся глаза.",
+      "kind": "card",
+      "audioId": "4be5dd91edde4b86dcce61e6b2ce7bb449378138bf0c5f7e8e87beebe9090b05",
+      "renderText": "После театральных дымов слезятся глаза.",
       "pauseMs": 140
     },
     {
@@ -5719,6 +6087,14 @@
       "kind": "reaction",
       "audioId": "4cc86cd421c583d4c3104bc9b4d012bee5249073fdb75f3cbf01ed55aac70440",
       "renderText": "Попробуйте придумать второе применение.",
+      "pauseMs": 140
+    },
+    {
+      "id": "4cdbe1cb1b40065de24a101694a09ac08c55ddea4a375bfdcfef81f291a802ea",
+      "text": "Ведёт список вещей, которые взял в дорогу.",
+      "kind": "card",
+      "audioId": "4cdbe1cb1b40065de24a101694a09ac08c55ddea4a375bfdcfef81f291a802ea",
+      "renderText": "Ведёт список вещей, которые взял в дорогу.",
       "pauseMs": 140
     },
     {
@@ -5882,6 +6258,14 @@
       "pauseMs": 65
     },
     {
+      "id": "4e9a47dc38c3199ee6d24646c2551f6c1786356e64de71d1cbd6f520c0824987",
+      "text": "Умеет быстро обучать простым навыкам.",
+      "kind": "card",
+      "audioId": "4e9a47dc38c3199ee6d24646c2551f6c1786356e64de71d1cbd6f520c0824987",
+      "renderText": "Умеет быстро обучать простым навыкам.",
+      "pauseMs": 140
+    },
+    {
       "id": "4ec14aa16ac8303c7409125efff56a96e2e5003d5909ea2b58ade257753866a3",
       "text": "Прачечная,",
       "kind": "room",
@@ -5967,6 +6351,14 @@
       "kind": "scenario",
       "audioId": "4f8c68d91aa05f0ee08fc48b2e183a1b7e399cdc7085df0a9cb17aa925affea0",
       "renderText": "После подводных землетрясений к побережью приближаются огромные волны. Многие дороги закрыты, связь работает с перебоями. Ваше подземное убежище защищено от воды, но запасы ограничены. Соберите команду, которая сможет обслуживать оборудование и помочь соседям, когда вода отступит.",
+      "pauseMs": 140
+    },
+    {
+      "id": "4fd8767523c35651056721934b1d2e4a56418e5df8955d75954b8a95f83a1868",
+      "text": "Прыжки на скакалке.",
+      "kind": "card",
+      "audioId": "4fd8767523c35651056721934b1d2e4a56418e5df8955d75954b8a95f83a1868",
+      "renderText": "Прыжки на скакалке.",
       "pauseMs": 140
     },
     {
@@ -6154,6 +6546,14 @@
       "pauseMs": 140
     },
     {
+      "id": "52d21867c20a7611eca35b77505b62aa5eae6e3dfc8055fd5197750054ac4fe1",
+      "text": "Десять мотков шпагата.",
+      "kind": "card",
+      "audioId": "52d21867c20a7611eca35b77505b62aa5eae6e3dfc8055fd5197750054ac4fe1",
+      "renderText": "Десять мотков шпагата.",
+      "pauseMs": 140
+    },
+    {
       "id": "52e30fee011f2e49f116ec6c7d970e9d089f5cf702166d86d17bcc8371660065",
       "text": "Все подтвердили готовность.",
       "kind": "reaction",
@@ -6223,6 +6623,14 @@
       "kind": "card",
       "audioId": "538cc0f2907b2693b37879625a6067edeb1cf011dbe09cc3cb00200010ffc850",
       "renderText": "Семь лет выращивает одно комнатное растение.",
+      "pauseMs": 140
+    },
+    {
+      "id": "5399c84bb8c21769eb26a2d9d319c58fe7257f35574eb8cfe449b2a4eade3008",
+      "text": "Частые носовые кровотечения.",
+      "kind": "card",
+      "audioId": "5399c84bb8c21769eb26a2d9d319c58fe7257f35574eb8cfe449b2a4eade3008",
+      "renderText": "Частые носовые кровотечения.",
       "pauseMs": 140
     },
     {
@@ -6378,6 +6786,14 @@
       "pauseMs": 140
     },
     {
+      "id": "54a08b5d443854cf3d03f816d5c3634d7109e34d1a723d4c50595b6cd7a07240",
+      "text": "Умеет различать растения по листьям.",
+      "kind": "card",
+      "audioId": "54a08b5d443854cf3d03f816d5c3634d7109e34d1a723d4c50595b6cd7a07240",
+      "renderText": "Умеет различать растения по листьям.",
+      "pauseMs": 140
+    },
+    {
       "id": "54adf64c6cab2bf057952b81a8475699ae4513b1c0fd37f9a30ba0109b8e892a",
       "text": "51 год.",
       "kind": "duration",
@@ -6506,6 +6922,14 @@
       "pauseMs": 65
     },
     {
+      "id": "5628ee66595259d6563b401211e720dff977aa695d3d6ba8a336c805b6e18022",
+      "text": "Составление путеводителей.",
+      "kind": "card",
+      "audioId": "5628ee66595259d6563b401211e720dff977aa695d3d6ba8a336c805b6e18022",
+      "renderText": "Составление путеводителей.",
+      "pauseMs": 140
+    },
+    {
       "id": "5648867813d5a5a8d13d0383da53b92c696011bd9d7b324a2ff8484c70b7c775",
       "text": "Генератор выдаёт 65% мощности,",
       "kind": "risk",
@@ -6570,6 +6994,14 @@
       "pauseMs": 65
     },
     {
+      "id": "56ec5f8b23a000c9e83473a29982310c720895d2aa579b269f6f949066404d55",
+      "text": "Гравировка по металлу.",
+      "kind": "card",
+      "audioId": "56ec5f8b23a000c9e83473a29982310c720895d2aa579b269f6f949066404d55",
+      "renderText": "Гравировка по металлу.",
+      "pauseMs": 140
+    },
+    {
       "id": "56fe4005f87963cfa932add4992a0f7e128e04e441b8798e54e7925a82c52c4a",
       "text": "Можно ли научить этому других?",
       "kind": "reaction",
@@ -6618,12 +7050,28 @@
       "pauseMs": 140
     },
     {
+      "id": "57b8b594e86d66df9e1c94a8b9749096af7cfe8fda640078ac8c9cc5881b536c",
+      "text": "Мужчина, 43 года; медленно привыкает к жаре.",
+      "kind": "card",
+      "audioId": "57b8b594e86d66df9e1c94a8b9749096af7cfe8fda640078ac8c9cc5881b536c",
+      "renderText": "Мужчина, 43 года; медленно привыкает к жаре.",
+      "pauseMs": 140
+    },
+    {
       "id": "57fa789d0c09219f822a606ef9594eb2909d942cad1362369c01f10c970d58a4",
       "text": "Хранилище семян исчезнувших видов растений,",
       "kind": "room",
       "audioId": "7b92bff3217eb77fd6db90294eabde981ddc22a2ae0bdb05fba4e5c18a04c127",
       "renderText": "Хранилище семян исчезнувших видов растений",
       "pauseMs": 65
+    },
+    {
+      "id": "57fb234b33595b4bc25eecf84ec03c2f9ac003a69baf8350d36a4b0bc71df98c",
+      "text": "Устраивает домашние дегустации горчицы.",
+      "kind": "card",
+      "audioId": "57fb234b33595b4bc25eecf84ec03c2f9ac003a69baf8350d36a4b0bc71df98c",
+      "renderText": "Устраивает домашние дегустации горчицы.",
+      "pauseMs": 140
     },
     {
       "id": "5821c467c0ab8e454b6812f9b6a493955156049151d7609cfa9239577f5535ec",
@@ -6680,6 +7128,14 @@
       "audioId": "e1f920de0e1ce6a0d8eddc05d92c353e57921ac2813b65c00c552319ebe757d2",
       "renderText": "Четыре мотоцикла с топливом (требуется ремонт)",
       "pauseMs": 65
+    },
+    {
+      "id": "58a36854d16827e42efe0229014a9647d6605fdfa678ed50c40c9365eabbea13",
+      "text": "Мужчина, 49 лет; ранняя седина.",
+      "kind": "card",
+      "audioId": "58a36854d16827e42efe0229014a9647d6605fdfa678ed50c40c9365eabbea13",
+      "renderText": "Мужчина, 49 лет; ранняя седина.",
+      "pauseMs": 140
     },
     {
       "id": "58aed0ab40b058dd144f2fc512a95ae1ff8f808085879f05f7efdaf1bf9b331b",
@@ -7026,6 +7482,14 @@
       "pauseMs": 140
     },
     {
+      "id": "5c84b23fba4506ecd0044ddc1a6955d1460f1172a415ce9f3345dffd9b23e24a",
+      "text": "Рисует карикатуры на злодеев из ужастиков.",
+      "kind": "card",
+      "audioId": "5c84b23fba4506ecd0044ddc1a6955d1460f1172a415ce9f3345dffd9b23e24a",
+      "renderText": "Рисует карикатуры на злодеев из ужастиков.",
+      "pauseMs": 140
+    },
+    {
       "id": "5c8e4a5c0b629e2b7c8f6366a86ca6045acdc195c97f722474ba8d233c47a018",
       "text": "Матрасы на полу (требуется ремонт),",
       "kind": "room",
@@ -7135,6 +7599,14 @@
       "kind": "shelter",
       "audioId": "5d6bf4e5b27eac48c2c56a16a50a703cd36ba5bf7952b54bc1afec6c0ff7a466",
       "renderText": "505 квадратных метров.",
+      "pauseMs": 140
+    },
+    {
+      "id": "5da7f952156661e10c7d2da385927dd44c4153a8d14244896b9032c5a9f56303",
+      "text": "Сурдопереводчик.",
+      "kind": "card",
+      "audioId": "5da7f952156661e10c7d2da385927dd44c4153a8d14244896b9032c5a9f56303",
+      "renderText": "Сурдопереводчик.",
       "pauseMs": 140
     },
     {
@@ -7314,6 +7786,14 @@
       "pauseMs": 140
     },
     {
+      "id": "604b7fca3be45e0958305a520f4d1e0f7bdf715c395f04a091144adb7839169b",
+      "text": "Коробка застёжек для сумок.",
+      "kind": "card",
+      "audioId": "604b7fca3be45e0958305a520f4d1e0f7bdf715c395f04a091144adb7839169b",
+      "renderText": "Коробка застёжек для сумок.",
+      "pauseMs": 140
+    },
+    {
       "id": "6052a8c8cfc6d6b51b571cf6068978d432ccf9e73b3b15af8f05e60942907870",
       "text": "Разумные обезьяны устроили собственную цивилизацию. Они разобрали супермаркеты, открыли бюрократические офисы в бывших зоопарках и выдают повестки за человеческие ошибки. На поверхности всё завалено банановой кожурой, а некоторые трофеи выглядят отвратительно. Для переговоров с новыми хозяевами Земли вам потребуются запас еды, чувство юмора и способность договориться, даже если на заседании регулярно летят экскременты. Внутри убежища от вас ждут значительно большей культуры.",
       "kind": "scenario",
@@ -7335,6 +7815,14 @@
       "kind": "card",
       "audioId": "60926e403db949540b03a5949f30c0716bc768ac258236b994905cd4c5bd6a92",
       "renderText": "Учёный-биолог.",
+      "pauseMs": 140
+    },
+    {
+      "id": "60a10a3621b9d914760581ad186e786e5644c1a3a6594d921ebfef072325b86c",
+      "text": "Два рулона мешковины.",
+      "kind": "card",
+      "audioId": "60a10a3621b9d914760581ad186e786e5644c1a3a6594d921ebfef072325b86c",
+      "renderText": "Два рулона мешковины.",
       "pauseMs": 140
     },
     {
@@ -7378,6 +7866,14 @@
       "pauseMs": 140
     },
     {
+      "id": "614c67ae91bc62bdc670dc1f95d8a4d4cccc52f24f7e4362694f91fcb08ef095",
+      "text": "Нужен регулярный отдых для голоса.",
+      "kind": "card",
+      "audioId": "614c67ae91bc62bdc670dc1f95d8a4d4cccc52f24f7e4362694f91fcb08ef095",
+      "renderText": "Нужен регулярный отдых для голоса.",
+      "pauseMs": 140
+    },
+    {
       "id": "61535bf2545603275877da53b8b99a1225bf23bd8af9a4aa4256750314f44c3b",
       "text": "Матрасы на полу.",
       "kind": "room",
@@ -7391,6 +7887,14 @@
       "kind": "card",
       "audioId": "6166911bb2d0010de6801907c954d5e2df219f7d94a1f23a88bd6525b2830221",
       "renderText": "Пониженное зрение, ориентируется с тростью.",
+      "pauseMs": 140
+    },
+    {
+      "id": "61736f152035a13914ce5a53f23746abc3e71609f5c5fa40a68e12b95487eade",
+      "text": "Плохо переносит резкие запахи.",
+      "kind": "card",
+      "audioId": "61736f152035a13914ce5a53f23746abc3e71609f5c5fa40a68e12b95487eade",
+      "renderText": "Плохо переносит резкие запахи.",
       "pauseMs": 140
     },
     {
@@ -7463,6 +7967,14 @@
       "kind": "risk",
       "audioId": "458ffce638256f9eae155fe851d6455b3af71bff05f51f143a907e4874e0fda7",
       "renderText": "Бактерии в питьевой воде",
+      "pauseMs": 140
+    },
+    {
+      "id": "62932467fefec8c2f4cd968f1630e9825b03a60310c2640b787d96b2dfe38454",
+      "text": "Мужчина, 25 лет; крупные ладони.",
+      "kind": "card",
+      "audioId": "62932467fefec8c2f4cd968f1630e9825b03a60310c2640b787d96b2dfe38454",
+      "renderText": "Мужчина, 25 лет; крупные ладони.",
       "pauseMs": 140
     },
     {
@@ -7682,6 +8194,14 @@
       "pauseMs": 65
     },
     {
+      "id": "64f8b41002cb85ad26b124713cf7f50486f4551f4638cf1266e30fd596e2d204",
+      "text": "Мужчина, 45 лет; редко чувствует жажду.",
+      "kind": "card",
+      "audioId": "64f8b41002cb85ad26b124713cf7f50486f4551f4638cf1266e30fd596e2d204",
+      "renderText": "Мужчина, 45 лет; редко чувствует жажду.",
+      "pauseMs": 140
+    },
+    {
       "id": "6513a2445de1c6a5822815646baba96ececa90befb6157d701788123765d0449",
       "text": "43 года.",
       "kind": "duration",
@@ -7799,6 +8319,14 @@
       "kind": "reaction",
       "audioId": "665db511fe00dd96f2f4d83986e6dec9b4355981dda42f92390c24754de7be9c",
       "renderText": "Не переносите игровой результат в реальную жизнь.",
+      "pauseMs": 140
+    },
+    {
+      "id": "666e802cd4e3c8cf3dbe5ea6b1999af7dc9ad4cd8be1c423db4cfff743135e4e",
+      "text": "Двадцать светящихся пластмассовых костей.",
+      "kind": "card",
+      "audioId": "666e802cd4e3c8cf3dbe5ea6b1999af7dc9ad4cd8be1c423db4cfff743135e4e",
+      "renderText": "Двадцать светящихся пластмассовых костей.",
       "pauseMs": 140
     },
     {
@@ -7970,6 +8498,14 @@
       "pauseMs": 140
     },
     {
+      "id": "683cc573104abddfefdf7fd3a1efc975e9db4cc6ef316f5d401e570ea25eefe6",
+      "text": "Мужчина, 42 года; потеет при любом споре.",
+      "kind": "card",
+      "audioId": "683cc573104abddfefdf7fd3a1efc975e9db4cc6ef316f5d401e570ea25eefe6",
+      "renderText": "Мужчина, 42 года; потеет при любом споре.",
+      "pauseMs": 140
+    },
+    {
       "id": "6853c4409b12c9154e7ac3a784200b2c5915350d81ff7565fba01e6aa06d4fb6",
       "text": "71 год",
       "kind": "duration",
@@ -8111,6 +8647,14 @@
       "kind": "reaction",
       "audioId": "69913cff19c3bf5cacf338c305a8bb3585c3095a5101c68111bdbab0b935814d",
       "renderText": "Новый пункт учтён.",
+      "pauseMs": 140
+    },
+    {
+      "id": "6991dfaf39d21d18fa81cd97f9c9fcde8e8e55b22ca49507c97411224a963f5d",
+      "text": "Мужчина, 59 лет; голос очень тихий.",
+      "kind": "card",
+      "audioId": "6991dfaf39d21d18fa81cd97f9c9fcde8e8e55b22ca49507c97411224a963f5d",
+      "renderText": "Мужчина, 59 лет; голос очень тихий.",
       "pauseMs": 140
     },
     {
@@ -8514,6 +9058,14 @@
       "pauseMs": 65
     },
     {
+      "id": "6ef4aaf933f70eb8d1aea406b81d698b42eb8f3db4fb5098be257065088ecfdd",
+      "text": "Женщина, 49 лет; утренний хронотип.",
+      "kind": "card",
+      "audioId": "6ef4aaf933f70eb8d1aea406b81d698b42eb8f3db4fb5098be257065088ecfdd",
+      "renderText": "Женщина, 49 лет; утренний хронотип.",
+      "pauseMs": 140
+    },
+    {
       "id": "6f065a97dd496fff55556f6f4458e15dad0f78ee8689c8ddbab1bb7231101816",
       "text": "Склад ретро-гаджетов 90-х,",
       "kind": "room",
@@ -8543,6 +9095,14 @@
       "kind": "reaction",
       "audioId": "6f5c9f88db9e22a49c5a7d0462d6ce482288b5ef0eaceb8eac0d6297c1344777",
       "renderText": "Чёрт с формальностями, сначала взаимная помощь.",
+      "pauseMs": 140
+    },
+    {
+      "id": "6fb1cdc43e361b93312258e1ef8339011d62e3dd67860af2f32ab368fa444b02",
+      "text": "Аллергия на укусы насекомых.",
+      "kind": "card",
+      "audioId": "6fb1cdc43e361b93312258e1ef8339011d62e3dd67860af2f32ab368fa444b02",
+      "renderText": "Аллергия на укусы насекомых.",
       "pauseMs": 140
     },
     {
@@ -8866,6 +9426,14 @@
       "pauseMs": 65
     },
     {
+      "id": "732c378e20aef7c3bd237c490704276fa20d75420247111597305ef6f7a7759b",
+      "text": "Метеоролог.",
+      "kind": "card",
+      "audioId": "732c378e20aef7c3bd237c490704276fa20d75420247111597305ef6f7a7759b",
+      "renderText": "Метеоролог.",
+      "pauseMs": 140
+    },
+    {
       "id": "733fac4d3c7cc6e4662af70b0d332c68dbcfc5db03781d1aafa6232d6b34e0c3",
       "text": "Хроническая боль в пояснице.",
       "kind": "card",
@@ -8946,6 +9514,14 @@
       "pauseMs": 65
     },
     {
+      "id": "73fe5e3f2e02d9b9e393972f157bc28a2e61c6d292d06e692d1b238879285215",
+      "text": "Разобрался в работе старых водяных часов.",
+      "kind": "card",
+      "audioId": "73fe5e3f2e02d9b9e393972f157bc28a2e61c6d292d06e692d1b238879285215",
+      "renderText": "Разобрался в работе старых водяных часов.",
+      "pauseMs": 140
+    },
+    {
       "id": "740db07387c2ed6423b532abfd10ed857cc65f7899946fa702e759f68e6794af",
       "text": "Комната с картой \"тихих\" зон (требуется ремонт).",
       "kind": "room",
@@ -8986,6 +9562,14 @@
       "pauseMs": 140
     },
     {
+      "id": "7484f46ba061d82be911b0208b803fde89cedec5b94ae09924aa558d6614fde2",
+      "text": "Женщина, 45 лет; легко различает оттенки.",
+      "kind": "card",
+      "audioId": "7484f46ba061d82be911b0208b803fde89cedec5b94ae09924aa558d6614fde2",
+      "renderText": "Женщина, 45 лет; легко различает оттенки.",
+      "pauseMs": 140
+    },
+    {
       "id": "74a52a77acc1583f69f0dff3e38b5b93440cd795a7f6cc50ba61e854c640cf7a",
       "text": "102 года.",
       "kind": "duration",
@@ -9023,6 +9607,14 @@
       "kind": "card",
       "audioId": "74e300f05a7b542a18089e341778e4cbf29e60fe50256983e13015ccfcc61642",
       "renderText": "Ампутация голени, пользуется протезом.",
+      "pauseMs": 140
+    },
+    {
+      "id": "754314c5532933f8068bca1df7928f47d61bdf4cfcb6c11e448e0fabf7acc07b",
+      "text": "Печатает абсурдные предупреждения на этикетках.",
+      "kind": "card",
+      "audioId": "754314c5532933f8068bca1df7928f47d61bdf4cfcb6c11e448e0fabf7acc07b",
+      "renderText": "Печатает абсурдные предупреждения на этикетках.",
       "pauseMs": 140
     },
     {
@@ -9071,6 +9663,14 @@
       "kind": "reaction",
       "audioId": "761d5e306184a87595bbb3294e2ef730e7873c6a967e928f98d040fb9f823ca7",
       "renderText": "Оцените этот опыт применительно к безопасным вылазкам.",
+      "pauseMs": 140
+    },
+    {
+      "id": "7626183d9179a5538ced264463c76e30a1c5670892a55b7c74dafd70966b5b52",
+      "text": "Повышенное газообразование после гороха.",
+      "kind": "card",
+      "audioId": "7626183d9179a5538ced264463c76e30a1c5670892a55b7c74dafd70966b5b52",
+      "renderText": "Повышенное газообразование после гороха.",
       "pauseMs": 140
     },
     {
@@ -9151,6 +9751,30 @@
       "kind": "room",
       "audioId": "7b6b10df033c7126c489f6a505e4de6691ba96d285f7d8a32f9d3a7434e4891f",
       "renderText": "Запас медикаментов",
+      "pauseMs": 140
+    },
+    {
+      "id": "7741c05acf73d0d66d703084791a566b447a290a77f94b9159b54af741a98a8f",
+      "text": "Мужчина, 22 года; рост 198 см.",
+      "kind": "card",
+      "audioId": "7741c05acf73d0d66d703084791a566b447a290a77f94b9159b54af741a98a8f",
+      "renderText": "Мужчина, 22 года; рост 198 см.",
+      "pauseMs": 140
+    },
+    {
+      "id": "775c7822320796b14db79dd9bf51538fd9e7d5cca74ddf61cbeed697fb546856",
+      "text": "Писатель бульварных романов.",
+      "kind": "card",
+      "audioId": "775c7822320796b14db79dd9bf51538fd9e7d5cca74ddf61cbeed697fb546856",
+      "renderText": "Писатель бульварных романов.",
+      "pauseMs": 140
+    },
+    {
+      "id": "7767fc7f78c76373a3714bd9345179fff09338e252f9084841294a5639f461cb",
+      "text": "Женщина, 64 года; легко держит равновесие.",
+      "kind": "card",
+      "audioId": "7767fc7f78c76373a3714bd9345179fff09338e252f9084841294a5639f461cb",
+      "renderText": "Женщина, 64 года; легко держит равновесие.",
       "pauseMs": 140
     },
     {
@@ -9514,6 +10138,14 @@
       "pauseMs": 35
     },
     {
+      "id": "7b62abef1709c3703563dd754f9611da2989d97b68868433c106461eb1f1a6b9",
+      "text": "Женщина, 43 года; крепкие мышцы рук.",
+      "kind": "card",
+      "audioId": "7b62abef1709c3703563dd754f9611da2989d97b68868433c106461eb1f1a6b9",
+      "renderText": "Женщина, 43 года; крепкие мышцы рук.",
+      "pauseMs": 140
+    },
+    {
       "id": "7b6854b9fb02d6f1fcbbfc39532e7dee6e46fe6e780e80174ef2031bec023e4e",
       "text": "Три года работал ночными сменами.",
       "kind": "card",
@@ -9551,6 +10183,14 @@
       "kind": "duration",
       "audioId": "a723d723473c8b044362bcf72666ccaf197b618682656380d40cfd602e5063de",
       "renderText": "130 лет",
+      "pauseMs": 140
+    },
+    {
+      "id": "7be9e158bda9e94f3619a9ba61d5c1837fc56e7616d846c65d519172a1a257ac",
+      "text": "Настройка музыкальных инструментов.",
+      "kind": "card",
+      "audioId": "7be9e158bda9e94f3619a9ba61d5c1837fc56e7616d846c65d519172a1a257ac",
+      "renderText": "Настройка музыкальных инструментов.",
       "pauseMs": 140
     },
     {
@@ -9754,6 +10394,14 @@
       "pauseMs": 140
     },
     {
+      "id": "7e661cdfc2bc06b27c8acd135bd25f0f959f0a76413644a940b1f9d6b82f7963",
+      "text": "Мужчина, 40 лет; вес 105 кг.",
+      "kind": "card",
+      "audioId": "7e661cdfc2bc06b27c8acd135bd25f0f959f0a76413644a940b1f9d6b82f7963",
+      "renderText": "Мужчина, 40 лет; вес 105 кг.",
+      "pauseMs": 140
+    },
+    {
       "id": "7e762c31097ccd532fd0f67c45f2c63fbcf8b6c4ee39f1b61d3d35f71b324265",
       "text": "Запас прочных перчаток.",
       "kind": "card",
@@ -9783,6 +10431,14 @@
       "kind": "shelter",
       "audioId": "7e8e5cdfe7a06bb2712208578b5b559b8d477af2aeb042c1f27dbd114ec99fb3",
       "renderText": "370 квадратных метров.",
+      "pauseMs": 140
+    },
+    {
+      "id": "7eaec850c4f68813f1c6a06a32fc8cb88d3344cc087b1652e7e55a37085f5c4f",
+      "text": "Мужчина, 70 лет; лысина блестит при свете.",
+      "kind": "card",
+      "audioId": "7eaec850c4f68813f1c6a06a32fc8cb88d3344cc087b1652e7e55a37085f5c4f",
+      "renderText": "Мужчина, 70 лет; лысина блестит при свете.",
       "pauseMs": 140
     },
     {
@@ -9834,6 +10490,14 @@
       "pauseMs": 65
     },
     {
+      "id": "7f87400de72ad38b7bf618c57fb3fc9b8561e04c5f666f0897c2d65d788db5cf",
+      "text": "Женщина, 72 года; очень громкий зевок.",
+      "kind": "card",
+      "audioId": "7f87400de72ad38b7bf618c57fb3fc9b8561e04c5f666f0897c2d65d788db5cf",
+      "renderText": "Женщина, 72 года; очень громкий зевок.",
+      "pauseMs": 140
+    },
+    {
       "id": "7f9eee3ea9c7bc67fa10a4405e2d11386927b986a352da82c9bb6e8b66b6c402",
       "text": "Умеет превращать обрывки ткани в фильтры.",
       "kind": "card",
@@ -9850,6 +10514,14 @@
       "pauseMs": 140
     },
     {
+      "id": "7fd2ed6e04095269b5625864c0830960e2446c42341251936421b0f94ee31f0c",
+      "text": "Старый шрам мешает носить тугие манжеты.",
+      "kind": "card",
+      "audioId": "7fd2ed6e04095269b5625864c0830960e2446c42341251936421b0f94ee31f0c",
+      "renderText": "Старый шрам мешает носить тугие манжеты.",
+      "pauseMs": 140
+    },
+    {
       "id": "805b90ad335f299e2ee6b61763428fcf79d2e4515c70057720d3f741ce4a263a",
       "text": "127 лет",
       "kind": "duration",
@@ -9858,11 +10530,27 @@
       "pauseMs": 35
     },
     {
+      "id": "807849e6c669f43636313716c39a4d2c75ac4af31a0fe90a9aaff9d7b2a76a84",
+      "text": "Мужчина, 57 лет; нос как у старого боксёра.",
+      "kind": "card",
+      "audioId": "807849e6c669f43636313716c39a4d2c75ac4af31a0fe90a9aaff9d7b2a76a84",
+      "renderText": "Мужчина, 57 лет; нос как у старого боксёра.",
+      "pauseMs": 140
+    },
+    {
       "id": "809b52379159b9ca6cb5fbe3a5bbcc49acb6aaa7b198d1380c2d05d58c18c9bf",
       "text": "530 квадратных метров.",
       "kind": "shelter",
       "audioId": "809b52379159b9ca6cb5fbe3a5bbcc49acb6aaa7b198d1380c2d05d58c18c9bf",
       "renderText": "530 квадратных метров.",
+      "pauseMs": 140
+    },
+    {
+      "id": "80a0d708a9a9e89d131ff7e8f202d52ab04562d896849e567606d22c3f063054",
+      "text": "Сборщик реквизита для мрачных квестов.",
+      "kind": "card",
+      "audioId": "80a0d708a9a9e89d131ff7e8f202d52ab04562d896849e567606d22c3f063054",
+      "renderText": "Сборщик реквизита для мрачных квестов.",
       "pauseMs": 140
     },
     {
@@ -9970,6 +10658,14 @@
       "pauseMs": 140
     },
     {
+      "id": "81990b203194ee46b3e82c831ec7eb91bab9b56c3168d41c3c744709e9d90e76",
+      "text": "Шум в ушах при переутомлении.",
+      "kind": "card",
+      "audioId": "81990b203194ee46b3e82c831ec7eb91bab9b56c3168d41c3c744709e9d90e76",
+      "renderText": "Шум в ушах при переутомлении.",
+      "pauseMs": 140
+    },
+    {
       "id": "81c33a22218db659c717c9f3c515f9cbee5c61948bd36217e309e1c2a4f6c94c",
       "text": "Комната для интимных игр (требуется ремонт),",
       "kind": "room",
@@ -10000,6 +10696,14 @@
       "audioId": "2849432790d31a91aeed6c243d6fb03081374815c85891750778286ed4fe2852",
       "renderText": "Общая ванная (требуется ремонт)",
       "pauseMs": 65
+    },
+    {
+      "id": "82b9f06199d30f2eaa1d2edc2ab2e1827d8e763eb73d22bf0df36a9b6b91d728",
+      "text": "Полгода жил в доме с печным отоплением.",
+      "kind": "card",
+      "audioId": "82b9f06199d30f2eaa1d2edc2ab2e1827d8e763eb73d22bf0df36a9b6b91d728",
+      "renderText": "Полгода жил в доме с печным отоплением.",
+      "pauseMs": 140
     },
     {
       "id": "82c6d63bbe49a294c72051707b80fa218c5b8d8ca1e2dbe576b714a3568040d1",
@@ -10218,12 +10922,36 @@
       "pauseMs": 140
     },
     {
+      "id": "852296cb095292d3380313f6d14e11d5e1927d5b35fa42fb544137bc981b9c7c",
+      "text": "Контактные линзы, есть месячный запас.",
+      "kind": "card",
+      "audioId": "852296cb095292d3380313f6d14e11d5e1927d5b35fa42fb544137bc981b9c7c",
+      "renderText": "Контактные линзы, есть месячный запас.",
+      "pauseMs": 140
+    },
+    {
       "id": "852d93d5d3373542ce845cf45c8969e9e242852500ce1c8c56962455b4fa82db",
       "text": "40 лет",
       "kind": "duration",
       "audioId": "852d93d5d3373542ce845cf45c8969e9e242852500ce1c8c56962455b4fa82db",
       "renderText": "40 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "85391eb59e339614676f664de9f127e507b7239db62b82fca186ae8077f7f902",
+      "text": "Мужчина, 27 лет; усы как у злодея из кино.",
+      "kind": "card",
+      "audioId": "85391eb59e339614676f664de9f127e507b7239db62b82fca186ae8077f7f902",
+      "renderText": "Мужчина, 27 лет; усы как у злодея из кино.",
+      "pauseMs": 140
+    },
+    {
+      "id": "856b5fd473e624de1622826d9e2aa5d688da96845fc8056b4eb01b197446822b",
+      "text": "Коллекционирует дурацкие надгробные эпитафии.",
+      "kind": "card",
+      "audioId": "856b5fd473e624de1622826d9e2aa5d688da96845fc8056b4eb01b197446822b",
+      "renderText": "Коллекционирует дурацкие надгробные эпитафии.",
+      "pauseMs": 140
     },
     {
       "id": "85ce831798789fe45cf87499a301ddeb38e471a044d4a69fc06135da6a0f319e",
@@ -10330,6 +11058,14 @@
       "pauseMs": 65
     },
     {
+      "id": "87680c461ccb72b2e1fdbe356dcc71f6c1be34206d15999808b02b88ad70aa87",
+      "text": "Ручная мясорубка.",
+      "kind": "card",
+      "audioId": "87680c461ccb72b2e1fdbe356dcc71f6c1be34206d15999808b02b88ad70aa87",
+      "renderText": "Ручная мясорубка.",
+      "pauseMs": 140
+    },
+    {
       "id": "876db16582552eff6b41749a14a5862b9dbf9cdb65a58aa4448b0626d95714fd",
       "text": "Отдельные спальни,",
       "kind": "room",
@@ -10415,6 +11151,14 @@
       "kind": "card",
       "audioId": "883d5e6358e6da765a8c2333b2793306b4834180c1c14c2d5501d8f43cbbdb7a",
       "renderText": "Повар.",
+      "pauseMs": 140
+    },
+    {
+      "id": "88556e30c899f7b286ba88ccb3eece219ed0514690b969a09baf1ee4dbc9e7bd",
+      "text": "Никогда не выбрасывает пригодные запчасти.",
+      "kind": "card",
+      "audioId": "88556e30c899f7b286ba88ccb3eece219ed0514690b969a09baf1ee4dbc9e7bd",
+      "renderText": "Никогда не выбрасывает пригодные запчасти.",
       "pauseMs": 140
     },
     {
@@ -10682,6 +11426,14 @@
       "pauseMs": 65
     },
     {
+      "id": "8b50a3a1295b76daa5dfb8d78380f0df1b16a0d9e5c6d5176ab0fe8ad04aca00",
+      "text": "Ручной фонарик с динамо.",
+      "kind": "card",
+      "audioId": "8b50a3a1295b76daa5dfb8d78380f0df1b16a0d9e5c6d5176ab0fe8ad04aca00",
+      "renderText": "Ручной фонарик с динамо.",
+      "pauseMs": 140
+    },
+    {
       "id": "8b677b6dc360a5a4a3c509e3a77ff98a24cc462d1bb6c7b1204c39a7e0f7a8ae",
       "text": "Инструментальная мастерская,",
       "kind": "room",
@@ -10704,6 +11456,14 @@
       "audioId": "23536c9614e0d17646daa8db4fcebbe1737778d88f77fbd85a1fb4516ff8f2d4",
       "renderText": "Скважина к подземным водам (требуется ремонт)",
       "pauseMs": 65
+    },
+    {
+      "id": "8b85c0370a0961316f217334479f43a855bda1bfc707e2b4c9136547564bb0cd",
+      "text": "Сухой кашель от сухого воздуха.",
+      "kind": "card",
+      "audioId": "8b85c0370a0961316f217334479f43a855bda1bfc707e2b4c9136547564bb0cd",
+      "renderText": "Сухой кашель от сухого воздуха.",
+      "pauseMs": 140
     },
     {
       "id": "8bae94098bbc77a1b83560a07cb466795653c575db70d7c3102ccd4021b6a959",
@@ -10810,6 +11570,14 @@
       "pauseMs": 140
     },
     {
+      "id": "8d044a2da599ca19fed8a927e68e725d4db106d4f40d5060bc568c830d4253a0",
+      "text": "Книга коктейлей без ингредиентов.",
+      "kind": "card",
+      "audioId": "8d044a2da599ca19fed8a927e68e725d4db106d4f40d5060bc568c830d4253a0",
+      "renderText": "Книга коктейлей без ингредиентов.",
+      "pauseMs": 140
+    },
+    {
       "id": "8d2b14a7f1e5802ccd5deaad01398ba2e79e28bb046e7a35e5080bfec3c6336e",
       "text": "Как связать этот факт с общим планом?",
       "kind": "reaction",
@@ -10826,11 +11594,27 @@
       "pauseMs": 140
     },
     {
+      "id": "8d309ca5d96f29a5e9ba8c61f760ef219e621559eb5fe97fe1f28f9a68832ad0",
+      "text": "Ароматизатор в театре ужасов.",
+      "kind": "card",
+      "audioId": "8d309ca5d96f29a5e9ba8c61f760ef219e621559eb5fe97fe1f28f9a68832ad0",
+      "renderText": "Ароматизатор в театре ужасов.",
+      "pauseMs": 140
+    },
+    {
       "id": "8d494a4208627f5178c221d62300a1818df46ef66b108a0d45330f6f5648b4da",
       "text": "Бюллетеней: 2.",
       "kind": "result",
       "audioId": "8d494a4208627f5178c221d62300a1818df46ef66b108a0d45330f6f5648b4da",
       "renderText": "Бюллетеней: 2.",
+      "pauseMs": 140
+    },
+    {
+      "id": "8d7da52c2162eac2b47e56965361126a6dd51e505c5b2dbd2e1e7d7989a05d6d",
+      "text": "Рулон предупреждающих табличек «Не лезь!».",
+      "kind": "card",
+      "audioId": "8d7da52c2162eac2b47e56965361126a6dd51e505c5b2dbd2e1e7d7989a05d6d",
+      "renderText": "Рулон предупреждающих табличек «Не лезь!».",
       "pauseMs": 140
     },
     {
@@ -10970,6 +11754,14 @@
       "pauseMs": 140
     },
     {
+      "id": "8f6838556e73edcf4c51dcabf2f85a64279076801d64c4f0c9089e77f0ce5228",
+      "text": "Магнитная доска и маркеры.",
+      "kind": "card",
+      "audioId": "8f6838556e73edcf4c51dcabf2f85a64279076801d64c4f0c9089e77f0ce5228",
+      "renderText": "Магнитная доска и маркеры.",
+      "pauseMs": 140
+    },
+    {
       "id": "8f68f4074ddd31fe4efc7937c5e088af8c4a2c0f048b074b65d28d96a0de07cc",
       "text": "15 лет.",
       "kind": "duration",
@@ -11002,6 +11794,14 @@
       "pauseMs": 140
     },
     {
+      "id": "8fd58fa62db7d5f034c98a379a4f30e55ec8514d640ed35c0fd72a94a22ccc5d",
+      "text": "Женщина, 46 лет; рост 190 см.",
+      "kind": "card",
+      "audioId": "8fd58fa62db7d5f034c98a379a4f30e55ec8514d640ed35c0fd72a94a22ccc5d",
+      "renderText": "Женщина, 46 лет; рост 190 см.",
+      "pauseMs": 140
+    },
+    {
       "id": "8ff344e18c2bca501d9ec6071e9d5b0e6fa3acc53b93cfa0cf96466b0b787ea6",
       "text": "Карта зон повышенного риска.",
       "kind": "room",
@@ -11031,6 +11831,14 @@
       "kind": "ability",
       "audioId": "901726efb7c75296264140714598091a39c90ec709825ee7c39a4603cb526927",
       "renderText": "Особое условие: «Смена легенд».",
+      "pauseMs": 140
+    },
+    {
+      "id": "903c00481c31e8b1c6d904bd0ec0dfcfb16ab0ca67aae27eeca037f9355f328c",
+      "text": "Женщина, 30 лет; хорошо переносит холод.",
+      "kind": "card",
+      "audioId": "903c00481c31e8b1c6d904bd0ec0dfcfb16ab0ca67aae27eeca037f9355f328c",
+      "renderText": "Женщина, 30 лет; хорошо переносит холод.",
       "pauseMs": 140
     },
     {
@@ -11087,6 +11895,14 @@
       "kind": "card",
       "audioId": "9123a473feb400ef4b3b804001f058934bffeb8c966a4ccbd0cd66eafb504a3c",
       "renderText": "Переводчик.",
+      "pauseMs": 140
+    },
+    {
+      "id": "912a23da216df3c623e9441ac59b215c58475b15caa78b8d9d457f78af704c49",
+      "text": "Не переносит очень холодные напитки.",
+      "kind": "card",
+      "audioId": "912a23da216df3c623e9441ac59b215c58475b15caa78b8d9d457f78af704c49",
+      "renderText": "Не переносит очень холодные напитки.",
       "pauseMs": 140
     },
     {
@@ -11175,6 +11991,14 @@
       "kind": "ability",
       "audioId": "92aa9d7d602c320b7e91354cef2a77a5a50bc4aa578b4a700ea3751af432ad6b",
       "renderText": "Особое условие: «Сводка отдела».",
+      "pauseMs": 140
+    },
+    {
+      "id": "92b879c44068671b7b070171d9d09f72dc634b58a7940dc168ca324ff08abfa9",
+      "text": "Научился читать по губам в шумном цехе.",
+      "kind": "card",
+      "audioId": "92b879c44068671b7b070171d9d09f72dc634b58a7940dc168ca324ff08abfa9",
+      "renderText": "Научился читать по губам в шумном цехе.",
       "pauseMs": 140
     },
     {
@@ -11594,6 +12418,22 @@
       "pauseMs": 140
     },
     {
+      "id": "96c5729ee0f0135dbfdaa61c24e615a8c1108d4825392fbd9208608bf25b3aa7",
+      "text": "Чувствительность к громким звукам.",
+      "kind": "card",
+      "audioId": "96c5729ee0f0135dbfdaa61c24e615a8c1108d4825392fbd9208608bf25b3aa7",
+      "renderText": "Чувствительность к громким звукам.",
+      "pauseMs": 140
+    },
+    {
+      "id": "96fc1f00ed625f855666e573af72ffb92ebb9aec53033de3960142351c439800",
+      "text": "Набор наждачной бумаги.",
+      "kind": "card",
+      "audioId": "96fc1f00ed625f855666e573af72ffb92ebb9aec53033de3960142351c439800",
+      "renderText": "Набор наждачной бумаги.",
+      "pauseMs": 140
+    },
+    {
       "id": "97194c1db47b53ce0c324030e26d0050f36b5b82872a9122c49b8e3c8bc1e8bd",
       "text": "Проходы завалены обломками,",
       "kind": "risk",
@@ -11680,6 +12520,14 @@
       "audioId": "629d505f7a16318d08763cd76a62ce74611868e8ef25bfb761c4f9e324ee5227",
       "renderText": "Музей аномальных объектов (требуется ремонт)",
       "pauseMs": 65
+    },
+    {
+      "id": "97e279f8519c0141bf6c994f0708a0c2605db6f57366f87c4d058a748b4465f4",
+      "text": "Пишет детективы про воскресшие скелеты.",
+      "kind": "card",
+      "audioId": "97e279f8519c0141bf6c994f0708a0c2605db6f57366f87c4d058a748b4465f4",
+      "renderText": "Пишет детективы про воскресшие скелеты.",
+      "pauseMs": 140
     },
     {
       "id": "97f351682c879077dd6c15088c709ad42863d9c23b5e9782e95c78c59d4c1da3",
@@ -11810,6 +12658,14 @@
       "pauseMs": 140
     },
     {
+      "id": "99b0fb03b7151dc7e0175208902e7c6388a752c0bdd6f023747dfd661cd9cc90",
+      "text": "Аллергия на пыльцу злаков.",
+      "kind": "card",
+      "audioId": "99b0fb03b7151dc7e0175208902e7c6388a752c0bdd6f023747dfd661cd9cc90",
+      "renderText": "Аллергия на пыльцу злаков.",
+      "pauseMs": 140
+    },
+    {
       "id": "99b552c201b024c8f3afd12dd9036b27cf3e77e6bebaa0f24e356726f41f1b2c",
       "text": "Система терраформирования,",
       "kind": "room",
@@ -11850,6 +12706,14 @@
       "pauseMs": 35
     },
     {
+      "id": "99fa30990d1a83bed23def83d0b1da82da7cc333e8aaaf594b9eb636a12fd2cb",
+      "text": "Постройка бумажных воздушных змеев.",
+      "kind": "card",
+      "audioId": "99fa30990d1a83bed23def83d0b1da82da7cc333e8aaaf594b9eb636a12fd2cb",
+      "renderText": "Постройка бумажных воздушных змеев.",
+      "pauseMs": 140
+    },
+    {
       "id": "9a14bb62805296c43de7f6cbb7f799fb66ed5a3197dad8aade3115c6e1d5b3ea",
       "text": "Комната с гигантским электромагнитом,",
       "kind": "room",
@@ -11879,6 +12743,14 @@
       "kind": "shelter",
       "audioId": "9ab6b2b57f4b35b8dd59eabf322222118c0d8c32ccae18d21d44a3ec86ef07ef",
       "renderText": "205 квадратных метров.",
+      "pauseMs": 140
+    },
+    {
+      "id": "9ab88c3f8fc082256da44991b7caa099c02efb01e30bcb278bc569ad24b9786a",
+      "text": "Женщина, 29 лет; четыре татуировки с черепами.",
+      "kind": "card",
+      "audioId": "9ab88c3f8fc082256da44991b7caa099c02efb01e30bcb278bc569ad24b9786a",
+      "renderText": "Женщина, 29 лет; четыре татуировки с черепами.",
       "pauseMs": 140
     },
     {
@@ -12098,6 +12970,14 @@
       "pauseMs": 35
     },
     {
+      "id": "9d860f165fd696917eb10753e2d447203d471e13dc0b5efe46d446a813ae85ff",
+      "text": "Придумывает матерные стишки.",
+      "kind": "card",
+      "audioId": "9d860f165fd696917eb10753e2d447203d471e13dc0b5efe46d446a813ae85ff",
+      "renderText": "Придумывает матерные стишки.",
+      "pauseMs": 140
+    },
+    {
       "id": "9db4cf81a5968d83dc8ba24f8bf2736f90083b54faf129dd00c707f51aa6a814",
       "text": "Сантехник.",
       "kind": "card",
@@ -12146,6 +13026,14 @@
       "pauseMs": 140
     },
     {
+      "id": "9e0e5558b9d749502044419ca39c21081ee16a36b869d21971e624a7ddd2b567",
+      "text": "Три коробки шоколадных зубов.",
+      "kind": "card",
+      "audioId": "9e0e5558b9d749502044419ca39c21081ee16a36b869d21971e624a7ddd2b567",
+      "renderText": "Три коробки шоколадных зубов.",
+      "pauseMs": 140
+    },
+    {
       "id": "9e3796645af7fe7382a9332aa87281b219d0b1ece381c2951bbe9f635ff51f44",
       "text": "В бункере важна профилактика проблем.",
       "kind": "reaction",
@@ -12170,6 +13058,14 @@
       "pauseMs": 35
     },
     {
+      "id": "9e8e9dbe3e205f262cfd4d14e64ea5202504717a4528ba9da08088b9513cf491",
+      "text": "Набор кистей для ремонта.",
+      "kind": "card",
+      "audioId": "9e8e9dbe3e205f262cfd4d14e64ea5202504717a4528ba9da08088b9513cf491",
+      "renderText": "Набор кистей для ремонта.",
+      "pauseMs": 140
+    },
+    {
       "id": "9e970742521c34f8783e40870f9941b44d7ab365705667803dd639ea84648bc7",
       "text": "160 лет.",
       "kind": "duration",
@@ -12183,6 +13079,14 @@
       "kind": "reaction",
       "audioId": "9eaad5c1d406f79380b05e61703309de27298da2cf7b3676b81a68d6ead307aa",
       "renderText": "Можно ли найти практический смысл?",
+      "pauseMs": 140
+    },
+    {
+      "id": "9ecc6442a4fc13d66597d1a0b418f49e0c9348fbc6d1d9ed055e8ca15c5d391a",
+      "text": "Мужчина, 20 лет; рано просыпается.",
+      "kind": "card",
+      "audioId": "9ecc6442a4fc13d66597d1a0b418f49e0c9348fbc6d1d9ed055e8ca15c5d391a",
+      "renderText": "Мужчина, 20 лет; рано просыпается.",
       "pauseMs": 140
     },
     {
@@ -12322,6 +13226,14 @@
       "pauseMs": 140
     },
     {
+      "id": "a0a525021a49ee5ab5d90a788926c434db6c1934c958a30b17560384f155ed8a",
+      "text": "Мужчина, 33 года; быстро засыпает.",
+      "kind": "card",
+      "audioId": "a0a525021a49ee5ab5d90a788926c434db6c1934c958a30b17560384f155ed8a",
+      "renderText": "Мужчина, 33 года; быстро засыпает.",
+      "pauseMs": 140
+    },
+    {
       "id": "a0bb615e05c9a8eac7ce080698faab44fd5354408ef87af04b68660a991d825b",
       "text": "Бессонница.",
       "kind": "card",
@@ -12351,6 +13263,14 @@
       "kind": "fact",
       "audioId": "a0fd568511dac75a0c00b96a944c9f3400f5e49b3683ebd0bb4d52601184b4d2",
       "renderText": "Все готовы продолжить раунд.",
+      "pauseMs": 140
+    },
+    {
+      "id": "a10146b10b81edf32aae6b8190bd216ccfee36fef09243d5fcb51e7b0e66935b",
+      "text": "Мужчина, 31 год; голос как у демона из кино.",
+      "kind": "card",
+      "audioId": "a10146b10b81edf32aae6b8190bd216ccfee36fef09243d5fcb51e7b0e66935b",
+      "renderText": "Мужчина, 31 год; голос как у демона из кино.",
       "pauseMs": 140
     },
     {
@@ -12402,11 +13322,27 @@
       "pauseMs": 35
     },
     {
+      "id": "a18768a52e16aa6b3b0f0a90cdbfc77220d207fe031a7e5f4aadfe6ff7d45568",
+      "text": "Боится манекенов, но умеет собраться.",
+      "kind": "card",
+      "audioId": "a18768a52e16aa6b3b0f0a90cdbfc77220d207fe031a7e5f4aadfe6ff7d45568",
+      "renderText": "Боится манекенов, но умеет собраться.",
+      "pauseMs": 140
+    },
+    {
       "id": "a18858d80a16e95bb357096b5f9f75e11f6cb991db6ebc1855c113bea3f18775",
       "text": "Дворник.",
       "kind": "card",
       "audioId": "a18858d80a16e95bb357096b5f9f75e11f6cb991db6ebc1855c113bea3f18775",
       "renderText": "Дворник.",
+      "pauseMs": 140
+    },
+    {
+      "id": "a1940aedb6db0777267610e256e3c93d4c4e0782f642c5c0c31b586ecb7fda47",
+      "text": "Делает маски из папье-маше для хоррора.",
+      "kind": "card",
+      "audioId": "a1940aedb6db0777267610e256e3c93d4c4e0782f642c5c0c31b586ecb7fda47",
+      "renderText": "Делает маски из папье-маше для хоррора.",
       "pauseMs": 140
     },
     {
@@ -12432,6 +13368,14 @@
       "audioId": "63b56a954009ee592d662f03c56bf4e78f560227f9b226358ee69ac919bc8d5d",
       "renderText": "Дневник пропавших (требуется ремонт)",
       "pauseMs": 65
+    },
+    {
+      "id": "a253cfb5fc7f8a0bf06f8c0710fd95c4c18698a95b53c8ec754a2e2ad3740800",
+      "text": "Быстро сохнет кожа рук.",
+      "kind": "card",
+      "audioId": "a253cfb5fc7f8a0bf06f8c0710fd95c4c18698a95b53c8ec754a2e2ad3740800",
+      "renderText": "Быстро сохнет кожа рук.",
+      "pauseMs": 140
     },
     {
       "id": "a26b26bb716cdd27e8eef2017a6bb189b7da96fb91cb343ce858d6807a917400",
@@ -12474,12 +13418,28 @@
       "pauseMs": 140
     },
     {
+      "id": "a2d3b91d6dc1405e572ba7d12e99faf64f3ee3d86fa51a433ddc157b54f08732",
+      "text": "Женщина, 54 года; хорошо переносит высоту.",
+      "kind": "card",
+      "audioId": "a2d3b91d6dc1405e572ba7d12e99faf64f3ee3d86fa51a433ddc157b54f08732",
+      "renderText": "Женщина, 54 года; хорошо переносит высоту.",
+      "pauseMs": 140
+    },
+    {
       "id": "a31739a082b92f1bd4c205d5c1d46ca2085556e846c3769f64cd74c135a9af2e",
       "text": "Солнечные панели и батареи,",
       "kind": "room",
       "audioId": "8168488c2a074c33871f649c13c46b980319bc68a8edcebb57008e22c45d4288",
       "renderText": "Солнечные панели и батареи",
       "pauseMs": 65
+    },
+    {
+      "id": "a3302c31112068bb3bce863b6426f16f335123ac3cee19fe70433bb8548c511d",
+      "text": "Картограф.",
+      "kind": "card",
+      "audioId": "a3302c31112068bb3bce863b6426f16f335123ac3cee19fe70433bb8548c511d",
+      "renderText": "Картограф.",
+      "pauseMs": 140
     },
     {
       "id": "a334e2dec54a4ae4a612cf2acf8c441f0b231e2191094ae1bc71145b6f50197a",
@@ -12519,6 +13479,14 @@
       "kind": "room",
       "audioId": "ac0f2f6db8114e427ecac4f2afc475e240e3a006a519c94691967cf1ea3a9282",
       "renderText": "Склад механических часов (требуется ремонт)",
+      "pauseMs": 140
+    },
+    {
+      "id": "a3f7913de29f0d823f8134cf01bf2fb18c10cef212caefdd634a9a575e324abe",
+      "text": "Женщина, 39 лет; волосы цвета бордо.",
+      "kind": "card",
+      "audioId": "a3f7913de29f0d823f8134cf01bf2fb18c10cef212caefdd634a9a575e324abe",
+      "renderText": "Женщина, 39 лет; волосы цвета бордо.",
       "pauseMs": 140
     },
     {
@@ -12610,6 +13578,14 @@
       "pauseMs": 140
     },
     {
+      "id": "a4ac1f35ee6d1c847b78ef4817a121fc22ab79541de9276db435833a27a4153a",
+      "text": "Токарь.",
+      "kind": "card",
+      "audioId": "a4ac1f35ee6d1c847b78ef4817a121fc22ab79541de9276db435833a27a4153a",
+      "renderText": "Токарь.",
+      "pauseMs": 140
+    },
+    {
       "id": "a4da865b974da7a75e236165bfdcc8861819976bf908c39279cf3581603243fd",
       "text": "Мясник с дипломом технолога.",
       "kind": "card",
@@ -12671,6 +13647,14 @@
       "kind": "card",
       "audioId": "a57081958999e1f34b9c336b4c54006c880393039753ab08eb659f4fd4f0a172",
       "renderText": "Выращивание мух для рыбалки.",
+      "pauseMs": 140
+    },
+    {
+      "id": "a57c297bc309e9c0c364e8d37e7070be396996956f8800756bba73e5c7a929a4",
+      "text": "Критик фильмов категории Б.",
+      "kind": "card",
+      "audioId": "a57c297bc309e9c0c364e8d37e7070be396996956f8800756bba73e5c7a929a4",
+      "renderText": "Критик фильмов категории Б.",
       "pauseMs": 140
     },
     {
@@ -12794,6 +13778,22 @@
       "pauseMs": 140
     },
     {
+      "id": "a6c1f7c4ee14c589e1fb13e07ab5c529a80ba9199eb7689d6afb83bb198c706b",
+      "text": "Сборка механических часов.",
+      "kind": "card",
+      "audioId": "a6c1f7c4ee14c589e1fb13e07ab5c529a80ba9199eb7689d6afb83bb198c706b",
+      "renderText": "Сборка механических часов.",
+      "pauseMs": 140
+    },
+    {
+      "id": "a6d61b4982a13979ca7af10a559187c6e4197ff0fc7709d2d312d35701f57eb1",
+      "text": "Умеет работать с ручными инструментами.",
+      "kind": "card",
+      "audioId": "a6d61b4982a13979ca7af10a559187c6e4197ff0fc7709d2d312d35701f57eb1",
+      "renderText": "Умеет работать с ручными инструментами.",
+      "pauseMs": 140
+    },
+    {
       "id": "a6f9c3a5490f760ce9d4babe09da8bfd97603edb3eb7bd783be33aa1def6025b",
       "text": "VR-зал на четверых (требуется ремонт),",
       "kind": "room",
@@ -12824,6 +13824,14 @@
       "audioId": "a723d723473c8b044362bcf72666ccaf197b618682656380d40cfd602e5063de",
       "renderText": "130 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "a75cea9d109cad1d527564d6b034f5cfc51606c566cef043122ca5c632fe82be",
+      "text": "Женщина, 25 лет; рост 150 см.",
+      "kind": "card",
+      "audioId": "a75cea9d109cad1d527564d6b034f5cfc51606c566cef043122ca5c632fe82be",
+      "renderText": "Женщина, 25 лет; рост 150 см.",
+      "pauseMs": 140
     },
     {
       "id": "a785b841fb5a6e82bc3152784932751292e360aa471b31355e77dce5b34fff85",
@@ -13146,6 +14154,14 @@
       "pauseMs": 140
     },
     {
+      "id": "ab1096c942e353cd94efa747826b47eb051233d8521e635c4460691147f83c25",
+      "text": "Наблюдение за птицами.",
+      "kind": "card",
+      "audioId": "ab1096c942e353cd94efa747826b47eb051233d8521e635c4460691147f83c25",
+      "renderText": "Наблюдение за птицами.",
+      "pauseMs": 140
+    },
+    {
       "id": "ab113a415009f34041f3583ea2a6b6104eb237e4bd8596f0500277e0348d09c7",
       "text": "Здесь важнее забота и разумный план.",
       "kind": "reaction",
@@ -13247,6 +14263,14 @@
       "kind": "room",
       "audioId": "e2cc6ec1895c2ee7b91adc206d19f23d93fafde829e0687a277f9660c28c74a8",
       "renderText": "Массажный кабинет (требуется ремонт)",
+      "pauseMs": 140
+    },
+    {
+      "id": "ac8bfb12c9df7c1f66bb80fda5c273c0ee218541775135304206fddb826e84db",
+      "text": "Женщина, 55 лет; голос как у барного барда.",
+      "kind": "card",
+      "audioId": "ac8bfb12c9df7c1f66bb80fda5c273c0ee218541775135304206fddb826e84db",
+      "renderText": "Женщина, 55 лет; голос как у барного барда.",
       "pauseMs": 140
     },
     {
@@ -13578,6 +14602,14 @@
       "pauseMs": 140
     },
     {
+      "id": "aff84f789222676bca0459c422c65f52b58db24ca19b6caf1cca643249e26afb",
+      "text": "Плетение рыболовных сетей.",
+      "kind": "card",
+      "audioId": "aff84f789222676bca0459c422c65f52b58db24ca19b6caf1cca643249e26afb",
+      "renderText": "Плетение рыболовных сетей.",
+      "pauseMs": 140
+    },
+    {
       "id": "b0024c769153742fbed8b8bc99c44c64ae3664dcc3bfa9b0f8dbf33c43d7141e",
       "text": "85 квадратных метров.",
       "kind": "shelter",
@@ -13591,6 +14623,14 @@
       "kind": "reaction",
       "audioId": "b071efc2f4c9fc0b574f429db5af9c88456f53d8bf4684af77d819778a94d2f8",
       "renderText": "Биология любит преподносить сюрпризы.",
+      "pauseMs": 140
+    },
+    {
+      "id": "b079985f38654f2f0dd51a552e94424bb608b1f460275e95303aaf222d23d28e",
+      "text": "Женщина, 20 лет; быстро ходит пешком.",
+      "kind": "card",
+      "audioId": "b079985f38654f2f0dd51a552e94424bb608b1f460275e95303aaf222d23d28e",
+      "renderText": "Женщина, 20 лет; быстро ходит пешком.",
       "pauseMs": 140
     },
     {
@@ -13778,6 +14818,14 @@
       "pauseMs": 65
     },
     {
+      "id": "b2cc49a87e2e77e18c0a8ebbc9ab3a28af4da3a8fecdb58b83cee7dba0cae29c",
+      "text": "На корпоративе продал директору его же подарок.",
+      "kind": "card",
+      "audioId": "b2cc49a87e2e77e18c0a8ebbc9ab3a28af4da3a8fecdb58b83cee7dba0cae29c",
+      "renderText": "На корпоративе продал директору его же подарок.",
+      "pauseMs": 140
+    },
+    {
       "id": "b2f2b3a4904fd560d3b2100f9a57e693439a629b17611e23525a5ebce59ccb84",
       "text": "Начинаем с самого главного.",
       "kind": "reaction",
@@ -13808,6 +14856,14 @@
       "audioId": "b3490ba14db7e3830a176a4db6135bb38d4c015771cbeed90181503fbb3700c5",
       "renderText": "88 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "b35a6accdf104bd36ea83b2695b53de31e58bbe07d022350baf437aed0f1a4e5",
+      "text": "Складная ширма из ночного клуба.",
+      "kind": "card",
+      "audioId": "b35a6accdf104bd36ea83b2695b53de31e58bbe07d022350baf437aed0f1a4e5",
+      "renderText": "Складная ширма из ночного клуба.",
+      "pauseMs": 140
     },
     {
       "id": "b3a1a2b2399faec2f4bbf402f790639119f6224a1059f2d9e849bb33684efdab",
@@ -13906,6 +14962,14 @@
       "pauseMs": 140
     },
     {
+      "id": "b4e67d6c2dc9bb324722176c916b8446a26e06b58087d05951ff037ce4ed312a",
+      "text": "Технолог колбасного цеха.",
+      "kind": "card",
+      "audioId": "b4e67d6c2dc9bb324722176c916b8446a26e06b58087d05951ff037ce4ed312a",
+      "renderText": "Технолог колбасного цеха.",
+      "pauseMs": 140
+    },
+    {
       "id": "b4fe034cd2efacc259fb4a32f2b6f9298381ec1be05319cc920cec9ea46a918b",
       "text": "Компостный туалет (требуется ремонт).",
       "kind": "room",
@@ -13952,6 +15016,14 @@
       "audioId": "b575af76c49a38e2d46160b9a23c323bcbb77e369a84845e6f27659c506667b7",
       "renderText": "17 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "b575b707d6af0e637d6d15c02225ca40fb21206031d56b338d2101a235b7ead0",
+      "text": "Мужчина, 64 года; быстро замерзают кисти.",
+      "kind": "card",
+      "audioId": "b575b707d6af0e637d6d15c02225ca40fb21206031d56b338d2101a235b7ead0",
+      "renderText": "Мужчина, 64 года; быстро замерзают кисти.",
+      "pauseMs": 140
     },
     {
       "id": "b592986d012c375c6efe0575140671144ab7047a4e9be705738f58f3ce896e10",
@@ -14394,6 +15466,14 @@
       "pauseMs": 140
     },
     {
+      "id": "bb0479fc0f84ea36ee072c4a64d3e523734bdf45172301f46f0fdec3fc0e1698",
+      "text": "Пониженное давление.",
+      "kind": "card",
+      "audioId": "bb0479fc0f84ea36ee072c4a64d3e523734bdf45172301f46f0fdec3fc0e1698",
+      "renderText": "Пониженное давление.",
+      "pauseMs": 140
+    },
+    {
       "id": "bb1de9be4d20bb03fdca0fc86a988460b2a8f055811d43759d86663d29b088ff",
       "text": "159 лет.",
       "kind": "duration",
@@ -14466,6 +15546,14 @@
       "pauseMs": 140
     },
     {
+      "id": "bbe851f9133b4e2e81ce492bc538cda900a9eb096243fa13db787400eee6c1d4",
+      "text": "Реставрация книг.",
+      "kind": "card",
+      "audioId": "bbe851f9133b4e2e81ce492bc538cda900a9eb096243fa13db787400eee6c1d4",
+      "renderText": "Реставрация книг.",
+      "pauseMs": 140
+    },
+    {
       "id": "bbf359471ce97a8d2254607951b62d9cac3992c304acf74eadb4456a2919d70e",
       "text": "176 лет",
       "kind": "duration",
@@ -14514,6 +15602,14 @@
       "pauseMs": 140
     },
     {
+      "id": "bca26bd39a928971db98f9d06a2fc96ff080e5d49df838fe2f9a5cb97826ccab",
+      "text": "Женщина, 34 года; очень громко смеётся.",
+      "kind": "card",
+      "audioId": "bca26bd39a928971db98f9d06a2fc96ff080e5d49df838fe2f9a5cb97826ccab",
+      "renderText": "Женщина, 34 года; очень громко смеётся.",
+      "pauseMs": 140
+    },
+    {
       "id": "bcdc65a78a1545df865651049ab94b56a7f1ea15b34b1f1424bf16486eb43f09",
       "text": "Комната с картой \"тихих\" зон,",
       "kind": "room",
@@ -14527,6 +15623,14 @@
       "kind": "card",
       "audioId": "bce156e060f549f03f88c97377d5098ea986d3c317381364c0a7660145a4343a",
       "renderText": "Пять метров плотной ткани.",
+      "pauseMs": 140
+    },
+    {
+      "id": "bce77b05d1dee6b029c56af8bed8c53c3509b2413fdb54a1ef78025beea13c58",
+      "text": "Часто закладывает уши при перепадах давления.",
+      "kind": "card",
+      "audioId": "bce77b05d1dee6b029c56af8bed8c53c3509b2413fdb54a1ef78025beea13c58",
+      "renderText": "Часто закладывает уши при перепадах давления.",
       "pauseMs": 140
     },
     {
@@ -14567,6 +15671,14 @@
       "kind": "reaction",
       "audioId": "bd4801c384f6963b4865dcbbd1bb8170b39ca674f635cba1ea78b30488f859e5",
       "renderText": "Досье изменилось, но скрытые сведения остаются скрытыми.",
+      "pauseMs": 140
+    },
+    {
+      "id": "bd5d2d395ff15ef5fcc5b1464d843788106bac1a673b84f604077ef900b6d68d",
+      "text": "Выиграл соревнование по сборке пазлов.",
+      "kind": "card",
+      "audioId": "bd5d2d395ff15ef5fcc5b1464d843788106bac1a673b84f604077ef900b6d68d",
+      "renderText": "Выиграл соревнование по сборке пазлов.",
       "pauseMs": 140
     },
     {
@@ -14706,6 +15818,14 @@
       "pauseMs": 65
     },
     {
+      "id": "bef0f8c5e5c7283b319f7e01e03c943112a2b07af3d91c8932b5234840a83dee",
+      "text": "Требуется щадящий режим после операции.",
+      "kind": "card",
+      "audioId": "bef0f8c5e5c7283b319f7e01e03c943112a2b07af3d91c8932b5234840a83dee",
+      "renderText": "Требуется щадящий режим после операции.",
+      "pauseMs": 140
+    },
+    {
       "id": "bef22f0c2a75c46e966e825b65b725f8704add87d2ea30e85c54dba30353687c",
       "text": "Высота потолка всего 180 см,",
       "kind": "risk",
@@ -14776,6 +15896,14 @@
       "audioId": "bfba624adcc9fea318b0fac117e8ddcce9ba8b8e77c6b281ab7aec231d902b5c",
       "renderText": "76 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "bfc611a27a7c6c3a32bcf800d68284158fcdbff1715cd2eca7612257da501697",
+      "text": "Моделирование из глины.",
+      "kind": "card",
+      "audioId": "bfc611a27a7c6c3a32bcf800d68284158fcdbff1715cd2eca7612257da501697",
+      "renderText": "Моделирование из глины.",
+      "pauseMs": 140
     },
     {
       "id": "bfc8986bd325a80e421edf5438836c20cf4b5308e568271167432e4e59ead537",
@@ -14986,6 +16114,22 @@
       "pauseMs": 140
     },
     {
+      "id": "c2558437ff2f23575d098782d4b5014b22da7d67703f24451d6ebbac55ecf18c",
+      "text": "Женщина, 60 лет; татуировка «Я ещё жива».",
+      "kind": "card",
+      "audioId": "c2558437ff2f23575d098782d4b5014b22da7d67703f24451d6ebbac55ecf18c",
+      "renderText": "Женщина, 60 лет; татуировка «Я ещё жива».",
+      "pauseMs": 140
+    },
+    {
+      "id": "c297ec97d3a635e488649edf36107f9dff9fe512fdef5de58589657d9c9fc562",
+      "text": "Организует обмен вещами между соседями.",
+      "kind": "card",
+      "audioId": "c297ec97d3a635e488649edf36107f9dff9fe512fdef5de58589657d9c9fc562",
+      "renderText": "Организует обмен вещами между соседями.",
+      "pauseMs": 140
+    },
+    {
       "id": "c2ae57d8c2372028bb3aa44f016e70783f683454ef20ddd88f70ecb289403ff2",
       "text": "Время отложить папки и перестать переливать слова.",
       "kind": "reaction",
@@ -15082,6 +16226,14 @@
       "pauseMs": 140
     },
     {
+      "id": "c3fa21caefc836448a0291b25164ce8d0cccad48c8fb41fbbabc313d9d7fb216",
+      "text": "Мужчина, 26 лет; прекрасно различает звуки.",
+      "kind": "card",
+      "audioId": "c3fa21caefc836448a0291b25164ce8d0cccad48c8fb41fbbabc313d9d7fb216",
+      "renderText": "Мужчина, 26 лет; прекрасно различает звуки.",
+      "pauseMs": 140
+    },
+    {
       "id": "c3ff066eb05429ce2605bff698f8118fab2de2e4ac3a3efa16c7f19bc5b56c08",
       "text": "180 квадратных метров.",
       "kind": "shelter",
@@ -15106,6 +16258,14 @@
       "pauseMs": 140
     },
     {
+      "id": "c46ebb72d6769b324c90aecb512660f6ce8f2f9bc2fd9d2bfd42cf55beace943",
+      "text": "Адвокат ночных клубов.",
+      "kind": "card",
+      "audioId": "c46ebb72d6769b324c90aecb512660f6ce8f2f9bc2fd9d2bfd42cf55beace943",
+      "renderText": "Адвокат ночных клубов.",
+      "pauseMs": 140
+    },
+    {
       "id": "c48394b15c0b4eeae7ccb0c116138b4bdfbcdbfd2188d58a80346c21111db44f",
       "text": "В компании 5 участников, мест в бункере — 2.",
       "kind": "guide",
@@ -15119,6 +16279,14 @@
       "kind": "reaction",
       "audioId": "c49577493da30b0809791e372fce7229cadb99847a63774e46a9a6ca340ecefd",
       "renderText": "Одной записи в трудовой мало.",
+      "pauseMs": 140
+    },
+    {
+      "id": "c4d9aa81af6d36625e696006879ea79ed8c4b85e1989c429d1ed8564807b194f",
+      "text": "Мужчина, 19 лет; левша.",
+      "kind": "card",
+      "audioId": "c4d9aa81af6d36625e696006879ea79ed8c4b85e1989c429d1ed8564807b194f",
+      "renderText": "Мужчина, 19 лет; левша.",
       "pauseMs": 140
     },
     {
@@ -15242,6 +16410,14 @@
       "pauseMs": 140
     },
     {
+      "id": "c69684acf2f49086e7f78709cf06a30be7f999968ce91dcfd74265cbf025442f",
+      "text": "Мужчина, 50 лет; хриплый голос.",
+      "kind": "card",
+      "audioId": "c69684acf2f49086e7f78709cf06a30be7f999968ce91dcfd74265cbf025442f",
+      "renderText": "Мужчина, 50 лет; хриплый голос.",
+      "pauseMs": 140
+    },
+    {
       "id": "c6b5f81b1819eed39f0a9dbaeba8ea0d50d38ed43508fc8bd0449d69a1399c33",
       "text": "Не будем придумывать последствия.",
       "kind": "reaction",
@@ -15295,6 +16471,14 @@
       "kind": "reaction",
       "audioId": "c7295cfc5011cf2444e93ca252c1b33ff2f513a0d9dfa49f52f54d78c19c2f2b",
       "renderText": "Теперь ставки чуть выше.",
+      "pauseMs": 140
+    },
+    {
+      "id": "c74b6fda44873386312076237dd09e49259c7f47fac6b327c7634e3d210bcf88",
+      "text": "Один глаз видит хуже другого.",
+      "kind": "card",
+      "audioId": "c74b6fda44873386312076237dd09e49259c7f47fac6b327c7634e3d210bcf88",
+      "renderText": "Один глаз видит хуже другого.",
       "pauseMs": 140
     },
     {
@@ -15391,6 +16575,14 @@
       "kind": "reaction",
       "audioId": "c891438a886c0c5753aaecc0da82e971bb76f80c6ae8e83db277266d13bd786f",
       "renderText": "Посмотрите, кому этот предмет может помочь.",
+      "pauseMs": 140
+    },
+    {
+      "id": "c8af6a46004ad73f5494dfdd50c2aa3e7952b87e1ff5716bc8466a0b001483bd",
+      "text": "Женщина, 26 лет; правша.",
+      "kind": "card",
+      "audioId": "c8af6a46004ad73f5494dfdd50c2aa3e7952b87e1ff5716bc8466a0b001483bd",
+      "renderText": "Женщина, 26 лет; правша.",
       "pauseMs": 140
     },
     {
@@ -15522,6 +16714,14 @@
       "pauseMs": 65
     },
     {
+      "id": "ca4ad4f086eaff5d270c76daf17e60dd193c7fb6afaaf4ce163675cfcdd6ebc0",
+      "text": "Скованность пальцев по утрам.",
+      "kind": "card",
+      "audioId": "ca4ad4f086eaff5d270c76daf17e60dd193c7fb6afaaf4ce163675cfcdd6ebc0",
+      "renderText": "Скованность пальцев по утрам.",
+      "pauseMs": 140
+    },
+    {
       "id": "ca4c52781e88d0e6b3943e488c0678d75808fac62fce809e62f967cd6ccf63e3",
       "text": "Геотермальная станция для генерации энергии (требуется ремонт),",
       "kind": "room",
@@ -15535,6 +16735,14 @@
       "kind": "guide",
       "audioId": "ca5437b5f28efe94014a6740ff92772f99fa210e52f454faa6b32187b55ff9be",
       "renderText": "В компании 6 участников, мест в бункере — 3.",
+      "pauseMs": 140
+    },
+    {
+      "id": "ca683219357d60383959f8057b8b77dde44d5905504e61ea92b6b07a23b106ed",
+      "text": "Женщина, 38 лет; высокий голос.",
+      "kind": "card",
+      "audioId": "ca683219357d60383959f8057b8b77dde44d5905504e61ea92b6b07a23b106ed",
+      "renderText": "Женщина, 38 лет; высокий голос.",
       "pauseMs": 140
     },
     {
@@ -15887,6 +17095,14 @@
       "kind": "card",
       "audioId": "cec341ac1f6e14c28227e77060020424609c72b9a831f0fb6a79279f79ad7a4d",
       "renderText": "Кулинария.",
+      "pauseMs": 140
+    },
+    {
+      "id": "cec802fb698295da4cba0ab0d99aa2ddd451567edc42687342abd3182b2231f7",
+      "text": "Женщина, 33 года; левша.",
+      "kind": "card",
+      "audioId": "cec802fb698295da4cba0ab0d99aa2ddd451567edc42687342abd3182b2231f7",
+      "renderText": "Женщина, 33 года; левша.",
       "pauseMs": 140
     },
     {
@@ -16354,6 +17570,14 @@
       "pauseMs": 140
     },
     {
+      "id": "d4dab1599b2c6c376af5488919651f093aa42980616bad2cfed4d0d4cb9a410a",
+      "text": "Плохо переносит яркий свет.",
+      "kind": "card",
+      "audioId": "d4dab1599b2c6c376af5488919651f093aa42980616bad2cfed4d0d4cb9a410a",
+      "renderText": "Плохо переносит яркий свет.",
+      "pauseMs": 140
+    },
+    {
       "id": "d4ea8d85434b284522e001d033474cd8c047a8852da336d242b419c07b97d0e9",
       "text": "Ведущий.",
       "kind": "guide",
@@ -16736,6 +17960,14 @@
       "audioId": "8fd622a10685d5ba3f6a7242b5ebc95b8641cb64768bcb480c5cde278418bd2d",
       "renderText": "Душ с холодной водой, количество: 2",
       "pauseMs": 65
+    },
+    {
+      "id": "da5ac1fae3bbeed7ca4064089f0b6f8b84db5e0f384beb8e94eeee5c1236c1c7",
+      "text": "Мужчина, 30 лет; очень длинные ноги.",
+      "kind": "card",
+      "audioId": "da5ac1fae3bbeed7ca4064089f0b6f8b84db5e0f384beb8e94eeee5c1236c1c7",
+      "renderText": "Мужчина, 30 лет; очень длинные ноги.",
+      "pauseMs": 140
     },
     {
       "id": "dab299c378b33e672055e7c4a2aae5e5c8d6a42b0252c9b224857c88523f7ba3",
@@ -17154,6 +18386,14 @@
       "pauseMs": 140
     },
     {
+      "id": "df6b41e81bd8a72b5f37cf3225c3d151280e182d9516bc5bec95c4de6fa1dbad",
+      "text": "Сочинение сказок.",
+      "kind": "card",
+      "audioId": "df6b41e81bd8a72b5f37cf3225c3d151280e182d9516bc5bec95c4de6fa1dbad",
+      "renderText": "Сочинение сказок.",
+      "pauseMs": 140
+    },
+    {
       "id": "df7617581c0c874de9b61c3aebe7150ccb405c7f032c60029aee3ed68283384d",
       "text": "Убежище рассчитано на 6 из 12 участников.",
       "kind": "shelter",
@@ -17240,6 +18480,14 @@
       "audioId": "a68bbf86d6c28a4e9a6e4b300b0299891367d53dba243e1da3c9e6fb5e760f42",
       "renderText": "Отдельные спальни, количество: 3",
       "pauseMs": 65
+    },
+    {
+      "id": "dff054a2ba62679ef4e22a1280437119eef0962497c03ac819399c3887809f5b",
+      "text": "Мужчина, 35 лет; мелкий почерк.",
+      "kind": "card",
+      "audioId": "dff054a2ba62679ef4e22a1280437119eef0962497c03ac819399c3887809f5b",
+      "renderText": "Мужчина, 35 лет; мелкий почерк.",
+      "pauseMs": 140
     },
     {
       "id": "dff7dba68f73d513f474f9637a639f3a06d394cde86ac2f9b4a6eaced8088ffd",
@@ -17402,6 +18650,14 @@
       "pauseMs": 140
     },
     {
+      "id": "e1301e6aa97581a1f1e9dd120611fc5b7af80010a27f922cf38537d83ff6b9c2",
+      "text": "Набор контейнеров с крышками.",
+      "kind": "card",
+      "audioId": "e1301e6aa97581a1f1e9dd120611fc5b7af80010a27f922cf38537d83ff6b9c2",
+      "renderText": "Набор контейнеров с крышками.",
+      "pauseMs": 140
+    },
+    {
       "id": "e14f17c3e32ed94b95719415b68edf3b8c7c52b428ee2e9a3521333ca6680b64",
       "text": "18 лет",
       "kind": "duration",
@@ -17514,6 +18770,14 @@
       "pauseMs": 140
     },
     {
+      "id": "e27fd521366cf80df1d35b73d4a9738d70bc2bf0dd196fcf23979fa84255ead3",
+      "text": "Складной табурет.",
+      "kind": "card",
+      "audioId": "e27fd521366cf80df1d35b73d4a9738d70bc2bf0dd196fcf23979fa84255ead3",
+      "renderText": "Складной табурет.",
+      "pauseMs": 140
+    },
+    {
       "id": "e28731a5b301b9bb11bbadb56133904be1a5950d1377d10cea14a14df868b973",
       "text": "199 лет.",
       "kind": "duration",
@@ -17610,6 +18874,14 @@
       "pauseMs": 65
     },
     {
+      "id": "e3e00850dc9aaa8b19574696140a67f37b45a61d05bb19fc7a9dcfc16b806b00",
+      "text": "Может составить карту местности по памяти.",
+      "kind": "card",
+      "audioId": "e3e00850dc9aaa8b19574696140a67f37b45a61d05bb19fc7a9dcfc16b806b00",
+      "renderText": "Может составить карту местности по памяти.",
+      "pauseMs": 140
+    },
+    {
       "id": "e3f345267744b58670d4e3174132f469138d69ae20e7a0c0dcc9d071d80389b7",
       "text": "Видеоигры.",
       "kind": "card",
@@ -17664,6 +18936,14 @@
       "audioId": "7aefccd7c950e4994a3b92243100f38b09e5ad44012e1f0762b7564305a41fa8",
       "renderText": "Лаборатория с сейсмографом",
       "pauseMs": 65
+    },
+    {
+      "id": "e499d9b3ff64a1d476b9e3202e6cbd5309c395f0f9756ca3c7e2a1c83cd84a1c",
+      "text": "Лаборант водоканала.",
+      "kind": "card",
+      "audioId": "e499d9b3ff64a1d476b9e3202e6cbd5309c395f0f9756ca3c7e2a1c83cd84a1c",
+      "renderText": "Лаборант водоканала.",
+      "pauseMs": 140
     },
     {
       "id": "e4ade9fbf74e121e9aca7be4af140b4fc8b26f1b3aa7595af098d1e4a72aa0d2",
@@ -17727,6 +19007,14 @@
       "kind": "room",
       "audioId": "ea40a413722c0b034e410485e51b8e6081baa5bc192c281eff4c137e5b878b41",
       "renderText": "Серверная (требуется ремонт)",
+      "pauseMs": 140
+    },
+    {
+      "id": "e57b6118ce90bf48ba7250b8cb564554c0b5a48f7da6bdb68f35310d6b1d3b82",
+      "text": "Сухость глаз, помогает увлажнение.",
+      "kind": "card",
+      "audioId": "e57b6118ce90bf48ba7250b8cb564554c0b5a48f7da6bdb68f35310d6b1d3b82",
+      "renderText": "Сухость глаз, помогает увлажнение.",
       "pauseMs": 140
     },
     {
@@ -18018,6 +19306,14 @@
       "pauseMs": 140
     },
     {
+      "id": "e907c7ea6c163d976c0aeb4a6a3e5e713ec69b6cd512de50950f6cff0eeac83d",
+      "text": "Женщина, 19 лет; рост 183 см.",
+      "kind": "card",
+      "audioId": "e907c7ea6c163d976c0aeb4a6a3e5e713ec69b6cd512de50950f6cff0eeac83d",
+      "renderText": "Женщина, 19 лет; рост 183 см.",
+      "pauseMs": 140
+    },
+    {
       "id": "e908b046791e17d0edfc58c50a3cf0735dc586c99f208996584865fa61b2e8e1",
       "text": "515 квадратных метров.",
       "kind": "shelter",
@@ -18047,6 +19343,14 @@
       "kind": "shelter",
       "audioId": "e978a2a8a335e708c93a8ad44776815f7eb7540563dbc17df703e4c35f5d3143",
       "renderText": "65 квадратных метров.",
+      "pauseMs": 140
+    },
+    {
+      "id": "e995eb09975f5a637f9f8ed938e400069588a67d51ce9846ea477e986df13bd4",
+      "text": "Плетение корзин.",
+      "kind": "card",
+      "audioId": "e995eb09975f5a637f9f8ed938e400069588a67d51ce9846ea477e986df13bd4",
+      "renderText": "Плетение корзин.",
       "pauseMs": 140
     },
     {
@@ -18258,6 +19562,14 @@
       "pauseMs": 140
     },
     {
+      "id": "ed313b555725b748805c8ef25498c9a53882d3a4825fde8486271573dd08a9f0",
+      "text": "Женщина, 40 лет; вес 51 кг.",
+      "kind": "card",
+      "audioId": "ed313b555725b748805c8ef25498c9a53882d3a4825fde8486271573dd08a9f0",
+      "renderText": "Женщина, 40 лет; вес 51 кг.",
+      "pauseMs": 140
+    },
+    {
       "id": "ed3c481c5219cdb3a8eac491d5d43fb2b532b7b4af576bc58ab3e5a1f343c899",
       "text": "В компании 4 участников, мест в бункере — 2.",
       "kind": "guide",
@@ -18272,6 +19584,14 @@
       "audioId": "ed65c35bc2136d73423073c9559317a6cfee7db44538c8f1b470ecec78453621",
       "renderText": "Изоляция —",
       "pauseMs": 50
+    },
+    {
+      "id": "ed6c958fa32a96d2581188ef8ee69060c8275fb34e20e42529ba4cddbaedc50b",
+      "text": "Кухонные весы.",
+      "kind": "card",
+      "audioId": "ed6c958fa32a96d2581188ef8ee69060c8275fb34e20e42529ba4cddbaedc50b",
+      "renderText": "Кухонные весы.",
+      "pauseMs": 140
     },
     {
       "id": "ed74a31b49bd03a3d3ff28b72c728e3e806c1af63a97df7c96163b0030b7e8b5",
@@ -18506,6 +19826,14 @@
       "pauseMs": 35
     },
     {
+      "id": "ef482f67b3abd9c51a06593b4d78f36c3c628d487aaa20e2bab6096d5e4dd851",
+      "text": "Домашняя выпечка хлеба.",
+      "kind": "card",
+      "audioId": "ef482f67b3abd9c51a06593b4d78f36c3c628d487aaa20e2bab6096d5e4dd851",
+      "renderText": "Домашняя выпечка хлеба.",
+      "pauseMs": 140
+    },
+    {
       "id": "ef5573fe99c04fe97a2007daaa3b6b840c28ce8c22f872f345a737c82321d28b",
       "text": "Можно ли использовать его повторно?",
       "kind": "reaction",
@@ -18519,6 +19847,14 @@
       "kind": "duration",
       "audioId": "838051badc6dcf295046db44c4f285e814897bd9d1b65db411af75306700e21c",
       "renderText": "111 лет",
+      "pauseMs": 140
+    },
+    {
+      "id": "ef92dd9de6a5c137e0826044a0970474a0b23e23108918b37efeec325c4dc98f",
+      "text": "Быстро устают кисти при письме.",
+      "kind": "card",
+      "audioId": "ef92dd9de6a5c137e0826044a0970474a0b23e23108918b37efeec325c4dc98f",
+      "renderText": "Быстро устают кисти при письме.",
       "pauseMs": 140
     },
     {
@@ -18674,6 +20010,14 @@
       "pauseMs": 140
     },
     {
+      "id": "f14315eb0af254f0effec7d61fd8c6038826d3bed7393c7672297a20b9f2010d",
+      "text": "Ретушёр фотографий для некрологов.",
+      "kind": "card",
+      "audioId": "f14315eb0af254f0effec7d61fd8c6038826d3bed7393c7672297a20b9f2010d",
+      "renderText": "Ретушёр фотографий для некрологов.",
+      "pauseMs": 140
+    },
+    {
       "id": "f1517190f8c19a2edd4e29cc2113214f21aeb89a628ce2d7861f59afdd88925b",
       "text": "Корпорация контролирует сознание людей.",
       "kind": "scenario-title",
@@ -18688,6 +20032,14 @@
       "audioId": "c45e4cf636b4ce4441b0d1ec146462bd1f76b3ad03defb6c6c61e71401dc6456",
       "renderText": "Высота потолка всего 187 см",
       "pauseMs": 65
+    },
+    {
+      "id": "f1b322c32714d24194337327d5109378f6d3766dd5d05efdb8e368a9c05b4d66",
+      "text": "Почтальон.",
+      "kind": "card",
+      "audioId": "f1b322c32714d24194337327d5109378f6d3766dd5d05efdb8e368a9c05b4d66",
+      "renderText": "Почтальон.",
+      "pauseMs": 140
     },
     {
       "id": "f1ca121a26ac326ad10e229cee5a4aadb52d7575e79cf9693452429ce76df1f9",
@@ -18874,6 +20226,14 @@
       "pauseMs": 140
     },
     {
+      "id": "f3e7088a8f585714ecc47790859bd4dde332b340fa90d9429287e7fd74d78972",
+      "text": "Изготовление игрушек.",
+      "kind": "card",
+      "audioId": "f3e7088a8f585714ecc47790859bd4dde332b340fa90d9429287e7fd74d78972",
+      "renderText": "Изготовление игрушек.",
+      "pauseMs": 140
+    },
+    {
       "id": "f3f319ceb4c788e319e687bc791232a28eb3d8e9577e511f24e9a4e55ccba657",
       "text": "Массажный кабинет,",
       "kind": "room",
@@ -18928,6 +20288,22 @@
       "audioId": "f44f82bbfac195805888848f57b5455de28ea752451abab7725b4d78cfa4d9ff",
       "renderText": "13 лет",
       "pauseMs": 35
+    },
+    {
+      "id": "f451e8874e7e1fcea315275eb0051fe04130c6a22c06ffa51ae26ce0bbc68b1e",
+      "text": "Боли в шее после долгого сидения.",
+      "kind": "card",
+      "audioId": "f451e8874e7e1fcea315275eb0051fe04130c6a22c06ffa51ae26ce0bbc68b1e",
+      "renderText": "Боли в шее после долгого сидения.",
+      "pauseMs": 140
+    },
+    {
+      "id": "f453f4a3baaf3220a1de3c583d5f7be537251840e8afed861ffbb831cce04abd",
+      "text": "Пять пачек сухих дрожжей.",
+      "kind": "card",
+      "audioId": "f453f4a3baaf3220a1de3c583d5f7be537251840e8afed861ffbb831cce04abd",
+      "renderText": "Пять пачек сухих дрожжей.",
+      "pauseMs": 140
     },
     {
       "id": "f466718c59d2d5118ee18c449db91b37a64c7a492ea090455140cd5a9540840c",
@@ -19242,6 +20618,14 @@
       "pauseMs": 140
     },
     {
+      "id": "f703629cff40037ad364a3ddd7d4895f06f4ebb539e47ce9c1b12bac4a13eeaf",
+      "text": "Механический термометр.",
+      "kind": "card",
+      "audioId": "f703629cff40037ad364a3ddd7d4895f06f4ebb539e47ce9c1b12bac4a13eeaf",
+      "renderText": "Механический термометр.",
+      "pauseMs": 140
+    },
+    {
       "id": "f72b5b85630bdac07df0cd37e81640c6449bb4ebda20fbce71cab9cf49f117dd",
       "text": "Убежище рассчитано на 4 из 9 участников.",
       "kind": "shelter",
@@ -19256,6 +20640,14 @@
       "audioId": "0cc46861ce447e432a667542b6c2a864c9e067df667e0d0d93e8b1ef893e29ad",
       "renderText": "Дополнительный зал терраформирования",
       "pauseMs": 65
+    },
+    {
+      "id": "f79546fe312321390ddb269411c173d083a940c92d4d0c3c8032ad89846a6321",
+      "text": "Печёт печенье в виде костей.",
+      "kind": "card",
+      "audioId": "f79546fe312321390ddb269411c173d083a940c92d4d0c3c8032ad89846a6321",
+      "renderText": "Печёт печенье в виде костей.",
+      "pauseMs": 140
     },
     {
       "id": "f7ac944301e09b23eefe39d893e98a2f45d1f9e3d0d242a4b33a1b733de6010d",
@@ -19522,6 +20914,14 @@
       "pauseMs": 140
     },
     {
+      "id": "fae6143ad7e311258867177075114c83c0d236fa04f42cf76d68a58faa8fc494",
+      "text": "Женщина, 67 лет; острый слух на шёпот.",
+      "kind": "card",
+      "audioId": "fae6143ad7e311258867177075114c83c0d236fa04f42cf76d68a58faa8fc494",
+      "renderText": "Женщина, 67 лет; острый слух на шёпот.",
+      "pauseMs": 140
+    },
+    {
       "id": "fafbd08b70a0daa8c9d864b1cd5ea86b38d58c75e5e61c63fd98d0ee7957764c",
       "text": "57 лет",
       "kind": "duration",
@@ -19551,6 +20951,14 @@
       "kind": "card",
       "audioId": "fb24d2df17d5d7197f75fdd2f3fab50d20176b68dd2791497c80b3871e52683e",
       "renderText": "Пачка салфеток с неприличными шутками.",
+      "pauseMs": 140
+    },
+    {
+      "id": "fb468dd61fbe2efa2ffb70a787ac17323cccc77e2265caa412ff5dab04406395",
+      "text": "Мужчина, 66 лет; седые брови до висков.",
+      "kind": "card",
+      "audioId": "fb468dd61fbe2efa2ffb70a787ac17323cccc77e2265caa412ff5dab04406395",
+      "renderText": "Мужчина, 66 лет; седые брови до висков.",
       "pauseMs": 140
     },
     {
@@ -19938,6 +21346,14 @@
       "pauseMs": 65
     },
     {
+      "id": "ffdda56cc681ae391c5ecccf90c683dfe10cb7a5433386c3fb2f81d08f97656f",
+      "text": "Чувствительные зубы.",
+      "kind": "card",
+      "audioId": "ffdda56cc681ae391c5ecccf90c683dfe10cb7a5433386c3fb2f81d08f97656f",
+      "renderText": "Чувствительные зубы.",
+      "pauseMs": 140
+    },
+    {
       "id": "ffde947d3d2e09b42d2b5ee7073284d7f73c49d2c96aedf6f40bade12cfbb25f",
       "text": "1 мес.",
       "kind": "duration",
@@ -19952,6 +21368,14 @@
       "audioId": "57bbf6a131ac5e93acd5940ac8cd3f69f762efb92fb4cf8a1d729d0ec649da93",
       "renderText": "Туалет",
       "pauseMs": 65
+    },
+    {
+      "id": "ffe9e10b9e3a4eed6af26971c11ef2b1cbd17fb8b0c1b0e8c47300fdb8b73804",
+      "text": "Костюм огромной офисной крысы.",
+      "kind": "card",
+      "audioId": "ffe9e10b9e3a4eed6af26971c11ef2b1cbd17fb8b0c1b0e8c47300fdb8b73804",
+      "renderText": "Костюм огромной офисной крысы.",
+      "pauseMs": 140
     }
   ],
   "renders": [
@@ -19989,6 +21413,11 @@
       "id": "02204c8c888d344c0c2c7d006cc8d6c72325bb619d4040ebf3897ec924319e99",
       "text": "Как этим поделиться с остальными?",
       "kind": "reaction"
+    },
+    {
+      "id": "02698092a97c3e5ea8682146e213c721d9716e6d3c3b4bac674dc93117bf5529",
+      "text": "Любительская метеорология.",
+      "kind": "card"
     },
     {
       "id": "027b32dbb81fd274863519459e63ef9eb4080c35772c2537c65ccbb62f9c277e",
@@ -20056,6 +21485,11 @@
       "kind": "duration"
     },
     {
+      "id": "037a237f95864c9a59a73d211f80df43572401cf9a5ba44610035460f018a328",
+      "text": "Металлическая лейка.",
+      "kind": "card"
+    },
+    {
       "id": "03898cdccc7c4075eeeb4ce8e3a3967659b9dcb3ddb45c0f97fe821469567696",
       "text": "157 лет",
       "kind": "duration"
@@ -20089,6 +21523,11 @@
       "id": "0423f86eb08bc51ba7769742fe1b203bb721fef45dee3c46f3fffbcef5cfe4b7",
       "text": "Вопрос не в названии должности, а в деле.",
       "kind": "reaction"
+    },
+    {
+      "id": "04ac7c746a248f9d08e30d05da465624c4ad21a453046296c42a0b0df351e9d1",
+      "text": "Женщина, 22 года; гибкие суставы.",
+      "kind": "card"
     },
     {
       "id": "04fd931b010a3de6dc8579fce274adf7fe611a49547645aedbc31d20e0009aa4",
@@ -20181,6 +21620,11 @@
       "kind": "shelter"
     },
     {
+      "id": "06fb4ed3966c0a912994d964f492f264368afbdaa8ee184f87ccc9ec0ee8b7e8",
+      "text": "Технолог пищевого производства.",
+      "kind": "card"
+    },
+    {
       "id": "0742e36c5a671652dbbd752c70ca39f8d50e1ba50c3efd11aaa47642ccc38068",
       "text": "440 квадратных метров.",
       "kind": "shelter"
@@ -20241,6 +21685,11 @@
       "kind": "round"
     },
     {
+      "id": "097291883ac556153cebe886133220df70e441f23b8821409a7d390beeaeb71b",
+      "text": "Частые судороги икроножных мышц.",
+      "kind": "card"
+    },
+    {
       "id": "0994741b8c83b9a9e905dfe9e848fa6256805bc79d08d485b76d839a17b99a26",
       "text": "450 квадратных метров.",
       "kind": "shelter"
@@ -20281,6 +21730,11 @@
       "kind": "guide"
     },
     {
+      "id": "0a6e97a870742b38afdd5892ba2e9db15d10d17d54fd186be93141a4ddfb5898",
+      "text": "Женщина, 59 лет; рост 174 см.",
+      "kind": "card"
+    },
+    {
       "id": "0ab81bb9035ba8d928fcd917b793af8570af4a12410b33bc198e4d80100c7d01",
       "text": "167 лет",
       "kind": "duration"
@@ -20291,6 +21745,11 @@
       "kind": "reaction"
     },
     {
+      "id": "0aee67be5a581d6dea663330e662c442ca018c39e0269351a87fabe10d430ca7",
+      "text": "Носит ортопедические стельки.",
+      "kind": "card"
+    },
+    {
       "id": "0b0ea0d79080e6718420132e0bc3b21d02d537fe727ac58604eb82104b39cc64",
       "text": "Решение принимается лично.",
       "kind": "reaction"
@@ -20299,6 +21758,11 @@
       "id": "0b3738088a69a526bbdee33e4d80eed4d32eaa3971ea199020df186ffdd9a049",
       "text": "У любого условия есть контекст.",
       "kind": "reaction"
+    },
+    {
+      "id": "0b5a76d69759772f845a09b37ec2a541d69b9943549581527bf0ccd544387ba7",
+      "text": "Непереносимость никеля.",
+      "kind": "card"
     },
     {
       "id": "0b5af1f538622b1cd9ac8721d3d148bcbad9563436132493dede14c406ba85c3",
@@ -20476,6 +21940,11 @@
       "kind": "room"
     },
     {
+      "id": "10b88468e68881d92e5b5db76b12ae38075e6ba00a7753a013ffd842ef55a99c",
+      "text": "Рефлюкс, острое вызывает изжогу.",
+      "kind": "card"
+    },
+    {
       "id": "10d4ec3a1304d04721f2886c2dc1fa32e1b753d20825df097bf2811035913b22",
       "text": "На поверхности наблюдай и предложи последний совет.",
       "kind": "guide"
@@ -20491,9 +21960,24 @@
       "kind": "card"
     },
     {
+      "id": "112b3f7421391a141ba9e1784897f489a6426d68f859b537935dcd4433950300",
+      "text": "Челюсть щёлкает при широком зевке.",
+      "kind": "card"
+    },
+    {
+      "id": "113e67adf7bfd62dcdd11ae1184c7d0422af6e3bc75e64bc362300eae74a0e5a",
+      "text": "Кожа краснеет от латексных перчаток.",
+      "kind": "card"
+    },
+    {
       "id": "114147b975336da394de997289906829e421a11d747b0a60faea3f323e6910ce",
       "text": "Лаборатория анализа обломков (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "115b5cfff5ef1f7d2da0418b075207305d6997207b6e5d310d4da644d34e4b38",
+      "text": "Женщина, 35 лет; широкие плечи.",
+      "kind": "card"
     },
     {
       "id": "116f98873686aa774c232e239293a0f21ac0676e8984287d365eca764a9f7912",
@@ -20571,6 +22055,11 @@
       "kind": "reaction"
     },
     {
+      "id": "13cbce46aed4c44b557c3854222e738af69e5a35b7f732334bae181211cc67c3",
+      "text": "Монтирует пародии на рекламу спиртного.",
+      "kind": "card"
+    },
+    {
       "id": "13e21be50e76f4661e380457f1fc4256c668c08018313d3a16e54e6ee57835df",
       "text": "Попробуйте найти разумное решение для всей группы.",
       "kind": "reaction"
@@ -20621,8 +22110,18 @@
       "kind": "duration"
     },
     {
+      "id": "14cf139d17165e4a8051d472eed06eae63aeef341abcb4d125acf6590ee9ae0a",
+      "text": "Сбор лекарственных растений.",
+      "kind": "card"
+    },
+    {
       "id": "150d80a4a0218bb81b67a83613acd4f789967bab4e6be15f5f81c8cacce14d09",
       "text": "С отличием учился на курсах санитарной обработки.",
+      "kind": "card"
+    },
+    {
+      "id": "1522c5686ef2d1011fb371c244c34d82d2dfdd6deab954adb1efd01839f644bc",
+      "text": "Механическая рука для страшных розыгрышей.",
       "kind": "card"
     },
     {
@@ -20654,6 +22153,11 @@
       "id": "168466d0b47ac4b49452e1dc1a83b5af22dd625ab4368fcfcc08dec48dbe690f",
       "text": "Итог относится к сценарию.",
       "kind": "reaction"
+    },
+    {
+      "id": "168af46a8e30b6aa3e6174911a7e2c469bd248c0dc55af3b4918ae5f49066166",
+      "text": "Выращивание рассады.",
+      "kind": "card"
     },
     {
       "id": "16a9bae355a92373e437db5c097fc445ea2cc466b200db03cf5f8d549eeaf57c",
@@ -20876,6 +22380,11 @@
       "kind": "card"
     },
     {
+      "id": "1c05a95f3ad08f784279d014349950772b35a7832b9187e3a05b56c28d0113e8",
+      "text": "Заложенность носа в очень сухом помещении.",
+      "kind": "card"
+    },
+    {
       "id": "1c1d03253e972a7dbe69ae9e6b3955364dd4cc4b977432f5328fce62ddf7b18c",
       "text": "Проверьте, что понадобится для связи или питания устройства.",
       "kind": "reaction"
@@ -20961,6 +22470,11 @@
       "kind": "scenario"
     },
     {
+      "id": "1e3a52628bd87feee03de8b53cab106d8043a3cd01f21e3d5249c66eae4b8af7",
+      "text": "Проблемы с жеванием, нужны мягкие блюда.",
+      "kind": "card"
+    },
+    {
       "id": "1e8eb43cdb852f8f6cb0c86576526ad15f4f81ed100f1d35663df1754a08022d",
       "text": "Засорена вентиляция",
       "kind": "risk"
@@ -21011,6 +22525,16 @@
       "kind": "duration"
     },
     {
+      "id": "1f7e889cc8c1b3c0b0c073318808a69dcf08380e76106e63b2d864dc73b336bf",
+      "text": "Быстро утомляется при подъёме по лестнице.",
+      "kind": "card"
+    },
+    {
+      "id": "1f956f695a60b8962714cb27ce2f5e5906cf7e61cb89cf6af58edcd3ba0477d8",
+      "text": "Вышивка.",
+      "kind": "card"
+    },
+    {
       "id": "1fbe2d17a59b72f569d98a4e0de266736ec682621ab4f1aab772d4b3c489f601",
       "text": "После научного эксперимента время начало путаться: на одной улице всё выглядит как вчера, на другой — как будто прошло сто лет. В некоторых местах возникают двойники предметов и людей. Ваше убежище расположено в спокойной зоне. Нужно организовать безопасную жизнь и дождаться, пока учёные найдут объяснение. С расписанием теперь явно понадобится помощь.",
       "kind": "scenario"
@@ -21026,6 +22550,11 @@
       "kind": "room"
     },
     {
+      "id": "2045b73e55ed35f93054fc9697ff5b61ac01b3f5b1bec946983ae340d3f2b1e9",
+      "text": "Надувной скелет в ремонтном комплекте.",
+      "kind": "card"
+    },
+    {
       "id": "204dea0760d60ddc8be79c87470fc750190768080a9cb50c711de2d5beb2b601",
       "text": "Началось повторное голосование.",
       "kind": "fact"
@@ -21034,6 +22563,11 @@
       "id": "2062d57ad288c429d8bfb08bf78b76521498fe61afa9e369e3202cf97d4a9325",
       "text": "Посмотрите, какие инструменты уже обнаружены.",
       "kind": "reaction"
+    },
+    {
+      "id": "206599790840f8cb7495e8d7d2ca3c8f94008a6ad75a41dcaf33833133c6dab0",
+      "text": "Коллекционирование старых карт.",
+      "kind": "card"
     },
     {
       "id": "2081ed7e8252fea904ec3678950d8fc29834dff84ad132f4245974e9e3820cf1",
@@ -21161,6 +22695,11 @@
       "kind": "card"
     },
     {
+      "id": "250b9346f1ce64ea7065a33de194ea31f712b0103349faae8e6ce4d750d8254e",
+      "text": "Похмелье после вчерашнего банкета.",
+      "kind": "card"
+    },
+    {
       "id": "25403785f5578f92d0fb37718efc68918cad70a6d9e2fc853af05b40d3b6d37b",
       "text": "Система защиты от внешних сигналов (требуется ремонт)",
       "kind": "room"
@@ -21208,6 +22747,11 @@
     {
       "id": "2621632dd6c273bba2ece812cb02920a618df9fdd3b3f3bd1dbcbc6060017ea3",
       "text": "Сценограф комнаты страха.",
+      "kind": "card"
+    },
+    {
+      "id": "262d5b012c7228e1e9b36ff79081f753608653105c1cfb9a199341132e624ae0",
+      "text": "Набор душистого мыла с запахом коньяка.",
       "kind": "card"
     },
     {
@@ -21371,6 +22915,11 @@
       "kind": "reaction"
     },
     {
+      "id": "2a55305762c712e60b5fe14129aee3567bac48b28e64dd2872215d383367c836",
+      "text": "Складной таз.",
+      "kind": "card"
+    },
+    {
       "id": "2a8dc089bdfdd308276c153a6f08a9bfe5a2b2a4d110db0d1b6310d308a92778",
       "text": "Теперь важно перечитать открытые сведения.",
       "kind": "reaction"
@@ -21384,6 +22933,11 @@
       "id": "2ad8c4ddfe0ae85671a62fed4b7cd8e02e2b266024c4f061daa238f6185e67a6",
       "text": "Высота потолка всего 184 см",
       "kind": "risk"
+    },
+    {
+      "id": "2af7b7ae2f071fc50fff22b47802c452e02d0012429380545b3854d8570a2158",
+      "text": "Временно осип после ночного караоке.",
+      "kind": "card"
     },
     {
       "id": "2b63e6095e9f212b99ac5a77d9a0ada79f65e6def3e32833996e9b325b792b98",
@@ -21581,6 +23135,16 @@
       "kind": "reaction"
     },
     {
+      "id": "31241f8c80ea28d1c7750f17240dfddbe8dc11d537e51146eda625b55162d3ee",
+      "text": "Мастер памятников.",
+      "kind": "card"
+    },
+    {
+      "id": "31400220efffd3bc7fa81bd4cd36050e93e38f51b59885616f54b445d02f70d8",
+      "text": "Мужчина, 38 лет; рост 162 см.",
+      "kind": "card"
+    },
+    {
       "id": "31692d0a7a5089e4b12980c686903f184a84666e101f2fb6e484248148b7ba6d",
       "text": "Экосистема внезапно стала слишком умной и слишком прожорливой. Грибы выросли до размеров домов, растения разбрасывают липкие семена, а некоторые звери смотрят на людей как на заблудившийся обед. Землю покрывает мерзкая слизь, зато урожаи могут вырасти огромными, если с ними обращаться осторожно. Под землёй есть шанс сохранить еду и научиться жить рядом с новой природой. Ваша группа должна выбирать полезные навыки, а не хватать первого героя с красивой легендой.",
       "kind": "scenario"
@@ -21609,6 +23173,11 @@
       "id": "31aa12221697473a311ba4e5425a42d6d81c1264b6ea8b0a302e8473beb76a61",
       "text": "199 лет",
       "kind": "duration"
+    },
+    {
+      "id": "31cc2fd41ed993d36d9c41219b2581ecfdeb5db1f9cd8926d6dc569f6687d520",
+      "text": "Помнит маршруты общественного транспорта.",
+      "kind": "card"
     },
     {
       "id": "31ddcb87903da9318a4d6e76a73c1e341b0043b2f771e2a9c5184d51c4c67e78",
@@ -21656,6 +23225,11 @@
       "kind": "room"
     },
     {
+      "id": "3308ab19e7bb4452cac2343b21049c0e580d2dd7889d8c4933d959c91ec937b3",
+      "text": "Мужчина, 54 года; тонкие пальцы.",
+      "kind": "card"
+    },
+    {
       "id": "330f3cd564b0425c9808aa042487acb83ef4581e384af8654efd8a5fe45bed9e",
       "text": "Особое условие: «Проверка запаса».",
       "kind": "ability"
@@ -21671,6 +23245,11 @@
       "kind": "duration"
     },
     {
+      "id": "33825a0069e089bc5a4137a369583c9476eb05595fabc12948ea755d16394419",
+      "text": "Умеет распределять работу без споров.",
+      "kind": "card"
+    },
+    {
       "id": "33cffc17faaae1dceed1846ad06c5937d0fcff6c25957f0ddc376ee1ca1a1149",
       "text": "Все отметились.",
       "kind": "reaction"
@@ -21684,6 +23263,11 @@
       "id": "342e7c21d128f74c39cc7f64fac29687cd5ffa1bf1ef3d71cf8c683c18a32baa",
       "text": "Важно не только чем занимается человек, но и что он умеет.",
       "kind": "reaction"
+    },
+    {
+      "id": "344df384df62e7f71aeb7d5b509fb173246e5fc25fa1c90250040ba821be9659",
+      "text": "Изготовление свечей.",
+      "kind": "card"
     },
     {
       "id": "3468571c1827b0b1445527fd95ebbf58404b7ea57a60076d2fd93a02984dbf73",
@@ -21756,6 +23340,11 @@
       "kind": "reaction"
     },
     {
+      "id": "37127802df9716bbf986684d9d940031b2b7546e5fc4684c2383652331ad2900",
+      "text": "Дрессировщик в ночном цирке.",
+      "kind": "card"
+    },
+    {
       "id": "37151881ce2af82a9241b717f8ac06857300717b1dd6c151366b0cd85548869f",
       "text": "Подземная обсерватория (требуется ремонт)",
       "kind": "room"
@@ -21768,6 +23357,11 @@
     {
       "id": "3746bbc308cfaac4aa2a551a823464aa928c97794b10c0eae7cfa8b0da86589f",
       "text": "Сумка театральных костюмов.",
+      "kind": "card"
+    },
+    {
+      "id": "375ec31411dc384cd42ae2b7098500f31d30eb796d64c0d04e03a64800b48237",
+      "text": "Оператор котельной.",
       "kind": "card"
     },
     {
@@ -21909,6 +23503,16 @@
       "id": "3aae74534d06042be277daf8177e08a0cf8858391b3a48a28d51a53867ba5945",
       "text": "Учитывайте не только первое впечатление.",
       "kind": "reaction"
+    },
+    {
+      "id": "3aaea8b7992b753ad3eaf598f81795c39a57ddf767a5a62b9a99430782599303",
+      "text": "Старая травма лодыжки.",
+      "kind": "card"
+    },
+    {
+      "id": "3ad41d4ade87f8477430be43675633c13fc2972f1317116404a4b706556c7413",
+      "text": "Легко замечает изменения в комнате.",
+      "kind": "card"
     },
     {
       "id": "3af12d123ecaeb783342a892b187aafdf58c7ae14017d7ee6df428265c76bd13",
@@ -22081,6 +23685,11 @@
       "kind": "reaction"
     },
     {
+      "id": "3f42726658d18e09dfbd02fbe320ccbccafb6789b70fb56ebdb44d63030dbf97",
+      "text": "Временное растяжение запястья.",
+      "kind": "card"
+    },
+    {
       "id": "3f558dcebc9d21e8497d87d1ba8ba57a4461316902f269e69c340457b05bbf83",
       "text": "Сделайте выбор обдуманно.",
       "kind": "reaction"
@@ -22109,6 +23718,11 @@
       "id": "4053e7cfa9b80be336681318452d342dfe5c5b2721908b831e745e5b9bd22ff8",
       "text": "133 года",
       "kind": "duration"
+    },
+    {
+      "id": "4066daffa59dfed95c1a9288f296e4ff18f9cfaa0dde4658c493969f563eed82",
+      "text": "Генеалогия.",
+      "kind": "card"
     },
     {
       "id": "4082498fa8aa440274b17da43dcb06220c5f90268dabe321112a82f9ecc0d687",
@@ -22201,6 +23815,11 @@
       "kind": "shelter"
     },
     {
+      "id": "437062f487ab655d1721816b3267b3fa0f4e426547838dad8eea82a4a9669272",
+      "text": "Герметичная коробка для документов.",
+      "kind": "card"
+    },
+    {
       "id": "437d7c995685c1694ee1a1a4010685002ba183a5292d091fbdcb2949ebf8720c",
       "text": "Герметичный изолятор (требуется ремонт)",
       "kind": "room"
@@ -22253,6 +23872,11 @@
     {
       "id": "44292a79c4d2cd83ff4b81329c01836990aa943f2c8aaf328c10321314d0d8d1",
       "text": "Часто берётся за несколько дел сразу.",
+      "kind": "card"
+    },
+    {
+      "id": "443a9f66b1af0d2e6420daaaec9b160fbad8c17a6524f63bc799a95d5300297d",
+      "text": "Коврик для сна.",
       "kind": "card"
     },
     {
@@ -22366,6 +23990,11 @@
       "kind": "duration"
     },
     {
+      "id": "46498a21e13036cb17f97f3481876d05b79e7e18e83e175dc99e564e0798d175",
+      "text": "Предпочитает сначала проверять план на бумаге.",
+      "kind": "card"
+    },
+    {
       "id": "464aca1f0b9a148f577ea59aef35e2decd0c5220acfaf23e9136fb498dce9687",
       "text": "Новые сведения не требуют поспешного выбора.",
       "kind": "reaction"
@@ -22404,6 +24033,11 @@
       "id": "46c539a8d789455b5ea59b215eb65e054f109c2ebce3041487533f21387e63c3",
       "text": "10 месяцев",
       "kind": "duration"
+    },
+    {
+      "id": "46c646821e560151d451384407252f2aeb57adb5c6c4e5c9048b8657c6efe2b1",
+      "text": "Мужчина, 37 лет; бритая голова.",
+      "kind": "card"
     },
     {
       "id": "46caae6b62c49fdb82d11f36384a60d1e04ad746074be065c87f8323cf1d5cfc",
@@ -22476,6 +24110,11 @@
       "kind": "reaction"
     },
     {
+      "id": "48bf527a74e3fd8c396b1d59400c8910d28c5d3809f534e10d7b5dca0dcd60fb",
+      "text": "Ведущий шоу для взрослых.",
+      "kind": "card"
+    },
+    {
       "id": "48cc8cf2cf0c9efa03cb65b7e799e9e625bd66049a582ebb23b1293d30c79157",
       "text": "Пользуйтесь только подтверждённым эффектом.",
       "kind": "reaction"
@@ -22499,6 +24138,11 @@
       "id": "4977282e87fe82076c819fc60a5ba614690c09d671a3b457a12d472089c32de0",
       "text": "Рыбная ферма (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "4a08b62131910bb4db2cb81b0d08a47c817b7729dafb5f4e24bc0d3657bff636",
+      "text": "Ведёт записи всех чужих просьб.",
+      "kind": "card"
     },
     {
       "id": "4a54a5f7c986b42ec95dd08135ce2a30397aaf5d934b6536a153ea3b375f61f2",
@@ -22541,6 +24185,16 @@
       "kind": "reaction"
     },
     {
+      "id": "4be0c99e2e6d0f2ea14d2d3d996e7de09badf3c9c8c646a80171c593cb58b423",
+      "text": "Набор форм для отливки мыла.",
+      "kind": "card"
+    },
+    {
+      "id": "4be5dd91edde4b86dcce61e6b2ce7bb449378138bf0c5f7e8e87beebe9090b05",
+      "text": "После театральных дымов слезятся глаза.",
+      "kind": "card"
+    },
+    {
       "id": "4be9c30054072b1bb561787ac16a0351978d0d007b0860dbe6384f0e66ad19b5",
       "text": "Увлечение бывает полезнее красивого диплома.",
       "kind": "reaction"
@@ -22574,6 +24228,11 @@
       "id": "4cc86cd421c583d4c3104bc9b4d012bee5249073fdb75f3cbf01ed55aac70440",
       "text": "Попробуйте придумать второе применение.",
       "kind": "reaction"
+    },
+    {
+      "id": "4cdbe1cb1b40065de24a101694a09ac08c55ddea4a375bfdcfef81f291a802ea",
+      "text": "Ведёт список вещей, которые взял в дорогу.",
+      "kind": "card"
     },
     {
       "id": "4d068f295fc7af125c80240ee7818d2b48c3a80851f38f24e1fa1c7dcad77d54",
@@ -22646,6 +24305,11 @@
       "kind": "card"
     },
     {
+      "id": "4e9a47dc38c3199ee6d24646c2551f6c1786356e64de71d1cbd6f520c0824987",
+      "text": "Умеет быстро обучать простым навыкам.",
+      "kind": "card"
+    },
+    {
       "id": "4f32e0f2b2f218221f6ace44c456857f90484202f7a6e27362a19d13bc687e8f",
       "text": "Кладовщик.",
       "kind": "card"
@@ -22664,6 +24328,11 @@
       "id": "4f9996647eafa6cb0ceec980f47d9db3df851c5791e7635bb862ca01c37f79d9",
       "text": "Комната с гигантским электромагнитом (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "4fd8767523c35651056721934b1d2e4a56418e5df8955d75954b8a95f83a1868",
+      "text": "Прыжки на скакалке.",
+      "kind": "card"
     },
     {
       "id": "4fda826acc3e564de73ee77eb9abc917b94b478c6cd23a98ed71078325b0c126",
@@ -22756,6 +24425,11 @@
       "kind": "reaction"
     },
     {
+      "id": "52d21867c20a7611eca35b77505b62aa5eae6e3dfc8055fd5197750054ac4fe1",
+      "text": "Десять мотков шпагата.",
+      "kind": "card"
+    },
+    {
       "id": "52e30fee011f2e49f116ec6c7d970e9d089f5cf702166d86d17bcc8371660065",
       "text": "Все подтвердили готовность.",
       "kind": "reaction"
@@ -22798,6 +24472,11 @@
     {
       "id": "538cc0f2907b2693b37879625a6067edeb1cf011dbe09cc3cb00200010ffc850",
       "text": "Семь лет выращивает одно комнатное растение.",
+      "kind": "card"
+    },
+    {
+      "id": "5399c84bb8c21769eb26a2d9d319c58fe7257f35574eb8cfe449b2a4eade3008",
+      "text": "Частые носовые кровотечения.",
       "kind": "card"
     },
     {
@@ -22866,6 +24545,11 @@
       "kind": "reaction"
     },
     {
+      "id": "54a08b5d443854cf3d03f816d5c3634d7109e34d1a723d4c50595b6cd7a07240",
+      "text": "Умеет различать растения по листьям.",
+      "kind": "card"
+    },
+    {
       "id": "54d4e09a913e73f455bbcfe55f7975b791d450d2bd6d26e5d47e844b01ba4fe6",
       "text": "Движемся по протоколу.",
       "kind": "reaction"
@@ -22926,6 +24610,11 @@
       "kind": "card"
     },
     {
+      "id": "5628ee66595259d6563b401211e720dff977aa695d3d6ba8a336c805b6e18022",
+      "text": "Составление путеводителей.",
+      "kind": "card"
+    },
+    {
       "id": "5648deeb36ce498c2f574f9fd9fbfed77939e05b3a8447cfcddc1657ba94100d",
       "text": "Сервер с ИИ и ограниченным доступом (требуется ремонт)",
       "kind": "room"
@@ -22961,6 +24650,11 @@
       "kind": "card"
     },
     {
+      "id": "56ec5f8b23a000c9e83473a29982310c720895d2aa579b269f6f949066404d55",
+      "text": "Гравировка по металлу.",
+      "kind": "card"
+    },
+    {
       "id": "56fe4005f87963cfa932add4992a0f7e128e04e441b8798e54e7925a82c52c4a",
       "text": "Можно ли научить этому других?",
       "kind": "reaction"
@@ -22971,6 +24665,11 @@
       "kind": "reaction"
     },
     {
+      "id": "57b8b594e86d66df9e1c94a8b9749096af7cfe8fda640078ac8c9cc5881b536c",
+      "text": "Мужчина, 43 года; медленно привыкает к жаре.",
+      "kind": "card"
+    },
+    {
       "id": "57bbf6a131ac5e93acd5940ac8cd3f69f762efb92fb4cf8a1d729d0ec649da93",
       "text": "Туалет",
       "kind": "room"
@@ -22979,6 +24678,11 @@
       "id": "57d6f953cc5591aa75bbd7225e5da7bd37ada844e9c2bd347d8d91d2b0b15b2e",
       "text": "Общая спальня (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "57fb234b33595b4bc25eecf84ec03c2f9ac003a69baf8350d36a4b0bc71df98c",
+      "text": "Устраивает домашние дегустации горчицы.",
+      "kind": "card"
     },
     {
       "id": "5821c467c0ab8e454b6812f9b6a493955156049151d7609cfa9239577f5535ec",
@@ -23009,6 +24713,11 @@
       "id": "5885a576941e8223ae7e621c41524937aa75d2a94274c41ccd37210dcfbe6ee2",
       "text": "Кабинет для анализа двойников (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "58a36854d16827e42efe0229014a9647d6605fdfa678ed50c40c9365eabbea13",
+      "text": "Мужчина, 49 лет; ранняя седина.",
+      "kind": "card"
     },
     {
       "id": "58b4683c626252628334b910cfac8551638d8517d6583eef02eacf56a6907eb7",
@@ -23151,6 +24860,11 @@
       "kind": "shelter"
     },
     {
+      "id": "5c84b23fba4506ecd0044ddc1a6955d1460f1172a415ce9f3345dffd9b23e24a",
+      "text": "Рисует карикатуры на злодеев из ужастиков.",
+      "kind": "card"
+    },
+    {
       "id": "5cb7b5fcc17bf988c72556598a157e4a2db6d336fd13b56fdd090e9fb273932d",
       "text": "Мужчина, 28 лет.",
       "kind": "card"
@@ -23194,6 +24908,11 @@
       "id": "5d6bf4e5b27eac48c2c56a16a50a703cd36ba5bf7952b54bc1afec6c0ff7a466",
       "text": "505 квадратных метров.",
       "kind": "shelter"
+    },
+    {
+      "id": "5da7f952156661e10c7d2da385927dd44c4153a8d14244896b9032c5a9f56303",
+      "text": "Сурдопереводчик.",
+      "kind": "card"
     },
     {
       "id": "5df310cc10aaf6f407f2b98392f16a1d061c59b494641fa549dd47790ecc66b4",
@@ -23286,6 +25005,11 @@
       "kind": "reaction"
     },
     {
+      "id": "604b7fca3be45e0958305a520f4d1e0f7bdf715c395f04a091144adb7839169b",
+      "text": "Коробка застёжек для сумок.",
+      "kind": "card"
+    },
+    {
       "id": "6052a8c8cfc6d6b51b571cf6068978d432ccf9e73b3b15af8f05e60942907870",
       "text": "Разумные обезьяны устроили собственную цивилизацию. Они разобрали супермаркеты, открыли бюрократические офисы в бывших зоопарках и выдают повестки за человеческие ошибки. На поверхности всё завалено банановой кожурой, а некоторые трофеи выглядят отвратительно. Для переговоров с новыми хозяевами Земли вам потребуются запас еды, чувство юмора и способность договориться, даже если на заседании регулярно летят экскременты. Внутри убежища от вас ждут значительно большей культуры.",
       "kind": "scenario"
@@ -23299,6 +25023,11 @@
       "id": "6096134fa7b9f3836a8fc1d4b9ceb6584562409a0f48908ed7ba9282b827f607",
       "text": "Ферма сверчков",
       "kind": "room"
+    },
+    {
+      "id": "60a10a3621b9d914760581ad186e786e5644c1a3a6594d921ebfef072325b86c",
+      "text": "Два рулона мешковины.",
+      "kind": "card"
     },
     {
       "id": "60a805e803ee37ead0b4a9425946a41ad6e3ffbc15dfc1d078ec1dbcbe9a98b1",
@@ -23316,6 +25045,11 @@
       "kind": "reaction"
     },
     {
+      "id": "614c67ae91bc62bdc670dc1f95d8a4d4cccc52f24f7e4362694f91fcb08ef095",
+      "text": "Нужен регулярный отдых для голоса.",
+      "kind": "card"
+    },
+    {
       "id": "6166911bb2d0010de6801907c954d5e2df219f7d94a1f23a88bd6525b2830221",
       "text": "Пониженное зрение, ориентируется с тростью.",
       "kind": "card"
@@ -23324,6 +25058,11 @@
       "id": "617331347fa53de9511df2e081383771afa2af5ee5d0d0558acda738b0f70119",
       "text": "Компьютерный клуб",
       "kind": "room"
+    },
+    {
+      "id": "61736f152035a13914ce5a53f23746abc3e71609f5c5fa40a68e12b95487eade",
+      "text": "Плохо переносит резкие запахи.",
+      "kind": "card"
     },
     {
       "id": "61e2c393df5d0ad4d10f99085173465cd7ef6930d0a55399d07593c218aea13a",
@@ -23344,6 +25083,11 @@
       "id": "6226924757f50829f154be3f578a02f496494f0b52c4691db74149082abdb82c",
       "text": "21 год",
       "kind": "duration"
+    },
+    {
+      "id": "62932467fefec8c2f4cd968f1630e9825b03a60310c2640b787d96b2dfe38454",
+      "text": "Мужчина, 25 лет; крупные ладони.",
+      "kind": "card"
     },
     {
       "id": "629d505f7a16318d08763cd76a62ce74611868e8ef25bfb761c4f9e324ee5227",
@@ -23461,6 +25205,11 @@
       "kind": "guide"
     },
     {
+      "id": "64f8b41002cb85ad26b124713cf7f50486f4551f4638cf1266e30fd596e2d204",
+      "text": "Мужчина, 45 лет; редко чувствует жажду.",
+      "kind": "card"
+    },
+    {
       "id": "65020b323395eb8c3c9e7549c99d3d0702c82c2e48ee6cc3b451e51329ee58cb",
       "text": "Кинозал (требуется ремонт)",
       "kind": "room"
@@ -23499,6 +25248,11 @@
       "id": "665db511fe00dd96f2f4d83986e6dec9b4355981dda42f92390c24754de7be9c",
       "text": "Не переносите игровой результат в реальную жизнь.",
       "kind": "reaction"
+    },
+    {
+      "id": "666e802cd4e3c8cf3dbe5ea6b1999af7dc9ad4cd8be1c423db4cfff743135e4e",
+      "text": "Двадцать светящихся пластмассовых костей.",
+      "kind": "card"
     },
     {
       "id": "668f53ac59a90206eb4c5b68cc66ac3a9d1d638110f02d499d5f93718511ae8c",
@@ -23591,6 +25345,11 @@
       "kind": "card"
     },
     {
+      "id": "683cc573104abddfefdf7fd3a1efc975e9db4cc6ef316f5d401e570ea25eefe6",
+      "text": "Мужчина, 42 года; потеет при любом споре.",
+      "kind": "card"
+    },
+    {
       "id": "6853c4409b12c9154e7ac3a784200b2c5915350d81ff7565fba01e6aa06d4fb6",
       "text": "71 год",
       "kind": "duration"
@@ -23654,6 +25413,11 @@
       "id": "69913cff19c3bf5cacf338c305a8bb3585c3095a5101c68111bdbab0b935814d",
       "text": "Новый пункт учтён.",
       "kind": "reaction"
+    },
+    {
+      "id": "6991dfaf39d21d18fa81cd97f9c9fcde8e8e55b22ca49507c97411224a963f5d",
+      "text": "Мужчина, 59 лет; голос очень тихий.",
+      "kind": "card"
     },
     {
       "id": "69a750c6bafb3963a0ea02614cd07ad9419e9046d061f9fa195bc945efc2953f",
@@ -23866,6 +25630,11 @@
       "kind": "reaction"
     },
     {
+      "id": "6ef4aaf933f70eb8d1aea406b81d698b42eb8f3db4fb5098be257065088ecfdd",
+      "text": "Женщина, 49 лет; утренний хронотип.",
+      "kind": "card"
+    },
+    {
       "id": "6f5c9f88db9e22a49c5a7d0462d6ce482288b5ef0eaceb8eac0d6297c1344777",
       "text": "Чёрт с формальностями, сначала взаимная помощь.",
       "kind": "reaction"
@@ -23879,6 +25648,11 @@
       "id": "6fa7e2922e1c2abc1babcd375204fbfffad987f6a91eb5cee750300e19278c48",
       "text": "Отдельные спальни, количество: 7",
       "kind": "room"
+    },
+    {
+      "id": "6fb1cdc43e361b93312258e1ef8339011d62e3dd67860af2f32ab368fa444b02",
+      "text": "Аллергия на укусы насекомых.",
+      "kind": "card"
     },
     {
       "id": "6fc77ee1289de2af710f7a66ee3ab9a5749396d0e86b3fd743f16122fb3c046b",
@@ -24036,6 +25810,11 @@
       "kind": "room"
     },
     {
+      "id": "732c378e20aef7c3bd237c490704276fa20d75420247111597305ef6f7a7759b",
+      "text": "Метеоролог.",
+      "kind": "card"
+    },
+    {
       "id": "733fac4d3c7cc6e4662af70b0d332c68dbcfc5db03781d1aafa6232d6b34e0c3",
       "text": "Хроническая боль в пояснице.",
       "kind": "card"
@@ -24081,6 +25860,11 @@
       "kind": "reaction"
     },
     {
+      "id": "73fe5e3f2e02d9b9e393972f157bc28a2e61c6d292d06e692d1b238879285215",
+      "text": "Разобрался в работе старых водяных часов.",
+      "kind": "card"
+    },
+    {
       "id": "743961ab58cab9659ce22d6f68fc1b168ad710c89956a252438f628e46d23ee3",
       "text": "Убежище рассчитано на 7 из 15 участников.",
       "kind": "shelter"
@@ -24089,6 +25873,11 @@
       "id": "745745c10f4ebfcd142941f45be1b691528c4dae7990faec734f72a4b846b442",
       "text": "140 лет",
       "kind": "duration"
+    },
+    {
+      "id": "7484f46ba061d82be911b0208b803fde89cedec5b94ae09924aa558d6614fde2",
+      "text": "Женщина, 45 лет; легко различает оттенки.",
+      "kind": "card"
     },
     {
       "id": "74b59a4d129fe7bbe18308cf16fc371aab58ce4e1c28bb3c0443fd43b6e778a5",
@@ -24116,6 +25905,11 @@
       "kind": "card"
     },
     {
+      "id": "754314c5532933f8068bca1df7928f47d61bdf4cfcb6c11e448e0fabf7acc07b",
+      "text": "Печатает абсурдные предупреждения на этикетках.",
+      "kind": "card"
+    },
+    {
       "id": "75af89ffa3b08e909c09d05235a2ad0fe7a75d52930640af567525bf1b9945a0",
       "text": "255 квадратных метров.",
       "kind": "shelter"
@@ -24134,6 +25928,11 @@
       "id": "761d5e306184a87595bbb3294e2ef730e7873c6a967e928f98d040fb9f823ca7",
       "text": "Оцените этот опыт применительно к безопасным вылазкам.",
       "kind": "reaction"
+    },
+    {
+      "id": "7626183d9179a5538ced264463c76e30a1c5670892a55b7c74dafd70966b5b52",
+      "text": "Повышенное газообразование после гороха.",
+      "kind": "card"
     },
     {
       "id": "7642f8b53dce23f68699246d18b4a372f2b40fc53967d6ef1f28659032c68c56",
@@ -24176,9 +25975,24 @@
       "kind": "reaction"
     },
     {
+      "id": "7741c05acf73d0d66d703084791a566b447a290a77f94b9159b54af741a98a8f",
+      "text": "Мужчина, 22 года; рост 198 см.",
+      "kind": "card"
+    },
+    {
       "id": "7742dac3f48623ad232560400d2bc2dd74d42daa55413357c95a1debcc9dbfeb",
       "text": "Комната с испарителем для добычи воды (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "775c7822320796b14db79dd9bf51538fd9e7d5cca74ddf61cbeed697fb546856",
+      "text": "Писатель бульварных романов.",
+      "kind": "card"
+    },
+    {
+      "id": "7767fc7f78c76373a3714bd9345179fff09338e252f9084841294a5639f461cb",
+      "text": "Женщина, 64 года; легко держит равновесие.",
+      "kind": "card"
     },
     {
       "id": "77a039b5e896713b44a1a7a455572922bedca358ac25b29b31d7f6d6e23931b9",
@@ -24351,6 +26165,11 @@
       "kind": "duration"
     },
     {
+      "id": "7b62abef1709c3703563dd754f9611da2989d97b68868433c106461eb1f1a6b9",
+      "text": "Женщина, 43 года; крепкие мышцы рук.",
+      "kind": "card"
+    },
+    {
       "id": "7b6854b9fb02d6f1fcbbfc39532e7dee6e46fe6e780e80174ef2031bec023e4e",
       "text": "Три года работал ночными сменами.",
       "kind": "card"
@@ -24384,6 +26203,11 @@
       "id": "7bda3991a8a0084c806833b0963feff5a18b6bff64b03384cc1fa6dd79674858",
       "text": "Карта зон повышенного риска",
       "kind": "room"
+    },
+    {
+      "id": "7be9e158bda9e94f3619a9ba61d5c1837fc56e7616d846c65d519172a1a257ac",
+      "text": "Настройка музыкальных инструментов.",
+      "kind": "card"
     },
     {
       "id": "7c05d7f4fc6bf810e7a4e46bd0d0e7a6c4ff4800e77f8b01d0e769d5bf1a7621",
@@ -24476,6 +26300,11 @@
       "kind": "room"
     },
     {
+      "id": "7e661cdfc2bc06b27c8acd135bd25f0f959f0a76413644a940b1f9d6b82f7963",
+      "text": "Мужчина, 40 лет; вес 105 кг.",
+      "kind": "card"
+    },
+    {
       "id": "7e762c31097ccd532fd0f67c45f2c63fbcf8b6c4ee39f1b61d3d35f71b324265",
       "text": "Запас прочных перчаток.",
       "kind": "card"
@@ -24496,6 +26325,11 @@
       "kind": "shelter"
     },
     {
+      "id": "7eaec850c4f68813f1c6a06a32fc8cb88d3344cc087b1652e7e55a37085f5c4f",
+      "text": "Мужчина, 70 лет; лысина блестит при свете.",
+      "kind": "card"
+    },
+    {
       "id": "7ecc6e54e9dc0d43360ec124035feeb7ddcd8f3fb508d76784a9a5f0b0bbfaf8",
       "text": "Комната с фольгированными стенами",
       "kind": "room"
@@ -24511,6 +26345,11 @@
       "kind": "fact"
     },
     {
+      "id": "7f87400de72ad38b7bf618c57fb3fc9b8561e04c5f666f0897c2d65d788db5cf",
+      "text": "Женщина, 72 года; очень громкий зевок.",
+      "kind": "card"
+    },
+    {
       "id": "7f9eee3ea9c7bc67fa10a4405e2d11386927b986a352da82c9bb6e8b66b6c402",
       "text": "Умеет превращать обрывки ткани в фильтры.",
       "kind": "card"
@@ -24521,9 +26360,19 @@
       "kind": "reaction"
     },
     {
+      "id": "7fd2ed6e04095269b5625864c0830960e2446c42341251936421b0f94ee31f0c",
+      "text": "Старый шрам мешает носить тугие манжеты.",
+      "kind": "card"
+    },
+    {
       "id": "805b90ad335f299e2ee6b61763428fcf79d2e4515c70057720d3f741ce4a263a",
       "text": "127 лет",
       "kind": "duration"
+    },
+    {
+      "id": "807849e6c669f43636313716c39a4d2c75ac4af31a0fe90a9aaff9d7b2a76a84",
+      "text": "Мужчина, 57 лет; нос как у старого боксёра.",
+      "kind": "card"
     },
     {
       "id": "8098f1d458d2af4958e6c0ba9cba4be19e5ec68fbc7b5a029ca17f177e61f128",
@@ -24534,6 +26383,11 @@
       "id": "809b52379159b9ca6cb5fbe3a5bbcc49acb6aaa7b198d1380c2d05d58c18c9bf",
       "text": "530 квадратных метров.",
       "kind": "shelter"
+    },
+    {
+      "id": "80a0d708a9a9e89d131ff7e8f202d52ab04562d896849e567606d22c3f063054",
+      "text": "Сборщик реквизита для мрачных квестов.",
+      "kind": "card"
     },
     {
       "id": "80c6ce2ce771505edbca4d39bf6bcc07cf8f4ef955518f0fc67c2ac74baf446f",
@@ -24591,6 +26445,11 @@
       "kind": "card"
     },
     {
+      "id": "81990b203194ee46b3e82c831ec7eb91bab9b56c3168d41c3c744709e9d90e76",
+      "text": "Шум в ушах при переутомлении.",
+      "kind": "card"
+    },
+    {
       "id": "81de6cf163b54874964bc731da25a37d4429cca4802ed6e6353c81283581eb58",
       "text": "135 квадратных метров.",
       "kind": "shelter"
@@ -24604,6 +26463,11 @@
       "id": "81ff9da5b98839d7e72645705ee87f9a12bea20cbd9d6b25252682723478c45c",
       "text": "Четыре мотоцикла с топливом",
       "kind": "room"
+    },
+    {
+      "id": "82b9f06199d30f2eaa1d2edc2ab2e1827d8e763eb73d22bf0df36a9b6b91d728",
+      "text": "Полгода жил в доме с печным отоплением.",
+      "kind": "card"
     },
     {
       "id": "82c6d63bbe49a294c72051707b80fa218c5b8d8ca1e2dbe576b714a3568040d1",
@@ -24711,9 +26575,19 @@
       "kind": "card"
     },
     {
+      "id": "852296cb095292d3380313f6d14e11d5e1927d5b35fa42fb544137bc981b9c7c",
+      "text": "Контактные линзы, есть месячный запас.",
+      "kind": "card"
+    },
+    {
       "id": "852d93d5d3373542ce845cf45c8969e9e242852500ce1c8c56962455b4fa82db",
       "text": "40 лет",
       "kind": "duration"
+    },
+    {
+      "id": "85391eb59e339614676f664de9f127e507b7239db62b82fca186ae8077f7f902",
+      "text": "Мужчина, 27 лет; усы как у злодея из кино.",
+      "kind": "card"
     },
     {
       "id": "85589568dacd0bce8caa8bcdae4f22b7084d65ac31fbf71d0715913f166c672c",
@@ -24724,6 +26598,11 @@
       "id": "856a849b591e70f234f6cfa688e66dc435ba43d3c8ccd096d9436b6e6b2e0fb0",
       "text": "Зона с магнитными ловушками (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "856b5fd473e624de1622826d9e2aa5d688da96845fc8056b4eb01b197446822b",
+      "text": "Коллекционирует дурацкие надгробные эпитафии.",
+      "kind": "card"
     },
     {
       "id": "8660c016bc8e6ff345f2910ea2638a67f5bcc00f7851c3562d168842c0840276",
@@ -24743,6 +26622,11 @@
     {
       "id": "870aa4cbfd46d5af32381ffab85dac1fe87b03df5a1a38d001d735a7267cf8a1",
       "text": "Костюм зомби с нашитым светоотражателем.",
+      "kind": "card"
+    },
+    {
+      "id": "87680c461ccb72b2e1fdbe356dcc71f6c1be34206d15999808b02b88ad70aa87",
+      "text": "Ручная мясорубка.",
       "kind": "card"
     },
     {
@@ -24788,6 +26672,11 @@
     {
       "id": "883d5e6358e6da765a8c2333b2793306b4834180c1c14c2d5501d8f43cbbdb7a",
       "text": "Повар.",
+      "kind": "card"
+    },
+    {
+      "id": "88556e30c899f7b286ba88ccb3eece219ed0514690b969a09baf1ee4dbc9e7bd",
+      "text": "Никогда не выбрасывает пригодные запчасти.",
       "kind": "card"
     },
     {
@@ -24926,9 +26815,19 @@
       "kind": "room"
     },
     {
+      "id": "8b50a3a1295b76daa5dfb8d78380f0df1b16a0d9e5c6d5176ab0fe8ad04aca00",
+      "text": "Ручной фонарик с динамо.",
+      "kind": "card"
+    },
+    {
       "id": "8b774862e58e23c32febdb751d1e4f48bb38d98083bc612382b4c47028466fd1",
       "text": "315 квадратных метров.",
       "kind": "shelter"
+    },
+    {
+      "id": "8b85c0370a0961316f217334479f43a855bda1bfc707e2b4c9136547564bb0cd",
+      "text": "Сухой кашель от сухого воздуха.",
+      "kind": "card"
     },
     {
       "id": "8bae94098bbc77a1b83560a07cb466795653c575db70d7c3102ccd4021b6a959",
@@ -24986,9 +26885,19 @@
       "kind": "guide"
     },
     {
+      "id": "8d044a2da599ca19fed8a927e68e725d4db106d4f40d5060bc568c830d4253a0",
+      "text": "Книга коктейлей без ингредиентов.",
+      "kind": "card"
+    },
+    {
       "id": "8d2b14a7f1e5802ccd5deaad01398ba2e79e28bb046e7a35e5080bfec3c6336e",
       "text": "Как связать этот факт с общим планом?",
       "kind": "reaction"
+    },
+    {
+      "id": "8d309ca5d96f29a5e9ba8c61f760ef219e621559eb5fe97fe1f28f9a68832ad0",
+      "text": "Ароматизатор в театре ужасов.",
+      "kind": "card"
     },
     {
       "id": "8d494a4208627f5178c221d62300a1818df46ef66b108a0d45330f6f5648b4da",
@@ -24999,6 +26908,11 @@
       "id": "8d4e9358e7fe9dbcecbdf69c7a6595c413e0a08923fea7c25cd207a865485bb8",
       "text": "Компостный туалет (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "8d7da52c2162eac2b47e56965361126a6dd51e505c5b2dbd2e1e7d7989a05d6d",
+      "text": "Рулон предупреждающих табличек «Не лезь!».",
+      "kind": "card"
     },
     {
       "id": "8d87430b5bc76d3760cb3ac00ea65172847bd74e7c37415a6549285907230bea",
@@ -25066,6 +26980,11 @@
       "kind": "reaction"
     },
     {
+      "id": "8f6838556e73edcf4c51dcabf2f85a64279076801d64c4f0c9089e77f0ce5228",
+      "text": "Магнитная доска и маркеры.",
+      "kind": "card"
+    },
+    {
       "id": "8f82de87d56bf494750e215fb264c1c8e6738176f9b269ebe4bc34b82d156b28",
       "text": "Сварщик.",
       "kind": "card"
@@ -25084,6 +27003,11 @@
       "id": "8fa61a8fa3b44dc10a47b0c9236ca057e4c0076bd93e27b483233d35403005da",
       "text": "Плита и базовая посуда (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "8fd58fa62db7d5f034c98a379a4f30e55ec8514d640ed35c0fd72a94a22ccc5d",
+      "text": "Женщина, 46 лет; рост 190 см.",
+      "kind": "card"
     },
     {
       "id": "8fd622a10685d5ba3f6a7242b5ebc95b8641cb64768bcb480c5cde278418bd2d",
@@ -25111,6 +27035,11 @@
       "kind": "room"
     },
     {
+      "id": "903c00481c31e8b1c6d904bd0ec0dfcfb16ab0ca67aae27eeca037f9355f328c",
+      "text": "Женщина, 30 лет; хорошо переносит холод.",
+      "kind": "card"
+    },
+    {
       "id": "9098a8b2a26a8c0fe11d412fbd6f69b8bdadcdfae36bf43420e3155230401950",
       "text": "Сведения открываются постепенно.",
       "kind": "reaction"
@@ -25133,6 +27062,11 @@
     {
       "id": "9123a473feb400ef4b3b804001f058934bffeb8c966a4ccbd0cd66eafb504a3c",
       "text": "Переводчик.",
+      "kind": "card"
+    },
+    {
+      "id": "912a23da216df3c623e9441ac59b215c58475b15caa78b8d9d457f78af704c49",
+      "text": "Не переносит очень холодные напитки.",
       "kind": "card"
     },
     {
@@ -25164,6 +27098,11 @@
       "id": "92aa9d7d602c320b7e91354cef2a77a5a50bc4aa578b4a700ea3751af432ad6b",
       "text": "Особое условие: «Сводка отдела».",
       "kind": "ability"
+    },
+    {
+      "id": "92b879c44068671b7b070171d9d09f72dc634b58a7940dc168ca324ff08abfa9",
+      "text": "Научился читать по губам в шумном цехе.",
+      "kind": "card"
     },
     {
       "id": "92bb795c6216e0b9c82da99bd24fa25a0c7255dda8c123f5db206f8466f08bea",
@@ -25346,9 +27285,19 @@
       "kind": "card"
     },
     {
+      "id": "96c5729ee0f0135dbfdaa61c24e615a8c1108d4825392fbd9208608bf25b3aa7",
+      "text": "Чувствительность к громким звукам.",
+      "kind": "card"
+    },
+    {
       "id": "96ef14e7c83e48d239e24fcaff8f6b59fe304e48c31465018cf8c4eabc23c001",
       "text": "Компостный туалет, количество: 2 (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "96fc1f00ed625f855666e573af72ffb92ebb9aec53033de3960142351c439800",
+      "text": "Набор наждачной бумаги.",
+      "kind": "card"
     },
     {
       "id": "972f5f077b454d488d4572fe5e081b2c2840150a3e45f439d8c5a5fead014f1d",
@@ -25384,6 +27333,11 @@
       "id": "97d368dabbb0707bab0d75a3148ad42bab6fcfc4ab11dbbc0cd485fdc318daef",
       "text": "Досье изменилось по особому условию.",
       "kind": "reaction"
+    },
+    {
+      "id": "97e279f8519c0141bf6c994f0708a0c2605db6f57366f87c4d058a748b4465f4",
+      "text": "Пишет детективы про воскресшие скелеты.",
+      "kind": "card"
     },
     {
       "id": "97fba286e1ff793f113e7c06d8e1429ca6eb777d068ef2e8f66866f4c7a6cb76",
@@ -25446,6 +27400,11 @@
       "kind": "room"
     },
     {
+      "id": "99b0fb03b7151dc7e0175208902e7c6388a752c0bdd6f023747dfd661cd9cc90",
+      "text": "Аллергия на пыльцу злаков.",
+      "kind": "card"
+    },
+    {
       "id": "99c1ef4f19afd20a19bf649425b4ba1e684105e964c12b0d26037eaec1c767c9",
       "text": "Хороший повод поговорить о новых задачах.",
       "kind": "reaction"
@@ -25466,6 +27425,11 @@
       "kind": "duration"
     },
     {
+      "id": "99fa30990d1a83bed23def83d0b1da82da7cc333e8aaaf594b9eb636a12fd2cb",
+      "text": "Постройка бумажных воздушных змеев.",
+      "kind": "card"
+    },
+    {
       "id": "9a039eb7880ad54e327fda0644b13f89d5b57109c7344681a09810d82cef81b2",
       "text": "Архив зарисованных миражей (требуется ремонт)",
       "kind": "room"
@@ -25484,6 +27448,11 @@
       "id": "9ab6b2b57f4b35b8dd59eabf322222118c0d8c32ccae18d21d44a3ec86ef07ef",
       "text": "205 квадратных метров.",
       "kind": "shelter"
+    },
+    {
+      "id": "9ab88c3f8fc082256da44991b7caa099c02efb01e30bcb278bc569ad24b9786a",
+      "text": "Женщина, 29 лет; четыре татуировки с черепами.",
+      "kind": "card"
     },
     {
       "id": "9af7f4a7b77876215271c8610788e31d5db33e1159b5c97d51ed6fbc1a72c496",
@@ -25601,6 +27570,11 @@
       "kind": "duration"
     },
     {
+      "id": "9d860f165fd696917eb10753e2d447203d471e13dc0b5efe46d446a813ae85ff",
+      "text": "Придумывает матерные стишки.",
+      "kind": "card"
+    },
+    {
       "id": "9db4cf81a5968d83dc8ba24f8bf2736f90083b54faf129dd00c707f51aa6a814",
       "text": "Сантехник.",
       "kind": "card"
@@ -25621,6 +27595,11 @@
       "kind": "duration"
     },
     {
+      "id": "9e0e5558b9d749502044419ca39c21081ee16a36b869d21971e624a7ddd2b567",
+      "text": "Три коробки шоколадных зубов.",
+      "kind": "card"
+    },
+    {
       "id": "9e3796645af7fe7382a9332aa87281b219d0b1ece381c2951bbe9f635ff51f44",
       "text": "В бункере важна профилактика проблем.",
       "kind": "reaction"
@@ -25636,9 +27615,19 @@
       "kind": "duration"
     },
     {
+      "id": "9e8e9dbe3e205f262cfd4d14e64ea5202504717a4528ba9da08088b9513cf491",
+      "text": "Набор кистей для ремонта.",
+      "kind": "card"
+    },
+    {
       "id": "9eaad5c1d406f79380b05e61703309de27298da2cf7b3676b81a68d6ead307aa",
       "text": "Можно ли найти практический смысл?",
       "kind": "reaction"
+    },
+    {
+      "id": "9ecc6442a4fc13d66597d1a0b418f49e0c9348fbc6d1d9ed055e8ca15c5d391a",
+      "text": "Мужчина, 20 лет; рано просыпается.",
+      "kind": "card"
     },
     {
       "id": "9ecdebcfbb9f846d9662570fece90b4c15adad94a77937b037a56d50c71ba6b0",
@@ -25701,6 +27690,11 @@
       "kind": "reaction"
     },
     {
+      "id": "a0a525021a49ee5ab5d90a788926c434db6c1934c958a30b17560384f155ed8a",
+      "text": "Мужчина, 33 года; быстро засыпает.",
+      "kind": "card"
+    },
+    {
       "id": "a0bb615e05c9a8eac7ce080698faab44fd5354408ef87af04b68660a991d825b",
       "text": "Бессонница.",
       "kind": "card"
@@ -25714,6 +27708,11 @@
       "id": "a0fd568511dac75a0c00b96a944c9f3400f5e49b3683ebd0bb4d52601184b4d2",
       "text": "Все готовы продолжить раунд.",
       "kind": "fact"
+    },
+    {
+      "id": "a10146b10b81edf32aae6b8190bd216ccfee36fef09243d5fcb51e7b0e66935b",
+      "text": "Мужчина, 31 год; голос как у демона из кино.",
+      "kind": "card"
     },
     {
       "id": "a117cbb007b56e9b5ba1f2d969c5908574d38f5523a327ea9da662889b972976",
@@ -25731,8 +27730,18 @@
       "kind": "duration"
     },
     {
+      "id": "a18768a52e16aa6b3b0f0a90cdbfc77220d207fe031a7e5f4aadfe6ff7d45568",
+      "text": "Боится манекенов, но умеет собраться.",
+      "kind": "card"
+    },
+    {
       "id": "a18858d80a16e95bb357096b5f9f75e11f6cb991db6ebc1855c113bea3f18775",
       "text": "Дворник.",
+      "kind": "card"
+    },
+    {
+      "id": "a1940aedb6db0777267610e256e3c93d4c4e0782f642c5c0c31b586ecb7fda47",
+      "text": "Делает маски из папье-маше для хоррора.",
       "kind": "card"
     },
     {
@@ -25749,6 +27758,11 @@
       "id": "a24669fa58153d97616ab5ec74b024460171a6fd4b9bfa58cf9920e593e277ee",
       "text": "Отдельные спальни, количество: 3 (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "a253cfb5fc7f8a0bf06f8c0710fd95c4c18698a95b53c8ec754a2e2ad3740800",
+      "text": "Быстро сохнет кожа рук.",
+      "kind": "card"
     },
     {
       "id": "a26b26bb716cdd27e8eef2017a6bb189b7da96fb91cb343ce858d6807a917400",
@@ -25776,9 +27790,19 @@
       "kind": "card"
     },
     {
+      "id": "a2d3b91d6dc1405e572ba7d12e99faf64f3ee3d86fa51a433ddc157b54f08732",
+      "text": "Женщина, 54 года; хорошо переносит высоту.",
+      "kind": "card"
+    },
+    {
       "id": "a2d71d7da772ff5423c1a51aa879882ef5fe75a97964d6ae01ae66fd02b6fee2",
       "text": "Склад костюмов радиозащиты",
       "kind": "room"
+    },
+    {
+      "id": "a3302c31112068bb3bce863b6426f16f335123ac3cee19fe70433bb8548c511d",
+      "text": "Картограф.",
+      "kind": "card"
     },
     {
       "id": "a334e2dec54a4ae4a612cf2acf8c441f0b231e2191094ae1bc71145b6f50197a",
@@ -25793,6 +27817,11 @@
     {
       "id": "a3c852f494f9d0c48fe4bbac8e10f12cb268c8c330253e6490f96a1213638da4",
       "text": "Не выносит вид крови, но умеет успокоиться.",
+      "kind": "card"
+    },
+    {
+      "id": "a3f7913de29f0d823f8134cf01bf2fb18c10cef212caefdd634a9a575e324abe",
+      "text": "Женщина, 39 лет; волосы цвета бордо.",
       "kind": "card"
     },
     {
@@ -25834,6 +27863,11 @@
       "id": "a4906445b3823788eacbf2569a6676ebbbe0016073859e2b22ab28ac9232737b",
       "text": "Ведущий переключает сцены с телефона. Выбран режим «18+».",
       "kind": "guide"
+    },
+    {
+      "id": "a4ac1f35ee6d1c847b78ef4817a121fc22ab79541de9276db435833a27a4153a",
+      "text": "Токарь.",
+      "kind": "card"
     },
     {
       "id": "a4da865b974da7a75e236165bfdcc8861819976bf908c39279cf3581603243fd",
@@ -25878,6 +27912,11 @@
     {
       "id": "a57081958999e1f34b9c336b4c54006c880393039753ab08eb659f4fd4f0a172",
       "text": "Выращивание мух для рыбалки.",
+      "kind": "card"
+    },
+    {
+      "id": "a57c297bc309e9c0c364e8d37e7070be396996956f8800756bba73e5c7a929a4",
+      "text": "Критик фильмов категории Б.",
       "kind": "card"
     },
     {
@@ -25956,6 +27995,16 @@
       "kind": "reaction"
     },
     {
+      "id": "a6c1f7c4ee14c589e1fb13e07ab5c529a80ba9199eb7689d6afb83bb198c706b",
+      "text": "Сборка механических часов.",
+      "kind": "card"
+    },
+    {
+      "id": "a6d61b4982a13979ca7af10a559187c6e4197ff0fc7709d2d312d35701f57eb1",
+      "text": "Умеет работать с ручными инструментами.",
+      "kind": "card"
+    },
+    {
       "id": "a6fd77c492891b0869baa258cc4f1e2c80c4c1503b091c5644400de6e98e423c",
       "text": "Большая стопка чистой бумаги.",
       "kind": "card"
@@ -25969,6 +28018,11 @@
       "id": "a723d723473c8b044362bcf72666ccaf197b618682656380d40cfd602e5063de",
       "text": "130 лет",
       "kind": "duration"
+    },
+    {
+      "id": "a75cea9d109cad1d527564d6b034f5cfc51606c566cef043122ca5c632fe82be",
+      "text": "Женщина, 25 лет; рост 150 см.",
+      "kind": "card"
     },
     {
       "id": "a78bf948b56b59cbb4ac37905c7ee3def34a6a1cfb029aa83ce1c0d521c4fa31",
@@ -26091,6 +28145,11 @@
       "kind": "card"
     },
     {
+      "id": "ab1096c942e353cd94efa747826b47eb051233d8521e635c4460691147f83c25",
+      "text": "Наблюдение за птицами.",
+      "kind": "card"
+    },
+    {
       "id": "ab113a415009f34041f3583ea2a6b6104eb237e4bd8596f0500277e0348d09c7",
       "text": "Здесь важнее забота и разумный план.",
       "kind": "reaction"
@@ -26134,6 +28193,11 @@
       "id": "ac1a2c8d194f2413f11e1ed8cb32a4640f6012f2db19d451fa6fc2c8418eb35e",
       "text": "Кабинет для анализа двойников",
       "kind": "room"
+    },
+    {
+      "id": "ac8bfb12c9df7c1f66bb80fda5c273c0ee218541775135304206fddb826e84db",
+      "text": "Женщина, 55 лет; голос как у барного барда.",
+      "kind": "card"
     },
     {
       "id": "ac8e3a245708021211072eba6d006499c6f9885c47ab7cc13ec2941c6a3377cc",
@@ -26306,6 +28370,11 @@
       "kind": "room"
     },
     {
+      "id": "aff84f789222676bca0459c422c65f52b58db24ca19b6caf1cca643249e26afb",
+      "text": "Плетение рыболовных сетей.",
+      "kind": "card"
+    },
+    {
       "id": "b0024c769153742fbed8b8bc99c44c64ae3664dcc3bfa9b0f8dbf33c43d7141e",
       "text": "85 квадратных метров.",
       "kind": "shelter"
@@ -26319,6 +28388,11 @@
       "id": "b071efc2f4c9fc0b574f429db5af9c88456f53d8bf4684af77d819778a94d2f8",
       "text": "Биология любит преподносить сюрпризы.",
       "kind": "reaction"
+    },
+    {
+      "id": "b079985f38654f2f0dd51a552e94424bb608b1f460275e95303aaf222d23d28e",
+      "text": "Женщина, 20 лет; быстро ходит пешком.",
+      "kind": "card"
     },
     {
       "id": "b0a112d2dfe127feaf32cea5e41b93b2b2b3e9d361e2f7c7f908cf72555cac8d",
@@ -26386,6 +28460,11 @@
       "kind": "scenario-title"
     },
     {
+      "id": "b2cc49a87e2e77e18c0a8ebbc9ab3a28af4da3a8fecdb58b83cee7dba0cae29c",
+      "text": "На корпоративе продал директору его же подарок.",
+      "kind": "card"
+    },
+    {
       "id": "b2f2b3a4904fd560d3b2100f9a57e693439a629b17611e23525a5ebce59ccb84",
       "text": "Начинаем с самого главного.",
       "kind": "reaction"
@@ -26404,6 +28483,11 @@
       "id": "b3490ba14db7e3830a176a4db6135bb38d4c015771cbeed90181503fbb3700c5",
       "text": "88 лет",
       "kind": "duration"
+    },
+    {
+      "id": "b35a6accdf104bd36ea83b2695b53de31e58bbe07d022350baf437aed0f1a4e5",
+      "text": "Складная ширма из ночного клуба.",
+      "kind": "card"
     },
     {
       "id": "b3aeecbf45938f14f4ec932ed59cafad1021c7b8dee506d21bbb39db1e134e59",
@@ -26466,6 +28550,11 @@
       "kind": "room"
     },
     {
+      "id": "b4e67d6c2dc9bb324722176c916b8446a26e06b58087d05951ff037ce4ed312a",
+      "text": "Технолог колбасного цеха.",
+      "kind": "card"
+    },
+    {
       "id": "b4ff9b1d41476ef8d2e6471a4632dc7791bdec6be4325cea20906e39635a830f",
       "text": "135 лет",
       "kind": "duration"
@@ -26489,6 +28578,11 @@
       "id": "b575af76c49a38e2d46160b9a23c323bcbb77e369a84845e6f27659c506667b7",
       "text": "17 лет",
       "kind": "duration"
+    },
+    {
+      "id": "b575b707d6af0e637d6d15c02225ca40fb21206031d56b338d2101a235b7ead0",
+      "text": "Мужчина, 64 года; быстро замерзают кисти.",
+      "kind": "card"
     },
     {
       "id": "b592986d012c375c6efe0575140671144ab7047a4e9be705738f58f3ce896e10",
@@ -26741,6 +28835,11 @@
       "kind": "reaction"
     },
     {
+      "id": "bb0479fc0f84ea36ee072c4a64d3e523734bdf45172301f46f0fdec3fc0e1698",
+      "text": "Пониженное давление.",
+      "kind": "card"
+    },
+    {
       "id": "bb2af666ee565004458f10853b8432d65363da253a29e38f30c701bbb26a1f34",
       "text": "Био-генератор с многоярусной фермой (требуется ремонт)",
       "kind": "room"
@@ -26786,6 +28885,11 @@
       "kind": "reaction"
     },
     {
+      "id": "bbe851f9133b4e2e81ce492bc538cda900a9eb096243fa13db787400eee6c1d4",
+      "text": "Реставрация книг.",
+      "kind": "card"
+    },
+    {
       "id": "bbf359471ce97a8d2254607951b62d9cac3992c304acf74eadb4456a2919d70e",
       "text": "176 лет",
       "kind": "duration"
@@ -26811,8 +28915,18 @@
       "kind": "reaction"
     },
     {
+      "id": "bca26bd39a928971db98f9d06a2fc96ff080e5d49df838fe2f9a5cb97826ccab",
+      "text": "Женщина, 34 года; очень громко смеётся.",
+      "kind": "card"
+    },
+    {
       "id": "bce156e060f549f03f88c97377d5098ea986d3c317381364c0a7660145a4343a",
       "text": "Пять метров плотной ткани.",
+      "kind": "card"
+    },
+    {
+      "id": "bce77b05d1dee6b029c56af8bed8c53c3509b2413fdb54a1ef78025beea13c58",
+      "text": "Часто закладывает уши при перепадах давления.",
       "kind": "card"
     },
     {
@@ -26839,6 +28953,11 @@
       "id": "bd4801c384f6963b4865dcbbd1bb8170b39ca674f635cba1ea78b30488f859e5",
       "text": "Досье изменилось, но скрытые сведения остаются скрытыми.",
       "kind": "reaction"
+    },
+    {
+      "id": "bd5d2d395ff15ef5fcc5b1464d843788106bac1a673b84f604077ef900b6d68d",
+      "text": "Выиграл соревнование по сборке пазлов.",
+      "kind": "card"
     },
     {
       "id": "bd69ccc57c745ba8c08425eb99ca756522b39b4e14a88c63fbff0f8b9afdc93a",
@@ -26911,6 +29030,11 @@
       "kind": "card"
     },
     {
+      "id": "bef0f8c5e5c7283b319f7e01e03c943112a2b07af3d91c8932b5234840a83dee",
+      "text": "Требуется щадящий режим после операции.",
+      "kind": "card"
+    },
+    {
       "id": "bf11e3025ba951ff4bcc11393c53b304d83bfd7dfac234df6d29bedfe3b5e326",
       "text": "Аптечка с перевязочными материалами.",
       "kind": "card"
@@ -26944,6 +29068,11 @@
       "id": "bfc0e2678a3a64e23062014f88307d9d5148ef8d9eafcfa4557807478621db41",
       "text": "Картофельная ферма (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "bfc611a27a7c6c3a32bcf800d68284158fcdbff1715cd2eca7612257da501697",
+      "text": "Моделирование из глины.",
+      "kind": "card"
     },
     {
       "id": "bfc8986bd325a80e421edf5438836c20cf4b5308e568271167432e4e59ead537",
@@ -27046,6 +29175,16 @@
       "kind": "reaction"
     },
     {
+      "id": "c2558437ff2f23575d098782d4b5014b22da7d67703f24451d6ebbac55ecf18c",
+      "text": "Женщина, 60 лет; татуировка «Я ещё жива».",
+      "kind": "card"
+    },
+    {
+      "id": "c297ec97d3a635e488649edf36107f9dff9fe512fdef5de58589657d9c9fc562",
+      "text": "Организует обмен вещами между соседями.",
+      "kind": "card"
+    },
+    {
       "id": "c2ae57d8c2372028bb3aa44f016e70783f683454ef20ddd88f70ecb289403ff2",
       "text": "Время отложить папки и перестать переливать слова.",
       "kind": "reaction"
@@ -27101,6 +29240,11 @@
       "kind": "reaction"
     },
     {
+      "id": "c3fa21caefc836448a0291b25164ce8d0cccad48c8fb41fbbabc313d9d7fb216",
+      "text": "Мужчина, 26 лет; прекрасно различает звуки.",
+      "kind": "card"
+    },
+    {
       "id": "c3ff066eb05429ce2605bff698f8118fab2de2e4ac3a3efa16c7f19bc5b56c08",
       "text": "180 квадратных метров.",
       "kind": "shelter"
@@ -27121,6 +29265,11 @@
       "kind": "risk"
     },
     {
+      "id": "c46ebb72d6769b324c90aecb512660f6ce8f2f9bc2fd9d2bfd42cf55beace943",
+      "text": "Адвокат ночных клубов.",
+      "kind": "card"
+    },
+    {
       "id": "c48394b15c0b4eeae7ccb0c116138b4bdfbcdbfd2188d58a80346c21111db44f",
       "text": "В компании 5 участников, мест в бункере — 2.",
       "kind": "guide"
@@ -27134,6 +29283,11 @@
       "id": "c4baad266409e46f4a1ea1e3df0f3c508080e60ac8d31bc42030501468605b09",
       "text": "Искусственное звёздное небо (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "c4d9aa81af6d36625e696006879ea79ed8c4b85e1989c429d1ed8564807b194f",
+      "text": "Мужчина, 19 лет; левша.",
+      "kind": "card"
     },
     {
       "id": "c51efcfa641b6bce404d5af4332293ea63f26c626fc1a3ce494624fea82ee58f",
@@ -27181,6 +29335,11 @@
       "kind": "reaction"
     },
     {
+      "id": "c69684acf2f49086e7f78709cf06a30be7f999968ce91dcfd74265cbf025442f",
+      "text": "Мужчина, 50 лет; хриплый голос.",
+      "kind": "card"
+    },
+    {
       "id": "c6b5f81b1819eed39f0a9dbaeba8ea0d50d38ed43508fc8bd0449d69a1399c33",
       "text": "Не будем придумывать последствия.",
       "kind": "reaction"
@@ -27204,6 +29363,11 @@
       "id": "c7295cfc5011cf2444e93ca252c1b33ff2f513a0d9dfa49f52f54d78c19c2f2b",
       "text": "Теперь ставки чуть выше.",
       "kind": "reaction"
+    },
+    {
+      "id": "c74b6fda44873386312076237dd09e49259c7f47fac6b327c7634e3d210bcf88",
+      "text": "Один глаз видит хуже другого.",
+      "kind": "card"
     },
     {
       "id": "c7720a43c83a152f506271b855ceafaf582171f90ec40d8ab1325125520f97e2",
@@ -27239,6 +29403,11 @@
       "id": "c891438a886c0c5753aaecc0da82e971bb76f80c6ae8e83db277266d13bd786f",
       "text": "Посмотрите, кому этот предмет может помочь.",
       "kind": "reaction"
+    },
+    {
+      "id": "c8af6a46004ad73f5494dfdd50c2aa3e7952b87e1ff5716bc8466a0b001483bd",
+      "text": "Женщина, 26 лет; правша.",
+      "kind": "card"
     },
     {
       "id": "c8becc0cac3cf431c7d1f275a48349b3710f6b3dbe85275be026558b3e0829ce",
@@ -27286,9 +29455,19 @@
       "kind": "card"
     },
     {
+      "id": "ca4ad4f086eaff5d270c76daf17e60dd193c7fb6afaaf4ce163675cfcdd6ebc0",
+      "text": "Скованность пальцев по утрам.",
+      "kind": "card"
+    },
+    {
       "id": "ca5437b5f28efe94014a6740ff92772f99fa210e52f454faa6b32187b55ff9be",
       "text": "В компании 6 участников, мест в бункере — 3.",
       "kind": "guide"
+    },
+    {
+      "id": "ca683219357d60383959f8057b8b77dde44d5905504e61ea92b6b07a23b106ed",
+      "text": "Женщина, 38 лет; высокий голос.",
+      "kind": "card"
     },
     {
       "id": "ca7f41a467ff632ebacf20718b2bb766fcd21b60f597410b5c0afc984c196481",
@@ -27433,6 +29612,11 @@
     {
       "id": "cec341ac1f6e14c28227e77060020424609c72b9a831f0fb6a79279f79ad7a4d",
       "text": "Кулинария.",
+      "kind": "card"
+    },
+    {
+      "id": "cec802fb698295da4cba0ab0d99aa2ddd451567edc42687342abd3182b2231f7",
+      "text": "Женщина, 33 года; левша.",
       "kind": "card"
     },
     {
@@ -27691,6 +29875,11 @@
       "kind": "ability"
     },
     {
+      "id": "d4dab1599b2c6c376af5488919651f093aa42980616bad2cfed4d0d4cb9a410a",
+      "text": "Плохо переносит яркий свет.",
+      "kind": "card"
+    },
+    {
       "id": "d4ea8d85434b284522e001d033474cd8c047a8852da336d242b419c07b97d0e9",
       "text": "Ведущий.",
       "kind": "guide"
@@ -27909,6 +30098,11 @@
       "id": "da3f8c83393b7b0ae180d7ef751028685aadd8d82f270e2fbdd08e0c54194990",
       "text": "Ремонтная станция",
       "kind": "room"
+    },
+    {
+      "id": "da5ac1fae3bbeed7ca4064089f0b6f8b84db5e0f384beb8e94eeee5c1236c1c7",
+      "text": "Мужчина, 30 лет; очень длинные ноги.",
+      "kind": "card"
     },
     {
       "id": "dabb3757a5d7a8febad7bd6a3a5d9f7a967ac53437cf7ce04d17bc3faef4abe6",
@@ -28146,6 +30340,11 @@
       "kind": "reaction"
     },
     {
+      "id": "df6b41e81bd8a72b5f37cf3225c3d151280e182d9516bc5bec95c4de6fa1dbad",
+      "text": "Сочинение сказок.",
+      "kind": "card"
+    },
+    {
       "id": "df7617581c0c874de9b61c3aebe7150ccb405c7f032c60029aee3ed68283384d",
       "text": "Убежище рассчитано на 6 из 12 участников.",
       "kind": "shelter"
@@ -28184,6 +30383,11 @@
       "id": "dfe9a3ffce3de7c044eac0df136fbe8ec90d29d728f0dee186739d97a9ae16ba",
       "text": "Гараж с амфибией",
       "kind": "room"
+    },
+    {
+      "id": "dff054a2ba62679ef4e22a1280437119eef0962497c03ac819399c3887809f5b",
+      "text": "Мужчина, 35 лет; мелкий почерк.",
+      "kind": "card"
     },
     {
       "id": "dff7dba68f73d513f474f9637a639f3a06d394cde86ac2f9b4a6eaced8088ffd",
@@ -28261,6 +30465,11 @@
       "kind": "card"
     },
     {
+      "id": "e1301e6aa97581a1f1e9dd120611fc5b7af80010a27f922cf38537d83ff6b9c2",
+      "text": "Набор контейнеров с крышками.",
+      "kind": "card"
+    },
+    {
       "id": "e14f17c3e32ed94b95719415b68edf3b8c7c52b428ee2e9a3521333ca6680b64",
       "text": "18 лет",
       "kind": "duration"
@@ -28326,6 +30535,11 @@
       "kind": "reaction"
     },
     {
+      "id": "e27fd521366cf80df1d35b73d4a9738d70bc2bf0dd196fcf23979fa84255ead3",
+      "text": "Складной табурет.",
+      "kind": "card"
+    },
+    {
       "id": "e2ca6b4a429f51eedc10e0b970eb0dff2ba821bece9fbd15adecf25ee0492ecc",
       "text": "Тайное голосование длится до 30 секунд. Только здесь есть таймер.",
       "kind": "guide"
@@ -28376,6 +30590,11 @@
       "kind": "reaction"
     },
     {
+      "id": "e3e00850dc9aaa8b19574696140a67f37b45a61d05bb19fc7a9dcfc16b806b00",
+      "text": "Может составить карту местности по памяти.",
+      "kind": "card"
+    },
+    {
       "id": "e3e0bc96099df9087a7bc08984c341ad72be6f63e2919302528ebd502b5e8113",
       "text": "Операционная с роботом",
       "kind": "room"
@@ -28416,6 +30635,11 @@
       "kind": "duration"
     },
     {
+      "id": "e499d9b3ff64a1d476b9e3202e6cbd5309c395f0f9756ca3c7e2a1c83cd84a1c",
+      "text": "Лаборант водоканала.",
+      "kind": "card"
+    },
+    {
       "id": "e4c73ca0b6bf46ffd7bc54f2925b02f7cf4ca3d3dea070405abc53310683e766",
       "text": "Факт необычный. Важнее понять, когда он пригодится.",
       "kind": "reaction"
@@ -28444,6 +30668,11 @@
       "id": "e5500646db1cb3ecf08893fc05fe0189d1f1229de778de8c8c5e475f57d38055",
       "text": "Шахтёрское снаряжение (требуется ремонт)",
       "kind": "room"
+    },
+    {
+      "id": "e57b6118ce90bf48ba7250b8cb564554c0b5a48f7da6bdb68f35310d6b1d3b82",
+      "text": "Сухость глаз, помогает увлажнение.",
+      "kind": "card"
     },
     {
       "id": "e57d83db43c917ec3d741cb35141181799ed735c969482443c4c4803b3fc7751",
@@ -28601,6 +30830,11 @@
       "kind": "card"
     },
     {
+      "id": "e907c7ea6c163d976c0aeb4a6a3e5e713ec69b6cd512de50950f6cff0eeac83d",
+      "text": "Женщина, 19 лет; рост 183 см.",
+      "kind": "card"
+    },
+    {
       "id": "e908b046791e17d0edfc58c50a3cf0735dc586c99f208996584865fa61b2e8e1",
       "text": "515 квадратных метров.",
       "kind": "shelter"
@@ -28619,6 +30853,11 @@
       "id": "e978a2a8a335e708c93a8ad44776815f7eb7540563dbc17df703e4c35f5d3143",
       "text": "65 квадратных метров.",
       "kind": "shelter"
+    },
+    {
+      "id": "e995eb09975f5a637f9f8ed938e400069588a67d51ce9846ea477e986df13bd4",
+      "text": "Плетение корзин.",
+      "kind": "card"
     },
     {
       "id": "e9b0080a2e25b1f3a16e51f8fc5158f03006bde2a3ef78ac1daff53321f70b7a",
@@ -28741,6 +30980,11 @@
       "kind": "reaction"
     },
     {
+      "id": "ed313b555725b748805c8ef25498c9a53882d3a4825fde8486271573dd08a9f0",
+      "text": "Женщина, 40 лет; вес 51 кг.",
+      "kind": "card"
+    },
+    {
       "id": "ed3c481c5219cdb3a8eac491d5d43fb2b532b7b4af576bc58ab3e5a1f343c899",
       "text": "В компании 4 участников, мест в бункере — 2.",
       "kind": "guide"
@@ -28749,6 +30993,11 @@
       "id": "ed65c35bc2136d73423073c9559317a6cfee7db44538c8f1b470ecec78453621",
       "text": "Изоляция —",
       "kind": "label"
+    },
+    {
+      "id": "ed6c958fa32a96d2581188ef8ee69060c8275fb34e20e42529ba4cddbaedc50b",
+      "text": "Кухонные весы.",
+      "kind": "card"
     },
     {
       "id": "ed7a5e8557323d3430b5537a4d0042049b71ce63095245d81ef42a936115f22e",
@@ -28836,9 +31085,19 @@
       "kind": "duration"
     },
     {
+      "id": "ef482f67b3abd9c51a06593b4d78f36c3c628d487aaa20e2bab6096d5e4dd851",
+      "text": "Домашняя выпечка хлеба.",
+      "kind": "card"
+    },
+    {
       "id": "ef5573fe99c04fe97a2007daaa3b6b840c28ce8c22f872f345a737c82321d28b",
       "text": "Можно ли использовать его повторно?",
       "kind": "reaction"
+    },
+    {
+      "id": "ef92dd9de6a5c137e0826044a0970474a0b23e23108918b37efeec325c4dc98f",
+      "text": "Быстро устают кисти при письме.",
+      "kind": "card"
     },
     {
       "id": "f01296904ee0ab38f1f5ff1545dd9351a034f9bcf5cb4c9be96f9489555f93be",
@@ -28876,6 +31135,11 @@
       "kind": "reaction"
     },
     {
+      "id": "f14315eb0af254f0effec7d61fd8c6038826d3bed7393c7672297a20b9f2010d",
+      "text": "Ретушёр фотографий для некрологов.",
+      "kind": "card"
+    },
+    {
       "id": "f1517190f8c19a2edd4e29cc2113214f21aeb89a628ce2d7861f59afdd88925b",
       "text": "Корпорация контролирует сознание людей.",
       "kind": "scenario-title"
@@ -28884,6 +31148,11 @@
       "id": "f1a0294de4fccb5304f0ee5d6f763fe3ded9611672a4f1a2c070eede6067dab4",
       "text": "Клещи в матрасах",
       "kind": "risk"
+    },
+    {
+      "id": "f1b322c32714d24194337327d5109378f6d3766dd5d05efdb8e368a9c05b4d66",
+      "text": "Почтальон.",
+      "kind": "card"
     },
     {
       "id": "f1ca121a26ac326ad10e229cee5a4aadb52d7575e79cf9693452429ce76df1f9",
@@ -28981,6 +31250,11 @@
       "kind": "card"
     },
     {
+      "id": "f3e7088a8f585714ecc47790859bd4dde332b340fa90d9429287e7fd74d78972",
+      "text": "Изготовление игрушек.",
+      "kind": "card"
+    },
+    {
       "id": "f402c6a8444b226dc86e3a0e7888901f50263bfae389c66ca922f32785969e0a",
       "text": "Биолаборатория",
       "kind": "room"
@@ -29004,6 +31278,16 @@
       "id": "f44f82bbfac195805888848f57b5455de28ea752451abab7725b4d78cfa4d9ff",
       "text": "13 лет",
       "kind": "duration"
+    },
+    {
+      "id": "f451e8874e7e1fcea315275eb0051fe04130c6a22c06ffa51ae26ce0bbc68b1e",
+      "text": "Боли в шее после долгого сидения.",
+      "kind": "card"
+    },
+    {
+      "id": "f453f4a3baaf3220a1de3c583d5f7be537251840e8afed861ffbb831cce04abd",
+      "text": "Пять пачек сухих дрожжей.",
+      "kind": "card"
     },
     {
       "id": "f466718c59d2d5118ee18c449db91b37a64c7a492ea090455140cd5a9540840c",
@@ -29161,9 +31445,19 @@
       "kind": "reaction"
     },
     {
+      "id": "f703629cff40037ad364a3ddd7d4895f06f4ebb539e47ce9c1b12bac4a13eeaf",
+      "text": "Механический термометр.",
+      "kind": "card"
+    },
+    {
       "id": "f72b5b85630bdac07df0cd37e81640c6449bb4ebda20fbce71cab9cf49f117dd",
       "text": "Убежище рассчитано на 4 из 9 участников.",
       "kind": "shelter"
+    },
+    {
+      "id": "f79546fe312321390ddb269411c173d083a940c92d4d0c3c8032ad89846a6321",
+      "text": "Печёт печенье в виде костей.",
+      "kind": "card"
     },
     {
       "id": "f7f4cd5e99cd5eedff9ed90c5ecba0d4657ec3e0574b78cdfb5084eaced5d118",
@@ -29296,6 +31590,11 @@
       "kind": "card"
     },
     {
+      "id": "fae6143ad7e311258867177075114c83c0d236fa04f42cf76d68a58faa8fc494",
+      "text": "Женщина, 67 лет; острый слух на шёпот.",
+      "kind": "card"
+    },
+    {
       "id": "fafbd08b70a0daa8c9d864b1cd5ea86b38d58c75e5e61c63fd98d0ee7957764c",
       "text": "57 лет",
       "kind": "duration"
@@ -29314,6 +31613,11 @@
       "id": "fb36d1d8bbc6edf3bd91b927d4fade7ab81cfa1b4f2b2cd988ac0d1090daaafc",
       "text": "Тренажёрный зал",
       "kind": "room"
+    },
+    {
+      "id": "fb468dd61fbe2efa2ffb70a787ac17323cccc77e2265caa412ff5dab04406395",
+      "text": "Мужчина, 66 лет; седые брови до висков.",
+      "kind": "card"
     },
     {
       "id": "fba8a6ef4c8539e46facac0f61ce2cd35f725386a625c79e69260ad99f744ffd",
@@ -29499,6 +31803,16 @@
       "id": "ffdd40c1db62883654c9e960fcaf1f1393d2243f5e4de3785fd410958644b997",
       "text": "Оборудованная кухня",
       "kind": "room"
+    },
+    {
+      "id": "ffdda56cc681ae391c5ecccf90c683dfe10cb7a5433386c3fb2f81d08f97656f",
+      "text": "Чувствительные зубы.",
+      "kind": "card"
+    },
+    {
+      "id": "ffe9e10b9e3a4eed6af26971c11ef2b1cbd17fb8b0c1b0e8c47300fdb8b73804",
+      "text": "Костюм огромной офисной крысы.",
+      "kind": "card"
     }
   ]
 }

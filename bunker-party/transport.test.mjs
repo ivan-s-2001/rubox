@@ -33,7 +33,7 @@ async function run(n, t) {
   assert.equal(state.tv, true);
   assert(!state.me);
   assert.equal(state.phase, "lobby");
-  assert.equal(state.roster.length, 0, "Нужна новая партия");const builtInVoice=state.narrator?.enabled===true&&state.narration?.source==="built-in";
+  assert.equal(state.roster.length, 0, "Нужна новая партия");const builtInVoice=state.narrator?.enabled===true&&(state.narration?.source==="built-in"||state.narration?.configuredSource==="hybrid");
   const html = await fetch(base + "/tv").then(r => r.text());
   assert.match(html, /card-art\.js/);
   for (const path of ["/api", "/art.js", "/card-art.js", "/a/p01.webp", "/qr0"]) {
@@ -131,7 +131,7 @@ async function run(n, t) {
     }
   }
   assert.equal(state.phase,"final");
-  assert.equal(rounds,5);if(builtInVoice)assert.equal(announcements,reveals,"Каждая открытая штатная карта озвучивается встроенным диктором");
+  assert.equal(rounds,5);if(builtInVoice)assert.equal(announcements,reveals,"Каждая штатная карта получает голосовой этап в установленной игре");
   assert.equal(state.survivors.length,Math.floor(n/2));
   assert.equal(outside,Math.ceil(n/2));
   assert.equal(state.results.length,outside);

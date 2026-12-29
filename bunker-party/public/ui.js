@@ -181,7 +181,8 @@ function row(p, x = "") {
 function narrationStatusText(n) {
   const mode={script:"Автоматический ведущий · офлайн",ollama:"Локальный ИИ",cloudflare:"ИИ · внешний сервис",groq:"ИИ · внешний сервис"}[n.mode]||"Автоматический ведущий · офлайн";
   const voice=!n.voiceAvailable?"Пока только титры":({off:"Локальный голос установлен",loading:"Подготовка голоса",synthesizing:"Готовится реплика",ready:"Голос готов",error:"Голос недоступен, останутся титры",caption:"Для этой фразы доступны титры"}[n.voiceState]||"Пока только титры");
-  return mode+' · '+voice+(n.source?" · Последняя реплика: "+(n.source==="script"?"сценарная":"ИИ"):"");
+  const backend=n.voiceSource==='hybrid'?(n.dynamicReady?' · Синтез на лету':' · Кеш до запуска синтеза'):n.voiceSource==='built-in'?' · Встроенный кеш':n.voiceSource==='local'?' · Локальный синтез':'';
+  return mode+' · '+voice+backend+(n.source?" · Последняя реплика: "+(n.source==="script"?"сценарная":"ИИ"):"");
 }
 function narrationControl() {
   const n=v.narratorSettings;

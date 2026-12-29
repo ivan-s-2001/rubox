@@ -946,5 +946,497 @@
   "fact-classic-44": {
     "category": "fact",
     "sha256": "bb077a28065a9273fee151eee8d9d830c9022819343dbebd59661ffcbf80584a"
+  },
+  "profession-family-v3-01": {
+    "category": "profession",
+    "sha256": "29dcda240c8c248c7e3f5b8c59d761660561c34f52a8ce49913179eadb70f91b"
+  },
+  "profession-family-v3-02": {
+    "category": "profession",
+    "sha256": "c49cb0cdf5a5ee9a4b97bfd6e564b73d34eae561559a20945f93a52e37256d22"
+  },
+  "profession-family-v3-03": {
+    "category": "profession",
+    "sha256": "a5c92bdaa1cdc1bc9847654c83204a7edb743b41887ae8237b418203eeed7f08"
+  },
+  "profession-family-v3-04": {
+    "category": "profession",
+    "sha256": "47cabe21c5a4772d269e3ce876da4b2c3182df7d1bb1cdb7c3be34383b5b9105"
+  },
+  "profession-family-v3-05": {
+    "category": "profession",
+    "sha256": "550918fd65cd1d15bb83ce4b01d0a8a0ea21138e54d6db36022d120773f3a384"
+  },
+  "profession-family-v3-06": {
+    "category": "profession",
+    "sha256": "81e45b0db0870133a91dfeb15447473717aecd0c5ccde2bc7d6dab4e9a01dffd"
+  },
+  "profession-family-v3-07": {
+    "category": "profession",
+    "sha256": "b74e5d83daf1ed93d666704f0d0e2e9b941b57aee9eb414bd5934efa122d7a5e"
+  },
+  "profession-family-v3-08": {
+    "category": "profession",
+    "sha256": "dc0239d40bd392fdb78b7637fa02dd28049c5d47502b8e4d1e705b6414a5dfd4"
+  },
+  "biology-family-v3-01": {
+    "category": "biology",
+    "sha256": "11799fb4d211561ad2e8e5a15d4697e0c25424cc62a3f98c4665c7d254a149f0"
+  },
+  "biology-family-v3-02": {
+    "category": "biology",
+    "sha256": "0029a4346fdb37fc991d4ddfd8e6ae79db843465657432e0e6fb71fcdf13563c"
+  },
+  "biology-family-v3-03": {
+    "category": "biology",
+    "sha256": "dcce5229581410b36c738afb319ff3881c89f8d047b035b0e513e64360c402de"
+  },
+  "biology-family-v3-04": {
+    "category": "biology",
+    "sha256": "70d81fe49dd4c76951d7c04325ec43eab2880a5996bce6b7de3a21221a25ad61"
+  },
+  "biology-family-v3-05": {
+    "category": "biology",
+    "sha256": "351d9933e465029ea7885765767a0339c12994057165f2af0c3a381401921c71"
+  },
+  "biology-family-v3-06": {
+    "category": "biology",
+    "sha256": "4826cfee500c47b967fe97507e26ffed050686d891d1b68bc8f2d7b93bb4e847"
+  },
+  "biology-family-v3-07": {
+    "category": "biology",
+    "sha256": "9e074cbf749094e878f7860a8322d07e9b205918289c0b02db32bb66017365a0"
+  },
+  "biology-family-v3-08": {
+    "category": "biology",
+    "sha256": "5b94c247454f130726caeb3876349863b392bc1ddc2c4ec4f400ca55b36cd7b9"
+  },
+  "biology-family-v3-09": {
+    "category": "biology",
+    "sha256": "fa5801d659e55878845607d753303bcfbd83a4b3d35ca4a465e654bc8de71d98"
+  },
+  "biology-family-v3-10": {
+    "category": "biology",
+    "sha256": "af56c4cff7a634a3cd2ebfa89435d62a540130c5b374f91a1250d405b9305664"
+  },
+  "biology-family-v3-11": {
+    "category": "biology",
+    "sha256": "201b3a0b0240629a4e5c32f14287d609597e5321aeda9141bf59611f19360e1d"
+  },
+  "biology-family-v3-12": {
+    "category": "biology",
+    "sha256": "1950b7f685ccc4c1bba8a91cb51b38785e6672a8389aaaebd04dd8a2cb365d01"
+  },
+  "biology-family-v3-13": {
+    "category": "biology",
+    "sha256": "564fedb6feaccce9e1a91037bb37d4576c063298d66c106a65ad629a8a759ae3"
+  },
+  "biology-family-v3-14": {
+    "category": "biology",
+    "sha256": "e4543927305cb9c33473d4923cfe8fe70428cf3de0dc978a5fd61e7ce50ea09c"
+  },
+  "biology-family-v3-15": {
+    "category": "biology",
+    "sha256": "a78453cfe90a8a8d6f6cf91b97d59efed430c7b0291cda76ebe1582d9431467e"
+  },
+  "biology-family-v3-16": {
+    "category": "biology",
+    "sha256": "11b944c007a252ee576cd2aa27152620170eb070770d9dc6f28852af5dfb7656"
+  },
+  "biology-family-v3-17": {
+    "category": "biology",
+    "sha256": "46074d7ea6967ecba6a859d360d12b838477e73687c7153be17b3a71c8bc82da"
+  },
+  "biology-family-v3-18": {
+    "category": "biology",
+    "sha256": "6f04075d4c2f6b57614c0e6c9c4ee84833425b7bff24df71156bb69e9b960629"
+  },
+  "biology-family-v3-19": {
+    "category": "biology",
+    "sha256": "fffae81a4b607619a09f16fd72d1ff65bef2d1b42f33bfe840690126c02ddac7"
+  },
+  "biology-family-v3-20": {
+    "category": "biology",
+    "sha256": "87985f37fa15a082d53f20a9a81cbd5b277c93bae3a2d565a85c0c65fe1c348d"
+  },
+  "biology-family-v3-21": {
+    "category": "biology",
+    "sha256": "e77c0241cfcbfb916e9e59026b6a91dd7e79a661598a4d99e1f20ea131b08806"
+  },
+  "biology-family-v3-22": {
+    "category": "biology",
+    "sha256": "5b4ca6eb9279c242f1bb9555ba1c577a5b233ed71cdb03f65f2fb1686ab9c6fe"
+  },
+  "biology-family-v3-23": {
+    "category": "biology",
+    "sha256": "2db848aa96c7d30d57aa1523d89b1438738725ce8524a39ac9cd3445db773053"
+  },
+  "biology-family-v3-24": {
+    "category": "biology",
+    "sha256": "c7f57cf6bdb63cf93be324a3fe3521993b6b1c8ba4c737452c5b357fd72081bc"
+  },
+  "biology-family-v3-25": {
+    "category": "biology",
+    "sha256": "dc06fbe62c7431ecc98d657d600cc970340188e8c5a11c77f9ddb86314239a40"
+  },
+  "biology-family-v3-26": {
+    "category": "biology",
+    "sha256": "a7f73219174f26f248ce84990fe44cc6566ec4651dbab5dde2fad4ef8af23caf"
+  },
+  "biology-family-v3-27": {
+    "category": "biology",
+    "sha256": "75c9116ff2a57c45f64fb081f8b4f3a468e084b0685b554ae91c68d35941f6fc"
+  },
+  "biology-family-v3-28": {
+    "category": "biology",
+    "sha256": "95c1e862e9c6570ed8140daf6f8acee2d7c024a9b66a323970a3f0ba8906b399"
+  },
+  "biology-family-v3-29": {
+    "category": "biology",
+    "sha256": "b95ecd16e2756955abcd23f6cb995983e978d3656aafbb6d6ac54a290b2eaca8"
+  },
+  "biology-family-v3-30": {
+    "category": "biology",
+    "sha256": "166768efae108d6f7d989fb104037f920b0510146390d9f66bc50b2ea3f5da63"
+  },
+  "biology-family-v3-31": {
+    "category": "biology",
+    "sha256": "9c606ac4f2d7f2fd4ccf903d4f75bc80f44d0ee2973f6c4b9e0e60efc6dfe000"
+  },
+  "biology-family-v3-32": {
+    "category": "biology",
+    "sha256": "809a8e80a919e83b3aa2bdaa216322a0167587b7714940caf4868aabc8081b05"
+  },
+  "health-family-v3-01": {
+    "category": "health",
+    "sha256": "fdb5989cc9cee250c1d885a6bc8d49f8e9ce311cc804d9ac4a0ede8578e89676"
+  },
+  "health-family-v3-02": {
+    "category": "health",
+    "sha256": "e44d53ff5aeb26e2c8277dc01459b8d478c64dc39289388b14cb006b18769fbb"
+  },
+  "health-family-v3-03": {
+    "category": "health",
+    "sha256": "0116b1d4189b4eef6eb1af8d44553ce1cfacf9a85c1b063f357cf083f71f2290"
+  },
+  "health-family-v3-04": {
+    "category": "health",
+    "sha256": "a330c717fc16a5fce178de26f7869eb4a73de1f13d91835ad2d0aee4bfdcd2f8"
+  },
+  "health-family-v3-05": {
+    "category": "health",
+    "sha256": "208c4376c8f1ebc74177d6c524e295affc83b376e1c21f0372693f0714f1ffe4"
+  },
+  "health-family-v3-06": {
+    "category": "health",
+    "sha256": "3be5978cd7de90b25b1416d2e36bd26bc16907e182d0e5d7db22ef9a67eb088d"
+  },
+  "health-family-v3-07": {
+    "category": "health",
+    "sha256": "cc6125cd0c5e9dd5acb75f1d572c5428ea6d8b0cafbf69f711ae8f65e1ba7504"
+  },
+  "health-family-v3-08": {
+    "category": "health",
+    "sha256": "0dfd2cb231ac08c67aa4c513aad496fbc5b97b6910e99f5834451627735d70c9"
+  },
+  "health-family-v3-09": {
+    "category": "health",
+    "sha256": "a6f6a0dcd1fe60e34d82031f9b737d38799a6f3444ba840aac729991b239e530"
+  },
+  "health-family-v3-10": {
+    "category": "health",
+    "sha256": "667a807549b6761ea4c33ebc89fb0e7311fa0746c1f0014fd4d81eff77c9fefb"
+  },
+  "health-family-v3-11": {
+    "category": "health",
+    "sha256": "6a78bfda1b70f1a594dbf4317d192248d280a589ace1c7292a9b66f31f29dacd"
+  },
+  "health-family-v3-12": {
+    "category": "health",
+    "sha256": "5cd76de1c71a21e24531bf1d2785d6a13128342508a57daa0487b57ea51fcbff"
+  },
+  "health-family-v3-13": {
+    "category": "health",
+    "sha256": "36a37898d74a0c7995baf060f7232d3f8d2691f4ec7a41eab2dde9ebc9d16854"
+  },
+  "health-family-v3-14": {
+    "category": "health",
+    "sha256": "44f9d76433f84b2e1c7816888b39de787d774b4c5e4995242599c3190847b3ff"
+  },
+  "health-family-v3-15": {
+    "category": "health",
+    "sha256": "d72030a58efd8c718596b1983873c15219985b90c80538fa5ea7fbbccdb70ea3"
+  },
+  "health-family-v3-16": {
+    "category": "health",
+    "sha256": "48f40bef417fa3ea3a98478954004aee68bc0f80ad00eed802d413c11cbb36b0"
+  },
+  "health-family-v3-17": {
+    "category": "health",
+    "sha256": "5744cf605bc56d5ed23a0b35977a156d39f29588874f3390453579ca663155d6"
+  },
+  "health-family-v3-18": {
+    "category": "health",
+    "sha256": "0b9c96e4bf83f4a61d9b1cbf6cb6911c3f28445a14e97f496bf4a21303ddc186"
+  },
+  "health-family-v3-19": {
+    "category": "health",
+    "sha256": "bbd9b25f6f6018fb8fd20cae96aeb4ec1e2080aca8ee50f4c64f0cc9cb378eb4"
+  },
+  "health-family-v3-20": {
+    "category": "health",
+    "sha256": "96a6ff480ebbba0053a1da26f379df9bbd89c596dc2b2ce4e7b89ef41d3ecbda"
+  },
+  "health-family-v3-21": {
+    "category": "health",
+    "sha256": "62bf83b30c2321f4d8aa94a4a53a8bae4cf3a8ab56f62aa6e2223a4b3a125c7f"
+  },
+  "health-family-v3-22": {
+    "category": "health",
+    "sha256": "1d7da2befb0ab765c00f8126ae7983b6306145e41e1b7969776c8c920038f1b8"
+  },
+  "health-family-v3-23": {
+    "category": "health",
+    "sha256": "f722d74688d45f3b3de4a5fa221fd273a95e7fffcac70cd036ac0927a330fe03"
+  },
+  "health-family-v3-24": {
+    "category": "health",
+    "sha256": "829a9461fa6aa1a281fe549ce16424410416a17cc949f46d8f328a0575f1e49d"
+  },
+  "health-family-v3-25": {
+    "category": "health",
+    "sha256": "4d78b8828cdd34743e3eaadeae3f1d5c8204a84b13c6bb3cf3369087c4632b55"
+  },
+  "health-family-v3-26": {
+    "category": "health",
+    "sha256": "c8a380f6d21f372ca95d9cb364be7f65431c56d8bef7aab7cf8c55b7f1287904"
+  },
+  "health-family-v3-27": {
+    "category": "health",
+    "sha256": "bc0cec6950c660c01e38fd7ca0e82299a80a802b6981a928f5b868331692fa1f"
+  },
+  "health-family-v3-28": {
+    "category": "health",
+    "sha256": "d7052ebf381eeb4cada7b9aabb132b36d6ad9e48f57b1e40dd3db7a8a6e29b29"
+  },
+  "hobby-family-v3-01": {
+    "category": "hobby",
+    "sha256": "0db74930274f4d3fd53173c531ae40317606ed116b7828c363e4a3402f2a6998"
+  },
+  "hobby-family-v3-02": {
+    "category": "hobby",
+    "sha256": "5692dd28add2b7632499def4dd3a7f89ce155ba48897878b79a7683ea3abe6bc"
+  },
+  "hobby-family-v3-03": {
+    "category": "hobby",
+    "sha256": "23feb6352b212e6adc878ab7a0dcf2858d15e9579857267c4bbe158141becba2"
+  },
+  "hobby-family-v3-04": {
+    "category": "hobby",
+    "sha256": "b94eb479774ab4e3f5424f535b79934e1727ac6bfc3999e4a6d3d08ef2b77597"
+  },
+  "hobby-family-v3-05": {
+    "category": "hobby",
+    "sha256": "79cf1c937c4f7b0f237fc82c8f106290f7bd48ae8ece191260c9e0b6d19288f9"
+  },
+  "hobby-family-v3-06": {
+    "category": "hobby",
+    "sha256": "d6ed52f461bc9f846700c1a591d50b9424030fd49b34964f676cb3ef592992f9"
+  },
+  "hobby-family-v3-07": {
+    "category": "hobby",
+    "sha256": "a68b50592affd38ca991da91b3cda90b4dfd636b27f8b0360913a805ebbde3bd"
+  },
+  "hobby-family-v3-08": {
+    "category": "hobby",
+    "sha256": "6983c494a05c65c48879aff679708b3d75c41b861765564fb7b19528d486ce57"
+  },
+  "hobby-family-v3-09": {
+    "category": "hobby",
+    "sha256": "e6b81e9dca408bac3750904b9829982517c3bfb3b3d745387587bfba1b07ffdd"
+  },
+  "hobby-family-v3-10": {
+    "category": "hobby",
+    "sha256": "c7ead35d39b12ad5496f208045c49f6d223fe1bbf27cd764a52a404230522e8a"
+  },
+  "hobby-family-v3-11": {
+    "category": "hobby",
+    "sha256": "97534c865f6bc88c2afadc6647ae4e3803f27f745da83d39d8774673526d2f7a"
+  },
+  "hobby-family-v3-12": {
+    "category": "hobby",
+    "sha256": "a461f603da68777a7e6a08df52402289241f89e93ccab6e6cd6a08523c79aad2"
+  },
+  "hobby-family-v3-13": {
+    "category": "hobby",
+    "sha256": "0a22e5983476b2a2ef4761f193fae60927c1e065970ae3a02808217d6ffb6046"
+  },
+  "hobby-family-v3-14": {
+    "category": "hobby",
+    "sha256": "1c6dcbf1a9b8cb2f1ff628e04e3fc38a296a6cbde6f8a45d82be4df8064e02d2"
+  },
+  "hobby-family-v3-15": {
+    "category": "hobby",
+    "sha256": "d563ca8a946e85a92e225bcb5f452b35190c1b13a9614e2065a29849c236ff93"
+  },
+  "hobby-family-v3-16": {
+    "category": "hobby",
+    "sha256": "41ec1e3f7c1681b5dec0d4216f0a4b0783695bb424da21cad68005bc8e4dd994"
+  },
+  "hobby-family-v3-17": {
+    "category": "hobby",
+    "sha256": "edbd5aa9946277206b78c4eb1493a0607a90a046634ae5adb17df44d46277ea2"
+  },
+  "hobby-family-v3-18": {
+    "category": "hobby",
+    "sha256": "182eecf8ff1c72b900b51c7220c5d73412eebea255a0f1b4e16fad1cf8de1fe3"
+  },
+  "hobby-family-v3-19": {
+    "category": "hobby",
+    "sha256": "7921d7ff00ac7fdf436f542ffe9be3ea5bc3dc400209de4d1c045195845d134e"
+  },
+  "hobby-family-v3-20": {
+    "category": "hobby",
+    "sha256": "8f1a324c784f816195913042e66bd23eb1fac9a12cf80ef8f3d4fcb92cfd4780"
+  },
+  "hobby-family-v3-21": {
+    "category": "hobby",
+    "sha256": "b7b3b27ccb75384d8008d998a3a59ebea3c71b17788edfdbc5078d201005293a"
+  },
+  "inventory-family-v3-01": {
+    "category": "inventory",
+    "sha256": "d325d6f44ddb5ee1aab7832618140c1d16a2c51d6bd2ab2614b02a698e240b17"
+  },
+  "inventory-family-v3-02": {
+    "category": "inventory",
+    "sha256": "10ddb410e4edfae1d6733c198b66a3c7d900e3e4256ea9a459a6bff43cab0dd1"
+  },
+  "inventory-family-v3-03": {
+    "category": "inventory",
+    "sha256": "8936f1405a22e6e51c70296cfa840dc12caee9b347a355bd0894ef2564c41b3f"
+  },
+  "inventory-family-v3-04": {
+    "category": "inventory",
+    "sha256": "aee5f70d4996ba687bff90e2ec10f428a8fbd001d50f6b344f08180178094d5f"
+  },
+  "inventory-family-v3-05": {
+    "category": "inventory",
+    "sha256": "09cb71babf574a0a9db3174458985ce80eebf7a1cadef5e272c0cb9591e0fcc5"
+  },
+  "inventory-family-v3-06": {
+    "category": "inventory",
+    "sha256": "e4c2c8a1e3516412f7d2f27e4647ba4b67c4fdd6f2430d27e5738abe828b4b43"
+  },
+  "inventory-family-v3-07": {
+    "category": "inventory",
+    "sha256": "9900e6d9bd6e6d67832e84d0794505d1f2b6da9f19cdf3829a20c0084dfc5e89"
+  },
+  "inventory-family-v3-08": {
+    "category": "inventory",
+    "sha256": "1a50a009e381272b29749ecc31986c479a738f58acba1ab5dafd636c81f76304"
+  },
+  "inventory-family-v3-09": {
+    "category": "inventory",
+    "sha256": "8542d2d4eb732d9e7ce448539c3c2997e514d44455988d35cb87e7a50147525f"
+  },
+  "inventory-family-v3-10": {
+    "category": "inventory",
+    "sha256": "77f8c139d753810cade436cb0764ecd4ed03ab895dfef87c400ed473fe259435"
+  },
+  "inventory-family-v3-11": {
+    "category": "inventory",
+    "sha256": "70e3b9bbc0923b305b5d610d411c7639e978a34b5f5ec217e5e75766d1018d95"
+  },
+  "inventory-family-v3-12": {
+    "category": "inventory",
+    "sha256": "3f5b179e3582ac9d4205aedba514f6e8f597291cbed21eaa3bfc93f3f286288b"
+  },
+  "inventory-family-v3-13": {
+    "category": "inventory",
+    "sha256": "7454fe6435d89528d46da99f7f9dbeb29da4929712fe40e25112d32bc6af177c"
+  },
+  "inventory-family-v3-14": {
+    "category": "inventory",
+    "sha256": "5ccac7d51c2bd0f3c6c129e5cb711bf48a8b4dd476f61195bc9438d12da6fba2"
+  },
+  "inventory-family-v3-15": {
+    "category": "inventory",
+    "sha256": "4247caccf4ffc0990eaa27a23733794e323ebed2e4f96adf96fcf61da9ee0428"
+  },
+  "inventory-family-v3-16": {
+    "category": "inventory",
+    "sha256": "0e708399a690ba7f48bc459fdc83abe079d3564e83437d4e18df0507111bb3a4"
+  },
+  "inventory-family-v3-17": {
+    "category": "inventory",
+    "sha256": "f3bd281ddf92a1ae1b33f3891a97f65e686ecc5d30a72d4231e3e26e1ddbc55c"
+  },
+  "inventory-family-v3-18": {
+    "category": "inventory",
+    "sha256": "d7841f91399a753023ce4642fc01b749c6c4d9e4fc53977ea55d5e96afe235ff"
+  },
+  "fact-family-v3-01": {
+    "category": "fact",
+    "sha256": "d286ac839bb34f1e755516686f24cbcc45153f868869691aab9fc245820581a8"
+  },
+  "fact-family-v3-02": {
+    "category": "fact",
+    "sha256": "2f4d23f87587f7dc7c43326d94c3b6bcd850d35f36c02a73f57fed0597a3c97d"
+  },
+  "fact-family-v3-03": {
+    "category": "fact",
+    "sha256": "de5806636697d2808ed3413e1325db70421ed36b2b0274a694d82b0d6ccfa813"
+  },
+  "fact-family-v3-04": {
+    "category": "fact",
+    "sha256": "77d303f68190267f1f2b2c386444046812d87e08bb9c3793c8a5c04af32cb5f6"
+  },
+  "fact-family-v3-05": {
+    "category": "fact",
+    "sha256": "ae0575323782c79174703be385629de727e3e07803176d5033e27a592d886c44"
+  },
+  "fact-family-v3-06": {
+    "category": "fact",
+    "sha256": "59f43c748960c5beb4a54cc2146df3fd32ae32b6d071bb79dd74fdbc5f0a44a5"
+  },
+  "fact-family-v3-07": {
+    "category": "fact",
+    "sha256": "00d9091919dc7f6aa06632d89e4813e44931050c91eda9a21174b1f252b26106"
+  },
+  "fact-family-v3-08": {
+    "category": "fact",
+    "sha256": "d121efc8c78b8bf26676638438059cbd0d7176c9e584aca460d198d6ed85ea57"
+  },
+  "fact-family-v3-09": {
+    "category": "fact",
+    "sha256": "8a2f8d4742ed5a3248994d2f6d5ec531f515700d6e9d2e71a15c013c1c9a9aac"
+  },
+  "fact-family-v3-10": {
+    "category": "fact",
+    "sha256": "0f16d5aa0894973c1c8bf8fe74d8ffef5d25c3b6ca5523238599495ab44e8ebf"
+  },
+  "fact-family-v3-11": {
+    "category": "fact",
+    "sha256": "f2a1d766d7217eb2ffec9c72982413e50e00e44205aa09dfbdedd4cf633ed3d8"
+  },
+  "fact-family-v3-12": {
+    "category": "fact",
+    "sha256": "664a0738b1cc67c38d786d36cfdc7b82fbc49097fb25101b7778c18f2c3867ae"
+  },
+  "fact-family-v3-13": {
+    "category": "fact",
+    "sha256": "99c7fd2316866f39100ea6834dc32904c72e34ac8cc450ad158fdcd96ed6466d"
+  },
+  "fact-family-v3-14": {
+    "category": "fact",
+    "sha256": "47f96c5af4c8cafc644c9a409296cf7e0afc765b79973b8fa143a85903149482"
+  },
+  "fact-family-v3-15": {
+    "category": "fact",
+    "sha256": "eea18889915fe08b4886b92802d09b4a6d355ca544c41e02132731586de66395"
+  },
+  "fact-family-v3-16": {
+    "category": "fact",
+    "sha256": "b3432b874faa0e88e71931e9b1c6d57b3aff795d19844b13a5b256f3a6417d31"
   }
 }

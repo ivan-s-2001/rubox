@@ -11,30 +11,30 @@ import {familyPack,adultPack,familyCardAllowed,scenarioIdsFor} from './audience.
 import {createGame,validatePack} from './rules.ts';
 import {scenario} from './scenario.mjs';
 import {table,run} from './demo.mjs';
-const adultId=x=>x.id.includes('-adult-v2-');
+const adultId=x=>/-adult-v[23]-/.test(x.id);
 const allNew=Object.values(adultContentCards).flat();
 const newTexts=new Set(allNew.map(c=>c.text));
 
-test('114 original adult-only cards, globally unique IDs, all six categories, no family collisions',()=>{
+test('169 original adult-only cards, globally unique IDs, all six categories, no family collisions',()=>{
   assert.equal(content.schema,'rubox-bunker-adult-content');
   assert.equal(content.version,1);
   assert.deepEqual(Object.keys(adultContentCards),classic.categories.map(c=>c.id));
-  assert.deepEqual(Object.values(adultContentCards).map(c=>c.length),[20,14,18,18,20,24]);
-  assert.equal(allNew.length,114);
-  assert.equal(new Set(allNew.map(c=>c.id)).size,114);
-  assert.equal(newTexts.size,114);
+  assert.deepEqual(Object.values(adultContentCards).map(c=>c.length),[30,30,28,27,29,25]);
+  assert.equal(allNew.length,169);
+  assert.equal(new Set(allNew.map(c=>c.id)).size,169);
+  assert.equal(newTexts.size,169);
   for(const [category,cards] of Object.entries(adultContentCards)){
     for(const card of cards){
-      assert.match(card.id,new RegExp('^'+category+'-adult-v2-\\d{2}$'));
+      assert.match(card.id,new RegExp('^'+category+'-adult-v[23]-\\d{2}$'));
       assert(card.text.length>0&&card.text.length<=54);
       assert(!familyCardAllowed(category,card));
       assert(!familyCardAllowed(category,{...card,id:'fact-classic-01'}));
     }
   }
   const family=validatePack(familyPack(classic)),adult=validatePack(adultPack(classic));
-  assert.equal(family.categories.reduce((n,c)=>n+c.cards.length,0),237);
-  assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),362);
-  assert.equal(adult.categories.flatMap(c=>c.cards).filter(adultId).length,114);
+  assert.equal(family.categories.reduce((n,c)=>n+c.cards.length,0),360);
+  assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),540);
+  assert.equal(adult.categories.flatMap(c=>c.cards).filter(adultId).length,169);
   for(const c of family.categories){
     assert(c.cards.length>=16);
     assert(c.cards.every(card=>familyCardAllowed(c.id,card)&&!adultId(card)&&!newTexts.has(card.text)));
@@ -92,7 +92,7 @@ test('real deterministic dealing 4–16 x 48 seeds, coverage and family separati
       }
     }
   }
-  assert.equal(reached.size,114);
+  assert.equal(reached.size,169);
   assert(Math.min(...counts)>12);
   console.log('16 players: min/max/mean fresh adult cards:',Math.min(...counts),Math.max(...counts),(counts.reduce((a,b)=>a+b)/counts.length).toFixed(1));
   for(const count of [5,16])for(const audience of ['family','adult']){
