@@ -20,7 +20,14 @@ jobs:
         shell: pwsh
         working-directory: desktop
         run: |
-          node -e "const fs=require('fs');const p=require('./package.json');p.build.appId='ru.rubox.bunker.skinprobe';p.build.artifactName='Shlyuz-SkinProbe-Setup.exe';p.build.files=['electron.cjs','package.json'];p.build.asarUnpack=[];p.build.extraResources=[];fs.writeFileSync('package.json',JSON.stringify(p,null,2));fs.writeFileSync('electron.cjs',\"require('electron').app.whenReady(()=>require('electron').app.quit())\");"
+          $p=Get-Content package.json -Raw | ConvertFrom-Json
+          $p.build.appId='ru.rubox.bunker.skinprobe'
+          $p.build.artifactName='Shlyuz-SkinProbe-Setup.exe'
+          $p.build.files=@('electron.cjs','package.json')
+          $p.build.asarUnpack=@()
+          $p.build.extraResources=@()
+          $p | ConvertTo-Json -Depth 20 | Set-Content package.json -Encoding utf8NoBOM
+          "require('electron').app.whenReady(()=>require('electron').app.quit())" | Set-Content electron.cjs -Encoding utf8NoBOM
           npm run dist:win
       - name: Actual Windows native wizard screenshots
         shell: pwsh
