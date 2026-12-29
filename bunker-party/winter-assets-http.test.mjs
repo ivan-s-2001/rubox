@@ -17,12 +17,12 @@ function images(root,prefix='',neutral=false){const list=[];for(const e of readd
 test('all original and seasonal visible files are present, uniquely mapped, and every HTTP root returns its exact packaged bytes',async()=>{
  const useBundle=process.env.RUBOX_RUNTIME_BUNDLE==='1', live=process.env.RUBOX_LIVE_BASE;
  const sourceRoot=fileURLToPath(new URL('./public/',import.meta.url));
- assert.equal(Object.keys(originals).length,763);assert.equal(Object.keys(seasonal).length,774);
+ assert.equal(Object.keys(originals).length,763);assert.equal(Object.keys(seasonal).length,782);
  assert.deepEqual(images(sourceRoot,'',true),Object.keys(originals).sort());
  assert.deepEqual(images(join(sourceRoot,'new')),Object.keys(seasonal).sort());
- assert.equal(Object.values(originals).filter(v=>v.status==='winter-redrawn').length,270);
- assert.equal(Object.values(originals).filter(v=>v.status==='duplicate-pending-redraw').length,493);
- assert.equal(Object.keys(manifest.newVisuals).length,11);
+ assert.equal(Object.values(originals).filter(v=>v.status==='winter-redrawn').length,287);
+ assert.equal(Object.values(originals).filter(v=>v.status==='duplicate-pending-redraw').length,476);
+ assert.equal(Object.keys(manifest.newVisuals).length,19);
  const root=useBundle?fileURLToPath(new URL('../desktop/web/',import.meta.url)):sourceRoot;
  if(useBundle){assert.deepEqual(images(root,'',true),Object.keys(originals).sort());assert.deepEqual(images(join(root,'new')),Object.keys(seasonal).sort());}
  const start=useBundle?createRequire(import.meta.url)(fileURLToPath(new URL('../desktop/server.cjs',import.meta.url))).startServer:startServer;
@@ -39,7 +39,7 @@ test('all original and seasonal visible files are present, uniquely mapped, and 
    if(useBundle)assert.equal(digest(readFileSync(join(root,path))),hash,'bundle '+path);
    checked++; totalBytes+=bytes.length;
   }));
-  assert.equal(checked,1537);
-  console.log(JSON.stringify({checked,totalBytes,neutral:763,winter:774,redrawnOriginals:270,pending:493,additional:11,mode:live?'installed-http':useBundle?'bundled-http':'source-http'}));
+  assert.equal(checked,1545);
+  console.log(JSON.stringify({checked,totalBytes,neutral:763,winter:782,redrawnOriginals:287,pending:476,additional:19,mode:live?'installed-http':useBundle?'bundled-http':'source-http'}));
  }finally{if(server)await server.close();}
 });

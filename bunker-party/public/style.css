@@ -2099,3 +2099,41 @@ dialog button {
 .tv[data-theme="new-year"] .broadcast-card.has-winter-detail .broadcast-title{font-size:clamp(1.3em,2.4vw,2.35em);line-height:1.13;}
 .tv[data-theme="new-year"] .broadcast-card.has-winter-detail .winter-card-note{color:#343b39;font:650 clamp(14px,1.35vw,22px)/1.32 Manrope,Arial,sans-serif;text-align:center;margin:0;width:94%;overflow-wrap:anywhere;}
 .tv[data-theme="new-year"] .broadcast-shelter .winter-room-note,.tv[data-theme="new-year"] .broadcast-discovery .winter-room-note{color:#f0e2c4;line-height:1.45;font-size:.92em;max-width:none;overflow-wrap:anywhere;}
+
+/* Dense discussion retains the full public nickname and status. When one
+   characteristic is selected for TV, use the existing recap row for status. */
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)) .broadcast-player-info > strong{grid-column:2/-1}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)) .broadcast-player-info > span{grid-row:3;grid-column:3;font-size:.66em;white-space:nowrap;align-self:center}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)) .broadcast-more{grid-row:3;grid-column:1/3;font-size:.67em;margin-top:0;align-self:center}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16{gap:.27em}
+.tv[data-theme="new-year"] .broadcast-discussion:has(.dossiers.grid16) .broadcast-heading .broadcast-title{font-size:2.4em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)){padding-block:.18em;gap:.08em .35em;grid-template-rows:auto minmax(min-content,1fr) auto;align-content:stretch}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)) .broadcast-open{padding-bottom:.12em;align-self:start}
+/* Light paper should carry ink rather than an ambient wall-caption shadow. */
+.tv[data-theme="new-year"] .broadcast-card.has-winter-detail .winter-card-note{text-shadow:none;color:#343b39}
+/* Disaster description has couch-distance body type; leave the right-hand
+   environment intact and retain the original restrained wordmark. */
+.tv[data-theme="new-year"] .broadcast-catastrophe:not(.long-copy) p{font-size:clamp(18px,1.56vw,29px);line-height:1.42;max-width:57ch;text-wrap:pretty}
+/* Sparse first-round dossiers have real spatial headroom. Give the public
+   profession and its illustration the focal point instead of empty metal. */
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)){grid-template-columns:3.6em minmax(0,1fr) auto;gap:.4em .65em;padding:.65em .75em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-face{width:3.6em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-player-info > strong{font-size:1.16em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-player-info > span{font-size:.79em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-open{padding:.48em 0;gap:.65em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-open img{width:3.1em;height:3.1em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-open small{font-size:.8em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-open b{font-size:1.22em;line-height:1.22}
+/* The vote roster has less text than discussion. Use that space for faces
+   and complete names instead of redundant dark card interior. */
+.tv[data-theme="new-year"] .broadcast-vote .broadcast-grid.candidates.grid16 .broadcast-face{width:3.4em}
+.tv[data-theme="new-year"] .broadcast-vote .broadcast-grid.candidates.grid16 .broadcast-player-info strong{font-size:1.08em;line-height:1.16}
+.tv[data-theme="new-year"] .broadcast-vote .broadcast-grid.candidates.grid16 .broadcast-player-info > span{font-size:.77em}
+
+/* Compact public power strip: a readable card announcement, not a row of
+   postage stamps. Its own footer track must never cover the active dossier. */
+.tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer{font-size:.92em;max-width:42%;padding:.24em .44em;gap:.45em;min-width:0}
+.tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer .ability-card-illustration{width:1.75em;height:1.75em}
+.tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer .ability-effect-copy .broadcast-kicker{font-size:.78em;line-height:1.14}
+.tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer .ability-effect-copy b{font-size:1em;line-height:1.15;overflow-wrap:anywhere}
+.tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer :is(.ability-before,.ability-after) span{font-size:.72em}

@@ -211,7 +211,7 @@ function sceneArt() {
   );
 }
 function incident(n) {
-  const story=winterStory(n);if(story)return art("cat"+num(({climate:5,cosmic:13,technology:8,mystery:10,anomaly:11,conflict:15})[story.music]??5));
+  const story=winterStory(n);if(story)return art(story.incident||"cat05");
   return art(
     "cat" +
       num(

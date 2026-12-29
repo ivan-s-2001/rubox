@@ -662,7 +662,7 @@ function syncTVAbilityQueue(){
     tvAbilityTimer=setTimeout(()=>{
       tvAbilityTimer=0;tvAbilityActive=null;
       if(v?.tv&&((ph==="intro"&&v.introBeat==="briefing")||["round","reveal","discussion","vote","runoff","defense","elimination","threat","final"].includes(ph))){render();syncNarration(v);}
-    },820);
+    },v.config?.newYear===true?1800:820);
   }
 }
 function tvCurrentAbility(){return tvAbilityActive||(ph==="discussion"&&v.lastAbility?.round===v.round?v.lastAbility:null);}
@@ -722,7 +722,7 @@ function tvAbilityStrip(event,compact=false) {
 function animatePublicAbility(event) {
   const strip=main.querySelector(".broadcast-ability");
   if(!strip||!event)return;
-  strip.animate([{opacity:.15,transform:"translateX(12px)"},{opacity:1,transform:"translateX(0)"}],{duration:420});
+  strip.animate([{opacity:.15,transform:"translateX(12px)"},{opacity:1,transform:"translateX(0)"}],{duration:v.config?.newYear===true?240:420});
   const first=strip.querySelector(".ability-before"),second=strip.querySelector(".ability-after"),arrow=strip.querySelector(".ability-effect-arrow");
   const opts={duration:460,easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"};
   if(abilityOp(event)==="reveal"){
@@ -760,7 +760,7 @@ function tvStage() {
   const r=v.result, a=v.activeId;
   switch(ph) {
     case "intro":
-      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe">'+tvLabel('ЧРЕЗВЫЧАЙНОЕ ПОЛОЖЕНИЕ · СЦЕНАРИЙ '+scenarioDisplayId(sc.id))+scenarioWordmark(sc.id,"broadcast-wordmark",sc.title)+'<p>'+esc(sc.description)+'</p><div class="broadcast-seal">'+art("badge09")+'<span>Ознакомьтесь с обстановкой</span></div></div>';
+      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe'+(v.config?.newYear===true&&String(sc.description??"").length>420?" long-copy":"")+'">'+tvLabel('ЧРЕЗВЫЧАЙНОЕ ПОЛОЖЕНИЕ · СЦЕНАРИЙ '+scenarioDisplayId(sc.id))+scenarioWordmark(sc.id,"broadcast-wordmark",sc.title)+'<p>'+esc(sc.description)+'</p><div class="broadcast-seal">'+art("badge09")+'<span>Ознакомьтесь с обстановкой</span></div></div>';
       if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div>'+tvLabel('ДОСЬЕ УБЕЖИЩА')+tvTitle('Бункер № '+scenarioDisplayId(sc.id))+(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p>')+'</div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
       return '<div class="broadcast-brief">'+tvLabel('РАЗДАЧА')+tvTitle('Мест всего '+v.capacity)+'<p>В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.</p>'+tvGroup(ps,()=>'<span>Досье получено</span>')+'</div>';
     case "round":{
@@ -1270,11 +1270,15 @@ function labelItems(root) {
   for (const el of root.querySelectorAll("button[data-key]")) {
     const [key, id] = el.dataset.key.split(":");
     if (key === "set") {
-      el.setAttribute("role", "switch");
-      el.setAttribute(
-        "aria-checked",
-        String([true, "fast", "abilities"].includes(v.config[id])),
-      );
+      // A three-state card mode and a named audience choice are cycling
+      // buttons, not on/off switches. Their visible label names the value.
+      if (id === "audience" || id === "specialMode") {
+        el.removeAttribute("role");
+        el.removeAttribute("aria-checked");
+      } else {
+        el.setAttribute("role", "switch");
+        el.setAttribute("aria-checked", String([true, "fast"].includes(v.config[id])));
+      }
     }
     if (key === "av") {
       el.setAttribute("aria-label", portraits[id - 1]);

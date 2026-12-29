@@ -152,3 +152,41 @@
 
 .phone[data-theme="new-year"] .winter-card-note{display:block;color:#e5dfce;font:500 13px/1.45 Manrope,Arial,sans-serif;overflow-wrap:anywhere;text-transform:none;text-shadow:none;margin:3px 0;}
 .phone[data-theme="new-year"] .winter-room-note{border-left:2px solid #d5bd85;padding-left:9px;color:#e5dfce;line-height:1.5;overflow-wrap:anywhere;}
+
+
+/* Winter controller craft: keep the table's task ahead of testing tools,
+   and let the existing printed stock distinguish a card from the apparatus. */
+.phone[data-theme="new-year"] .phone-testing-tools .bot-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
+.phone[data-theme="new-year"] .phone-testing-tools .bot-controls>h3,
+.phone[data-theme="new-year"] .phone-testing-tools .bot-controls>.hint{grid-column:1/-1}
+.phone[data-theme="new-year"] .phone-testing-tools .bot-controls>button{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.phone[data-theme="new-year"] button.danger:not(.row){--skin:url(a/btn_red_normal.webp)}
+.phone[data-theme="new-year"] button.danger:not(.row):hover{--skin:url(a/btn_red_hover.webp)}
+.phone[data-theme="new-year"] button.danger:not(.row):active{--skin:url(a/btn_red_pressed.webp)}
+.phone[data-theme="new-year"] button.danger:not(.row):disabled{--skin:url(a/btn_red_disabled.webp)}
+.phone[data-theme="new-year"] .phone-card.row.open,
+.phone[data-theme="new-year"] .phone-revealed-card{
+ background:url(a/tile_aged_manila_paper.webp) center/220px;
+ border:3px solid transparent;border-image:url(a/frame_hollow_brass.webp) 34/3px/0 stretch;
+ color:#232b28;box-shadow:none;
+}
+.phone[data-theme="new-year"] .phone-card.row.open{min-height:72px}
+.phone[data-theme="new-year"] .phone-card.row.open .phone-card-copy b{color:#232b28;font-size:15px}
+.phone[data-theme="new-year"] .phone-card.row.open small,
+.phone[data-theme="new-year"] .phone-revealed-card .phone-kicker{color:#604827}
+.phone[data-theme="new-year"] .phone-card.row.open .phone-card-state{color:#4b371a;font-weight:800;font-size:11px}
+.phone[data-theme="new-year"] .phone-revealed-card h2{color:#232b28;text-shadow:none}
+.phone[data-theme="new-year"] :is(.phone-revealed-card,.phone-card.row.open) .winter-card-note{color:#35423f}
+
+/* The olive relief is a picture, so preserve its edge and put a restrained
+   dark ink panel over the inner texture behind these 13px labels. */
+.phone[data-theme="new-year"] dialog[data-menu="settings"] button.wide:not(.gold):not(.danger){
+ position:relative;isolation:isolate;
+}
+.phone[data-theme="new-year"] dialog[data-menu="settings"] button.wide:not(.gold):not(.danger):before{
+ content:"";position:absolute;inset:1px;z-index:-1;background:#0d1519a6;pointer-events:none;
+}
+/* Native focus scrolling must leave the fixed phone navigation and the
+   sticky game status outside the focused control's visual rectangle. */
+html:has(body.phone){scroll-padding-block-start:calc(100px + env(safe-area-inset-top));scroll-padding-block-end:calc(86px + env(safe-area-inset-bottom))}
+@media (max-height:500px) and (orientation:landscape){html:has(body.phone){scroll-padding-block-start:calc(12px + env(safe-area-inset-top));scroll-padding-block-end:calc(68px + env(safe-area-inset-bottom))}}

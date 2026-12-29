@@ -44,7 +44,7 @@ test('explicit replacement slots preserve most neutral cards, filter adult extra
   for(const [category,list] of Object.entries(content.categories))for(const c of list){const card=winter.categories.find(x=>x.id===category).cards;const allowed=audience==='adult'||c.audience==='family';assert.equal(card.some(x=>x.id===c.id),allowed,c.id);if(allowed&&c.replaces)assert(!card.some(x=>x.id===c.replaces),c.replaces);if(audience==='family'&&allowed)assert(familyTextAllowed(c.text),c.id);}
   assert.deepEqual(winter.categories.find(c=>c.id==='biology').cards,validatePack(base).categories.find(c=>c.id==='biology').cards);
   const assets=winterCatalog(audience);for(const x of Object.values(assets.cards))assert(readFileSync(new URL('./public/new/a/'+x.image,import.meta.url)).length>0);
-  for(const x of Object.values(assets.scenarios)){assert(readFileSync(new URL('./public/new/'+x.art,import.meta.url)).length>0);if(x.logo)assert(readFileSync(new URL('./public/new/a/'+x.logo+'.webp',import.meta.url)).length>0);}
+  for(const x of Object.values(assets.scenarios)){assert(readFileSync(new URL('./public/new/'+x.art,import.meta.url)).length>0);if(x.logo)assert(readFileSync(new URL('./public/new/a/'+x.logo+'.webp',import.meta.url)).length>0);if(x.incident)assert(readFileSync(new URL('./public/new/a/'+x.incident+'.webp',import.meta.url)).length>0);}
  }
 });
 test('unreviewed or rejected replacement slots never display mismatched card or scenario art',()=>{
@@ -58,9 +58,10 @@ test('unreviewed or rejected replacement slots never display mismatched card or 
 test('all 60 new winter cards and 8 titles have individually reviewed matched assets',()=>{
  const c=winterCatalog('adult');assert.equal(Object.keys(c.cards).length,60);assert.equal(Object.keys(c.scenarios).length,8);for(const list of Object.values(content.categories))for(const item of list){const rel='a/'+(item.replacementArt??item.id)+'.webp';const m=manifest.visuals[rel]??manifest.newVisuals?.[rel];assert.equal(m?.contentId,item.id,item.id);assert.equal(m?.status,'winter-redrawn',item.id);assert.equal(c.cards[item.id].image,rel.slice(2),item.id);}
  for(const item of content.scenarios){const rel='a/'+(item.logoSlot??item.logo)+'.webp';const m=manifest.visuals[rel];assert.equal(m.contentId,item.id);assert.equal(m.bakedTitle,item.title);assert.equal(c.scenarios[item.id].logoBakedTitle,true);}
- assert.equal(Object.keys(manifest.newVisuals??{}).length,11);
+ assert.equal(Object.keys(manifest.newVisuals??{}).length,19);
 });
 test('all eight winter catastrophes have exact individually reviewed scene artwork',()=>{const catalog=winterCatalog('adult');for(const item of content.scenarios){const rel=item.artSlot??item.art;assert.equal(manifest.visuals[rel].contentId,item.id);assert.equal(manifest.visuals[rel].status,'winter-redrawn');assert.equal(catalog.scenarios[item.id].art,rel);}});
+test('all eight winter scenario symbols describe their actual story, not the soundtrack category',()=>{for(const audience of ['family','adult']){const c=winterCatalog(audience);for(const item of content.scenarios){const k='ny-cat'+item.id.slice(2),p='a/'+k+'.webp',m=manifest.newVisuals[p];assert.equal(m?.contentId,item.id,item.id);assert.equal(m?.status,'winter-redrawn');assert.deepEqual(m.size,[128,128]);assert(m.alpha);assert.equal(c.scenarios[item.id].incident,k);}}});
 test('all eight winter catastrophes support both audiences and 4/5/16-player shelter generation, rejected when off',()=>{
  for(const audience of ['family','adult'])for(const id of winterScenarioIds(audience))for(const n of [4,5,16]){
   const opts={audience,newYear:true,secret:true,risk:true,damage:true};const r=scenario(n,'winter-seed:'+id,id,opts);assert.equal(r.scenario.id,id);assert.equal(r.stages.length,5);assert(r.scenario.shelter.includes(String(Math.floor(n/2))+' мест'));assert(r.scenario.description.length>100);

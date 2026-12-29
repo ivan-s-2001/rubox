@@ -656,8 +656,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "605870e3863ff09b6c2a7563530b577b5cd71f7c4f9ab9bb906e55f19fd5f679",
-      "winterSha256": "605870e3863ff09b6c2a7563530b577b5cd71f7c4f9ab9bb906e55f19fd5f679",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "5b8b95e556718aba941b58dc6c75690a538b7dd675b4435f1c004bcebc7c708e",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-mutualReveal.webp": {
       "size": [
@@ -667,8 +668,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "cd5fe5ad3faacd00be5c1c0fbbd6769eb7ddc49cc98d20f1a84df712e711fa27",
-      "winterSha256": "cd5fe5ad3faacd00be5c1c0fbbd6769eb7ddc49cc98d20f1a84df712e711fa27",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "be00fa7cf03f06dd1c07eaa2675e155ea159cd547e8aa630c70f1a6e0908b38b",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekCategory.webp": {
       "size": [
@@ -678,8 +680,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "a727048ccfbb2b519abc6c1d1307a31c54316fd899b83fb6b840dcd25a33d3bb",
-      "winterSha256": "a727048ccfbb2b519abc6c1d1307a31c54316fd899b83fb6b840dcd25a33d3bb",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "b28b54d301812b23c2770321b7616a4c37f46d6dba4f44955669a4c2e15200b2",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekChosenPlus.webp": {
       "size": [
@@ -689,8 +692,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "da9eb7201a9cd4611a508bee30243228f36e0a363d862dd897c3a7ac3959d3ca",
-      "winterSha256": "da9eb7201a9cd4611a508bee30243228f36e0a363d862dd897c3a7ac3959d3ca",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "735a2cb687eaf191bb2b52133cd2a723eb09c1ba5e28a42085610b1bef7d0a8e",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekEveryoneRandom.webp": {
       "size": [
@@ -700,8 +704,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "86ab90e95699298e75f2a41e27afa4d6c88de93a1435e5fb6bd7b5c56ba03a83",
-      "winterSha256": "86ab90e95699298e75f2a41e27afa4d6c88de93a1435e5fb6bd7b5c56ba03a83",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "88477b4744922ad4e60e938b06b684ea2083f65bc4b751ffcc99b751dc6c93af",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekOther.webp": {
       "size": [
@@ -711,8 +716,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "1762ee85dfdcd10e4defe847881772041f206b89cd59ac1c1c037f07a165b32a",
-      "winterSha256": "1762ee85dfdcd10e4defe847881772041f206b89cd59ac1c1c037f07a165b32a",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "3b7621fe9c8be3c6c29a50ce1dac98860559038619b53fa55903770ca341ddda",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekOtherAll.webp": {
       "size": [
@@ -722,8 +728,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "3fc09466d7de8e134761d64e66e16bf3767f33f609b2c503f2a136aec508e35a",
-      "winterSha256": "3fc09466d7de8e134761d64e66e16bf3767f33f609b2c503f2a136aec508e35a",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "b290a071331dada34ebddb95dadfd29a0834f5cbc5ea475acf2508d82e81c721",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekOtherPair.webp": {
       "size": [
@@ -733,8 +740,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "109e0b0bc52790a99c375f97a2ee1e499eb2cb02d5139172240eb23069e6a992",
-      "winterSha256": "109e0b0bc52790a99c375f97a2ee1e499eb2cb02d5139172240eb23069e6a992",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "8e8cf3d410768f44070e23a535dd05b4a80f091b55938ec41eb0bc472d5c3bce",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekOtherRandom.webp": {
       "size": [
@@ -744,8 +752,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "776e7d422cfc447427a23f51791ba9b88dd9b983c3350a65daa7ab7329d793ac",
-      "winterSha256": "776e7d422cfc447427a23f51791ba9b88dd9b983c3350a65daa7ab7329d793ac",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "b8008bc94a8beb1b9a25785fd207fbfb1a2ba80037f38bd5f6e91342861fdb98",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekReserve.webp": {
       "size": [
@@ -755,8 +764,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "4efd78c8a88fdf344ea0817c736163b4bfa84877a5483dfbf85086c1b9262dfa",
-      "winterSha256": "4efd78c8a88fdf344ea0817c736163b4bfa84877a5483dfbf85086c1b9262dfa",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "f28ddb999d96d5855df5b0673319eafd688cbb15ff37fb6a37807754245f4ca9",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-peekReservePair.webp": {
       "size": [
@@ -766,8 +776,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "27f7fd0a8e0794f836b5d24f896d67496cc0511c8f70996ed44078063958d369",
-      "winterSha256": "27f7fd0a8e0794f836b5d24f896d67496cc0511c8f70996ed44078063958d369",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "81d7b104f459c9770aa710d7937da2e732a9f558fc22a1d6dfa41228941bcd1c",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-protectOther.webp": {
       "size": [
@@ -777,8 +788,9 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "a0998bab6c50ab005a6e67eee63084fd30e16ce34367f14787b00f716697ee25",
-      "winterSha256": "a0998bab6c50ab005a6e67eee63084fd30e16ce34367f14787b00f716697ee25",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "7ee7e1cd53a8a02ce73997a9fc9729ffb2f6a64da7f76a4a13418dd6b9d9ed60",
+      "status": "winter-redrawn",
+      "provenance": "Actual reference-matched ImageGen standard ability winter redraw, same semantic objects/count/angles, exact 512×512 alpha and original path verified"
     },
     "a/ability-protectSelf.webp": {
       "size": [
@@ -6018,8 +6030,11 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "2407014bbd6d159ba43f1b1161a7fadf6582199410dd8221c67ea1bc148ebad6",
-      "winterSha256": "2407014bbd6d159ba43f1b1161a7fadf6582199410dd8221c67ea1bc148ebad6",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "c9c63447b939440613f56c1bfdeb26ae54b10ab754d9c391cc679d29086b378e",
+      "status": "winter-redrawn",
+      "provenance": "ImageGen direct exact fcf379b original plaque edit, same legacy title and original motif; layered-ui-craft preservation of silhouette/typography/material/semantic identity; restrained winter frost; native size and transparent border checked",
+      "contentId": "03",
+      "bakedTitle": "Заражение мирового океана"
     },
     "a/logo04.webp": {
       "size": [
@@ -6187,8 +6202,11 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "328eff831073050049eedd1feafdd1aec84ff63d49cd28e00344939ea005c51c",
-      "winterSha256": "328eff831073050049eedd1feafdd1aec84ff63d49cd28e00344939ea005c51c",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "72f59897e50ccc36694728480056f0fa236321ecbdaaed9f84570d410220e412",
+      "status": "winter-redrawn",
+      "provenance": "ImageGen direct exact fcf379b original plaque edit, same legacy title and original motif; layered-ui-craft preservation of silhouette/typography/material/semantic identity; restrained winter frost; native size and transparent border checked",
+      "contentId": "17",
+      "bakedTitle": "Нападение призраков"
     },
     "a/logo18.webp": {
       "size": [
@@ -6231,8 +6249,11 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "2b1dfdb6fb12777c640f3d868bc3ab5554ae2f9dfbd69cfa0fc07df25ab105df",
-      "winterSha256": "2b1dfdb6fb12777c640f3d868bc3ab5554ae2f9dfbd69cfa0fc07df25ab105df",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "4a5515bddcafe46a3e6e231da789dffb429366f78b200ced534eaef384adcc8e",
+      "status": "winter-redrawn",
+      "provenance": "ImageGen direct exact fcf379b original plaque edit, same legacy title and original motif; layered-ui-craft preservation of silhouette/typography/material/semantic identity; restrained winter frost; native size and transparent border checked",
+      "contentId": "21",
+      "bakedTitle": "Неконтролируемые нанороботы"
     },
     "a/logo22.webp": {
       "size": [
@@ -6270,8 +6291,11 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "2533cdcf30b3409177ffeb5edaba37db85bb4921ac9b5cecac66cd2f490705a9",
-      "winterSha256": "2533cdcf30b3409177ffeb5edaba37db85bb4921ac9b5cecac66cd2f490705a9",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "60dd95f73d50643d1fc81a32066674737d92516a745f6bb5337c8025f8119b08",
+      "status": "winter-redrawn",
+      "provenance": "ImageGen direct exact fcf379b original plaque edit, same legacy title and original motif; layered-ui-craft preservation of silhouette/typography/material/semantic identity; restrained winter frost; native size and transparent border checked",
+      "contentId": "24",
+      "bakedTitle": "Цифровой захват разума"
     },
     "a/logo25.webp": {
       "size": [
@@ -6337,8 +6361,11 @@
       "format": "WEBP",
       "alpha": true,
       "neutralSha256": "e161cbabbd87eccb30190ee22e3e1c4f773f38f70e839cb8606475ada7fd22ae",
-      "winterSha256": "e161cbabbd87eccb30190ee22e3e1c4f773f38f70e839cb8606475ada7fd22ae",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "4ad33f1263b51d9b536454281db31bb87503809bad74f459d0057ad3e8782844",
+      "status": "winter-redrawn",
+      "provenance": "ImageGen direct exact fcf379b original plaque edit, same legacy title and original motif; layered-ui-craft preservation of silhouette/typography/material/semantic identity; restrained winter frost; native size and transparent border checked",
+      "contentId": "29",
+      "bakedTitle": "Колодец в преисподнюю"
     },
     "a/logo30.webp": {
       "size": [
@@ -8911,6 +8938,110 @@
       "status": "winter-redrawn",
       "provenance": "Reviewed ImageGen actual original-style post-freeze overlay: remaining professions, health, facts, inventory, hobbies and corrected final plaque",
       "contentId": "ny-prof-10"
+    },
+    "a/ny-cat01.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "3f3ab9dfe90675e592bef2ea960c19147c538f19e2878cca3b7f40b6952723d8",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny01",
+      "title": "Белая ночь"
+    },
+    "a/ny-cat02.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "1fb8e92d8d923040022f7e6f08b42b6a69883b5bcbc11facc2650963ca60e141",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny02",
+      "title": "Стеклянный город"
+    },
+    "a/ny-cat03.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "45e8fd13349f10dc8bbd370ae677a7187727999741b5478473c982488bcbe3cd",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny03",
+      "title": "Полночь без света"
+    },
+    "a/ny-cat04.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "9fdf4468de9a54440daabf4096b6fb4bfb3181e0bbae0c9d6fe8b89b5a9ab149",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny04",
+      "title": "Первое января навсегда"
+    },
+    "a/ny-cat05.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "fc3dbf0f322aaeb25ab77b1651bc4d2f82326ff947e27fb0fe5bcbb1ad9987f4",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny05",
+      "title": "Ёлочный лес"
+    },
+    "a/ny-cat06.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "505181c502b4e741cb7449845a4deefe7117c1e46d6e59042034983bf311d1ff",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny06",
+      "title": "Волга заперта"
+    },
+    "a/ny-cat07.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "da825cb6274b12e7a6dbacc03f8e7f4a6c940baeaf8e9591885eb1eb81ae56c2",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny07",
+      "title": "Красное сияние"
+    },
+    "a/ny-cat08.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "format": "WEBP",
+      "alpha": true,
+      "winterSha256": "fb54b9436979e60e6f66e4a8ee3ee948d202e5f17d896434fa53c36e42fec119",
+      "status": "winter-redrawn",
+      "provenance": "Actual original reference-style ImageGen seasonal scenario incident symbol; exact isolated semantic icon, source atlas style; alpha and native 128px verified",
+      "contentId": "ny08",
+      "title": "Снежное эхо"
     }
   }
 }

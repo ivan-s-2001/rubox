@@ -53,7 +53,8 @@ export function winterCatalog(audience){
   const slot=c.artSlot??c.art, logoSlot=c.logoSlot??c.logo;
   const logoPath='a/'+logoSlot+'.webp',logo=matches(logoPath,c.id)?logoSlot:null;
   const logoMeta=manifest.visuals[logoPath]??manifest.newVisuals?.[logoPath];
-  scenarios[c.id]={title:c.title,art:matches(slot,c.id)?slot:'a/bg_catastrophe_wasteland.webp',logo,logoBakedTitle:!!(logo&&logoMeta?.bakedTitle===c.title),music:c.music,riskGroup:c.riskGroup};
+  const incidentSlot='ny-cat'+c.id.slice(2),incident=matches('a/'+incidentSlot+'.webp',c.id)?incidentSlot:null;
+  scenarios[c.id]={title:c.title,art:matches(slot,c.id)?slot:'a/bg_catastrophe_wasteland.webp',logo,logoBakedTitle:!!(logo&&logoMeta?.bakedTitle===c.title),incident,music:c.music,riskGroup:c.riskGroup};
  }
  return {cards,scenarios};
 }

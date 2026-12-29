@@ -4,8 +4,8 @@ from playwright.sync_api import sync_playwright
 root=Path(os.environ.get('ROOT',str(Path(__file__).resolve().parents[1])));out=Path(os.environ.get('OUT','qa/winter-art'));out.mkdir(parents=True,exist_ok=True);port=int(os.environ.get('QA_ART_PORT','8962'));url=f'http://127.0.0.1:{port}';manifest=json.loads((root/'bunker-party/winter-asset-manifest.json').read_text(encoding='utf-8'));content=json.loads((root/'bunker-party/winter-content.json').read_text(encoding='utf-8'));headers={'X-Screen':'mobile','Origin':url};errors=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('QA_CHROME') or None,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
- stories=[(story['id'],story['artSlot'],'a/'+story['logoSlot']+'.webp') for story in content['scenarios']]+[(id,str(int(id)-1)+'.webp','a/logo'+id+'.webp') for id in ('11','12','25','30')]
- for sid,art,logo in stories:
+ stories=[(story['id'],story['artSlot'],'a/'+story['logoSlot']+'.webp','family') for story in content['scenarios']]+[(id,str(int(id)-1)+'.webp','a/logo'+id+'.webp','family') for id in ('11','12','25','30','03','21')]+[(id,str(int(id)-1)+'.webp','a/logo'+id+'.webp','adult') for id in ('17','24','29')]
+ for sid,art,logo,audience in stories:
   code='import {startServer} from "./bunker-party/runtime.mjs";await startServer({port:'+str(port)+',root:'+json.dumps(str(root/'bunker-party/public'))+',ip:"127.0.0.1",voiceConfig:null,narratorSelector:null});process.stdin.resume();'
   proc=subprocess.Popen(['node','--input-type=module','-e',code],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
   try:
@@ -22,7 +22,7 @@ with sync_playwright() as pw:
    def act(i,t,**kwargs):
     a=contexts[i].request.get(url+'/api',headers=headers).json();r=contexts[i].request.post(url+'/api',headers=headers,data={'type':t,'phaseId':a['phaseId'],**kwargs});assert r.status==200,(t,r.status,r.text());return r.json()
    for i in range(4):act(i,'join',avatar=i+1,value='Участник '+str(i+1))
-   act(0,'settings',value={'audience':'family','rulesGuide':False,'newYear':True})
+   act(0,'settings',value={'audience':audience,'rulesGuide':False,'newYear':True})
    for i in range(4):act(i,'ready',value=True)
    act(0,'start',scenarioId=sid)
    for p in (page,phone):p.wait_for_function("(id)=>v?.scenario?.id===id&&v?.introBeat==='catastrophe'",arg=sid)
@@ -44,4 +44,4 @@ with sync_playwright() as pw:
   finally:proc.terminate();proc.wait(timeout=8)
  b.close()
 assert not errors,errors
-print('PASS 8 winter + 4 retained scenario arts, 36 actual TV/phone screens, all SHA matched, no JS')
+print('PASS 8 winter + 9 retained scenario arts, 51 actual TV/phone screens, all SHA matched, no JS')
