@@ -2001,3 +2001,43 @@ dialog button {
 }
 .ability-card-illustration{width:2.05em;height:2.05em;flex:none}
 .tv .broadcast-footer .ability-card-illustration{width:1.55em;height:1.55em}
+
+
+/* Broadcast polish: the established atlas and metal frames remain the visual
+   vocabulary. Balance partial rows, enlarge the running order on small games,
+   and reserve the reveal seal away from card text. */
+.tv :is(.broadcast-lobby,.broadcast-vote) .broadcast-grid.grid5:has(> :nth-child(5):last-child) {
+  grid-template-columns:repeat(6,minmax(0,1fr));
+}
+.tv :is(.broadcast-lobby,.broadcast-vote) .broadcast-grid.grid5:has(> :nth-child(5):last-child) > .broadcast-player {grid-column:span 2}
+.tv :is(.broadcast-lobby,.broadcast-vote) .broadcast-grid.grid5:has(> :nth-child(5):last-child) > :nth-child(4) {grid-column:2 / span 2}
+.tv :is(.broadcast-lobby,.broadcast-vote) .broadcast-grid.grid5:has(> :nth-child(4):last-child) {grid-template-columns:repeat(2,minmax(0,1fr));max-width:83%;width:100%;margin-inline:auto}
+.tv .broadcast-order:not(:has(> :nth-child(8))) {align-self:center;gap:.45em;padding:.75em .58em}
+.tv .broadcast-order:not(:has(> :nth-child(8))) > div:not(.broadcast-kicker) {font-size:.86em;min-height:2.5em;padding:.3em .32em;gap:.42em}
+.tv .broadcast-order:not(:has(> :nth-child(8))) .pic {width:2em;height:2em}
+.tv .broadcast-order:has(> :nth-child(8)) > div:not(.broadcast-kicker) {font-size:.77em}
+.tv .broadcast-order > div.done {opacity:.85}
+.tv .broadcast-order > div.done > span {color:var(--good)}
+.tv .broadcast-card.unsealed > .broadcast-kicker {padding-inline:3.75em;text-align:center}
+.tv .broadcast-cardseal {inset:.7em .75em auto auto;width:3.5em;pointer-events:none}
+.tv .broadcast-card.unsealed:not(.extended-copy) .broadcast-art .atlas-illustration {width:min(90%,33vh);max-height:33vh}
+.tv .broadcast-card.extended-copy .broadcast-title {font:800 clamp(1.4em,2.1vw,2.12em)/1.22 Manrope,Arial,sans-serif;text-transform:none;text-wrap:pretty;overflow-wrap:anywhere;letter-spacing:-.02em}
+.tv .broadcast-card.extended-copy .broadcast-art .atlas-illustration {width:min(90%,25vh);max-height:25vh}
+
+/* A dossier in a couch-sized party shows earlier public profession plus current
+   revealed characteristic. Cards stay full width instead of fighting the avatar
+   for space; the explicit additional-open count is visible at every density. */
+.tv .broadcast-grid.dossiers.grid5 .broadcast-player {display:grid;grid-template-columns:2.8em minmax(0,1fr) auto;grid-auto-rows:auto;align-content:center;align-items:center;gap:.22em .55em;padding:.5em .65em;min-height:0}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-player-info {display:contents}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-face {width:2.8em;max-width:none;grid-column:1;grid-row:1}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-player-info > strong {grid-column:2;grid-row:1;font-size:1.04em;line-height:1.15}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-player-info > span {grid-column:3;grid-row:1;font-size:.66em;text-align:right;line-height:1.16}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-open {grid-column:1/-1;min-width:0;gap:.5em;padding:.22em 0;align-items:center}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-open img {width:2.25em;height:2.25em}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-open > div {min-width:0}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-open small {font-size:.69em;line-height:1.15;display:block;margin:0 0 .11em}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-open b {font-size:1.02em;line-height:1.19;overflow-wrap:anywhere}
+.tv .broadcast-grid.dossiers .broadcast-open.is-current {border-top-color:#e4b65580}
+.tv .broadcast-grid.dossiers .broadcast-more {font-size:.65em;color:#d0d5d3}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-more {font-size:.61em}
+.tv .broadcast-order > div > span {flex:none;min-width:2.1ch;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}

@@ -50,7 +50,7 @@ test('bots use normal begin-speech action without private data leakage or host s
  assert.deepEqual(sent,[{who:id,action:{type:'begin-speech',phaseId:t.g.phaseId}}]);
 });
 async function httpCase(mode,enable){
- const cfg=mode===null?null:{executable:process.execPath,args:[fixture,mode],modelId:'fixture-only',startupMs:600,synthMs:600};
+ const cfg=mode===null?null:{executable:process.execPath,args:[fixture,mode],modelId:'fixture-only',startupMs:5000,synthMs:5000};
  const srv=await startServer({port:0,root,voiceConfig:cfg,narratorSelector:null});const base=`http://127.0.0.1:${srv.port}`;
  function client(screen='mobile'){let cookie='';return async(a,status=200)=>{const r=await fetch(base+'/api',{method:a?'POST':'GET',headers:{'X-Screen':screen,Origin:base,Cookie:cookie},body:a?JSON.stringify(a):undefined});cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie;assert.equal(r.status,status);return r.json();};}
  const clients=Array.from({length:4},()=>client()), tv=client('tv');
@@ -60,7 +60,7 @@ async function httpCase(mode,enable){
    assert.equal((await clients[0]()).narratorSettings.nicknames,false);await act(1,'narration-nicknames',{value:true},400);await act(0,'narration-nicknames',{value:true});assert.equal((await clients[0]()).narratorSettings.nicknames,true);assert.equal((await clients[1]()).narratorSettings,undefined);
    if(enable)await act(0,'narration',{value:true});
    for(let i=0;i<4;i++)await act(i,'ready',{value:true});await act(0,'start',{scenarioId:'05'});await act(0,'rule-skip');await act(0,'narration-nicknames',{value:false},400);
-   if(enable&&cfg){for(let i=0;i<100;i++){const state=(await clients[0]()).narratorSettings.voiceState;if(state==='ready'||state==='error')break;await wait(30);}}
+   if(enable&&cfg){let state;for(let i=0;i<200;i++){state=(await clients[0]()).narratorSettings.voiceState;if(state==='ready'||state==='error')break;await wait(30);}if(mode==='ok')assert.equal(state,'ready','fixture voice must be ready before authoritative speech policy check');}
    for(let i=0;i<4;i++)await act(0,'advance');
    let v=await tv();assert.equal(v.phase,'reveal');assert.equal(v.speakerStage,'choose');
    const ids=await Promise.all(clients.map(async c=>(await c()).mine));let idx=ids.indexOf(v.activeId);const p=await clients[idx]();const card=p.me.cards.find(c=>c.categoryId==='profession');

@@ -377,7 +377,13 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       const fallbackSubtitle=[prefix,e.fact,picked].filter(Boolean).join(" ").slice(0,340);
       // The exact previous bank-compatible phrase stays as fallback; nicknames are
       // excluded from built-in voice because arbitrary names have no recorded clip.
-      const fallbackText=[e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600);
+      // Legacy audio bank lacks the off-mode-only special-card rule. Do not
+      // silence the entire page or read an incorrect active-ability rule.
+      // The visible rule and live voice remain full and authoritative.
+      const cachedReadout=e.kind==="rules-discussion"&&v.config?.specialMode==="off"
+        ? (e.readout||e.fact).replace("Спецкарта. В этой партии специальные карты отключены. ","")
+        : e.readout||e.fact;
+      const fallbackText=[cachedReadout,picked].filter(Boolean).join(" ").slice(0,1600);
       const chooseNatural=(group,lines)=>{
         if(!lines.length)return "";
         const k=e.mode+"|"+group,seen=naturalHistory.get(k)||new Set();

@@ -138,12 +138,29 @@ function lineup(list, sub = () => "", cls = "") {
     "</div>"
   );
 }
+// Keep a logical opener, not a DOM node: presence polls can replace the
+// main phone screen while the modal stays open. Touch browsers may not focus
+// a tapped button, so capture the synchronous main click as well.
+let modalReturn=null, modalTrigger=null;
+function rememberModalOpener(){
+  const active=document.activeElement;
+  const key=modalTrigger?.key||(main.contains(active)?active?.dataset?.key:null);
+  const current={key,phaseId:v?.phaseId,mine:v?.mine};
+  if(key)modalReturn=current;
+  else if(modalReturn?.phaseId!==current.phaseId||modalReturn?.mine!==current.mine)modalReturn=null;
+}
 modal.addEventListener("close", () => {
   if (modal.open) return;
   pendingAction=null;
+  const opener=modalReturn;modalReturn=null;
   const toast = $("#toast");
   if (toast) document.body.append(toast);
   modal.replaceChildren();
+  // Don't steal focus if a phase/identity changed, a new control is already
+  // focused, or the original logical action is no longer available.
+  if(opener?.key && !v?.tv && opener.phaseId===v?.phaseId && opener.mine===v?.mine && !main.contains(document.activeElement)) {
+    [...main.querySelectorAll('button[data-key]')].find(el=>el.dataset.key===opener.key&&!el.disabled)?.focus({preventScroll:true});
+  }
 });
 // A reveal is irreversible within this round. Keep confirmation in the page,
 // never rely on mobile/browser-native dialogs which may be suppressed.
@@ -190,15 +207,20 @@ function showRevealConfirm(id){
 }
 function currentVoiceGate(){return v?.voiceGate?.phaseId===v?.phaseId&&v.voiceGate.active===true?v.voiceGate:null;}
 function showVoiceAdvance(type){
-  pendingVoiceAdvance={type,phaseId:v.phaseId};
+  pendingVoiceAdvance={type,phaseId:v.phaseId,cueId:currentVoiceGate()?.cueId};
   show('<section class="reveal-confirm" aria-labelledby="voice-skip-title"><h2 id="voice-skip-title">Пропустить озвучку?</h2><p>Диктор не закончит текущую реплику. Продолжить этап?</p>'+btn('voice-skip-confirm','Пропустить и продолжить','wide gold phone-primary')+btn('voice-skip-cancel','Оставить озвучку','wide')+'</section>');
   modal.dataset.menu="voice-skip";
   modal.querySelector('[data-key="voice-skip-cancel"]')?.focus();
 }
 function show(t) {
+  if(!modal.open)rememberModalOpener();
   document.body.append($("#toast"));
   modal.dataset.menu = "";
   modal.innerHTML = btn("close", "×", "close") + t;
+  // Let assistive technology announce the actual question, not a generic menu.
+  const heading=modal.querySelector('h2,h3');
+  if(heading){if(!heading.id)heading.id='phone-dialog-heading';modal.setAttribute('aria-labelledby',heading.id);}
+  else modal.removeAttribute('aria-labelledby');
   labelItems(modal);
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
@@ -322,7 +344,7 @@ function lobbyUI() {
       ) +
       "</div>" +
       ('<aside><img src="/qr' +
-        network +
+        network + "?v=" + encodeURIComponent(v.urls[network]||"") +
         '"><b>Войти в игру</b>' +
         esc(v.urls[network]?.replace("http://", "")) +
         "</aside>") +
@@ -564,13 +586,13 @@ function tvHeader() {
 function tvFooter() {
   const status = ph==="rules" ? '<span>Правила</span>'+tvCount(v.rulesGuide.page,v.rulesGuide.total) : ph==="lobby" ? '<span>Готовы</span>'+tvCount(ps.filter(p=>p.ready).length, ps.length) :
     ["discussion","vote","runoff","threat"].includes(ph) ? '<span>'+({discussion:"Готовы",vote:"Голоса",runoff:"Голоса",threat:"Советы"}[ph])+'</span>'+tvCount(v.submitted,v.eligible) :
-    '<span>В отборе</span>'+tvCount(tvAlive().length,ps.length);
+    '<span>'+({elimination:"Остались",final:"В убежище"}[ph]||"В отборе")+'</span>'+tvCount(tvAlive().length,ps.length);
   const pct=ph==="lobby" ? (ps.length?100*ps.filter(p=>p.ready).length/ps.length:0) : ["discussion","vote","runoff","threat"].includes(ph) ? (v.eligible?100*v.submitted/v.eligible:0) : "";
   const msg={rules:"Ведущий может продолжить или пропустить правила с телефона",lobby:"Телефоны • одна сеть Wi-Fi",intro:"Следующий шаг объявит ведущий",round:"Приготовьтесь к раскрытию карт",reveal:v.speakerStage==="announcing"?"Карточка открыта • участник может начать речь с телефона":"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:"Тайное голосование на телефонах",runoff:"Повторное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Совет можно отправить с телефона",final:"Партия завершена"}[ph];
   return '<footer class="broadcast-footer"><div>'+status+'</div>'+(pct!==""?'<div class="broadcast-meter"><i style="width:'+pct+'%"></i></div>':"")+(tvAbilityActive&&ph!=="discussion"&&ph!=="round"?tvAbilityStrip(tvAbilityActive,true):"")+'<span class="broadcast-instruction">'+msg+'</span><b id="timer"></b></footer>';
 }
 function tvLobby() {
-  return '<section class="broadcast-lobby"><div class="broadcast-join">'+tvLabel('ПРОТОКОЛ ВЫЖИВАНИЯ · '+(v.config.audience==="adult"?"18+":"СЕМЕЙНЫЙ"))+'<h1>ШЛЮЗ</h1><p>Останутся не все.</p><aside><img alt="QR-код подключения" src="/qr'+network+'"><div><b>Подключись с телефона</b><span>'+esc(v.urls[network]?.replace("http://",""))+'</span><small>Та же сеть Wi-Fi</small></div></aside></div><div class="broadcast-lobby-roster">'+tvLabel('ПРИБЫЛИ '+ps.length+' ИЗ 16')+(ps.length?tvGroup(ps,p=>'<span class="'+(p.ready?"yes":"")+'">'+(p.id===v.leader?"Ведущий · ":p.bot===true?"Бот · ":"")+(p.ready?"✓ Готов":"Ожидание")+'</span>'):'<p>Ожидаем первых участников. Партия от четырёх игроков.</p>')+'</div></section>'+tvFooter();
+  return '<section class="broadcast-lobby"><div class="broadcast-join">'+tvLabel('ПРОТОКОЛ ВЫЖИВАНИЯ · '+(v.config.audience==="adult"?"18+":"СЕМЕЙНЫЙ"))+'<h1>ШЛЮЗ</h1><p>Останутся не все.</p><aside><img alt="QR-код подключения" src="/qr'+network+'?v='+encodeURIComponent(v.urls[network]||"")+'"><div><b>Подключись с телефона</b><span>'+esc(v.urls[network]?.replace("http://",""))+'</span><small>Та же сеть Wi-Fi</small></div></aside></div><div class="broadcast-lobby-roster">'+tvLabel('ПРИБЫЛИ '+ps.length+' ИЗ 16')+(ps.length?tvGroup(ps,p=>'<span class="'+(p.ready?"yes":"")+'">'+(p.id===v.leader?"Ведущий · ":p.bot===true?"Бот · ":"")+(p.ready?"✓ Готов":"Ожидание")+'</span>'):'<p>Ожидаем первых участников. Партия от четырёх игроков.</p>')+'</div></section>'+tvFooter();
 }
 function voteConstraintText(){
   const c=v.voteConstraints||{}, items=[];
@@ -699,12 +721,20 @@ function animatePublicAbility(event) {
   }else second?.animate([{opacity:.35,transform:"scale(.82)"},{opacity:1,transform:"scale(1.13)",offset:.65},{opacity:1,transform:"scale(1)"}],opts);
 }
 function tvDossierCards(p){
-  const all=v.roundCards.filter(c=>c.playerId===p.id), alive=tvAlive(), n=alive.length,
-    total=v.roundCards.filter(c=>alive.some(x=>x.id===c.playerId)).length;
-  const max=n>10?(total>n+4?1:2):n>6?(total>n*2?1:2):(total>n*2?2:3);
+  // Public view already contains the authoritative open cards across all rounds.
+  // Round snippets are a priority hint only: after a swap or reroll they may
+  // no longer describe the owner's currently visible state.
+  const alive=tvAlive(), n=alive.length,
+    all=(p.revealed||[]).filter(c=>c.revealed),
+    total=alive.reduce((sum,x)=>sum+(x.revealed||[]).filter(c=>c.revealed).length,0);
+  const max=n>10?(total>n+4?1:2):n>6?(total>n*2?1:2):n>3?2:3;
+  const currentIds=new Set(v.roundCards.filter(x=>x.playerId===p.id).map(x=>x.card.id));
   const eventIds=new Set(publicAbilityCards(tvCurrentAbility()).filter(x=>x.playerId===p.id).map(x=>x.card.id));
-  const priority=[...all].reverse().sort((a,b)=>Number(eventIds.has(b.card.id))-Number(eventIds.has(a.card.id))).slice(0,max).reverse();
-  return {cards:priority,more:Math.max(0,all.length-priority.length)};
+  const score=c=>Number(eventIds.has(c.id))*4+Number(currentIds.has(c.id))*2+Number(c.categoryId==="profession");
+  const picked=[...all].sort((a,b)=>score(b)-score(a)).slice(0,max);
+  // Anchor the dossier with the profession when visible, then current public data.
+  picked.sort((a,b)=>Number(b.categoryId==="profession")-Number(a.categoryId==="profession"));
+  return {cards:picked.map(card=>({card,current:currentIds.has(card.id)})),more:all.length-picked.length};
 }
 function tvStage() {
   const r=v.result, a=v.activeId;
@@ -719,11 +749,11 @@ function tvStage() {
     }
     case "reveal":{
       const c=v.speakerStage!=="choose"&&v.lastRevealed?.card, order=v.order||[];
-      return '<div class="broadcast-reveal"><div class="broadcast-speaker">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ')+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
+      return '<div class="broadcast-reveal"><div class="broadcast-speaker">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+(c&&c.text.length>35?" extended-copy":"")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
     }
     case "discussion":{
       const ability=tvCurrentAbility();
-      return '<div class="broadcast-discussion"><div class="broadcast-heading"><div>'+tvLabel('СВОДКА РАУНДА '+v.round)+tvTitle('Обсуждение')+'</div>'+(ability?tvAbilityStrip(ability):"")+'</div>'+tvGroup(tvAlive(),p=>{let cs=tvDossierCards(p);return '<span class="broadcast-ready '+(p.online===false?"offline":p.ready?"yes":"")+'">'+(p.online===false?"Нет связи":p.ready?"✓ Готов":"Обсуждает")+'</span>'+join(cs.cards.map(x=>'<div class="broadcast-open" data-card="'+esc(x.card.id)+'">'+icon(x.card)+'<div><small>'+esc(x.card.title)+'</small><b>'+esc(x.card.text)+'</b></div></div>'))+(cs.more?'<small class="broadcast-more">Ещё '+cs.more+' открыто · на телефоне</small>':"");},"dossiers")+(v.campVotes&&v.hasVote&&ps.some(p=>!p.alive)?'<div class="broadcast-campwatch"><b>Лагерь на поверхности</b>'+ps.filter(p=>!p.alive).map(p=>'<span class="'+(p.ready?"yes":"")+'">'+nameOf(p.id)+" · "+(p.online===false?"нет связи":p.ready?"✓ готов":"ожидание")+'</span>').join("")+'</div>':"")+'</div>';
+      return '<div class="broadcast-discussion"><div class="broadcast-heading"><div>'+tvLabel('СВОДКА РАУНДА '+v.round)+tvTitle('Обсуждение')+'</div>'+(ability?tvAbilityStrip(ability):"")+'</div>'+tvGroup(tvAlive(),p=>{let cs=tvDossierCards(p);return '<span class="broadcast-ready '+(p.online===false?"offline":p.ready?"yes":"")+'">'+(p.online===false?"Нет связи":p.ready?"✓ Готов":"Обсуждает")+'</span>'+join(cs.cards.map(x=>'<div class="broadcast-open'+(x.current?' is-current':'')+'" data-card="'+esc(x.card.id)+'">'+icon(x.card)+'<div><small>'+esc(x.card.title)+'</small><b>'+esc(x.card.text)+'</b></div></div>'))+(cs.more?'<small class="broadcast-more">Ещё '+cs.more+' · на телефоне</small>':"");},"dossiers")+(v.campVotes&&v.hasVote&&ps.some(p=>!p.alive)?'<div class="broadcast-campwatch"><b>Лагерь на поверхности</b>'+ps.filter(p=>!p.alive).map(p=>'<span class="'+(p.ready?"yes":"")+'">'+nameOf(p.id)+" · "+(p.online===false?"нет связи":p.ready?"✓ готов":"ожидание")+'</span>').join("")+'</div>':"")+'</div>';
     }
     case "vote":case "runoff":case "defense":{
       const ids=ph==="defense"?r.tiedIds:v.candidates;
@@ -773,6 +803,10 @@ function tvCinematography() {
     case "shelter":
       enters(".broadcast-metrics article",side,320,75);
       break;
+    case "briefing":
+      part(".broadcast-brief .broadcast-title",lift,320,30);
+      enters(".broadcast-brief .broadcast-player",lift,270,30);
+      break;
     case "round":
       part(".broadcast-roundno strong",[{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"scale(1.025)",offset:.75},{opacity:1,transform:"scale(1)"}],430);
       part(".broadcast-discovery",side,340,65);
@@ -784,9 +818,11 @@ function tvCinematography() {
       break;
     case "discussion":
       part(".broadcast-heading",lift,290,15);
+      enters(".broadcast-discussion .broadcast-player",lift,280,28);
       break;
     case "vote":case "runoff":
       part(".broadcast-tally",[{opacity:0,transform:"scale(.94) translateX(10px)"},{opacity:1,transform:"scale(1) translateX(0)"}],350);
+      enters(".broadcast-vote .broadcast-player",lift,270,25);
       break;
     case "defense":
       enters(".broadcast-player",[{opacity:0,transform:"translateY(12px) scale(.96)"},{opacity:1,transform:"translateY(0) scale(1)"}],390,80);
@@ -798,6 +834,7 @@ function tvCinematography() {
       part(".broadcast-siren",[{opacity:.2,transform:"scale(.88)"},{opacity:1,transform:"scale(1.08)",offset:.65},{opacity:1,transform:"scale(1)"}],430);
       break;
     case "final":
+      enters(".broadcast-survivors .broadcast-player",lift,340,65);
       enters(".broadcast-goal",side,300,45);
       part(".broadcast-survivors > small",lift,270,240);
       break;
@@ -1265,6 +1302,7 @@ function patchTV(parent, incoming) {
   while(parent.childNodes.length>fresh.length) parent.lastChild.remove();
 }
 function render(keep = false) {
+  if(v.tv&&network>=v.urls.length)network=0;
   ph = v.phase;
   ps = v.players || v.roster;
   me = v.me;
@@ -1394,7 +1432,7 @@ function render(keep = false) {
       ?.focus({ preventScroll: true });
   if (v.tv && ph === "lobby" && v.urls[network]?.startsWith("http://127.")) {
     main.querySelector("aside").innerHTML =
-      "<b>Нет адреса Wi-Fi</b>Подключите ПК к сети<br>и перезапустите игру";
+      "<b>Нет адреса Wi-Fi</b>Подключите ПК к сети.<br>Адрес появится автоматически.";
   }
   if (v.paused)
     main
@@ -1539,7 +1577,18 @@ async function request(action) {
     render(keep);
     if(modal.open&&modal.dataset.menu==="reveal-confirm"&&(!pendingReveal||pendingReveal.phaseId!==v.phaseId||!legalRevealCard(pendingReveal.id))){pendingReveal=null;modal.close();note("Карта больше недоступна на этом ходу.");}
     if(modal.open&&modal.dataset.menu==='action-confirm'&&!legalAction(pendingAction?.action)){pendingAction=null;modal.close();note('Действие больше недоступно. Проверь текущий этап.');}
-    if(modal.open&&modal.dataset.menu==="voice-skip"&&(!pendingVoiceAdvance||pendingVoiceAdvance.phaseId!==v.phaseId||!currentVoiceGate()?.canSkip)){pendingVoiceAdvance=null;modal.close();}
+    if(modal.open&&modal.dataset.menu==="voice-skip"){
+      const gate=currentVoiceGate(),p=pendingVoiceAdvance;
+      if(!p||!boss||p.phaseId!==v.phaseId||(gate&&(!gate.canSkip||gate.cueId!==p.cueId))){
+        pendingVoiceAdvance=null;modal.close();
+      }else if(!gate){
+        // Keep the user's valid transition intent after this same cue finishes.
+        const title=modal.querySelector('#voice-skip-title'),copy=title?.nextElementSibling,confirm=modal.querySelector('[data-key="voice-skip-confirm"]');
+        if(title)title.textContent='Озвучка завершилась';
+        if(copy)copy.textContent='Продолжить этап?';
+        if(confirm)confirm.textContent='Продолжить';
+      }
+    }
     syncNarration(data);
     const voiceStatus=modal.open&&modal.querySelector(".voice-status");
     if(voiceStatus&&boss&&v.narratorSettings)voiceStatus.textContent=narrationStatusText(v.narratorSettings);
@@ -1597,6 +1646,10 @@ document.addEventListener("change",e=>{const el=e.target;if(el.matches?.('input[
 document.onclick = (e) => {
   let b = e.target.closest("button[data-key]");
   if (!b || busy) return;
+  if(!modal.open&&main.contains(b)){
+    const trigger={key:b.dataset.key};modalTrigger=trigger;
+    queueMicrotask(()=>{if(modalTrigger===trigger)modalTrigger=null;});
+  }
   let [type, ...xs] = b.dataset.key.split(":"),
     x = xs.join(":"),
     a = { type, phaseId: v.phaseId };
@@ -1710,8 +1763,9 @@ document.onclick = (e) => {
       pendingVoiceAdvance=null;modal.close();return;
     case "voice-skip-confirm": {
       const p=pendingVoiceAdvance;pendingVoiceAdvance=null;
-      if(!p||!boss||p.phaseId!==v.phaseId||!currentVoiceGate()?.canSkip){modal.close();note("Этап изменился. Продолжи с нового экрана.");void request();return;}
-      a.type=p.type;a.phaseId=p.phaseId;a.skipNarration=true;a.confirm=true;modal.close();break;
+      const gate=currentVoiceGate();
+      if(!p||!boss||p.phaseId!==v.phaseId||(gate&&(!gate.canSkip||gate.cueId!==p.cueId))){modal.close();note("Этап или реплика изменились. Подтверди переход заново.");void request();return;}
+      a.type=p.type;a.phaseId=p.phaseId;a.skipCueId=p.cueId;a.skipNarration=!!gate;a.confirm=true;modal.close();break;
     }
     case "react":
       a.value = x;

@@ -9,7 +9,7 @@ export function createVoiceGate({now=Date.now,loadTimeoutMs=12000,startTimeoutMs
  }
  function clear(){if(active){active=null;update();}}
  function finish(reason){if(!active||active.state==='done')return null;active.state='done';active.reason=reason;update();return {...active};}
- function snapshot(phaseId){const a=active&&active.phaseId===phaseId?active:null;return {state:a?.state??'none',active:!!a&&a.state!=='done',canSkip:!!a&&a.state!=='done',phaseId,revision,reason:a?.state==='done'?a.reason:null};}
+ function snapshot(phaseId){const a=active&&active.phaseId===phaseId?active:null;return {state:a?.state??'none',cueId:a?.id??null,active:!!a&&a.state!=='done',canSkip:!!a&&a.state!=='done',phaseId,revision,reason:a?.state==='done'?a.reason:null};}
  function tick(phaseId,status,duration){
   if(!active)return null;if(active.phaseId!==phaseId){clear();return null;}if(active.state==='done')return null;
   if(!status?.enabled||!status?.available||['error','caption','off'].includes(status.state))return finish('unavailable');

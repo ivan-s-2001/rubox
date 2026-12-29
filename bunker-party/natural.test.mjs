@@ -97,3 +97,27 @@ test("all 900 audience cards preserve values and old cache readouts; human-sized
  }
  assert.equal(total,900);
 });
+
+test("off-mode guide remains voiced from actual immutable bank without announcing disabled ability, live has full rule",async()=>{
+ const {rulesGuidePages}=await import("./rules-guide.mjs");
+ const {createVoiceBank}=await import("./voice-bank.mjs");
+ const {fileURLToPath}=await import("node:url");
+ const bank=createVoiceBank({manifestPath:fileURLToPath(new URL("./voicebank/voice-bank.json",import.meta.url)),packPath:fileURLToPath(new URL("./voicebank",import.meta.url))});
+ let count=0;
+ for(const audience of ["family","adult"])for(let total=4;total<=16;total++)for(const pace of ["fast","standard"])for(const campVotes of [true,false]){
+  const config={audience,pace,campVotes,specialMode:"off"},pages=rulesGuidePages(config,total),n=createNarrator({enabled:true,natural:true,cooldownMs:0});
+  for(let i=0;i<pages.length;i++){
+   n.observe(v({config,phase:"rules",phaseId:"guide"+i,round:0,capacity:Math.floor(total/2),players:Array.from({length:total},(_,j)=>({id:"p"+j,alive:true,revealed:[]})),rulesGuide:{...pages[i],page:i+1,total:4}}));
+   const c=n.snapshot().cue;assert(bank.split(c.fallbackText),"uncached "+c.fallbackText);
+   if(i===2){assert(c.spokenText.includes("В этой партии специальные карты отключены."));assert(!c.fallbackText.includes("Две одноразовые"));assert(c.fallbackText.includes("До перехода готовность можно отменить."));}
+   count++;
+  }
+  n.close();
+ }
+ assert.equal(count,416);
+});
+test("no discovered threats does not tell group to account for nonexistent announced threats",()=>{
+ const n=createNarrator({enabled:true,natural:true,cooldownMs:0});
+ n.observe(v({phase:"round",phaseId:"round3",round:3,discoveryEntries:[{round:3,text:"Угрозы — не обнаружены"}],schedule:[0,1,1,1,1]}));
+ const c=n.snapshot().cue;assert.match(c.spokenText,/Угрозы — не обнаружены/);assert(!c.spokenText.includes("Сопоставьте объявленные угрозы"));assert(!c.spokenText.includes("справиться с этими условиями"));n.close();
+});

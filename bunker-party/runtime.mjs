@@ -15,25 +15,34 @@ import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
 // The CLI, packaged desktop and transport tests all use this exact server.
-export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, voiceRuntimeDir, narratorSelector, voiceGateOptions } = {}) {
+export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, voiceRuntimeDir, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces } = {}) {
   if (!root) throw new Error("Укажите папку public");
   const host = { role: "host", id: "tv" },
     sessions = new Map();
 const local = (ip) =>
   /^(127\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.|169\.254\.)/.test(ip);
-let nets = {};
-try {
-  nets = os.networkInterfaces();
-} catch {}
-const addresses = ip
-  ? [ip]
-  : Object.values(nets)
-      .flat()
-      .filter((i) => !i.internal && i.family === "IPv4" && local(i.address))
-      .map((i) => i.address);
-addresses.sort((a, b) => Number(b.startsWith("192.168.")) - Number(a.startsWith("192.168.")));
-if (!addresses.length) addresses.push("127.0.0.1");
-let urls = [];
+// Keep the room reachable when Windows connects another private network adapter.
+// An explicit administrator override remains authoritative. Failed enumeration is
+// not treated as an adapter removal, and a stable order prevents spurious updates.
+function detectedAddresses() {
+  if (ip) return [ip];
+  try {
+    const addresses=[...new Set(Object.values(networkInterfaces()??{}).flat()
+      .filter(i=>i&&!i.internal&&i.family==="IPv4"&&local(i.address))
+      .map(i=>i.address))];
+    addresses.sort((a,b)=>Number(b.startsWith("192.168."))-Number(a.startsWith("192.168.")) || a.localeCompare(b,"en",{numeric:true}));
+    return addresses.length?addresses:["127.0.0.1"];
+  } catch { return null; }
+}
+const urls=[];
+function refreshUrls(initial=false) {
+  const addresses=detectedAddresses();
+  if(!addresses&&!initial)return;
+  const next=(addresses??["127.0.0.1"]).map(address=>"http://"+address+":"+port);
+  if(next.length===urls.length&&next.every((url,i)=>url===urls[i]))return;
+  urls.splice(0,urls.length,...next);
+  if(!initial)s.revision++;
+}
 function qr(url) {
   const q = new QR(4, 0);
   q.addData(url);
@@ -152,6 +161,7 @@ const stampFor=(tv,isLeader,mine)=>s.id+"-viewer"+(tv?"tv":mine??"guest")+"-gate
 
 const leaderTimer = setInterval(() => {
   const now = Date.now();
+  if(!ip)refreshUrls();
   let onlineChanged = false;
   s.roster = s.roster.map((p) => {
     const online = p.bot===true || now - (seen.get(p.id) ?? 0) < 10000;
@@ -283,7 +293,12 @@ const server = http.createServer(async (req, res) => {
           const beforeRevision=s.revision;
           // Host's normal Next waits for current narration, but an explicitly
           // labeled skip remains instant. Card selection is NEVER gated by voice.
-          if(id===leader&&["advance","rule-next"].includes(a.type)&&a.phaseId===currentPhase()&&voiceProjection().active&&a.skipNarration!==true)throw Error("Диктор ещё говорит. Дождитесь окончания или выберите «Пропустить озвучку».");
+          if(id===leader&&["advance","rule-next","rule-skip"].includes(a.type)&&a.phaseId===currentPhase()){
+            const gate=voiceProjection();
+            // The phone's confirmation is about one cue, not any later cue in this phase.
+            if(gate.active&&a.skipCueId!==undefined&&a.skipCueId!==gate.cueId)throw Error("Началась другая реплика. Подтвердите переход заново.");
+            if(gate.active&&a.type!=="rule-skip"&&a.skipNarration!==true)throw Error("Диктор ещё говорит. Дождитесь окончания или выберите «Пропустить озвучку».");
+          }
           if(["bot-add","bot-remove","bot-clear","bot-fast"].includes(a.type)){
             if(id!==leader||!s.roster.some(p=>p.id===id&&p.bot!==true)||view(s).phase!=="lobby"||a.phaseId!==view(s).phaseId)
               throw Error("Боты доступны только ведущему в лобби");
@@ -383,8 +398,11 @@ const server = http.createServer(async (req, res) => {
         );
       }
       if (/^\/qr\d+$/.test(path)) {
+        const current=urls[+path.slice(3)];
+        if(!current){res.writeHead(404);return res.end();}
         res.setHeader("Content-Type", "image/svg+xml");
-        return res.end(qr(urls[+path.slice(3)]));
+        res.setHeader("Cache-Control", "no-store");
+        return res.end(qr(current));
       }
       const file = ["/", "/tv"].includes(path) ? "/index.html" : path;
       if (!/^\/(a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)) throw Error();
@@ -422,7 +440,7 @@ const server = http.createServer(async (req, res) => {
       server.listen(port, "0.0.0.0", () => {
         server.removeListener("error", reject);
         port = server.address().port;
-        urls = addresses.map((address) => `http://${address}:${port}`);
+        refreshUrls(true);
         done();
       });
     });

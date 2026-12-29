@@ -88,9 +88,30 @@ def run(n, pw):
         p.wait_for_timeout(650)
         vals=p.evaluate("""(selectors)=>{let m=document.querySelector('main'),nav=document.querySelector('nav'),mh=m?.getBoundingClientRect(),width=innerWidth,height=innerHeight;let overflow=[];for(const panel of document.querySelectorAll(selectors)){const b=panel.getBoundingClientRect();if(!b.width||!b.height)continue;const w=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT);while(w.nextNode()){const node=w.currentNode;if(!node.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(node);for(const q of r.getClientRects()){if(q.width&&q.height&&(q.left<b.left-4||q.right>b.right+4||q.top<b.top-4||q.bottom>b.bottom+4)){overflow.push({panel:panel.className?.toString()||panel.tagName,text:node.textContent.trim().slice(0,72),horizontal:Math.round(Math.max(b.left-q.left,q.right-b.right,0)),vertical:Math.round(Math.max(b.top-q.top,q.bottom-b.bottom,0))});break}}}}const footer=document.querySelector('.broadcast-footer')?.getBoundingClientRect(), stage=document.querySelector('.broadcast-stage')?.getBoundingClientRect();const bottomLimit=Math.min(footer?.top??Infinity,stage?.bottom??Infinity);const footerOverlap=footer?[...document.querySelectorAll('.broadcast-stage > div,.broadcast-stage article,.broadcast-stage .broadcast-goal,.broadcast-stage .broadcast-survivors > small,.broadcast-stage .broadcast-survivors > p')].map(e=>({panel:e.className,bottom:e.getBoundingClientRect().bottom})).filter(e=>e.bottom>bottomLimit+2).map(e=>({panel:e.panel,overlap:Math.round(e.bottom-bottomLimit)})):[];return {footerOverlap,width,height,scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,mainH:Math.round(mh?.height||0),mainW:Math.round(mh?.width||0),zoom:getComputedStyle(m).zoom||'1',buttons:[...document.querySelectorAll('main button:not([disabled])')].length,nav:nav?.getBoundingClientRect().toJSON()||null,body:document.body.className,badImgs:[...document.images].filter(x=>x.complete&&x.naturalWidth===0).map(x=>x.src).slice(0,3),textOverflow:overflow}}""",PANEL_SELECTORS)
         vals.update({'n':n,'kind':kind,'screen':id,'phase':view['phase'],'round':view.get('round'),'introBeat':view.get('introBeat'),'stage':view.get('speakerStage')})
+        if id.startswith('tv') and view['phase']=='discussion':
+            # Visible dossier data must match the current authoritative public
+            # state, not just snapshots from this round or previously owned cards.
+            dossier=p.evaluate("""()=>[...document.querySelectorAll('.broadcast-grid.dossiers article[data-player]')].map(e=>({player:e.dataset.player,cards:[...e.querySelectorAll('.broadcast-open')].map(c=>({id:c.dataset.card,title:c.querySelector('small')?.textContent,text:c.querySelector('b')?.textContent,current:c.classList.contains('is-current')})),more:Number(e.querySelector('.broadcast-more')?.textContent.match(/[0-9]+/)?.[0]||0)}))""")
+            survivors={x['id']:x for x in view['players'] if x['alive']}
+            assert {x['player'] for x in dossier}==set(survivors), (kind,'missing dossier')
+            for x in dossier:
+                current={z['card']['id'] for z in view['roundCards'] if z['playerId']==x['player']}
+                actual={z['id']:z for z in survivors[x['player']]['revealed'] if z['revealed']}
+                shown={z['id'] for z in x['cards']}
+                assert len(shown)==len(x['cards']) and len(shown)+x['more']==len(actual), (kind,'dossier reveal count',x,actual)
+                for z in x['cards']:
+                    assert z['id'] in actual and z['title']==actual[z['id']]['title'] and z['text']==actual[z['id']]['text'],(kind,'stale/hidden public card',z)
+                    assert z['current']==(z['id'] in current),(kind,'incorrect current highlight',z)
+                # Small sessions preserve profession and current public trait; the
+                # tested full-match route has no ability effect overriding priority.
+                if len(survivors)<=6 and not view.get('lastAbility') and len(actual)>1:
+                    profession={z['id'] for z in actual.values() if z['categoryId']=='profession'}
+                    assert not profession or bool(profession & shown),(kind,'profession disappeared',x)
+                    assert not (current & set(actual)) or bool(current & shown),(kind,'current trait disappeared',x)
+            vals['dossiersVerified']=len(dossier)
         geometry.append(vals)
         f=OUT/f'{n}-{kind}-{id}.png'
-        if CAPTURE and (CAPTURE_MODE!='key' or kind in {'entry','lobby','catastrophe','shelter','speaking','discussion3','vote','runoff','elimination','final'}):
+        if CAPTURE and (CAPTURE_MODE!='key' or kind in {'entry','lobby','rules1','catastrophe','shelter','briefing','round1','speaking','discussion3','vote','runoff','elimination','final'}):
             p.screenshot(path=str(f),full_page=False); screenshots.append(str(f))
         tags=f'{kind}/{id}'
         if vals['scrollW']>vals['width']+1: failures.append(tags+' document horizontal overflow')

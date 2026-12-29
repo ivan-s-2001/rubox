@@ -22,13 +22,17 @@ test('tutorial uses actual projected phase for voice receipts and normal next wa
  let v=await until(tv,q=>q.narration.mediaId&&q.phase==='rules');
  assert.equal(v.voiceGate.phaseId,v.phaseId,'voice gate must use public tutorial phase ID');
  assert.equal(v.voiceGate.active,true);
+ assert.equal(v.voiceGate.cueId,v.narration.cueId);
+ await send(0,'rule-next',{skipNarration:true,skipCueId:'previous-cue'},400);
+ await send(0,'rule-skip',{skipNarration:true,skipCueId:'previous-cue'},400);
+ assert.equal((await tv()).rulesGuide.page,1);
  await send(0,'rule-next',{},400);
  assert.equal((await ack(v,'started')).status,204);
  assert.equal((await ack(v,'ended')).status,409,'premature end must not release');
  await wait(2100);
  assert.equal((await ack(v,'ended')).status,204,'natural completion accepted');
  assert.equal((await tv()).voiceGate.active,false);
- await send(0,'rule-next');
+ await send(0,'rule-next',{skipNarration:false,skipCueId:v.voiceGate.cueId});
  const second=await until(tv,q=>q.narration.mediaId&&q.rulesGuide?.page===2);
  assert.equal(second.voiceGate.phaseId,second.phaseId);
  assert.equal((await ack(v,'ended')).status,409,'stale previous rule receipt denied');
