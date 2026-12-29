@@ -1,0 +1,58 @@
+name: Shlyuz live CPU voice Windows candidate
+on:
+  push:
+    branches: [shlyuz-live-voice-win-ci]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  win-private-runtime:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build private x64 CPU runtime and speak real sentence
+        shell: pwsh
+        working-directory: voice-runtime-prototype
+        run: ./build-windows.ps1 -OutDir 'dist\voice-runtime'
+      - name: Test actual unknown phrases, eight replacements and clear without outgoing network
+        shell: pwsh
+        working-directory: voice-runtime-prototype
+        run: |
+          $runtime=(Resolve-Path 'dist\voice-runtime').Path
+          $env:VOICE_RUNTIME_DIR=$runtime
+          $env:OMP_NUM_THREADS='2'
+          $rule='Shlyuz_CI_Offline_'+[guid]::NewGuid().ToString('N')
+          New-NetFirewallRule -DisplayName $rule -Direction Outbound -Program (Join-Path $runtime 'python\python.exe') -Action Block -Profile Any | Out-Null
+          try {
+            node bench.mjs | Tee-Object -FilePath 'voice-runtime-proof.txt'
+            if($LASTEXITCODE -ne 0){throw 'Live speech/cancellation failed'}
+            if(!(Select-String -Path 'voice-runtime-proof.txt' -Pattern 'clear_pass')){throw 'Missing success proof'}
+          } finally { Remove-NetFirewallRule -DisplayName $rule }
+      - name: Assemble offline companion archive (no model or wheels committed)
+        shell: pwsh
+        working-directory: voice-runtime-prototype
+        run: |
+          Copy-Item Install-Voice.cmd,install-voice.ps1 -Destination dist
+          Push-Location dist
+          7z a -tzip -mx=5 Shlyuz-Live-Voice-Candidate.zip voice-runtime Install-Voice.cmd install-voice.ps1
+          if($LASTEXITCODE -ne 0){throw 'Zip failed'}
+          Get-FileHash Shlyuz-Live-Voice-Candidate.zip -Algorithm SHA256 | Format-List | Out-File Shlyuz-Live-Voice-Candidate.sha256.txt
+          Get-Item Shlyuz-Live-Voice-Candidate.zip | Select-Object Name,Length
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shlyuz-Live-Voice-Candidate
+          path: |
+            voice-runtime-prototype/dist/Shlyuz-Live-Voice-Candidate.zip
+            voice-runtime-prototype/dist/Shlyuz-Live-Voice-Candidate.sha256.txt
+            voice-runtime-prototype/voice-runtime-proof.txt
+            voice-runtime-prototype/novel-*.wav
+          compression-level: 0
+          retention-days: 7

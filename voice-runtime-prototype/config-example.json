@@ -1,0 +1,1 @@
+{"executable":"C:\\Shlyuz\\voice-runtime\\python\\python.exe","args":["C:\\Shlyuz\\voice-runtime\\worker.py","--model","C:\\Shlyuz\\voice-runtime\\model.pt","--speaker","ru_alexandr"],"modelId":"silero-cis-alexandr-deep-dry-v1","settings":{},"threads":2,"startupMs":60000,"synthMs":60000,"cacheBytes":25165824}
