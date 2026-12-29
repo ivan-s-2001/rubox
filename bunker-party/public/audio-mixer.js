@@ -36,7 +36,9 @@ const file=(kind,k)=>k?'/audio/'+kind+'-'+k+'.ogg':null;
 export function sceneAudio(v,manifest={}){
   const phase=v?.phase||'lobby', intro=v?.introBeat, sid=String(v?.scenario?.id??'');
   const phaseKey=phase==='intro'?'shelter':phase;
-  const key=phase==='intro'&&intro==='catastrophe'?manifest.scenarioMusic?.[sid]:manifest.phaseMusic?.[phaseKey];
+  const seasonal=v?.winterCatalog?.scenarios?.[sid]?.music;
+  const approvedSeason=Object.values(manifest.scenarioMusic??{}).includes(seasonal)?seasonal:null;
+  const key=phase==='intro'&&intro==='catastrophe'?(approvedSeason??manifest.scenarioMusic?.[sid]):manifest.phaseMusic?.[phaseKey];
   return {music:manifest.enabled&&key?file('music',key):null,ambience:null,playerSpeaking:phase==='defense'||(phase==='reveal'&&v.speakerStage==='speaking'),conversation:phase==='discussion',paused:!!v?.paused};
 }
 const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',health:'health',hobby:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact'});

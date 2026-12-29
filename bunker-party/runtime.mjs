@@ -8,7 +8,7 @@ import QR from "./qr/index.js";
 import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
 import { createLocalTTS, readTTSConfig } from "./local-tts.mjs";
-import { createVoiceBank, createBankTTS, readPCM16 } from "./voice-bank.mjs";
+import { createVoiceBank, createBankTTS, readPCM16, winterFallbackText } from "./voice-bank.mjs";
 import { createHybridTTS, discoverVoiceRuntime } from "./hybrid-tts.mjs";
 import { createVoiceGate } from "./voice-gate.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
@@ -97,8 +97,10 @@ const voiceGate=createVoiceGate(voiceGateOptions);
 const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:true,selector,onCue:c=>{
   const v=view(s,null);
   const outdated=(c.cueKey==="bunker.ability.used"&&v.lastAbility?.id!==c.publicEventId)||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
-  const naturalText=c.spokenText||c.text;const text=bank&&!liveVoice&&!bank.split(naturalText)?c.fallbackText||naturalText:naturalText;
-  const offered=!outdated&&tts.offer({...c,text,fallbackText:c.fallbackText});voiceGate.begin(c,offered);
+  const naturalText=c.spokenText||c.text;
+  const fallbackText=v.config?.newYear===true?winterFallbackText(c,bank):c.fallbackText;
+  const text=bank&&!liveVoice&&!bank.split(naturalText)?fallbackText||naturalText:naturalText;
+  const offered=!outdated&&tts.offer({...c,text,fallbackText});voiceGate.begin(c,offered);
   // No stuck queue if bank/worker refuses a cue or an old discussion event is no longer visible.
   if(!offered)queueMicrotask(()=>{if(narrator.snapshot().cue?.id===c.id)finishVoice({id:c.id,phaseId:c.phaseId,key:c.cueKey,reason:outdated?"outdated":"unavailable"});});
 },onClear:()=>{tts.clear();voiceGate.clear();}});
@@ -441,8 +443,10 @@ const server = http.createServer(async (req, res) => {
         res.setHeader("Cache-Control", "no-store");
         return res.end(qr(current));
       }
-      const file = ["/", "/tv"].includes(path) ? "/index.html" : path;
-      if (!/^\/(a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)) return routeNotFound(req,res);
+      // Same CSS bytes, but a seasonal URL gives all relative art references
+      // the new/ root. Only the two public stylesheets are aliases.
+      const file = ["/", "/tv"].includes(path) ? "/index.html" : ["/new/style.css","/new/phone.css"].includes(path)?path.slice(4):path;
+      if (!/^\/(?:a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)&&!/^\/new\/(?:a\/)?[\w-]+\.(png|webp)$/.test(file)) return routeNotFound(req,res);
       let data;
       try{data=readFileSync(resolve(root,file.slice(1)));}
       catch(error){

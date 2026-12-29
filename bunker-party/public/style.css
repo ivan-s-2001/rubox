@@ -2079,3 +2079,8 @@ dialog button {
 /* Narration remains in the footer; intro has no live tally/ability strip. */
 .tv.intro .broadcast-instruction.broadcast-narration,.tv.rules .broadcast-instruction.broadcast-narration {font-size:.96em;line-height:1.22}
 .tv .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-camp {font-size:.91em!important}
+
+/* New scenarios with artwork still in production must not show a wrong logo. */
+.winter-text-wordmark{display:block;color:#f5ead3;font-weight:900;text-transform:uppercase;overflow-wrap:anywhere;line-height:1.04}
+.broadcast-wordmark.winter-text-wordmark{font-size:clamp(34px,5.4vw,86px);height:auto;max-height:none}
+.wordmark.winter-text-wordmark,.phone-wordmark.winter-text-wordmark{font-size:clamp(24px,6vw,48px);height:auto;max-height:none}

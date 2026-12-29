@@ -3,8 +3,9 @@ const phoneTag = (text, iconKey) => '<span class="phone-kicker">' + (iconKey ? a
 const phonePanel = (className, body) => '<section class="phone-panel '+className+'">'+body+'</section>';
 const phoneHeading = (titleText, eyebrow, iconKey) => '<div class="phone-heading">'+(eyebrow ? phoneTag(eyebrow,iconKey) : '')+'<h2>'+esc(titleText)+'</h2></div>';
 function phoneSceneArt() {
+  if (seasonalArt&&!((ph==='intro'&&v.introBeat==='catastrophe')||ph==='threat'))return artPath('bg_phone_clipboard_9x16');
   if (ph === 'lobby') return artPath('bg_lobby_entrance');
-  if ((ph === 'intro' && v.introBeat === 'catastrophe') || ph === 'threat') return (+sc.id - 1) + '.webp';
+  if ((ph === 'intro' && v.introBeat === 'catastrophe') || ph === 'threat') return scenarioPicture(sc.id);
   if (ph === 'round' && currentDiscovery().startsWith('Секрет')) return artPath('bg_secret_vault');
   return artPath('bg_'+({discussion:'corkboard',elimination:'catastrophe_wasteland',final:'finale_safe_room',intro:'secret_vault'}[ph] || 'bunker_wall'));
 }
@@ -27,7 +28,7 @@ function phoneLobby() {
   }
   const count=ps.filter(p=>p.ready).length, all=ps.length>=4&&count===ps.length, mineReady=ready(v.mine);
   const hint=ps.length<4?'Для старта нужно минимум 4 игрока.':!mineReady?'Нажми «Я готов», когда можно начинать.':!all?'Ждём игроков: '+(ps.length-count):boss?'Все готовы. Можно начинать.':'Игру запускает '+nameOf(v.leader)+'.';
-  return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-progress"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div><p class="phone-hint">'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(titles[+chosen-1]):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>'+botControl()+btn('start','Начать игру →','wide '+(all?'gold phone-primary':''),!all):''))+
+  return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-progress"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div><p class="phone-hint">'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(scenarioTitle(chosen)):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>'+botControl()+btn('start','Начать игру →','wide '+(all?'gold phone-primary':''),!all):''))+
   phonePanel('phone-roster',phoneTag('Готовы '+count+' / '+ps.length,'bulb_green')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,'<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт')+'</span>')))+'</div>'+btn('help',art('sys05')+'Как играть','wide'));
 }
 function phoneCard(c, canReveal=false) {
@@ -88,8 +89,7 @@ function rememberPrivateAbility(previous,next){
   });
   phoneAbilityReceipt={gameId:next.gameId,round:next.round,id:(mine||occurred.at(-1)).id,kind:mine?.kind||"changed",title:occurred.length===1?(mine?.title||"Твоё досье изменилось"):"Изменения с последнего обновления",changed,inspected:inspected.map(x=>({targetId:x.targetId,card:{...x.card},reserve:x.reserve===true}))};
 }
-function phonePrivateAbility(){
-  const r=phoneAbilityReceipt;
+function phonePrivateAbility(r=phoneAbilityReceipt){
   if(!r||r.gameId!==v.gameId||r.round!==v.round)return "";
   return '<div class="phone-ability-private" data-private-effect="'+esc(r.id)+'">'+phoneTag("ТОЛЬКО ДЛЯ ТЕБЯ","prop09")+'<h3>'+esc(r.title)+'</h3>'+
     join(r.changed.map(x=>x.old.id===x.next.id&&x.old.text===x.next.text&&x.old.revealed!==x.next.revealed?'<div class="phone-effect-reveal">'+phoneTag("Закрыта → Открыта","prop06")+phoneCard(x.next)+'</div>':'<div class="phone-effect-delta"><div>'+phoneTag('Было')+phoneCard(x.old)+'</div>'+art("w08","ability-effect-arrow")+'<div>'+phoneTag("Стало")+phoneCard(x.next)+'</div></div>'))+
@@ -129,7 +129,7 @@ function phoneStage() {
   const a=v.activeId,r=v.result,e=r?.eliminatedId,ids=ph==='defense'?r.tiedIds:v.candidates;
   switch(ph){
     case 'intro':
-      if(v.introBeat==='catastrophe') return phonePanel('phone-catastrophe', '<img class="phone-cat-image" src="'+(+sc.id-1)+'.webp" alt="">'+phoneTag('Экстренное сообщение','sys03')+art('logo'+sc.id,'phone-wordmark',sc.title)+'<p>'+esc(sc.description)+'</p>');
+      if(v.introBeat==='catastrophe') return phonePanel('phone-catastrophe', '<img class="phone-cat-image" src="'+scenarioPicture(sc.id)+'" alt="">'+phoneTag('Экстренное сообщение','sys03')+scenarioWordmark(sc.id,'phone-wordmark',sc.title)+'<p>'+esc(sc.description)+'</p>');
       if(v.introBeat==='shelter') return phonePanel('phone-shelter',phoneHeading('Бункер № '+sc.id,'Укрытие обнаружено','badge11')+shelter());
       return phonePanel('phone-briefing',phoneHeading('Мест всего '+v.capacity,'Задача группы','prop07')+'<p>В первом раунде раскрой профессию. Затем каждый круг выбирай по одной карте и убеждай группу оставить тебя в бункере.</p><div class="phone-schedule">'+v.schedule.map((n,i)=>'<div><small>Раунд '+(i+1)+'</small><b>'+n+'</b></div>').join('')+'</div><p class="phone-muted">Число изгнаний в каждом раунде.</p>'+btn('hand',art('prop04')+'Изучить свои карты','wide'));
     case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));

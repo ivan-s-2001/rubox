@@ -1,4 +1,22 @@
-const artPath = (k) => "a/" + k + ".webp";
+// Every existing visual retains its exact relative filename. Only the root
+// changes between the neutral and seasonal sets, including CSS-relative art.
+let seasonalArt=false,seasonCatalog=null;
+const themeAsset=path=>seasonalArt&&/^(?:a\/)?[\w-]+\.(?:webp|png)$/.test(path)?'new/'+path:path;
+function setSeasonTheme(enabled,catalog=null){
+  seasonalArt=enabled===true;seasonCatalog=seasonalArt?catalog:null;
+  const prefix=seasonalArt?'/new/':'/';
+  for(const name of ['style','phone']){const link=document.getElementById('theme-'+name);if(link&&link.getAttribute('href')!==prefix+name+'.css')link.setAttribute('href',prefix+name+'.css');}
+  const favicon=document.getElementById('theme-icon');if(favicon&&favicon.getAttribute('href')!==prefix+'a/c08.png')favicon.setAttribute('href',prefix+'a/c08.png');
+  document.body.dataset.theme=seasonalArt?'new-year':'neutral';
+}
+const artPath = (k) => themeAsset("a/" + k + ".webp");
+const winterStory=id=>seasonCatalog?.scenarios?.[id];
+function scenarioTitle(id){return winterStory(id)?.title??titles[+id-1]??'';}
+function scenarioPicture(id){return themeAsset(winterStory(id)?.art??(Number.isFinite(+id)?(+id-1)+'.webp':'a/bg_catastrophe_wasteland.webp'));}
+function scenarioWordmark(id,cls,title=scenarioTitle(id)){
+  const story=winterStory(id);
+  return story&&!story.logo?'<span class="'+cls+' winter-text-wordmark">'+esc(title)+'</span>':art(story?.logo??('logo'+id),cls,title);
+}
 function art(k, cls = "glyph", alt = "") {
   return (
     '<img class="' + cls + '" src="' + artPath(k) + '" alt="' + esc(alt) + '">'
@@ -107,15 +125,17 @@ function matchArt(key, text) {
 const categoryImages = Object.freeze({ profession: "prop04.webp", biology: "c02.png", health: "c03.png", hobby: "c04.png", baggage: "c05.png", inventory: "c05.png", fact: "c06.png", phobia: "c03.png" });
 function cardImage(c) {
   const id = typeof c.id === "string" ? c.id.split(":").at(-1) : "";
+  const seasonal=seasonCatalog?.cards?.[id];
+  if(seasonal&&seasonal.category===c.categoryId)return seasonal.image;
   const exact = Object.hasOwn(cardIllustrations, id) ? cardIllustrations[id] : null;
   if (exact && typeof c.text === "string" && exact.fingerprint === cardFingerprint(c.text) && exact.category === c.categoryId) return exact.image;
   return Object.hasOwn(categoryImages, c.categoryId) ? categoryImages[c.categoryId] : "c06.png";
 }
 function cardArt(c) {
-  return '<img alt="" class="ico atlas-illustration" src="a/' + cardImage(c) + '">';
+  return '<img alt="" class="ico atlas-illustration" src="' + themeAsset('a/'+cardImage(c)) + '">';
 }
 function trait(n, cls = "glyph") {
-  return '<img class="' + cls + '" src="a/c' + num(n) + '.png">';
+  return '<img class="' + cls + '" src="' + themeAsset('a/c'+num(n)+'.png') + '">';
 }
 function sheet(t) {
   let [head, ...rest] = t.split(" — ");
@@ -164,17 +184,17 @@ function shelter() {
 function poster() {
   return (
     '<div class="poster">' +
-    art("logo" + sc.id, "wordmark", sc.title) +
+    scenarioWordmark(sc.id, "wordmark", sc.title) +
     "<p>" +
     esc(sc.description) +
     "</p></div>"
   );
 }
 function sceneArt() {
-  if (!v.tv) return "a/bg_phone_clipboard_9x16.webp";
+  if (!v.tv) return artPath("bg_phone_clipboard_9x16");
   if (ph === "lobby") return artPath("bg_lobby_entrance");
   if ((ph === "intro" && v.introBeat === "catastrophe") || ph === "threat")
-    return +sc.id - 1 + ".webp";
+    return scenarioPicture(sc.id);
   if (ph === "round" && currentDiscovery().startsWith("Секрет"))
     return artPath("bg_secret_vault");
   return artPath(
@@ -188,6 +208,7 @@ function sceneArt() {
   );
 }
 function incident(n) {
+  const story=winterStory(n);if(story)return art("cat"+num(({climate:5,cosmic:13,technology:8,mystery:10,anomaly:11,conflict:15})[story.music]??5));
   return art(
     "cat" +
       num(
@@ -204,12 +225,7 @@ function chooseStory() {
       btn("choose:", "Случайная", "wide gold") +
       '<div class="posters">' +
       join(
-        titles.map((t, i) =>
-          v.scenarioOptions?.includes(num(i+1)) ? btn(
-            "choose:" + num(i + 1),
-            art("logo" + num(i + 1), "wordmark") + esc(t),
-          ) : "",
-        ),
+        (v.scenarioOptions??[]).map(id=>btn("choose:"+id,(winterStory(id)&&!winterStory(id).logo?"":scenarioWordmark(id,"wordmark"))+esc(scenarioTitle(id)))),
       ) +
       "</div>",
   );

@@ -1,9 +1,12 @@
 import sc from "./sc.json" with { type: "json" };
+import {winterScenarios,winterScenarioIds,winterReplacedScenarioIds} from "./winter.mjs";
 import {adultScenarioVariants} from "./adult-content.mjs";
 import { rng, hash } from "./rules.ts";
 import {familyDescriptions,familyScenarioIds,familySecretRooms,familyRooms,familyRisks} from "./audience.mjs";
 export function scenario(n, seed, scenarioId, options = {}) {
   const random = rng(hash("shelter:" + seed));
+  const source=options.newYear?[...sc,...winterScenarios]:sc;
+  const isWinter=i=>i>=sc.length;
   let pool =
     "Арсенал|Герметичный изолятор|Запас медикаментов|Учебный центр|Инструментальная мастерская|Бар|Кинозал|Прачечная|Склад электроники|Тренажёрный зал|Гидропонная ферма|Химическая лаборатория|Четыре мотоцикла с топливом|Шахтёрское снаряжение|Операционная с роботом|Массажный кабинет|Зал медитации|Комната для интимных игр|Пост видеонаблюдения|Бассейн с имитацией солнца|Коллекция аниме|Компьютерный клуб|Архив сети с 2015 года|Выход в городские тоннели|Цех 3D-печати|Сервер с ИИ и ограниченным доступом|Разведывательные дроны|Подземная часовня|VR-зал на четверых|Кухня с роботами|Столярная мастерская|Кузница|Пивоварня|Синтезатор медикаментов|Искусственное звёздное небо|Зал единоборств|Студия звукозаписи|Ферма съедобных насекомых|Радиостанция|Пульт защитных турелей|Криокамера|Ремонтная станция|Спасательное снаряжение|Гараж с амфибией|Стоматологический робот|Пункт переливания крови".split(
       "|",
@@ -49,6 +52,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
       return r;
     };
   function term(i) {
+    if(isWinter(i))return int(...source[i].duration);
     let [a, b] = sc[i].duration.match(/\d+/g).map(Number);
     return a === 60 ? int(2, 12) : int(a, b) * 12;
   }
@@ -93,7 +97,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
             : 1;
       return x + (qty > 1 ? " × " + qty : "");
     });
-    let special = family?(familySecretRooms[sc[i].id]||[]):opt.audience==='adult'?(adultScenarioVariants[sc[i].id]?.secret_rooms||sc[i].secret_rooms):sc[i].secret_rooms,
+    let special = isWinter(i)?(family?source[i].family.secret_rooms:source[i].adult.secret_rooms):family?(familySecretRooms[sc[i].id]||[]):opt.audience==='adult'?(adultScenarioVariants[sc[i].id]?.secret_rooms||sc[i].secret_rooms):sc[i].secret_rooms,
       gear = needs ? [pick(farms)] : [],
       slots = Math.ceil(cap / 3) + (needs ? 1 : 0);
     let hidden = opt.secret
@@ -131,7 +135,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
       [1, 6, 7, 10, 17, 20],
       [2, 9, 15, 19, 22],
     ];
-    const affinity = [
+    const affinity = isWinter(i)?source[i].riskGroup:[
       0, 1, 0, 3, 2, 3, 3, 1, 1, 3, 0, 0, 2, 2, 1, 1, 3, 3, 1, 3, 1, 3, 0, 1, 1,
       1, 3, 2, 0, 1,
     ][i];
@@ -180,11 +184,15 @@ export function scenario(n, seed, scenarioId, options = {}) {
     };
   }
 
-  const chosenId=scenarioId==null&&family?pick(familyScenarioIds):scenarioId;
-  const i = chosenId==null ? int(0,sc.length-1) : sc.findIndex(o=>o.id===chosenId);
+  const replaced=options.newYear?winterReplacedScenarioIds(options.audience??"adult"):[];
+  const allowedFamily=options.newYear?[...familyScenarioIds.filter(id=>!replaced.includes(id)),...winterScenarioIds("family")]:familyScenarioIds;
+  const allowedAdult=options.newYear?[...sc.map(x=>x.id).filter(id=>!replaced.includes(id)),...winterScenarioIds("adult")]:null;
+  const chosenId=scenarioId==null?(family?pick(allowedFamily):allowedAdult?pick(allowedAdult):null):scenarioId;
+  const i = chosenId==null ? int(0,source.length-1) : source.findIndex(o=>o.id===chosenId);
   if (i < 0) throw Error("Неизвестный сценарий");
-  if(family&&!familyScenarioIds.includes(sc[i].id))throw Error("Этот сценарий доступен только в режиме 18+");
-  const c = sc[i],
+  if(replaced.includes(source[i].id))throw Error("Этот сценарий заменён новогодним");
+  if(family&&!allowedFamily.includes(source[i].id))throw Error("Этот сценарий доступен только в режиме 18+");
+  const c = source[i],
     s = generate(i, n, { secret: true, risk: true, damage: true, ...options });
   const describe = (a) =>
     a.map((x) => x + (s.broken === x ? " (требуется ремонт)" : "")).join(", ");
@@ -192,7 +200,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
     scenario: {
       id: c.id,
       title: c.title,
-      description: family?familyDescriptions[c.id]:options.audience==='adult'?(adultScenarioVariants[c.id]?.intro||c.intro):c.intro,
+      description: isWinter(i)?(family?c.family.intro:c.adult.intro):family?familyDescriptions[c.id]:options.audience==='adult'?(adultScenarioVariants[c.id]?.intro||c.intro):c.intro,
       shelter:
         s.cap +
         (s.cap < 5 ? " места, " : " мест, ") +

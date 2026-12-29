@@ -1,0 +1,802 @@
+{
+  "version": 1,
+  "categories": {
+    "profession": [
+      {
+        "id": "ny-prof-01",
+        "text": "Машинист снегоуборочной техники",
+        "audience": "family",
+        "art": "p14",
+        "sha256": "30c4f576d9310bd36559f7e9fea4aeca6990e0b15ade7e155bb1916cdf0ac734",
+        "replaces": "profession-classic-19",
+        "replacementArt": "profession-classic-19"
+      },
+      {
+        "id": "ny-prof-02",
+        "text": "Мастер по утеплению зданий",
+        "audience": "family",
+        "art": "p10",
+        "sha256": "7520a19c11af86354ae88950570a9df96ba2891e74f55892d6e08e82101ed27e",
+        "replaces": "profession-classic-08",
+        "replacementArt": "profession-classic-08"
+      },
+      {
+        "id": "ny-prof-03",
+        "text": "Мастер ледовых скульптур",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "e0481224bf4fa2d8864173961b9e5d04a016e7396e93e81c374705f57242f07a",
+        "replaces": "profession-classic-50",
+        "replacementArt": "profession-classic-50"
+      },
+      {
+        "id": "ny-prof-04",
+        "text": "Диспетчер аварийной службы",
+        "audience": "family",
+        "art": "p08",
+        "sha256": "b08d29dd241a5082e78b4acee586e93b38c63b3d6b7f0a9a87c2f59285e78f42",
+        "replaces": "profession-classic-25",
+        "replacementArt": "profession-classic-25"
+      },
+      {
+        "id": "ny-prof-05",
+        "text": "Мастер валяной обуви",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "d9bdf85bd8e17263b309dd9ed08ce70c71cc5c5ff7812b0a189019946f24cca4",
+        "replaces": "profession-classic-46",
+        "replacementArt": "profession-classic-46"
+      },
+      {
+        "id": "ny-prof-06",
+        "text": "Оператор морозильного склада",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "28100f6b9688e7f9b5de344938619af292cdaf59583a65373759adc3f5997bad",
+        "replaces": "profession-classic-24",
+        "replacementArt": "profession-classic-24"
+      },
+      {
+        "id": "ny-prof-07",
+        "text": "Инструктор лыжного похода",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "6eb1d3841e83412e322d35d27f4069e9eed7f18f0df907d0f0abfa0986347c7b",
+        "replaces": "profession-classic-33",
+        "replacementArt": "profession-classic-33"
+      },
+      {
+        "id": "ny-prof-08",
+        "text": "Монтажник световых декораций",
+        "audience": "family",
+        "art": "p06",
+        "sha256": "e6e89ceac34f53bc887dafbe8582e05c8e1e05e35d2d8d3f41295ec8ade470fc",
+        "replacementArt": "ny-prof-08"
+      },
+      {
+        "id": "ny-prof-09",
+        "text": "Часовщик",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "fba16f4f918cef52c07893ba8ac9371c33115ed4697351a28023d43de46f9aee",
+        "replaces": "profession-classic-40",
+        "replacementArt": "profession-classic-40"
+      },
+      {
+        "id": "ny-prof-10",
+        "text": "Сборщик посылок",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "f47d07a636ead38c8d160c2fce89e255029d7ac46189508cc8f87ffce6de1c51",
+        "replacementArt": "ny-prof-10"
+      },
+      {
+        "id": "ny-prof-11",
+        "text": "Сомелье на новогодних корпоративах",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "64d697df8ba7a3cdfe4c9ee4109e9089e08518aee8cf0b9f4b088df131c8e8c1",
+        "replaces": "profession-adult-v2-18",
+        "replacementArt": "profession-adult-v2-18"
+      },
+      {
+        "id": "ny-prof-12",
+        "text": "Уборщик ночных клубов после банкета",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "5926b4304e5f4a439cca9c460c0455bcdbe75e651153f2bffc8cc213877220e6",
+        "replaces": "profession-adult-v2-15",
+        "replacementArt": "profession-adult-v2-15"
+      }
+    ],
+    "health": [
+      {
+        "id": "ny-health-01",
+        "text": "Хорошо переносит пешие переходы с грузом",
+        "audience": "family",
+        "art": "h01",
+        "sha256": "ce77716420f6725d48a1204f2e9d675151f722a6badf66585ba1e3db662d2261",
+        "replaces": "health-family-v3-28",
+        "replacementArt": "health-family-v3-28"
+      },
+      {
+        "id": "ny-health-02",
+        "text": "После прогулок на морозе быстро согревается в помещении",
+        "audience": "family",
+        "art": "h06",
+        "sha256": "64dc11764586c968a8c2feb5b3ac48d14732b368edf9cc7698c51db6e7d62bcc",
+        "replaces": "health-family-v3-19",
+        "replacementArt": "health-family-v3-19"
+      },
+      {
+        "id": "ny-health-03",
+        "text": "Высыпается даже при сменном графике",
+        "audience": "family",
+        "art": "h15",
+        "sha256": "ed582cca924dadb32245bdaac76f735e7b7d8eab65485a83abd6dd9f52f1c2c2",
+        "replaces": "health-family-v3-11",
+        "replacementArt": "health-family-v3-11"
+      },
+      {
+        "id": "ny-health-04",
+        "text": "Не требуется постоянный приём лекарств",
+        "audience": "family",
+        "art": "h01",
+        "sha256": "8e8f59c34170777e143d68a108f05da1c76a7fd0dc8c046abb418eb3e6a2afad",
+        "replaces": "health-family-v3-24",
+        "replacementArt": "health-family-v3-24"
+      },
+      {
+        "id": "ny-health-05",
+        "text": "После растяжения восстановилась полная подвижность",
+        "audience": "family",
+        "art": "h05",
+        "sha256": "a74eea1a042ceda3d2e0a5bffab0b5b1b33cc6f91b83de9dfd5cccc99f3bcff7",
+        "replaces": "health-family-v3-14",
+        "replacementArt": "health-family-v3-14"
+      },
+      {
+        "id": "ny-health-06",
+        "text": "На морозе немеют пальцы; нужны тёплые рукавицы",
+        "audience": "family",
+        "art": "h06",
+        "sha256": "3565a0681ef70928f6d46e93bf32a7bf91f2f99b02be78b5d625fb71142de4bc",
+        "replaces": "health-family-v3-09",
+        "replacementArt": "health-family-v3-09"
+      },
+      {
+        "id": "ny-health-07",
+        "text": "Холодный воздух провоцирует кашель; в тепле проходит",
+        "audience": "family",
+        "art": "h02",
+        "sha256": "e16141a249e9f5e057fc9c29f574c9926b34e92c5a289755503eceb16c58b121",
+        "replaces": "health-family-v3-23",
+        "replacementArt": "health-family-v3-23"
+      },
+      {
+        "id": "ny-health-08",
+        "text": "В сумерках видит хуже",
+        "audience": "family",
+        "art": "h11",
+        "sha256": "6e3420407785e43cca05651665042b8140478d686c1bc11826f51629c0b3586b",
+        "replaces": "health-family-v3-27",
+        "replacementArt": "health-family-v3-27"
+      },
+      {
+        "id": "ny-health-09",
+        "text": "После долгого стояния болят стопы",
+        "audience": "family",
+        "art": "h09",
+        "sha256": "fceeac1e78ed8e71562d34b796d05853484b40ec5f7c84d2740d586e9001da71",
+        "replacementArt": "ny-health-09"
+      },
+      {
+        "id": "ny-health-10",
+        "text": "На холоде быстро трескаются губы",
+        "audience": "family",
+        "art": "h06",
+        "sha256": "a0eb02ec11294ab4454053de807d6c2f89d715e405831a978ab39a4ddc3373a3",
+        "replacementArt": "ny-health-10"
+      },
+      {
+        "id": "ny-health-11",
+        "text": "После корпоративных танцев натёрты пятки; ходит медленно",
+        "audience": "adult",
+        "art": "h05",
+        "sha256": "63eca25ee2cf6b45a7c170f4597599f491224f94d86b286947ff0a733e631ac0",
+        "replaces": "health-adult-v3-10",
+        "replacementArt": "health-adult-v3-10"
+      },
+      {
+        "id": "ny-health-12",
+        "text": "После сытного банкета мучает изжога",
+        "audience": "adult",
+        "art": "h10",
+        "sha256": "418e5fb4f5d185ddb984ad025de4da6d4cacb681530564ff2e36a6f7b0325f43",
+        "replaces": "health-adult-v3-03",
+        "replacementArt": "health-adult-v3-03"
+      }
+    ],
+    "hobby": [
+      {
+        "id": "ny-hobby-01",
+        "text": "Перешивает старые свитеры в варежки",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "8c6419461dc439e6d1bcf4094eb7b63078add1e808837de1cbadc7990abbdcab",
+        "replaces": "hobby-classic-04",
+        "replacementArt": "hobby-classic-04"
+      },
+      {
+        "id": "ny-hobby-02",
+        "text": "Реставрирует старые ёлочные украшения",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "86062550e7146ddfe481dbcef81374d37a601f54cefaf64aaa24db05058df4dc",
+        "replaces": "hobby-family-v3-18",
+        "replacementArt": "hobby-family-v3-18"
+      },
+      {
+        "id": "ny-hobby-03",
+        "text": "Рисует морозные узоры на стекле",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "de52a6ed95bf90f0b455c5ee62ef11104181becab9bee299421f6ad203c70585",
+        "replaces": "hobby-classic-21",
+        "replacementArt": "hobby-classic-21"
+      },
+      {
+        "id": "ny-hobby-04",
+        "text": "Сушит яблоки и делает пастилу",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "1abe5d71f39243c204de15699be078886adf6303421b6009e391a3ce84c07c09",
+        "replaces": "hobby-classic-36",
+        "replacementArt": "hobby-classic-36"
+      },
+      {
+        "id": "ny-hobby-05",
+        "text": "Строит снежные лабиринты",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "2165ae6a654cf9eeffc0b6722a9a2ef84fbf77528c24691d42100a3242badf18",
+        "replaces": "hobby-family-v3-08",
+        "replacementArt": "hobby-family-v3-08"
+      },
+      {
+        "id": "ny-hobby-06",
+        "text": "Ремонтирует лыжные крепления",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "2228888e08405c70c8b5a56b39901fa3aadc8967ae6703ab350bfc89c2305edb",
+        "replaces": "hobby-classic-08",
+        "replacementArt": "hobby-classic-08"
+      },
+      {
+        "id": "ny-hobby-07",
+        "text": "Коллекционирует советские новогодние открытки",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "7041c1b6661d5a6e5808c53df58838b5979cc2448606867683ca2a2f7e1f674f",
+        "replaces": "hobby-classic-16",
+        "replacementArt": "hobby-classic-16"
+      },
+      {
+        "id": "ny-hobby-08",
+        "text": "Мастерит кормушки для птиц",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "236e6d238f864233d3b302bab5b924408c692a3c2d2feacb3b33cacc791024d0",
+        "replacementArt": "ny-hobby-08"
+      },
+      {
+        "id": "ny-hobby-09",
+        "text": "Выращивает зелёный лук на подоконнике",
+        "audience": "family",
+        "art": "p04",
+        "sha256": "fcec87165710762108d550aba1e5415f3f207b1a8c233193d3db3c0c78da11bc",
+        "replacementArt": "ny-hobby-09"
+      },
+      {
+        "id": "ny-hobby-10",
+        "text": "Вырезает объёмные гирлянды из бумаги",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "9945f300c3534e939ac0868bcd70930ee4514dc62ea4c08ac023f989dfb41382",
+        "replacementArt": "ny-hobby-10"
+      },
+      {
+        "id": "ny-hobby-11",
+        "text": "Сочиняет страшилки для новогодних застолий",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "16726144bebc09d0351914539341379f90c6dcd7d2985af22d42e631fa3c2291",
+        "replaces": "hobby-adult-v2-15",
+        "replacementArt": "hobby-adult-v2-15"
+      },
+      {
+        "id": "ny-hobby-12",
+        "text": "Переделывает конкурсы с корпоративов в пародийные квесты",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "96a5c979fd2a1938d67b864c4e6d72540d2aecc5639e4fdec89d47fa2d5be48b",
+        "replaces": "hobby-adult-v2-18",
+        "replacementArt": "hobby-adult-v2-18"
+      }
+    ],
+    "inventory": [
+      {
+        "id": "ny-inv-01",
+        "text": "Складная лопата для снега",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "9b5c98b3674eee5c0c2fb4b234dacffabf8e4d0606b2b1afe4fdeac82f3db09f",
+        "replaces": "inventory-family-v3-06",
+        "replacementArt": "inventory-family-v3-06"
+      },
+      {
+        "id": "ny-inv-02",
+        "text": "Мешок противогололёдного песка",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "4615fd9729fc7edd3676c0ac065db4a40a263d50ee71d7ca60d7586909caed4a",
+        "replaces": "inventory-family-v3-09",
+        "replacementArt": "inventory-family-v3-09"
+      },
+      {
+        "id": "ny-inv-03",
+        "text": "Шесть пар шерстяных носков",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "0227b39868d04584c5e860cafde00f4bddb0d16cbe9d68e7664548e896f48c3c",
+        "replaces": "inventory-classic-17",
+        "replacementArt": "inventory-classic-17"
+      },
+      {
+        "id": "ny-inv-04",
+        "text": "Коробка с тридцатью мандаринами",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "1b4f271bd6cdf29e16e8b7a0a19011da158b224c4de05d0f85bec582f2a35f83",
+        "replaces": "inventory-classic-25",
+        "replacementArt": "inventory-classic-25"
+      },
+      {
+        "id": "ny-inv-05",
+        "text": "Десять восковых свечей и коробка спичек",
+        "audience": "family",
+        "art": "b06",
+        "sha256": "690eb50d44fe1ace9ec9371b6072c8a23fe418e16057a1abedc40a52cddf3267",
+        "replaces": "inventory-family-v3-16",
+        "replacementArt": "inventory-family-v3-16"
+      },
+      {
+        "id": "ny-inv-06",
+        "text": "Карта зимних дорог Ярославской области",
+        "audience": "family",
+        "art": "b14",
+        "sha256": "8c52f515a96f3d7b0fdb347399ba3b4272df9812ed190306dc2c6ece1dca6794",
+        "replacementArt": "ny-inv-06"
+      },
+      {
+        "id": "ny-inv-07",
+        "text": "Комплект ледоступов",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "d677d5da8926246b7253a517876f3369228c3d1f11a4fc9f2af9b4141d591c8f",
+        "replaces": "inventory-family-v3-10",
+        "replacementArt": "inventory-family-v3-10"
+      },
+      {
+        "id": "ny-inv-08",
+        "text": "Пара широких лыж с креплениями",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "726af17d38a081b0a4c6c64dbbc03a51d2a4bfb9b2476ac915ff70a19a1b1e04",
+        "replacementArt": "ny-inv-08"
+      },
+      {
+        "id": "ny-inv-09",
+        "text": "Три банки сгущённого молока",
+        "audience": "family",
+        "art": "b09",
+        "sha256": "4561302465333efa7f7cadc7c9034db37d26387b898484f78b2f9d6b02e7a38c",
+        "replaces": "inventory-classic-26",
+        "replacementArt": "inventory-classic-26"
+      },
+      {
+        "id": "ny-inv-10",
+        "text": "Рулон отражающей термоплёнки",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "aff0c34bda2d9d2ef2196bd9279b19e40e321cd783a0b89dcfbe40025339a5f4",
+        "replaces": "inventory-family-v3-02",
+        "replacementArt": "inventory-family-v3-02"
+      },
+      {
+        "id": "ny-inv-11",
+        "text": "Двенадцать бокалов из небьющегося пластика",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "384c975c2c1d98b1d785b0697804a4f1e8622ae11629804dd769967da8fec529",
+        "replaces": "inventory-adult-v2-07",
+        "replacementArt": "inventory-adult-v2-07"
+      },
+      {
+        "id": "ny-inv-12",
+        "text": "Три бутылки домашней ягодной настойки",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "ff7139c45f9faf93ac2b801fa0ceaa32b4502d47b3590d74cf160de5b9147474",
+        "replaces": "inventory-adult-v2-19",
+        "replacementArt": "inventory-adult-v2-19"
+      }
+    ],
+    "fact": [
+      {
+        "id": "ny-fact-01",
+        "text": "Одной зимой помог открыть тёплый пункт для соседей",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "45a179d7036293f3a57dd0966dee61e2d1071a0b0919b02730d77b8a4f1779da",
+        "replaces": "fact-family-v3-07",
+        "replacementArt": "fact-family-v3-07"
+      },
+      {
+        "id": "ny-fact-02",
+        "text": "Знает, какие трубы в старом доме промерзают первыми",
+        "audience": "family",
+        "art": "r12",
+        "sha256": "5e4be35a11f0c325362e71a0cb674f59cd08fe684a39e40707fe7c0c4a02fb4d",
+        "replaces": "fact-family-v3-04",
+        "replacementArt": "fact-family-v3-04"
+      },
+      {
+        "id": "ny-fact-03",
+        "text": "Отлично помнит, где искать последний транспорт перед праздниками",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "a63ed8a4720da24f06e38faef69b6160f43a10c48e407d48cc271c42c3c55a81",
+        "replaces": "fact-family-v3-12",
+        "replacementArt": "fact-family-v3-12"
+      },
+      {
+        "id": "ny-fact-04",
+        "text": "Умеет упаковать вещи так, чтобы они не отсыревали",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "2a91d696d5de6a5e4a65e78d0c668e59510f76fb043374a464c7e771beb9ffa5",
+        "replaces": "fact-family-v3-03",
+        "replacementArt": "fact-family-v3-03"
+      },
+      {
+        "id": "ny-fact-05",
+        "text": "Хранит списки подарков, но постоянно теряет свои ключи",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "4c8301e50a04d31e434e2f3fa062d5bd66edbf7e04458ea8bafab626db291f75",
+        "replaces": "fact-classic-21",
+        "replacementArt": "fact-classic-21"
+      },
+      {
+        "id": "ny-fact-06",
+        "text": "Организует праздничный стол на тридцать человек",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "bf2296532cda64567d92d952771974b74083938d3a5edd1a22bca6af5421fb28",
+        "replacementArt": "ny-fact-06"
+      },
+      {
+        "id": "ny-fact-07",
+        "text": "Каждый год проводит ревизию домашней аптечки",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "e41743f818282c9ab9dc233f741d06782f350a7f95a4dff361f25b177f4ae7fd",
+        "replaces": "fact-classic-10",
+        "replacementArt": "fact-classic-10"
+      },
+      {
+        "id": "ny-fact-08",
+        "text": "Однажды встречал Новый год на ночной смене",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "57dbed2d3cadc3f90e7ca2b3397e5bdb45998331a19998f7cc2c5c9a58041da0",
+        "replaces": "fact-classic-13",
+        "replacementArt": "fact-classic-13"
+      },
+      {
+        "id": "ny-fact-09",
+        "text": "Может по памяти назвать пять тёплых помещений района",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "962336541e4a5e4e4d6e3411cbaa34cff01536204c56eb137b38a5dcbd2e0bcb",
+        "replacementArt": "ny-fact-09"
+      },
+      {
+        "id": "ny-fact-10",
+        "text": "Умеет чинить молнии на зимних куртках",
+        "audience": "family",
+        "art": "prop04",
+        "sha256": "b2b30eee7f7969515c853064b9d3a2aaaf2dc17e125c1dc17b3bc52c298b1508",
+        "replaces": "fact-classic-44",
+        "replacementArt": "fact-classic-44"
+      },
+      {
+        "id": "ny-fact-11",
+        "text": "После корпоратива однажды искал такси в другом городе",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "34f329826971c21a06e79d963d85da198f7e46568ee96fa25552c456d5645400",
+        "replaces": "fact-adult-v2-20",
+        "replacementArt": "fact-adult-v2-20"
+      },
+      {
+        "id": "ny-fact-12",
+        "text": "При аварии на новогодней смене ругался, но первым записал показания приборов",
+        "audience": "adult",
+        "art": "prop04",
+        "sha256": "83e3814d7fc8055f6c4a6bbb79f254312b34b0daa9d4b8d7afca805126fabd15",
+        "replaces": "fact-adult-05",
+        "replacementArt": "fact-adult-05"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "ny01",
+      "title": "Белая ночь",
+      "duration": [
+        4,
+        18
+      ],
+      "riskGroup": 2,
+      "family": {
+        "intro": "В новогоднюю ночь снег перестал таять даже у работающих котельных. За трое суток сугробы выросли до вторых этажей, дороги исчезли, а редкие окна стали ориентирами для спасателей. Учёные прогнозируют долгую зиму. В убежище придётся сохранить тепло и подготовить безопасную связь с поверхностью.",
+        "secret_rooms": [
+          "Склад зимнего спасательного снаряжения",
+          "Тепловой тамбур",
+          "Станция наблюдения за снежным покровом"
+        ]
+      },
+      "adult": {
+        "intro": "Под бой курантов началась метель, которую никто не заказал. Через трое суток от привычных улиц остались только вторые этажи; снежные дороги поглотили транспорт. Зима усиливается. Праздничные планы отменены, но запасы тепла и еды пока можно спасти.",
+        "secret_rooms": [
+          "Склад зимнего спасательного снаряжения",
+          "Тепловой тамбур",
+          "Станция наблюдения за снежным покровом"
+        ]
+      },
+      "art": "ny01.webp",
+      "logo": "ny-logo01",
+      "music": "climate",
+      "familySha256": "23d23d7e929878418d13f2e7f7cf3a112dd0e154f388885812aff789cb35f6af",
+      "replaces": "05",
+      "artSlot": "4.webp",
+      "logoSlot": "logo05"
+    },
+    {
+      "id": "ny02",
+      "title": "Стеклянный город",
+      "duration": [
+        3,
+        12
+      ],
+      "riskGroup": 2,
+      "family": {
+        "intro": "На ночь с тридцать первого декабря на первое января обрушился необычно сильный ледяной дождь. Толстый слой льда закрыл деревья, дороги и линии связи. Внешний воздух остаётся сырым и холодным. Старое подземное убежище стало единственным доступным местом для ожидания оттепели.",
+        "secret_rooms": [
+          "Склад противоскользящих материалов",
+          "Ручная станция связи",
+          "Пункт хранения тёплой одежды"
+        ]
+      },
+      "adult": {
+        "intro": "В новогоднюю ночь вместо снега пошёл ледяной дождь. Через сутки ледяные панцири раздавили навесы, линии связи рухнули, город стал одной огромной скользкой площадкой. Снегурочки из телевизора этим не исправить. Нужны запасы, тепло и безопасные маршруты.",
+        "secret_rooms": [
+          "Склад противоскользящих материалов",
+          "Ручная станция связи",
+          "Пункт хранения тёплой одежды"
+        ]
+      },
+      "art": "ny02.webp",
+      "logo": "ny-logo02",
+      "music": "climate",
+      "familySha256": "2788c0d26144f38d09ec9a042d7f5ae4e20f533d1b763697ac0b0576f5f26767",
+      "replaces": "14",
+      "artSlot": "13.webp",
+      "logoSlot": "logo14"
+    },
+    {
+      "id": "ny03",
+      "title": "Полночь без света",
+      "duration": [
+        6,
+        24
+      ],
+      "riskGroup": 1,
+      "family": {
+        "intro": "Ровно в полночь прекратилась работа взаимосвязанных энергосетей нескольких стран. Светофоры, отопление и связь замолчали; в городах погасли праздничные огни. Пока связь восстанавливают, убежищу нужно научиться жить независимо от внешней сети.",
+        "secret_rooms": [
+          "Склад аналоговых приборов",
+          "Комната резервных аккумуляторов",
+          "Мастерская ремонта электроприборов"
+        ]
+      },
+      "adult": {
+        "intro": "На последнем ударе курантов весь район погас. Потом пришли сведения: общая сеть отключилась далеко за пределами города. Праздничная программа замерла навсегда на самом неудобном кадре. Выжившим предстоит наладить питание, отопление и связь своими ресурсами.",
+        "secret_rooms": [
+          "Склад аналоговых приборов",
+          "Комната резервных аккумуляторов",
+          "Мастерская ремонта электроприборов"
+        ]
+      },
+      "art": "ny03.webp",
+      "logo": "ny-logo03",
+      "music": "technology",
+      "familySha256": "89ebbd50f1c5fb47539bd3a5aacf2aa2e17947d3585dcd0bb9fbeeeb1b1306cf",
+      "replaces": "28",
+      "artSlot": "27.webp",
+      "logoSlot": "logo28"
+    },
+    {
+      "id": "ny04",
+      "title": "Первое января навсегда",
+      "duration": [
+        12,
+        36
+      ],
+      "riskGroup": 3,
+      "family": {
+        "intro": "На поверхности загадочным образом повторяется одно и то же утро первого января. Люди, укрытые под землёй, замечают, что в определённых местах время всё же движется вперёд. Вещи за границей аномалии ведут себя непредсказуемо. Убежище должно вести наблюдения и искать устойчивые пути для выхода.",
+        "secret_rooms": [
+          "Архив механических часов",
+          "Комната наблюдения с календарями",
+          "Лаборатория исследования временной аномалии"
+        ]
+      },
+      "adult": {
+        "intro": "Снаружи каждое утро снова первое января. Улицы, расписания и даже вчерашняя телепрограмма возвращаются к началу; под землёй календарь ведёт себя нормально. У бесконечного выходного обнаружился неприятный недостаток: снабжение больше не работает. Нужна команда наблюдателей, а не ещё один тост.",
+        "secret_rooms": [
+          "Архив механических часов",
+          "Комната наблюдения с календарями",
+          "Лаборатория исследования временной аномалии"
+        ]
+      },
+      "art": "ny04.webp",
+      "logo": "ny-logo04",
+      "music": "anomaly",
+      "familySha256": "cdf00e697d40c165fd7004512bd137d1c9a714b6b289dcef535d639ade4b7a58",
+      "replaces": "22",
+      "artSlot": "21.webp",
+      "logoSlot": "logo22"
+    },
+    {
+      "id": "ny05",
+      "title": "Ёлочный лес",
+      "duration": [
+        12,
+        48
+      ],
+      "riskGroup": 0,
+      "family": {
+        "intro": "После странного зимнего природного явления хвойные растения начали расти с необычайной скоростью. Корни вскрыли мостовые, а ветви крупных деревьев перекрыли подъезды и окна. Город стал почти непроходимым. Подземная группа должна наблюдать за лесом и поддерживать пригодные для жизни помещения.",
+        "secret_rooms": [
+          "Лаборатория наблюдения за растениями",
+          "Хранилище семян обычных растений",
+          "Комната с картой проходимых участков"
+        ]
+      },
+      "adult": {
+        "intro": "Купленная к празднику ёлка пошла в рост прямо на площади. За неделю корни и ветви захватили кварталы, а привычная уличная уборка стала совершенно бесполезной. Город оказался внутри нового леса. Выживать придётся в убежище, наблюдая за растениями и проверяя каждый выход.",
+        "secret_rooms": [
+          "Лаборатория наблюдения за растениями",
+          "Хранилище семян обычных растений",
+          "Комната с картой проходимых участков"
+        ]
+      },
+      "art": "ny05.webp",
+      "logo": "ny-logo05",
+      "music": "mystery",
+      "familySha256": "2894cca3a58ce6df4c81e2fe0dcb92d1c1ccbce8f24c7510fd41001ca5843e9f",
+      "replaces": "23",
+      "artSlot": "22.webp",
+      "logoSlot": "logo23"
+    },
+    {
+      "id": "ny06",
+      "title": "Волга заперта",
+      "duration": [
+        6,
+        30
+      ],
+      "riskGroup": 2,
+      "family": {
+        "intro": "Внезапные перепады температуры нарушили ледовый режим рек. Огромные ледовые заторы перекрыли русло Волги, вода поднялась к набережным, а за ней пришли новые заморозки. Многие дороги к городу больше недоступны. Подземному убежищу нужно следить за уровнем воды и сохранить сухими запасы.",
+        "secret_rooms": [
+          "Пункт контроля уровня воды",
+          "Станция очистки воды",
+          "Карта безопасных возвышенностей"
+        ]
+      },
+      "adult": {
+        "intro": "В новогодние дни Волга перестала справляться с движением льда. У берегов выросли ледовые завалы; вода дошла до улиц, затем покрылась новой коркой. Знакомые маршруты исчезли, а планы поездок стали роскошью. Выжившим предстоит переждать опасный период и организовать снабжение.",
+        "secret_rooms": [
+          "Пункт контроля уровня воды",
+          "Станция очистки воды",
+          "Карта безопасных возвышенностей"
+        ]
+      },
+      "art": "ny06.webp",
+      "logo": "ny-logo06",
+      "music": "climate",
+      "familySha256": "1ba548aee361d5f4d198226f2487b9e801832a426377884cd48ce07ccef00bbd",
+      "replaces": "13",
+      "artSlot": "12.webp",
+      "logoSlot": "logo13"
+    },
+    {
+      "id": "ny07",
+      "title": "Красное сияние",
+      "duration": [
+        6,
+        36
+      ],
+      "riskGroup": 1,
+      "family": {
+        "intro": "В праздничную ночь небо стало светиться красным из-за необычно мощной магнитной бури. Связь со спутниками и навигационными системами нарушилась. Службы предупреждают о повторяющихся возмущениях атмосферы и перебоях в электронике. В укрытии стоит сохранить независимые средства наблюдения и связи.",
+        "secret_rooms": [
+          "Подземный магнитометр",
+          "Склад механических компасов",
+          "Экранированная радиостанция"
+        ]
+      },
+      "adult": {
+        "intro": "Вместо фейерверков небо полыхнуло красным сиянием. Магнитная буря нарушила навигацию и связь, а повторные сбои превращают любую поездку в лотерею. Не лучший момент верить телефону, который обещает маршрут домой. В убежище надо восстановить надёжные средства связи и наблюдать за обстановкой.",
+        "secret_rooms": [
+          "Подземный магнитометр",
+          "Склад механических компасов",
+          "Экранированная радиостанция"
+        ]
+      },
+      "art": "ny07.webp",
+      "logo": "ny-logo07",
+      "music": "cosmic",
+      "familySha256": "99c943284b2b3b6a880e859973bc25cfd555c93eed10af5237b98d3ad5241d8f",
+      "replaces": "26",
+      "artSlot": "25.webp",
+      "logoSlot": "logo26"
+    },
+    {
+      "id": "ny08",
+      "title": "Снежное эхо",
+      "duration": [
+        3,
+        24
+      ],
+      "riskGroup": 3,
+      "family": {
+        "intro": "После необъяснимого атмосферного явления снег начал возвращать звуки с большой задержкой. Голоса, шаги и знакомые сигналы приходят не с той стороны, где их ждёшь. Даже простая спасательная операция требует проверки источника каждого звука. Группа в убежище должна разработать надёжный способ связи и не потерять ориентиры.",
+        "secret_rooms": [
+          "Акустическая лаборатория",
+          "Комната изоляции внешних звуков",
+          "Пункт световой сигнализации"
+        ]
+      },
+      "adult": {
+        "intro": "Праздничные улицы затихли, но звуки не ушли. В снежной дымке повторяются чужие голоса, сирены и шаги, иногда спустя несколько часов. С первого раза уже непонятно, кто зовёт из-за двери. Под землёй сигналы стабильнее; пока феномен изучают, пригодятся осторожность и надёжная связь.",
+        "secret_rooms": [
+          "Акустическая лаборатория",
+          "Комната изоляции внешних звуков",
+          "Пункт световой сигнализации"
+        ]
+      },
+      "art": "ny08.webp",
+      "logo": "ny-logo08",
+      "music": "anomaly",
+      "familySha256": "501ad47d62c4a93bc116e7da256ed5dc351ea4259567373c13a3d6c9afab8e1d",
+      "replaces": "27",
+      "artSlot": "26.webp",
+      "logoSlot": "logo27"
+    }
+  ]
+}

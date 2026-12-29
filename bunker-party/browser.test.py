@@ -13,6 +13,7 @@ CHROME=os.environ.get('QA_CHROME') or None
 CAPTURE_MODE=os.environ.get('QA_CAPTURE','1')
 CAPTURE=CAPTURE_MODE!='0'
 RENDER_ALL=os.environ.get('QA_RENDER_ALL')=='1'
+WINTER=os.environ.get('QA_WINTER')=='1'
 PANEL_SELECTORS = '.tv .summary,.tv .passport strong,.tv.final .story > small,.tv .goal-result,.tv .goal-card,.tv .goal-outcome,.phone .row,.phone .focus,.tv .broadcast-player,.tv .broadcast-open,.tv .broadcast-card,.tv .broadcast-goal,.phone .phone-card-copy,.phone .phone-summary-entry,.phone .phone-person-name,.phone .phone-turn-person,.phone .phone-goal-result,.phone .phone-panel'
 def nonloopback(url):
     try:
@@ -88,6 +89,14 @@ def run(n, pw):
         p.wait_for_timeout(650)
         vals=p.evaluate("""(selectors)=>{let m=document.querySelector('main'),nav=document.querySelector('nav'),mh=m?.getBoundingClientRect(),width=innerWidth,height=innerHeight;let overflow=[];for(const panel of document.querySelectorAll(selectors)){const b=panel.getBoundingClientRect();if(!b.width||!b.height)continue;const w=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT);while(w.nextNode()){const node=w.currentNode;if(!node.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(node);for(const q of r.getClientRects()){if(q.width&&q.height&&(q.left<b.left-4||q.right>b.right+4||q.top<b.top-4||q.bottom>b.bottom+4)){overflow.push({panel:panel.className?.toString()||panel.tagName,text:node.textContent.trim().slice(0,72),horizontal:Math.round(Math.max(b.left-q.left,q.right-b.right,0)),vertical:Math.round(Math.max(b.top-q.top,q.bottom-b.bottom,0))});break}}}}const footer=document.querySelector('.broadcast-footer')?.getBoundingClientRect(), stage=document.querySelector('.broadcast-stage')?.getBoundingClientRect();const bottomLimit=Math.min(footer?.top??Infinity,stage?.bottom??Infinity);const footerOverlap=footer?[...document.querySelectorAll('.broadcast-stage > div,.broadcast-stage article,.broadcast-stage .broadcast-goal,.broadcast-stage .broadcast-survivors > small,.broadcast-stage .broadcast-survivors > p')].map(e=>({panel:e.className,bottom:e.getBoundingClientRect().bottom})).filter(e=>e.bottom>bottomLimit+2).map(e=>({panel:e.panel,overlap:Math.round(e.bottom-bottomLimit)})):[];return {footerOverlap,width,height,scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,mainH:Math.round(mh?.height||0),mainW:Math.round(mh?.width||0),zoom:getComputedStyle(m).zoom||'1',buttons:[...document.querySelectorAll('main button:not([disabled])')].length,nav:nav?.getBoundingClientRect().toJSON()||null,body:document.body.className,badImgs:[...document.images].filter(x=>x.complete&&x.naturalWidth===0).map(x=>x.src).slice(0,3),textOverflow:overflow}}""",PANEL_SELECTORS)
         vals.update({'n':n,'kind':kind,'screen':id,'phase':view['phase'],'round':view.get('round'),'introBeat':view.get('introBeat'),'stage':view.get('speakerStage')})
+        if WINTER:
+            winter=bool(view['config'].get('newYear'))
+            theme=p.evaluate("""()=>({theme:document.body.dataset.theme,scene:document.querySelector('#scene').style.backgroundImage,style:document.querySelector('#theme-style').getAttribute('href'),phone:document.querySelector('#theme-phone').getAttribute('href'),icon:document.querySelector('#theme-icon').getAttribute('href'),visuals:[...document.querySelectorAll('img')].map(e=>new URL(e.src).pathname).filter(x=>/\.(?:png|webp)$/.test(x))})""")
+            assert theme['theme']==('new-year' if winter else 'neutral'),(kind,id,theme)
+            assert all(x.startswith('/new/')==winter for x in theme['visuals']),(kind,id,theme)
+            assert ('new/' in theme['scene'])==winter,(kind,id,theme)
+            assert theme['style'].startswith('/new/')==winter and theme['phone'].startswith('/new/')==winter and theme['icon'].startswith('/new/')==winter,(kind,id,theme)
+            vals['themeVerified']=theme['theme']
         if id.startswith('tv') and view['phase']=='discussion':
             # Visible dossier data must match the current authoritative public
             # state, not just snapshots from this round or previously owned cards.
@@ -175,9 +184,13 @@ def run(n, pw):
             else:
                 d=req(c); req(c,{'type':'join','phaseId':d['phaseId'],'avatar':i+1,'value':f'Участник {i+1:02d} ДлинныйНик'[:20]})
         ids=[st(i)['mine'] for i in range(n)]
+        p=pgs[0];sync(p,st())
+        if WINTER:
+            assert not st()['config']['newYear'];p.locator('[data-key=settings]').click();p.locator('[data-key="set:newYear"]').click();until(p,"()=>v?.config?.newYear===true");assert st()['config']['newYear'];p.locator('dialog[open] [data-key=close]').click()
+            assert len([x for x in st()['scenarioOptions'] if x.startswith('ny')])==8
         shot('lobby',st())
         # select scenario through host UI
-        p=pgs[0]; sync(p,st());p.locator('[data-key=stories]').click();p.locator('[data-key="choose:05"]').click();p.wait_for_timeout(150)
+        p=pgs[0]; sync(p,st());p.locator('[data-key=stories]').click();p.locator('[data-key="choose:'+('ny01' if WINTER else '05')+'"]').click();p.wait_for_timeout(150)
         for i in range(n):act(i,'ready',value=True)
         s=browser_click(0,'start')
         firstvote=True; turns=0; votes=0; rounds=0; maxsteps=380
@@ -191,6 +204,7 @@ def run(n, pw):
                 if n==16 and s['rulesGuide']['page']==2: browser_click(0,'rule-skip')
                 else: browser_click(0,'rule-next')
             elif phase=='intro':
+                if WINTER:assert s['scenario']['id']=='ny01' and s['scenario']['title']=='Белая ночь'
                 shot(s['introBeat'],s)
                 browser_click(0,'advance')
             elif phase=='round':
@@ -325,6 +339,8 @@ def run(n, pw):
                 assert len(s['survivors'])==n//2
                 assert len(s['results'])==n-n//2
                 assert len(s['highlights'])==n
+                if WINTER:
+                    act(0,'lobby');sync(pgs[0],st());assert st()['config']['newYear'];pgs[0].locator('[data-key=settings]').click();pgs[0].locator('[data-key="set:newYear"]').click();until(pgs[0],"()=>v?.config?.newYear===false");pgs[0].locator('dialog[open] [data-key=close]').click();shot('neutral-return',st())
                 success=not errors and not failures
                 print(f'{"PASS" if success else "FAIL"} n={n}: turns={turns} votes={votes} rounds={rounds} final={len(s["survivors"])} errors={errors} geometry={failures[:10]}',flush=True)
                 break

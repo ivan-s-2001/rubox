@@ -12,7 +12,7 @@ const $ = (q) => document.querySelector(q),
     '<img alt="" class="pic ' +
     c +
     '" src="' +
-    img("a/" + num(n) + ".png") +
+    img(themeAsset("a/" + num(n) + ".png")) +
     '">',
   icon = cardArt;
 const main = $("main"),
@@ -294,6 +294,7 @@ function settings() {
     btn("set:audience", "Режим: "+(v.config.audience==="adult"?"18+":"Семейный")+"　"+art(v.config.audience==="adult"?"w02":"w03"),"wide")+
     '<p class="hint">'+(v.config.audience==="adult"?"Взрослые темы и ситуативная ненормативная лексика.":"Без ненормативной лексики и откровенных тем в колоде; вымышленные катастрофы остаются.")+'</p>'+join(
       Object.entries({
+        newYear: "Новый год: оформление и карточки",
         rulesGuide: "Показывать правила перед партией",
         campVotes: "Голос изгнанных",
         secret: "Секретные комнаты",
@@ -448,7 +449,7 @@ function lobbyUI() {
       ? btn(
           "stories",
           chosen
-            ? incident(chosen) + esc(titles[+chosen - 1])
+            ? incident(chosen) + esc(scenarioTitle(chosen))
             : art("sys12") + "Случайная катастрофа",
           "wide",
         ) +
@@ -758,7 +759,7 @@ function tvStage() {
   const r=v.result, a=v.activeId;
   switch(ph) {
     case "intro":
-      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe">'+tvLabel('ЧРЕЗВЫЧАЙНОЕ ПОЛОЖЕНИЕ · СЦЕНАРИЙ '+sc.id)+art("logo"+sc.id,"broadcast-wordmark",sc.title)+'<p>'+esc(sc.description)+'</p><div class="broadcast-seal">'+art("badge09")+'<span>Ознакомьтесь с обстановкой</span></div></div>';
+      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe">'+tvLabel('ЧРЕЗВЫЧАЙНОЕ ПОЛОЖЕНИЕ · СЦЕНАРИЙ '+sc.id)+scenarioWordmark(sc.id,"broadcast-wordmark",sc.title)+'<p>'+esc(sc.description)+'</p><div class="broadcast-seal">'+art("badge09")+'<span>Ознакомьтесь с обстановкой</span></div></div>';
       if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div>'+tvLabel('ДОСЬЕ УБЕЖИЩА')+tvTitle('Бункер № '+sc.id)+'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p></div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
       return '<div class="broadcast-brief">'+tvLabel('РАЗДАЧА')+tvTitle('Мест всего '+v.capacity)+'<p>В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.</p>'+tvGroup(ps,()=>'<span>Досье получено</span>')+'</div>';
     case "round":{
@@ -1329,6 +1330,7 @@ function render(keep = false) {
   sc = v.scenario;
   if(v.tv)syncTVAbilityQueue();
   document.body.className = (v.tv ? "tv" : "phone") + " " + ph;
+  setSeasonTheme(v.config?.newYear===true,v.winterCatalog);
   const bg = v.tv ? sceneArt() : phoneSceneArt();
   if ($("#scene").dataset.id !== bg) {
     $("#scene").style.backgroundImage = 'url("' + bg + '")';
@@ -1338,7 +1340,7 @@ function render(keep = false) {
   let header =
     "<header>" +
     logo +
-    tag(ph === "lobby" ? "Зона сбора" : labels[v.introBeat || ph]) +
+    tag(ph === "lobby" ? (v.config?.newYear?"Зона сбора · Новый год":"Зона сбора") : labels[v.introBeat || ph]) +
     (v.tv
       ? tag(
           ph === "lobby"
@@ -1485,7 +1487,7 @@ function clock() {
       : v.deadline && ph === "discussion"
         ? "Все готовы · переход…"
         : v.deadline && ["vote","runoff"].includes(ph)
-        ? '<span class="dial"><img src="a/timer_hand_red.webp" style="transform:rotate(' +
+        ? '<span class="dial"><img src="'+artPath('timer_hand_red')+'" style="transform:rotate(' +
           (360 -
             (360 * Math.max(0, v.deadline - now)) /
               (ph === "discussion"
@@ -1644,8 +1646,17 @@ async function request(action) {
       modal.dataset.menu = "host";
     }
     if (action?.type === "impression") note("Выбор сохранён");
-    if (action?.type === "ability" && me?.ability?.inspected)
-      show(title("Только для тебя") + phoneHand());
+    if(action?.type==="ability"){
+      const used=phoneAbilities().find(a=>phoneAbilityId(a)===action.abilityId)||(!action.abilityId?phoneAbilities()[0]:null);
+      const inspected=used?.inspectedCards?.length?used.inspectedCards:(used?.inspected?[used.inspected]:[]);
+      if(used?.used&&inspected.length){
+        const event=v.abilityEvents?.findLast(e=>e.playerId===v.mine&&e.kind===used.kind);
+        const receipt={gameId:v.gameId,round:v.round,id:event?.id||used.kind,kind:used.kind,title:used.title,changed:[],inspected};
+        show(title("Только для тебя")+phonePrivateAbility(receipt)+btn("hand",art("prop05")+"Мои карты","wide"));
+        const heading=modal.querySelector(".phone-ability-private h3");
+        if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+      }
+    }
   } catch (e) {
     if (n === seq)
       $("#connection").textContent = "Связь с ПК потеряна. Восстанавливаем…";
