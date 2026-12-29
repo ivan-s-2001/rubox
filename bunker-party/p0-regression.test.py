@@ -1,4 +1,4 @@
-"""Exact installed 0.6.5 source: actual human phone with four server bots, actual built-in voice. No forced card action."""
+"""Actual human phone with four server bots and real audio; full local CPU when SHLYUZ_EXPECT_LIVE=1. No forced card action."""
 import os,subprocess,time,json,urllib.request,traceback,sys,collections,struct
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -11,7 +11,7 @@ def until(p,expr,arg=None,timeout=10000):
   p.wait_for_timeout(70)
  raise RuntimeError('UI-state wait exceeded: '+expr)
 def run(br,fast):
- label='fast' if fast else 'normal';opts={'port':PORT,'root':str(ROOT/'bunker-party/public'),'narratorSelector':None};cmd=f'import {{startServer}} from "./bunker-party/runtime.mjs"; await startServer({json.dumps(opts)});';proc=subprocess.Popen(['node','--input-type=module','-e',cmd],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT);result={'mode':label,'success':False,'timeline':[],'actions':[],'dialogs':[],'errors':[],'checks':[],'playbackReceipts':[]};contexts=[];dialogMode={'accept':True};begin=time.monotonic()
+ label='fast' if fast else 'normal';opts={'port':PORT,'root':str(ROOT/'bunker-party/public'),'narratorSelector':None};cmd=f'import {{startServer}} from "./bunker-party/runtime.mjs"; const srv=await startServer({json.dumps(opts)}); process.stdin.resume(); process.stdin.once("data",async()=>{{await srv.close();process.exit(0)}});';proc=subprocess.Popen(['node','--input-type=module','-e',cmd],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT);result={'mode':label,'success':False,'timeline':[],'actions':[],'dialogs':[],'errors':[],'checks':[],'playbackReceipts':[]};contexts=[];dialogMode={'accept':True};begin=time.monotonic()
  try:
   for _ in range(100):
    try:
@@ -123,7 +123,11 @@ def run(br,fast):
   except Exception:pass
  finally:
   for c in contexts:c.close()
-  proc.terminate();proc.wait(timeout=5);(OUT/f'{label}-report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+  try:
+   proc.stdin.write(b'close\n');proc.stdin.flush();proc.wait(timeout=15)
+  except (OSError,subprocess.TimeoutExpired):
+   proc.terminate();proc.wait(timeout=5)
+  (OUT/f'{label}-report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
  return result
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--autoplay-policy=no-user-gesture-required']);results=[run(br,x=='fast') for x in (sys.argv[1:] or ['normal','fast'])];br.close()
