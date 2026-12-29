@@ -1,0 +1,110 @@
+name: Bunker illustrated LAN review gate
+on:
+  push:
+    branches: [bunker-lan-review-next]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run test:lan
+      - run: node desktop/prepare.mjs
+      - run: node --test bunker-party/transport.test.mjs
+        env:
+          RUBOX_RUNTIME_BUNDLE: '1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install --with-deps chromium
+      - run: python bunker-party/browser.test.py 5 16
+        env:
+          OUT: browser-shots
+      - run: python bunker-party/scenario-layout.test.py
+        env:
+          OUT: browser-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: illustrated-browser-proof
+          path: browser-shots
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run test:lan
+      - run: node desktop/prepare.mjs
+      - run: npm ci --prefix desktop --no-audit --no-fund
+      - run: npm run --prefix desktop dist:win
+      - name: Install exact illustrated LAN candidate
+        shell: pwsh
+        run: |
+          $setup = Get-Item desktop/out/RuBox-Bunker-LAN-0.6.0-Setup.exe
+          $run = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($run.ExitCode -ne 0) { throw "Installer exit $($run.ExitCode)" }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'RuBox Bunker LAN.exe' -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'Installed executable missing' }
+          Start-Process -FilePath $exe.FullName
+          $ready = $false
+          for ($i=0; $i -lt 60; $i++) {
+            try {
+              $api = Invoke-RestMethod -Uri 'http://127.0.0.1:8787/api' -Headers @{'X-Screen'='tv'} -TimeoutSec 2
+              if ($api.phase -eq 'lobby' -and $api.tv) { $ready=$true; break }
+            } catch {}
+            Start-Sleep -Seconds 1
+          }
+          if (!$ready) { throw 'Installed LAN runtime did not start' }
+      - name: Real nonloopback LAN 16 clients in installed runtime
+        run: node --test bunker-party/transport.test.mjs
+        env:
+          RUBOX_LIVE_BASE: http://127.0.0.1:8787
+          RUBOX_REAL_LAN: '1'
+      - name: Restart installed candidate for QR/browser proof
+        shell: pwsh
+        run: |
+          Get-Process -Name 'RuBox Bunker LAN' -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 2
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'RuBox Bunker LAN.exe' -Recurse | Select-Object -First 1
+          Start-Process -FilePath $exe.FullName
+          $ready = $false
+          for ($i=0; $i -lt 60; $i++) {
+            try {
+              $api = Invoke-RestMethod -Uri 'http://127.0.0.1:8787/api' -Headers @{'X-Screen'='tv'} -TimeoutSec 2
+              if ($api.phase -eq 'lobby' -and $api.tv -and $api.roster.Count -eq 0) { $ready=$true; break }
+            } catch {}
+            Start-Sleep -Seconds 1
+          }
+          if (!$ready) { throw 'Installed LAN runtime did not restart into fresh lobby' }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install chromium
+      - name: Verify decoded QR and installed 5-client browser play
+        run: python bunker-party/browser.test.py 5
+        env:
+          RUBOX_LIVE_BASE: auto
+          RUBOX_REAL_LAN: '1'
+          OUT: windows-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: illustrated-Windows-proof
+          path: windows-shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RuBox-Bunker-LAN-Windows-candidate
+          path: desktop/out/RuBox-Bunker-LAN-0.6.0-Setup.exe

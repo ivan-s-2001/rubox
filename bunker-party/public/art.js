@@ -79,18 +79,18 @@ const lookup = {
   ],
   room: [
     "туалет",
-    "душ",
-    "кухн",
-    "спальн|кроват",
-    "вентиляц|фильтр",
+    "душ|ванная",
+    "кухн|плит[аы]|посуда",
+    "спальн|кроват|матрас",
+    "вентиляц|очистка воздуха",
     "генератор",
-    "ферм|гидропон|теплиц",
+    "ферм|гидропон|теплиц|аквапон|аэропон",
     "арсенал|оруж",
-    "аптеч|медикам|медпункт",
+    "аптеч|медикам|медпункт|операционная|переливания крови",
     "крыс",
-    "плесен|грибок",
-    "труб|протеч",
-    "ремонт|мастерск|гаечных",
+    "плесен|грибок|в воздухе споры",
+    "труб|протеч|пролом.*вода|водопровод|канализац",
+    "ремонт|мастерск|гаечных|кузница",
     "противогаз",
     "компьютер|сервер|электрони",
     "пожар|огонь",
@@ -104,7 +104,7 @@ function matchArt(key, text) {
       num(i + 1)
     );
 }
-const categoryImages = Object.freeze({ profession: "c01.png", biology: "c02.png", health: "c03.png", hobby: "c04.png", baggage: "c05.png", inventory: "c05.png", fact: "c06.png", phobia: "c03.png" });
+const categoryImages = Object.freeze({ profession: "prop04.webp", biology: "c02.png", health: "c03.png", hobby: "c04.png", baggage: "c05.png", inventory: "c05.png", fact: "c06.png", phobia: "c03.png" });
 function cardImage(c) {
   const id = typeof c.id === "string" ? c.id.split(":").at(-1) : "";
   const exact = Object.hasOwn(cardIllustrations, id) ? cardIllustrations[id] : null;

@@ -7,3 +7,5 @@ desktop/server.cjs
 desktop/out/
 __pycache__/
 test-artifacts/
+
+qa/screens/
