@@ -1,0 +1,74 @@
+name: Shlyuz LAN · finale
+on:
+  push:
+    branches: [bunker-lan-shlyuz-finale-next]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shlyuz-finale-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run test:lan
+      - run: node desktop/prepare.mjs
+      - run: node --test bunker-party/transport.test.mjs bunker-party/winter.test.mjs bunker-party/winter-assets-http.test.mjs
+        env:
+          RUBOX_RUNTIME_BUNDLE: '1'
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install --with-deps chromium
+      - run: python bunker-party/tv-directing-regression.test.py
+        env:
+          N: '5'
+          SHOTS: '1'
+          OUT: qa/five
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tv-five
+          path: qa/five/
+      - run: python bunker-party/tv-directing-regression.test.py
+        env:
+          N: '16'
+          SHOTS: '1'
+          WIDTH: '1920'
+          HEIGHT: '1080'
+          SPECIAL_MODE: mixed
+          OUT: qa/sixteen
+      - run: python bunker-party/browser.test.py 5 16
+        env:
+          QA_WINTER: '1'
+          QA_CAPTURE: key
+          OUT: qa/winter
+      - run: python bunker-party/browser.test.py 5
+        env:
+          QA_CAPTURE: key
+          OUT: qa/classic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finale-proof
+          path: qa/
