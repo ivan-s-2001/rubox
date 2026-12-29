@@ -1,0 +1,42 @@
+name: Shlyuz neutral real voice A-B proof
+on:
+  push:
+    branches: [shlyuz-neutral-voice-ab-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  voice-samples:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Shlyuz-Live-Voice-Candidate
+          run-id: 52500873705
+          github-token: ${{ github.token }}
+          path: voice-payload
+      - name: Validate approved offline voice artifact and synthesize actual A-B pairs
+        shell: pwsh
+        run: |
+          $archive=Get-ChildItem voice-payload -Filter 'Shlyuz-Live-Voice-Candidate.zip' -Recurse | Select-Object -First 1
+          if (!$archive) {throw 'Pinned voice artifact missing'}
+          if ((Get-FileHash $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'fe420d0e28dd0c21ae1e90216630eda291aa65bb0e1fcb956ba368cac05cf9a9') {throw 'Unexpected voice runtime hash'}
+          Expand-Archive $archive.FullName -DestinationPath voice-stage
+          $runtime=(Resolve-Path voice-stage/voice-runtime).Path
+          if ((Get-FileHash (Join-Path $runtime 'model.pt') -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'ba41b18f6a707ad93605a162998865e7c087153d2e010a26dd02229dab0e672a') {throw 'Unexpected model hash'}
+          $cfg=Join-Path $PWD 'voice-demo-config.json'
+          @{executable=(Join-Path $runtime 'python/python.exe');args=@((Join-Path $runtime 'worker.py'),'--model',(Join-Path $runtime 'model.pt'),'--speaker','ru_alexandr');modelId='silero-cis-alexandr-deep-dry-v1';threads=2;startupMs=60000;synthMs=60000;cacheBytes=25165824;settings=@{}} | ConvertTo-Json -Depth 5 | Set-Content $cfg -Encoding utf8NoBOM
+          $env:RUBOX_TTS_CONFIG=$cfg
+          node bunker-party/voice-demo-proof.mjs
+          if ($LASTEXITCODE -ne 0) {throw 'Actual voice A-B failed'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neutral-real-voice-ab-proof
+          path: voice-ab-proof
