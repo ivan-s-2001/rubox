@@ -1,5 +1,6 @@
 import os,subprocess,time,json,traceback,sys,ipaddress
 from urllib.parse import urlparse
+from urllib.request import urlopen
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=os.environ.get('ROOT',str(Path(__file__).resolve().parents[1]))
@@ -29,8 +30,18 @@ def run(n, pw):
     proc=None
     if not LIVE:
         proc=subprocess.Popen(['node','bunker-party/server.mjs'],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-        time.sleep(.8)
-        if proc.poll() is not None: raise RuntimeError(proc.stdout.read())
+        deadline=time.monotonic()+15
+        while True:
+            if proc.poll() is not None: raise RuntimeError(proc.stdout.read())
+            try:
+                with urlopen(TV_URL+'/tv',timeout=.5) as ready:
+                    if ready.status==200: break
+            except OSError:
+                pass
+            if time.monotonic()>=deadline:
+                proc.terminate();proc.wait(timeout=5)
+                raise RuntimeError('Local game server did not start within 15 seconds')
+            time.sleep(.15)
     b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-extensions','--disable-background-networking'])
     errors=[]; geometry=[]; screenshots=[]; events=[]; actors=[]; pgs={}; visits=set(); failures=[]; qr_decoded=None; success=False
     def context(w,h):

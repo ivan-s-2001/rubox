@@ -31,7 +31,7 @@ const main = $("main"),
   tag = (t) => "<small>" + t + "</small>",
   title = (t) => "<h2>" + t + "</h2>",
   join = (a) => a.join(""),
-  logo = '<b class="brand"><i>☢</i> RU<span>BOX</span></b>';
+  logo = '<b class="brand"><i>☢</i> БУНКЕР</b>';
 let v,
   me,
   boss,
@@ -410,7 +410,7 @@ const tvLabel = (t) => '<div class="broadcast-kicker">' + t + '</div>',
   tvCount = (n, d) => '<span class="broadcast-count">' + n + '<em> / ' + d + '</em></span>',
   tvAlive = () => ps.filter(p => p.alive),
   tvGroup = (list, sub = () => "", extra = "") => '<div class="broadcast-grid ' + (list.length > 10 ? "grid16" : list.length > 6 ? "grid10" : "grid5") + ' ' + extra + '">' +
-    join(list.map(p => '<article class="broadcast-player"><div class="broadcast-face">' + avatar(p.id) + '</div><div class="broadcast-player-info"><strong>' +nameOf(p.id) + '</strong>' + (p.online === false ? '<span class="offline">Нет связи</span>' : sub(p)) + '</div></article>')) + '</div>';
+    join(list.map(p => '<article class="broadcast-player"><div class="broadcast-face">' + avatar(p.id) + '</div><div class="broadcast-player-info"><strong>' +nameOf(p.id) + '</strong>' + (p.online === false && ph==="lobby" ? '<span class="offline">Нет связи</span>' : sub(p)) + '</div></article>')) + '</div>';
 function tvMetrics() {
   const match=String(sc?.shelter || "").match(/([\d.,]+)\s*м²/), time=String(sc?.shelter || "").match(/Изоляция\s*[—–-]\s*(.*?)\. Еда на всех/i), food=String(sc?.shelter || "").match(/Еда на всех\s*[—–-]\s*(.+)$/i);
   return [
@@ -462,7 +462,7 @@ function tvStage() {
     }
     case "discussion":{
       const ability=v.lastAbility?.round===v.round?v.lastAbility:null;
-      return '<div class="broadcast-discussion"><div class="broadcast-heading"><div>'+tvLabel('СВОДКА РАУНДА '+v.round)+tvTitle('Обсуждение')+'</div>'+(ability?'<div class="broadcast-ability">'+trait(7)+'<div>'+tvLabel('СПЕЦКАРТА')+'<b>'+nameOf(ability.playerId)+' · '+esc(ability.title)+'</b></div></div>':'')+'</div>'+tvGroup(tvAlive(),p=>{let cs=v.roundCards.filter(c=>c.playerId===p.id);return '<span class="broadcast-ready '+(p.ready?"yes":"")+'">'+(p.ready?"✓ Готов":"Обсуждает")+'</span>'+join(cs.map(x=>'<div class="broadcast-open">'+icon(x.card)+'<div><small>'+esc(x.card.title)+'</small><b>'+esc(x.card.text)+'</b></div></div>'));},"dossiers")+(v.campVotes&&v.hasVote&&ps.some(p=>!p.alive)?'<div class="broadcast-campwatch"><b>Лагерь на поверхности</b>'+ps.filter(p=>!p.alive).map(p=>'<span class="'+(p.ready?"yes":"")+'">'+nameOf(p.id)+" · "+(p.online===false?"нет связи":p.ready?"✓ готов":"ожидание")+'</span>').join("")+'</div>':"")+'</div>';
+      return '<div class="broadcast-discussion"><div class="broadcast-heading"><div>'+tvLabel('СВОДКА РАУНДА '+v.round)+tvTitle('Обсуждение')+'</div>'+(ability?'<div class="broadcast-ability">'+trait(7)+'<div>'+tvLabel('СПЕЦКАРТА')+'<b>'+nameOf(ability.playerId)+' · '+esc(ability.title)+'</b></div></div>':'')+'</div>'+tvGroup(tvAlive(),p=>{let cs=v.roundCards.filter(c=>c.playerId===p.id);return '<span class="broadcast-ready '+(p.online===false?"offline":p.ready?"yes":"")+'">'+(p.online===false?"Нет связи":p.ready?"✓ Готов":"Обсуждает")+'</span>'+join(cs.map(x=>'<div class="broadcast-open">'+icon(x.card)+'<div><small>'+esc(x.card.title)+'</small><b>'+esc(x.card.text)+'</b></div></div>'));},"dossiers")+(v.campVotes&&v.hasVote&&ps.some(p=>!p.alive)?'<div class="broadcast-campwatch"><b>Лагерь на поверхности</b>'+ps.filter(p=>!p.alive).map(p=>'<span class="'+(p.ready?"yes":"")+'">'+nameOf(p.id)+" · "+(p.online===false?"нет связи":p.ready?"✓ готов":"ожидание")+'</span>').join("")+'</div>':"")+'</div>';
     }
     case "vote":case "runoff":case "defense":{
       const ids=ph==="defense"?r.tiedIds:v.candidates;
@@ -477,11 +477,68 @@ function tvStage() {
   }
 }
 function tvShotKey() { return [v.gameId,ph,v.introBeat,v.phaseId,v.activeId,v.speakerStage].join(":"); }
+/* Each public beat has its own restrained choreography; called once per shot.
+   The TV does not invent state or advance the game for animation. */
+let tvBackdropKey = "";
+function tvCinematography() {
+  const part=(sel,frames,duration=360,delay=0)=>main.querySelector(sel)?.animate(frames,{duration,delay,easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"});
+  const enters=(sel,frames,base=320,step=55)=>main.querySelectorAll(sel).forEach((el,i)=>el.animate(frames,{duration:base,delay:Math.min(230,i*step),easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"}));
+  const lift=[{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}];
+  const side=[{opacity:0,transform:"translateX(15px)"},{opacity:1,transform:"translateX(0)"}];
+  const bg=$("#scene"), key=bg.dataset.id;
+  if(key!==tvBackdropKey) {
+    bg.animate([{transform:"scale(1.035)"},{transform:"scale(1)"}],{duration:620,easing:"ease-out"});
+    tvBackdropKey=key;
+  }
+  switch(v.introBeat||ph) {
+    case "lobby":
+      part(".broadcast-join h1",[{opacity:.15,transform:"translateY(15px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],430);
+      break;
+    case "catastrophe":
+      part(".broadcast-wordmark",[{opacity:0,transform:"translateX(-22px) scale(.95)"},{opacity:1,transform:"translateX(0) scale(1)"}],420,40);
+      part(".broadcast-catastrophe p",lift,300,190);
+      part(".broadcast-seal",side,260,280);
+      break;
+    case "shelter":
+      enters(".broadcast-metrics article",side,320,75);
+      break;
+    case "round":
+      part(".broadcast-roundno strong",[{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"scale(1.025)",offset:.75},{opacity:1,transform:"scale(1)"}],430);
+      part(".broadcast-discovery",side,340,65);
+      enters(".broadcast-discovery .unit",lift,280,60);
+      break;
+    case "reveal":
+      if(v.speakerStage==="choose")part(".broadcast-hero-face",[{opacity:.35,transform:"translateX(-15px) scale(.96)"},{opacity:1,transform:"translateX(0) scale(1)"}],360);
+      else part(".broadcast-art",[{opacity:0,transform:"scale(.87)"},{opacity:1,transform:"scale(1)"}],320,145);
+      break;
+    case "discussion":
+      part(".broadcast-heading",lift,290,15);
+      break;
+    case "vote":case "runoff":
+      part(".broadcast-tally",[{opacity:0,transform:"scale(.94) translateX(10px)"},{opacity:1,transform:"scale(1) translateX(0)"}],350);
+      break;
+    case "defense":
+      enters(".broadcast-player",[{opacity:0,transform:"translateY(12px) scale(.96)"},{opacity:1,transform:"translateY(0) scale(1)"}],390,80);
+      break;
+    case "elimination":
+      part(".broadcast-expelled .broadcast-title",lift,300,85);
+      break;
+    case "threat":
+      part(".broadcast-siren",[{opacity:.2,transform:"scale(.88)"},{opacity:1,transform:"scale(1.08)",offset:.65},{opacity:1,transform:"scale(1)"}],430);
+      break;
+    case "final":
+      enters(".broadcast-goal",side,300,45);
+      part(".broadcast-survivors > small",lift,270,240);
+      break;
+  }
+}
+
 function animateTV() {
   const k=tvShotKey(),
     a=v.lastAbility ? JSON.stringify(v.lastAbility):"";
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     if(k!==tvBeat) {
+      tvCinematography();
       main.querySelector(".broadcast-stage,.broadcast-lobby")?.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"cubic-bezier(.15,.55,.3,1)"});
       if(ph==="reveal"){
         main.querySelector(".broadcast-card")?.animate(v.speakerStage==="speaking"?
@@ -1046,6 +1103,7 @@ function clock() {
           Math.max(0, Math.ceil((v.deadline - now) / 1000)) +
           " сек"
         : "";
+  if(v.tv&&$("#timer"))$("#timer").classList.toggle("broadcast-urgent",!v.paused&&["vote","runoff"].includes(ph)&&!!v.deadline&&v.deadline-now<=5000&&v.deadline>now);
   if ($("#emoji")) {
     const html = v.reactions
       .filter((r) => now - r.at < 3800)

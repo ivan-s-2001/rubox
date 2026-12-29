@@ -1891,3 +1891,33 @@ dialog button {
 /* Reserve a complete shot for the longest catastrophe dossiers as well. */
 .tv .broadcast-catastrophe {padding:.6em 0;gap:.62em;max-height:100%}
 .tv .broadcast-catastrophe .broadcast-wordmark {max-height:25vh}
+
+/* Dense TV review: header line and full-width revealed text are independent tracks.
+   Do not squeeze a long health/fact description into the column beside a portrait. */
+.tv .broadcast-discussion:has(.dossiers:is(.grid16,.grid10)) .broadcast-heading .broadcast-title,
+.tv .broadcast-vote:has(.candidates.grid16) .broadcast-heading .broadcast-title {font-size:2.65em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) {grid-auto-rows:minmax(min-content,1fr);gap:.37em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player {display:grid;grid-template-columns:1.75em minmax(0,1fr) auto;grid-template-rows:auto;grid-auto-rows:auto;align-content:start;align-items:center;gap:.12em .35em;padding:.22em .4em;min-height:0}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player-info {display:contents}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-face {width:1.75em;max-width:none;grid-column:1;grid-row:1}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player-info > strong {grid-column:2;grid-row:1;line-height:1.25;font-size:.88em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player-info > span {grid-column:3;grid-row:1;font-size:.59em;line-height:1.14;text-align:right}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open {grid-column:1/-1;min-width:0;gap:.3em;padding-top:.12em;display:grid;grid-template-columns:1.55em minmax(0,1fr);align-items:start}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open img {width:1.5em;height:1.5em;margin:0}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open > div {min-width:0;line-height:1.13}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open small {display:inline;font-size:.59em;line-height:1.15;margin:0 .28em 0 0}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open b {font-size:.77em;line-height:1.17;overflow-wrap:anywhere}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-open:nth-of-type(3)) {gap:.06em .25em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-open:nth-of-type(3)) .broadcast-open {padding-top:.06em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-open:nth-of-type(3)) .broadcast-open img {width:1.2em;height:1.2em}
+.tv .broadcast-grid.candidates.grid16 .broadcast-player {padding:.37em .45em;gap:.45em;align-items:center}
+.tv .broadcast-grid.candidates.grid16 .broadcast-face {width:2.6em}
+.tv .broadcast-grid.candidates.grid16 .broadcast-player-info strong {font-size:.92em;line-height:1.14}
+.tv .broadcast-grid.candidates.grid16 .broadcast-player-info {padding-block:0;gap:.1em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open {padding-bottom:.2em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open b {line-height:1.28}
+
+/* Last seconds are a status signal, not a phase countdown outside voting. */
+.tv .broadcast-footer #timer.broadcast-urgent {color:#ffd2a2;animation:bunkerVoteUrgency .72s ease-in-out infinite alternate}
+@keyframes bunkerVoteUrgency {from{opacity:1}to{opacity:.64}}
+@media(prefers-reduced-motion:reduce){.tv .broadcast-footer #timer.broadcast-urgent{animation:none}}
