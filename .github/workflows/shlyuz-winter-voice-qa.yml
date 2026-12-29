@@ -1,0 +1,55 @@
+name: Winter voice bank append QA
+on:
+  push:
+    branches: [bunker-winter-voice-qa]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  winter-voice:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch exact certified offline voice runtime artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Shlyuz-Live-Voice-Candidate
+          run-id: 52500873705
+          github-token: ${{ github.token }}
+          path: voice-payload
+      - name: Validate exact certified package
+        shell: pwsh
+        run: |
+          $archive=Get-ChildItem voice-payload -Filter 'Shlyuz-Live-Voice-Candidate.zip' -Recurse | Select-Object -First 1
+          if (!$archive) {throw 'Certified voice package missing'}
+          if ((Get-FileHash $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'fe420d0e28dd0c21ae1e90216630eda291aa65bb0e1fcb956ba368cac05cf9a9') {throw 'Wrong voice package'}
+          Expand-Archive $archive.FullName -DestinationPath voice-stage
+          if ((Get-FileHash voice-stage/voice-runtime/model.pt -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'ba41b18f6a707ad93605a162998865e7c087153d2e010a26dd02229dab0e672a') {throw 'Wrong model'}
+      - name: Append manifest and synthesize the exact new public text only
+        shell: pwsh
+        run: |
+          node bunker-party/winter-voice-delta-plan.mjs bunker-party/voicebank/voice-bank.json bunker-party/winter-content-qa.json winter-voice-plan
+          if ($LASTEXITCODE -ne 0) {throw 'Manifest failed'}
+          node bunker-party/winter-voice-render.mjs voice-stage/voice-runtime winter-voice-plan/segments.json winter-voice-wav winter-render-report.json
+          if ($LASTEXITCODE -ne 0) {throw 'Certified CPU voice failed'}
+          node bunker-party/append-voice-bank.mjs bunker-party/voicebank winter-voice-plan/combined-plan.json winter-voice-wav winter-voice-stage
+          if ($LASTEXITCODE -ne 0) {throw 'Append failed'}
+      - name: Verify the actual PCM and unchanged neutral bank
+        shell: pwsh
+        run: |
+          node bunker-party/winter-voice-verify.mjs bunker-party/voicebank winter-voice-stage winter-voice-plan winter-voice-result
+          if ($LASTEXITCODE -ne 0) {throw 'Verification failed'}
+          Copy-Item winter-render-report.json winter-voice-result/
+          Copy-Item winter-voice-plan/segments.json winter-voice-result/new-segments.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Winter-Voice-Delta
+          path: |
+            winter-voice-result/
+            winter-render-report.json
+          if-no-files-found: warn
