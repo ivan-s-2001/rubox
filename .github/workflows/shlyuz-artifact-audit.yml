@@ -1,0 +1,41 @@
+name: Audit exact full Shlyuz installer artifact
+on:
+  push:
+    branches: [shlyuz-full-artifact-audit]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download exact existing Windows artifact, no rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: Shlyuz-Windows-candidate
+          run-id: 52502576941
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Verify only original installer and calculate SHA256
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          files=[p for p in Path("candidate").rglob("*") if p.is_file()]
+          assert len(files)==1,files
+          p=files[0]
+          assert p.name=="Shlyuz-0.6.5-Setup.exe",p
+          h=hashlib.sha256()
+          with p.open("rb") as f:
+              assert f.read(2)==b"MZ"
+              f.seek(0)
+              for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
+          result={"filename":p.name,"bytes":p.stat().st_size,"sha256":h.hexdigest(),"artifactId":18138227146,"workflowRun":52502576941,"head":"a74f622223f54dde17eb387646aa0cb6b0428feb"}
+          print(json.dumps(result,indent=2))
+          Path("installer-checksum.json").write_text(json.dumps(result,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shlyuz-0.6.5-checksum
+          path: installer-checksum.json
