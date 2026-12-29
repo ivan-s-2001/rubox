@@ -6,19 +6,19 @@ if(!lock){app.quit()}else{
  app.on('second-instance',()=>{if(window&&!window.isDestroyed()){if(window.isMinimized())window.restore();window.focus()}});
  app.whenReady().then(async()=>{
   try{
-   app.setAppUserModelId('ru.rubox.bunker');
+   app.setAppUserModelId('ru.rubox.bunker.lan');
    const {startServer}=require('./server.cjs');
-   server=await startServer({port:8787,root:path.join(__dirname,'web'),defaults:path.join(__dirname,'defaults.json'),winter:path.join(__dirname,'winter.json'),classic:path.join(__dirname,'classic.json'),voiceDir:path.join(__dirname,'voice'),dataDir:app.getPath('userData')});
+   server=await startServer({port:8787,root:path.join(__dirname,'web')});
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);
-   window=new BrowserWindow({title:'RuBox · Бункер',width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
+   window=new BrowserWindow({title:'RuBox · Бункер LAN',width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
    const allowed=url=>{try{return new URL(url).origin===origin}catch{return false}};
    window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
    for(const event of ['will-navigate','will-redirect'])window.webContents.on(event,(e,url)=>{if(!allowed(url))e.preventDefault()});
    window.webContents.on('before-input-event',(e,input)=>{if(input.type==='keyDown'&&input.key==='F11'){e.preventDefault();window.setFullScreen(!window.isFullScreen())}});
    window.once('ready-to-show',()=>{window.maximize();window.show()});
-   await window.loadURL(origin+'/');
+   await window.loadURL(origin+'/tv');
   }catch(e){dialog.showErrorBox('RuBox не запустился',e?.code==='EADDRINUSE'?'Порт 8787 уже занят. Закройте другую копию RuBox или приложение, использующее этот порт.':String(e?.message||e));app.quit()}
  });
  app.on('window-all-closed',()=>app.quit());

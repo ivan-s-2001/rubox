@@ -367,6 +367,7 @@ export function createGame({
   campVotes = true,
   stages = [],
   scenarioId,
+  randomSource,
 }: {
   pack: unknown;
   playerIds: readonly string[];
@@ -379,6 +380,7 @@ export function createGame({
   campVotes?: boolean;
   stages?: string[];
   scenarioId?: string;
+  randomSource?: () => number;
 }): Game {
   const bank = validatePack(pack);
   if (specialMode !== "abilities" && specialMode !== "mixed")
@@ -426,7 +428,9 @@ export function createGame({
   )
     fail("В наборе не хватает разных характеристик для этой компании");
   const nseed = typeof seed === "number" ? seed >>> 0 : hash(seed);
-  const random = rng(nseed);
+  // Live transport supplies cryptographic entropy; offline simulations retain
+  // deterministic seeds for reproducible tests without exposing live hands.
+  const random = randomSource ?? rng(nseed);
   const kinds = (Object.keys(abilityMeta) as AbilityKind[]).filter(
     (k) =>
       k !== "rerollOwn" ||
@@ -646,6 +650,7 @@ function advance(g: Game, now: number, confirm = false): Game {
           now,
         );
       }
+      if (!confirm) return fail("Завершение чужой речи требует подтверждения ведущего");
       return nextSpeaker(g, now);
     case "discussion": {
       if (g.readyIds.length < quorum(g) && !confirm)
@@ -682,6 +687,8 @@ function advance(g: Game, now: number, confirm = false): Game {
       g.round++;
       return roundStart(g, now);
     case "threat":
+      if (!confirm && !g.players.every((p) => Object.hasOwn(g.advice, p.id)))
+        return fail("Досрочное завершение советов требует подтверждения ведущего");
       return phase(g, "final", now);
     case "final":
       return g;
@@ -794,6 +801,7 @@ function reduceAction(
   const g = structuredClone(state);
   if (actor.role === "host") {
     if (action.type === "pause") {
+      if (g.phase !== "vote" && g.phase !== "runoff") return fail("Пауза только во время голосования");
       if (g.paused || g.deadline === null) return state;
       g.paused = true;
       g.remainingMs = Math.max(0, g.deadline - now);

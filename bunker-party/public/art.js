@@ -104,21 +104,15 @@ function matchArt(key, text) {
       num(i + 1)
     );
 }
+const categoryImages = Object.freeze({ profession: "c01.png", biology: "c02.png", health: "c03.png", hobby: "c04.png", baggage: "c05.png", inventory: "c05.png", fact: "c06.png", phobia: "c03.png" });
+function cardImage(c) {
+  const id = typeof c.id === "string" ? c.id.split(":").at(-1) : "";
+  const exact = Object.hasOwn(cardIllustrations, id) ? cardIllustrations[id] : null;
+  if (exact && typeof c.text === "string" && exact.fingerprint === cardFingerprint(c.text) && exact.category === c.categoryId) return exact.image;
+  return Object.hasOwn(categoryImages, c.categoryId) ? categoryImages[c.categoryId] : "c06.png";
+}
 function cardArt(c) {
-  const group =
-    { baggage: "inventory", phobia: "health" }[c.categoryId] || c.categoryId;
-  const key =
-    (lookup[group] && matchArt(group, c.text)) || matchArt("room", c.text);
-  if (key) return art(key, "ico");
-  const n = [
-    "profession",
-    "biology",
-    "health",
-    "hobby",
-    "inventory",
-    "fact",
-  ].indexOf(group);
-  return '<img class="ico" src="a/c' + num(n < 0 ? 6 : n + 1) + '.png">';
+  return '<img alt="" class="ico" src="a/' + cardImage(c) + '">';
 }
 function trait(n, cls = "glyph") {
   return '<img class="' + cls + '" src="a/c' + num(n) + '.png">';
@@ -383,7 +377,7 @@ function threatIcon(id) {
 }
 function patch(c) {
   if (c.categoryId !== "profession") return "";
-  let k = matchArt("profession", c.text);
+  let k = cardImage(c).replace(/\.webp$/, "");
   return ["p01", "p07"].includes(k)
     ? art("badge03")
     : ["p02", "p03", "p06", "p10"].includes(k)

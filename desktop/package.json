@@ -1,10 +1,10 @@
 {
   "name": "rubox-bunker-desktop",
-  "productName": "RuBox Bunker",
-  "version": "0.5.3",
+  "productName": "RuBox Bunker LAN",
+  "version": "0.6.0",
   "private": true,
   "main": "electron.cjs",
-  "description": "Локальная ролевая игра для компании",
+  "description": "RuBox: локальная ролевая игра на 4–16 участников",
   "author": "RuBox",
   "scripts": {
     "dist:win": "electron-builder --win nsis --x64"
@@ -14,19 +14,15 @@
     "electron-builder": "26.0.12"
   },
   "build": {
-    "appId": "ru.rubox.bunker",
-    "productName": "RuBox Bunker",
-    "artifactName": "RuBox-Bunker-${version}-Setup.${ext}",
+    "appId": "ru.rubox.bunker.lan",
+    "productName": "RuBox Bunker LAN",
+    "artifactName": "RuBox-Bunker-LAN-${version}-Setup.${ext}",
     "electronVersion": "45.8.2",
     "asar": true,
     "files": [
       "electron.cjs",
       "server.cjs",
       "web/**/*",
-      "defaults.json",
-      "voice/**/*",
-      "winter.json",
-      "classic.json",
       "package.json"
     ],
     "directories": {

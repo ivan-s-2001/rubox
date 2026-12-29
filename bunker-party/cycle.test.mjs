@@ -302,6 +302,18 @@ test("Игроки не перескакивают через этапы, вед
   assert.throws(() => t.send("p1", "advance", { confirm: true }));
   t.send(null, "advance", { confirm: true });
   assert.equal(t.g.lastRevealed.card.categoryId, "profession");
-  t.send(null, "advance");
+  assert.throws(() => t.send(null, "advance"), /подтверждения/);
+  t.send(null, "advance", { confirm: true });
   assert.equal(t.g.activeId, "p2");
+});
+
+test("Пауза только голосования, советы нельзя пропустить без подтверждения", () => {
+  const t = table(5);
+  until(t, "discussion");
+  for (let i=1;i<=5;i++) t.send("p"+i, "ready", {value:true});
+  assert.throws(() => t.send(null,"pause"), /только во время голосования/);
+  until(t, "threat");
+  assert.throws(() => t.send(null,"advance"), /подтверждения/);
+  t.send(null,"advance",{confirm:true});
+  assert.equal(t.g.phase,"final");
 });

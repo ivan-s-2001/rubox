@@ -39,7 +39,7 @@ export function view(s, viewer = null) {
       : getPlayerView(s.game, viewer, s.roster);
   return { ...game, ...shared };
 }
-export function dispatch(s, actor, a, now = Date.now()) {
+export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   const host = actor.role === "host",
     p = s.roster.find((x) => x.id === actor.id);
   if (!host && actor.role !== "player") throw Error("Недопустимая роль");
@@ -118,6 +118,7 @@ export function dispatch(s, actor, a, now = Date.now()) {
       seed,
       now,
       stages,
+      randomSource,
     });
     return { ...next, game };
   }
