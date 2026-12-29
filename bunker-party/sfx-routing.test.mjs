@@ -11,3 +11,10 @@ test("safe public ability cues only from actual displayed event receipt, public 
  assert.equal(eventSfx(d,{...d,lastAbility:{id:"never-displayed",effectKind:"peek"}}),null);
  assert.equal(eventSfx(d,{...d,submitted:5}),"ready");assert.equal(eventSfx(d,{...d,phase:"vote",phaseId:"v"},{effectKind:"peek"}),"vote");assert.equal(eventSfx({...d,phase:"vote"},{...d,phase:"elimination",phaseId:"e"},{effectKind:"swap"}),"ballot-close");assert.equal(eventSfx(d,{...d,phase:"defense",phaseId:"def"},{effectKind:"reveal"}),null);assert.equal(eventSfx(d,{...d,paused:true},{effectKind:"reveal"}),null);assert(!AUDIO_MANIFEST.sfx.includes("ability-denied"));
 });
+
+test('public all-ready edge is exactly once; initial refresh/identical or invalid state never replay',()=>{
+ const d={gameId:'g',phase:'discussion',phaseId:'d',eligible:16,submitted:15},ready={...d,submitted:16};
+ assert.equal(eventSfx(d,ready),'ready');assert.equal(eventSfx(ready,ready),null);assert.equal(eventSfx(null,ready),null);assert.equal(eventSfx(ready,{...ready,paused:true}),null);assert.equal(eventSfx(d,{...d,eligible:0,submitted:0}),null);assert.equal(eventSfx(d,{...ready,phase:'defense'}),null);
+ // A real new readiness cycle after a committed action may be celebrated again.
+ assert.equal(eventSfx({...ready,submitted:0},ready),'ready');
+});

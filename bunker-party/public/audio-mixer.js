@@ -106,7 +106,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const values=audioLevels(settings,{speaking:!!voiceOwner,playerSpeaking:scene?.playerSpeaking,conversation:scene?.conversation,paused:scene?.paused}),t=ctx.currentTime;
     ramp(master.gain,values.master,t,duration);
     for(const b of buses)ramp(nodes[b].gain,values[b],t,duration);
-    if(voiceMix){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);}
+    if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);}
   }
   async function load(path){
     if(!path||!allowedPath.test(path)||!ctx||closed)return null;
@@ -161,7 +161,11 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   // Card and ability cues describe actual visible events. They must not be
   // silently lost if a previous narrator line is still finishing; the SFX
   // bus already applies an extra -22 dB while voice owns the foreground.
-  const allowedDuringVoice=name=>CARD_SOUNDS.has(name)||String(name).startsWith("ability-");
+  // These are actual visible public state changes, not chatter cues. Readiness
+  // and a completed ballot/verdict must survive a prior optional line fading.
+  // The SFX bus remains ducked by 22 dB; no simultaneous foreground effects.
+  const publicBeats=new Set(["ready","vote","tally","ballot-close","eliminated","dossier","door","finale"]);
+  const allowedDuringVoice=name=>publicBeats.has(name)||CARD_SOUNDS.has(name)||String(name).startsWith("ability-");
   async function playEffect(name){
     if(!name||!ctx||closed||scene?.paused||(scene?.playerSpeaking&&!CARD_SOUNDS.has(name))||(voiceOwner&&!allowedDuringVoice(name))||settings.muted)return;
     stopSfx();const ticket=sfxSeq,st=sceneSeq;
@@ -230,6 +234,15 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       try{return await originalPlay();}catch(e){cleanup();throw e;}
     };
     a.pause=()=>{cleanup();return originalPause();};
+    // A public vote may finish before its optional announcement. Fade that
+    // obsolete voice's own graph, never a new cue or a critical card readout.
+    a.fadeOut=async(ms=120)=>{
+      if(!active||a.paused||a.ended||voiceMix?.owner!==owner)return;
+      const mix=voiceMix,duration=Math.max(.06,Math.min(.18,ms/1000)),t=ctx.currentTime;
+      mix.fading=true;
+      for(const k of ['dry','band','wet','reflection'])if(mix[k])ramp(mix[k].gain,0,t,duration);
+      await wait(duration*1000+12);
+    };
     return a;
   }
   async function unlock(){

@@ -190,3 +190,21 @@
    sticky game status outside the focused control's visual rectangle. */
 html:has(body.phone){scroll-padding-block-start:calc(100px + env(safe-area-inset-top));scroll-padding-block-end:calc(86px + env(safe-area-inset-bottom))}
 @media (max-height:500px) and (orientation:landscape){html:has(body.phone){scroll-padding-block-start:calc(12px + env(safe-area-inset-top));scroll-padding-block-end:calc(68px + env(safe-area-inset-bottom))}}
+
+
+/* Direction: give the player's own turn and receipt a material/semantic
+   anchor without reserving any new idle time or changing the game rules. */
+.phone .phone-turn-mine>div{border-left:2px solid var(--mobile-gold);padding-left:9px}
+.phone .phone-turn-mine b{color:#f5dc9e}
+.phone .phone-cue{display:flex;align-items:center;gap:8px;border-left:2px solid #cfa75c;padding:7px 9px;background:#111b20;color:#e8ddc1!important}
+.phone .phone-cue .glyph{width:24px;height:24px;flex:none;margin:0}
+.phone .phone-vote.phone-vote-submitted{border-color:#9caa7777}
+.phone .phone-vote.phone-vote-submitted:before{background:#9eaf76}
+.phone .phone-ballot-receipt{display:flex;align-items:center;gap:12px;padding:12px;background:#141e22;border:1px solid #9caa7777}
+.phone .phone-ballot-receipt>.glyph{width:42px;height:42px;object-fit:contain;flex:none;margin:0}
+.phone .phone-ballot-receipt>div{min-width:0;display:grid;gap:4px}
+.phone .phone-ballot-receipt b{color:#e2ead7;font:700 14px/1.45 Manrope,Arial,sans-serif}
+.phone .phone-ballot-receipt p{color:#c1d0c0;font-size:12px}
+.phone .phone-verdict-personal{display:flex;align-items:center;gap:8px;padding:9px;background:#16221f;border-left:2px solid #adbd87;color:#e0e9ce!important;font-weight:600}
+.phone .phone-verdict-personal.expelled{background:#2c2523;border-color:#cc8b6d;color:#f4d0b1!important}
+.phone .phone-verdict-personal .glyph{width:24px;height:24px;flex:none;margin:0}

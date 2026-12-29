@@ -12,3 +12,17 @@ test('explicit skip cancels natural tail and never acknowledges stale ended', as
 test('new id cancels stale audio and ignores stale error',async()=>{let f=fixture();await f.player.sync(state(0));await f.player.sync(state(1));f.audios[0].emit('error');assert.equal(f.reports.length,2);f.audios[1].emit('ended');f.fire();assert.equal(f.reports[2].mediaId,ids[1]);assert.equal(f.reports[2].event,'ended')});
 test('fetch error report exact media/cue/phase once',async()=>{let f=fixture('http-error');await f.player.sync(state(0));assert.deepEqual(f.reports,[{event:'error',mediaId:ids[0],cueId:'cue-0',phaseId:'phase-0',playbackId:'playback-1'}]);await f.player.sync(state(0));assert.equal(f.reports.length,1)});
 test('play rejection reports error once without false started',async()=>{let f=fixture('play-error');await f.player.sync(state(0));assert.equal(f.reports[0].event,'error');f.audios[0].emit('error');assert.equal(f.reports.length,1)});
+
+test('only soft obsolete voice fades, next voice waits without stale receipt; natural new cue still ends',async()=>{
+ const f=fixture();await f.player.sync(state(0));const old=f.audios[0];let resolve,fadeMs=0;
+ old.fadeOut=ms=>{fadeMs=ms;return new Promise(r=>resolve=r)};
+ await f.player.sync(null,{soft:true});await Promise.resolve();assert.equal(fadeMs,120);assert.equal(old.pauseCount,0);
+ const next=f.player.sync(state(1));await new Promise(r=>setImmediate(r));assert.equal(f.audios.length,1);
+ old.emit('ended');f.fire();assert.equal(f.reports.length,1);resolve();await next;
+ assert.equal(old.pauseCount,1);assert.equal(f.audios.length,2);assert.equal(f.reports[1].event,'started');assert.equal(f.reports[1].mediaId,ids[1]);
+ f.audios[1].emit('ended');f.fire();assert.equal(f.reports[2].event,'ended');assert.equal(f.reports[2].mediaId,ids[1]);
+});
+test('closing TV interrupts pending obsolete fade safely, no stale playback receipt or URL leak',async()=>{
+ const f=fixture();await f.player.sync(state(0));let resolve;const old=f.audios[0];old.fadeOut=()=>new Promise(r=>resolve=r);
+ await f.player.sync(null,{soft:true});await Promise.resolve();f.player.close();assert.equal(old.pauseCount,1);assert.equal(f.revoked.length,1);resolve();await Promise.resolve();old.emit('ended');f.fire();assert.equal(f.reports.length,1);assert.equal(old.pauseCount,1);
+});

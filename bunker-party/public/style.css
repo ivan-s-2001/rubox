@@ -2137,3 +2137,29 @@ dialog button {
 .tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer .ability-effect-copy .broadcast-kicker{font-size:.78em;line-height:1.14}
 .tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer .ability-effect-copy b{font-size:1em;line-height:1.15;overflow-wrap:anywhere}
 .tv[data-theme="new-year"] .broadcast-footer .broadcast-ability-footer :is(.ability-before,.ability-after) span{font-size:.72em}
+
+/* Concise exact narrator remark alongside the already printed story. The full
+   spoken text is the status node's accessible name and tooltip. */
+.tv .broadcast-narration-compact {display:grid;gap:.22em}
+.tv .broadcast-narration-remark {color:#f2e6c6;font-weight:600;line-height:1.24}
+.tv .broadcast-narration-hint {color:var(--soft);font-size:.77em;line-height:1.15;font-weight:400}
+.tv .broadcast-narration-hint:empty {display:none}
+
+/* The live speaker's role changes without replacing or replaying the dossier. */
+.tv .broadcast-speaker > span{font-size:clamp(16px,1.35vw,22px);font-weight:700;line-height:1.28}
+.tv .broadcast-speaker[data-speaker-stage="speaking"] > span{color:var(--amber)}
+/* No-goals finale: the actual two camps are the ending. The disabled-mode
+   note remains available without occupying an entire principal scene panel. */
+.tv.final .broadcast-final:has(.broadcast-goals > p){grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:.45em}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-survivors{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"kicker camp" "title camp" "grid camp" "honours honours";gap:.45em 1.6em;align-items:start}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-survivors > .broadcast-kicker{grid-area:kicker}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-survivors > .broadcast-title{grid-area:title}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-survivors > .broadcast-grid{grid-area:grid}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-survivors > small{grid-area:honours}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-camp{grid-area:camp;align-self:center;gap:.65em;padding:.95em 1em;font-size:1em!important;background:linear-gradient(145deg,#172124e8,#12191ded),url(a/tile_riveted_olive_steel.webp) left top/180px 180px repeat;border:5px solid var(--edge);border-image:url(a/frame_hollow_olive_steel.webp) 34 / 5px / 0 stretch}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-camp-title{font:600 1.42em/1.17 Oswald,sans-serif;color:var(--amber);text-transform:uppercase;letter-spacing:.02em}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-camp ul{gap:.42em .7em;line-height:1.32}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-camp li{font-size:1.02em;color:var(--paper)}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-goals{display:block;justify-self:end;align-self:end;background:transparent;border:0;box-shadow:none;padding:0}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-goals > .broadcast-kicker{display:none}
+.tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-goals > p{margin:0;max-width:none;font-size:.78em;color:var(--soft);line-height:1.25}

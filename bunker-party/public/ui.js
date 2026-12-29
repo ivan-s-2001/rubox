@@ -41,6 +41,42 @@ function startTVAudio(){
 startTVAudio();
 if(screenTV){for(const event of ["pointerdown","keydown"])document.addEventListener(event,()=>{void audioMixer?.then(m=>m?.unlock());});}
 let narrativeTimer=0,narrativeSerial=0,tvShotOpened=0,lastNarrationCue="",narrationCueAt=0;
+let presentedNarration=null,lastNarrationKey="",lastNarrationPhase="";
+// Main narrative scenes already print the authoritative story/rules/metrics.
+// Keep the extra spoken commentary visible, not the first 340 chars of the
+// identical story cut off mid-sentence. Only take verified exact substrings of
+// the real current media transcript; if a marker cannot be found, retain the
+// original caption. This is a summary, not word-timed subtitles. The complete
+// actual transcript remains on the status node for assistive technology.
+function tvNarrationPresentation(data,cue,baseText){
+  const full=String(cue.spokenText||cue.text||"").trim(),original=String(cue.text||full),
+    ready=data.narration?.state==="ready"&&data.narration?.cueId===cue.id&&data.narration?.phaseId===cue.phaseId;
+  let visible=original,compact=false;
+  const clean=x=>String(x??"").normalize("NFC").replace(/\s+/gu," ").trim();
+  // Match exactly the two unit spell-outs already used by the narrator.
+  const spokenField=x=>clean(x).replace(/м²/gu,"квадратных метров").replace(/°C/gu,"градусов Цельсия");
+  const sentence=x=>/[.!?…]$/u.test(x)?x:x+".";
+  const exactTail=marker=>{const i=full.lastIndexOf(marker);return i<0?null:full.slice(i+marker.length).trim();};
+  if(ready&&full.length>170){
+    if(data.phase==="intro"&&data.introBeat==="catastrophe"){
+      const title=sentence(clean(data.scenario?.title)),desc=sentence(spokenField(data.scenario?.description)),i=full.indexOf(title),tail=exactTail(desc);
+      if(i>=0&&tail!==null&&desc.length>1&&full.indexOf(desc)>i){const lead=full.slice(0,i).trim(),extra=[lead,tail].filter(Boolean).join(" ");if(extra&&extra.length<original.length&&extra.length<=240){visible=extra;compact=true;}}
+    }else if(data.phase==="intro"&&data.introBeat==="shelter"){
+      const marker="Не все смогут попасть внутрь.",i=full.indexOf(marker),detail=clean(data.scenario?.shelterDescription);
+      if(i>=0){const tail=detail?exactTail(sentence(detail)):full.slice(i+marker.length).trim();const extra=[marker,tail].filter(Boolean).join(" ");if(tail!==null&&extra.length<original.length&&extra.length<=240){visible=extra;compact=true;}}
+    }else if(data.phase==="rules"){
+      const items=data.rulesGuide?.items,last=Array.isArray(items)?clean(items.at(-1)?.text):"",tail=last?exactTail(sentence(last)):null;
+      if(tail!==null&&tail.length<=180&&tail.length<original.length){visible=tail||baseText;compact=true;}
+    }
+  }
+  return {id:cue.id,phaseId:cue.phaseId,visible,full,compact,baseText};
+}
+function tvNarrationMarkup(p){return p.compact?'<span class="broadcast-narration-remark" aria-hidden="true">'+esc(p.visible)+'</span><small class="broadcast-narration-hint" aria-hidden="true">'+esc(p.visible===p.baseText?'':p.baseText)+'</small>':esc(p.visible);}
+function tvNarrationFooter(base){
+  const p=presentedNarration,c=v?.narrator?.cue;
+  if(!p||!c||p.id!==c.id||p.phaseId!==v.phaseId||!tvCueKeys(v).includes(c.cueKey))return '<span class="broadcast-instruction">'+esc(base)+'</span>';
+  return '<span class="broadcast-instruction broadcast-narration'+(p.compact?' broadcast-narration-compact':'')+'" role="status" data-base-text="'+esc(base)+'" data-narration-cue="'+esc(p.id)+'" aria-label="'+esc(p.full+(p.compact?' '+base:''))+'" title="'+esc(p.full)+'">'+tvNarrationMarkup({...p,baseText:base})+'</span>';
+}
 function tvCueKeys(data) {
   if(data.paused)return [];
   if(data.phase==="rules")return ["bunker.rules."+data.rulesGuide?.key];
@@ -69,16 +105,33 @@ function syncNarration(data) {
   const visibleAbilityCue=x=>x?.cueKey!=="bunker.ability.used"||(!!x.publicEventId&&main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId===x.publicEventId);
   const cue=data.narrator?.enabled===true&&c?.phaseId===data.phaseId&&tvCueKeys(data).includes(c.cueKey)&&visibleAbilityCue(c)?c:null;
   const instruction=main.querySelector(".broadcast-instruction");
-  if(instruction?.classList.contains("broadcast-narration")){
-    instruction.textContent=instruction.dataset.baseText||"";
-    instruction.classList.remove("broadcast-narration");instruction.removeAttribute("role");
+  if(!cue||presentedNarration?.id!==cue.id){
+    presentedNarration=null;
+    if(instruction?.classList.contains("broadcast-narration")){
+      instruction.textContent=instruction.dataset.baseText||"";
+      instruction.classList.remove("broadcast-narration","broadcast-narration-compact");
+      for(const attr of ["role","aria-label","title","data-narration-cue"])instruction.removeAttribute(attr);
+    }
   }
-  if((cue?.id||"")!==lastNarrationCue){lastNarrationCue=cue?.id||"";narrationCueAt=performance.now();void narrationPlayback.then(p=>p?.sync(null));}
+  if((cue?.id||"")!==lastNarrationCue){
+    const soft=!data.paused&&lastNarrationPhase!==data.phaseId&&["bunker.vote.open","bunker.vote.tie"].includes(lastNarrationKey);
+    lastNarrationCue=cue?.id||"";lastNarrationKey=cue?.cueKey||"";lastNarrationPhase=cue?.phaseId||"";
+    narrationCueAt=performance.now();void narrationPlayback.then(p=>p?.sync(null,{soft}));
+  }
   if(!cue)return;
   const apply=()=>{
     if(seq!==narrativeSerial||v?.phaseId!==cue.phaseId||v?.narrator?.cue?.id!==cue.id||!visibleAbilityCue(cue))return;
     const el=main.querySelector(".broadcast-instruction");
-    if(el){el.dataset.baseText=el.textContent;el.textContent=cue.text;el.classList.add("broadcast-narration");el.setAttribute("role","status");}
+    if(el){
+      const base=el.classList.contains("broadcast-narration")?el.dataset.baseText||"":el.textContent;
+      const p=tvNarrationPresentation(data,cue,base),markup=tvNarrationMarkup(p),label=p.full+(p.compact?' '+base:'');
+      if(el.dataset.narrationCue!==p.id||el.getAttribute("aria-label")!==label||presentedNarration?.visible!==p.visible||presentedNarration?.compact!==p.compact){
+        el.dataset.baseText=base;el.dataset.narrationCue=p.id;el.innerHTML=markup;
+        el.classList.add("broadcast-narration");el.classList.toggle("broadcast-narration-compact",p.compact);
+        el.setAttribute("role","status");el.setAttribute("aria-label",label);el.setAttribute("title",p.full);
+      }
+      presentedNarration=p;
+    }
     const media=data.narration?.phaseId===data.phaseId&&data.narration?.cueId===cue.id?data.narration:null;
     void narrationPlayback.then(p=>{if(seq===narrativeSerial)p?.sync(media);});
   };
@@ -608,7 +661,7 @@ function tvFooter() {
     '<span>'+({elimination:"Остались",final:"В убежище"}[ph]||"В отборе")+'</span>'+tvCount(tvAlive().length,ps.length);
   const pct=ph==="lobby" ? (ps.length?100*ps.filter(p=>p.ready).length/ps.length:0) : ["discussion","vote","runoff","threat"].includes(ph) ? (v.eligible?100*v.submitted/v.eligible:0) : "";
   const msg={rules:"Ведущий может продолжить или пропустить правила с телефона",lobby:"Телефоны • одна сеть Wi-Fi",intro:"Следующий шаг объявит ведущий",round:"Приготовьтесь к раскрытию карт",reveal:v.speakerStage==="announcing"?"Карточка открыта • участник может начать речь с телефона":"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:"Тайное голосование на телефонах",runoff:"Повторное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Совет можно отправить с телефона",final:"Партия завершена"}[ph];
-  return '<footer class="broadcast-footer"><div>'+status+'</div>'+(pct!==""?'<div class="broadcast-meter"><i style="width:'+pct+'%"></i></div>':"")+(tvAbilityActive&&ph!=="discussion"&&ph!=="round"?tvAbilityStrip(tvAbilityActive,true):"")+'<span class="broadcast-instruction">'+msg+'</span><b id="timer"></b></footer>';
+  return '<footer class="broadcast-footer"><div>'+status+'</div>'+(pct!==""?'<div class="broadcast-meter"><i style="width:'+pct+'%"></i></div>':"")+(tvAbilityActive&&ph!=="discussion"&&ph!=="round"?tvAbilityStrip(tvAbilityActive,true):"")+tvNarrationFooter(msg)+'<b id="timer"></b></footer>';
 }
 function tvLobby() {
   return '<section class="broadcast-lobby"><div class="broadcast-join">'+tvLabel('ПРОТОКОЛ ВЫЖИВАНИЯ · '+(v.config.audience==="adult"?"18+":"СЕМЕЙНЫЙ"))+'<h1>ШЛЮЗ</h1><p>Останутся не все.</p><aside><img alt="QR-код подключения" src="/qr'+network+'?v='+encodeURIComponent(v.urls[network]||"")+'"><div><b>Подключись с телефона</b><span>'+esc(v.urls[network]?.replace("http://",""))+'</span><small>Та же сеть Wi-Fi</small></div></aside></div><div class="broadcast-lobby-roster">'+tvLabel('ПРИБЫЛИ '+ps.length+' ИЗ 16')+(ps.length?tvGroup(ps,p=>'<span class="'+(p.ready?"yes":"")+'">'+(p.id===v.leader?"Ведущий · ":p.bot===true?"Бот · ":"")+(p.ready?"✓ Готов":"Ожидание")+'</span>'):'<p>Ожидаем первых участников. Партия от четырёх игроков.</p>')+'</div></section>'+tvFooter();
@@ -769,7 +822,7 @@ function tvStage() {
     }
     case "reveal":{
       const c=v.speakerStage!=="choose"&&v.lastRevealed?.card, order=v.order||[];
-      return '<div class="broadcast-reveal"><div class="broadcast-speaker">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+(c&&c.text.length>35?" extended-copy":"")+(winterCardDetail(c)?" has-winter-detail":"")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
+      return '<div class="broadcast-reveal"><div class="broadcast-speaker" data-speaker-stage="'+esc(v.speakerStage||"")+'">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+(c&&c.text.length>35?" extended-copy":"")+(winterCardDetail(c)?" has-winter-detail":"")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
     }
     case "discussion":{
       const ability=tvCurrentAbility();
@@ -796,18 +849,76 @@ function tvShotKey() {
 }
 /* Each public beat has its own restrained choreography; called once per shot.
    The TV does not invent state or advance the game for animation. */
-let tvBackdropKey = "", tvBackdropAnimation = null;
+let tvBackdropKey = "", tvBackdropAnimation = null, tvPreviousFrame = null;
+function tvSameSpeaker() {
+  const old=tvPreviousFrame;
+  return ph==="reveal"&&old?.phase==="reveal"&&old.gameId===v.gameId&&old.round===v.round&&old.activeId===v.activeId;
+}
+function tvRevealOpening() {
+  return tvSameSpeaker()&&tvPreviousFrame.speakerStage==="choose"&&v.speakerStage!=="choose";
+}
+// Only fixed, publicly known next-scene backgrounds. Warming is asynchronous,
+// bounded by one theme and does not delay a server update or voice cue.
+let tvWarmTheme="",tvWarmedBackdrops=new Map();
+function warmTVBackdrops() {
+  const theme=document.body.dataset.theme||"neutral";
+  if(theme!==tvWarmTheme){tvWarmTheme=theme;tvWarmedBackdrops.clear();}
+  const next=({lobby:["bg_secret_vault","bg_bunker_wall"],catastrophe:["bg_secret_vault","bg_bunker_wall"],shelter:["bg_bunker_wall"],briefing:["bg_corkboard"],reveal:["bg_corkboard","bg_catastrophe_wasteland"],discussion:["bg_catastrophe_wasteland","bg_finale_safe_room"],vote:["bg_catastrophe_wasteland"],threat:["bg_finale_safe_room"]})[v.introBeat||ph]||[];
+  for(const key of next){const path=artPath(key);if(tvWarmedBackdrops.has(path))continue;const image=new Image();image.decoding="async";image.src=path;tvWarmedBackdrops.set(path,image);if(typeof image.decode==="function")void image.decode().catch(()=>{if(tvWarmedBackdrops.get(path)===image)tvWarmedBackdrops.delete(path);});}
+}
+// Preserve the already rendered background while a cold LAN image decodes.
+// This is only a visual cut: authoritative content and narration never wait.
+let tvPendingBackdrop = null, tvBackdropFade = null, tvDesiredBackdrop = "", tvBackdropRetry = 0, tvBackdropRetryTimer = 0;
+function clearTVBackdropFade() {
+  if(!tvBackdropFade)return;
+  const old=tvBackdropFade;tvBackdropFade=null;old.animation.cancel();old.node.remove();
+}
+function setTVBackdrop(path) {
+  const scene=$("#scene");
+  if(path!==tvDesiredBackdrop){tvDesiredBackdrop=path;tvBackdropRetry=0;clearTimeout(tvBackdropRetryTimer);tvBackdropRetryTimer=0;tvPendingBackdrop=null;}
+  if(scene.dataset.id===path){tvPendingBackdrop=null;return;}
+  if(tvPendingBackdrop?.path===path||tvBackdropRetryTimer||tvBackdropRetry>=3)return;
+  const request={path};tvPendingBackdrop=request;clearTVBackdropFade();
+  const commit=()=>{
+    if(tvPendingBackdrop!==request)return; // a newer phase won the race
+    const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const previous=scene.style.backgroundImage;
+    // Fade only the outgoing, already decoded art. Keep the existing grade
+    // over it, and never fade the authoritative stage or caption with it.
+    if(motion&&previous&&path!==tvBackdropKey){
+      const outgoing=document.createElement("div");outgoing.className="tv-backdrop-outgoing";outgoing.setAttribute("aria-hidden","true");
+      const grade=getComputedStyle(scene,"::after").backgroundImage;
+      Object.assign(outgoing.style,{position:"absolute",inset:"0",zIndex:"1",pointerEvents:"none",backgroundPosition:"center",backgroundSize:"cover",backgroundRepeat:"no-repeat",backgroundImage:grade&&grade!=="none"?grade+", "+previous:previous});
+      scene.append(outgoing);const animation=outgoing.animate([{opacity:1},{opacity:0}],{duration:180,easing:"ease-out"});
+      const fade={node:outgoing,animation};tvBackdropFade=fade;
+      void animation.finished.then(()=>{if(tvBackdropFade===fade){tvBackdropFade=null;outgoing.remove();}},()=>{});
+    }
+    scene.style.backgroundImage='url("'+path+'")';scene.dataset.id=path;tvPendingBackdrop=null;
+    if(path!==tvBackdropKey){
+      tvBackdropAnimation?.cancel();tvBackdropAnimation=null;
+      if(motion)tvBackdropAnimation=scene.animate([{transform:"scale(1.025)"},{transform:"scale(1)"}],{duration:500,easing:"ease-out"});
+      tvBackdropKey=path;
+    }
+  };
+  if(!scene.dataset.id){commit();return;} // first paint has no outgoing scene
+  const image=tvWarmedBackdrops.get(path)||new Image();
+  if(!image.src){image.decoding="async";image.src=path;}
+  const failed=()=>{
+    if(tvPendingBackdrop!==request)return;
+    tvPendingBackdrop=null;
+    if(tvWarmedBackdrops.get(path)===image)tvWarmedBackdrops.delete(path);
+    // Keep the last actual decoded background on a failed transfer. A short,
+    // bounded retry is presentation-only; changing phase/theme cancels it.
+    if(++tvBackdropRetry<3)tvBackdropRetryTimer=setTimeout(()=>{tvBackdropRetryTimer=0;if(v?.tv&&tvDesiredBackdrop===path&&sceneArt()===path)setTVBackdrop(path);},tvBackdropRetry*500);
+  };
+  if(typeof image.decode!=="function"){if(image.complete&&image.naturalWidth)commit();else{image.addEventListener("load",commit,{once:true});image.addEventListener("error",failed,{once:true});}return;}
+  void image.decode().then(commit,failed);
+}
 function tvCinematography() {
   const part=(sel,frames,duration=360,delay=0)=>main.querySelector(sel)?.animate(frames,{duration,delay,easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"});
   const enters=(sel,frames,base=320,step=55)=>main.querySelectorAll(sel).forEach((el,i)=>el.animate(frames,{duration:base,delay:Math.min(230,i*step),easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"}));
   const lift=[{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}];
   const side=[{opacity:0,transform:"translateX(15px)"},{opacity:1,transform:"translateX(0)"}];
-  const bg=$("#scene"), key=bg.dataset.id;
-  if(key!==tvBackdropKey) {
-    tvBackdropAnimation?.cancel();
-    tvBackdropAnimation=bg.animate([{transform:"scale(1.035)"},{transform:"scale(1)"}],{duration:620,easing:"ease-out"});
-    tvBackdropKey=key;
-  }
   switch(v.introBeat||ph) {
     case "rules":
       part(".broadcast-rules-symbol",[{opacity:0,transform:"scale(.86) rotate(-5deg)"},{opacity:1,transform:"scale(1) rotate(0)"}],420);
@@ -817,12 +928,15 @@ function tvCinematography() {
       part(".broadcast-join h1",[{opacity:.15,transform:"translateY(15px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],430);
       break;
     case "catastrophe":
-      part(".broadcast-wordmark",[{opacity:0,transform:"translateX(-22px) scale(.95)"},{opacity:1,transform:"translateX(0) scale(1)"}],420,40);
-      part(".broadcast-catastrophe p",lift,300,190);
-      part(".broadcast-seal",side,260,280);
+      // A direct location cut. The scene and kicker remain legible; only the
+      // focal sign and copy settle, rather than fading the whole screen twice.
+      part(".broadcast-wordmark",[{opacity:.48,transform:"translateX(-14px) scale(.97)"},{opacity:1,transform:"translateX(0) scale(1)"}],330);
+      part(".broadcast-catastrophe p",[{opacity:.65,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],260,65);
+      part(".broadcast-seal",[{opacity:.6,transform:"translateX(7px)"},{opacity:1,transform:"translateX(0)"}],190,150);
       break;
     case "shelter":
-      enters(".broadcast-metrics article",side,320,75);
+      part(".broadcast-shelter > div:first-child",[{opacity:.7,transform:"translateX(-9px)"},{opacity:1,transform:"translateX(0)"}],260);
+      enters(".broadcast-metrics article",[{opacity:.55,transform:"translateX(9px)"},{opacity:1,transform:"translateX(0)"}],260,45);
       break;
     case "briefing":
       part(".broadcast-brief .broadcast-title",lift,320,30);
@@ -834,8 +948,14 @@ function tvCinematography() {
       enters(".broadcast-discovery .unit",lift,280,60);
       break;
     case "reveal":
-      if(v.speakerStage==="choose")part(".broadcast-hero-face",[{opacity:.35,transform:"translateX(-15px) scale(.96)"},{opacity:1,transform:"translateX(0) scale(1)"}],360);
-      else part(".broadcast-art",[{opacity:0,transform:"scale(.87)"},{opacity:1,transform:"scale(1)"}],320,145);
+      if(v.speakerStage==="choose"){
+        // A new participant is a real handoff. Keep the queue legible, settle
+        // only the new portrait/name and gently mark the authoritative row.
+        part(".broadcast-hero-face",[{opacity:.55,transform:"translateX(-12px) scale(.98)"},{opacity:1,transform:"translateX(0) scale(1)"}],300);
+        part(".broadcast-speaker .broadcast-title",[{opacity:.75,transform:"translateX(-6px)"},{opacity:1,transform:"translateX(0)"}],220);
+        part(".broadcast-order > div.on",[{boxShadow:"inset 0 0 0 1px #e9bd73"},{boxShadow:"inset 0 0 0 1px #e9bd7300"}],440);
+      }
+      // The dossier itself owns the flip; no second scale on the inner art.
       break;
     case "discussion":
       part(".broadcast-heading",lift,290,15);
@@ -849,15 +969,20 @@ function tvCinematography() {
       enters(".broadcast-player",[{opacity:0,transform:"translateY(12px) scale(.96)"},{opacity:1,transform:"translateY(0) scale(1)"}],390,80);
       break;
     case "elimination":
-      part(".broadcast-expelled .broadcast-kicker",lift,300,85);
+      // Keep the published roster and result surface in view while the bars
+      // fill. The red winning row and physical verdict stamp lead the reveal.
+      part(".broadcast-poll .broadcast-title",[{opacity:.7,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],220);
+      part(".broadcast-bar.dangerbar",[{boxShadow:"inset 0 0 0 1px #e48b61aa"},{boxShadow:"inset 0 0 0 1px #e48b6100"}],400,320);
       break;
     case "threat":
       part(".broadcast-siren",[{opacity:.2,transform:"scale(.88)"},{opacity:1,transform:"scale(1.08)",offset:.65},{opacity:1,transform:"scale(1)"}],430);
       break;
     case "final":
-      enters(".broadcast-survivors .broadcast-player",lift,340,65);
-      enters(".broadcast-goal",side,300,45);
-      part(".broadcast-survivors > small",lift,270,240);
+      part(".broadcast-survivors .broadcast-title",[{opacity:.65,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],280);
+      enters(".broadcast-survivors .broadcast-player",[{opacity:.55,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],300,38);
+      part(".broadcast-camp",[{opacity:.65},{opacity:1}],220,155);
+      enters(".broadcast-goal",[{opacity:.65,transform:"translateX(7px)"},{opacity:1,transform:"translateX(0)"}],230,38);
+      part(".broadcast-survivors > small",[{opacity:.65},{opacity:1}],180,190);
       break;
   }
 }
@@ -917,33 +1042,43 @@ function tvReactions(box,now) {
   }
 }
 function animateTV() {
-  const k=tvShotKey(),
-    a=tvCurrentAbility()?.id||"";
-  if(k!==tvBeat)tvShotOpened=performance.now();
+  const k=tvShotKey(),a=tvCurrentAbility()?.id||"",newShot=k!==tvBeat,opening=tvRevealOpening();
+  const speakingNow=tvSameSpeaker()&&tvPreviousFrame.speakerStage==="announcing"&&v.speakerStage==="speaking";
+  if(newShot)tvShotOpened=performance.now();
+  // Prewarm assets in either motion mode, without touching authoritative game timing.
+  warmTVBackdrops();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    if(k!==tvBeat) {
+    if(newShot) {
       tvCinematography();
-      main.querySelector(".broadcast-stage,.broadcast-lobby")?.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"cubic-bezier(.15,.55,.3,1)"});
+      const beat=v.introBeat||ph;
+      if(!["catastrophe","shelter","reveal","elimination","final"].includes(beat))main.querySelector(".broadcast-stage,.broadcast-lobby")?.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"cubic-bezier(.15,.55,.3,1)"});
       if(ph==="reveal"){
-        main.querySelector(".broadcast-card")?.animate(v.speakerStage!=="choose"?
-          [{transform:"perspective(900px) rotateY(-65deg) scale(.91)",opacity:.25},{transform:"perspective(900px) rotateY(0) scale(1.015)",opacity:1,offset:.77},{transform:"perspective(900px) rotateY(0) scale(1)",opacity:1}]:
-          [{transform:"translateY(28px) rotate(-2deg)",opacity:0},{transform:"translateY(0) rotate(0)",opacity:1}],{duration:650,easing:"cubic-bezier(.15,.7,.25,1)"});
+        const card=main.querySelector(".broadcast-card");
+        // Fast reveal after a handoff may reuse the card node while its folder
+        // entrance is still active. Cancel that motion, not the speaker/queue.
+        if(opening)card?.getAnimations().forEach(x=>x.cancel());
+        card?.animate(v.speakerStage!=="choose"?
+          [{transform:"perspective(900px) rotateY(-46deg) scale(.96)",opacity:.58},{transform:"perspective(900px) rotateY(0) scale(1.012)",opacity:1,offset:.77},{transform:"perspective(900px) rotateY(0) scale(1)",opacity:1}]:
+          [{transform:"translateY(14px) rotate(-1.3deg)",opacity:.65},{transform:"translateY(0) rotate(0)",opacity:1}],{duration:v.speakerStage!=="choose"?460:360,easing:"cubic-bezier(.15,.7,.25,1)"});
+        if(v.speakerStage!=="choose")main.querySelector(".broadcast-cardseal")?.animate([{transform:"rotate(-8deg) scale(1.18)",opacity:0},{transform:"rotate(-8deg) scale(1)",opacity:.7}],{duration:180,delay:260,easing:"ease-out",fill:"backwards"});
       }
       if(ph==="elimination") {
-        // Reveal published totals before the portrait/name; no server timing or
-        // synthetic votes, and the next host action is immediately available.
-        main.querySelectorAll(".broadcast-bar i").forEach((el,i)=>el.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:420,delay:Math.min(150,i*35),easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"}));
-        main.querySelectorAll(".broadcast-bar > b").forEach((el,i)=>el.animate([{opacity:0},{opacity:1}],{duration:180,delay:230+Math.min(120,i*28),fill:"backwards"}));
-        main.querySelector(".broadcast-expelled .broadcast-hero-face")?.animate([{opacity:0,transform:"translateY(9px) scale(.96)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:250,delay:350,fill:"backwards"});
-        main.querySelectorAll(".broadcast-expelled .broadcast-title,.broadcast-expelled > span").forEach(el=>el.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration:260,delay:410,fill:"backwards"}));
-        main.querySelector(".broadcast-verdictstamp")?.animate([{transform:"rotate(-13deg) scale(1.4)",opacity:0},{transform:"rotate(-13deg) scale(.95)",opacity:1,offset:.7},{transform:"rotate(-13deg) scale(1)",opacity:1}],{duration:260,delay:530,fill:"backwards"});
+        // Focus the actual result: published bars first, person second, stamp
+        // last. No server delay or pseudo-vote, and no global stage blackout.
+        main.querySelectorAll(".broadcast-bar i").forEach((el,i)=>el.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:390,delay:Math.min(110,i*25),easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"}));
+        main.querySelectorAll(".broadcast-bar > b").forEach((el,i)=>el.animate([{opacity:.35},{opacity:1}],{duration:190,delay:140+Math.min(110,i*22),fill:"backwards"}));
+        main.querySelector(".broadcast-expelled .broadcast-hero-face")?.animate([{opacity:0,transform:"translateY(8px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:240,delay:280,fill:"backwards"});
+        main.querySelectorAll(".broadcast-expelled .broadcast-title,.broadcast-expelled > span").forEach(el=>el.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:230,delay:350,fill:"backwards"}));
+        main.querySelector(".broadcast-verdictstamp")?.animate([{transform:"rotate(-13deg) scale(1.28)",opacity:0},{transform:"rotate(-13deg) scale(.98)",opacity:1,offset:.7},{transform:"rotate(-13deg) scale(1)",opacity:1}],{duration:235,delay:500,fill:"backwards"});
       }
-      // Player entrance choreography is owned by tvCinematography; never stack a second transform/opacity animation here.
+      // Player entrance choreography is owned by tvCinematography.
     }
+    if(speakingNow)main.querySelector(".broadcast-speaker > span")?.animate([{opacity:.55,transform:"translateX(-4px)"},{opacity:1,transform:"translateX(0)"}],{duration:220,easing:"ease-out"});
     if(a!==tvAbility&&a) animatePublicAbility(tvCurrentAbility());
   }
   tvRosterEvents(k);
   tvBeat=k; tvAbility=a;
+  tvPreviousFrame={gameId:v.gameId,phase:ph,round:v.round,activeId:v.activeId,speakerStage:v.speakerStage};
 }
 function stage() {
   const a = v.activeId,
@@ -1337,7 +1472,8 @@ function render(keep = false) {
   document.body.className = (v.tv ? "tv" : "phone") + " " + ph;
   setSeasonTheme(v.config?.newYear===true,v.winterCatalog);
   const bg = v.tv ? sceneArt() : phoneSceneArt();
-  if ($("#scene").dataset.id !== bg) {
+  if(v.tv)setTVBackdrop(bg);
+  else if ($("#scene").dataset.id !== bg) {
     $("#scene").style.backgroundImage = 'url("' + bg + '")';
     $("#scene").dataset.id = bg;
   }
@@ -1431,7 +1567,7 @@ function render(keep = false) {
   }
   const active = document.activeElement,
     key = keep && active?.dataset?.key;
-  if (v.tv && tvBeat===tvShotKey() && main.firstElementChild) {
+  if (v.tv && (tvBeat===tvShotKey()||tvRevealOpening()) && main.firstElementChild) {
     const tmp=document.createElement("template");
     tmp.innerHTML=header+body;
     patchTV(main,tmp.content);
