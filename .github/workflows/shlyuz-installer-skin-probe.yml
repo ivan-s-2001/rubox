@@ -1,0 +1,34 @@
+name: Native Shlyuz installer skin probe (test payload only)
+on:
+  push:
+    branches: [shlyuz-installer-skin-probe]
+permissions:
+  contents: read
+jobs:
+  native-skin-probe:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: desktop
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix desktop --no-audit --no-fund
+      - name: Build exact skin with disposable minimal test payload (not game release)
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          node -e "const fs=require('fs');const p=require('./package.json');p.build.appId='ru.rubox.bunker.skinprobe';p.build.artifactName='Shlyuz-SkinProbe-Setup.exe';p.build.files=['electron.cjs','package.json'];p.build.asarUnpack=[];p.build.extraResources=[];fs.writeFileSync('package.json',JSON.stringify(p,null,2));fs.writeFileSync('electron.cjs',\"require('electron').app.whenReady(()=>require('electron').app.quit())\");"
+          npm run dist:win
+      - name: Actual Windows native wizard screenshots
+        shell: pwsh
+        run: |
+          ./desktop/nsis-wizard.test.ps1 -Installer desktop/out/Shlyuz-SkinProbe-Setup.exe -OutDir native-skin-proof -WelcomePattern '(?i)вход в убежище|ШЛЮЗ'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-skin-probe-proof
+          path: native-skin-proof
+          if-no-files-found: warn

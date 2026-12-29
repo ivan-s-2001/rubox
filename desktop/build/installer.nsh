@@ -1,0 +1,78 @@
+; Shlyuz native NSIS skin. electron-builder retains all real installation,
+; update, silent mode, registry, shortcuts, archive extraction and removal sections.
+!define MUI_BGCOLOR "20282A"
+!define MUI_TEXTCOLOR "EDE0C6"
+!define MUI_HEADERIMAGE_BITMAP_STRETCH "AspectFitHeight"
+!define MUI_WELCOMEFINISHPAGE_BITMAP_STRETCH "AspectFitHeight"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP_STRETCH "AspectFitHeight"
+!define MUI_INSTFILESPAGE_COLORS "EDE0C6 20282A"
+!define MUI_INSTFILESPAGE_PROGRESSBAR "colored"
+!define MUI_ABORTWARNING
+!define MUI_UNABORTWARNING
+
+; Match the original installer: per-user deployment, no elevation or mode prompt.
+; Uninstaller still respects the installation scope recorded in the registry.
+!macro customInstallMode
+  !ifndef BUILD_UNINSTALLER
+    StrCpy $isForceCurrentInstall "1"
+  !endif
+!macroend
+
+!macro customWelcomePage
+  !define MUI_WELCOMEPAGE_TITLE "ШЛЮЗ — вход в убежище"
+  !define MUI_WELCOMEPAGE_TITLE_3LINES
+  !define MUI_WELCOMEPAGE_TEXT "Локальная настольная игра для 4–16 участников.$\r$\n$\r$\nУстановятся игра, иллюстрации и автономный голос диктора. Интернет для игры и озвучки не нужен.$\r$\n$\r$\nУстановка в папку текущего пользователя. На распаковку большого комплекта потребуется несколько минут."
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShlyuzWelcomeShown
+  !insertmacro MUI_PAGE_WELCOME
+!macroend
+
+; This hook runs immediately before the stock real extraction/progress page.
+!macro customPageAfterChangeDir
+  !define MUI_PAGE_HEADER_TEXT "Подготовка убежища"
+  !define MUI_PAGE_HEADER_SUBTEXT "Распаковка игры и локального голоса. Не закрывайте окно."
+  !define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "Комплект установлен"
+  !define MUI_INSTFILESPAGE_FINISHHEADER_SUBTEXT "Готово к автономной игре."
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShlyuzProgressShown
+!macroend
+
+!macro customFinishPage
+  !define MUI_FINISHPAGE_TITLE "ШЛЮЗ готов"
+  !define MUI_FINISHPAGE_TEXT "Установка завершена.$\r$\n$\r$\nЗапустите «Шлюз» с рабочего стола или из меню «Пуск». Подключите телевизор и телефоны к одной локальной сети, затем отсканируйте код на общем экране.$\r$\n$\r$\nГолосовой движок уже включён в комплект."
+  !define MUI_FINISHPAGE_BUTTON "Готово"
+  !insertmacro MUI_PAGE_FINISH
+!macroend
+
+!macro customUnWelcomePage
+  !define MUI_WELCOMEPAGE_TITLE "ШЛЮЗ — закрытие убежища"
+  !define MUI_WELCOMEPAGE_TITLE_3LINES
+  !define MUI_WELCOMEPAGE_TEXT "Удалится игра, её иллюстрации и встроенный голосовой движок.$\r$\n$\r$\nПеред удалением завершите партию и закройте игру. Системные файлы и другие приложения не затрагиваются."
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.ShlyuzWelcomeShown
+  !insertmacro MUI_UNPAGE_WELCOME
+!macroend
+
+; The stock assisted template inserts MUI_UNPAGE_FINISH after this hook.
+!macro customUninstallPage
+  !define MUI_FINISHPAGE_TITLE "ШЛЮЗ закрыт"
+  !define MUI_FINISHPAGE_TEXT "Удаление завершено. Игра и встроенный голосовой движок удалены."
+  !define MUI_FINISHPAGE_BUTTON "Готово"
+!macroend
+
+!macro customHeader
+  !ifndef BUILD_UNINSTALLER
+    Function ShlyuzWelcomeShown
+      GetDlgItem $0 $HWNDPARENT 1
+      SendMessage $0 ${WM_SETTEXT} 0 "STR:Установить"
+    FunctionEnd
+    Function ShlyuzProgressShown
+      ; Standard progress widget, native progress values unchanged. Accent only.
+      FindWindow $0 "#32770" "" $HWNDPARENT
+      GetDlgItem $1 $0 1004
+      SendMessage $1 0x409 0 0x0045B5E4
+    FunctionEnd
+  !else
+    Function un.ShlyuzWelcomeShown
+      GetDlgItem $0 $HWNDPARENT 1
+      SendMessage $0 ${WM_SETTEXT} 0 "STR:Удалить"
+    FunctionEnd
+  !endif
+!macroend

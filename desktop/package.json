@@ -1,7 +1,7 @@
 {
   "name": "rubox-bunker-desktop",
   "productName": "Шлюз",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "private": true,
   "main": "electron.cjs",
   "description": "Шлюз: локальная ролевая игра на 4–16 участников",
@@ -41,13 +41,23 @@
       "signAndEditExecutable": false
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false,
       "allowElevation": false,
       "runAfterFinish": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "allowToChangeInstallationDirectory": false,
+      "selectPerMachineByDefault": false,
+      "displayLanguageSelector": false,
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "installerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "include": "build/installer.nsh"
     },
     "asarUnpack": [
       "voicebank/**/*"
