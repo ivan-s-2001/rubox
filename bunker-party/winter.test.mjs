@@ -47,6 +47,14 @@ test('explicit replacement slots preserve most neutral cards, filter adult extra
   for(const x of Object.values(assets.scenarios)){assert(readFileSync(new URL('./public/new/'+x.art,import.meta.url)).length>0);if(x.logo)assert(readFileSync(new URL('./public/new/a/'+x.logo+'.webp',import.meta.url)).length>0);}
  }
 });
+test('unreviewed or rejected replacement slots never display mismatched card or scenario art',()=>{
+ const isMatch=(path,id)=>{const a=manifest.visuals[path]??manifest.newVisuals?.[path];return a?.status==='winter-redrawn'&&a.contentId===id;};
+ for(const audience of ['family','adult']){
+  const catalog=winterCatalog(audience);
+  for(const list of Object.values(content.categories))for(const item of list){if(audience==='family'&&item.audience!=='family')continue;const slot=item.replacementArt??item.id;const expected=isMatch('a/'+slot+'.webp',item.id)?slot:item.art;assert.equal(catalog.cards[item.id].image,expected+'.webp',item.id);}
+  for(const item of content.scenarios){const art=item.artSlot??item.art,logo=item.logoSlot??item.logo;assert.equal(catalog.scenarios[item.id].art,isMatch(art,item.id)?art:'a/bg_catastrophe_wasteland.webp',item.id);assert.equal(catalog.scenarios[item.id].logo,isMatch('a/'+logo+'.webp',item.id)?logo:null,item.id);const mm=manifest.visuals['a/'+logo+'.webp']??manifest.newVisuals?.['a/'+logo+'.webp'];assert.equal(catalog.scenarios[item.id].logoBakedTitle,!!(isMatch('a/'+logo+'.webp',item.id)&&mm?.bakedTitle===item.title),item.id);}
+ }
+});
 test('all eight winter catastrophes support both audiences and 4/5/16-player shelter generation, rejected when off',()=>{
  for(const audience of ['family','adult'])for(const id of winterScenarioIds(audience))for(const n of [4,5,16]){
   const opts={audience,newYear:true,secret:true,risk:true,damage:true};const r=scenario(n,'winter-seed:'+id,id,opts);assert.equal(r.scenario.id,id);assert.equal(r.stages.length,5);assert(r.scenario.shelter.includes(String(Math.floor(n/2))+' мест'));assert(r.scenario.description.length>100);

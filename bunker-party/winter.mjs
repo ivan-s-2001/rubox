@@ -40,7 +40,9 @@ export function winterCatalog(audience){
  }
  const scenarios={};for(const c of winterScenarios.filter(x=>audience==='adult'||x.family)){
   const slot=c.artSlot??c.art, logoSlot=c.logoSlot??c.logo;
-  scenarios[c.id]={title:c.title,art:matches(slot,c.id)?slot:'a/bg_catastrophe_wasteland.webp',logo:matches('a/'+logoSlot+'.webp',c.id)?logoSlot:null,music:c.music,riskGroup:c.riskGroup};
+  const logoPath='a/'+logoSlot+'.webp',logo=matches(logoPath,c.id)?logoSlot:null;
+  const logoMeta=manifest.visuals[logoPath]??manifest.newVisuals?.[logoPath];
+  scenarios[c.id]={title:c.title,art:matches(slot,c.id)?slot:'a/bg_catastrophe_wasteland.webp',logo,logoBakedTitle:!!(logo&&logoMeta?.bakedTitle===c.title),music:c.music,riskGroup:c.riskGroup};
  }
  return {cards,scenarios};
 }

@@ -15,6 +15,7 @@ function scenarioTitle(id){return winterStory(id)?.title??titles[+id-1]??'';}
 function scenarioPicture(id){return themeAsset(winterStory(id)?.art??(Number.isFinite(+id)?(+id-1)+'.webp':'a/bg_catastrophe_wasteland.webp'));}
 function scenarioWordmark(id,cls,title=scenarioTitle(id)){
   const story=winterStory(id);
+  if(story?.logoBakedTitle&&story.logo)return art(story.logo,cls,title);
   if(story)return '<span class="'+cls+' winter-text-wordmark'+(story.logo?' winter-sign-wordmark':'')+'">'+(story.logo?art(story.logo,'winter-sign-art',''):'')+'<strong>'+esc(title)+'</strong></span>';
   return art('logo'+id,cls,title);
 }

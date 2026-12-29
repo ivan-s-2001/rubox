@@ -12,6 +12,7 @@ from PIL import Image
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('overlay',type=Path,help='directory containing new/a/... and new/<root images>, or new/ itself')
 parser.add_argument('--content-map',type=Path,help='JSON object mapping relative visual path to actual reviewed seasonal content ID')
+parser.add_argument('--baked-titles',type=Path,help='JSON path→exact reviewed scenario wordmark title, only for matching logo slots')
 parser.add_argument('--provenance',required=True,help='source of the reviewed artwork (e.g. Gemini, ImageGen)')
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1];public=root/'public';dest=public/'new';manifest_path=root/'winter-asset-manifest.json'
@@ -20,15 +21,21 @@ source=args.overlay.resolve();source=source/'new' if (source/'new').is_dir() els
 assert source.is_dir(),source
 assign=json.loads(args.content_map.read_text(encoding='utf-8')) if args.content_map else {}
 assert isinstance(assign,dict)
-expected={}
+baked=json.loads(args.baked_titles.read_text(encoding='utf-8')) if args.baked_titles else {}
+assert isinstance(baked,dict)
+expected={};expected_titles={}
 for cards in content['categories'].values():
  for card in cards:
   expected['a/'+card.get('replacementArt',card['id'])+'.webp']=card['id']
 for scenario in content['scenarios']:
  expected[scenario.get('artSlot',scenario['art'])]=scenario['id']
- expected['a/'+scenario.get('logoSlot',scenario['logo'])+'.webp']=scenario['id']
+ logo_path='a/'+scenario.get('logoSlot',scenario['logo'])+'.webp'
+ expected[logo_path]=scenario['id'];expected_titles[logo_path]=scenario['title']
 for path,cid in assign.items():
  if expected.get(path)!=cid:raise ValueError(f'Wrong replacement assignment: {path} → {cid}')
+
+for path,title in baked.items():
+ if path not in expected_titles or assign.get(path)!=expected.get(path) or not isinstance(title,str) or title.casefold()!=expected_titles[path].casefold():raise ValueError(f'Wrong reviewed baked title: {path} → {title}')
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def image_info(path):
@@ -60,6 +67,8 @@ for path in sorted(source.rglob('*')):
   entry={**info,'winterSha256':newsha,'status':'winter-redrawn','provenance':args.provenance}
  if rel in assign:entry['contentId']=assign[rel]
  else:entry.pop('contentId',None)
+ if rel in baked:entry['bakedTitle']=expected_titles[rel]
+ else:entry.pop('bakedTitle',None)
  pending.append((path,rel,entry,bool(old)))
 # All files are validated before the first copy. Original folders are read-only by design.
 for path,rel,entry,old in pending:
