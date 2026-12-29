@@ -1,7 +1,7 @@
 {
   "name": "rubox-bunker-desktop",
   "productName": "Шлюз",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "private": true,
   "main": "electron.cjs",
   "description": "Шлюз: локальная ролевая игра на 4–16 участников",
@@ -67,13 +67,6 @@
       "voicebank/**/*"
     ],
     "extraResources": [
-      {
-        "from": "voice-runtime",
-        "to": "voice-runtime",
-        "filter": [
-          "**/*"
-        ]
-      },
       {
         "from": "build/icon.ico",
         "to": "icon.ico"

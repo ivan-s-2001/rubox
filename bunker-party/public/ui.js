@@ -325,14 +325,14 @@ function row(p, x = "") {
 function narrationStatusText(n) {
   const mode={script:"Автоматический ведущий · офлайн",ollama:"Локальный ИИ",cloudflare:"ИИ · внешний сервис",groq:"ИИ · внешний сервис"}[n.mode]||"Автоматический ведущий · офлайн";
   const voice=!n.voiceAvailable?"Пока только титры":({off:"Локальный голос установлен",loading:"Подготовка голоса",synthesizing:"Готовится реплика",ready:"Голос готов",error:"Голос недоступен, останутся титры",caption:"Для этой фразы доступны титры"}[n.voiceState]||"Пока только титры");
-  const backend=n.voiceSource==='hybrid'?(n.dynamicReady?' · Синтез на лету':' · Кеш до запуска синтеза'):n.voiceSource==='built-in'?' · Встроенный кеш':n.voiceSource==='local'?' · Локальный синтез':'';
+  const backend=n.voiceSource==='hybrid'?(n.dynamicReady?' · Синтез на лету':' · Кеш до запуска синтеза'):n.voiceSource==='built-in'?' · Готовые записи':n.voiceSource==='local'?' · Локальный синтез':'';
   return mode+' · '+voice+backend+(n.source?" · Последняя реплика: "+(n.source==="script"?"сценарная":"ИИ"):"");
 }
 function narrationControl() {
   const n=v.narratorSettings;
   if(!boss||!n)return "";
   return btn("narration",art(n.enabled?"w02":"w03")+(n.enabled?"Выключить диктора":"Включить диктора"),"wide")+
-    '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>'+(ph==="lobby"?btn("narration-nicknames",art(n.nicknames?"w02":"w03")+(n.nicknames?"Озвучивать игровые имена: да":"Озвучивать игровые имена: нет"),"wide",n.nicknamesSupported===false)+"<p class=\"hint\">"+(n.nicknamesSupported===false?"Встроенный голос: для игровых имён нужен отдельный локальный синтез.":"Произносятся короткие русские игровые имена; никакой передачи во внешние сервисы.")+"</p>":"");
+    '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>'+(ph==="lobby"?btn("narration-nicknames",art(n.nicknames?"w02":"w03")+(n.nicknames?"Озвучивать игровые имена: да":"Озвучивать игровые имена: нет"),"wide",n.nicknamesSupported===false)+"<p class=\"hint\">"+(n.nicknamesSupported===false?"В готовых записях нет игровых имён. Имена видны на экране.":"Произносятся короткие русские игровые имена; никакой передачи во внешние сервисы.")+"</p>":"");
 }
 const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Диктор",voiceSpace:"Атмосфера диктора"};
 function audioControl(){

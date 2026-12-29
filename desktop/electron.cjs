@@ -1,6 +1,5 @@
 const {app,BrowserWindow,dialog,session}=require('electron');
 const path=require('node:path');
-const {existsSync}=require('node:fs');
 const {startWithAvailablePort}=require('./launch-port.cjs');
 let server,window,closing=false;
 const lock=app.requestSingleInstanceLock();
@@ -10,9 +9,7 @@ if(!lock){app.quit()}else{
   try{
    app.setAppUserModelId('ru.rubox.bunker.lan');
    const {startServer}=require('./server.cjs');
-   const packagedVoice=path.join(process.resourcesPath,'voice-runtime');
-   const voiceRuntimeDir=process.env.RUBOX_VOICE_RUNTIME_DIR||(existsSync(path.join(packagedVoice,'runtime-version.json'))?packagedVoice:path.join(process.env.LOCALAPPDATA||app.getPath('userData'),'Shlyuz','voice-runtime'));
-   server=await startWithAvailablePort(startServer,{root:path.join(__dirname,'web'),voiceRuntimeDir});
+   server=await startWithAvailablePort(startServer,{recordedOnly:true,root:path.join(__dirname,'web')});
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);

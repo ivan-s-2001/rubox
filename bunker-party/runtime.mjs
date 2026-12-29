@@ -9,7 +9,8 @@ import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
 import { createLocalTTS, readTTSConfig } from "./local-tts.mjs";
 import { createVoiceBank, createBankTTS, readPCM16, winterFallbackText } from "./voice-bank.mjs";
-import { createHybridTTS, discoverVoiceRuntime } from "./hybrid-tts.mjs";
+import { createHybridTTS } from "./hybrid-tts.mjs";
+import { withDispatcher } from "./dispatcher.mjs";
 import { createVoiceGate } from "./voice-gate.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
@@ -24,7 +25,7 @@ function routeNotFound(req,res){
   return res.end(page?ROOM_NOT_FOUND_HTML:'Ресурс не найден');
 }
 // The CLI, packaged desktop and transport tests all use this exact server.
-export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, voiceRuntimeDir, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces } = {}) {
+export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, recordedOnly=false, voiceConfig, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces } = {}) {
   if (!root) throw new Error("Укажите папку public");
   const host = { role: "host", id: "tv" },
     sessions = new Map();
@@ -79,19 +80,19 @@ const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
 // Neither starts nor contacts a provider before the leader explicitly enables it.
 let selector = narratorSelector, config = voiceConfig;
 // Production uses the instant local procedural director. A selector may only be explicitly injected by an operator/test.
-let discovered=false;
-if (config === undefined) {
- config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
- if(!config){config=await discoverVoiceRuntime(voiceRuntimeDir??process.env.RUBOX_VOICE_RUNTIME_DIR);discovered=Boolean(config);}
-}
+// No discovery of an old installed voice runtime. Only an explicit operator
+// config (or an injected test fixture) can opt into the legacy worker.
+if(config===undefined&&!recordedOnly) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
 let bank=null,tts;
-// Built-in exact cache remains available during installed runtime pre-warm or
-// a failed local synthesis. Explicit injected test/operator config stays isolated.
 if(voiceConfig===undefined){
-  try{const dir=resolve(root,"../voicebank");bank=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});}catch{/* safe captions */}
+  try{
+    const dir=resolve(root,"../voicebank");
+    const factory=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});
+    bank=config?factory:withDispatcher(factory,dir,process.env.SHLYUZ_VOICE_BANK);
+  }catch{/* captions only */}
 }
 try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;config=null;tts=createLocalTTS(); }
-const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice||discovered;
+const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice;
 if(autoVoice)tts.setEnabled(true,true);
 const voiceGate=createVoiceGate(voiceGateOptions);
 const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:true,selector,onCue:c=>{
@@ -99,7 +100,8 @@ const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:t
   const outdated=(c.cueKey==="bunker.ability.used"&&v.lastAbility?.id!==c.publicEventId)||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
   const naturalText=c.spokenText||c.text;
   const fallbackText=v.config?.newYear===true?winterFallbackText(c,bank):c.fallbackText;
-  const text=bank&&!liveVoice&&!bank.split(naturalText)?fallbackText||naturalText:naturalText;
+  const text=bank?.line?.(c.cueKey,v) ??
+    (bank&&!liveVoice&&!bank.split(naturalText)?fallbackText||naturalText:naturalText);
   const offered=!outdated&&tts.offer({...c,text,fallbackText});voiceGate.begin(c,offered);
   // No stuck queue if bank/worker refuses a cue or an old discussion event is no longer visible.
   if(!offered)queueMicrotask(()=>{if(narrator.snapshot().cue?.id===c.id)finishVoice({id:c.id,phaseId:c.phaseId,key:c.cueKey,reason:outdated?"outdated":"unavailable"});});

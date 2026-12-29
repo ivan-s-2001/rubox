@@ -1,3 +1,4 @@
+import winterChallenges from "./winter-challenges.json" with {type:"json"};
 import sc from "./sc.json" with { type: "json" };
 import {winterScenarios,winterScenarioIds,winterReplacedScenarioIds} from "./winter.mjs";
 import {adultScenarioVariants} from "./adult-content.mjs";
@@ -211,7 +212,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
         span(s.food),
       ...(isWinter(i)?{shelterDescription:c.editorial.shelterDescription+" "+c.editorial.hooks[s.food<s.months?"shortage":"reserve"]}:{}),
       threat: s.threats[0] || "Проверка автономности обеих групп",
-      finalChallenge:
+      finalChallenge: isWinter(i) ? winterChallenges[c.id] :
         "Как группа в убежище и лагерь на поверхности справятся с условиями? Назовите конкретного человека и его ресурс.",
     },
     stages: [

@@ -45,7 +45,7 @@
 !macro customUnWelcomePage
   !define MUI_WELCOMEPAGE_TITLE "ШЛЮЗ — закрытие убежища"
   !define MUI_WELCOMEPAGE_TITLE_3LINES
-  !define MUI_WELCOMEPAGE_TEXT "Удалится игра, её иллюстрации и встроенный голосовой движок.$\r$\n$\r$\nПеред удалением завершите партию и закройте игру. Системные файлы и другие приложения не затрагиваются."
+  !define MUI_WELCOMEPAGE_TEXT "Удалится игра, её иллюстрации и записи диктора.$\r$\n$\r$\nПеред удалением завершите партию и закройте игру. Системные файлы и другие приложения не затрагиваются."
   !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.ShlyuzWelcomeShown
   !insertmacro MUI_UNPAGE_WELCOME
 !macroend
@@ -61,7 +61,7 @@
 ; The stock assisted template inserts MUI_UNPAGE_FINISH after this hook.
 !macro customUninstallPage
   !define MUI_FINISHPAGE_TITLE "ШЛЮЗ закрыт"
-  !define MUI_FINISHPAGE_TEXT "Удаление завершено. Игра и встроенный голосовой движок удалены."
+  !define MUI_FINISHPAGE_TEXT "Удаление завершено. Игра и записи диктора удалены."
   !define MUI_FINISHPAGE_BUTTON "Готово"
 !macroend
 
