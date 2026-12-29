@@ -64,18 +64,43 @@
 !macro ShlyuzProgressPalette
   Push $0
   Push $1
+  Push $2
+  Push $3
+  Push $4
+  Push $5
+  Push $6
   FindWindow $0 "#32770" "" $HWNDPARENT
   SetCtlColors $0 EDE0C6 20282A
-  GetDlgItem $1 $0 1006
-  SetCtlColors $1 EDE0C6 20282A
   GetDlgItem $1 $0 1004
   System::Call 'uxtheme::SetWindowTheme(p r1,w "",w "") i'
   SendMessage $1 0x2001 0 0x00434B4D
   SendMessage $1 0x409 0 0x0045B5E4
+  ; Move the existing native status label directly beneath the actual bar.
+  ; Derive coordinates from the bar's current DPI-adjusted HWND rectangle.
+  System::Alloc 16
+  Pop $2
+  System::Call 'user32::GetWindowRect(p r1,p r2)i'
+  System::Call 'user32::MapWindowPoints(p 0,p r0,p r2,i 2)i'
+  System::Call '*$2(i .r3,i .r4,i .r5,i .r6)'
+  System::Free $2
+  IntOp $5 $5 - $3
+  IntOp $2 $6 - $4
+  IntOp $4 $2 / 2
+  IntOp $4 $6 + $4
+  IntOp $6 $2 * 2
+  GetDlgItem $1 $0 1006
+  System::Call 'user32::MoveWindow(p r1,i r3,i r4,i r5,i r6,i 1)i'
+  SetCtlColors $1 EDE0C6 20282A
+  SendMessage $1 ${WM_SETTEXT} 0 "STR:Подготовка локальных файлов…"
   GetDlgItem $1 $HWNDPARENT 1037
-  SetCtlColors $1 20282A E9E1CE
+  SetCtlColors $1 EDE0C6 20282A
   GetDlgItem $1 $HWNDPARENT 1038
-  SetCtlColors $1 20282A E9E1CE
+  SetCtlColors $1 EDE0C6 20282A
+  Pop $6
+  Pop $5
+  Pop $4
+  Pop $3
+  Pop $2
   Pop $1
   Pop $0
 !macroend
