@@ -1,0 +1,48 @@
+name: Shlyuz seasonal exact WebKit and Firefox QA only
+on:
+  push:
+    branches: [bunker-shlyuz-winter-crossbrowser-qa]
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, firefox]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Browser harness only adapts engine; product files untouched
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('bunker-party/browser.test.py')
+          s=p.read_text()
+          old="b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-extensions','--disable-background-networking'])"
+          assert old in s
+          s=s.replace(old,"b=getattr(pw,os.environ['QA_BROWSER']).launch()")
+          p.write_text(s)
+          PY
+          git diff --name-only
+      - name: Genuine engine seasonal full 5 and 16 games
+        run: python bunker-party/browser.test.py 5 16
+        env:
+          QA_BROWSER: ${{ matrix.engine }}
+          QA_WINTER: '1'
+          OUT: browser-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: winter-browser-${{ matrix.engine }}-proof
+          path: browser-shots
