@@ -1,0 +1,125 @@
+// Transport authenticates the host and player IDs before calling this module.
+import {
+  createGame,
+  applyGameAction,
+  getPublicView,
+  getPlayerView,
+} from "./rules.ts";
+import { scenario } from "./scenario.mjs";
+import classic from "./classic.json" with { type: "json" };
+import { randomUUID } from "node:crypto";
+export function lobby(id = randomUUID()) {
+  return {
+    id,
+    roster: [],
+    game: null,
+    revision: 0,
+    serial: 0,
+    config: {
+      specialMode: "mixed",
+      campVotes: true,
+      pace: "standard",
+      secret: true,
+      risk: true,
+      damage: true,
+    },
+  };
+}
+export function view(s, viewer = null) {
+  const shared = {
+    revision: s.revision,
+    config: { ...s.config },
+    roster: structuredClone(s.roster),
+  };
+  if (!s.game)
+    return { ...shared, phase: "lobby", phaseId: s.id + ":lobby:" + s.serial };
+  const game =
+    viewer === null
+      ? getPublicView(s.game, s.roster)
+      : getPlayerView(s.game, viewer, s.roster);
+  return { ...game, ...shared };
+}
+export function dispatch(s, actor, a, now = Date.now()) {
+  const host = actor.role === "host",
+    p = s.roster.find((x) => x.id === actor.id);
+  if (!host && actor.role !== "player") throw Error("Недопустимая роль");
+  if (a.phaseId !== (s.game?.phaseId ?? s.id + ":lobby:" + s.serial))
+    throw Error("Этот этап завершён");
+  const next = { ...s, revision: s.revision + 1 };
+  if (host && a.type === "lobby" && s.game?.phase === "final")
+    return {
+      ...next,
+      game: null,
+      serial: s.serial + 1,
+      roster: s.roster.map((x) => ({ ...x, ready: false })),
+    };
+  if (s.game) {
+    const game = applyGameAction(s.game, actor, a, now);
+    return game === s.game ? s : { ...next, game };
+  }
+  if (!host && a.type === "join" && !p) {
+    const name = typeof a.value === "string" ? a.value.trim() : "";
+    if (
+      !name ||
+      name.length > 32 ||
+      !/^[-a-zA-Z0-9_]{1,80}$/.test(actor.id) ||
+      Object.hasOwn(Object.prototype, actor.id) ||
+      s.roster.length >= 16
+    )
+      throw Error("Недопустимое имя, ID или нет места");
+    return {
+      ...next,
+      roster: [...s.roster, { id: actor.id, name, ready: false }],
+    };
+  }
+  if (!host && a.type === "ready" && p && typeof a.value === "boolean")
+    return {
+      ...next,
+      roster: s.roster.map((x) => (x === p ? { ...p, ready: a.value } : x)),
+    };
+  if (host && a.type === "settings") {
+    const config = { ...s.config };
+    for (const [key, value] of Object.entries(a.value)) {
+      if (
+        !Object.hasOwn(config, key) ||
+        !(key === "specialMode"
+          ? ["abilities", "mixed"].includes(value)
+          : key === "pace"
+            ? ["fast", "standard"].includes(value)
+            : typeof value === "boolean")
+      )
+        throw Error("Неверная настройка");
+      config[key] = value;
+    }
+    return {
+      ...next,
+      config,
+      serial: s.serial + 1,
+      roster: s.roster.map((x) => ({ ...x, ready: false })),
+    };
+  }
+  if (host && a.type === "kick" && s.roster.some((x) => x.id === a.targetId))
+    return { ...next, roster: s.roster.filter((x) => x.id !== a.targetId) };
+  if (host && a.type === "start") {
+    if (s.roster.length < 4 || s.roster.some((x) => !x.ready))
+      throw Error("Ожидаем готовности всех участников");
+    const seed = a.seed ?? randomUUID(),
+      { scenario: cat, stages } = scenario(
+        s.roster.length,
+        seed,
+        a.scenarioId,
+        s.config,
+      );
+    const game = createGame({
+      ...s.config,
+      pack: { ...classic, scenarios: [cat] },
+      playerIds: s.roster.map((x) => x.id),
+      gameId: s.id + "-" + s.serial,
+      seed,
+      now,
+      stages,
+    });
+    return { ...next, game };
+  }
+  throw Error("Команда недоступна");
+}

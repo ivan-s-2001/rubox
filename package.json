@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
-    "start": "node --import tsx server/index.ts",
+    "start": "node bunker-party/server.mjs",
+    "start:classic": "node --import tsx server/index.ts",
+    "test:lan": "node --test bunker-party/cycle.test.mjs",
     "test": "node --import tsx --test tests/*.test.ts src/games/bunker/*.test.ts"
   },
   "dependencies": {
