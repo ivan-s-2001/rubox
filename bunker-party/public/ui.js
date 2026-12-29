@@ -41,7 +41,7 @@ function tvCueKeys(data) {
   if(data.phase==="rules")return ["bunker.rules."+data.rulesGuide?.key];
   if(data.phase==="intro")return ["bunker.intro."+data.introBeat];
   if(data.phase==="round")return ["bunker.round.open"];
-  if(data.phase==="reveal")return data.speakerStage==="choose"?["bunker.reveal.turn"]:[];
+  if(data.phase==="reveal")return data.speakerStage==="choose"?["bunker.reveal.turn"]:data.speakerStage==="announcing"?["bunker.reveal.card-open"]:[];
   if(data.phase==="discussion")return ["bunker.discussion.open","bunker.reveal.card",...(data.eligible>0&&data.submitted===data.eligible?["bunker.discussion.ready"]:[]),...(data.lastAbility?.round===data.round&&(!tvAbilityActive||tvAbilityActive.id===data.lastAbility.id)?["bunker.ability.used"]:[])];
   return ({vote:["bunker.vote.open"],runoff:["bunker.vote.tie"],elimination:["bunker.vote.elimination"],threat:["bunker.final.threat"],final:["bunker.final.result"]}[data.phase]||[]);
 }
@@ -56,7 +56,8 @@ function markTVPublicFields(data) {
 }
 function syncNarration(data) {
   if(!data.tv||!narrationPlayback)return;
-  void audioMixer?.then(m=>m?.sync(data));
+  const shownPower=main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId||null;
+  void audioMixer?.then(m=>m?.sync(data,shownPower));
   markTVPublicFields(data);
   const seq=++narrativeSerial;clearTimeout(narrativeTimer);
   const c=data.narrator?.cue;
@@ -178,17 +179,17 @@ function row(p, x = "") {
   );
 }
 function narrationStatusText(n) {
-  const mode={script:"Сценарные реплики",ollama:"Локальный ИИ",cloudflare:"ИИ · внешний сервис",groq:"ИИ · внешний сервис"}[n.mode]||"Сценарные реплики";
-  const voice=!n.voiceAvailable?"Пока только титры":({off:"Локальный голос установлен",loading:"Подготовка голоса",synthesizing:"Готовится реплика",ready:"Голос готов",error:"Голос недоступен, останутся титры"}[n.voiceState]||"Пока только титры");
+  const mode={script:"Автоматический ведущий · офлайн",ollama:"Локальный ИИ",cloudflare:"ИИ · внешний сервис",groq:"ИИ · внешний сервис"}[n.mode]||"Автоматический ведущий · офлайн";
+  const voice=!n.voiceAvailable?"Пока только титры":({off:"Локальный голос установлен",loading:"Подготовка голоса",synthesizing:"Готовится реплика",ready:"Голос готов",error:"Голос недоступен, останутся титры",caption:"Для этой фразы доступны титры"}[n.voiceState]||"Пока только титры");
   return mode+' · '+voice+(n.source?" · Последняя реплика: "+(n.source==="script"?"сценарная":"ИИ"):"");
 }
 function narrationControl() {
   const n=v.narratorSettings;
   if(!boss||!n)return "";
   return btn("narration",art(n.enabled?"w02":"w03")+(n.enabled?"Выключить диктора":"Включить диктора"),"wide")+
-    '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>';
+    '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>'+(ph==="lobby"?btn("narration-nicknames",art(n.nicknames?"w02":"w03")+(n.nicknames?"Озвучивать игровые имена: да":"Озвучивать игровые имена: нет"),"wide",n.nicknamesSupported===false)+"<p class=\"hint\">"+(n.nicknamesSupported===false?"Встроенный голос: для игровых имён нужен отдельный локальный синтез.":"Произносятся короткие русские игровые имена; никакой передачи во внешние сервисы.")+"</p>":"");
 }
-const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Диктор"};
+const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Диктор",voiceSpace:"Атмосфера диктора"};
 function audioControl(){
   const a=v.audioSettings;if(!boss||!a)return "";
   return '<section class="audio-controls"><h3>Звук телевизора</h3>'+btn("audio-mute",art(a.muted?"sys02":"sys01")+(a.muted?"Включить звук":"Выключить звук"),"wide")+
@@ -513,7 +514,7 @@ function tvFooter() {
     ["discussion","vote","runoff","threat"].includes(ph) ? '<span>'+({discussion:"Готовы",vote:"Голоса",runoff:"Голоса",threat:"Советы"}[ph])+'</span>'+tvCount(v.submitted,v.eligible) :
     '<span>В отборе</span>'+tvCount(tvAlive().length,ps.length);
   const pct=ph==="lobby" ? (ps.length?100*ps.filter(p=>p.ready).length/ps.length:0) : ["discussion","vote","runoff","threat"].includes(ph) ? (v.eligible?100*v.submitted/v.eligible:0) : "";
-  const msg={rules:"Ведущий может продолжить или пропустить правила с телефона",lobby:"Телефоны • одна сеть Wi-Fi",intro:"Следующий шаг объявит ведущий",round:"Приготовьтесь к раскрытию карт",reveal:"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:"Тайное голосование на телефонах",runoff:"Повторное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Совет можно отправить с телефона",final:"Партия завершена"}[ph];
+  const msg={rules:"Ведущий может продолжить или пропустить правила с телефона",lobby:"Телефоны • одна сеть Wi-Fi",intro:"Следующий шаг объявит ведущий",round:"Приготовьтесь к раскрытию карт",reveal:v.speakerStage==="announcing"?"Карточка открыта • участник может начать речь с телефона":"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:"Тайное голосование на телефонах",runoff:"Повторное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Совет можно отправить с телефона",final:"Партия завершена"}[ph];
   return '<footer class="broadcast-footer"><div>'+status+'</div>'+(pct!==""?'<div class="broadcast-meter"><i style="width:'+pct+'%"></i></div>':"")+(tvAbilityActive&&ph!=="discussion"&&ph!=="round"?tvAbilityStrip(tvAbilityActive,true):"")+'<span class="broadcast-instruction">'+msg+'</span><b id="timer"></b></footer>';
 }
 function tvLobby() {
@@ -664,8 +665,8 @@ function tvStage() {
       return '<div class="broadcast-round"><div class="broadcast-roundno">'+art("badge05","broadcast-insignia")+tvLabel('НОВЫЙ РАУНД')+'<strong>'+num(v.round)+'</strong><span>ИЗ '+v.rounds+'</span>'+(tvAbilityActive?tvAbilityStrip(tvAbilityActive):"")+'</div><div class="broadcast-discovery">'+tvLabel(secret?"РАНЕЕ СКРЫТАЯ ЗОНА":"НОВАЯ ИНФОРМАЦИЯ")+sheet(d)+'<p>'+(v.hasVote?'Изгнаний в этом раунде: '+v.schedule[v.round-1]:'В этом раунде никого не изгоняют')+'</p></div></div>';
     }
     case "reveal":{
-      const c=v.speakerStage==="speaking"&&v.lastRevealed?.card, order=v.order||[];
-      return '<div class="broadcast-reveal"><div class="broadcast-speaker">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ')+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
+      const c=v.speakerStage!=="choose"&&v.lastRevealed?.card, order=v.order||[];
+      return '<div class="broadcast-reveal"><div class="broadcast-speaker">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ')+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
     }
     case "discussion":{
       const ability=tvCurrentAbility();
@@ -683,7 +684,13 @@ function tvStage() {
     case "final": return '<div class="broadcast-final"><div class="broadcast-survivors">'+tvLabel('ДВЕРИ ЗАКРЫВАЮТСЯ')+tvTitle('В убежище')+tvGroup(tvAlive(),()=>'<span class="yes">✓ Внутри</span>')+'<p class="broadcast-camp">На поверхности · '+ps.filter(p=>!p.alive).map(p=>nameOf(p.id)).join(' · ')+'</p>'+honours()+'</div><div class="broadcast-goals">'+tvLabel('ЛИЧНЫЕ ЦЕЛИ')+(v.goalResults.length?join(v.goalResults.map(tvGoal)):'<p>В этом режиме личных целей нет.</p>')+'</div></div>';
   }
 }
-function tvShotKey() { return ph==="discussion" ? [v.gameId,ph,v.round,v.ballot].join(":") : [v.gameId,ph,v.introBeat,v.phaseId,v.activeId,v.speakerStage].join(":"); }
+function tvShotKey() {
+  if(ph==="discussion")return [v.gameId,ph,v.round,v.ballot].join(":");
+  // Announcing and speaking are different authoritative phase IDs, but the
+  // same visual shot: keep the open card DOM and do not replay its flip.
+  if(ph==="reveal")return [v.gameId,ph,v.round,v.activeId,v.speakerStage==="choose"?"choose":"open",v.lastRevealed?.card?.id||""].join(":");
+  return [v.gameId,ph,v.introBeat,v.phaseId,v.activeId,v.speakerStage].join(":");
+}
 /* Each public beat has its own restrained choreography; called once per shot.
    The TV does not invent state or advance the game for animation. */
 let tvBackdropKey = "";
@@ -807,7 +814,7 @@ function animateTV() {
       tvCinematography();
       main.querySelector(".broadcast-stage,.broadcast-lobby")?.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"cubic-bezier(.15,.55,.3,1)"});
       if(ph==="reveal"){
-        main.querySelector(".broadcast-card")?.animate(v.speakerStage==="speaking"?
+        main.querySelector(".broadcast-card")?.animate(v.speakerStage!=="choose"?
           [{transform:"perspective(900px) rotateY(-65deg) scale(.91)",opacity:.25},{transform:"perspective(900px) rotateY(0) scale(1.015)",opacity:1,offset:.77},{transform:"perspective(900px) rotateY(0) scale(1)",opacity:1}]:
           [{transform:"translateY(28px) rotate(-2deg)",opacity:0},{transform:"translateY(0) rotate(0)",opacity:1}],{duration:650,easing:"cubic-bezier(.15,.7,.25,1)"});
       }
@@ -1083,7 +1090,9 @@ function controls(inline = false) {
     reveal:
       v.speakerStage === "choose"
         ? "Открыть за игрока"
-        : "Завершить чужую речь",
+        : v.speakerStage === "announcing"
+          ? "Начать выступление игрока"
+          : "Завершить чужую речь",
   };
   const primary = ["intro", "round", "elimination", "defense"].includes(ph);
   const skip = ph === "reveal" && v.activeId === v.mine;
@@ -1581,6 +1590,9 @@ document.onclick = (e) => {
       if(!boss||!v.audioSettings)return;
       a.type="audio-settings";a.value={muted:!v.audioSettings.muted};
       break;
+    case "narration-nicknames":
+      if(!boss||ph!=="lobby"||!v.narratorSettings)return;
+      a.value=!v.narratorSettings.nicknames;break;
     case "narration":
       if(!boss||!v.narratorSettings)return;
       a.value=!v.narratorSettings.enabled;
@@ -1630,6 +1642,9 @@ document.onclick = (e) => {
       )
         return;
       a.cardId = x;
+      break;
+    case "begin-speech":
+      if(!me?.canBeginSpeech)return;
       break;
     case "react":
       a.value = x;
@@ -1703,7 +1718,9 @@ document.onclick = (e) => {
             ph === "reveal"
               ? v.speakerStage === "choose"
                 ? "Автоматически раскрыть карту за игрока?"
-                : "Завершить выступление игрока " +
+                : v.speakerStage === "announcing"
+                  ? "Начать речь игрока, не дожидаясь диктора?"
+                  : "Завершить выступление игрока " +
                   person(v.activeId).name +
                   "?"
               : "Завершить этап досрочно?",
@@ -1718,6 +1735,8 @@ document.onclick = (e) => {
 };
 setInterval(clock, 250);
 setInterval(() => request(), 550);
+// Cancel a spoken card promptly on start-speech, without speeding all other polls.
+setInterval(() => { if(screenTV && v?.speakerStage==="announcing")request(); }, 150);
 request();
 
 function adjustTV() {

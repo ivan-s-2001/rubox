@@ -166,5 +166,7 @@ export function createLocalTTS({config=null}={}) {
   function status({tv=false}={}){return {available:Boolean(c),enabled,state,revision,...(tv===true&&active?.wav&&enabled?{mediaId:active.mediaId,cueId:active.cueId,phaseId:active.phaseId}:{})};}
   function media(id,{tv=false}={}){return tv===true&&enabled&&active?.mediaId===id&&active.wav instanceof Buffer?active.wav:null;}
   function close(){closed=true;enabled=false;clear();worker?.close();update('off');}
-  return {preload,setEnabled,offer,clear,status,media,close};
+  // Actual local subprocess readiness, not simply presence of a configuration.
+  const readyForSpeech=()=>Boolean(c&&enabled&&!closed&&state!=='error'&&worker?.proc?.ready);
+  return {preload,setEnabled,offer,clear,status,media,close,readyForSpeech};
 }

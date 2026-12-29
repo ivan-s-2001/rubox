@@ -131,13 +131,15 @@ function phoneStage() {
       return phonePanel('phone-briefing',phoneHeading('Мест всего '+v.capacity,'Задача группы','prop07')+'<p>В первом раунде раскрой профессию. Затем каждый круг выбирай по одной карте и убеждай группу оставить тебя в бункере.</p><div class="phone-schedule">'+v.schedule.map((n,i)=>'<div><small>Раунд '+(i+1)+'</small><b>'+n+'</b></div>').join('')+'</div><p class="phone-muted">Число изгнаний в каждом раунде.</p>'+btn('hand',art('prop04')+'Изучить свои карты','wide'));
     case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));
     case 'reveal': {
-      const mine=v.mine===a, speaking=v.speakerStage==='speaking', c=v.lastRevealed?.card;
-      let body='<div class="phone-turn-person">'+avatar(a)+'<div>'+phoneTag(mine?'Твой ход':nameOf(a),'sys03')+'<b>'+(!speaking?'Выбор карты':mine?'Твоя речь':'Выступление')+'</b>'+phoneOffline(a)+'</div></div>';
-      if(speaking && c) body+='<div class="phone-revealed-card">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2></div></div>';
+      const mine=v.mine===a, speaking=v.speakerStage==='speaking', announcing=v.speakerStage==='announcing', c=v.lastRevealed?.card;
+      let body='<div class="phone-turn-person">'+avatar(a)+'<div>'+phoneTag(mine?'Твой ход':nameOf(a),'sys03')+'<b>'+(announcing?'Карточка открыта':!speaking?'Выбор карты':mine?'Твоя речь':'Выступление')+'</b>'+phoneOffline(a)+'</div></div>';
+      if((speaking||announcing) && c) body+='<div class="phone-revealed-card">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2></div></div>';
       else if(speaking)body+='<p>Все карты открыты. Можно аргументировать свою кандидатуру.</p>';
       else body+='<p>'+ (me?.canReveal?(v.round===1?'Открой профессию группе.':'Выбери одну закрытую карту для группы.'):'Ждём, пока участник выберет карту.')+'</p>';
+      if(announcing)body+='<p>'+ (mine?'Диктор читает открытую карточку. Можно начать речь сразу.':'Ждём начала выступления.')+'</p>';
       body+='<div id="emoji" aria-hidden="true"></div>';
-      if(me?.canDone) body+=btn('done',art('sys15')+'Завершить речь','wide gold phone-primary');
+      if(me?.canBeginSpeech)body+=btn('begin-speech',art('sys15')+'Начать выступление','wide gold phone-primary');
+      else if(me?.canDone) body+=btn('done',art('sys15')+'Завершить речь','wide gold phone-primary');
       else if(me&&speaking)body+='<div class="phone-reaction-label">Реакция на выступление</div><div class="emotes">'+join(rx.map(x=>btn('react:'+x,reaction(x))))+'</div>';
       if(me?.canReveal){const legal=me.cards.filter(c=>!c.revealed&&(v.round!==1||c.categoryId==='profession'));body+='<div class="phone-card-list">'+join(legal.map(c=>phoneCard(c,true)))+'</div>';}
       return phonePanel('phone-turn',body);
@@ -168,7 +170,7 @@ function phoneStage() {
 let phoneMotionKey;
 function phoneSceneMotion() {
   if(v.tv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const key=[ph,v.introBeat,v.round,v.activeId,v.speakerStage,v.result?.eliminatedId].join('|');
+  const key=[ph,v.introBeat,v.round,v.activeId,ph==='reveal'&&v.speakerStage!=='choose'?'open':v.speakerStage,v.result?.eliminatedId].join('|');
   if(key===phoneMotionKey)return;
   const old=phoneMotionKey;phoneMotionKey=key;
   if(!old)return;

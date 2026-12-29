@@ -12,7 +12,7 @@ function client(base,screen="mobile"){
   const c=r.headers.get("set-cookie");if(c)cookie=c.split(";")[0];const data=await r.json();assert.equal(r.status,expected,JSON.stringify(data));return data;
  };
 }
-for(const n of [4,5,16])test("HTTP one human + "+(n-1)+" server bots",{concurrency:true,timeout:180000},async()=>{
+for(const n of [4,5,16])test("HTTP one human + "+(n-1)+" server bots",{concurrency:true,timeout:240000},async()=>{
  const server=await startServer({port:0,root});const base="http://127.0.0.1:"+server.port;
  try{
   const human=client(base),stranger=client(base),tv=client(base,"tv");let v=await human();
@@ -28,13 +28,14 @@ for(const n of [4,5,16])test("HTTP one human + "+(n-1)+" server bots",{concurren
   await human({type:"bot-add",phaseId:v.phaseId,count:1},400);
   await cmd("rule-skip");let turns=0,snapshot;
   const start=Date.now();
-  while(Date.now()-start<150000){
+  while(Date.now()-start<210000){
    v=await human();snapshot=await tv();assert(!snapshot.me);assert.equal(v.mine,id);assert(v.roster.filter(p=>p.bot).every(p=>p.online));assert.equal(v.leader,id);
    if(v.phase==="final")break;
    const me=v.me;
    try{
     if(v.phase==="reveal"){
       if(me.canReveal){const c=me.cards.find(c=>!c.revealed&&(v.round!==1||c.categoryId==="profession"));await cmd("reveal",{cardId:c.id});turns++;}
+      else if(me.canBeginSpeech)await cmd("begin-speech");
       else if(me.canDone)await cmd("done");
     }else if(v.phase==="discussion"){
       if(me.canReady&&!v.players.find(p=>p.id===id).ready)await cmd("ready",{value:true});

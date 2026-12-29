@@ -2,7 +2,7 @@
 // another player's private hand, writes state directly, or calls network/LLM.
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 const pick=(xs,key)=>xs.length?xs[hash(key)%xs.length]:null;
-const allowed=new Set(["reveal","done","react","impression","ability","ready","vote","advice"]);
+const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","advice"]);
 const safeAbility=(opt)=>({...(typeof opt?.targetId==="string"?{targetId:opt.targetId}:{}),...(typeof opt?.categoryId==="string"?{categoryId:opt.categoryId}:{})});
 function chooseVote(v,me,choices,key){
   const protect=me.goal?.kind==="together"||me.goal?.kind==="sponsor"?me.goal.targetId:null;
@@ -23,6 +23,7 @@ function policy(v,id,used){
         const cards=me.cards.filter(c=>!c.revealed&&(v.round!==1||c.categoryId==="profession"));
         const card=pick(cards,key);return card?{type:"reveal",cardId:card.id}:null;
       }
+      if(me.canBeginSpeech)return {type:"begin-speech"};
       if(me.canDone)return {type:"done"};
       if(v.speakerStage==="speaking"&&v.activeId!==id&&hash(key)%7===0&&!used.has(key+"|react"))return {type:"react",value:pick(["👏","💡","❤️","❓"],key+"reaction")};
       return null;
@@ -59,7 +60,7 @@ function policy(v,id,used){
 export function createBotController({fast=false,seed="ru-box-test",clock=Date.now,maxPerTick=4}={}){
   const selected=new Map(),used=new Set();let phase="",closed=false;
   const delays=(type,key)=>{
-    const base=fast?(type==="done"?300:100):(type==="done"?2500:type==="react"?1400:type==="vote"?1000:700);
+    const base=fast?(type==="done"?300:100):(type==="done"?2500:type==="begin-speech"?2200:type==="react"?1400:type==="vote"?1000:700);
     return base+hash(seed+"|"+key)%(fast?500:1600);
   };
   function reset(){selected.clear();used.clear();phase="";}

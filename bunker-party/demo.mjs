@@ -39,6 +39,7 @@ export function step(t) {
   switch (g.phase) {
     case "reveal": {
       const p = g.players.find((x) => x.id === g.activeId);
+      if (g.speakerStage === "announcing") return send(p.id, "begin-speech");
       if (g.speakerStage === "speaking") return send(p.id, "done");
       const c = p.cards.find(
         (c) => !c.revealed && (g.round !== 1 || c.categoryId === "profession"),

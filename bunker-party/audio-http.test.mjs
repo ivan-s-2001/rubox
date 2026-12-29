@@ -14,7 +14,7 @@ test('Actual LAN audio settings: TV and leader only; no phone mixing or arbitrar
  assert.equal((await guest()).audioSettings,undefined);
  assert.ok((await send(guest,'audio-settings',{value:{master:0}})).error);
  for(const value of [{master:999},{music:'90'},{extra:'secret'},{muted:1},{}])assert.ok((await send(host,'audio-settings',{value})).error);
- const result=await send(host,'audio-settings',{value:{master:60,voice:95,muted:true}});assert.equal(result.audioSettings.master,60);assert.equal(result.audioSettings.voice,95);assert.equal(result.audioSettings.muted,true);
+ const result=await send(host,'audio-settings',{value:{master:60,voice:95,voiceSpace:72,muted:true}});assert.equal(result.audioSettings.master,60);assert.equal(result.audioSettings.voice,95);assert.equal(result.audioSettings.voiceSpace,72);assert.equal(result.audioSettings.muted,true);
  assert.deepEqual((await tv()).audioSettings,result.audioSettings);assert.equal((await guest()).audioSettings,undefined);
  const audio=await fetch(url+'/audio/music-climate.ogg',{headers:{'X-Screen':'mobile'}});assert.equal(audio.status,404);
  const media=await fetch(url+'/audio/music-climate.ogg',{headers:{'X-Screen':'tv'}});assert.equal(media.status,200);assert.equal(media.headers.get('content-type'),'audio/ogg');assert.equal(Buffer.from(await media.arrayBuffer()).subarray(0,4).toString(),'OggS');

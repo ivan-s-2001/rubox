@@ -167,6 +167,11 @@ def run(n, pw):
                     if i in pgs and turns<2: browser_click(i,'reveal:'+card['id'])
                     else:act(i,'reveal',cardId=card['id'])
                     turns+=1
+                elif s['speakerStage']=='announcing':
+                    assert s.get('deadline') is None and a['me'].get('canBeginSpeech')
+                    if 'announcing' not in visits:shot('announcing',s,i)
+                    if i in pgs and turns<3:browser_click(i,'begin-speech')
+                    else:act(i,'begin-speech')
                 else:
                     if 'speaking' not in visits:
                         # other player reaction using actual UI (if not open use API)

@@ -13,6 +13,7 @@ export const DIRECTOR_CUES=Object.freeze({
   briefing:scene("bunker.intro.briefing","after-rules-reveal",["round-rules"],"clear","Объясни цель, затем одна краткая реплика. Не придумывай правила."),
   round:scene("bunker.round.open","after-round-title",["round","rounds","discovery"],"energetic","Встречай новый раунд энергично, но без обещаний; дай игрокам понять переход."),
   turn:scene("bunker.reveal.turn","before-player-speech",["round"],"clear","Передай слово; не называй карты и не затягивай очередь."),
+  "card-open":scene("bunker.reveal.card-open","after-card-reveal-before-speech",["revealed-category","revealed-card"],"clear","Прочитай раскрытую характеристику до выступления. Короткий комментарий; передай слово."),
   reveal:scene("bunker.reveal.card","after-player-speech",["revealed-category","revealed-card"],"dry","Реагируй на категорию раскрытой карты и проверенные публичные факты; не унижай игрока."),
   reaction:scene("bunker.reveal.reaction","during-player-speech",["public-reaction"],"quiet","Не перебивай живую речь, эмоции оставь визуальными.",true),
   speaking:scene("bunker.reveal.speaking","during-player-speech",[],"quiet","Уступи место участнику. Не говори.",true),

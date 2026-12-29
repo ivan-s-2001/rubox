@@ -36,6 +36,6 @@ test('Actual LAN optional host narration: disabled by default, host-only, TV-onl
  await action(0,'advance');await action(0,'advance');await action(0,'advance');
  const state=await clients[0](), ids=await Promise.all(clients.map(async c=>(await c()).mine));assert.equal(state.phase,'reveal');const active=ids.indexOf(state.activeId);const privateState=await clients[active]();
  const card=privateState.me.cards.find(c=>c.categoryId==='profession');await action(active,'reveal',{cardId:card.id});
- v=await tv();assert.equal(v.speakerStage,'speaking');assert.equal(v.narrator.cue,null);assert.equal(v.narration.mediaId,undefined);
+ v=await tv();if(v.speakerStage==='announcing'){await action(active,'begin-speech');v=await tv();}assert.equal(v.speakerStage,'speaking');assert.equal(v.narrator.cue,null);assert.equal(v.narration.mediaId,undefined);
  host=await action(0,'narration',{value:false});assert.equal(host.narratorSettings.enabled,false);v=await tv();assert.equal(v.narrator.enabled,false);assert.equal(v.narration.enabled,false);assert.equal(v.narrator.cue,null);
 });

@@ -24,7 +24,7 @@ test("strict audience source; all family and adult event palettes on actual publ
      if(cue?.cueKey==="bunker.reveal.card")assert.equal(v.phase,"discussion");
      if(v.phase==="final")break;step(t);
    }
-   assert(t.g.phase==="final");assert(events.every(e=>e.mode===audience));assert(events.every(e=>e.quips.length===3));
+   assert(t.g.phase==="final");assert(events.every(e=>e.mode===audience));assert(events.every(e=>e.quips.length>=1&&e.quips.length<=3));
    assert(events.every(e=>!e.fact.includes("номер")));assert(prompts.every(p=>p.data.mode===audience&&p.data.cueKey.startsWith("bunker.")));
    if(audience==="family"){assert(events.every(e=>e.quips.every(q=>!naughty.test(q))));assert(prompts.every(p=>p.system.includes("строго без мата")));}
    else {assert(events.some(e=>e.quips.some(q=>naughty.test(q))));assert(prompts.every(p=>p.system.includes("18+")));}

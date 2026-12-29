@@ -33,7 +33,7 @@ async function run(n, t) {
   assert.equal(state.tv, true);
   assert(!state.me);
   assert.equal(state.phase, "lobby");
-  assert.equal(state.roster.length, 0, "Нужна новая партия");
+  assert.equal(state.roster.length, 0, "Нужна новая партия");const builtInVoice=state.narrator?.enabled===true&&state.narration?.source==="built-in";
   const html = await fetch(base + "/tv").then(r => r.text());
   assert.match(html, /card-art\.js/);
   for (const path of ["/api", "/art.js", "/card-art.js", "/a/p01.webp", "/qr0"]) {
@@ -87,7 +87,7 @@ async function run(n, t) {
   assert.notDeepEqual(actual,predicted,"Клиентский seed не должен предсказывать закрытые карты");
   assert(actual.every(c=>c.length===6));
   assert(state.players.every(p=>p.revealed.length===0));
-  let reveals=0, speeches=0, ballots=0, rounds=0, outside=0, votes=0;
+  let reveals=0, announcements=0, speeches=0, ballots=0, rounds=0, outside=0, votes=0;
   for (let step=0;step<450 && state.phase!=="final";step++) {
     switch(state.phase) {
       case "round": rounds++; assert.equal(state.deadline,null); await cmd(leader,"advance"); break;
@@ -98,7 +98,7 @@ async function run(n, t) {
         if(state.speakerStage==="choosing"||state.speakerStage==="choose") {
           const c=me.cards.find(c=>!c.revealed&&(state.round!==1||c.categoryId==="profession"));
           await cmd(p,"reveal",{cardId:c.id}); reveals++;
-        } else { await cmd(p,"done"); speeches++; }
+        } else if(state.speakerStage==="announcing") { assert(me.canBeginSpeech);announcements++;await cmd(p,"begin-speech"); } else { await cmd(p,"done"); speeches++; }
         break;
       }
       case "discussion": {
@@ -131,7 +131,7 @@ async function run(n, t) {
     }
   }
   assert.equal(state.phase,"final");
-  assert.equal(rounds,5);
+  assert.equal(rounds,5);if(builtInVoice)assert.equal(announcements,reveals,"Каждая открытая штатная карта озвучивается встроенным диктором");
   assert.equal(state.survivors.length,Math.floor(n/2));
   assert.equal(outside,Math.ceil(n/2));
   assert.equal(state.results.length,outside);
@@ -141,7 +141,7 @@ async function run(n, t) {
   for(const p of phones) assert.equal((await get(p)).goalResults.length,state.goalResults.length);
   await cmd(leader,"lobby");
   assert.equal(state.phase,"lobby"); assert(state.roster.every(p=>!p.ready));
-  console.log(`HTTP: ${n} телефонов, ${rounds} раундов, ${reveals} раскрытий, ${speeches} выступлений, ${ballots} голосований, ${votes} бюллетеней, ${outside} изгнаний; ${phoneBase===base?"loopback":"не-loopback"}`);
+  console.log(`HTTP: ${n} телефонов, ${rounds} раундов, ${reveals} раскрытий, ${announcements} объявлений, ${speeches} выступлений, ${ballots} голосований, ${votes} бюллетеней, ${outside} изгнаний; ${phoneBase===base?"loopback":"не-loopback"}`);
 }
 for(const n of process.env.RUBOX_LIVE_BASE ? [16] : [5,16]) test(`HTTP партия ${n}`, {timeout: 120000}, t=>run(n,t));
 if(!process.env.RUBOX_LIVE_BASE) test("Отсоединение и возврат телефона с прежней сессией", {timeout: 20000}, async t=>{

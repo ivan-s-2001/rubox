@@ -1,4 +1,4 @@
-// Curated CC0 instrumental tracks and original short event effects; no continuous noise bed.
+// Curated CC0 song and original expressive stingers; no continuous noise bed.
 export const AUDIO_MANIFEST=Object.freeze({
   "enabled": true,
   "ambienceEnabled": false,
@@ -50,14 +50,23 @@ export const AUDIO_MANIFEST=Object.freeze({
     "vote": "tension"
   },
   "sfx": [
-    "card",
-    "dossier",
-    "door",
+    "profession",
+    "ability-reveal",
     "vote",
-    "reveal",
-    "tally",
+    "ready",
     "eliminated",
     "finale",
-    "ready"
+    "biology",
+    "health",
+    "hobby",
+    "inventory",
+    "fact",
+    "ability-private",
+    "ability-change",
+    "ability-vote",
+    "tally",
+    "door",
+    "dossier",
+    "ballot-close"
   ]
 });

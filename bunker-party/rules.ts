@@ -48,9 +48,12 @@ export type GameAction = {
     | "vote"
     | "advice"
     | "done"
+    | "begin-speech"
     | "ability"
     | "cancelAbility";
   confirm?: boolean;
+  /** Trusted transport only. LAN callers cannot choose narration stages. */
+  announceCard?: boolean;
   phaseId?: string;
   cardId?: string;
   abilityId?: AbilityKind;
@@ -173,7 +176,7 @@ export type Game = {
   revealedThisRound: string[];
   speakerIndex: number;
   activeId: string | null;
-  speakerStage: "choose" | "speaking" | null;
+  speakerStage: "choose" | "announcing" | "speaking" | null;
   lastRevealed: { playerId: string; card: DealtCard } | null;
   votes: Record<string, string>;
   candidates: string[];
@@ -633,7 +636,7 @@ function speaker(g: Game, now: number, index: number) {
 function nextSpeaker(g: Game, now: number) {
   return speaker(g, now, g.speakerIndex + 1);
 }
-function advance(g: Game, now: number, confirm = false): Game {
+function advance(g: Game, now: number, confirm = false, announceCard = false): Game {
   switch (g.phase) {
     case "intro":
       if (g.introBeat === "briefing") return roundStart(g, now);
@@ -652,9 +655,14 @@ function advance(g: Game, now: number, confirm = false): Game {
         return applyGameAction(
           g,
           { role: "player", id: p.id },
-          { type: "reveal", cardId: card.id, phaseId: g.phaseId },
+          { type: "reveal", cardId: card.id, phaseId: g.phaseId, announceCard },
           now,
         );
+      }
+      if (g.speakerStage === "announcing") {
+        if (!confirm) return fail("Начало чужой речи требует подтверждения ведущего");
+        g.speakerStage = "speaking";
+        return phase(g, "reveal", now);
       }
       if (!confirm) return fail("Завершение чужой речи требует подтверждения ведущего");
       return nextSpeaker(g, now);
@@ -987,7 +995,7 @@ function reduceAction(
     }
     if (action.type === "advance") {
       if (g.paused) fail("Сначала снимите паузу");
-      return advance(g, now, action.confirm);
+      return advance(g, now, action.confirm, action.announceCard === true);
     }
     return fail("Команда только для участника");
   }
@@ -1077,7 +1085,7 @@ function reduceAction(
       card.revealed = true;
       g.roundCards.push({ playerId: p.id, card: { ...card } });
       g.revealedThisRound.push(p.id);
-      g.speakerStage = "speaking";
+      g.speakerStage = action.announceCard === true ? "announcing" : "speaking";
       g.lastRevealed = { playerId: p.id, card: { ...card } };
       return phase(g, "reveal", now);
     }
@@ -1085,6 +1093,11 @@ function reduceAction(
       return playAbility(g, p, action);
     case "cancelAbility":
       return cancelPower(g,p,action);
+    case "begin-speech":
+      if (g.phase !== "reveal" || g.activeId !== p.id || g.speakerStage !== "announcing")
+        return fail("Сейчас нельзя начать речь");
+      g.speakerStage = "speaking";
+      return phase(g, "reveal", now);
     case "done":
       if (
         g.phase !== "reveal" ||
@@ -1291,6 +1304,7 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
         g.activeId === id &&
         g.speakerStage === "choose" &&
         !g.revealedThisRound.includes(id),
+      canBeginSpeech: p!.alive && !g.paused && g.phase === "reveal" && g.activeId === id && g.speakerStage === "announcing",
       canDone:
         p!.alive &&
         !g.paused &&

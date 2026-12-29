@@ -1,3 +1,4 @@
+import {paletteFor,ADULT_EXTRA,contextualPhrases} from "./voice-phrases.mjs";
 import { abilityMeta } from "./ability-catalog.ts";
 import { familyTextAllowed } from "./audience.mjs";
 import { DEFAULT_DIRECTOR, directorCue, directorSystem, loadDirectorProfile } from "./ai-director.mjs";
@@ -319,24 +320,53 @@ export function narratorSelectorFromEnv(env=process.env,opts={}) {
   return undefined;
 }
 function hash(s) {let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
-export function createNarrator({enabled=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400} = {}) {
+export function createNarrator({enabled=false, nicknames=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400} = {}) {
   let revision=0, cue=null, pending=null, serial=0, prevStage="", prevShot="", prevGame="", lastAt=-Infinity, lastRevealKey="", heldReveal=null, lastAbility="", readyRound="", closed=false;
-  const used=new Set();
+  const used=new Set(), phraseHistory=new Map();let lastPhrase="";
+  function setNicknames(value,isHost){if(!isHost||typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed||value===nicknames)return;nicknames=value;revision++;}
+  function nickname(v,id){
+    if(!nicknames||!id)return "";
+    const name=player(v,id)?.name;
+    if(typeof name!=="string"||name.length>24||!/^[А-Яа-яЁё]+(?:[ -][А-Яа-яЁё]+)?$/u.test(name.trim())||!familyTextAllowed(name))return "";
+    return name.trim();
+  }
+
   function clear(){const existed=!!pending||!!cue;if(pending){pending.abort(); pending=null;} if(cue){cue=null;revision++;}if(existed)try{onClear();}catch{} }
   function setEnabled(value,isHost){ if(!isHost || typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed)return; if(value===enabled)return;enabled=value;clear();revision++;prevStage="";prevShot="";heldReveal=null; }
-  function emit(e,v,key,major=false) {
+  function emit(e,v,key,major=false,subjectId=null) {
     if(!e||!enabled||closed||!key||used.has(key))return;
     if(!major&&now()-lastAt<cooldownMs)return;
     used.add(key); // bounded per game; reset at lobby/new game
     lastAt=now();
     clear(); const ctrl=new AbortController(); pending=ctrl;
     const id=`voice-${++serial}`, phaseId=String(v.phaseId||"");
-    const fallback=hash(key)%e.quips.length;
+    const bankKey=e.category||e.kind, historyKey=e.mode+"|"+bankKey;
+    const contextual=contextualPhrases(e);
+    const bank=paletteFor(bankKey,e.mode,[...e.quips,...contextual]), remembered=phraseHistory.get(historyKey)||new Set();
+    if(bank.every(line=>remembered.has(line)||line===lastPhrase))for(const line of bank)remembered.delete(line);
+    phraseHistory.set(historyKey,remembered);
+    const fresh=bank.filter(x=>!remembered.has(x)&&x!==lastPhrase);
+    const candidates=fresh.length?fresh:bank.filter(x=>x!==lastPhrase);
+    const ordered=[...candidates].sort((a,b)=>Number(contextual.includes(b))-Number(contextual.includes(a))||hash(key+"|"+a)-hash(key+"|"+b));
+    // Keep requests small, not a thirty-item prompt. Include one adult-only option
+    // when it is still fresh, but never require profanity.
+    let options=ordered.slice(0,3);
+    if(e.mode==="adult"){
+      const adult=ordered.find(x=>(ADULT_EXTRA[bankKey]||[]).includes(x));
+      if(adult&&!options.includes(adult)&&options.length>=2)options[options.length-1]=adult;
+    }
+    if(!options.length)options=bank.slice(0,3);
+    e={...e,quips:options};
+    const fallback=contextual.includes(e.quips[0])?0:hash(key)%e.quips.length;
+    const localName=nickname(v,subjectId);
     // Fact prefix never model-generated. Model may only choose a vetted palette line.
     // For ordinary turns, skip the joke if unavailable to keep game moving.
     const finish=(choice,source)=>{if(closed||!enabled||pending!==ctrl)return; pending=null;
-      const text=[e.fact,e.quips[choice]].filter(Boolean).join(" ").slice(0,340);
-      const spokenText=[e.readout||e.fact,e.quips[choice]].filter(Boolean).join(" ").slice(0,1600);
+      const picked=e.quips[choice];remembered.add(picked);lastPhrase=picked;
+      // Nickname is inserted only AFTER model selection. No name in provider payload.
+      const prefix=localName?(["reveal","card-open"].includes(e.kind)?"Досье: "+localName+".":e.kind==="turn"?localName+", ваш ход.":e.kind==="elimination"?"Игровой персонаж: "+localName+".":""):"";
+      const text=[prefix,e.fact,picked].filter(Boolean).join(" ").slice(0,340);
+      const spokenText=[prefix,e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600);
       cue={id,phaseId,cueKey:directorCue(e).cueKey,text,spokenText,source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
       try{Promise.resolve(onCue({...cue})).catch(()=>{});}catch{}
     };
@@ -350,10 +380,10 @@ export function createNarrator({enabled=false, selector, now=Date.now, cooldownM
     // Refuse obvious private projections accidentally supplied by caller.
     if(!v || typeof v!=="object" || Object.hasOwn(v,"me") || Object.hasOwn(v,"votes") || Object.hasOwn(v,"seed") || Object.hasOwn(v,"game"))throw Error("Требуется только публичное представление игры");
     if(v.phase==="lobby" || !v.gameId){
-      if(prevGame){clear();used.clear();heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";}
+      if(prevGame){clear();used.clear();phraseHistory.clear();lastPhrase="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";}
       prevGame="";prevStage="";prevShot="";return;
     }
-    if(v.gameId!==prevGame){clear();used.clear();heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";prevStage="";prevShot="";lastAt=-Infinity;prevGame=v.gameId;}
+    if(v.gameId!==prevGame){clear();used.clear();phraseHistory.clear();lastPhrase="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";prevStage="";prevShot="";lastAt=-Infinity;prevGame=v.gameId;}
     const shot=seenKey(v),stage=stageKey(v),major=stage!==prevStage,shotChanged=shot!==prevShot;
     prevStage=stage;prevShot=shot;
     const card=publicCard(v);
@@ -373,17 +403,26 @@ export function createNarrator({enabled=false, selector, now=Date.now, cooldownM
       if(v.phase==="discussion"){
         const held=heldReveal;heldReveal=null;
         const shown=held&&v.roundCards?.find(x=>x.card?.id===held.cardId&&x.playerId===held.playerId&&x.card.revealed&&player(v,x.playerId)?.alive===true);
-        if(shown)emit({...revealEvent(v,shown.card),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true);
+        if(shown)emit({...revealEvent(v,shown.card),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true,shown.playerId);
         else emit(event(v,"discussion"),v,key,true);return;
       }
-      if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(event(v,v.phase),v,key,true);return;}
+      if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(event(v,v.phase),v,key,true,v.phase==="elimination"?v.result?.eliminatedId:null);return;}
+    }
+    if(v.phase==="reveal"&&v.speakerStage==="announcing"&&shotChanged&&card){
+      heldReveal=null;
+      emit({...revealEvent(v,card),kind:"card-open",round:n(v.round)},v,v.gameId+"|open|"+lastRevealKey,true,v.lastRevealed.playerId);
+      return;
     }
     if(v.phase==="reveal"&&v.speakerStage==="choose"&&shotChanged){
-      emit(event(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId);
+      emit(event(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId,false,v.activeId);
       return;
     }
     if(abilityChanged && a?.round===v.round){emit(event(v,"ability",{abilityKind:a.kind,publicEventId:a.id}),v,v.gameId+"|ability|"+a.id,true);return;}
     if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(event(v,"ready"),v,v.gameId+"|ready|"+stage);}
   }
-  return {observe,setEnabled,snapshot:()=>({revision,enabled,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};
+  return {observe,setEnabled,setNicknames,snapshot:()=>({revision,enabled,nicknames,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};
+}
+// Build-time voice bank enumeration; never called from a phone endpoint.
+export function voiceBankStaticLines(){
+ return [...Object.values(events).flatMap(x=>x.quips),...Object.values(revealQuips).flat(),...Object.values(adultQuips).flat(),...Object.values(adultRevealQuips).flat()];
 }

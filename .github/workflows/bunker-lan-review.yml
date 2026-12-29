@@ -1,7 +1,7 @@
-name: Shlyuz LAN candidate gate
+name: Shlyuz offline voice candidate gate
 on:
   push:
-    branches: [bunker-lan-shlyuz-next]
+    branches: [bunker-lan-shlyuz-voice-next]
   workflow_dispatch:
 permissions:
   contents: read
@@ -55,7 +55,7 @@ jobs:
       - name: Install exact illustrated LAN candidate
         shell: pwsh
         run: |
-          $setup = Get-Item desktop/out/Shlyuz-0.6.3-Setup.exe
+          $setup = Get-Item desktop/out/Shlyuz-0.6.4-Setup.exe
           $run = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
           if ($run.ExitCode -ne 0) { throw "Installer exit $($run.ExitCode)" }
           $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'Шлюз.exe' -Recurse | Select-Object -First 1
@@ -65,11 +65,11 @@ jobs:
           for ($i=0; $i -lt 60; $i++) {
             try {
               $api = Invoke-RestMethod -Uri 'http://127.0.0.1:8787/api' -Headers @{'X-Screen'='tv'} -TimeoutSec 2
-              if ($api.phase -eq 'lobby' -and $api.tv) { $ready=$true; break }
+              if ($api.phase -eq 'lobby' -and $api.tv -and $api.narrator.enabled -and $api.narration.available -and $api.narration.source -eq 'built-in') { $ready=$true; break }
             } catch {}
             Start-Sleep -Seconds 1
           }
-          if (!$ready) { throw 'Installed LAN runtime did not start' }
+          if (!$ready) { throw 'Installed LAN runtime or built-in offline voice did not start' }
       - name: Real nonloopback LAN 16 clients in installed runtime
         run: node --test bunker-party/transport.test.mjs
         env:
@@ -86,7 +86,7 @@ jobs:
           for ($i=0; $i -lt 60; $i++) {
             try {
               $api = Invoke-RestMethod -Uri 'http://127.0.0.1:8787/api' -Headers @{'X-Screen'='tv'} -TimeoutSec 2
-              if ($api.phase -eq 'lobby' -and $api.tv -and $api.roster.Count -eq 0) { $ready=$true; break }
+              if ($api.phase -eq 'lobby' -and $api.tv -and $api.roster.Count -eq 0 -and $api.narrator.enabled -and $api.narration.source -eq 'built-in') { $ready=$true; break }
             } catch {}
             Start-Sleep -Seconds 1
           }
@@ -110,4 +110,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Shlyuz-Windows-candidate
-          path: desktop/out/Shlyuz-0.6.3-Setup.exe
+          path: desktop/out/Shlyuz-0.6.4-Setup.exe
