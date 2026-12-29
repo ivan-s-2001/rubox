@@ -1,0 +1,20 @@
+{
+  "classic": {
+    "total": 363,
+    "mapped": 130,
+    "prof": 60,
+    "generic": 233
+  },
+  "family": {
+    "total": 360,
+    "mapped": 130,
+    "prof": 60,
+    "generic": 230
+  },
+  "adult": {
+    "total": 540,
+    "mapped": 163,
+    "prof": 90,
+    "generic": 377
+  }
+}

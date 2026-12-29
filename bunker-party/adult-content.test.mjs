@@ -103,14 +103,16 @@ test('real deterministic dealing 4–16 x 48 seeds, coverage and family separati
   }
 });
 
-test('all adult cards map to safe category art, imported collisions do not duplicate IDs/texts',()=>{
+test('all adult cards use exact reviewed art or safe category art, imported collisions do not duplicate IDs/texts',()=>{
   const base=new URL('./public/',import.meta.url),ctx=createContext({});
   for(const file of ['card-art.js','art.js'])runInContext(readFileSync(new URL(file,base),'utf8'),ctx);
   const generic={profession:'prop04.webp',biology:'c02.png',health:'c03.png',hobby:'c04.png',inventory:'c05.png',fact:'c06.png'};
   for(const [category,cards] of Object.entries(adultContentCards))for(const card of cards){
     const c={...card,id:category+':'+card.id,categoryId:category};
     const image=runInContext('cardImage('+JSON.stringify(c)+')',ctx);
-    assert.equal(image,generic[category]);
+    const exact=runInContext('Object.hasOwn(cardIllustrations,'+JSON.stringify(card.id)+') ? cardIllustrations['+JSON.stringify(card.id)+'].image : null',ctx);
+    assert.equal(image,exact||generic[category]);
+    assert.equal(runInContext('cardImage('+JSON.stringify({...c,text:c.text+'!'})+')',ctx),generic[category]);
     assert(existsSync(new URL('a/'+image,base)));
   }
   const example=adultContentCards.fact[0];
