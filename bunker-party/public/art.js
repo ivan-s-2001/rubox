@@ -175,7 +175,7 @@ function sceneArt() {
   if (ph === "lobby") return artPath("bg_lobby_entrance");
   if ((ph === "intro" && v.introBeat === "catastrophe") || ph === "threat")
     return +sc.id - 1 + ".webp";
-  if (ph === "round" && v.discoveries.at(-1)?.startsWith("Секрет"))
+  if (ph === "round" && currentDiscovery().startsWith("Секрет"))
     return artPath("bg_secret_vault");
   return artPath(
     "bg_" +

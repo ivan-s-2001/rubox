@@ -1,7 +1,7 @@
-name: Bunker illustrated LAN review gate
+name: Shlyuz LAN candidate gate
 on:
   push:
-    branches: [bunker-lan-narration-next]
+    branches: [bunker-lan-shlyuz-next]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,9 @@ jobs:
       - run: python bunker-party/browser.test.py 5 16
         env:
           OUT: browser-shots
+      - run: python bunker-party/bot-browser.test.py
+        env:
+          OUT: browser-shots
       - run: python bunker-party/scenario-layout.test.py
         env:
           OUT: browser-shots
@@ -52,10 +55,10 @@ jobs:
       - name: Install exact illustrated LAN candidate
         shell: pwsh
         run: |
-          $setup = Get-Item desktop/out/RuBox-Bunker-LAN-0.6.2-Setup.exe
+          $setup = Get-Item desktop/out/Shlyuz-0.6.3-Setup.exe
           $run = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
           if ($run.ExitCode -ne 0) { throw "Installer exit $($run.ExitCode)" }
-          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'RuBox Bunker LAN.exe' -Recurse | Select-Object -First 1
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'Шлюз.exe' -Recurse | Select-Object -First 1
           if (!$exe) { throw 'Installed executable missing' }
           Start-Process -FilePath $exe.FullName
           $ready = $false
@@ -75,9 +78,9 @@ jobs:
       - name: Restart installed candidate for QR/browser proof
         shell: pwsh
         run: |
-          Get-Process -Name 'RuBox Bunker LAN' -ErrorAction SilentlyContinue | Stop-Process -Force
+          Get-Process -Name 'Шлюз' -ErrorAction SilentlyContinue | Stop-Process -Force
           Start-Sleep -Seconds 2
-          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'RuBox Bunker LAN.exe' -Recurse | Select-Object -First 1
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'Шлюз.exe' -Recurse | Select-Object -First 1
           Start-Process -FilePath $exe.FullName
           $ready = $false
           for ($i=0; $i -lt 60; $i++) {
@@ -106,5 +109,5 @@ jobs:
           path: windows-shots
       - uses: actions/upload-artifact@v4
         with:
-          name: RuBox-Bunker-LAN-Windows-candidate
-          path: desktop/out/RuBox-Bunker-LAN-0.6.2-Setup.exe
+          name: Shlyuz-Windows-candidate
+          path: desktop/out/Shlyuz-0.6.3-Setup.exe

@@ -1,4 +1,5 @@
 import http from "node:http";
+import {createBotController} from "./bot-controller.mjs";
 import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -47,6 +48,7 @@ function qr(url) {
 let s = lobby(),
   leader = null;
 let audioSettings={...DEFAULT_AUDIO};
+let botFast=false, botController=createBotController();
 const seen = new Map();
 const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
 // Optional operator-provided local voice and explicitly configured selector.
@@ -65,14 +67,14 @@ const leaderTimer = setInterval(() => {
   const now = Date.now();
   let onlineChanged = false;
   s.roster = s.roster.map((p) => {
-    const online = now - (seen.get(p.id) ?? 0) < 10000;
+    const online = p.bot===true || now - (seen.get(p.id) ?? 0) < 10000;
     if (p.online === online) return p;
     onlineChanged = true;
     return { ...p, online };
   });
   if (onlineChanged) s.revision++;
   if (leader && now - (seen.get(leader) ?? 0) > 45000) {
-    const next = s.roster.find((p) => Date.now() - seen.get(p.id) < 5000);
+    const next = s.roster.find((p) => p.bot!==true && Date.now() - seen.get(p.id) < 5000);
     if (next) {
       leader = next.id;
       s.revision++;
@@ -80,6 +82,10 @@ const leaderTimer = setInterval(() => {
   }
 }, 2000);
 const phaseTimer = setInterval(() => {
+  if(s.roster.some(p=>p.bot===true))botController.tick({publicView:()=>view(s,null),viewFor:id=>view(s,id),send:(id,a,now)=>{
+    if(!s.roster.some(p=>p.id===id&&p.bot===true))throw Error("Бот удалён");
+    s=dispatch(s,{role:"player",id},a,now);observeNarration();
+  },now:Date.now()});
   if (s.game?.deadline && Date.now() >= s.game.deadline) {
     const revision=s.revision;
     s = dispatch(s, host, { type: "tick", phaseId: s.game.phaseId });
@@ -167,6 +173,7 @@ const server = http.createServer(async (req, res) => {
           // Never let a client choose a deterministic seed: the seed determines
           // every private hand. Keep deterministic seeds in the offline engine only.
           if (a.type === "start") delete a.seed;
+          if(Object.hasOwn(a,"bot"))throw Error("Тип участника назначает сервер");
           if (
             a.type === "join" &&
             (!Number.isInteger(a.avatar) ||
@@ -176,7 +183,32 @@ const server = http.createServer(async (req, res) => {
           )
             throw Error("Выберите свободный портрет");
           const beforeRevision=s.revision;
-          if(a.type==="audio-settings"){
+          if(["bot-add","bot-remove","bot-clear","bot-fast"].includes(a.type)){
+            if(id!==leader||!s.roster.some(p=>p.id===id&&p.bot!==true)||view(s).phase!=="lobby"||a.phaseId!==view(s).phaseId)
+              throw Error("Боты доступны только ведущему в лобби");
+            if(a.type==="bot-add"){
+              const count=a.count??1;
+              if(!Number.isInteger(count)||count<1||count>15||s.roster.length+count>16)throw Error("Нельзя превысить 16 участников");
+              for(let i=0;i<count;i++){
+                const avatar=Array.from({length:16},(_,i)=>i+1).find(n=>!s.roster.some(p=>p.avatar===n));
+                const botId="bot-"+randomUUID(),bot={role:"player",id:botId};
+                let index=1;while(s.roster.some(p=>p.name==="Бот "+index))index++;
+                s=dispatch(s,bot,{type:"join",phaseId:view(s).phaseId,value:"Бот "+index},Date.now());
+                Object.assign(s.roster.find(p=>p.id===botId),{bot:true,avatar,online:true});
+                s=dispatch(s,bot,{type:"ready",phaseId:view(s).phaseId,value:true},Date.now());
+              }
+            }else if(a.type==="bot-clear"){
+              const targets=s.roster.filter(p=>p.bot===true).map(p=>p.id);
+              for(const targetId of targets)s=dispatch(s,host,{type:"kick",phaseId:view(s).phaseId,targetId},Date.now());
+              botController.reset();
+            }else if(a.type==="bot-remove"){
+              if(!s.roster.some(p=>p.id===a.targetId&&p.bot===true))throw Error("Бот не найден");
+              s=dispatch(s,host,{type:"kick",phaseId:view(s).phaseId,targetId:a.targetId},Date.now());
+            }else{
+              if(typeof a.value!=="boolean")throw Error("Недопустимый режим ботов");
+              botFast=a.value;botController.close();botController=createBotController({fast:botFast});s.revision++;
+            }
+          }else if(a.type==="audio-settings"){
             if(id!==leader||a.phaseId!==view(s).phaseId)throw Error("Звук ТВ доступен только ведущему текущего этапа");
             audioSettings={...audioSettings,...validatedAudioPatch(a.value)};s.revision++;
           } else if (a.type === "narration") {
@@ -189,7 +221,7 @@ const server = http.createServer(async (req, res) => {
             if (
               id !== leader ||
               a.phaseId !== view(s).phaseId ||
-              !s.roster.find((p) => p.id === a.targetId)
+              !s.roster.find((p) => p.id === a.targetId && p.bot!==true)
             )
               throw Error("Передача недоступна");
             leader = a.targetId;
@@ -236,6 +268,7 @@ const server = http.createServer(async (req, res) => {
             leader,
             stamp,
             ...(tv ? {narrator:narrator.snapshot(),narration:tts.status({tv:true})} : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
+            ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
             ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true}}:{}),
             clock: Date.now(),
             urls: tv ? urls : [],
@@ -268,7 +301,7 @@ const server = http.createServer(async (req, res) => {
     }
   });
   const close = () => {
-    narrator.close();tts.close();
+    narrator.close();tts.close();botController.close();
     clearInterval(leaderTimer);
     clearInterval(phaseTimer);
     return new Promise((done, reject) => {
@@ -287,7 +320,7 @@ const server = http.createServer(async (req, res) => {
       });
     });
   } catch (error) {
-    narrator.close();tts.close();
+    narrator.close();tts.close();botController.close();
     clearInterval(leaderTimer);
     clearInterval(phaseTimer);
     throw error;

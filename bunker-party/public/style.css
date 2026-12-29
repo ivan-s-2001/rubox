@@ -1955,3 +1955,31 @@ dialog button {
 .tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-title{font-size:1.75em;margin-bottom:.1em}
 .tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar{grid-template-columns:1.3em minmax(0,18em) minmax(0,1fr) 2ch;gap:.35em;font-size:.78em;min-height:1.22em}
 .tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar strong{line-height:1.18;overflow-wrap:anywhere;min-width:0}
+
+/* Special card effects depict state, not hidden card content. */
+.tv .broadcast-ability{max-width:60%;gap:.6em;padding:.35em .62em;align-items:center}
+.ability-effect-figures{display:flex;align-items:center;justify-content:center;gap:.22em;flex-shrink:0}
+.ability-before,.ability-after{display:grid;justify-items:center;align-content:center;min-width:0;gap:.08em}
+.ability-before img,.ability-after img{width:2.05em;height:2.05em;object-fit:contain;display:block;margin:0}
+.ability-effect-arrow{width:1.1em!important;height:1.1em!important;object-fit:contain;flex-shrink:0}
+.ability-before span,.ability-after span{font-size:.63em;font-weight:700;line-height:1.1;color:#e3ddcf;white-space:nowrap}
+.ability-effect-copy{display:grid;gap:.1em;min-width:0}
+.ability-effect-copy .broadcast-kicker{font-size:.72em;letter-spacing:.065em;margin:0;overflow-wrap:anywhere}
+.ability-effect-copy b{font-size:.99em;line-height:1.15}
+.ability-effect-copy > span{font-size:.75em;color:#e5e2d9;line-height:1.19;overflow-wrap:anywhere}
+.tv .broadcast-ability .ability-effect-figures img{width:2.05em}
+.tv .broadcast-discussion:has(.dossiers:is(.grid16,.grid10)) .broadcast-ability{max-width:51%;padding:.28em .46em;font-size:.81em}
+.tv .broadcast-discussion:has(.dossiers:is(.grid16,.grid10)) .ability-effect-copy > span{font-size:.73em}
+/* The queue lives in the current shot, never overlays the question/cards. */
+.tv .broadcast-footer .broadcast-ability-footer{font-size:.67em;padding:.1em .3em;max-width:39%;border-left-width:2px;gap:.3em}
+.tv .broadcast-footer .broadcast-ability-footer .ability-effect-figures img{width:1.55em;height:1.55em}
+.tv .broadcast-footer .broadcast-ability-footer .ability-effect-copy{gap:0}
+.tv .broadcast-footer .broadcast-ability-footer .ability-effect-copy .broadcast-kicker{font-size:.7em}
+.tv .broadcast-footer .broadcast-ability-footer .ability-effect-copy b{font-size:.93em}
+.tv .broadcast-roundno .broadcast-ability{max-width:100%;text-align:left;font-size:.88em}
+.tv .broadcast-vote .broadcast-tally{flex-wrap:wrap;justify-content:flex-end;max-width:52%;gap:.25em .6em}
+.tv .broadcast-vote-constraints{flex-basis:100%;text-align:right;font-size:.7em;letter-spacing:0;line-height:1.3}
+
+/* Explicit public overflow receipt, no clipped text or silent omission. */
+.tv .broadcast-more{color:var(--soft);font:600 .64em/1.2 Manrope,sans-serif;letter-spacing:0;text-transform:none;grid-column:1/-1}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-more{margin-top:.1em;font-size:.61em}

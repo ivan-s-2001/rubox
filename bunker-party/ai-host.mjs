@@ -1,3 +1,4 @@
+import { abilityMeta } from "./ability-catalog.ts";
 import { familyTextAllowed } from "./audience.mjs";
 import { DEFAULT_DIRECTOR, directorCue, directorSystem, loadDirectorProfile } from "./ai-director.mjs";
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
@@ -13,10 +14,8 @@ const categories = {
   profession: "Профессия", occupation: "Профессия", biology: "Биология", bio: "Биология", health: "Здоровье",
   hobby: "Увлечение", baggage: "Багаж", facts: "Личный факт", fact: "Личный факт",
 };
-const abilityTitles = {
-  revealOwn: "Козырь на стол", revealOther: "Без секретов", rerollOwn: "Переписать досье",
-  peekOther: "Чужой секрет", swapHidden: "Секретный обмен", doubleVote: "Весомый голос",
-};
+const abilityTitles = Object.freeze(Object.fromEntries(Object.entries(abilityMeta).map(([id,a])=>[id,a.title])));
+const currentDiscovery=v=>Array.isArray(v.discoveryEntries)?v.discoveryEntries.find(x=>x.round===v.round)?.text:v.discoveries?.at(-1);
 const quietPhases = new Set(["defense"]);
 const tidy = (x, max = 96) => String(x ?? "").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Cs}<>]/gu, " ").replace(/\s+/gu, " ").trim().slice(0, max);
 const quote = (x, max) => `«${tidy(x, max).replace(/[«»]/gu, "")}»`;
@@ -136,7 +135,7 @@ function semanticFields(v,kind) {
     case "catastrophe": return {"scenario-title":tidy(v.scenario?.title,72),"scenario-description":tidy(v.scenario?.description,120)};
     case "shelter": return {shelter:tidy(v.scenario?.shelter,120),capacity:n(v.capacity),total:n(v.players?.length)};
     case "briefing": return {"round-rules":"В первом раунде открывают профессию."};
-    case "round": return {round:n(v.round),rounds:n(v.rounds),discovery:tidy(v.discoveries?.at(-1),90)};
+    case "round": return {round:n(v.round),rounds:n(v.rounds),discovery:tidy(currentDiscovery(v),90)};
     case "turn": return {round:n(v.round)};
     case "discussion": return {round:n(v.round)};
     case "ready": return {submitted:n(v.submitted),eligible:n(v.eligible),"has-vote":v.hasVote===true};
@@ -160,7 +159,7 @@ function fullReadout(v,kind,fact,details={}){
     case "catastrophe": return [read(v.scenario?.title,120),read(v.scenario?.description,1000)].filter(Boolean).join(" ")||fact;
     case "shelter": return [fact,read(v.scenario?.shelter,500),"Ограниченный ресурс. Не все смогут попасть внутрь."].filter(Boolean).join(" ");
     case "briefing": return "В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.";
-    case "round": return [fact,read(v.discoveries?.at(-1),500),v.hasVote?"Изгнаний в этом раунде: "+n(v.schedule?.[v.round-1])+".":"В этом раунде никого не изгоняют."].filter(Boolean).join(" ");
+    case "round": return [fact,read(currentDiscovery(v),500),v.hasVote?"Изгнаний в этом раунде: "+n(v.schedule?.[v.round-1])+".":"В этом раунде никого не изгоняют."].filter(Boolean).join(" ");
     case "threat": return [fact,read(v.scenario?.finalChallenge,500)].filter(Boolean).join(" ");
     case "elimination": return [fact,v.result?.method==="draw"?"Исход определён жребием.":"", n(v.result?.ballots)>0?"Бюллетеней: "+n(v.result.ballots)+".":""].filter(Boolean).join(" ");
     default:return fact;
@@ -338,7 +337,7 @@ export function createNarrator({enabled=false, selector, now=Date.now, cooldownM
     const finish=(choice,source)=>{if(closed||!enabled||pending!==ctrl)return; pending=null;
       const text=[e.fact,e.quips[choice]].filter(Boolean).join(" ").slice(0,340);
       const spokenText=[e.readout||e.fact,e.quips[choice]].filter(Boolean).join(" ").slice(0,1600);
-      cue={id,phaseId,cueKey:directorCue(e).cueKey,text,spokenText,source};revision++;
+      cue={id,phaseId,cueKey:directorCue(e).cueKey,text,spokenText,source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
       try{Promise.resolve(onCue({...cue})).catch(()=>{});}catch{}
     };
     if(!selector){finish(fallback,"script");return;}
@@ -383,7 +382,7 @@ export function createNarrator({enabled=false, selector, now=Date.now, cooldownM
       emit(event(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId);
       return;
     }
-    if(abilityChanged && a?.round===v.round){emit(event(v,"ability",{abilityKind:a.kind}),v,v.gameId+"|ability|"+a.id,true);return;}
+    if(abilityChanged && a?.round===v.round){emit(event(v,"ability",{abilityKind:a.kind,publicEventId:a.id}),v,v.gameId+"|ability|"+a.id,true);return;}
     if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(event(v,"ready"),v,v.gameId+"|ready|"+stage);}
   }
   return {observe,setEnabled,snapshot:()=>({revision,enabled,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};

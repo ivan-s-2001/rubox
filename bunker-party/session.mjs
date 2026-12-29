@@ -109,7 +109,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
         !(key === "audience"
           ? ["family","adult"].includes(value)
           : key === "specialMode"
-          ? ["abilities", "mixed"].includes(value)
+          ? ["abilities", "mixed", "off"].includes(value)
           : key === "pace"
             ? ["fast", "standard"].includes(value)
             : typeof value === "boolean")

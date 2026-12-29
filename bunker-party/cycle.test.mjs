@@ -184,20 +184,25 @@ test("Шесть способностей, повторное применени
     "swapHidden",
     "doubleVote",
   ]) {
-    const t = table(6, { specialMode: "abilities" });
+    let t;
+    for(let seed=0;seed<128;seed++){
+      const candidate=table(6,{specialMode:"abilities"},seed);
+      if(candidate.g.players.some(x=>x.abilities.some(a=>a.kind===kind))){t=candidate;break;}
+    }
+    assert.ok(t,"Card must be dealt in deterministic seed search");
     until(t, "discussion", 3);
-    const p = t.g.players.find((x) => x.ability.kind === kind),
+    const p = t.g.players.find(x=>x.abilities.some(a=>a.kind===kind)),
       id = p.id,
-      opt = t.show(id).me.ability.options[0];
+      opt = {...t.show(id).me.abilities.find(a=>a.kind===kind).options[0],abilityId:kind};
     assert.ok(opt);
     t.send("p1", "ready", { value: true });
     const before = structuredClone(t.g.players);
     assert.throws(() => t.send(id, "ability", opt));
     t.send(id, "ability", { ...opt, confirm: true });
     assert.throws(() => t.send(id, "ability", { ...opt, confirm: true }));
-    assert.equal(t.show(id).me.ability.used, true);
+    assert.equal(t.show(id).me.abilities.find(a=>a.kind===kind).used, true);
     if (kind === "peekOther") {
-      assert(t.show(id).me.ability.inspected);
+      assert(t.show(id).me.abilities.find(a=>a.kind===kind).inspected);
       assert(!JSON.stringify(t.show()).includes("inspected"));
       assert.equal(t.g.readyIds.length, 1);
     } else assert.equal(t.g.readyIds.length, 0);

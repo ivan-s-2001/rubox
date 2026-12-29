@@ -62,3 +62,11 @@ test("ability, all-ready, runoff and elimination mode banks; family stays clean 
   n.close();
  }
 });
+
+// An actual public special event ID is a playback binding, not model context.
+test("new special-card titles and public event IDs; future discovery not spoken as current",async()=>{
+ const {createNarrator}=await import("./ai-host.mjs");const {abilityMeta}=await import("./ability-catalog.ts");let input;const q=createNarrator({enabled:true,cooldownMs:0,selector:{label:"ollama",select:async e=>{input=e;return 0;}}});
+ const base={gameId:"semantic-power",phase:"discussion",phaseId:"discussion1",round:1,rounds:5,players:[{id:"a",alive:true,revealed:[]}],config:{audience:"family"},eligible:1,submitted:0};q.observe(base);await new Promise(r=>setTimeout(r,5));
+ for(const [kind,m] of Object.entries(abilityMeta)){const id="semantic-power:ability:"+kind;q.observe({...base,lastAbility:{id,kind,round:1}});await new Promise(r=>setTimeout(r,5));const cue=q.snapshot().cue;assert.equal(cue.publicEventId,id);assert(cue.spokenText.includes(m.title));assert.equal(input.fields["ability-kind"],kind);}
+ q.observe({...base,phase:"round",phaseId:"round1",discoveryEntries:[{round:1,text:"Текущий отчёт"},{round:5,text:"Будущий отчёт"}],discoveries:["Текущий отчёт","Будущий отчёт"]});await new Promise(r=>setTimeout(r,5));assert(q.snapshot().cue.spokenText.includes("Текущий отчёт"));assert(!q.snapshot().cue.spokenText.includes("Будущий отчёт"));q.close();
+});

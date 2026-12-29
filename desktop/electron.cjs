@@ -12,14 +12,14 @@ if(!lock){app.quit()}else{
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);
-   window=new BrowserWindow({title:'Бункер · локальная игра',width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{autoplayPolicy:"no-user-gesture-required",contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
+   window=new BrowserWindow({title:'Шлюз · локальная игра',width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{autoplayPolicy:"no-user-gesture-required",contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
    const allowed=url=>{try{return new URL(url).origin===origin}catch{return false}};
    window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
    for(const event of ['will-navigate','will-redirect'])window.webContents.on(event,(e,url)=>{if(!allowed(url))e.preventDefault()});
    window.webContents.on('before-input-event',(e,input)=>{if(input.type==='keyDown'&&input.key==='F11'){e.preventDefault();window.setFullScreen(!window.isFullScreen())}});
    window.once('ready-to-show',()=>{window.maximize();window.show()});
    await window.loadURL(origin+'/tv');
-  }catch(e){dialog.showErrorBox('Бункер не запустился',e?.code==='EADDRINUSE'?'Порт 8787 уже занят. Закройте другую копию RuBox или приложение, использующее этот порт.':String(e?.message||e));app.quit()}
+  }catch(e){dialog.showErrorBox('Шлюз не запустился',e?.code==='EADDRINUSE'?'Порт 8787 уже занят. Закройте другую копию игры или приложение, использующее этот порт.':String(e?.message||e));app.quit()}
  });
  app.on('window-all-closed',()=>app.quit());
  app.on('before-quit',e=>{

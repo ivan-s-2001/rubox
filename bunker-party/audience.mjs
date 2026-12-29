@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import {mergeAdultCards} from './adult-content.mjs';
 import cardsAllowed from './family-card-allowlist.json' with {type:'json'};
 import scenarios from './sc.json' with {type:'json'};
 
@@ -32,7 +33,7 @@ const adultExtras=Object.freeze({
   hobby:[{id:'hobby-adult-01',text:'Собирает идиотские тосты с корпоративов.'},{id:'hobby-adult-02',text:'Записывает самые нелепые отмазки после вечеринки.'}],
   inventory:[{id:'inventory-adult-01',text:'Пачка салфеток с неприличными шутками.'}]
 });
-export function adultPack(pack){return {...pack,categories:pack.categories.map(cat=>({...cat,cards:[...cat.cards,...(adultExtras[cat.id]||[])]}))};}
+export function adultPack(pack){return {...pack,categories:pack.categories.map(cat=>({...cat,cards:mergeAdultCards(cat.cards,cat.id,adultExtras[cat.id]||[])}))};}
 // Conservative guard for user-entered names/advice; no automatic claim that all
 // free conversation or arbitrary obfuscated text can be moderated.
 export function familyTextAllowed(value){

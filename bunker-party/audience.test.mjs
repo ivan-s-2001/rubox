@@ -10,7 +10,7 @@ test('Curated family cards exact text only, 237 reviewed originals; adult-only c
  const family=familyPack(classic),adult=adultPack(classic);
  assert.equal(family.categories.reduce((n,c)=>n+c.cards.length,0),237);
  assert.deepEqual(family.categories.map(c=>c.cards.length),[52,28,32,39,42,44]);
- assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),248);
+ assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),362);
  for(const c of family.categories)for(const card of c.cards)assert(familyCardAllowed(c.id,card));
  assert(!familyCardAllowed('hobby',{id:'hobby-classic-18',text:'Домашнее пивоварение'}));
  assert(!familyCardAllowed('fact',{id:'fact-classic-01',text:'Подмена'}));

@@ -44,3 +44,52 @@
 .phone .phone-rule-item{display:grid;grid-template-columns:2.35em minmax(0,1fr);align-items:start;gap:.7em;padding:.65em;background:#1a2224;border:1px solid #ad956b55}
 .phone .phone-rule-item .glyph{width:2.35em;height:2.35em;object-fit:contain}
 .phone .phone-rule-item p{margin:.25em 0 0;line-height:1.35}
+
+/* The effect receipt is in the receiving phone, never on a shared display. */
+.phone .phone-ability-effect,.phone-ability-private{
+  padding:.65em;border:1px solid #bba55c66;background:#342b1ce8;display:grid;gap:.36em;border-radius:.2em;min-width:0
+}
+.phone .phone-ability-effect .ability-effect-figures{justify-content:flex-start;gap:.5em}
+.phone .phone-ability-effect .ability-before img,.phone .phone-ability-effect .ability-after img{width:2.7em;height:2.7em}
+.phone .phone-ability-effect h3,.phone-ability-private h3{font-size:1.08em}
+.phone .phone-ability-effect p,.phone-ability-private p{margin:0;font-size:.89em}
+.phone-ability-private{background:#121c22e8;border-color:#587581}
+.phone-effect-delta{display:grid;grid-template-columns:minmax(0,1fr) 1.1em minmax(0,1fr);align-items:center;gap:.2em}
+.phone-effect-delta > div{min-width:0}
+.phone-effect-delta .phone-card{display:grid;grid-template-columns:1fr;gap:.15em;align-content:start;padding:.4em;min-width:0}
+.phone-effect-delta .phone-card img{width:1.8em;height:1.8em}
+.phone-effect-delta .phone-card-copy b{font-size:.82em;overflow-wrap:anywhere;line-height:1.3}
+.phone-effect-delta .phone-card-copy small,.phone-effect-delta .phone-card-state{font-size:.62em}
+.phone-effect-delta .ability-effect-arrow{width:1em;height:1em}
+/* Before/after cards are stacked, not a squeezed 2-column text strip. */
+.phone .phone-effect-delta{grid-template-columns:1fr;gap:.22em}
+.phone .phone-effect-delta .phone-card.row{display:flex;padding:.4em;gap:.45em;min-width:0}
+.phone .phone-effect-delta .ability-effect-arrow{justify-self:center;transform:rotate(90deg)}
+.phone .phone-effect-reveal{display:grid;gap:.28em}
+.phone .phone-special-list{display:grid;gap:.45em;padding:.6em;min-width:0;background:#141e23;border-color:#967b4b66}
+.phone .phone-special-list .phone-special{margin:0;min-width:0}
+.phone .phone-special-list .phone-special .phone-hint{font-size:.84em}
+/* Approved bunker materials applied as actual tiled asset textures/9-slice.
+   Text remains DOM and can wrap on compact phones. */
+.phone .phone-ability-effect,.phone .phone-special-list .phone-special {
+  background:linear-gradient(140deg,#33291ce8,#20272ae8),url(a/tile_riveted_olive_steel.webp) left top/150px 150px repeat;
+  border:4px solid #a48a58; border-image:url(a/frame_hollow_brass.webp) 34 / 4px / 0 stretch;
+}
+.phone .phone-ability-private,.phone .phone-special-list {
+  background:linear-gradient(145deg,#17242cec,#111a1ff0),url(a/tile_blueprint_grid.webp) left top/170px repeat;
+  border:4px solid #647b7e; border-image:url(a/frame_hollow_olive_steel.webp) 34 / 4px / 0 stretch;
+}
+
+/* Approved bunker materials applied as actual tiled asset textures/9-slice.
+   Text remains DOM and can wrap on compact phones. */
+.phone .phone-ability-effect,.phone .phone-special-list .phone-special {
+  background:linear-gradient(140deg,#33291ce8,#20272ae8),url(a/tile_riveted_olive_steel.webp) left top/150px 150px repeat;
+  border:4px solid #a48a58; border-image:url(a/frame_hollow_brass.webp) 34 / 4px / 0 stretch;
+}
+.phone .phone-ability-private,.phone .phone-special-list {
+  background:linear-gradient(145deg,#17242cec,#111a1ff0),url(a/tile_blueprint_grid.webp) left top/170px repeat;
+  border:4px solid #647b7e; border-image:url(a/frame_hollow_olive_steel.webp) 34 / 4px / 0 stretch;
+}
+/* Modal contents begin below the close affordance, without compressed columns. */
+.phone dialog>.phone-special-list,.phone dialog>.phone-card-list{clear:both;width:100%;min-width:0}
+.phone dialog>.phone-special-list{padding:0;border:0;background:none;box-shadow:none}

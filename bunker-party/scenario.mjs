@@ -1,4 +1,5 @@
 import sc from "./sc.json" with { type: "json" };
+import {adultScenarioVariants} from "./adult-content.mjs";
 import { rng, hash } from "./rules.ts";
 import {familyDescriptions,familyScenarioIds,familySecretRooms,familyRooms,familyRisks} from "./audience.mjs";
 export function scenario(n, seed, scenarioId, options = {}) {
@@ -92,7 +93,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
             : 1;
       return x + (qty > 1 ? " × " + qty : "");
     });
-    let special = family?(familySecretRooms[sc[i].id]||[]):sc[i].secret_rooms,
+    let special = family?(familySecretRooms[sc[i].id]||[]):opt.audience==='adult'?(adultScenarioVariants[sc[i].id]?.secret_rooms||sc[i].secret_rooms):sc[i].secret_rooms,
       gear = needs ? [pick(farms)] : [],
       slots = Math.ceil(cap / 3) + (needs ? 1 : 0);
     let hidden = opt.secret
@@ -191,7 +192,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
     scenario: {
       id: c.id,
       title: c.title,
-      description: family?familyDescriptions[c.id]:c.intro,
+      description: family?familyDescriptions[c.id]:options.audience==='adult'?(adultScenarioVariants[c.id]?.intro||c.intro):c.intro,
       shelter:
         s.cap +
         (s.cap < 5 ? " места, " : " мест, ") +

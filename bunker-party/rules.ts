@@ -1,3 +1,5 @@
+import { abilityMeta, abilityKinds, type AbilityKind, type PowerOp } from "./ability-catalog.ts";
+export type { AbilityKind } from "./ability-catalog.ts";
 /** Original secure TypeScript adaptation of the gameplay flow documented by
  * H0-B0/Bunker @777bd180f65ffc18d2e1a5937d665c8bdb39f6bc (MIT).
  * No upstream code, card catalog, artwork or database is copied. */
@@ -46,10 +48,12 @@ export type GameAction = {
     | "vote"
     | "advice"
     | "done"
-    | "ability";
+    | "ability"
+    | "cancelAbility";
   confirm?: boolean;
   phaseId?: string;
   cardId?: string;
+  abilityId?: AbilityKind;
   categoryId?: string;
   targetId?: string;
   value?: unknown;
@@ -59,38 +63,41 @@ export type DealtCard = Card & {
   title: string;
   revealed: boolean;
 };
-export type AbilityKind =
-  | "revealOwn"
-  | "revealOther"
-  | "rerollOwn"
-  | "peekOther"
-  | "swapHidden"
-  | "doubleVote";
-export type AbilityOption = { targetId?: string; categoryId?: string };
+export type AbilityOption = { targetId?: string; categoryId?: string; label?: string };
+type PrivateInspection = { targetId: string; card: DealtCard; reserve?: boolean };
+type PendingPower = { targetId?: string; categoryId?: string; sequence: number };
 export type AbilityEvent = {
   id: string;
   playerId: string;
   kind: AbilityKind;
+  effectKind: PowerOp;
   title: string;
   text: string;
   targetId?: string;
   categoryId?: string;
   categoryTitle?: string;
   round: number;
+  revealed?: { playerId: string; card: DealtCard }[];
+  discovered?: { round:number; text:string }[];
+  affectedIds?: string[];
 };
 type AbilityState = {
   kind: AbilityKind;
   used: boolean;
-  inspected?: { targetId: string; card: DealtCard };
+  inspected?: PrivateInspection;
+  inspectedCards?: PrivateInspection[];
+  pending?: PendingPower;
+  notice?: string;
 };
 export type GoalKind = "together" | "outlast" | "sponsor";
 type GoalState = { kind: GoalKind; targetId: string };
-export type SpecialMode = "abilities" | "mixed";
+export type SpecialMode = "abilities" | "mixed" | "off";
 type Player = {
   id: string;
   alive: boolean;
   cards: DealtCard[];
-  ability: AbilityState | null;
+  ability: AbilityState | null; // backward-compatible alias to first card
+  abilities: AbilityState[];
   goal: GoalState | null;
 };
 const goalMeta: Record<
@@ -124,47 +131,6 @@ function goalAchieved(g: Game, p: Player): boolean | null {
       ? p.alive && !target.alive
       : target.alive;
 }
-const abilityMeta: Record<
-  AbilityKind,
-  { title: string; description: string; text: string }
-> = {
-  revealOwn: {
-    title: "Козырь на стол",
-    description:
-      "Откройте ещё одну свою закрытую характеристику, кроме профессии.",
-    text: "Дополнительную характеристику теперь видят все.",
-  },
-  revealOther: {
-    title: "Без секретов",
-    description:
-      "Выберите участника и одну его закрытую характеристику, кроме профессии. Она станет видна всем.",
-    text: "Теперь все видят дополнительную характеристику участника.",
-  },
-  rerollOwn: {
-    title: "Переписать досье",
-    description:
-      "Замените одну свою закрытую характеристику, кроме профессии, случайной картой той же категории.",
-    text: "Одна закрытая характеристика заменена.",
-  },
-  peekOther: {
-    title: "Чужой секрет",
-    description:
-      "Посмотрите одну закрытую характеристику другого участника, кроме профессии. Остальные её не увидят.",
-    text: "Участник получил конфиденциальную информацию.",
-  },
-  swapHidden: {
-    title: "Секретный обмен",
-    description:
-      "Обменяйтесь закрытой характеристикой одной и той же категории с выбранным участником. Профессии не меняются.",
-    text: "Две закрытые характеристики обменялись владельцами.",
-  },
-  doubleVote: {
-    title: "Весомый голос",
-    description:
-      "Перед обычным голосованием активируйте двойной вес своего голоса. Только один участник может применить такой эффект за голосование; в переголосовании не действует.",
-    text: "Один голос в предстоящем голосовании будет иметь двойной вес.",
-  },
-};
 type VoteResult = {
   counts: Record<string, number>;
   abstained: number;
@@ -173,6 +139,9 @@ type VoteResult = {
   method: "majority" | "runoff" | "draw";
   ballots: number;
   weightBonus?: { playerId: string; applied: boolean };
+  shield?: { playerId: string };
+  deflection?: { playerId: string; applied: boolean };
+  boostBlocked?: boolean;
 };
 export type Game = {
   impressions: Record<string, string>;
@@ -214,6 +183,11 @@ export type Game = {
   abilityEvents: AbilityEvent[];
   unusedCards: Record<string, DealtCard[]>;
   weightBonus: string | null;
+  voteShield: string | null;
+  voteDeflect: string | null;
+  voteBoostBlocked: boolean;
+  extraDiscoveries: number[];
+  abilityQueueSerial: number;
 };
 export type Roster = readonly {
   id: string;
@@ -383,7 +357,7 @@ export function createGame({
   randomSource?: () => number;
 }): Game {
   const bank = validatePack(pack);
-  if (specialMode !== "abilities" && specialMode !== "mixed")
+  if (!["abilities", "mixed", "off"].includes(specialMode))
     fail("Некорректный набор особых условий");
   if (pace !== "standard" && pace !== "fast") fail("Некорректный темп игры");
   if (
@@ -431,23 +405,39 @@ export function createGame({
   // Live transport supplies cryptographic entropy; offline simulations retain
   // deterministic seeds for reproducible tests without exposing live hands.
   const random = randomSource ?? rng(nseed);
-  const kinds = (Object.keys(abilityMeta) as AbilityKind[]).filter(
-    (k) =>
-      k !== "rerollOwn" ||
-      bank.categories.some(
-        (c) => c.id !== "profession" && c.cards.length > playerIds.length,
-      ),
-  );
-  const assigned: AbilityKind[] = [];
-  while (assigned.length < playerIds.length)
-    assigned.push(...shuffle(kinds, random));
-  const players: Player[] = playerIds.map((id, i) => ({
-    id,
-    alive: true,
-    cards: [],
-    ability: { kind: assigned[i], used: false },
-    goal: null,
-  }));
+  const reserveSizes = bank.categories.filter(c=>c.id!=="profession"&&!/^професси/iu.test(c.title))
+    .map(c=>Math.max(0, c.cards.length-playerIds.length));
+  const kinds = abilityKinds.filter(k => {
+    const {op,scope} = abilityMeta[k];
+    if (op === "reroll" || op === "reserve") {
+      const positive=reserveSizes.filter(n=>n>0).length;
+      const double=reserveSizes.some(n=>n>=2);
+      if(!positive)return false;
+      if(["selfPair","otherPair"].includes(scope)&&positive<2)return false;
+      if(scope==="selfAll"&&positive<3)return false;
+      if(["mutualExact","categoryAll","categoryReservePair"].includes(scope)&&!double)return false;
+    }
+    if(op==="discover"&&stages.length<(scope==="next"?2:3))return false;
+    return true;
+  });
+  const assigned = specialMode === "off" ? [] : shuffle(kinds, random).slice(0,playerIds.length*2);
+  if (specialMode !== "off" && assigned.length < playerIds.length * 2)
+    fail("В наборе не хватает разных спецкарт");
+  // A pre-emptive or reactive vote counter must have a possible boosted opponent.
+  const counters=assigned.flatMap((k,i)=>["cancelBoost","banBoost"].includes(k)?[i]:[]);
+  for(const counter of counters){
+    const opposingBoost=assigned.some((k,i)=>["doubleVote","boostOther"].includes(k)&&Math.floor(i/2)!==Math.floor(counter/2));
+    if(!opposingBoost){
+      const available=["doubleVote","boostOther"].find(k=>!assigned.includes(k as AbilityKind)) as AbilityKind|undefined;
+      const replace=assigned.findIndex((k,i)=>Math.floor(i/2)!==Math.floor(counter/2)&&
+        !["doubleVote","boostOther","cancelBoost","banBoost"].includes(k));
+      if(available&&replace>=0)assigned[replace]=available;
+    }
+  }
+  const players: Player[] = playerIds.map((id, i) => {
+    const abilities = assigned.slice(i * 2, i * 2 + 2).map(kind => ({kind, used:false}));
+    return {id,alive:true,cards:[],ability:abilities[0] ?? null,abilities,goal:null};
+  });
   if (specialMode === "mixed") {
     const holders = shuffle(playerIds, random).slice(
       0,
@@ -457,7 +447,6 @@ export function createGame({
     holders.forEach((id, i) => {
       const p = players.find((x) => x.id === id)!;
       const targetIds = playerIds.filter((x) => x !== id);
-      p.ability = null;
       p.goal = {
         kind: types[i % types.length],
         targetId: targetIds[Math.floor(random() * targetIds.length)],
@@ -518,6 +507,11 @@ export function createGame({
     abilityEvents: [],
     unusedCards,
     weightBonus: null,
+    voteShield: null,
+    voteDeflect: null,
+    voteBoostBlocked: false,
+    extraDiscoveries: [],
+    abilityQueueSerial: 0,
   };
 }
 // One ballot per round from the end, then a second in the later rounds.
@@ -552,11 +546,17 @@ function voteFinished(g: Game, now: number) {
       counts[id] += bonus?.playerId === voter ? 2 : 1;
   }
   const ballots = Object.keys(g.votes).length;
+  if (!ballots) return phase(g, g.phase, now);
+  const shield = g.phase === "vote" && g.voteShield ? {playerId:g.voteShield} : undefined;
+  const deflection = g.phase === "vote" && g.voteDeflect ? {
+    playerId:g.voteDeflect, applied:(counts[g.voteDeflect] ?? 0) > 0
+  } : undefined;
+  if (deflection?.applied) counts[deflection.playerId]--;
+  const boostBlocked = g.phase === "vote" && g.voteBoostBlocked;
   g.weightBonus = null;
-  if (!ballots) {
-    g.weightBonus = bonus?.playerId ?? null;
-    return phase(g, g.phase, now);
-  }
+  g.voteShield = null;
+  g.voteDeflect = null;
+  g.voteBoostBlocked = false;
   const max = Math.max(...Object.values(counts));
   const tiedIds = g.candidates.filter((id) => counts[id] === max);
   const abstained = electorate(g).length - Object.keys(g.votes).length;
@@ -569,6 +569,9 @@ function voteFinished(g: Game, now: number) {
       method: "runoff",
       ballots,
       weightBonus: bonus,
+      ...(shield ? {shield} : {}),
+      ...(deflection ? {deflection} : {}),
+      ...(boostBlocked ? {boostBlocked:true} : {}),
     };
     g.votes = {};
     g.candidates = tiedIds;
@@ -589,6 +592,9 @@ function voteFinished(g: Game, now: number) {
     method: tiedIds.length === 1 ? "majority" : "draw",
     ballots,
     weightBonus: bonus,
+    ...(shield ? {shield} : {}),
+    ...(deflection ? {deflection} : {}),
+    ...(boostBlocked ? {boostBlocked:true} : {}),
   };
   g.results.push({ ...g.result, round: g.round, ballot: g.ballot });
   g.votes = {};
@@ -663,7 +669,7 @@ function advance(g: Game, now: number, confirm = false): Game {
         return roundStart(g, now);
       }
       g.votes = {};
-      g.candidates = alive(g).map((p) => p.id);
+      g.candidates = alive(g).filter(p => p.id !== g.voteShield).map((p) => p.id);
       g.result = null;
       return phase(g, "vote", now);
     }
@@ -700,87 +706,251 @@ function nonprofession(c: DealtCard) {
 function closed(p: Player) {
   return p.cards.filter((c) => !c.revealed && nonprofession(c));
 }
-function abilityOptions(g: Game, p: Player): AbilityOption[] {
-  if (
-    !p.alive ||
-    !p.ability ||
-    p.ability.used ||
-    g.phase !== "discussion" ||
-    g.paused
-  )
-    return [];
-  const kind = p.ability.kind;
-  if (kind === "doubleVote") return hasVote(g) && !g.weightBonus ? [{}] : [];
-  const others = alive(g).filter((t) => t.id !== p.id);
-  if (kind === "revealOwn" || kind === "rerollOwn")
-    return closed(p)
-      .filter(
-        (c) =>
-          kind !== "rerollOwn" ||
-          (g.unusedCards[c.categoryId]?.length ?? 0) > 0,
-      )
-      .map((c) => ({ targetId: p.id, categoryId: c.categoryId }));
-  return others.flatMap((t) =>
-    closed(t)
-      .filter(
-        (c) =>
-          kind !== "swapHidden" ||
-          closed(p).some((x) => x.categoryId === c.categoryId),
-      )
-      .map((c) => ({ targetId: t.id, categoryId: c.categoryId })),
-  );
+type Cell = {p: Player; card: DealtCard};
+function powers(p:Player):AbilityState[] {
+  return p.abilities ?? (p.ability ? [p.ability] : []);
 }
-function playAbility(g: Game, p: Player, a: GameAction): Game {
-  if (a.confirm !== true) fail("Подтвердите применение способности");
-  const options = abilityOptions(g, p);
-  const option = options.find(
-    (o) => o.targetId === a.targetId && o.categoryId === a.categoryId,
-  );
-  if (!option) return fail("Эту способность сейчас нельзя применить");
-  const kind = p.ability!.kind,
-    meta = abilityMeta[kind];
-  const target = option.targetId
-    ? g.players.find((x) => x.id === option.targetId)
-    : undefined;
-  const card = target?.cards.find((c) => c.categoryId === option.categoryId);
-  if (kind === "doubleVote") g.weightBonus = p.id;
-  else {
-    if (!target || !card) return fail("Карта недоступна");
-    if (kind === "revealOwn" || kind === "revealOther") card.revealed = true;
-    else if (kind === "peekOther")
-      p.ability!.inspected = { targetId: target.id, card: { ...card } };
-    else if (kind === "rerollOwn") {
-      const pool = g.unusedCards[card.categoryId];
-      const replacement = pool.shift();
-      if (!replacement) return fail("Нет свободных карт");
-      target.cards[target.cards.indexOf(card)] = replacement;
-    } else if (kind === "swapHidden") {
-      const own = p.cards.find((c) => c.categoryId === card.categoryId)!;
-      const aIndex = p.cards.indexOf(own),
-        bIndex = target.cards.indexOf(card);
-      p.cards[aIndex] = card;
-      target.cards[bIndex] = own;
+function activePowerPhase(g:Game) {
+  if(g.phase==="elimination"&&alive(g).length<=g.capacity)return false;
+  return (g.phase === "intro" && g.introBeat === "briefing") ||
+    ["round","reveal","discussion","vote","runoff","elimination","defense"].includes(g.phase);
+}
+function powerIsVote(kind:AbilityKind) { return abilityMeta[kind].op.startsWith("vote"); }
+function futureOrdinary(g:Game) {
+  const passed = ["vote","runoff","defense","elimination"].includes(g.phase) ? 1 : 0;
+  const impending = ["vote","runoff","defense"].includes(g.phase)?1:0;
+  if(alive(g).length-impending<=g.capacity)return false;
+  return g.schedule[g.round-1] >= g.ballot + passed || g.schedule.slice(g.round).some(n=>n>0);
+}
+function canApplyNow(g:Game,p:Player,kind:AbilityKind) {
+  if (g.paused || !p.alive || !activePowerPhase(g)) return false;
+  const op = abilityMeta[kind].op;
+  if (powerIsVote(kind)) return g.phase === "discussion" && hasVote(g);
+  if (op === "peek" || op === "reserve")
+    return g.phase !== "elimination"; // read-only; never changes another player's hand or a vote
+  if (g.phase === "discussion") return true;
+  return g.phase === "round" && g.round > 1; // before anyone selects a card
+}
+function remainingDiscoveries(g:Game) {
+  return g.stages.map((_,i)=>i).filter(i=>i >= g.round && !(g.extraDiscoveries??[]).includes(i));
+}
+function availablePowerOptions(g: Game,p:Player,kind:AbilityKind):AbilityOption[] {
+  if (!p.alive || !activePowerPhase(g) || g.paused) return [];
+  const {op,scope} = abilityMeta[kind];
+  const others = alive(g).filter(t=>t.id!==p.id);
+  const own = closed(p);
+  const cards=(t:Player)=>closed(t).filter(c=>op!=="reroll"||(g.unusedCards[c.categoryId]?.length??0)>0);
+  const same=(t:Player)=>cards(p).filter(c=>cards(t).some(x=>x.categoryId===c.categoryId));
+  const categoryTargets=(cat:string,includeSelf:boolean)=>alive(g).filter(t=>(includeSelf||t.id!==p.id)&&closed(t).some(c=>c.categoryId===cat));
+  const ownCats=own.map(c=>c.categoryId);
+  const allCats=p.cards.filter(nonprofession).map(c=>c.categoryId);
+  const global=(cat:string,title:string)=>({categoryId:cat,label:title});
+  const noTarget=(label:string)=>[{label}];
+  const otherCount=(min:number,label:string)=>others.filter(t=>cards(t).length>=min).map(t=>({targetId:t.id,label}));
+  const selfCount=(min:number,label:string)=>cards(p).length>=min?[{targetId:p.id,label}]:[];
+  if (op==="discover") {
+    const hidden=remainingDiscoveries(g);
+    if(scope==="next")return hidden.length>=1?noTarget("Открыть следующее условие"):[];
+    return hidden.length>=2?noTarget(scope==="all"?"Открыть все оставшиеся условия":"Открыть последнее условие"):[];
+  }
+  if (powerIsVote(kind)) {
+    if (!futureOrdinary(g)) return [];
+    // After ballot starts any request is for a later ordinary ballot and cannot alter it.
+    const now=canApplyNow(g,p,kind);
+    if(op==="voteCancelBoost")return now&&g.weightBonus?noTarget("Отменить объявленный двойной голос"):[];
+    if(op==="voteBanBoost")return !now||(!g.weightBonus&&!g.voteBoostBlocked)?noTarget("Обычный вес всех голосов"):[];
+    if(op==="voteBoost"&&now&&(g.weightBonus||g.voteBoostBlocked))return [];
+    if(op==="voteShield"&&(alive(g).length<3||(now&&g.voteShield)))return [];
+    if(op==="voteDeflect"&&now&&g.voteDeflect)return [];
+    const choices=scope==="selfVote"?[p]:others;
+    return choices.filter(t=> !now || (op!=="voteShield"||g.voteDeflect!==t.id)&&(op!=="voteDeflect"||g.voteShield!==t.id))
+      .map(t=>({targetId:t.id,label:op==="voteBoost"?"Двойной вес":op==="voteShield"?"Не выдвигается":"Снять один входящий голос"}));
+  }
+  if(op==="reserve") {
+    const n=scope==="categoryReservePair"?2:1;
+    return own.filter(c=>(g.unusedCards[c.categoryId]?.length??0)>=n)
+      .map(c=>({targetId:p.id,categoryId:c.categoryId,label:"Посмотреть запасные карты"}));
+  }
+  switch(scope) {
+    case "selfExact":return cards(p).map(c=>({targetId:p.id,categoryId:c.categoryId}));
+    case "otherExact":return others.flatMap(t=>cards(t).map(c=>({targetId:t.id,categoryId:c.categoryId})));
+    case "selfRandom":return selfCount(1,"Случайная закрытая карта");
+    case "otherRandom":return otherCount(1,"Случайная закрытая карта");
+    case "selfPair":return selfCount(2,"Две случайные закрытые карты");
+    case "otherPair":return otherCount(2,"Две случайные закрытые карты");
+    case "selfAll":return cards(p).length>=3&&(op!=="reroll"||cards(p).length===own.length)
+      ?[{targetId:p.id,label:"Все оставшиеся закрытые карты"}]:[];
+    case "otherAll":return otherCount(3,"Полное закрытое досье");
+    case "mutualExact":return others.flatMap(t=>same(t).filter(c=>op!=="reroll"||(g.unusedCards[c.categoryId]?.length??0)>=2)
+      .map(c=>({targetId:t.id,categoryId:c.categoryId})));
+    case "mutualRandom":return others.filter(t=>op==="swap"?same(t).length>=1:cards(p).length>=1&&cards(t).length>=1)
+      .map(t=>({targetId:t.id,label:op==="swap"?"Одна общая случайная категория":"По одной случайной карте"}));
+    case "pairShared":return others.filter(t=>same(t).length>=2).map(t=>({targetId:t.id,label:"Две общие случайные категории"}));
+    case "allShared":return others.filter(t=>same(t).length>=3).map(t=>({targetId:t.id,label:"Все общие закрытые категории"}));
+    case "categoryOther":return allCats.filter(cat=>categoryTargets(cat,false).length>=2).map(cat=>global(cat,"Категория у остальных участников"));
+    case "categoryAll":return ownCats.filter(cat=> {
+      const n=categoryTargets(cat,true).length;
+      return n>=2&&(op!=="reroll"||(g.unusedCards[cat]?.length??0)>=n);
+    }).map(cat=>global(cat,"Категория у всех участников"));
+    case "everyoneRandom":return others.filter(t=>cards(t).length>=1).length>=2?noTarget("По одной карте каждого участника"):[];
+    case "rotateThree":return others.flatMap(t=>same(t).filter(c=>categoryTargets(c.categoryId,true).length>=3)
+      .map(c=>({targetId:t.id,categoryId:c.categoryId,label:"Участник и случайный третий"})));
+    case "rotateAll":return ownCats.filter(cat=>categoryTargets(cat,true).length>=4).map(cat=>global(cat,"Перемешать по кругу"));
+    case "chosenPlus":return others.filter(t=>cards(t).length>=2).flatMap(t=>cards(t).map(c=>({targetId:t.id,categoryId:c.categoryId,label:"Выбранная и случайная"})));
+    default:return [];
+  }
+}
+function abilityOptions(g:Game,p:Player,power:AbilityState):AbilityOption[] {
+  return power.used || power.pending ? [] : availablePowerOptions(g,p,power.kind);
+}
+function chooseCells(g:Game,p:Player,kind:AbilityKind,o:AbilityOption) {
+  const {op,scope}=abilityMeta[kind];
+  const target=o.targetId?g.players.find(t=>t.id===o.targetId):undefined;
+  const others=alive(g).filter(t=>t.id!==p.id);
+  const random=rng(g.seed^hash(g.phaseId+":"+p.id+":"+kind+":"+g.abilityEvents.length));
+  const cards=(t:Player)=>closed(t).filter(c=>op!=="reroll"||(g.unusedCards[c.categoryId]?.length??0)>0);
+  const exact=(t:Player|undefined,cat:string|undefined)=> t&&cat?cards(t).find(c=>c.categoryId===cat):undefined;
+  const cell=(t:Player|undefined,c:DealtCard|undefined):Cell[]=>t&&c?[{p:t,card:c}]:[];
+  const pick=(t:Player|undefined,n:number)=>t?shuffle(cards(t),random).slice(0,n).map(card=>({p:t,card})):[];
+  const all=(t:Player|undefined)=>t?cards(t).map(card=>({p:t,card})):[];
+  const same=(t:Player|undefined)=>t?cards(p).filter(c=>exact(t,c.categoryId)):[];
+  const common=(t:Player|undefined,n:number)=>shuffle(same(t),random).slice(0,n).flatMap(c=>[...cell(p,c),...cell(t,exact(t,c.categoryId))]);
+  const catPeople=(includeSelf:boolean)=>alive(g).filter(t=>includeSelf||t.id!==p.id).flatMap(t=>cell(t,exact(t,o.categoryId)));
+  switch(scope) {
+    case "selfExact":return cell(p,exact(p,o.categoryId));
+    case "otherExact":return cell(target,exact(target,o.categoryId));
+    case "selfRandom":return pick(p,1);
+    case "otherRandom":return pick(target,1);
+    case "selfPair":return pick(p,2);
+    case "otherPair":return pick(target,2);
+    case "selfAll":return all(p);
+    case "otherAll":return all(target);
+    case "mutualExact":return [...cell(p,exact(p,o.categoryId)),...cell(target,exact(target,o.categoryId))];
+    case "mutualRandom":return op==="swap"?common(target,1):[...pick(p,1),...pick(target,1)];
+    case "pairShared":return common(target,2);
+    case "allShared":return common(target,99);
+    case "categoryOther":return catPeople(false);
+    case "categoryAll":return catPeople(true);
+    case "everyoneRandom":return others.flatMap(t=>pick(t,1));
+    case "rotateAll":return catPeople(true);
+    case "rotateThree":{
+      const third=shuffle(others.filter(t=>t.id!==target?.id&&exact(t,o.categoryId)),random)[0];
+      return [...cell(p,exact(p,o.categoryId)),...cell(target,exact(target,o.categoryId)),...cell(third,exact(third,o.categoryId))];
     }
+    case "chosenPlus":{
+      const chosen=exact(target,o.categoryId);
+      const extra=target?shuffle(cards(target).filter(c=>c!==chosen),random)[0]:undefined;
+      return [...cell(target,chosen),...cell(target,extra)];
+    }
+    default:return [];
   }
-  p.ability!.used = true;
-  if (kind !== "peekOther") {
-    g.deadline = null;
-    g.readyIds = [];
+}
+function optionMatch(g:Game,p:Player,kind:AbilityKind,option:{targetId?:string;categoryId?:string}){
+  return availablePowerOptions(g,p,kind).find(o=>o.targetId===option.targetId&&o.categoryId===option.categoryId);
+}
+function commitPower(g:Game,p:Player,power:AbilityState,option:AbilityOption) {
+  const kind=power.kind,{op,scope,title,text}=abilityMeta[kind];
+  const cells=chooseCells(g,p,kind,option);
+  const revealed:{playerId:string;card:DealtCard}[]=[];
+  const discovered:{round:number;text:string}[]=[];
+  if(op==="reveal"){
+    for(const {p:holder,card} of cells) {
+      card.revealed=true;
+      const item={playerId:holder.id,card:{...card}};
+      g.roundCards.push(item);
+      revealed.push(item);
+    }
+  } else if(op==="reroll"){
+    // Options are revalidated immediately before commit. Aggregate reserve checks
+    // ensure no partial effects if another action depleted a category pool.
+    const needs:Record<string,number>={};
+    for(const {card} of cells) needs[card.categoryId]=(needs[card.categoryId]??0)+1;
+    if(Object.entries(needs).some(([cat,count])=>(g.unusedCards[cat]?.length??0)<count))
+      fail("В резерве недостаточно карт");
+    for(const {p:holder,card} of cells) holder.cards[holder.cards.indexOf(card)]=g.unusedCards[card.categoryId].shift()!;
+  } else if(op==="swap"){
+    const categories=[...new Set(cells.map(x=>x.card.categoryId))];
+    for(const c of categories){
+      const group=cells.filter(x=>x.card.categoryId===c);
+      const locations=group.map(x=>x.p.cards.indexOf(x.card));
+      group.forEach((x,i)=>x.p.cards[locations[i]]=group[(i+1)%group.length].card);
+    }
+  } else if(op==="peek"){
+    power.inspectedCards=cells.map(({p:holder,card})=>({targetId:holder.id,card:{...card}}));
+    power.inspected=power.inspectedCards[0];
+  } else if(op==="reserve"){
+    power.inspectedCards=(g.unusedCards[option.categoryId!]??[]).slice(0,scope==="categoryReservePair"?2:1)
+      .map(card=>({targetId:p.id,card:{...card},reserve:true}));
+    power.inspected=power.inspectedCards[0];
+  } else if(op==="voteBoost")g.weightBonus=option.targetId??p.id;
+  else if(op==="voteShield")g.voteShield=option.targetId??p.id;
+  else if(op==="voteDeflect")g.voteDeflect=option.targetId??p.id;
+  else if(op==="voteCancelBoost"){g.weightBonus=null;g.voteBoostBlocked=true;}
+  else if(op==="voteBanBoost")g.voteBoostBlocked=true;
+  else if(op==="discover"){
+    const hidden=remainingDiscoveries(g);
+    const add=scope==="next"?hidden.slice(0,1):scope==="last"?hidden.slice(-1):hidden;
+    g.extraDiscoveries.push(...add);
+    discovered.push(...add.map(i=>({round:i+1,text:g.stages[i]})));
   }
-  if ((kind === "revealOwn" || kind === "revealOther") && card && target)
-    g.roundCards.push({ playerId: target.id, card: { ...card } });
+  power.used=true;
+  delete power.pending;
+  delete power.notice;
+  if(op!=="peek"&&op!=="reserve"&&g.phase==="discussion"){
+    g.deadline=null;g.readyIds=[];
+  }
+  // Only cards that have actually become public, vote constraints and discoveries
+  // carry target/category metadata. Operations on closed cards expose no location or ID.
+  const publicEffect=op==="reveal" || op==="discover" || powerIsVote(kind);
   g.abilityEvents.push({
-    id: g.gameId + ":ability:" + g.abilityEvents.length,
-    playerId: p.id,
-    kind,
-    title: meta.title,
-    text: meta.text,
-    targetId: target?.id,
-    categoryId: option.categoryId,
-    categoryTitle: card?.title,
-    round: g.round,
+    id:g.gameId+":ability:"+g.abilityEvents.length,playerId:p.id,kind,effectKind:op,title,text,
+    ...(publicEffect&&option.targetId?{targetId:option.targetId}:{}),
+    ...(publicEffect&&option.categoryId?{categoryId:option.categoryId,categoryTitle:p.cards.find(c=>c.categoryId===option.categoryId)?.title}:{}),
+    ...(revealed.length?{revealed,affectedIds:[...new Set(revealed.map(c=>c.playerId))]}:{}),
+    ...(discovered.length?{discovered}:{}),
+    round:g.round,
   });
+}
+function resolvePower(p:Player,a:GameAction) {
+  const power=a.abilityId===undefined?p.ability:powers(p).find(x=>x.kind===a.abilityId);
+  if(!power) return fail("Этой спецкарты нет в вашем досье");
+  return power;
+}
+function playAbility(g:Game,p:Player,a:GameAction):Game {
+  if(a.confirm!==true) return fail("Подтвердите применение способности");
+  const power=resolvePower(p,a);
+  if(power.used)return fail("Эта спецкарта уже использована");
+  if(power.pending)return fail("Эта спецкарта уже ожидает следующего подходящего этапа");
+  const option=optionMatch(g,p,power.kind,a);
+  if(!option)return fail("Цель больше недоступна на этом этапе. Спецкарта не потрачена.");
+  if(canApplyNow(g,p,power.kind))commitPower(g,p,power,option);
+  else {
+    power.pending={targetId:option.targetId,categoryId:option.categoryId,sequence:g.abilityQueueSerial++};
+    power.notice="Действие ожидает подходящего этапа. Можно отменить.";
+  }
   return g;
+}
+function cancelPower(g:Game,p:Player,a:GameAction) {
+  const power=resolvePower(p,a);
+  if(!power.pending)return fail("Нет отложенной спецкарты");
+  delete power.pending;
+  power.notice="Отложенное действие отменено. Спецкарта сохранена.";
+  return g;
+}
+function flushPowers(g:Game) {
+  const queued=g.players.flatMap(p=>powers(p).filter(power=>power.pending).map(power=>({p,power})));
+  queued.sort((a,b)=>a.power.pending!.sequence-b.power.pending!.sequence);
+  for(const {p,power} of queued){
+    if(!p.alive||g.phase==="threat"||g.phase==="final"||(g.phase==="elimination"&&alive(g).length<=g.capacity)){
+      delete power.pending;power.notice="Спецкарта не применена: участие в отборе завершено.";continue;
+    }
+    if(!canApplyNow(g,p,power.kind))continue;
+    const option=optionMatch(g,p,power.kind,power.pending!);
+    if(!option){
+      delete power.pending;power.notice="Цель изменилась или недоступна. Спецкарта не потрачена.";continue;
+    }
+    commitPower(g,p,power,option);
+  }
 }
 function reduceAction(
   state: Game,
@@ -913,6 +1083,8 @@ function reduceAction(
     }
     case "ability":
       return playAbility(g, p, action);
+    case "cancelAbility":
+      return cancelPower(g,p,action);
     case "done":
       if (
         g.phase !== "reveal" ||
@@ -986,7 +1158,8 @@ export function getPublicView(g: Game, roster: Roster) {
     roundCards: structuredClone(g.roundCards),
     results: structuredClone(g.results),
     reactions: structuredClone(g.reactions),
-    discoveries: g.phase === "intro" ? [] : g.stages.slice(0, g.round),
+    discoveries: g.phase === "intro" ? [] : g.stages.filter((_,i)=>i < g.round || g.extraDiscoveries.includes(i)),
+    discoveryEntries: g.phase === "intro" ? [] : g.stages.flatMap((text,i)=>i < g.round || g.extraDiscoveries.includes(i)?[{round:i+1,text}]:[]),
     order: g.order.slice(),
     gameId: g.gameId,
     pace: g.pace,
@@ -1040,6 +1213,13 @@ export function getPublicView(g: Game, roster: Roster) {
     submitted: eligible.filter((p) => ready(p.id)).length,
     eligible: eligible.length,
     result: g.result ? structuredClone(g.result) : null,
+    // These are announced public constraints, not private ballot choices.
+    voteConstraints: (g.phase==="vote" || (g.phase==="discussion" && hasVote(g))) ? {
+      ...(g.voteShield?{shieldId:g.voteShield}:{}),
+      ...(g.voteDeflect?{deflectId:g.voteDeflect}:{}),
+      ...(g.weightBonus?{boostId:g.weightBonus}:{}),
+      ...(g.voteBoostBlocked?{boostBlocked:true}:{})
+    } : {},
     survivors: threatVisible ? alive(g).map((p) => p.id) : [],
     goalResults:
       g.phase === "final"
@@ -1064,10 +1244,17 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
   const p = g.players.find((x) => x.id === id);
   if (!p) fail("Игрок не найден");
   const submitted = Object.hasOwn(g.votes, id);
-  const options = abilityOptions(g, p!);
-  const ability = p!.ability,
-    goal = p!.goal;
-  const meta = ability ? abilityMeta[ability.kind] : null;
+  const ability = p!.ability, goal = p!.goal;
+  const powerView = (power:AbilityState) => {
+    const options = abilityOptions(g,p!,power);
+    return {id:power.kind,kind:power.kind,title:abilityMeta[power.kind].title,
+      description:abilityMeta[power.kind].description,used:power.used,pending:!!power.pending,
+      notice:power.notice,canUse:options.length>0,options,
+      inspected:power.inspected ? structuredClone(power.inspected) : undefined,
+      inspectedCards:power.inspectedCards ? structuredClone(power.inspectedCards) : undefined,
+      timing:power.used?null:power.pending?"queued":canApplyNow(g,p!,power.kind)?"now":"later"
+    };
+  };
   const visible = g.phase !== "intro" || g.introBeat === "briefing";
   return {
     ...getPublicView(g, roster),
@@ -1081,20 +1268,8 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
         g.phase === "intro" && g.introBeat !== "briefing"
           ? []
           : p!.cards.map((c) => ({ ...c })),
-      ability:
-        visible && ability && meta
-          ? {
-              kind: ability.kind,
-              title: meta.title,
-              description: meta.description,
-              used: ability.used,
-              canUse: options.length > 0,
-              options,
-              inspected: ability.inspected
-                ? structuredClone(ability.inspected)
-                : undefined,
-            }
-          : null,
+      ability:visible && ability ? powerView(ability):null,
+      abilities:visible ? powers(p!).map(powerView):[],
       goal:
         visible && goal
           ? {
@@ -1135,7 +1310,7 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
   };
 }
 
-// phaseId rejects delayed commands. A reveal or a public effect invalidates stale confirmations.
+// Phase IDs reject stale phase commands. Within a phase, serialized special commands revalidate current state and card usage instead of invalidating unrelated simultaneous plays.
 export function applyGameAction(
   state: Game,
   actor: Actor,
@@ -1146,8 +1321,9 @@ export function applyGameAction(
     fail("Неверный этап");
   const next = reduceAction(state, actor, action, now);
   if (next === state) return state;
+  if (next.phaseId !== state.phaseId) flushPowers(next);
   next.revision = state.revision + 1;
-  if (next.phaseId !== state.phaseId || action.type === "ability")
+  if (next.phaseId !== state.phaseId)
     next.phaseId = state.gameId + ":" + next.revision;
   return next;
 }
