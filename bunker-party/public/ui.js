@@ -32,8 +32,13 @@ const main = $("main"),
   title = (t) => "<h2>" + t + "</h2>",
   join = (a) => a.join(""),
   logo = '<b class="brand">ШЛЮЗ</b>';
-const audioMixer=screenTV?Promise.all([import("/audio-mixer.js"),import("/audio-manifest.js")]).then(([m,a])=>m.createAudioMixer({manifest:a.AUDIO_MANIFEST})).catch(()=>null):null;
-const narrationPlayback=screenTV?Promise.all([import("/local-tts-tv.js"),audioMixer]).then(([m,mix])=>mix?m.createTVNarration({createAudio:()=>mix.createVoiceElement()}):null).catch(()=>null):null;
+let audioMixer=null,narrationPlayback=null,tvAudioSuspended=false;
+function startTVAudio(){
+  if(!screenTV||audioMixer)return;
+  const mix=audioMixer=Promise.all([import("/audio-mixer.js"),import("/audio-manifest.js")]).then(([m,a])=>m.createAudioMixer({manifest:a.AUDIO_MANIFEST})).catch(()=>null);
+  narrationPlayback=Promise.all([import("/local-tts-tv.js"),mix]).then(([m,instance])=>instance?m.createTVNarration({createAudio:()=>instance.createVoiceElement()}):null).catch(()=>null);
+}
+startTVAudio();
 if(screenTV){for(const event of ["pointerdown","keydown"])document.addEventListener(event,()=>{void audioMixer?.then(m=>m?.unlock());});}
 let narrativeTimer=0,narrativeSerial=0,tvShotOpened=0,lastNarrationCue="",narrationCueAt=0;
 function tvCueKeys(data) {
@@ -55,7 +60,7 @@ function markTVPublicFields(data) {
   const survivor=main.querySelector(".broadcast-survivors .broadcast-grid");if(survivor)survivor.dataset.survivorCount=String(data.survivors?.length??0);
 }
 function syncNarration(data) {
-  if(!data.tv||!narrationPlayback)return;
+  if(!data.tv||!narrationPlayback||tvAudioSuspended)return;
   const shownPower=main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId||null;
   void audioMixer?.then(m=>m?.sync(data,shownPower));
   markTVPublicFields(data);
@@ -83,7 +88,20 @@ function syncNarration(data) {
   const delay=matchMedia("(prefers-reduced-motion: reduce)").matches?0:Math.max(0,tvShotOpened+shotDelay-performance.now(),narrationCueAt+cueDelay-performance.now());
   narrativeTimer=setTimeout(apply,delay);
 }
-window.addEventListener("pagehide",()=>{clearTimeout(tvAbilityTimer);clearTimeout(narrativeTimer);narrativeSerial++;if(narrationPlayback)void narrationPlayback.then(p=>p?.close()).finally(()=>audioMixer?.then(m=>m?.close()))});
+window.addEventListener("pagehide",()=>{
+  clearTimeout(tvAbilityTimer);tvAbilityTimer=0;clearTimeout(narrativeTimer);narrativeSerial++;
+  if(!screenTV)return;
+  tvAudioSuspended=true;
+  const playback=narrationPlayback,mix=audioMixer; // capture old instances; never close the resumed mixer
+  narrationPlayback=null;audioMixer=null;
+  if(playback)void playback.then(p=>p?.close()).finally(()=>mix?.then(m=>m?.close()));
+  else if(mix)void mix.then(m=>m?.close());
+});
+window.addEventListener("pageshow",event=>{
+  if(!screenTV||!event.persisted||!tvAudioSuspended)return;
+  tvAudioSuspended=false;lastNarrationCue="";tvAbilityActive=null;tvAbilityQueue=[];
+  startTVAudio();void request().finally(()=>{if(v?.tv){render();syncNarration(v);}});
+});
 let v,
   me,
   boss,
@@ -776,7 +794,7 @@ function tvShotKey() {
 }
 /* Each public beat has its own restrained choreography; called once per shot.
    The TV does not invent state or advance the game for animation. */
-let tvBackdropKey = "";
+let tvBackdropKey = "", tvBackdropAnimation = null;
 function tvCinematography() {
   const part=(sel,frames,duration=360,delay=0)=>main.querySelector(sel)?.animate(frames,{duration,delay,easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"});
   const enters=(sel,frames,base=320,step=55)=>main.querySelectorAll(sel).forEach((el,i)=>el.animate(frames,{duration:base,delay:Math.min(230,i*step),easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"}));
@@ -784,7 +802,8 @@ function tvCinematography() {
   const side=[{opacity:0,transform:"translateX(15px)"},{opacity:1,transform:"translateX(0)"}];
   const bg=$("#scene"), key=bg.dataset.id;
   if(key!==tvBackdropKey) {
-    bg.animate([{transform:"scale(1.035)"},{transform:"scale(1)"}],{duration:620,easing:"ease-out"});
+    tvBackdropAnimation?.cancel();
+    tvBackdropAnimation=bg.animate([{transform:"scale(1.035)"},{transform:"scale(1)"}],{duration:620,easing:"ease-out"});
     tvBackdropKey=key;
   }
   switch(v.introBeat||ph) {
@@ -917,7 +936,7 @@ function animateTV() {
         main.querySelectorAll(".broadcast-expelled .broadcast-title,.broadcast-expelled > span").forEach(el=>el.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration:260,delay:410,fill:"backwards"}));
         main.querySelector(".broadcast-verdictstamp")?.animate([{transform:"rotate(-13deg) scale(1.4)",opacity:0},{transform:"rotate(-13deg) scale(.95)",opacity:1,offset:.7},{transform:"rotate(-13deg) scale(1)",opacity:1}],{duration:260,delay:530,fill:"backwards"});
       }
-      if(["discussion","vote","runoff","briefing","final"].includes(v.introBeat||ph)) main.querySelectorAll(".broadcast-player").forEach((el,i)=>el.animate([{transform:"translateY(9px)",opacity:0},{transform:"translateY(0)",opacity:1}],{duration:290,delay:Math.min(260,i*28),fill:"backwards"}));
+      // Player entrance choreography is owned by tvCinematography; never stack a second transform/opacity animation here.
     }
     if(a!==tvAbility&&a) animatePublicAbility(tvCurrentAbility());
   }

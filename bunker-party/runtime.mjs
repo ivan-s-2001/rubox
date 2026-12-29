@@ -19,6 +19,9 @@ export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP
   if (!root) throw new Error("Укажите папку public");
   const host = { role: "host", id: "tv" },
     sessions = new Map();
+// Unjoined browser sessions are disposable. Preserve every joined participant
+// (including those outside the shelter) separately from this bounded guest set.
+const guestTokens = new Set(), MAX_GUEST_SESSIONS = 256;
 const local = (ip) =>
   /^(127\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.|169\.254\.)/.test(ip);
 // Keep the room reachable when Windows connects another private network adapter.
@@ -253,10 +256,21 @@ const server = http.createServer(async (req, res) => {
         if (freshSession) {
           token = randomUUID();
           sessions.set(token, randomUUID());
+          guestTokens.add(token);
           res.setHeader(
             "Set-Cookie",
             "rb=" + token + "; HttpOnly; SameSite=Strict; Path=/",
           );
+        }
+        if(guestTokens.has(token)){
+          guestTokens.delete(token);guestTokens.add(token); // refresh LRU position
+          while(guestTokens.size>MAX_GUEST_SESSIONS){
+            const stale=guestTokens.values().next().value;
+            guestTokens.delete(stale);
+            const staleId=sessions.get(stale);
+            sessions.delete(stale);
+            if(staleId)seen.delete(staleId);
+          }
         }
         const id = sessions.get(token);
         if (!tv) {
@@ -277,6 +291,10 @@ const server = http.createServer(async (req, res) => {
             body += chunk;
             if (body.length > 5000) throw Error("Слишком длинная команда");
           }
+          // A slow unjoined POST may outlive its disposable token while other
+          // guests arrive. Revalidate mapping after the last awaited read and
+          // before dispatch, so it cannot produce an inaccessible roster member.
+          if(sessions.get(token)!==id)throw Error("Сессия устарела. Обновите страницу и повторите.");
           const a = JSON.parse(body);
           // Never let a client choose a deterministic seed: the seed determines
           // every private hand. Keep deterministic seeds in the offline engine only.
@@ -371,7 +389,10 @@ const server = http.createServer(async (req, res) => {
             );
             if (!leader && a.type === "join") leader = id;
           }
-          if (a.type === "join") Object.assign(s.roster.at(-1), { avatar: a.avatar, online: true });
+          if (a.type === "join") {
+            Object.assign(s.roster.at(-1), { avatar: a.avatar, online: true });
+            guestTokens.delete(token);
+          }
           if(s.revision!==beforeRevision)observeNarration();
         }
         const mine = !tv && s.roster.some((p) => p.id === id) ? id : null;

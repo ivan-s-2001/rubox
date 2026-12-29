@@ -3,9 +3,9 @@ import os,sys,subprocess,json,time
 from pathlib import Path
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
-root=Path(__file__).resolve().parents[1]; out=Path(os.environ.get('OUT',str(root/'qa/phone-actions')));out.mkdir(parents=True,exist_ok=True)
+root=Path(os.environ.get('ROOT',Path(__file__).resolve().parents[1])).resolve(); out=Path(os.environ.get('OUT',str(root/'qa/phone-actions')));out.mkdir(parents=True,exist_ok=True)
 port=int(os.environ.get('QA_PORT','8794'));url=f'http://127.0.0.1:{port}';headers={'X-Screen':'mobile','Origin':url}
-cmd=f'import {{startServer}} from "./bunker-party/runtime.mjs";const s=await startServer({{port:{port},root:"{root}/bunker-party/public",voiceConfig:null,narratorSelector:null}});process.stdin.resume();process.stdin.once("data",()=>s.close().then(()=>process.exit(0)));'
+cmd=f'import {{startServer}} from "./bunker-party/runtime.mjs";const s=await startServer({{port:{port},root:{json.dumps(str(root/"bunker-party/public"))},voiceConfig:null,narratorSelector:null}});process.stdin.resume();process.stdin.once("data",()=>s.close().then(()=>process.exit(0)));'
 def run(n,pw):
  proc=subprocess.Popen(['node','--input-type=module','-e',cmd],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
  try:
@@ -19,8 +19,8 @@ def run(n,pw):
   def get(i=0):return clients[i].request.get(url+'/api',headers=headers).json()
   def act(i,t,**kwargs):
    r=clients[i].request.post(url+'/api',headers=headers,data={'type':t,'phaseId':get(i)['phaseId'],**kwargs});assert r.status==200,(t,r.text());return r.json()
-  def sync():
-   s=get();p.wait_for_function('(x)=>v?.stamp===x',arg=s['stamp'],timeout=8000);return s
+  def sync(i=0):
+   s=get(i);p.wait_for_function('(x)=>v?.stamp===x',arg=s['stamp'],timeout=8000);return s
   def click(key):p.locator(f'[data-key="{key}"]:visible').first.click(timeout=5000)
   def show_confirm(key,screen):
    click(key);p.locator('[data-key=action-confirm]:visible').wait_for(timeout=5000);p.screenshot(path=str(out/f'{n}-{screen}.png'));assert p.locator('[data-key=action-cancel]:visible').count()==1
@@ -44,9 +44,19 @@ def run(n,pw):
    elif s['speakerStage']=='announcing':act(i,'begin-speech',skipNarration=True)
    else:act(i,'done')
   s=sync();assert s['phase']=='discussion'
-  click('hand');a=next(x for x in s['me']['abilities'] if x['canUse'] and x['options']);key='ability:'+a['id'];show_confirm(key,'ability');click('action-cancel');assert not next(x for x in get()['me']['abilities'] if x['id']==a['id'])['used'];assert p.locator('[data-key="'+key+'"]').count()==1
-  show_confirm(key,'ability');accept();sync();assert any(x['id']==a['id'] and (x['used'] or x.get('pending')) for x in get()['me']['abilities'])
+  # Real shuffled deals: use any currently legal card, not a presumed host card.
+  # Prefer a non-host and a read-only effect to exercise ordinary player controls.
+  options=[(i,x) for i in range(n) for x in get(i)['me']['abilities'] if x['canUse'] and x['options']]
+  assert options, 'No legal special card at first discussion across the complete dealt roster'
+  actor,a=min(options,key=lambda pair:(pair[1]['timing']!='now',not pair[1]['kind'].startswith(('peek','reserve')),pair[0]==0))
+  host_page=p
+  if actor!=0:
+   p=clients[actor].new_page();p.on('dialog',lambda d:(native.append(d.message),d.dismiss()));p.on('pageerror',lambda e:errors.append(str(e)));p.goto(url);sync(actor)
+  click('hand');key='ability:'+a['id'];show_confirm(key,'ability');click('action-cancel');assert not next(x for x in get(actor)['me']['abilities'] if x['id']==a['id'])['used'];assert p.locator('[data-key="'+key+'"]').count()==1
+  show_confirm(key,'ability');accept();sync(actor);assert any(x['id']==a['id'] and (x['used'] or x.get('pending')) for x in get(actor)['me']['abilities'])
   if p.locator('dialog[open]').count():click('close')
+  print(f'Ability confirmation {n}: actor={actor+1}, host={actor==0}, kind={a["kind"]}, timing={a["timing"]}',flush=True)
+  if actor!=0:p.close();p=host_page;sync()
   # First forced discussion transition has its own confirmation.
   if get()['phase']=='discussion':
    click('host');show_confirm('advance','advance');click('action-cancel');assert get()['phase']=='discussion';show_confirm('advance','advance');accept();sync()

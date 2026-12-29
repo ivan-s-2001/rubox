@@ -1,7 +1,8 @@
 // Passive TV only. Never invoke browser/cloud/system synthesis.
 export function createTVNarration({ fetchAudio=fetch,createAudio=()=>new Audio(),urls=URL,
   reportPlayback=event=>fetch('/tts-playback',{method:'POST',headers:{'X-Screen':'tv','Content-Type':'application/json'},body:JSON.stringify(event),cache:'no-store'}).catch(()=>{}),
-  setTimer=setTimeout,clearTimer=clearTimeout,tailMs=1050
+  setTimer=setTimeout,clearTimer=clearTimeout,tailMs=1050,
+  newPlaybackId=()=>globalThis.crypto?.randomUUID?.()??("p"+Date.now().toString(36)+Math.random().toString(36).slice(2))
 }={}) {
   let key='', serial=0, controller=null, audio=null, url=null, tail=0;
   function stop(){
@@ -14,7 +15,7 @@ export function createTVNarration({ fetchAudio=fetch,createAudio=()=>new Audio()
     if(!id||typeof id!=='string'||!/^[a-f0-9-]{36}$/i.test(id)){key='';stop();return;}
     if(key===id)return;
     key=id;stop();const token=serial, ac=controller=new AbortController();
-    const context={mediaId:id,cueId:status.cueId,phaseId:status.phaseId};
+    const context={mediaId:id,cueId:status.cueId,phaseId:status.phaseId,playbackId:newPlaybackId()};
     let started=false,terminal=false;
     const publish=event=>{
       if(token!==serial||ac.signal.aborted||terminal)return;

@@ -156,12 +156,16 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     sfxSeq++;
     if(sfxActive){fadeTrack(sfxActive,.025);sfxActive=null;}
   }
+  // Card and ability cues describe actual visible events. They must not be
+  // silently lost if a previous narrator line is still finishing; the SFX
+  // bus already applies an extra -22 dB while voice owns the foreground.
+  const allowedDuringVoice=name=>CARD_SOUNDS.has(name)||String(name).startsWith("ability-");
   async function playEffect(name){
-    if(!name||!ctx||closed||scene?.paused||(scene?.playerSpeaking&&!CARD_SOUNDS.has(name))||voiceOwner||settings.muted)return;
+    if(!name||!ctx||closed||scene?.paused||(scene?.playerSpeaking&&!CARD_SOUNDS.has(name))||(voiceOwner&&!allowedDuringVoice(name))||settings.muted)return;
     stopSfx();const ticket=sfxSeq,st=sceneSeq;
     const buffer=await load(file('sfx',name));
     await wait(50); // previous effect's short fade has ended; never stack effects
-    if(!buffer||closed||ticket!==sfxSeq||sceneSeq!==st||scene?.paused||(scene?.playerSpeaking&&!CARD_SOUNDS.has(name))||voiceOwner||settings.muted)return;
+    if(!buffer||closed||ticket!==sfxSeq||sceneSeq!==st||scene?.paused||(scene?.playerSpeaking&&!CARD_SOUNDS.has(name))||(voiceOwner&&!allowedDuringVoice(name))||settings.muted)return;
     sfxActive=startBuffer('sfx',buffer,sourceGains.get(buffer)??0);
   }
   function setSettings(patch){const clean=validatedAudioPatch(patch);if(Object.entries(clean).every(([k,v])=>settings[k]===v))return;settings={...settings,...clean};applyLevels(.08);if(settings.muted)stopSfx();}
