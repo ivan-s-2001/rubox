@@ -121,3 +121,62 @@ test("no discovered threats does not tell group to account for nonexistent annou
  n.observe(v({phase:"round",phaseId:"round3",round:3,discoveryEntries:[{round:3,text:"Угрозы — не обнаружены"}],schedule:[0,1,1,1,1]}));
  const c=n.snapshot().cue;assert.match(c.spokenText,/Угрозы — не обнаружены/);assert(!c.spokenText.includes("Сопоставьте объявленные угрозы"));assert(!c.spokenText.includes("справиться с этими условиями"));n.close();
 });
+
+test("contextual live cards now cover practical hobbies, inventory and facts; health/biology stay objective",async()=>{
+ const {naturalCue}=await import("./voice-natural.mjs");
+ const {familyPack,adultPack}=await import("./audience.mjs");
+ const {default:classic}=await import("./classic.json",{with:{type:"json"}});
+ const categories={profession:["occupation","Профессия"],biology:["bio","Биология"],health:["health","Здоровье"],hobby:["hobby","Увлечение"],inventory:["baggage","Багаж"],fact:["facts","Личный факт"]};
+ for(const [mode,pack] of [["family",familyPack(classic)],["adult",adultPack(classic)]]){
+  const covered={};let total=0;
+  for(const category of pack.categories){
+   let count=0;const [key,label]=categories[category.id];
+   for(const c of category.cards){
+    const readout="Характеристика: "+label+". "+c.text+(/[.!?…]$/u.test(c.text)?"":".");
+    const e={kind:"card-open",mode,category:key,readout,fields:{"revealed-card":c.text}};
+    const lines=[];let projection=naturalCue(e,{round:1,activeId:"p1",order:["p1"],discoveryEntries:[{round:1,text:"Жилой сектор — Плита и базовая посуда"}]},"",(group,options)=>{if(group.startsWith("tag-"))lines.push(...options);return options[0]});
+    if(lines.length){count++;assert(lines.length>=2&&lines.length<=4,c.id);assert(lines.every(x=>x.length<=125),c.id);}
+    if(mode==="family")assert(familyTextAllowed(projection.spokenText),c.id);
+    if(key==="health"||key==="bio")assert.equal(lines.length,0,c.id);
+    assert(projection.text.includes(c.text),c.id);total++;
+   }
+   covered[category.id]=count;
+  }
+  assert.equal(total,mode==="family"?360:540);
+  const thresholds=mode==="family"?{profession:50,hobby:35,inventory:45,fact:25}:{profession:65,hobby:45,inventory:65,fact:30};
+  for(const [category,min] of Object.entries(thresholds))assert(covered[category]>=min,category+":"+covered[category]);
+  console.log("context coverage",mode,covered);
+ }
+});
+test("conditional equipment comments only use public discovered rooms; hidden farm cannot be inferred",async()=>{
+ const {naturalCue}=await import("./voice-natural.mjs");
+ const e={kind:"card-open",mode:"family",category:"baggage",readout:"Характеристика: Багаж. Семена овощей в нескольких упаковках.",fields:{"revealed-card":"Семена овощей в нескольких упаковках"}};
+ const choose=(group,lines)=>group.startsWith("comment-cadence")?lines[0]:lines.at(-1);
+ const hidden=naturalCue(e,{round:1,activeId:"p1",order:["p1"],discoveryEntries:[],futureStages:["Секретная комната — Гидропонная ферма"]},"",choose);
+ assert(!hidden.spokenText.includes("уже обнаружено"));assert(!hidden.spokenText.includes("Секретная комната"));
+ const seen=naturalCue(e,{round:1,activeId:"p1",order:["p1"],discoveryEntries:[{round:2,text:"Секретная комната — Гидропонная ферма"}]},"",choose);
+ assert(seen.spokenText.includes("Оборудование для выращивания уже обнаружено"));
+});
+test("deterministic runtime cadence: no forced talk on every card and no consecutive duplicate topic",()=>{
+ for(const [categoryId,title,word,expected] of [["profession","Профессия","Врач-терапевт",15],["inventory","Багаж","Семена овощей в нескольких упаковках",10]]){
+  let n=createNarrator({enabled:true,natural:true,completionDriven:true,cooldownMs:0}),count=0,lastComment="";
+  for(let i=0;i<20;i++){
+   let c={id:"card"+i,title,categoryId,text:word,revealed:true},actor="p"+i,order=Array.from({length:20},(_,j)=>"p"+j);
+   n.observe(v({round:1,order,phase:"reveal",phaseId:"open"+i,speakerStage:"announcing",activeId:actor,players:[{id:actor,alive:true,revealed:[c]}],lastRevealed:{playerId:actor,card:c}}));
+   const cue=n.snapshot().cue,base=title+" — "+word+".",comment=cue.text.slice(base.length).trim();assert(cue.text.startsWith(base));
+   if(comment){count++;assert.notEqual(comment,lastComment);lastComment=comment;}
+   assert(n.completeCue(cue.id));
+  }
+  assert.equal(count,expected,categoryId);n.close();
+ }
+});
+
+test("specific inventory word boundaries do not confuse warning signs with food",async()=>{
+ const {naturalCue}=await import("./voice-natural.mjs");
+ const v={round:1,activeId:"p1",order:["p1"]};
+ const phrase=word=>naturalCue({kind:"card-open",mode:"adult",category:"baggage",readout:"Характеристика: Багаж. "+word+".",fields:{"revealed-card":word}},v,"",(_group,lines)=>lines[0]).spokenText;
+ assert.match(phrase("Рулон предупреждающих табличек «Не лезь!»"),/маркировка/);
+ assert(!phrase("Рулон предупреждающих табличек «Не лезь!»").includes("продовольствен"));
+ assert.match(phrase("Аптечка с перевязочными материалами"),/Медицинские принадлежности/);
+ assert.match(phrase("Холодильная сумка без источника холода"),/не создаёт холод/);
+});

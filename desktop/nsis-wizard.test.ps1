@@ -177,7 +177,22 @@ function Run-Wizard([string]$Exe,[string]$Mode) {
         if($me.Count -ne 1 -or [NativeWizard]::Check($me[0].Handle) -ne 1){throw 'Current-user scope is not selected by default; refuse elevation.'}
         $script:report.checks+= "$Mode current-user selected without interaction"
       }
-      if($kind -eq 'progress'){foreach($bar in @($c|Where-Object Class -match '^msctls_progress32$')){$value=[NativeWizard]::Progress($bar.Handle);if($value -ge 0){if(-not $script:report.Contains('progressValues')){$script:report.progressValues=@()};$script:report.progressValues+= [ordered]@{mode=$Mode;value=$value}}};Start-Sleep -Milliseconds 100;continue}
+      if($kind -eq 'progress'){
+        foreach($bar in @($c|Where-Object Class -match '^msctls_progress32$')){
+          $value=[NativeWizard]::Progress($bar.Handle)
+          if($value -ge 0){
+            if(-not $script:report.Contains('progressValues')){$script:report.progressValues=@()}
+            $script:report.progressValues+= [ordered]@{mode=$Mode;value=$value}
+            # This real NSIS bar ranges to 30000. Capture a later frame too:
+            # the earliest visible removal page can precede customUnInstall.
+            if($value -ge 7500 -and $seen.Add('progress-mid')){
+              try {Save-Shot $w.Handle "$Mode-progress-mid" -Quick; if(-not $script:report.Contains('midProgressValues')){$script:report.midProgressValues=@()};$script:report.midProgressValues+= [ordered]@{mode=$Mode;value=$value}}
+              catch {Write-Warning "Optional mid-progress screenshot unavailable: $($_.Exception.Message)"}
+            }
+          }
+        }
+        Start-Sleep -Milliseconds 100;continue
+      }
       if($kind -eq 'license'){throw 'Unexpected license page. Do not silently accept new terms in the native smoke.'}
       if($kind -eq 'finished'){
         # If run-after-finish is present, uncheck using UIAutomation TogglePattern or native button.

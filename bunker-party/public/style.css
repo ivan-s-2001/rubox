@@ -2041,3 +2041,41 @@ dialog button {
 .tv .broadcast-grid.dossiers .broadcast-more {font-size:.65em;color:#d0d5d3}
 .tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-more {font-size:.61em}
 .tv .broadcast-order > div > span {flex:none;min-width:2.1ch;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
+
+/* Couch-distance legibility: grow data where the actual 16-player shot has
+   headroom, preserve the compact ability/late-game cards, never hide names. */
+.tv .broadcast-headmetric span {font-size:.72em;letter-spacing:.045em}
+.tv .broadcast-phase span {font-size:.76em}
+.tv .broadcast-lobby .grid16 .broadcast-player {flex-direction:column;text-align:center;gap:.22em;padding:.35em .4em}
+.tv .broadcast-lobby .grid16 .broadcast-face {width:2.1em;max-width:none}
+.tv .broadcast-lobby .grid16 .broadcast-player-info {flex:none;width:100%;gap:.12em}
+.tv .broadcast-lobby .grid16 .broadcast-player-info strong {font-size:.94em;line-height:1.15}
+.tv .broadcast-lobby .grid16 .broadcast-player-info > span {font-size:.79em;line-height:1.16}
+.tv .broadcast-join aside.broadcast-offline {display:grid;grid-template-columns:1fr;gap:.35em}
+.tv .broadcast-join aside.broadcast-offline b {font-size:1.25em;line-height:1.16;text-transform:none}
+.tv .broadcast-join aside.broadcast-offline span {font-size:.92em;line-height:1.35;font-weight:600}
+/* Only the dossier with one published card and no recap count has proven
+   spare height. Preserve the existing denser late-round/ability layout. */
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-player-info > strong {font-size:.94em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-player-info > span {font-size:.72em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-open small {font-size:.72em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-open b {font-size:.98em;line-height:1.2}
+@media(max-height:800px){
+.tv .broadcast-order:has(> :nth-child(13)) > div:not(.broadcast-kicker) {font-size:.85em;padding:.06em .22em;gap:.3em}
+.tv .broadcast-order:has(> :nth-child(13)) .pic {height:1.2em;width:1.2em}
+.tv .broadcast-order:has(> :nth-child(13)) b {line-height:1.07}
+}
+.tv:is(.vote,.runoff) .broadcast-footer #timer:not(:empty) {font-size:1.52em;line-height:1.1}
+.tv:is(.vote,.runoff) .broadcast-footer #timer .dial {width:1.45em;height:1.45em}
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) {gap:.22em;padding:.72em}
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar {font-size:.94em;grid-template-columns:1.3em minmax(0,21em) minmax(0,1fr) 2ch;min-height:1.25em}
+.tv .broadcast-final .broadcast-camp {display:grid;gap:.35em;padding:.45em .55em;background:#10171bbb;border-top:1px solid var(--edge);font-size:.91em!important;line-height:1.22}
+.tv .broadcast-final .broadcast-camp-title {color:var(--amber);font-size:.9em;font-weight:700}
+.tv .broadcast-final .broadcast-camp ul {padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.22em .55em}
+.tv .broadcast-final .broadcast-camp li {min-width:0;overflow-wrap:anywhere;color:var(--paper)}
+.tv .broadcast-final .broadcast-goal {font-size:.93em}
+.tv .broadcast-final .broadcast-goal div span {font-size:.89em}
+.tv .broadcast-final .broadcast-goal strong {font-size:.85em;flex-basis:7.3em}
+/* Narration remains in the footer; intro has no live tally/ability strip. */
+.tv.intro .broadcast-instruction.broadcast-narration,.tv.rules .broadcast-instruction.broadcast-narration {font-size:.96em;line-height:1.22}
+.tv .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-camp {font-size:.91em!important}

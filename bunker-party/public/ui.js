@@ -782,7 +782,7 @@ function tvStage() {
       return '<div class="broadcast-verdict"><div class="broadcast-expelled">'+tvLabel(r.method==="draw"?"РЕШИЛ ЖРЕБИЙ":"РЕШЕНИЕ ГРУППЫ")+'<div class="broadcast-hero-face">'+avatar(r.eliminatedId)+'</div>'+tvTitle(nameOf(r.eliminatedId))+'<span>Уходит на поверхность</span>'+art("stamp01","broadcast-verdictstamp")+'</div><div class="broadcast-poll">'+tvLabel(tvBallots(r))+tvTitle('Итоги голосования')+join(pairs.map(([id,n])=>'<div class="broadcast-bar '+(id===r.eliminatedId?"dangerbar":"")+'">'+avatar(id)+'<strong>'+nameOf(id)+'</strong><div><i style="width:'+100*n/max+'%"></i></div><b>'+n+'</b></div>'))+'</div></div>';
     }
     case "threat": return '<div class="broadcast-threat">'+tvLabel('ПОСЛЕДНЕЕ ИСПЫТАНИЕ')+tvTitle('Последний совет')+'<p>'+esc(sc.finalChallenge)+'</p>'+art("alarm_siren_red_caged","broadcast-siren")+'<div>'+tvCount(v.submitted,v.eligible)+'<span>советов принято</span></div></div>';
-    case "final": return '<div class="broadcast-final"><div class="broadcast-survivors">'+tvLabel('ДВЕРИ ЗАКРЫВАЮТСЯ')+tvTitle('В убежище')+tvGroup(tvAlive(),()=>'<span class="yes">✓ Внутри</span>')+'<p class="broadcast-camp">На поверхности · '+ps.filter(p=>!p.alive).map(p=>nameOf(p.id)).join(' · ')+'</p>'+honours()+'</div><div class="broadcast-goals">'+tvLabel('ЛИЧНЫЕ ЦЕЛИ')+(v.goalResults.length?join(v.goalResults.map(tvGoal)):'<p>В этом режиме личных целей нет.</p>')+'</div></div>';
+    case "final": return '<div class="broadcast-final"><div class="broadcast-survivors">'+tvLabel('ДВЕРИ ЗАКРЫВАЮТСЯ')+tvTitle('В убежище')+tvGroup(tvAlive(),()=>'<span class="yes">✓ Внутри</span>')+'<section class="broadcast-camp" aria-label="На поверхности"><div class="broadcast-camp-title">На поверхности · '+ps.filter(p=>!p.alive).length+'</div><ul>'+ps.filter(p=>!p.alive).map(p=>'<li>'+nameOf(p.id)+'</li>').join('')+'</ul></section>'+honours()+'</div><div class="broadcast-goals">'+tvLabel('ЛИЧНЫЕ ЦЕЛИ')+(v.goalResults.length?join(v.goalResults.map(tvGoal)):'<p>В этом режиме личных целей нет.</p>')+'</div></div>';
   }
 }
 function tvShotKey() {
@@ -1450,8 +1450,9 @@ function render(keep = false) {
       .find((el) => el.dataset.key === key)
       ?.focus({ preventScroll: true });
   if (v.tv && ph === "lobby" && v.urls[network]?.startsWith("http://127.")) {
-    main.querySelector("aside").innerHTML =
-      "<b>Нет адреса Wi-Fi</b>Подключите ПК к сети.<br>Адрес появится автоматически.";
+    const joinPanel=main.querySelector("aside");
+    joinPanel.classList.add("broadcast-offline");
+    joinPanel.innerHTML = "<b>Нет адреса Wi-Fi</b><span>Подключите ПК к сети. Адрес появится автоматически.</span>";
   }
   if (v.paused)
     main
