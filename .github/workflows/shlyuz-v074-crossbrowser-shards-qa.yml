@@ -1,0 +1,54 @@
+name: Shlyuz 0.7.4 exact seasonal Firefox/WebKit bounded phase QA
+on:
+  push:
+    branches: [bunker-shlyuz-v074-crossbrowser-shards-qa]
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+        players: [5, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node desktop/prepare.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Run exact product with cross-browser test harness only
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+          QA_CAPTURE: '0'
+          PYTHONUNBUFFERED: '1'
+          QA_WINTER: '1'
+          OUT: browser-shots
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path('bunker-party/browser.test.py')
+          s=p.read_text()
+          old="pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-extensions','--disable-background-networking'])"
+          assert old in s
+          s=s.replace(old,"getattr(pw,os.environ['QA_ENGINE']).launch()")
+          old="if not LIVE and 'announcing' not in visits:shot('announcing',s,i)"
+          assert old in s
+          s=s.replace(old,"if not LIVE and 'announcing' not in visits:visits.add('announcing')")
+          p.write_text(s)
+          PY
+          python bunker-party/browser.test.py ${{ matrix.players }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seasonal-${{ matrix.engine }}-${{ matrix.players }}
+          path: browser-shots
