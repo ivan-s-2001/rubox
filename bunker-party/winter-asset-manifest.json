@@ -1490,8 +1490,9 @@
       "format": "WEBP",
       "alpha": false,
       "neutralSha256": "b3dc9fe878985221d78070285d350b93ada490f02081d23cb6412ebf991b25c0",
-      "winterSha256": "b3dc9fe878985221d78070285d350b93ada490f02081d23cb6412ebf991b25c0",
-      "status": "duplicate-pending-redraw"
+      "winterSha256": "c3392db5a668b1e3e4bc153030e02a35160f5de6a929a108ce260940111994af",
+      "status": "winter-redrawn",
+      "provenance": "Actual original-reference ImageGen edit, adjacent approved winter bunker style, unchanged empty corkboard geometry, restrained frost and festive warm bulbs"
     },
     "a/bg_finale_safe_room.webp": {
       "size": [

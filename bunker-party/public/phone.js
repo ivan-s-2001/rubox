@@ -10,7 +10,8 @@ function phoneSceneArt() {
   return artPath('bg_'+({discussion:'corkboard',elimination:'catastrophe_wasteland',final:'finale_safe_room',intro:'secret_vault'}[ph] || 'bunker_wall'));
 }
 function phoneBrief() {
-  return btn('info',incident(sc.id)+'<span><b>'+esc(sc.title)+'</b><small>Убежище · '+v.capacity+' мест</small></span><i aria-hidden="true">›</i>','phone-brief brief');
+  const seats=v.capacity===1?' место':v.capacity>=2&&v.capacity<=4?' места':' мест';
+  return btn('info',incident(sc.id)+'<span><b>'+esc(sc.title)+'</b><small>Убежище · '+v.capacity+seats+'</small></span><i aria-hidden="true">›</i>','phone-brief brief');
 }
 function phoneStatus(stat) {
   const round = v.round > 0 ? '<span class="phone-round">Раунд <b>'+num(v.round)+'</b></span>' : '<span class="phone-round">Вступление</span>';
