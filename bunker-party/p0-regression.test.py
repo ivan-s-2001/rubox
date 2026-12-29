@@ -6,7 +6,7 @@ for stream in (sys.stdout,sys.stderr):
  if hasattr(stream,"reconfigure"):stream.reconfigure(encoding="utf-8",errors="backslashreplace")
 from playwright.sync_api import sync_playwright
 ROOT=Path(os.environ.get('ROOT',str(Path(__file__).resolve().parents[1]))).resolve();OUT=Path(os.environ.get('OUT',str(ROOT/'qa/p0'))).resolve();OUT.mkdir(parents=True,exist_ok=True)
-CHROME=os.environ.get('QA_CHROME') or None;PORT=int(os.environ.get('QA_PORT','8796'));EXPECT_LIVE=os.environ.get('SHLYUZ_EXPECT_LIVE')=='1';URL=f'http://127.0.0.1:{PORT}';H={'X-Screen':'mobile','Origin':URL};HT={'X-Screen':'tv'}
+CHROME=os.environ.get('QA_CHROME') or None;PORT=int(os.environ.get('QA_PORT','8796'));EXPECT_LIVE=os.environ.get('SHLYUZ_EXPECT_LIVE')=='1';WINTER=os.environ.get('QA_WINTER_P0')=='1';URL=f'http://127.0.0.1:{PORT}';H={'X-Screen':'mobile','Origin':URL};HT={'X-Screen':'tv'}
 def until(p,expr,arg=None,timeout=10000):
  end=time.monotonic()+timeout/1000
  while time.monotonic()<end:
@@ -60,11 +60,15 @@ def run(br,fast):
    while not ns.get('dynamicReady') and time.monotonic()<deadline:time.sleep(.25);ns=st()['narratorSettings']
    assert ns.get('dynamicReady') and ns.get('currentVoiceSource')=='local',ns
   else:assert ns['voiceSource']=='built-in',ns
+  if WINTER:
+   phone.locator('[data-key=settings]').click();click('set:newYear');assert st()['config']['newYear'];phone.locator('dialog[open] [data-key=close]').click()
   if fast:click('bot-fast')
   click('bot-add:3');click('bot-add:1');until(phone,"()=>v?.roster.length===5&&v.roster.filter(p=>p.bot).every(p=>p.ready)")
-  phone.locator('[data-key=stories]').click();phone.locator('[data-key="choose:05"]').click();click('ready');click('start');host_next('rule-skip',skip=True)
+  phone.locator('[data-key=stories]').click();phone.locator('[data-key="choose:'+('ny01' if WINTER else '05')+'"]').click();click('ready');click('start');host_next('rule-skip',skip=True)
   # Observe actual voice playing on catastrophe, click host advance deliberately to reproduce early cut.
   until(tv,"()=>v?.phase==='intro'&&v?.introBeat==='catastrophe'&&window.__lastVoice&&!window.__lastVoice.paused&&!window.__lastVoice.ended",timeout=15000)
+  if WINTER:
+   assert pub()['scenario']['id']=='ny01' and pub()['scenario']['title']=='Белая ночь';result['winterScenario']=True
   if fast:
    tv.wait_for_timeout(250);host_next('advance',skip=True);result['checks'].append('explicit in-page skip confirmation of host catastrophe, cancel preserves current stage')
   else:
@@ -84,7 +88,7 @@ def run(br,fast):
      legal=[c for c in s['me']['cards'] if not c['revealed'] and (round_!=1 or c['categoryId']=='profession')];assert legal
      # Check actual main list and modal hand simultaneously: non-profession in own turn must be clickable.
      print(label,'OWN choose round',round_,'legal',[(c['categoryId'],c['text']) for c in legal],flush=True)
-     card=legal[-1];key='reveal:'+card['id'];loc=phone.locator(f'main [data-key="{key}"]:visible');assert loc.count()==1 and loc.is_enabled();loc.evaluate('el=>el.scrollIntoView({block:"center"})');box=loc.bounding_box();active=loc.evaluate('el=>{const b=el.getBoundingClientRect();const hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return {hit:hit?.closest("button")?.dataset?.key,disabled:el.disabled,rect:b.toJSON()}}');result['checks'].append({'round':round_,'canReveal':s['me']['canReveal'],'category':card['categoryId'],'value':card['text'],'mainButton':active,'box':box})
+     card=next((x for x in legal if x['id'].split(':')[-1].startswith('ny-')),legal[-1]) if WINTER else legal[-1];key='reveal:'+card['id'];loc=phone.locator(f'main [data-key="{key}"]:visible');assert loc.count()==1 and loc.is_enabled();loc.evaluate('el=>el.scrollIntoView({block:"center"})');box=loc.bounding_box();active=loc.evaluate('el=>{const b=el.getBoundingClientRect();const hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return {hit:hit?.closest("button")?.dataset?.key,disabled:el.disabled,rect:b.toJSON()}}');result['checks'].append({'round':round_,'canReveal':s['me']['canReveal'],'category':card['categoryId'],'value':card['text'],'mainButton':active,'box':box})
      assert active['hit']==key and not active['disabled'],active
      if round_>=2:
       assert card['categoryId']!='profession';phone.screenshot(path=str(OUT/f'{label}-round2-characteristic.png'));tv.screenshot(path=str(OUT/f'{label}-round2-choose-tv.png'))

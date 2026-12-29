@@ -165,6 +165,14 @@ const withCardAnnouncement=a=>{
     if(bank&&s.game?.phase==="reveal"&&s.game.speakerStage==="choose"){
       const p=s.game.players.find(p=>p.id===s.game.activeId),c=clean.type==="reveal"?p?.cards.find(c=>clean.cardId?c.id===clean.cardId:c.categoryId===clean.categoryId):p?.cards.find(c=>!c.revealed&&(s.game.round!==1||c.categoryId==="profession"));
       const text=c?.text||"";const spoken=/[.!?…]$/u.test(text)?text:text+".";supported=Boolean(text&&(tts.supportsText?tts.supportsText(spoken):bank.split(spoken)));
+      // Seasonal additions may temporarily lack a full reserve recording.
+      // If the already-vetted generic category announcement is available,
+      // let it play through the same completion-driven beat (never skip it).
+      if(!supported&&s.config.newYear===true&&text&&c){
+        const category=({profession:"Профессия",biology:"Биология",health:"Здоровье",hobby:"Увлечение",inventory:"Багаж",fact:"Личный факт"})[c.categoryId];
+        const fallback=category&&winterFallbackText({cueKey:"bunker.reveal.card-open",fallbackText:`Характеристика: ${category}. ${spoken}`},bank);
+        supported=Boolean(fallback&&bank.split(fallback));
+      }
     }
     if(supported)clean.announceCard=true;
   }
