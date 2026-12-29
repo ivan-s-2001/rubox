@@ -75,6 +75,7 @@ def run(n, pw):
     def st(i=0): return req(actors[i])
     def act(i,t,**kwargs):
         now=st(i)
+        if t=='begin-speech' and now['phase']=='reveal' and now.get('speakerStage')=='speaking' and now.get('activeId')==now.get('mine'):return now
         return req(actors[i],{'type':t,'phaseId':now['phaseId'],**({'skipNarration':True} if t in ('advance','rule-next') else {}),**kwargs})
     def sync(p,data):
         until(p,"(x)=>typeof v!=='undefined'&&v?.phaseId===x.phaseId&&(v?.stamp===x.stamp||(+String(v?.stamp).split('-').at(-1)>=+String(x.stamp).split('-').at(-1)))",arg={'phaseId':data['phaseId'],'stamp':data['stamp']},timeout=5000)
@@ -108,13 +109,24 @@ def run(n, pw):
         if pi in pgs:
             capture(pgs[pi],k,'phone',st(pi))
     def browser_click(i,key):
-        page=pgs[i]; prev=st(i); sync(page,prev)
+        page=pgs[i]; prev=st(i)
+        if key=='begin-speech' and prev.get('speakerStage')=='speaking' and prev.get('activeId')==prev.get('mine'):return prev
+        try:sync(page,prev)
+        except RuntimeError:
+            current=st(i)
+            if key=='begin-speech' and current.get('speakerStage')=='speaking' and current.get('activeId')==prev.get('activeId')==current.get('mine') and current.get('round')==prev.get('round'):return current
+            raise
         locator=page.locator(f'dialog[open] [data-key="{key}"]:visible').first if page.locator('dialog[open]').count() else page.locator(f'[data-key="{key}"]:visible').first
         if key=='advance' and not locator.count():
             page.locator('[data-key=host]').click()
             locator=page.locator('[data-key=advance]:visible').first
-        if not locator.count(): raise RuntimeError(f'No clickable {key} {prev["phase"]}')
-        locator.click(timeout=3000)
+        try:
+            if not locator.count(): raise RuntimeError(f'No clickable {key} {prev["phase"]}')
+            locator.click(timeout=3000)
+        except Exception:
+            current=st(i)
+            if key=='begin-speech' and current.get('speakerStage')=='speaking' and current.get('activeId')==prev.get('activeId')==current.get('mine') and current.get('round')==prev.get('round'):return current
+            raise
         if key.startswith('reveal:'):
             page.locator('[data-key="reveal-confirm:'+key.split(':',1)[1]+'"]:visible').click(timeout=3000)
         elif key in ('advance','rule-next','rule-skip'):
@@ -173,10 +185,21 @@ def run(n, pw):
                     else:act(i,'reveal',cardId=card['id'])
                     turns+=1
                 elif s['speakerStage']=='announcing':
-                    assert s.get('deadline') is None and a['me'].get('canBeginSpeech')
-                    if 'announcing' not in visits:shot('announcing',s,i)
+                    assert s.get('deadline') is None
+                    # Installed Electron TV can naturally finish this readout
+                    # while the passive QA TV captures frames. Never demand a
+                    # stale skip button after the correct automatic transition.
+                    if a.get('speakerStage')=='speaking' and a.get('activeId')==s['activeId']:continue
+                    assert a['me'].get('canBeginSpeech')
+                    if not LIVE and 'announcing' not in visits:shot('announcing',s,i)
+                    a=st(i)
+                    if a.get('speakerStage')=='speaking' and a.get('activeId')==s['activeId']:continue
                     if i in pgs and turns<3:browser_click(i,'begin-speech')
-                    else:act(i,'begin-speech')
+                    else:
+                        try:act(i,'begin-speech')
+                        except RuntimeError:
+                            a=st(i)
+                            if a.get('speakerStage')!='speaking' or a.get('activeId')!=s['activeId']:raise
                 else:
                     if 'speaking' not in visits:
                         # other player reaction using actual UI (if not open use API)

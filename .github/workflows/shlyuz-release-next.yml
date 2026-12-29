@@ -110,6 +110,10 @@ jobs:
         with:
           name: installer-digest
           path: installer-digest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shlyuz-Windows-candidate
+          path: desktop/out/Shlyuz-0.6.6-Setup.exe
       - name: Install exact illustrated LAN candidate
         shell: pwsh
         run: |
@@ -214,10 +218,6 @@ jobs:
         with:
           name: illustrated-Windows-proof
           path: windows-shots
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Shlyuz-Windows-candidate
-          path: desktop/out/Shlyuz-0.6.6-Setup.exe
 
   native-wizard:
     needs: windows
