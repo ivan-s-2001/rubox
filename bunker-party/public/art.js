@@ -15,7 +15,8 @@ function scenarioTitle(id){return winterStory(id)?.title??titles[+id-1]??'';}
 function scenarioPicture(id){return themeAsset(winterStory(id)?.art??(Number.isFinite(+id)?(+id-1)+'.webp':'a/bg_catastrophe_wasteland.webp'));}
 function scenarioWordmark(id,cls,title=scenarioTitle(id)){
   const story=winterStory(id);
-  return story&&!story.logo?'<span class="'+cls+' winter-text-wordmark">'+esc(title)+'</span>':art(story?.logo??('logo'+id),cls,title);
+  if(story)return '<span class="'+cls+' winter-text-wordmark'+(story.logo?' winter-sign-wordmark':'')+'">'+(story.logo?art(story.logo,'winter-sign-art',''):'')+'<strong>'+esc(title)+'</strong></span>';
+  return art('logo'+id,cls,title);
 }
 function art(k, cls = "glyph", alt = "") {
   return (
@@ -225,7 +226,7 @@ function chooseStory() {
       btn("choose:", "Случайная", "wide gold") +
       '<div class="posters">' +
       join(
-        (v.scenarioOptions??[]).map(id=>btn("choose:"+id,(winterStory(id)&&!winterStory(id).logo?"":scenarioWordmark(id,"wordmark"))+esc(scenarioTitle(id)))),
+        (v.scenarioOptions??[]).map(id=>btn("choose:"+id,winterStory(id)?scenarioWordmark(id,"wordmark"):scenarioWordmark(id,"wordmark")+esc(scenarioTitle(id)))),
       ) +
       "</div>",
   );

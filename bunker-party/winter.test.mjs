@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
 import classic from './classic.json' with {type:'json'};
 import content from './winter-content.json' with {type:'json'};
 import manifest from './winter-asset-manifest.json' with {type:'json'};
@@ -54,7 +55,8 @@ test('all eight winter catastrophes support both audiences and 4/5/16-player she
  for(const id of winterReplacedScenarioIds('adult'))assert.throws(()=>scenario(5,'winter',id,{audience:'adult',newYear:true}));
 });
 test('real HTTP seasonal CSS aliases and image root paths work without exposing non-public content',async()=>{
- const srv=await startServer({port:0,root:fileURLToPath(new URL('./public/',import.meta.url)),ip:'127.0.0.1'});const url='http://127.0.0.1:'+srv.port;
+ const bundled=process.env.RUBOX_RUNTIME_BUNDLE?createRequire(import.meta.url)(fileURLToPath(new URL('../desktop/server.cjs',import.meta.url))).startServer:null;
+ const srv=await (bundled||startServer)({port:0,root:fileURLToPath(new URL(bundled?'../desktop/web/':'./public/',import.meta.url)),ip:'127.0.0.1'});const url='http://127.0.0.1:'+srv.port;
  try{for(const name of ['style','phone']){const a=await fetch(url+'/'+name+'.css'),b=await fetch(url+'/new/'+name+'.css');assert.equal(a.status,200);assert.equal(b.status,200);assert.equal(await a.text(),await b.text());}
   for(const path of ['0.webp','a/c08.png','a/bg_lobby_entrance.webp']){const b=await fetch(url+'/new/'+path);assert.equal(b.status,200);assert.equal(digest(Buffer.from(await b.arrayBuffer())),manifest.visuals[path].winterSha256);}
   for(const path of ['/new/winter-content.json','/new/a/nonexistent.webp','/new/a/../nonexistent.png']){const r=await fetch(url+path);assert.equal(r.status,404);assert(!((await r.text()).includes('ENOENT')));}

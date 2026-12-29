@@ -2084,3 +2084,11 @@ dialog button {
 .winter-text-wordmark{display:block;color:#f5ead3;font-weight:900;text-transform:uppercase;overflow-wrap:anywhere;line-height:1.04}
 .broadcast-wordmark.winter-text-wordmark{font-size:clamp(34px,5.4vw,86px);height:auto;max-height:none}
 .wordmark.winter-text-wordmark,.phone-wordmark.winter-text-wordmark{font-size:clamp(24px,6vw,48px);height:auto;max-height:none}
+
+/* Seasonal pictorial signs contain no baked text; the actual title remains live. */
+.winter-sign-wordmark{display:flex;align-items:center;gap:.22em;min-width:0}
+.winter-sign-wordmark strong{min-width:0;overflow-wrap:anywhere;line-height:1.04}
+.winter-sign-wordmark .winter-sign-art{width:clamp(64px,12vw,176px);height:auto;max-height:18vh;object-fit:contain;flex:none}
+.broadcast-wordmark.winter-sign-wordmark{font-size:clamp(28px,4.4vw,70px)}
+.wordmark.winter-sign-wordmark{height:auto;max-height:none;font-size:clamp(16px,2.2vw,28px);justify-content:flex-start}
+.wordmark.winter-sign-wordmark .winter-sign-art{width:50px;max-height:54px}

@@ -136,3 +136,16 @@
 
 .phone .phone-join button[data-key=join][aria-busy=true]{background:#d7b765;color:#241906;border:1px solid #e1c47b;border-image:none;opacity:1;box-shadow:none;cursor:progress}
 .phone .phone-waiting p{overflow-wrap:anywhere;line-height:1.5}
+
+/* The winter set supplies its own real redraws of the existing button and
+   frame resources. Restore their nine-slice art only in the seasonal mode;
+   retain the established mobile hit areas, hierarchy and neutral layout. */
+.phone[data-theme="new-year"] button:is(.wide,.danger):not(.row){border:solid transparent;border-width:5px 8px;border-image:var(--skin) 21% 15% fill stretch;background:none;padding:6px 7px;box-shadow:none;text-shadow:0 1px 2px #101719;min-height:46px;color:#f3eee1}
+.phone[data-theme="new-year"] button.wide.gold,.phone[data-theme="new-year"] button.phone-primary{color:#1b1810;text-shadow:0 1px 0 #f7d99b88;box-shadow:none}
+.phone[data-theme="new-year"] button.danger:not(.row){min-height:44px;color:#fff4e8;padding:5px 6px}
+.phone[data-theme="new-year"] button:is(.wide,.danger):disabled{opacity:.75;box-shadow:none}
+.phone[data-theme="new-year"] .phone-panel{border:3px solid transparent;border-image:url(a/frame_hollow_olive_steel.webp) 34 / 3px / 0 stretch;background:linear-gradient(#1b262bdc,#1b262bed),url(a/tile_riveted_olive_steel.webp) center/220px}
+.phone[data-theme="new-year"] .phone-join button[data-key=join][aria-busy=true]{background:#d7b765;color:#241906;border:1px solid #e1c47b;border-image:none;opacity:1;box-shadow:none}
+.phone .phone-wordmark.winter-text-wordmark{height:auto;min-height:54px;max-height:none;font-size:clamp(22px,6vw,36px)}
+.phone .phone-wordmark.winter-sign-wordmark{display:flex;align-items:center;gap:8px}
+.phone .phone-wordmark.winter-sign-wordmark .winter-sign-art{width:68px;max-height:70px}
