@@ -1,4 +1,4 @@
-name: Shlyuz neutral Safari-engine and Firefox proof
+name: Shlyuz neutral Safari-engine official container proof
 on:
   push:
     branches: [shlyuz-neutral-browser-compat-proof]
@@ -8,22 +8,20 @@ permissions:
 jobs:
   browser-engine:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright/python:v1.62.0-noble
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        engine: [firefox]
+        engine: [webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm ci
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
-      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python -m playwright --version
       - name: Adapt only test browser launch; product files unchanged
         env:
           QA_ENGINE: ${{ matrix.engine }}
