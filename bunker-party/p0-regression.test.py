@@ -1,6 +1,9 @@
 """Actual human phone with four server bots and real audio; full local CPU when SHLYUZ_EXPECT_LIVE=1. No forced card action."""
 import os,subprocess,time,json,urllib.request,traceback,sys,collections,struct
 from pathlib import Path
+# GitHub Windows redirected console defaults to CP1252. Keep Cyrillic evidence.
+for stream in (sys.stdout,sys.stderr):
+ if hasattr(stream,"reconfigure"):stream.reconfigure(encoding="utf-8",errors="backslashreplace")
 from playwright.sync_api import sync_playwright
 ROOT=Path(os.environ.get('ROOT',str(Path(__file__).resolve().parents[1]))).resolve();OUT=Path(os.environ.get('OUT',str(ROOT/'qa/p0'))).resolve();OUT.mkdir(parents=True,exist_ok=True)
 CHROME=os.environ.get('QA_CHROME') or None;PORT=int(os.environ.get('QA_PORT','8796'));EXPECT_LIVE=os.environ.get('SHLYUZ_EXPECT_LIVE')=='1';URL=f'http://127.0.0.1:{PORT}';H={'X-Screen':'mobile','Origin':URL};HT={'X-Screen':'tv'}
