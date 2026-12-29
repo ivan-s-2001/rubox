@@ -9,7 +9,7 @@ import { scenario } from "./scenario.mjs";
 import classic from "./classic.json" with { type: "json" };
 import { randomUUID } from "node:crypto";
 import {familyPack,adultPack,familyTextAllowed,scenarioIdsFor} from "./audience.mjs";
-import {winterPack,winterCatalog,winterScenarioIds,winterReplacedScenarioIds} from "./winter.mjs";
+import {winterPack,winterCatalog,winterScenarioIds,winterReplacedScenarioIds,winterDiscoveryNotes} from "./winter.mjs";
 import {rulesGuidePages} from "./rules-guide.mjs";
 export function lobby(id = randomUUID()) {
   return {
@@ -57,7 +57,7 @@ export function view(s, viewer = null) {
     viewer === null
       ? getPublicView(s.game, s.roster)
       : getPlayerView(s.game, viewer, s.roster);
-  return { ...game, ...shared };
+  return { ...(s.config.newYear?winterDiscoveryNotes(game):game), ...shared };
 }
 export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   const host = actor.role === "host",

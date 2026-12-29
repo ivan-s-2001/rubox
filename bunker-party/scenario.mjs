@@ -209,6 +209,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
         span(s.months).replace(/\.$/, "") +
         ". Еда на всех — " +
         span(s.food),
+      ...(isWinter(i)?{shelterDescription:c.editorial.shelterDescription+" "+c.editorial.hooks[s.food<s.months?"shortage":"reserve"]}:{}),
       threat: s.threats[0] || "Проверка автономности обеих групп",
       finalChallenge:
         "Как группа в убежище и лагерь на поверхности справятся с условиями? Назовите конкретного человека и его ресурс.",

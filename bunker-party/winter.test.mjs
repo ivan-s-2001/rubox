@@ -55,6 +55,11 @@ test('unreviewed or rejected replacement slots never display mismatched card or 
   for(const item of content.scenarios){const art=item.artSlot??item.art,logo=item.logoSlot??item.logo;assert.equal(catalog.scenarios[item.id].art,isMatch(art,item.id)?art:'a/bg_catastrophe_wasteland.webp',item.id);assert.equal(catalog.scenarios[item.id].logo,isMatch('a/'+logo+'.webp',item.id)?logo:null,item.id);const mm=manifest.visuals['a/'+logo+'.webp']??manifest.newVisuals?.['a/'+logo+'.webp'];assert.equal(catalog.scenarios[item.id].logoBakedTitle,!!(isMatch('a/'+logo+'.webp',item.id)&&mm?.bakedTitle===item.title),item.id);}
  }
 });
+test('all 60 new winter cards and 8 titles have individually reviewed matched assets',()=>{
+ const c=winterCatalog('adult');assert.equal(Object.keys(c.cards).length,60);assert.equal(Object.keys(c.scenarios).length,8);for(const list of Object.values(content.categories))for(const item of list){const rel='a/'+(item.replacementArt??item.id)+'.webp';const m=manifest.visuals[rel]??manifest.newVisuals?.[rel];assert.equal(m?.contentId,item.id,item.id);assert.equal(m?.status,'winter-redrawn',item.id);assert.equal(c.cards[item.id].image,rel.slice(2),item.id);}
+ for(const item of content.scenarios){const rel='a/'+(item.logoSlot??item.logo)+'.webp';const m=manifest.visuals[rel];assert.equal(m.contentId,item.id);assert.equal(m.bakedTitle,item.title);assert.equal(c.scenarios[item.id].logoBakedTitle,true);}
+ assert.equal(Object.keys(manifest.newVisuals??{}).length,11);
+});
 test('all eight winter catastrophes support both audiences and 4/5/16-player shelter generation, rejected when off',()=>{
  for(const audience of ['family','adult'])for(const id of winterScenarioIds(audience))for(const n of [4,5,16]){
   const opts={audience,newYear:true,secret:true,risk:true,damage:true};const r=scenario(n,'winter-seed:'+id,id,opts);assert.equal(r.scenario.id,id);assert.equal(r.stages.length,5);assert(r.scenario.shelter.includes(String(Math.floor(n/2))+' мест'));assert(r.scenario.description.length>100);

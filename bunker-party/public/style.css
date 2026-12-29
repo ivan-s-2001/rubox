@@ -2092,3 +2092,10 @@ dialog button {
 .broadcast-wordmark.winter-sign-wordmark{font-size:clamp(28px,4.4vw,70px)}
 .wordmark.winter-sign-wordmark{height:auto;max-height:none;font-size:clamp(16px,2.2vw,28px);justify-content:flex-start}
 .wordmark.winter-sign-wordmark .winter-sign-art{width:50px;max-height:54px}
+
+/* Winter editorial details stay in focused shots, never the dense comparison grid. */
+.tv[data-theme="new-year"] .broadcast-card.has-winter-detail{grid-template-rows:auto minmax(0,1fr) auto auto;gap:.45em;}
+.tv[data-theme="new-year"] .broadcast-card.has-winter-detail .broadcast-art .atlas-illustration{max-height:23vh;width:min(90%,23vh);}
+.tv[data-theme="new-year"] .broadcast-card.has-winter-detail .broadcast-title{font-size:clamp(1.3em,2.4vw,2.35em);line-height:1.13;}
+.tv[data-theme="new-year"] .broadcast-card.has-winter-detail .winter-card-note{color:#343b39;font:650 clamp(14px,1.35vw,22px)/1.32 Manrope,Arial,sans-serif;text-align:center;margin:0;width:94%;overflow-wrap:anywhere;}
+.tv[data-theme="new-year"] .broadcast-shelter .winter-room-note,.tv[data-theme="new-year"] .broadcast-discovery .winter-room-note{color:#f0e2c4;line-height:1.45;font-size:.92em;max-width:none;overflow-wrap:anywhere;}

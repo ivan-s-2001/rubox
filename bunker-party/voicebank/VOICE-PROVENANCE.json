@@ -12,11 +12,11 @@
   "buildOnly": "CPython 3.12; CPU PyTorch; praat-parselmouth 0.4.6 (Praat GPL build tool, not distributed with bank); SciPy and NumPy; no raw model or dependencies shipped with PCM bank",
   "format": "PCM16 mono 24kHz; no added ambience; runtime room settings separately adjustable",
   "qualityCaveat": "Base voice user approved by audition. Some words and inflections can still be mispronounced by TTS; no claim that machine ASR proves professional diction. All segmented text from server-owned public game catalog.",
-  "bankManifestSha256": "7cc07138d1d5c8c2c86bc281eb4438a1396470be9e6e78477132c0e6372ad846",
-  "bankChecksumListSha256": "d48d5822cfbd719a17943ab50496d1fb6beee30ae7dd2e33abd7d85e7f00cdb4",
-  "clips": 2217,
-  "shards": 171,
-  "compressedPcmBytes": 266465463,
+  "bankManifestSha256": "db9a818537e7f8f2baf0cf917298926fc767b71e78430eeda83d0ce04f544d4c",
+  "bankChecksumListSha256": "9332aba03368d70747c215f5250d0ae7123978b9ff290201a45b53159b31ce28",
+  "clips": 2348,
+  "shards": 193,
+  "compressedPcmBytes": 300451257,
   "quality": {
     "original": {
       "count": 1909,
@@ -38,7 +38,7 @@
       "bytes": 20830832,
       "clipped": 0
     },
-    "totalSeconds": 6433.662499999999,
+    "totalSeconds": 7262.187499999999,
     "clippedTotal": 0,
     "winter": {
       "count": 130,
@@ -52,6 +52,19 @@
       "maxRtf": 0.06693877551020408,
       "verifiedSegments": 176,
       "bytes": 23234375
+    },
+    "editorial": {
+      "count": 131,
+      "duration": 828.525,
+      "peak_min_dBFS": -5.830776961748865,
+      "peak_max_dBFS": -2.048035312836863,
+      "activeRmsMedian_dBFS": -18.620679187534826,
+      "clipped": 0,
+      "measuredWindowsCpuStartupMs": 8932,
+      "measuredWindowsCpuWarmSynthesisMs": 42889,
+      "maxRtf": 0.12831509846827133,
+      "verifiedSegments": 131,
+      "bytes": 33985794
     }
   },
   "appendOnly": {
@@ -80,5 +93,25 @@
     "oldShardBytesUnchanged": true,
     "oldSpeechBytesUnchanged": true,
     "runtimeSourceRunId": 52500873705
+  },
+  "editorialAppend": {
+    "baseManifestSha256": "7cc07138d1d5c8c2c86bc281eb4438a1396470be9e6e78477132c0e6372ad846",
+    "baseChecksumListSha256": "d48d5822cfbd719a17943ab50496d1fb6beee30ae7dd2e33abd7d85e7f00cdb4",
+    "addedClips": 131,
+    "addedSegments": 131,
+    "addedShards": 22,
+    "deltaChecksumListSha256": "cd0fb9f718e431e1ac285ed54904d0777415c7f882080ca8a41977457508bda5",
+    "sourceContentSha256": "bd179de8a71e7f69dae56d9717eba2561a8453b826af544c74c5813fd039094d",
+    "deltaPlanSha256": "1c27ca3c9081314e26a4e3896a73e8dd14a94fedec3e452281f3505a20931a2c",
+    "qaCommit": "c7a18e82aa08b764a0597e6f3268bc9f45ee14c1",
+    "qaRunId": 52572477255,
+    "qaArtifactId": 18167291374,
+    "qaArtifactSha256": "69d30e7f7b5e18d51723bf2a505a646842da2a65ebf10b2aa894cc9eac468342",
+    "runtimeSourceRunId": 52500873705,
+    "runtimeArchiveSha256": "fe420d0e28dd0c21ae1e90216630eda291aa65bb0e1fcb956ba368cac05cf9a9",
+    "processing": "certified worker direct PCM; no extra pitch/formant/DSP",
+    "voiceId": "silero-cis-alexandr-deep-dry-v1",
+    "oldShardBytesUnchanged": true,
+    "oldSpeechBytesUnchanged": true
   }
 }

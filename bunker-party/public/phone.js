@@ -31,8 +31,10 @@ function phoneLobby() {
   return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-progress"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div><p class="phone-hint">'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(scenarioTitle(chosen)):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>'+botControl()+btn('start','Начать игру →','wide '+(all?'gold phone-primary':''),!all):''))+
   phonePanel('phone-roster',phoneTag('Готовы '+count+' / '+ps.length,'bulb_green')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,'<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт')+'</span>')))+'</div>'+btn('help',art('sys05')+'Как играть','wide'));
 }
-function phoneCard(c, canReveal=false) {
-  const content=icon(c)+'<span class="phone-card-copy"><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b><span class="phone-card-state">'+(canReveal?'Раскрыть →':c.revealed?'✓ Уже открыто':'Не раскрыто')+'</span></span>';
+function winterCardDetail(c){return v.config?.newYear===true&&typeof c?.description==='string'&&String(c.id||'').split(':').at(-1).startsWith('ny-')?c.description:'';}
+function phoneCard(c, canReveal=false, detail=false) {
+  const description=detail?winterCardDetail(c):'';
+  const content=icon(c)+'<span class="phone-card-copy"><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b>'+(description?'<span class="winter-card-note">'+esc(description)+'</span>':'')+'<span class="phone-card-state">'+(canReveal?'Раскрыть →':c.revealed?'✓ Уже открыто':'Не раскрыто')+'</span></span>';
   return canReveal?btn('reveal:'+c.id,content,'row phone-card open'):'<div class="row phone-card'+(c.revealed?' shown':'')+'">'+content+'</div>';
 }
 const phoneOptionKey = o => JSON.stringify([o.targetId??null,o.categoryId??null]);
@@ -49,11 +51,11 @@ function phoneSpecialCard(a){
     (a.notice?'<p class="phone-notice">'+esc(a.notice)+'</p>':'')+
     (queued?'<p class="phone-hint">Спецкарта применится в безопасный момент. До этого можно отменить.</p>'+btn('cancel-ability:'+id,'Отменить запланированное','wide'):"")+
     (can?'<label for="'+(a.id?'power-'+esc(id):'power')+'">Выберите действие</label><select id="'+(a.id?'power-'+esc(id):'power')+'" aria-label="Цель · '+esc(a.title)+'">'+join(a.options.map(o=>'<option value="'+esc(phoneOptionKey(o))+'">'+phoneAbilityOptionLabel(o)+'</option>'))+'</select>'+btn(a.id?'ability:'+id:'ability',trait(7)+(a.timing==="later"?'Запланировать':'Применить'),'gold wide phone-primary'):"")+
-    join(inspected.filter(x=>x?.card&&!(phoneAbilityReceipt?.inspected?.some(y=>y.card.id===x.card.id)&&phoneAbilityReceipt.gameId===v.gameId&&phoneAbilityReceipt.round===v.round)).map(x=>'<div class="phone-inspected">'+phoneTag('Только для тебя'+(x.targetId?' · '+nameOf(x.targetId):''))+phoneCard(x.card)+'</div>')));
+    join(inspected.filter(x=>x?.card&&!(phoneAbilityReceipt?.inspected?.some(y=>y.card.id===x.card.id)&&phoneAbilityReceipt.gameId===v.gameId&&phoneAbilityReceipt.round===v.round)).map(x=>'<div class="phone-inspected">'+phoneTag('Только для тебя'+(x.targetId?' · '+nameOf(x.targetId):''))+phoneCard(x.card,false,true)+'</div>')));
 }
 function phoneHand(){
   const legal=c=>me.canReveal&&!c.revealed&&(v.round!==1||c.categoryId==='profession'),
-    abilities=phoneAbilities(), list='<div class="phone-card-list">'+join(me.cards.map(c=>phoneCard(c,legal(c))))+'</div>',
+    abilities=phoneAbilities(), list='<div class="phone-card-list">'+join(me.cards.map(c=>phoneCard(c,legal(c),true)))+'</div>',
     special=abilities.length?phonePanel('phone-special-list',phoneTag('СПЕЦКАРТЫ · '+abilities.filter(a=>!a.used).length+' / '+abilities.length,'badge07')+join(abilities.map(phoneSpecialCard))):"",
     goal=me.goal?phonePanel('phone-special',art('prop09','special')+phoneTag('Личная цель')+'<h3>'+esc(me.goal.title)+'</h3><p>'+esc(me.goal.description)+'</p>'):"";
   const reason=me.canReveal?(v.round===1?'Сейчас можно раскрыть профессию.':'Сейчас можно раскрыть одну закрытую характеристику.'):
@@ -93,12 +95,12 @@ function phonePrivateAbility(r=phoneAbilityReceipt){
   if(!r||r.gameId!==v.gameId||r.round!==v.round)return "";
   return '<div class="phone-ability-private" data-private-effect="'+esc(r.id)+'">'+phoneTag("ТОЛЬКО ДЛЯ ТЕБЯ","prop09")+'<h3>'+esc(r.title)+'</h3>'+
     join(r.changed.map(x=>x.old.id===x.next.id&&x.old.text===x.next.text&&x.old.revealed!==x.next.revealed?'<div class="phone-effect-reveal">'+phoneTag("Закрыта → Открыта","prop06")+phoneCard(x.next)+'</div>':'<div class="phone-effect-delta"><div>'+phoneTag('Было')+phoneCard(x.old)+'</div>'+art("w08","ability-effect-arrow")+'<div>'+phoneTag("Стало")+phoneCard(x.next)+'</div></div>'))+
-    join((r.inspected||[]).map(x=>'<div class="phone-inspected">'+phoneTag(x.reserve?"Резерв · только для тебя":"Увиденная карта · "+nameOf(x.targetId))+phoneCard(x.card)+'</div>'))+
+    join((r.inspected||[]).map(x=>'<div class="phone-inspected">'+phoneTag(x.reserve?"Резерв · только для тебя":"Увиденная карта · "+nameOf(x.targetId))+phoneCard(x.card,false,true)+'</div>'))+
     (!r.changed.length&&!r.inspected?.length?'<p>Спецкарта применена.</p>':'')+'</div>';
 }
 function phoneAbilityNotice(event){
   if(!event||event.round!==v.round)return "";
-  return '<div class="phone-ability-effect" data-phone-effect="'+esc(event.id)+'">'+phoneTag("СПЕЦКАРТА · "+nameOf(event.playerId))+abilityEffectArt(event)+'<h3>'+esc(event.title)+'</h3><p>'+abilityPublicCaption(event)+'</p>'+phonePrivateAbility()+'</div>';
+  return '<div class="phone-ability-effect" data-phone-effect="'+esc(event.id)+'">'+phoneTag("СПЕЦКАРТА · "+nameOf(event.playerId))+abilityEffectArt(event)+'<h3>'+esc(event.title)+'</h3><p>'+abilityPublicCaption(event)+'</p>'+join((event.discovered||[]).map(item=>{const d=discoveryEntries().find(e=>e.round===item.round&&e.text===item.text);return d?.description?'<p class="winter-room-note">'+esc(d.description)+'</p>':'';}))+phonePrivateAbility()+'</div>';
 }
 function animatePhoneAbility(){
   const event=v.lastAbility;
@@ -130,13 +132,13 @@ function phoneStage() {
   switch(ph){
     case 'intro':
       if(v.introBeat==='catastrophe') return phonePanel('phone-catastrophe', '<img class="phone-cat-image" src="'+scenarioPicture(sc.id)+'" alt="">'+phoneTag('Экстренное сообщение','sys03')+scenarioWordmark(sc.id,'phone-wordmark',sc.title)+'<p>'+esc(sc.description)+'</p>');
-      if(v.introBeat==='shelter') return phonePanel('phone-shelter',phoneHeading('Бункер № '+sc.id,'Укрытие обнаружено','badge11')+shelter());
+      if(v.introBeat==='shelter') return phonePanel('phone-shelter',phoneHeading('Бункер № '+scenarioDisplayId(sc.id),'Укрытие обнаружено','badge11')+shelter()+(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':''));
       return phonePanel('phone-briefing',phoneHeading('Мест всего '+v.capacity,'Задача группы','prop07')+'<p>В первом раунде раскрой профессию. Затем каждый круг выбирай по одной карте и убеждай группу оставить тебя в бункере.</p><div class="phone-schedule">'+v.schedule.map((n,i)=>'<div><small>Раунд '+(i+1)+'</small><b>'+n+'</b></div>').join('')+'</div><p class="phone-muted">Число изгнаний в каждом раунде.</p>'+btn('hand',art('prop04')+'Изучить свои карты','wide'));
-    case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));
+    case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+(currentDiscoveryEntry()?.description?'<p class="winter-room-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));
     case 'reveal': {
       const mine=v.mine===a, speaking=v.speakerStage==='speaking', announcing=v.speakerStage==='announcing', c=v.lastRevealed?.card;
       let body='<div class="phone-turn-person">'+avatar(a)+'<div>'+phoneTag(mine?'Твой ход':nameOf(a),'sys03')+'<b>'+(announcing?'Карточка открыта':!speaking?'Выбор карты':mine?'Твоя речь':'Выступление')+'</b>'+phoneOffline(a)+'</div></div>';
-      if((speaking||announcing) && c) body+='<div class="phone-revealed-card">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2></div></div>';
+      if((speaking||announcing) && c) body+='<div class="phone-revealed-card">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2>'+(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+'</div></div>';
       else if(speaking)body+='<p>Все карты открыты. Можно аргументировать свою кандидатуру.</p>';
       else body+='<p>'+ (me?.canReveal?(v.round===1?'Открой профессию группе.':'Выбери одну закрытую карту для группы.'):'Ждём, пока участник выберет карту.')+'</p>';
       if(announcing){const gate=v.voiceGate?.phaseId===v.phaseId?v.voiceGate:null;body+='<p role="status">'+(gate?.state==='playing'?'Диктор читает открытую карточку.':gate?.state==='waiting'?'Подготовка реплики.':gate?.state==='done'?'Озвучка завершена.':'Карточка открыта. Ожидаем начало речи.')+'</p>';}

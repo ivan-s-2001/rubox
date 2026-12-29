@@ -10,6 +10,7 @@ export type Scenario = {
   title: string;
   description: string;
   shelter: string;
+  shelterDescription?: string;
   threat: string;
   finalChallenge?: string;
 };
@@ -276,6 +277,7 @@ export function validatePack(raw: unknown): Pack {
         title: str(s.title, "название", 100),
         description: str(s.description, "катастрофа", 1500),
         shelter: str(s.shelter, "убежище", 1500),
+        ...(s.shelterDescription!==undefined?{shelterDescription:str(s.shelterDescription,"описание убежища",600)}:{}),
         threat: str(s.threat, "угроза", 1500),
         finalChallenge: optional(s.finalChallenge, "финальная задача", 1000),
       };
@@ -1194,7 +1196,7 @@ export function getPublicView(g: Game, roster: Roster) {
       id: g.scenario.id,
       title: g.scenario.title,
       description: g.scenario.description,
-      ...(g.introBeat === "catastrophe" ? {} : { shelter: g.scenario.shelter }),
+      ...(g.introBeat === "catastrophe" ? {} : { shelter: g.scenario.shelter,...(g.scenario.shelterDescription?{shelterDescription:g.scenario.shelterDescription}:{}) }),
       ...(threatVisible
         ? {
             threat: g.scenario.threat,

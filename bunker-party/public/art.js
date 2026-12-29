@@ -11,6 +11,7 @@ function setSeasonTheme(enabled,catalog=null){
 }
 const artPath = (k) => themeAsset("a/" + k + ".webp");
 const winterStory=id=>seasonCatalog?.scenarios?.[id];
+function scenarioDisplayId(id){return /^ny\d{2}$/.test(id)?id.slice(2):id;}
 function scenarioTitle(id){return winterStory(id)?.title??titles[+id-1]??'';}
 function scenarioPicture(id){return themeAsset(winterStory(id)?.art??(Number.isFinite(+id)?(+id-1)+'.webp':'a/bg_catastrophe_wasteland.webp'));}
 function scenarioWordmark(id,cls,title=scenarioTitle(id)){

@@ -219,7 +219,7 @@ function showRevealConfirm(id){
   const card=legalRevealCard(id);
   if(!card){note("Сейчас нельзя раскрыть эту карту. Дождись своего хода.");void request();return;}
   pendingReveal={id,phaseId:v.phaseId};
-  show('<section class="reveal-confirm" aria-labelledby="reveal-confirm-title"><h2 id="reveal-confirm-title">Раскрыть характеристику?</h2>'+phoneCard(card,false)+'<p>Эту карту увидят все участники.</p>'+btn('reveal-confirm:'+id,'Раскрыть всем','wide gold phone-primary')+btn('reveal-cancel','Отмена','wide')+'</section>');
+  show('<section class="reveal-confirm" aria-labelledby="reveal-confirm-title"><h2 id="reveal-confirm-title">Раскрыть характеристику?</h2>'+phoneCard(card,false,true)+'<p>Эту карту увидят все участники.</p>'+btn('reveal-confirm:'+id,'Раскрыть всем','wide gold phone-primary')+btn('reveal-cancel','Отмена','wide')+'</section>');
   modal.dataset.menu="reveal-confirm";
   modal.querySelector('[data-key="reveal-cancel"]')?.focus();
 }
@@ -250,10 +250,10 @@ function info() {
     esc(sc.description) +
     "</p><h3>" +
     esc(sc.shelter) +
-    "</h3>" +
+    "</h3>" +(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':'') +
     join(
       discoveryEntries().map(
-        (d) => "<p>" + tag("Раунд " + d.round) + sheet(d.text) + "</p>",
+        (d) => "<p>" + tag("Раунд " + d.round) + sheet(d.text) + "</p>" +(d.description?'<p class="winter-room-note">'+esc(d.description)+'</p>':''),
       ),
     )
   );
@@ -493,7 +493,7 @@ function cards(cs, play = false) {
         ) +
         "<b>" +
         esc(c.text) +
-        "</b></div>";
+        "</b>" +(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+"</div>";
       return ok
         ? btn("reveal:" + c.id, text, "row open")
         : '<div class="row">' + text + "</div>";
@@ -714,7 +714,8 @@ function abilityPublicCaption(event) {
   })[op]||esc(event.text);
 }
 function discoveryEntries(){return Array.isArray(v.discoveryEntries)?v.discoveryEntries:(v.discoveries||[]).map((text,i)=>({round:i+1,text}));}
-function currentDiscovery(){return discoveryEntries().find(x=>x.round===v.round)?.text||"";}
+function currentDiscoveryEntry(){return discoveryEntries().find(x=>x.round===v.round);}
+function currentDiscovery(){return currentDiscoveryEntry()?.text||"";}
 function tvAbilityStrip(event,compact=false) {
   return '<div class="broadcast-ability'+(compact?" broadcast-ability-footer":"")+'" data-ability-kind="'+esc(event.kind)+'" data-ability-id="'+esc(event.id)+'">'+abilityEffectArt(event)+'<div class="ability-effect-copy">'+tvLabel("СПЕЦКАРТА · "+nameOf(event.playerId)+(tvAbilityQueue.length?" · ещё "+tvAbilityQueue.length:""))+'<b>'+esc(event.title)+'</b>'+(compact?'':'<span>'+abilityPublicCaption(event)+'</span>')+'</div></div>';
 }
@@ -759,16 +760,16 @@ function tvStage() {
   const r=v.result, a=v.activeId;
   switch(ph) {
     case "intro":
-      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe">'+tvLabel('ЧРЕЗВЫЧАЙНОЕ ПОЛОЖЕНИЕ · СЦЕНАРИЙ '+sc.id)+scenarioWordmark(sc.id,"broadcast-wordmark",sc.title)+'<p>'+esc(sc.description)+'</p><div class="broadcast-seal">'+art("badge09")+'<span>Ознакомьтесь с обстановкой</span></div></div>';
-      if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div>'+tvLabel('ДОСЬЕ УБЕЖИЩА')+tvTitle('Бункер № '+sc.id)+'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p></div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
+      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe">'+tvLabel('ЧРЕЗВЫЧАЙНОЕ ПОЛОЖЕНИЕ · СЦЕНАРИЙ '+scenarioDisplayId(sc.id))+scenarioWordmark(sc.id,"broadcast-wordmark",sc.title)+'<p>'+esc(sc.description)+'</p><div class="broadcast-seal">'+art("badge09")+'<span>Ознакомьтесь с обстановкой</span></div></div>';
+      if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div>'+tvLabel('ДОСЬЕ УБЕЖИЩА')+tvTitle('Бункер № '+scenarioDisplayId(sc.id))+(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p>')+'</div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
       return '<div class="broadcast-brief">'+tvLabel('РАЗДАЧА')+tvTitle('Мест всего '+v.capacity)+'<p>В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.</p>'+tvGroup(ps,()=>'<span>Досье получено</span>')+'</div>';
     case "round":{
       const d=currentDiscovery(), secret=d.startsWith("Секрет");
-      return '<div class="broadcast-round"><div class="broadcast-roundno">'+art("badge05","broadcast-insignia")+tvLabel('НОВЫЙ РАУНД')+'<strong>'+num(v.round)+'</strong><span>ИЗ '+v.rounds+'</span>'+(tvAbilityActive?tvAbilityStrip(tvAbilityActive):"")+'</div><div class="broadcast-discovery">'+tvLabel(secret?"РАНЕЕ СКРЫТАЯ ЗОНА":"НОВАЯ ИНФОРМАЦИЯ")+sheet(d)+'<p>'+(v.hasVote?'Изгнаний в этом раунде: '+v.schedule[v.round-1]:'В этом раунде никого не изгоняют')+'</p></div></div>';
+      return '<div class="broadcast-round"><div class="broadcast-roundno">'+art("badge05","broadcast-insignia")+tvLabel('НОВЫЙ РАУНД')+'<strong>'+num(v.round)+'</strong><span>ИЗ '+v.rounds+'</span>'+(tvAbilityActive?tvAbilityStrip(tvAbilityActive):"")+'</div><div class="broadcast-discovery">'+tvLabel(secret?"РАНЕЕ СКРЫТАЯ ЗОНА":"НОВАЯ ИНФОРМАЦИЯ")+sheet(d)+(currentDiscoveryEntry()?.description?'<p class="winter-room-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+'<p>'+(v.hasVote?'Изгнаний в этом раунде: '+v.schedule[v.round-1]:'В этом раунде никого не изгоняют')+'</p></div></div>';
     }
     case "reveal":{
       const c=v.speakerStage!=="choose"&&v.lastRevealed?.card, order=v.order||[];
-      return '<div class="broadcast-reveal"><div class="broadcast-speaker">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+(c&&c.text.length>35?" extended-copy":"")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
+      return '<div class="broadcast-reveal"><div class="broadcast-speaker">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+(c&&c.text.length>35?" extended-copy":"")+(winterCardDetail(c)?" has-winter-detail":"")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
     }
     case "discussion":{
       const ability=tvCurrentAbility();
@@ -954,7 +955,7 @@ function stage() {
       return v.introBeat === "catastrophe"
         ? poster()
         : v.introBeat === "shelter"
-          ? title(art("badge11") + "Бункер № " + sc.id) + shelter()
+          ? title(art("badge11") + "Бункер № " + scenarioDisplayId(sc.id)) + shelter()
           : title(art("prop07") + "Мест всего " + v.capacity) +
             "<p>В первом раунде откройте профессию. Затем каждый круг выбирайте по одной карте и убеждайте остальных оставить вас в бункере.</p>" +
             tag(trait(15) + "Изгнания по раундам　" + v.schedule.join("　/　"));

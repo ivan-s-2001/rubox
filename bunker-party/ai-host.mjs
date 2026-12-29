@@ -1,4 +1,5 @@
 import {naturalCue} from "./voice-natural.mjs";
+import {winterGreeting,winterCatastropheRemark} from "./winter.mjs";
 import {paletteFor,ADULT_EXTRA,contextualPhrases} from "./voice-phrases.mjs";
 import { abilityMeta } from "./ability-catalog.ts";
 import { familyTextAllowed } from "./audience.mjs";
@@ -18,6 +19,7 @@ const categories = {
 };
 const abilityTitles = Object.freeze(Object.fromEntries(Object.entries(abilityMeta).map(([id,a])=>[id,a.title])));
 const currentDiscovery=v=>Array.isArray(v.discoveryEntries)?v.discoveryEntries.find(x=>x.round===v.round)?.text:v.discoveries?.at(-1);
+const currentDiscoveryNote=v=>Array.isArray(v.discoveryEntries)?v.discoveryEntries.find(x=>x.round===v.round)?.description:"";
 const quietPhases = new Set(["defense"]);
 const tidy = (x, max = 96) => String(x ?? "").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Cs}<>]/gu, " ").replace(/\s+/gu, " ").trim().slice(0, max);
 const quote = (x, max) => `«${tidy(x, max).replace(/[«»]/gu, "")}»`;
@@ -125,8 +127,9 @@ const adultRevealQuips=Object.freeze({
 const categoryKey = (c) => ({profession:"occupation",biology:"bio",fact:"facts",inventory:"baggage"}[c?.categoryId] || (Object.hasOwn(categories,c?.categoryId) ? c.categoryId : "facts"));
 function revealEvent(v,card) {
   const key = categoryKey(card);
-  const mode=modeOf(v);
-  return { kind:"reveal", mode, category:key,context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[`Характеристика: ${categories[key]}.`,sentence(spokenPublic(card?.text,mode,500))].filter(Boolean).join(" "), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
+  const mode=modeOf(v),baseReadout=[`Характеристика: ${categories[key]}.`,sentence(spokenPublic(card?.text,mode,500))].filter(Boolean).join(" ");
+  const detail=v.config?.newYear===true&&card?.revealed===true&&String(card.id).split(":").at(-1).startsWith("ny-")?sentence(spokenPublic(card.description,mode,500)):"";
+  return { kind:"reveal", mode, category:key,context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[baseReadout,detail].filter(Boolean).join(" "),...(detail?{editorialDetail:true,legacyReadout:baseReadout}:{}), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
     // Only the just-disclosed text, never the card object or full player projection.
     disclosed: tidy(card?.text,90) };
 }
@@ -150,7 +153,7 @@ function semanticFields(v,kind) {
     default:return {};
   }
 }
-function fullReadout(v,kind,fact,details={}){
+function fullReadout(v,kind,fact,details={},editorial=true){
   const mode=modeOf(v), read=(x,max)=>sentence(spokenPublic(x,mode,max));
   switch(kind){
     case "rules-survival":case "rules-cards":case "rules-discussion":case "rules-vote": {
@@ -158,10 +161,10 @@ function fullReadout(v,kind,fact,details={}){
       if(guide?.key!==kind.slice(6))return fact;
       return [read(guide.title,120),read(guide.lead,300),...(Array.isArray(guide.items)?guide.items.slice(0,4).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ")||fact;
     }
-    case "catastrophe": return [read(v.scenario?.title,120),read(v.scenario?.description,1000)].filter(Boolean).join(" ")||fact;
-    case "shelter": return [fact,read(v.scenario?.shelter,500),"Ограниченный ресурс. Не все смогут попасть внутрь."].filter(Boolean).join(" ");
+    case "catastrophe": return [editorial?read(winterGreeting(v),240):"",read(v.scenario?.title,120),read(v.scenario?.description,1000)].filter(Boolean).join(" ")||fact;
+    case "shelter": return [fact,read(editorial&&v.config?.newYear&&v.scenario?.shelterDescription?String(v.scenario.shelter||"").replace(/^\d+\s+мест(?:а)?,\s*/u,""):v.scenario?.shelter,500),"Ограниченный ресурс. Не все смогут попасть внутрь.",editorial?read(v.scenario?.shelterDescription,600):""].filter(Boolean).join(" ");
     case "briefing": return "В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.";
-    case "round": return [fact,read(currentDiscovery(v),500),v.hasVote?"Изгнаний в этом раунде: "+n(v.schedule?.[v.round-1])+".":"В этом раунде никого не изгоняют."].filter(Boolean).join(" ");
+    case "round": return [fact,read(currentDiscovery(v),500),editorial?read(currentDiscoveryNote(v),500):"",v.hasVote?"Изгнаний в этом раунде: "+n(v.schedule?.[v.round-1])+".":"В этом раунде никого не изгоняют."].filter(Boolean).join(" ");
     case "threat": return [fact,read(v.scenario?.finalChallenge,500)].filter(Boolean).join(" ");
     case "elimination": return [fact,v.result?.method==="draw"?"Исход определён жребием.":"", n(v.result?.ballots)>0?"Бюллетеней: "+n(v.result.ballots)+".":""].filter(Boolean).join(" ");
     default:return fact;
@@ -171,8 +174,8 @@ function event(v,kind,details={}) {
   const def=events[kind];
   if(!def)return null;
   const mode=modeOf(v);
-  const fact=def.fact(v,details);
-  return {kind,mode,fact,readout:fullReadout(v,kind,fact,details),quips:mode==="adult"?(adultQuips[kind]??def.quips):def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
+  const fact=def.fact(v,details),readout=fullReadout(v,kind,fact,details),legacyReadout=fullReadout(v,kind,fact,details,false),seasonalRemark=kind==="catastrophe"?spokenPublic(winterCatastropheRemark(v),mode,180):"";
+  return {kind,mode,fact,readout,...(readout!==legacyReadout?{legacyReadout}:{}),...(readout!==legacyReadout&&["shelter","round"].includes(kind)?{editorialDetail:true}:{}),...(seasonalRemark?{seasonalRemark}:{}),quips:mode==="adult"?(adultQuips[kind]??def.quips):def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
 }
 function seenKey(v) {
   return [v.gameId||"lobby",v.phase??"",v.introBeat??"",v.phaseId||"",v.activeId||"",v.speakerStage||""] .join("|");
@@ -383,7 +386,10 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       const cachedReadout=e.kind==="rules-discussion"&&v.config?.specialMode==="off"
         ? (e.readout||e.fact).replace("Спецкарта. В этой партии специальные карты отключены. ","")
         : e.readout||e.fact;
-      const fallbackText=[cachedReadout,picked].filter(Boolean).join(" ").slice(0,1600);
+      const fallbackText=[cachedReadout,e.seasonalRemark||(e.editorialDetail?"":picked)].filter(Boolean).join(" ").slice(0,1600);
+      // All additional editorial text is truthful and separately recorded. An
+      // older bank still reads the unchanged base description, not a wrong card.
+      const baseFallbackText=e.legacyReadout?[e.legacyReadout,picked].filter(Boolean).join(" ").slice(0,1600):undefined;
       const chooseNatural=(group,lines)=>{
         if(!lines.length)return "";
         const k=e.mode+"|"+group,seen=naturalHistory.get(k)||new Set();
@@ -392,7 +398,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
         const chosen=fresh[hash(key+"|"+group)%fresh.length];seen.add(chosen);naturalHistory.set(k,seen);lastNatural=chosen;return chosen;
       };
       const rendered=natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:[prefix,e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600)};
-      cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text,spokenText:rendered.spokenText,...(natural?{fallbackText}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
+      cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text,spokenText:rendered.spokenText,...(natural?{fallbackText,...(baseFallbackText?{baseFallbackText}:{})}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
       try{Promise.resolve(onCue({...cue})).catch(()=>{});}catch{}
     };
     if(!selector){finish(fallback,"script");return;}

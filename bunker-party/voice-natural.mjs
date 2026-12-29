@@ -134,7 +134,7 @@ export function naturalCue(e,v,name,choose){
    const prefix="Характеристика: "+cat+".",value=raw.startsWith(prefix)?raw.slice(prefix.length).trim():"";
    spoken=subtitle=[name?'Досье игрока «'+name+'».':"",value?cat+" — "+end(value):end(cat)].filter(Boolean).join(" ");
    // Only comments tied to visible item; sensitive/unknown categories stay factual.
-   const contextualLines=contextual(e,v);
+   const contextualLines=e.editorialDetail?[]:contextual(e,v);
    if(contextualLines.length){
      // Use the public turn order rather than consuming phrase history with
      // "speak/quiet" tokens. This keeps 3/4 of recognized professions and
@@ -149,7 +149,7 @@ export function naturalCue(e,v,name,choose){
    break;
  }
  case "catastrophe":
-   comment=remarks("catastrophe");break;
+   comment=e.seasonalRemark||remarks("catastrophe");break;
  case "shelter":{
    const shelter=clean(v.scenario?.shelter),m=/^\d+\s+мест(?:а)?,\s*(.*)$/u.exec(shelter);
    const capacity=Number(v.capacity),total=v.players?.length||0;
@@ -158,7 +158,7 @@ export function naturalCue(e,v,name,choose){
      spoken="В убежище "+places(capacity)+", а претендентов — "+total+". Площадь — "+end(metrics)+" Не все смогут попасть внутрь.";
      subtitle="В убежище "+places(capacity)+" на "+total+" претендентов.";
    }
-   comment=remarks("shelter");break;
+   if(e.editorialDetail){if(m&&Number.isInteger(capacity)&&capacity>0)spoken=[spoken,clean(v.scenario?.shelterDescription)].filter(Boolean).join(" ");comment="";}else comment=remarks("shelter");break;
  }
  case "discussion":spoken=subtitle=choose("discussion",liveLines("discussion",e.mode));break;
  case "ready":{const k=v.hasVote?"readyVote":"ready";spoken=subtitle=choose(k,liveLines(k,e.mode));break;}
@@ -182,7 +182,7 @@ export function naturalCue(e,v,name,choose){
    else if(discovery.startsWith("Резерв продовольствия"))lines=["Сроки хранения и распределение запасов теперь особенно важны.","Сопоставьте этот резерв с длительностью изоляции.","Учтите продовольствие в общем плане."];
    else if(discovery.startsWith("Инженерный сектор")||discovery.startsWith("Оснащение"))lines=["Проверьте, кто сможет работать с открытым оборудованием.","Посмотрите, каких навыков требует этот сектор.","Эти ресурсы пригодятся, если группа сумеет их использовать."];
    else if(discovery.startsWith("Секретная комната"))lines=["В убежище была ещё одна закрытая зона. Теперь она известна всем.","Проверьте, как эта находка меняет ваш план.","У группы появилась новая информация для оценки убежища."];
-   comment=lines.length?choose("round-"+discovery.split(" — ")[0],lines):remarks("round");break;
+   comment=e.editorialDetail?"":lines.length?choose("round-"+discovery.split(" — ")[0],lines):remarks("round");break;
  }
  case "ability":{
    // The immutable rules catalogue is public. Read the actual committed
