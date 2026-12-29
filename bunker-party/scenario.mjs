@@ -1,11 +1,14 @@
 import sc from "./sc.json" with { type: "json" };
 import { rng, hash } from "./rules.ts";
+import {familyDescriptions,familyScenarioIds,familySecretRooms,familyRooms,familyRisks} from "./audience.mjs";
 export function scenario(n, seed, scenarioId, options = {}) {
   const random = rng(hash("shelter:" + seed));
-  const pool =
+  let pool =
     "Арсенал|Герметичный изолятор|Запас медикаментов|Учебный центр|Инструментальная мастерская|Бар|Кинозал|Прачечная|Склад электроники|Тренажёрный зал|Гидропонная ферма|Химическая лаборатория|Четыре мотоцикла с топливом|Шахтёрское снаряжение|Операционная с роботом|Массажный кабинет|Зал медитации|Комната для интимных игр|Пост видеонаблюдения|Бассейн с имитацией солнца|Коллекция аниме|Компьютерный клуб|Архив сети с 2015 года|Выход в городские тоннели|Цех 3D-печати|Сервер с ИИ и ограниченным доступом|Разведывательные дроны|Подземная часовня|VR-зал на четверых|Кухня с роботами|Столярная мастерская|Кузница|Пивоварня|Синтезатор медикаментов|Искусственное звёздное небо|Зал единоборств|Студия звукозаписи|Ферма съедобных насекомых|Радиостанция|Пульт защитных турелей|Криокамера|Ремонтная станция|Спасательное снаряжение|Гараж с амфибией|Стоматологический робот|Пункт переливания крови".split(
       "|",
     );
+  const family=options.audience==="family";
+  if(family)pool=pool.filter(x=>familyRooms.has(x));
   const farms =
     "Гидропонная ферма|Грибная ферма|Ферма съедобных насекомых|Аквапоника|Рыбная ферма|Картофельная ферма|Аэропонная ферма|Теплица с подсветкой|Вертикальная овощная ферма|Ферма карликовых злаков|Ферма сверчков|Белковый биореактор|Культивируемое мясо".split(
       "|",
@@ -89,7 +92,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
             : 1;
       return x + (qty > 1 ? " × " + qty : "");
     });
-    let special = sc[i].secret_rooms,
+    let special = family?(familySecretRooms[sc[i].id]||[]):sc[i].secret_rooms,
       gear = needs ? [pick(farms)] : [],
       slots = Math.ceil(cap / 3) + (needs ? 1 : 0);
     let hidden = opt.secret
@@ -120,6 +123,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
       options.push(
         "Генератор выдаёт " + pick([35, 55, 60, 65, 70]) + "% мощности",
       );
+    if(family)options=options.filter(x=>familyRisks.has(x)||x.startsWith("Высота потолка")||x.startsWith("Генератор выдаёт"));
     const groups = [
       [1, 3, 4, 10, 16, 18],
       [8, 11, 13, 16, 25],
@@ -134,7 +138,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
       .map((k) => risks[k])
       .filter((x) => options.includes(x));
     let amount = opt.risk ? pick([0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4]) : 0;
-    let threats = amount && random() < 0.7 ? [pick(relevant)] : [];
+    let threats = amount && relevant.length && random() < 0.7 ? [pick(relevant)] : [];
     threats.push(
       ...sample(
         options.filter((x) => !threats.includes(x)),
@@ -175,11 +179,10 @@ export function scenario(n, seed, scenarioId, options = {}) {
     };
   }
 
-  const i =
-    scenarioId == null
-      ? int(0, sc.length - 1)
-      : sc.findIndex((o) => o.id === scenarioId);
+  const chosenId=scenarioId==null&&family?pick(familyScenarioIds):scenarioId;
+  const i = chosenId==null ? int(0,sc.length-1) : sc.findIndex(o=>o.id===chosenId);
   if (i < 0) throw Error("Неизвестный сценарий");
+  if(family&&!familyScenarioIds.includes(sc[i].id))throw Error("Этот сценарий доступен только в режиме 18+");
   const c = sc[i],
     s = generate(i, n, { secret: true, risk: true, damage: true, ...options });
   const describe = (a) =>
@@ -188,7 +191,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
     scenario: {
       id: c.id,
       title: c.title,
-      description: c.intro,
+      description: family?familyDescriptions[c.id]:c.intro,
       shelter:
         s.cap +
         (s.cap < 5 ? " места, " : " мест, ") +

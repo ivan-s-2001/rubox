@@ -32,6 +32,48 @@ const main = $("main"),
   title = (t) => "<h2>" + t + "</h2>",
   join = (a) => a.join(""),
   logo = '<b class="brand"><i>☢</i> БУНКЕР</b>';
+const narrationPlayback=screenTV ? import("/local-tts-tv.js").then(m=>m.createTVNarration()).catch(()=>null):null;
+let narrativeTimer=0,narrativeSerial=0,tvShotOpened=0,lastNarrationCue="";
+function tvCueKeys(data) {
+  if(data.paused)return [];
+  if(data.phase==="intro")return ["bunker.intro."+data.introBeat];
+  if(data.phase==="round")return ["bunker.round.open"];
+  if(data.phase==="reveal")return data.speakerStage==="choose"?["bunker.reveal.turn"]:[];
+  if(data.phase==="discussion")return ["bunker.discussion.open","bunker.reveal.card",...(data.eligible>0&&data.submitted===data.eligible?["bunker.discussion.ready"]:[]),...(data.lastAbility?.round===data.round?["bunker.ability.used"]:[])];
+  return ({vote:["bunker.vote.open"],runoff:["bunker.vote.tie"],elimination:["bunker.vote.elimination"],threat:["bunker.final.threat"],final:["bunker.final.result"]}[data.phase]||[]);
+}
+function markTVPublicFields(data) {
+  const stage=main.querySelector(".broadcast-stage,.broadcast-lobby");
+  if(stage){const keys=tvCueKeys(data);stage.dataset.cueKeys=keys.join(" ");stage.dataset.cueKey=keys[0]||"quiet";}
+  const fields={".broadcast-scene b":"scenario-title",".broadcast-catastrophe p":"scenario-description",".broadcast-metrics":"shelter",".broadcast-headmetrics":"shelter-summary",".broadcast-brief p":"round-rules",".broadcast-roundno strong":"round",".broadcast-roundno > span":"rounds",".broadcast-discovery":"discovery",".broadcast-order .on > span":"speaker-queue-position",".broadcast-card.unsealed .broadcast-kicker,.broadcast-open small":"revealed-category",".broadcast-card.unsealed .broadcast-title,.broadcast-open b":"revealed-card",".broadcast-ability":"ability-kind",".broadcast-footer .broadcast-count":"progress-count",".broadcast-poll":"result-counts",".broadcast-expelled":"eliminated-player",".broadcast-threat p":"challenge",".broadcast-survivors .broadcast-grid":"survivors"};
+  for(const [selector,field] of Object.entries(fields))for(const el of main.querySelectorAll(selector))el.dataset.publicField=field;
+  const count=main.querySelector(".broadcast-footer .broadcast-count");
+  if(count){count.dataset.capacity=String(data.capacity??0);count.dataset.total=String((data.players||data.roster||[]).length);count.dataset.submitted=String(data.submitted??0);count.dataset.eligible=String(data.eligible??0);}
+  const survivor=main.querySelector(".broadcast-survivors .broadcast-grid");if(survivor)survivor.dataset.survivorCount=String(data.survivors?.length??0);
+}
+function syncNarration(data) {
+  if(!data.tv||!narrationPlayback)return;
+  markTVPublicFields(data);
+  const seq=++narrativeSerial;clearTimeout(narrativeTimer);
+  const c=data.narrator?.cue;
+  const cue=data.narrator?.enabled===true&&c?.phaseId===data.phaseId&&tvCueKeys(data).includes(c.cueKey)?c:null;
+  const instruction=main.querySelector(".broadcast-instruction");
+  if(instruction?.classList.contains("broadcast-narration")){
+    instruction.textContent=instruction.dataset.baseText||"";
+    instruction.classList.remove("broadcast-narration");instruction.removeAttribute("role");
+  }
+  if((cue?.id||"")!==lastNarrationCue){lastNarrationCue=cue?.id||"";void narrationPlayback.then(p=>p?.sync(null));}
+  if(!cue)return;
+  const apply=()=>{
+    if(seq!==narrativeSerial||v?.phaseId!==cue.phaseId||v?.narrator?.cue?.id!==cue.id)return;
+    const el=main.querySelector(".broadcast-instruction");
+    if(el){el.dataset.baseText=el.textContent;el.textContent=cue.text;el.classList.add("broadcast-narration");el.setAttribute("role","status");}
+    const media=data.narration?.phaseId===data.phaseId&&data.narration?.cueId===cue.id?data.narration:null;
+    void narrationPlayback.then(p=>{if(seq===narrativeSerial)p?.sync(media);});
+  };
+  narrativeTimer=setTimeout(apply,Math.max(0,350-(performance.now()-tvShotOpened)));
+}
+window.addEventListener("pagehide",()=>{clearTimeout(narrativeTimer);narrativeSerial++;if(narrationPlayback)void narrationPlayback.then(p=>p?.close())});
 let v,
   me,
   boss,
@@ -126,10 +168,22 @@ function row(p, x = "") {
     "</div>"
   );
 }
+function narrationStatusText(n) {
+  const mode={script:"Сценарные реплики",ollama:"Локальный ИИ",cloudflare:"ИИ · внешний сервис",groq:"ИИ · внешний сервис"}[n.mode]||"Сценарные реплики";
+  const voice=!n.voiceAvailable?"Пока только титры":({off:"Локальный голос установлен",loading:"Подготовка голоса",synthesizing:"Готовится реплика",ready:"Голос готов",error:"Голос недоступен, останутся титры"}[n.voiceState]||"Пока только титры");
+  return mode+' · '+voice+(n.source?" · Последняя реплика: "+(n.source==="script"?"сценарная":"ИИ"):"");
+}
+function narrationControl() {
+  const n=v.narratorSettings;
+  if(!boss||!n)return "";
+  return btn("narration",art(n.enabled?"w02":"w03")+(n.enabled?"Выключить диктора":"Включить диктора"),"wide")+
+    '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>';
+}
 function settings() {
   return (
     title(art("w05") + "Настройки") +
-    join(
+    btn("set:audience", "Режим: "+(v.config.audience==="adult"?"18+":"Семейный")+"　"+art(v.config.audience==="adult"?"w02":"w03"),"wide")+
+    '<p class="hint">'+(v.config.audience==="adult"?"Взрослые темы и ситуативная ненормативная лексика.":"Без ненормативной лексики и откровенных тем в колоде; вымышленные катастрофы остаются.")+'</p>'+join(
       Object.entries({
         campVotes: "Голос изгнанных",
         secret: "Секретные комнаты",
@@ -150,7 +204,7 @@ function settings() {
       ),
     ) +
     "<p>Изменения сбросят готовность.</p>" +
-    manage()
+    narrationControl() + manage()
   );
 }
 function manage() {
@@ -435,7 +489,7 @@ function tvFooter() {
   return '<footer class="broadcast-footer"><div>'+status+'</div>'+(pct!==""?'<div class="broadcast-meter"><i style="width:'+pct+'%"></i></div>':"")+'<span class="broadcast-instruction">'+msg+'</span><b id="timer"></b></footer>';
 }
 function tvLobby() {
-  return '<section class="broadcast-lobby"><div class="broadcast-join">'+tvLabel('ПРОТОКОЛ ВЫЖИВАНИЯ')+'<h1>БУНКЕР</h1><p>Останутся не все.</p><aside><img alt="QR-код подключения" src="/qr'+network+'"><div><b>Подключись с телефона</b><span>'+esc(v.urls[network]?.replace("http://",""))+'</span><small>Та же сеть Wi-Fi</small></div></aside></div><div class="broadcast-lobby-roster">'+tvLabel('ПРИБЫЛИ '+ps.length+' ИЗ 16')+(ps.length?tvGroup(ps,p=>'<span class="'+(p.ready?"yes":"")+'">'+(p.id===v.leader?"Ведущий · ":"")+(p.ready?"✓ Готов":"Ожидание")+'</span>'):'<p>Ожидаем первых участников. Партия от четырёх игроков.</p>')+'</div></section>'+tvFooter();
+  return '<section class="broadcast-lobby"><div class="broadcast-join">'+tvLabel('ПРОТОКОЛ ВЫЖИВАНИЯ · '+(v.config.audience==="adult"?"18+":"СЕМЕЙНЫЙ"))+'<h1>БУНКЕР</h1><p>Останутся не все.</p><aside><img alt="QR-код подключения" src="/qr'+network+'"><div><b>Подключись с телефона</b><span>'+esc(v.urls[network]?.replace("http://",""))+'</span><small>Та же сеть Wi-Fi</small></div></aside></div><div class="broadcast-lobby-roster">'+tvLabel('ПРИБЫЛИ '+ps.length+' ИЗ 16')+(ps.length?tvGroup(ps,p=>'<span class="'+(p.ready?"yes":"")+'">'+(p.id===v.leader?"Ведущий · ":"")+(p.ready?"✓ Готов":"Ожидание")+'</span>'):'<p>Ожидаем первых участников. Партия от четырёх игроков.</p>')+'</div></section>'+tvFooter();
 }
 function tvBallots(r) {
   let total=Object.values(r?.counts||{}).reduce((a,b)=>a+b,0);
@@ -536,6 +590,7 @@ function tvCinematography() {
 function animateTV() {
   const k=tvShotKey(),
     a=v.lastAbility ? JSON.stringify(v.lastAbility):"";
+  if(k!==tvBeat)tvShotOpened=performance.now();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     if(k!==tvBeat) {
       tvCinematography();
@@ -838,7 +893,7 @@ function controls(inline = false) {
     (ph === "final"
       ? btn("lobby", art("sys13") + "В лобби", "gold wide")
       : advance) +
-    btn("manage", "Передать ведение", "wide")
+    narrationControl() + btn("manage", "Передать ведение", "wide")
   );
 }
 function labelItems(root) {
@@ -1205,8 +1260,18 @@ async function request(action) {
     )
       note("Настройки изменились. Подтверди готовность заново.");
     offset = data.clock - Date.now();
+    const narrationMenu=modal.dataset.menu;
     v = data;
+    if(v.phase==="lobby"&&chosen&&!v.scenarioOptions?.includes(chosen))chosen="";
     render(keep);
+    syncNarration(data);
+    const voiceStatus=modal.open&&modal.querySelector(".voice-status");
+    if(voiceStatus&&boss&&v.narratorSettings)voiceStatus.textContent=narrationStatusText(v.narratorSettings);
+    if(action?.type==="narration"&&boss){
+      if(narrationMenu==="settings"&&ph==="lobby"){show(settings());modal.dataset.menu="settings";}
+      else if(ph!=="lobby"){show(title("Ведущий")+controls());modal.dataset.menu="host";}
+      note(v.narratorSettings?.enabled?"Диктор включён":"Диктор отключён");
+    }
     if (action?.type === "settings" && boss && ph === "lobby") {
       show(settings());
       modal.dataset.menu = "settings";
@@ -1303,11 +1368,17 @@ document.onclick = (e) => {
       return show(title(art("prop05") + "Мои карты") + phoneHand());
     case "list":
       return show(title(art("badge06") + "Игроки") + join(ps.map(dossier)));
+    case "narration":
+      if(!boss||!v.narratorSettings)return;
+      a.value=!v.narratorSettings.enabled;
+      break;
     case "set":
       a.type = "settings";
       a.value = {
         [x]:
-          x === "pace"
+          x === "audience"
+            ? v.config.audience === "adult" ? "family" : "adult"
+            : x === "pace"
             ? v.config.pace === "fast"
               ? "standard"
               : "fast"

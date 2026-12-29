@@ -12,7 +12,7 @@ if(!lock){app.quit()}else{
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);
-   window=new BrowserWindow({title:'Бункер · локальная игра',width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
+   window=new BrowserWindow({title:'Бункер · локальная игра',width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{autoplayPolicy:"no-user-gesture-required",contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
    const allowed=url=>{try{return new URL(url).origin===origin}catch{return false}};
    window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
    for(const event of ['will-navigate','will-redirect'])window.webContents.on(event,(e,url)=>{if(!allowed(url))e.preventDefault()});

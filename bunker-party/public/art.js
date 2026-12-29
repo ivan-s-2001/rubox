@@ -205,10 +205,10 @@ function chooseStory() {
       '<div class="posters">' +
       join(
         titles.map((t, i) =>
-          btn(
+          v.scenarioOptions?.includes(num(i+1)) ? btn(
             "choose:" + num(i + 1),
             art("logo" + num(i + 1), "wordmark") + esc(t),
-          ),
+          ) : "",
         ),
       ) +
       "</div>",

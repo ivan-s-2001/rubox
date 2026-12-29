@@ -5,9 +5,11 @@ import { readFileSync } from "node:fs";
 import { lobby, view, dispatch } from "./session.mjs";
 import QR from "./qr/index.js";
 import { resolve } from "node:path";
+import { createNarrator, narratorSelectorFromEnv } from "./ai-host.mjs";
+import { createLocalTTS, readTTSConfig } from "./local-tts.mjs";
 
 // The CLI, packaged desktop and transport tests all use this exact server.
-export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP } = {}) {
+export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, narratorSelector } = {}) {
   if (!root) throw new Error("Укажите папку public");
   const host = { role: "host", id: "tv" },
     sessions = new Map();
@@ -44,6 +46,18 @@ let s = lobby(),
   leader = null;
 const seen = new Map();
 const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
+// Optional operator-provided local voice and explicitly configured selector.
+// Neither starts nor contacts a provider before the leader explicitly enables it.
+let selector = narratorSelector, config = voiceConfig;
+try { if (selector === undefined) selector=narratorSelectorFromEnv(); } catch { selector=undefined; }
+if (config === undefined) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
+let tts;
+try { tts=createLocalTTS({config}); } catch { tts=createLocalTTS(); }
+const narrator=createNarrator({enabled:false,selector,onCue:c=>tts.offer(c),onClear:()=>tts.clear()});
+const observeNarration=()=>{try{narrator.observe(view(s,null));}catch{/* optional observer may never block the game */}};
+const narratorMode=selector?.label && ["ollama","cloudflare","groq"].includes(selector.label)?selector.label:"script";
+const stampFor=(tv,isLeader)=>s.id+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-"+s.revision;
+
 const leaderTimer = setInterval(() => {
   const now = Date.now();
   let onlineChanged = false;
@@ -63,8 +77,11 @@ const leaderTimer = setInterval(() => {
   }
 }, 2000);
 const phaseTimer = setInterval(() => {
-  if (s.game?.deadline && Date.now() >= s.game.deadline)
+  if (s.game?.deadline && Date.now() >= s.game.deadline) {
+    const revision=s.revision;
     s = dispatch(s, host, { type: "tick", phaseId: s.game.phaseId });
+    if(s.revision!==revision)observeNarration();
+  }
 }, 150);
 const server = http.createServer(async (req, res) => {
     if (!local(req.socket.remoteAddress)) {
@@ -79,7 +96,7 @@ const server = http.createServer(async (req, res) => {
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
+      "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'",
     );
     if (
       ![
@@ -96,6 +113,13 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     try {
+      const audioMatch=/^\/tts-audio\/([a-f0-9-]{36})$/i.exec(path);
+      if(audioMatch){
+        const wav=req.method==="GET"&&tv&&tts.media(audioMatch[1],{tv:true});
+        if(!wav){res.writeHead(404);return res.end();}
+        res.writeHead(200,{"Content-Type":"audio/wav","Content-Length":wav.length,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
+        return res.end(wav);
+      }
       if (path === "/api") {
         res.setHeader("Cache-Control", "no-store");
         res.setHeader("Content-Type", "application/json");
@@ -141,7 +165,14 @@ const server = http.createServer(async (req, res) => {
               s.roster.some((p) => p.avatar === a.avatar))
           )
             throw Error("Выберите свободный портрет");
-          if (a.type === "transfer") {
+          const beforeRevision=s.revision;
+          if (a.type === "narration") {
+            if(id!==leader || a.phaseId!==view(s).phaseId || typeof a.value!=="boolean")throw Error("Настройка доступна только ведущему текущего этапа");
+            // Silence on any explicit disable; no voice files, paths or model keys accepted over LAN.
+            if(tts.status().available)tts.setEnabled(a.value,true);
+            narrator.setEnabled(a.value,true);
+            s.revision++;
+          } else if (a.type === "transfer") {
             if (
               id !== leader ||
               a.phaseId !== view(s).phaseId ||
@@ -174,8 +205,10 @@ const server = http.createServer(async (req, res) => {
             if (!leader && a.type === "join") leader = id;
           }
           if (a.type === "join") Object.assign(s.roster.at(-1), { avatar: a.avatar, online: true });
+          if(s.revision!==beforeRevision)observeNarration();
         }
-        if (req.url === "/api?" + s.id + "-" + s.revision) {
+        const stamp=stampFor(tv,id===leader);
+        if (req.url === "/api?" + stamp) {
           res.writeHead(204);
           return res.end();
         }
@@ -186,7 +219,8 @@ const server = http.createServer(async (req, res) => {
             mine,
             tv,
             leader,
-            stamp: s.id + "-" + s.revision,
+            stamp,
+            ...(tv ? {narrator:narrator.snapshot(),narration:tts.status({tv:true})} : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
             clock: Date.now(),
             urls: tv ? urls : [],
           }),
@@ -218,6 +252,7 @@ const server = http.createServer(async (req, res) => {
     }
   });
   const close = () => {
+    narrator.close();tts.close();
     clearInterval(leaderTimer);
     clearInterval(phaseTimer);
     return new Promise((done, reject) => {
@@ -236,6 +271,7 @@ const server = http.createServer(async (req, res) => {
       });
     });
   } catch (error) {
+    narrator.close();tts.close();
     clearInterval(leaderTimer);
     clearInterval(phaseTimer);
     throw error;

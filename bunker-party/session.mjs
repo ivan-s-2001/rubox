@@ -8,6 +8,7 @@ import {
 import { scenario } from "./scenario.mjs";
 import classic from "./classic.json" with { type: "json" };
 import { randomUUID } from "node:crypto";
+import {familyPack,adultPack,familyTextAllowed,scenarioIdsFor} from "./audience.mjs";
 export function lobby(id = randomUUID()) {
   return {
     id,
@@ -16,6 +17,7 @@ export function lobby(id = randomUUID()) {
     revision: 0,
     serial: 0,
     config: {
+      audience: "family",
       specialMode: "mixed",
       campVotes: true,
       pace: "standard",
@@ -29,6 +31,7 @@ export function view(s, viewer = null) {
   const shared = {
     revision: s.revision,
     config: { ...s.config },
+    scenarioOptions: scenarioIdsFor(s.config.audience),
     roster: structuredClone(s.roster),
   };
   if (!s.game)
@@ -45,6 +48,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   if (!host && actor.role !== "player") throw Error("Недопустимая роль");
   if (a.phaseId !== (s.game?.phaseId ?? s.id + ":lobby:" + s.serial))
     throw Error("Этот этап завершён");
+  if(s.config.audience==="family"&&["join","advice"].includes(a.type)&&!familyTextAllowed(a.value))throw Error("Семейный режим: выберите выражение без ненормативной лексики и откровенных тем");
   const next = { ...s, revision: s.revision + 1 };
   if (host && a.type === "lobby" && s.game?.phase === "final")
     return {
@@ -82,7 +86,9 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     for (const [key, value] of Object.entries(a.value)) {
       if (
         !Object.hasOwn(config, key) ||
-        !(key === "specialMode"
+        !(key === "audience"
+          ? ["family","adult"].includes(value)
+          : key === "specialMode"
           ? ["abilities", "mixed"].includes(value)
           : key === "pace"
             ? ["fast", "standard"].includes(value)
@@ -91,6 +97,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
         throw Error("Неверная настройка");
       config[key] = value;
     }
+    if(config.audience==="family"&&s.roster.some(p=>!familyTextAllowed(p.name)))throw Error("Семейный режим: сначала удалите участника с неподходящим именем, он сможет войти снова");
     return {
       ...next,
       config,
@@ -112,7 +119,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
       );
     const game = createGame({
       ...s.config,
-      pack: { ...classic, scenarios: [cat] },
+      pack: { ...(s.config.audience==="family"?familyPack(classic):adultPack(classic)), scenarios: [cat] },
       playerIds: s.roster.map((x) => x.id),
       gameId: s.id + "-" + s.serial,
       seed,

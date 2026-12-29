@@ -151,7 +151,7 @@ def run(n, pw):
         ids=[st(i)['mine'] for i in range(n)]
         shot('lobby',st())
         # select scenario through host UI
-        p=pgs[0]; sync(p,st());p.locator('[data-key=stories]').click();p.locator('[data-key="choose:01"]').click();p.wait_for_timeout(150)
+        p=pgs[0]; sync(p,st());p.locator('[data-key=stories]').click();p.locator('[data-key="choose:05"]').click();p.wait_for_timeout(150)
         for i in range(n):act(i,'ready',value=True)
         s=browser_click(0,'start')
         firstvote=True; turns=0; votes=0; rounds=0; maxsteps=380

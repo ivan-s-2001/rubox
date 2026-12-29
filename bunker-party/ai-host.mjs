@@ -1,0 +1,357 @@
+import { DEFAULT_DIRECTOR, directorCue, directorSystem, loadDirectorProfile } from "./ai-director.mjs";
+import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { randomUUID } from "node:crypto";
+// A local-only, bounded cinematic commentator. Input is getPublicView/view(s,null),
+// NEVER the authoritative Game, a player view, a client request, or a request cookie.
+// A model selects one original non-factual line from a contextual palette. All facts
+// (names, counts, result, public card) come from the server, not from model output.
+const DEFAULT_URL = "http://127.0.0.1:11434";
+export const DEFAULT_HOST_MODEL = "qwen3:1.7b";
+const categories = {
+  profession: "Профессия", occupation: "Профессия", biology: "Биология", bio: "Биология", health: "Здоровье",
+  hobby: "Увлечение", baggage: "Багаж", facts: "Личный факт", fact: "Личный факт",
+};
+const abilityTitles = {
+  revealOwn: "Козырь на стол", revealOther: "Без секретов", rerollOwn: "Переписать досье",
+  peekOther: "Чужой секрет", swapHidden: "Секретный обмен", doubleVote: "Весомый голос",
+};
+const quietPhases = new Set(["defense"]);
+const tidy = (x, max = 96) => String(x ?? "").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Cs}<>]/gu, " ").replace(/\s+/gu, " ").trim().slice(0, max);
+const quote = (x, max) => `«${tidy(x, max).replace(/[«»]/gu, "")}»`;
+const n = (x, min = 0, max = 32) => Number.isInteger(x) && x >= min && x <= max ? x : 0;
+const player = (v, id) => v.players?.find((p) => p.id === id);
+const modeOf=v=>v.config?.audience==="adult"?"adult":"family";
+const events = {
+  catastrophe: {
+    quips: ["Спокойствие. Пока ещё есть время.", "Приятного в сводке мало.", "План Б становится планом А."],
+    fact: () => "Катастрофа объявлена.",
+  },
+  shelter: {
+    quips: ["Здесь пригодится не только оптимизм.", "Места ценнее обещаний.", "Придётся познакомиться поближе."],
+    fact: (v) => `Убежище рассчитано на ${n(v.capacity)} из ${n(v.players?.length)} участников.`,
+  },
+  briefing: {
+    quips: ["Убедительный аргумент пригодится каждому.", "Досье иногда удивляет владельца.", "Слова тоже могут спасать."],
+    fact: () => "В первом раунде открывайте профессию.",
+  },
+  round: {
+    quips: ["Теперь ставки чуть выше.", "Не торопитесь с выводами.", "Иногда важна самая неожиданная деталь."],
+    fact: (v) => `Раунд ${n(v.round)} из ${n(v.rounds)}.`,
+  },
+  turn: {
+    quips: ["Любопытно, чем удивит новое досье.", "Слушаем внимательно.", "Время для хорошего аргумента."],
+    fact: () => "Следующее досье.",
+  },
+  discussion: {
+    quips: ["Соберите аргументы, а не ярлыки.", "Редкий талант порой оказывается самым ценным.", "Сомнения сейчас полезнее уверенности."],
+    fact: () => "Обсудите открытые сведения.",
+  },
+  ready: {
+    quips: ["Пора перестать гадать.", "Делаем вдох и собираемся.", "Решения требуют ответственности."],
+    fact: (v) => v.hasVote ? "Все готовы перейти к голосованию." : "Все готовы продолжить раунд.",
+  },
+  ability: {
+    quips: ["Поворот, которого никто не планировал.", "Протокол потребует поправки.", "Ах вот как. Принято к сведению."],
+    fact: (_v,e) => `Особое условие: ${quote(abilityTitles[e.abilityKind] || "Спецкарта")}.`,
+  },
+  vote: {
+    quips: ["Коллективная ответственность — вещь неудобная.", "Теперь аргументы проверяются выбором.", "Никто не обещал лёгкого решения."],
+    fact: () => "Началось тайное голосование.",
+  },
+  runoff: {
+    quips: ["С первого раза не договорились.", "Ещё один шанс подумать.", "Протокол возвращается на досмотр."],
+    fact: () => "Началось повторное голосование.",
+  },
+  elimination: {
+    quips: ["Решение принято. Движемся дальше.", "Трудный выбор, и он уже сделан.", "Да уж. Условия суровые."],
+    fact: (v) => v.result?.eliminatedId && player(v,v.result.eliminatedId)
+      ? "Решено: один участник уходит на поверхность." : "Голосование завершено.",
+  },
+  threat: {
+    quips: ["Последний совет может оказаться решающим.", "Теперь пригодится хороший план.", "Здесь уже не до красивых обещаний."],
+    fact: () => "Последнее испытание. Отправьте свой совет с телефона.",
+  },
+  final: {
+    quips: ["Протокол закрыт. Спасибо за службу.", "Двери закрываются. Остальное — новая история.", "Вот и всё. До следующего испытания."],
+    fact: (v) => `Партия завершена. В убежище: ${n(v.survivors?.length)} участников.`,
+  },
+};
+const revealQuips = {
+  occupation: ["Одной записи в трудовой мало.", "Профессия — хороший повод для разговора.", "Навыки важнее красивого диплома."],
+  bio: ["Биология любит преподносить сюрпризы.", "В досье всё сложнее, чем кажется.", "Факты стоят внимания."],
+  health: ["Медицина — аргумент серьёзный.", "Здесь важно не делать поспешных выводов.", "Досье требует аккуратного чтения."],
+  hobby: ["Вот откуда берутся неожиданные аргументы.", "Увлечение иногда становится навыком выживания.", "Не каждая привычка бесполезна."],
+  baggage: ["Интересная находка в багаже.", "Важно понять, что с этим можно сделать.", "Ресурсы ценят не по размеру чемодана."],
+  facts: ["Теперь у досье есть ещё одна деталь.", "Здесь стоит быть внимательнее.", "Необычный аргумент тоже аргумент."],
+};
+// Original reviewed banks: family is never derived by censoring adult language.
+const adultQuips=Object.freeze({
+  catastrophe:["Ну всё, приехали. План Б тоже пошёл к чёрту.","Вот же дерьмо. Но действовать ещё можно.","Пиздец по протоколу. Паника пока необязательна."],
+  shelter:["Мест мало, а оптимизма до хрена.","Недобор коек — хреновый сюрприз.","Убежище не резиновое, чёрт возьми."],
+  briefing:["Громкое обещание — ещё не охрененный аргумент.","Без паники. Раскройте карту, дальше разберёмся.","Ну что, хватит трепаться про везение."],
+  round:["Вот теперь начинается интересная хреновина.","Чёрт, ещё одна неизвестная. Разбираемся.","Новый раунд, новые аргументы. Поехали."],
+  turn:["Смотрим, что за чертовщина в досье.","Следующая карта. Без паники, блин.","Давайте уже разберёмся с очередной загадкой."],
+  discussion:["Не превращайте аргументы в базар. Чёрт возьми.","Сравним карты, а не количество громких слов.","Пора разбираться, что за хрень нам досталась."],
+  ready:["Наконец-то. Чёрт с сомнениями, пора решать.","Все готовы. Можно двигаться дальше.","Ну вот, ещё немного и дело сдвинется."],
+  ability:["Вот это поворот, чёрт возьми.","Какого хрена? Протокол придётся поправить.","Класс. Только этого поворота не хватало."],
+  vote:["Ну всё, пришло время охрененно трудного выбора.","Тайна бюллетеня, никаких разговоров о выборе.","Чёрт, легко от такого решения не станет."],
+  runoff:["Голоса разошлись. Вот же блин.","Чёрт, опять к выбору. Спокойно.","Ничего не поделаешь. Ещё один заход."],
+  elimination:["Тяжёлое решение. Без лишнего шума.","Хреновое дело, но протокол закрыт.","Чёрт возьми. Дальше только по игре."],
+  threat:["Вот это задачка, чёрт возьми.","Ну, ещё одна хреновина напоследок.","Последний рывок. Давайте без лишней суеты."],
+  final:["Вот и всё. Чёрт, непросто было.","Протокол закрыт. Спасибо всем.","Ну что, выживание — не хрен собачий."],
+});
+const adultRevealQuips=Object.freeze({
+  occupation:["Вот это поворот в трудовой книжке, чёрт возьми.","От дипломов, блин, зависит не вся жизнь.","Резюме убежища — штука непростая."],
+  bio:["Досье бывает чертовски неожиданным.","Факты важнее предположений, чёрт возьми.","Не будем спешить с выводами."],
+  health:["Вот почему с выводами лучше не спешить, чёрт возьми.","Медицинское досье — не повод для балагана.","Серьёзный пункт. Тут без фигни."],
+  hobby:["Внезапно пригодилась ещё одна чертовщина.","Хобби и выживание — интересная смесь, блин.","Надо понять, что из этого можно сделать."],
+  baggage:["Вот это содержимое чемодана, чёрт возьми.","Главное — не набрать лишней хреновины.","Интересно, пригодится ли находка."],
+  facts:["В архиве снова сюрпризы, чёрт возьми.","Блин, досье всё никак не перестаёт удивлять.","Ещё один необычный факт к размышлению."],
+});
+const categoryKey = (c) => ({profession:"occupation",biology:"bio",fact:"facts",inventory:"baggage"}[c?.categoryId] || (Object.hasOwn(categories,c?.categoryId) ? c.categoryId : "facts"));
+function revealEvent(v,card) {
+  const key = categoryKey(card);
+  const mode=modeOf(v);
+  return { kind:"reveal", mode, category:key,context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
+    // Only the just-disclosed text, never the card object or full player projection.
+    disclosed: tidy(card?.text,90) };
+}
+function publicContext(v){return {alive:n(v.players?.filter(p=>p.alive===true).length),total:n(v.players?.length),capacity:n(v.capacity),rounds:n(v.rounds),submitted:n(v.submitted),eligible:n(v.eligible),hasVote:v.hasVote===true};}
+function semanticFields(v,kind) {
+  switch(kind) {
+    case "catastrophe": return {"scenario-title":tidy(v.scenario?.title,72),"scenario-description":tidy(v.scenario?.description,120)};
+    case "shelter": return {shelter:tidy(v.scenario?.shelter,120),capacity:n(v.capacity),total:n(v.players?.length)};
+    case "briefing": return {"round-rules":"В первом раунде открывают профессию."};
+    case "round": return {round:n(v.round),rounds:n(v.rounds),discovery:tidy(v.discoveries?.at(-1),90)};
+    case "turn": return {round:n(v.round)};
+    case "discussion": return {round:n(v.round)};
+    case "ready": return {submitted:n(v.submitted),eligible:n(v.eligible),"has-vote":v.hasVote===true};
+    case "ability": return {"ability-kind":Object.hasOwn(abilityTitles,v.lastAbility?.kind)?v.lastAbility.kind:null,round:n(v.round)};
+    case "vote": return {round:n(v.round),eligible:n(v.eligible)};
+    case "runoff": return {ballot:n(v.ballot)};
+    case "elimination": return {"decision-method":["majority","runoff","draw"].includes(v.result?.method)?v.result.method:null,"result-counts":Object.values(v.result?.counts??{}).map(x=>n(x)).sort((a,b)=>b-a).slice(0,16)};
+    case "threat": return {challenge:tidy(v.scenario?.finalChallenge,120)};
+    case "final": return {"survivor-count":n(v.survivors?.length),round:n(v.round)};
+    default:return {};
+  }
+}
+function event(v,kind,details={}) {
+  const def=events[kind];
+  if(!def)return null;
+  const mode=modeOf(v);
+  return {kind,mode,fact:def.fact(v,details),quips:mode==="adult"?(adultQuips[kind]??def.quips):def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
+}
+function seenKey(v) {
+  return [v.gameId||"lobby",v.phase??"",v.introBeat??"",v.phaseId||"",v.activeId||"",v.speakerStage||""] .join("|");
+}
+function stageKey(v) {
+  return [v.gameId||"lobby",v.phase,v.introBeat||"",v.round||0, v.phase==="vote"||v.phase==="runoff"||v.phase==="elimination"?v.ballot||0:0].join("|");
+}
+function publicCard(v) {
+  const r=v.lastRevealed;
+  if (!r?.card?.revealed || !player(v,r.playerId)?.revealed?.some((c)=>c.id===r.card.id&&c.revealed)) return null;
+  return r.card;
+}
+export function isTalking(v) { return quietPhases.has(v.phase) || (v.phase==="reveal"&&v.speakerStage==="speaking"); }
+function makePublicPrompt(e,cloud=false) {
+  // No raw names, IDs, secrets, input cookies, or votes. Only safe enums/numbers,
+  // plus the one already explicitly public card as untrusted quoted data.
+  const scene=directorCue(e), raw=e.context||{}, fields={};
+  const context={alive:n(raw.alive),total:n(raw.total),capacity:n(raw.capacity)};
+  for(const key of scene.fields){
+    const val=e.fields?.[key]??(key==="revealed-card"?e.disclosed:undefined);
+    if(typeof val==="number")fields[key]=n(val);
+    else if(typeof val==="boolean")fields[key]=val;
+    else if(key==="result-counts"&&Array.isArray(val))fields[key]=val.slice(0,16).map(x=>n(x));
+    else if(key==="ability-kind"&&Object.hasOwn(abilityTitles,val))fields[key]=val;
+    else if(key==="decision-method"&&["majority","runoff","draw"].includes(val))fields[key]=val;
+    else if(!cloud&&typeof val==="string")fields[key]=tidy(val,120);
+  }
+  return JSON.stringify({ event:e.kind, cueKey:scene.cueKey, mode:e.mode==="adult"?"adult":"family", round:n(e.round), ...(Object.hasOwn(revealQuips,e.category)?{category:e.category}:{}), publicContext:context, publicFields:fields, options:e.quips });
+}
+export function localOllama({url=DEFAULT_URL, model=DEFAULT_HOST_MODEL, fetcher=fetch, timeoutMs=2200, director=DEFAULT_DIRECTOR} = {}) {
+  const dest=new URL(url);
+  if(dest.protocol!=="http:" || !["127.0.0.1","[::1]"].includes(dest.hostname) || dest.username || dest.password || (dest.pathname!=="/"&&dest.pathname!=="") || dest.search || dest.hash)
+    throw new Error("ИИ-ведущий: разрешён только локальный Ollama (127.0.0.1 или ::1)");
+  if(!["qwen3:1.7b","qwen3:4b-instruct","qwen3.5:2b","qwen3.5:2b-q4_K_M"].includes(model)) throw new Error("Недопустимая локальная модель");
+  return { label:"ollama", async select(e,signal) {
+    const max=e.quips.length-1;
+    const ctl=new AbortController();
+    const forward=()=>ctl.abort();
+    if(signal?.aborted)ctl.abort(); else signal?.addEventListener("abort",forward,{once:true});
+    const timer=setTimeout(()=>ctl.abort(),timeoutMs);
+    try {
+      const res=await fetcher(new URL("/api/chat",dest),{method:"POST",redirect:"error",signal:ctl.signal,
+        headers:{"content-type":"application/json"},body:JSON.stringify({model,stream:false,think:false,keep_alive:"15m",format:{type:"object",properties:{choice:{type:"integer",minimum:0,maximum:max}},required:["choice"],additionalProperties:false},options:{num_ctx:1024,num_predict:14,temperature:0.35},messages:[{role:"system",content:directorSystem(e,director)},{role:"user",content:makePublicPrompt(e)}]})});
+      if(!res.ok)throw Error("Ollama unavailable");
+      const raw=await res.text();
+      if(raw.length>16000)throw Error("Ответ слишком длинный");
+      const body=JSON.parse(raw);
+      if(body?.remote===true || body?.model?.toLowerCase?.().includes("cloud"))throw Error("Модель не локальная");
+      const content=body.message?.content;
+      if(typeof content!=="string"||content.length>120)throw Error("Неверный ответ");
+      const val=JSON.parse(content);
+      if(Object.keys(val||{}).length!==1 || !Number.isInteger(val.choice) || val.choice<0 || val.choice>max)throw Error("Неверный выбор");
+      return val.choice;
+    } finally {clearTimeout(timer);signal?.removeEventListener("abort",forward);}
+  }};
+}
+// Only explicit opt-in can enable cloud selection. No text from imported cards,
+// no player names, IDs, scenario titles, secrets or actual player speech leave PC.
+// Local cap (8/min, 80 UTC/day) is conservative but does not prove provider billing
+// state or protect concurrent use of the same key outside the game.
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+export const GROQ_HOST_MODEL = "qwen/qwen3.8-27b";
+const quota = (path, clock, daily=80, minute=8, maxDaily=80, maxMinute=8) => {
+  if(typeof path!=="string"||!path.trim())throw Error("Файл лимита обязателен для облачной озвучки");
+  daily=Math.min(maxDaily,Math.max(1,Math.trunc(daily)));minute=Math.min(maxMinute,Math.max(1,Math.trunc(minute)));
+  if(!Number.isFinite(daily)||!Number.isFinite(minute))throw Error("Некорректный лимит");
+  return (cost=1) => {
+    if(!Number.isInteger(cost)||cost<1)throw Error("Некорректная стоимость");
+    const t=clock(), day=new Date(t).toISOString().slice(0,10);
+    let state={day,count:0,requests:[]};
+    try{state=JSON.parse(readFileSync(path,"utf8"));}
+    catch(e){if(e.code!=="ENOENT")throw Error("Не удалось прочитать локальный лимит");}
+    if(typeof state.day!=="string"||!Number.isInteger(state.count)||state.count<0||!Array.isArray(state.requests)||state.requests.some(x=>!Number.isFinite(x)))throw Error("Некорректный локальный лимит");
+    if(state.day!==day){state.day=day;state.count=0;}
+    state.requests=state.requests.filter(x=>t-x<60000); // backwards clocks fail closed
+    if(state.count+cost>daily||state.requests.length>=minute)throw Error("Локальный лимит запросов исчерпан");
+    state.count+=cost;state.requests.push(t);
+    mkdirSync(dirname(path),{recursive:true});
+    const temp=path+"."+randomUUID()+".tmp";
+    writeFileSync(temp,JSON.stringify(state),{mode:0o600});renameSync(temp,path);
+  };
+};
+export function groqHost({ apiKey, consent=false, freeTierConfirmed=false, budgetPath, clock=Date.now, fetcher=fetch, timeoutMs=1500, daily=80, minute=8, director=DEFAULT_DIRECTOR }={}) {
+  if(consent!==true||freeTierConfirmed!==true||typeof apiKey!=="string"||apiKey.length<12||apiKey.length>512||/[\r\n]/.test(apiKey))
+    throw Error("Требуются добровольное согласие, бесплатный тариф и локальный ключ Groq");
+  const consume=quota(budgetPath,clock,daily,minute);
+  let cooldownUntil=0;
+  return {label:"groq",async select(e,signal) {
+    if(signal?.aborted)throw Error("Отменено");
+    if(clock()<cooldownUntil)throw Error("Пауза облачного ведущего");
+    consume();
+    const max=e.quips.length-1,ctl=new AbortController(),forward=()=>ctl.abort();
+    if(signal?.aborted)ctl.abort();else signal?.addEventListener("abort",forward,{once:true});
+    const timer=setTimeout(()=>ctl.abort(),timeoutMs);
+    try {
+      const res=await fetcher(GROQ_URL,{method:"POST",redirect:"error",signal:ctl.signal,
+        headers:{authorization:"Bearer "+apiKey,"content-type":"application/json"},body:JSON.stringify({model:GROQ_HOST_MODEL,stream:false,reasoning_effort:"none",max_completion_tokens:18,temperature:0.3,response_format:{type:"json_schema",json_schema:{name:"comment",strict:true,schema:{type:"object",properties:{choice:{type:"integer",minimum:0,maximum:max}},required:["choice"],additionalProperties:false}}},messages:[{role:"system",content:directorSystem(e,director)},{role:"user",content:makePublicPrompt(e,true)}]})});
+      if(!res.ok){cooldownUntil=clock()+(res.status===429?60000:5000);throw Error("Облачный ведущий недоступен");}
+      const raw=await res.text();if(raw.length>16000)throw Error("Ответ слишком длинный");
+      const content=JSON.parse(raw).choices?.[0]?.message?.content;
+      if(typeof content!=="string"||content.length>120)throw Error("Неверный ответ");
+      const val=JSON.parse(content);
+      if(Object.keys(val||{}).length!==1||!Number.isInteger(val.choice)||val.choice<0||val.choice>max)throw Error("Неверный выбор");
+      return val.choice;
+    } catch {throw Error("Облачный ведущий недоступен");}
+    finally{clearTimeout(timer);signal?.removeEventListener("abort",forward);}
+  }};
+}
+export const CF_HOST_MODEL = "@cf/zai-org/glm-4.7-flash";
+export function cloudflareHost({accountId,apiToken,consent=false,freeTierConfirmed=false,budgetPath,clock=Date.now,fetcher=fetch,timeoutMs=1800,daily=8000,minute=16,director=DEFAULT_DIRECTOR}={}) {
+  if(consent!==true||freeTierConfirmed!==true||typeof accountId!=="string"||!(/^[a-f0-9]{32}$/i).test(accountId)||typeof apiToken!=="string"||apiToken.length<12||apiToken.length>512||/[\r\n]/.test(apiToken))
+    throw Error("Требуются добровольное согласие, бесплатный тариф и локальные данные Cloudflare");
+  const consume=quota(budgetPath,clock,daily,minute,8000,16);
+  let cooldownUntil=0;
+  return {label:"cloudflare",async select(e,signal){
+    if(signal?.aborted||clock()<cooldownUntil)throw Error("Облачный ведущий недоступен");
+    const messages=[{role:"system",content:directorSystem(e,director)},{role:"user",content:makePublicPrompt(e,true)}];
+    const max=e.quips.length-1,ctl=new AbortController(),forward=()=>ctl.abort();
+    // Conservative upper estimate: UTF-8 bytes + protocol overhead per input token
+    // and up to 24 output tokens. Cloudflare account must remain on Workers Free.
+    consume(Math.ceil((Buffer.byteLength(JSON.stringify(messages),"utf8")+128)*0.0055+24*0.0364));
+    if(signal?.aborted)ctl.abort();else signal?.addEventListener("abort",forward,{once:true});
+    const timer=setTimeout(()=>ctl.abort(),timeoutMs);
+    try {
+      const res=await fetcher("https://api.cloudflare.com/client/v4/accounts/"+accountId+"/ai/v1/chat/completions",{method:"POST",redirect:"error",signal:ctl.signal,
+        headers:{authorization:"Bearer "+apiToken,"content-type":"application/json"},body:JSON.stringify({model:CF_HOST_MODEL,stream:false,max_completion_tokens:24,reasoning_effort:"none",temperature:0.3,messages})});
+      if(!res.ok){cooldownUntil=clock()+(res.status===429?60000:5000);throw Error("Недоступен");}
+      const raw=await res.text();if(raw.length>16000)throw Error("Ответ слишком длинный");
+      const content=JSON.parse(raw).choices?.[0]?.message?.content;
+      if(typeof content!=="string"||content.length>120)throw Error("Неверный ответ");
+      const val=JSON.parse(content);
+      if(Object.keys(val||{}).length!==1||!Number.isInteger(val.choice)||val.choice<0||val.choice>max)throw Error("Неверный выбор");
+      return val.choice;
+    } catch {throw Error("Облачный ведущий недоступен");}
+    finally{clearTimeout(timer);signal?.removeEventListener("abort",forward);}
+  }};
+}
+export function narratorSelectorFromEnv(env=process.env,opts={}) {
+  const provider=env.RUBOX_AI_PROVIDER;
+  const director=loadDirectorProfile(env.RUBOX_AI_DIRECTOR_PROFILE);
+  if(provider==="ollama")return localOllama({url:env.RUBOX_OLLAMA_URL||DEFAULT_URL,model:env.RUBOX_OLLAMA_MODEL||DEFAULT_HOST_MODEL,director,...opts});
+  if(provider==="groq"||provider==="cloudflare"){
+    const cfg={consent:env.RUBOX_AI_CLOUD_CONSENT==="1",freeTierConfirmed:env.RUBOX_AI_FREE_TIER==="1",budgetPath:env.RUBOX_AI_BUDGET_PATH&&env.RUBOX_AI_BUDGET_PATH+"."+provider,director,...opts};
+    return provider==="groq"?groqHost({...cfg,apiKey:env.RUBOX_GROQ_API_KEY}):cloudflareHost({...cfg,accountId:env.RUBOX_CF_ACCOUNT_ID,apiToken:env.RUBOX_CF_API_TOKEN});
+  }
+  return undefined;
+}
+function hash(s) {let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+export function createNarrator({enabled=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400} = {}) {
+  let revision=0, cue=null, pending=null, serial=0, prevStage="", prevShot="", prevGame="", lastAt=-Infinity, lastRevealKey="", heldReveal=null, lastAbility="", readyRound="", closed=false;
+  const used=new Set();
+  function clear(){const existed=!!pending||!!cue;if(pending){pending.abort(); pending=null;} if(cue){cue=null;revision++;}if(existed)try{onClear();}catch{} }
+  function setEnabled(value,isHost){ if(!isHost || typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed)return; if(value===enabled)return;enabled=value;clear();revision++;prevStage="";prevShot="";heldReveal=null; }
+  function emit(e,v,key,major=false) {
+    if(!e||!enabled||closed||!key||used.has(key))return;
+    if(!major&&now()-lastAt<cooldownMs)return;
+    used.add(key); // bounded per game; reset at lobby/new game
+    lastAt=now();
+    clear(); const ctrl=new AbortController(); pending=ctrl;
+    const id=`voice-${++serial}`, phaseId=String(v.phaseId||"");
+    const fallback=hash(key)%e.quips.length;
+    // Fact prefix never model-generated. Model may only choose a vetted palette line.
+    // For ordinary turns, skip the joke if unavailable to keep game moving.
+    const finish=(choice,source)=>{if(closed||!enabled||pending!==ctrl)return; pending=null;
+      const text=[e.fact,e.quips[choice]].filter(Boolean).join(" ").slice(0,340);
+      cue={id,phaseId,cueKey:directorCue(e).cueKey,text,source};revision++;
+      try{Promise.resolve(onCue({...cue})).catch(()=>{});}catch{}
+    };
+    if(!selector){finish(fallback,"script");return;}
+    let timer;const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{ctrl.abort();reject(Error("deadline"));},timeoutMs);});
+    Promise.race([Promise.resolve().then(()=>selector.select(e,ctrl.signal)),deadline]).then(choice=>{
+      if(!Number.isInteger(choice)||choice<0||choice>=e.quips.length)throw Error("Invalid selection"); finish(choice,["groq","cloudflare","ollama"].includes(selector.label)?selector.label:"script");
+    }).catch(()=>finish(fallback,"script")).finally(()=>clearTimeout(timer));
+  }
+  function observe(v) {
+    // Refuse obvious private projections accidentally supplied by caller.
+    if(!v || typeof v!=="object" || Object.hasOwn(v,"me") || Object.hasOwn(v,"votes") || Object.hasOwn(v,"seed") || Object.hasOwn(v,"game"))throw Error("Требуется только публичное представление игры");
+    if(v.phase==="lobby" || !v.gameId){
+      if(prevGame){clear();used.clear();heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";}
+      prevGame="";prevStage="";prevShot="";return;
+    }
+    if(v.gameId!==prevGame){clear();used.clear();heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";prevStage="";prevShot="";lastAt=-Infinity;prevGame=v.gameId;}
+    const shot=seenKey(v),stage=stageKey(v),major=stage!==prevStage,shotChanged=shot!==prevShot;
+    prevStage=stage;prevShot=shot;
+    const card=publicCard(v);
+    if(card){const k=[v.gameId,v.round,v.lastRevealed.playerId,card.id].join("|");if(k!==lastRevealKey){lastRevealKey=k;heldReveal={key:k,cardId:card.id,playerId:v.lastRevealed.playerId};}}
+    const a=v.phase==="discussion"?v.lastAbility:null;
+    const abilityChanged=Boolean(a?.id&&a.id!==lastAbility);
+    if(a?.id)lastAbility=a.id;
+    if(!enabled)return;
+    // `phaseId` changes at every actual phase/reveal/speaker transition, including
+    // zero-deadline speech. Pending and visible spoken cues are invalidated immediately.
+    if(shotChanged||isTalking(v)||v.paused)clear();
+    if(isTalking(v)||v.paused)return;
+    if(major){
+      const key=v.gameId+"|stage|"+stage;
+      if(v.phase==="intro"){emit(event(v,v.introBeat),v,key,true);return;}
+      if(v.phase==="discussion"){
+        const held=heldReveal;heldReveal=null;
+        const shown=held&&v.roundCards?.find(x=>x.card?.id===held.cardId&&x.playerId===held.playerId&&x.card.revealed&&player(v,x.playerId)?.alive===true);
+        if(shown)emit({...revealEvent(v,shown.card),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true);
+        else emit(event(v,"discussion"),v,key,true);return;
+      }
+      if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(event(v,v.phase),v,key,true);return;}
+    }
+    if(v.phase==="reveal"&&v.speakerStage==="choose"&&shotChanged){
+      emit(event(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId);
+      return;
+    }
+    if(abilityChanged && a?.round===v.round){emit(event(v,"ability",{abilityKind:a.kind}),v,v.gameId+"|ability|"+a.id,true);return;}
+    if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(event(v,"ready"),v,v.gameId+"|ready|"+stage);}
+  }
+  return {observe,setEnabled,snapshot:()=>({revision,enabled,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};
+}

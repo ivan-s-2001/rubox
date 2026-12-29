@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {startServer} from './runtime.mjs';
+for(const audience of ['family','adult'])test(`Real HTTP ${audience} host-selected room mode is authoritative and locked`,{timeout:10000},async t=>{
+ const srv=await startServer({port:0,root:fileURLToPath(new URL('./public/',import.meta.url)),voiceConfig:null,narratorSelector:null});t.after(()=>srv.close());
+ const url=`http://127.0.0.1:${srv.port}`;
+ const phone=()=>{let cookie='';return async(a)=>{const r=await fetch(url+'/api',{method:a?'POST':'GET',headers:{'X-Screen':'mobile',Origin:url,Cookie:cookie},body:a?JSON.stringify(a):undefined});cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie;return r.json();};};
+ const clients=Array.from({length:5},phone);const act=async(i,type,x={})=>clients[i]({type,phaseId:(await clients[i]()).phaseId,...x});
+ const ok=async(...args)=>{const d=await act(...args);assert.ok(!d.error,d.error);return d;};
+ assert.equal((await clients[0]()).config.audience,'family');
+ for(let i=0;i<5;i++)await ok(i,'join',{avatar:i+1,value:`Игрок ${i+1}`});
+ assert.ok((await act(1,'settings',{value:{audience:'adult'}})).error);
+ if(audience==='adult')await ok(0,'settings',{value:{audience:'adult'}});
+ for(let i=0;i<5;i++)await ok(i,'ready',{value:true});
+ if(audience==='family')assert.ok((await act(0,'start',{scenarioId:'01'})).error);
+ let state=await ok(0,'start',{scenarioId:audience==='family'?'05':'01'});
+ assert.equal(state.config.audience,audience);assert.equal(state.scenarioOptions.length,audience==='family'?14:30);
+ assert.ok((await act(0,'settings',{value:{audience:audience==='family'?'adult':'family'}})).error);
+ await ok(0,'narration',{value:true});
+ const tv=await (await fetch(url+'/api',{headers:{'X-Screen':'tv'}})).json();assert.equal(tv.config.audience,audience);assert.equal(tv.narrator.cue?.cueKey,'bunker.intro.catastrophe');
+ assert.equal(tv.scenario.id,audience==='family'?'05':'01');
+ await ok(0,'advance');await ok(0,'advance');
+ const all=await Promise.all(clients.map(c=>c()));assert(all.every(x=>x.config.audience===audience));
+ if(audience==='family')assert(all.flatMap(x=>x.me.cards).every(c=>!c.id.includes('-adult-')&&!['hobby-classic-18','health-classic-29','health-classic-30'].some(id=>c.id.endsWith(id))));
+ assert((await clients[1]()).narratorSettings===undefined);
+});

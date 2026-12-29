@@ -1892,6 +1892,9 @@ dialog button {
 .tv .broadcast-catastrophe {padding:.6em 0;gap:.62em;max-height:100%}
 .tv .broadcast-catastrophe .broadcast-wordmark {max-height:25vh}
 
+/* Optional caption occupies the existing instruction strip; no floating overlay. */
+.tv .broadcast-instruction.broadcast-narration {min-width:0;color:#e9dfc5;font-size:.81em;line-height:1.28;overflow-wrap:anywhere;}
+
 /* Dense TV review: header line and full-width revealed text are independent tracks.
    Do not squeeze a long health/fact description into the column beside a portrait. */
 .tv .broadcast-discussion:has(.dossiers:is(.grid16,.grid10)) .broadcast-heading .broadcast-title,
