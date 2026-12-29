@@ -660,7 +660,7 @@ function tvFooter() {
     ["discussion","vote","runoff","threat"].includes(ph) ? '<span>'+({discussion:"Готовы",vote:"Голоса",runoff:"Голоса",threat:"Советы"}[ph])+'</span>'+tvCount(v.submitted,v.eligible) :
     '<span>'+({elimination:"Остались",final:"В убежище"}[ph]||"В отборе")+'</span>'+tvCount(tvAlive().length,ps.length);
   const pct=ph==="lobby" ? (ps.length?100*ps.filter(p=>p.ready).length/ps.length:0) : ["discussion","vote","runoff","threat"].includes(ph) ? (v.eligible?100*v.submitted/v.eligible:0) : "";
-  const msg={rules:"Ведущий может продолжить или пропустить правила с телефона",lobby:"Телефоны • одна сеть Wi-Fi",intro:"Следующий шаг объявит ведущий",round:"Приготовьтесь к раскрытию карт",reveal:v.speakerStage==="announcing"?"Карточка открыта • участник может начать речь с телефона":"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:"Тайное голосование на телефонах",runoff:"Повторное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Совет можно отправить с телефона",final:"Партия завершена"}[ph];
+  const msg={rules:"Ведущий может продолжить или пропустить правила с телефона",lobby:"Телефоны • одна сеть Wi-Fi",intro:"Следующий шаг объявит ведущий",round:"Приготовьтесь к раскрытию карт",reveal:v.speakerStage==="announcing"?"Карточка открыта • участник может начать речь с телефона":"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:"Тайное голосование на телефонах",runoff:"Повторное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Советы появятся в итогах на телефонах",final:Object.keys(v.advice||{}).length?"Советы группы — на телефонах":"Партия завершена"}[ph];
   return '<footer class="broadcast-footer"><div>'+status+'</div>'+(pct!==""?'<div class="broadcast-meter"><i style="width:'+pct+'%"></i></div>':"")+(tvAbilityActive&&ph!=="discussion"&&ph!=="round"?tvAbilityStrip(tvAbilityActive,true):"")+tvNarrationFooter(msg)+'<b id="timer"></b></footer>';
 }
 function tvLobby() {
@@ -836,10 +836,59 @@ function tvStage() {
       const pairs=Object.entries(r.counts).sort((a,b)=>b[1]-a[1]), max=Math.max(1,...pairs.map(p=>p[1]));
       return '<div class="broadcast-verdict"><div class="broadcast-expelled">'+tvLabel(r.method==="draw"?"РЕШИЛ ЖРЕБИЙ":"РЕШЕНИЕ ГРУППЫ")+'<div class="broadcast-hero-face">'+avatar(r.eliminatedId)+'</div>'+tvTitle(nameOf(r.eliminatedId))+'<span>Уходит на поверхность</span>'+art("stamp01","broadcast-verdictstamp")+'</div><div class="broadcast-poll">'+tvLabel(tvBallots(r))+tvTitle('Итоги голосования')+join(pairs.map(([id,n])=>'<div class="broadcast-bar '+(id===r.eliminatedId?"dangerbar":"")+'">'+avatar(id)+'<strong>'+nameOf(id)+'</strong><div><i style="width:'+100*n/max+'%"></i></div><b>'+n+'</b></div>'))+'</div></div>';
     }
-    case "threat": return '<div class="broadcast-threat">'+tvLabel('ПОСЛЕДНЕЕ ИСПЫТАНИЕ')+tvTitle('Последний совет')+'<p>'+esc(sc.finalChallenge)+'</p>'+art("alarm_siren_red_caged","broadcast-siren")+'<div>'+tvCount(v.submitted,v.eligible)+'<span>советов принято</span></div></div>';
-    case "final": return '<div class="broadcast-final"><div class="broadcast-survivors">'+tvLabel('ДВЕРИ ЗАКРЫВАЮТСЯ')+tvTitle('В убежище')+tvGroup(tvAlive(),()=>'<span class="yes">✓ Внутри</span>')+'<section class="broadcast-camp" aria-label="На поверхности"><div class="broadcast-camp-title">На поверхности · '+ps.filter(p=>!p.alive).length+'</div><ul>'+ps.filter(p=>!p.alive).map(p=>'<li>'+nameOf(p.id)+'</li>').join('')+'</ul></section>'+honours()+'</div><div class="broadcast-goals">'+tvLabel('ЛИЧНЫЕ ЦЕЛИ')+(v.goalResults.length?join(v.goalResults.map(tvGoal)):'<p>В этом режиме личных целей нет.</p>')+'</div></div>';
+    case "threat": return '<div class="broadcast-threat">'+tvLabel('ПОСЛЕДНЕЕ ИСПЫТАНИЕ')+tvTitle('Последний совет')+'<p>'+esc(sc.finalChallenge)+'</p>'+art("alarm_siren_red_caged","broadcast-siren")+'<div>Напишите совет на телефоне. Участвуют оба лагеря.</div></div>';
+    case "final": return '<div class="broadcast-final"><div class="broadcast-survivors">'+tvLabel('ШЛЮЗ ЗАКРЫТ')+tvTitle(hatchSeal()+'В убежище')+tvGroup(tvAlive(),()=>'<span class="yes">✓ Внутри</span>')+'<section class="broadcast-camp" aria-label="На поверхности"><div class="broadcast-camp-title">На поверхности · '+ps.filter(p=>!p.alive).length+'</div><ul>'+ps.filter(p=>!p.alive).map(p=>'<li>'+nameOf(p.id)+'</li>').join('')+'</ul></section>'+honours()+'</div><div class="broadcast-goals">'+tvLabel('ЛИЧНЫЕ ЦЕЛИ')+(v.goalResults.length?join(v.goalResults.map(tvGoal)):'<p>В этом режиме личных целей нет.</p>')+'</div></div>';
   }
 }
+// Fixed 96×96 registration. Both leaves travel in the same housing.
+// The closed drawing is also the still frame for reconnect and reduced motion.
+function hatchSeal() {
+  const rim = Array.from({length:8},(_,i)=>
+    '<g transform="rotate('+45*i+' 48 48)"><circle cx="48" cy="8" r="3" fill="#121d20"/><path d="M46 7h4" stroke="#e5cea0" stroke-width="2"/></g>').join("");
+  return `<svg class="hatch-seal" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hatch-metal" x2="0" y2="1"><stop stop-color="#f0d7a2"/><stop offset=".28" stop-color="#968464"/><stop offset=".65" stop-color="#574939"/><stop offset="1" stop-color="#b59c70"/></linearGradient>
+      <clipPath id="hatch-aperture"><circle cx="48" cy="48" r="33"/></clipPath>
+    </defs>
+    <circle cx="48" cy="48" r="46" fill="url(#hatch-metal)" stroke="#10171a" stroke-width="3"/>${rim}
+    <circle cx="48" cy="48" r="35" fill="#10181b"/>
+    <g clip-path="url(#hatch-aperture)">
+      <path d="M6 67L36 39 48 52 65 29 92 62V88H6Z" fill="#9eb6b8"/>
+      <path d="M8 62L34 50 54 68 76 43 90 61V88H8Z" fill="#40545b"/>
+      <g fill="#475659" stroke="#151e21" stroke-width="3">
+        <path class="hatch-left" d="M10 12H48V84H10Z"/>
+        <path class="hatch-right" d="M86 12H48V84H86Z"/>
+      </g>
+    </g>
+    <g class="hatch-wheel" fill="none" stroke="#141c1e" stroke-width="9">
+      <circle cx="48" cy="48" r="20"/>
+      <g stroke="currentColor" stroke-width="5">
+        <path d="M28 48H68M48 28V68"/><circle cx="48" cy="48" r="20"/>
+        <circle cx="48" cy="48" r="6" fill="#192426" stroke-width="3"/>
+      </g>
+    </g>
+    <path class="hatch-light" d="M40 8H56" stroke="#91e0af" stroke-width="5" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function lockHatch() {
+  const seal=main.querySelector(".hatch-seal");
+  if(!seal || tvPreviousFrame?.phase!=="threat" || tvPreviousFrame.gameId!==v.gameId) return;
+  for(const [side,x] of [["left",-34],["right",34]]) {
+    seal.querySelector(".hatch-"+side).animate(
+      [x,x*.86,x*.54,x*.21,0,x*.035,0].map(dx=>({transform:"translateX("+dx+"px)"})),
+      {duration:420,easing:"steps(12,end)"});
+  }
+  seal.querySelector(".hatch-wheel").animate([
+    {transform:"rotate(-90deg) scale(.8)",opacity:0},
+    {transform:"rotate(-90deg) scale(1)",opacity:1,offset:.21},
+    {transform:"rotate(5deg)",opacity:1,offset:.83},
+    {transform:"rotate(0deg)",opacity:1}
+  ],{delay:360,duration:390,fill:"backwards",easing:"steps(12,end)"});
+  seal.querySelector(".hatch-light").animate([{stroke:"#ffb641"},{stroke:"#91e0af"}],
+    {duration:750,easing:"steps(1,end)"});
+}
+
 function tvShotKey() {
   if(ph==="discussion")return [v.gameId,ph,v.round,v.ballot].join(":");
   // Announcing and speaking are different authoritative phase IDs, but the
@@ -978,6 +1027,7 @@ function tvCinematography() {
       part(".broadcast-siren",[{opacity:.2,transform:"scale(.88)"},{opacity:1,transform:"scale(1.08)",offset:.65},{opacity:1,transform:"scale(1)"}],430);
       break;
     case "final":
+      lockHatch();
       part(".broadcast-survivors .broadcast-title",[{opacity:.65,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],280);
       enters(".broadcast-survivors .broadcast-player",[{opacity:.55,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],300,38);
       part(".broadcast-camp",[{opacity:.65},{opacity:1}],220,155);

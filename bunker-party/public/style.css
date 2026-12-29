@@ -2163,3 +2163,16 @@ dialog button {
 .tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-goals{display:block;justify-self:end;align-self:end;background:transparent;border:0;box-shadow:none;padding:0}
 .tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-goals > .broadcast-kicker{display:none}
 .tv.final .broadcast-final:has(.broadcast-goals > p) .broadcast-goals > p{margin:0;max-width:none;font-size:.78em;color:var(--soft);line-height:1.25}
+
+.tv .broadcast-survivors > .broadcast-title {
+  display:flex;
+  align-items:center;
+  gap:.28em;
+}
+.tv .hatch-seal {
+  flex:none;
+  width:1.04em;
+  height:1.04em;
+  color:var(--amber);
+}
+.tv .hatch-wheel {transform-origin:48px 48px}
