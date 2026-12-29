@@ -22,7 +22,7 @@ for(const audience of ['family','adult'])test(`Real HTTP ${audience} host-select
  await ok(0,'rule-skip');
  const tv=await (await fetch(url+'/api',{headers:{'X-Screen':'tv'}})).json();assert.equal(tv.config.audience,audience);assert.equal(tv.narrator.cue?.cueKey,'bunker.intro.catastrophe');
  assert.equal(tv.scenario.id,audience==='family'?'05':'01');
- await ok(0,'advance');await ok(0,'advance');
+ await ok(0,'advance',{skipNarration:true});await ok(0,'advance',{skipNarration:true});
  const all=await Promise.all(clients.map(c=>c()));assert(all.every(x=>x.config.audience===audience));
  if(audience==='family')assert(all.flatMap(x=>x.me.cards).every(c=>!c.id.includes('-adult-')&&!['hobby-classic-18','health-classic-29','health-classic-30'].some(id=>c.id.endsWith(id))));
  assert((await clients[1]()).narratorSettings===undefined);

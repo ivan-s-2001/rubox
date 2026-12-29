@@ -1,0 +1,27 @@
+{
+  "decks": {
+    "classic": {
+      "total": 363,
+      "mapped": 363,
+      "distinctFromCategory": 361,
+      "prof": 60
+    },
+    "family": {
+      "total": 360,
+      "mapped": 360,
+      "distinctFromCategory": 358,
+      "prof": 60
+    },
+    "adult": {
+      "total": 540,
+      "mapped": 540,
+      "distinctFromCategory": 538,
+      "prof": 90
+    }
+  },
+  "abilities": 47,
+  "sourceCommit": "4fb1a3ea719c25f5c282207a4a5cfdc2bf558751",
+  "preservedProfessionCount": 90,
+  "newRasters": 347,
+  "semanticReuse": 2
+}

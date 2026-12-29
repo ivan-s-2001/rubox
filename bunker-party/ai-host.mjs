@@ -1,3 +1,4 @@
+import {naturalCue} from "./voice-natural.mjs";
 import {paletteFor,ADULT_EXTRA,contextualPhrases} from "./voice-phrases.mjs";
 import { abilityMeta } from "./ability-catalog.ts";
 import { familyTextAllowed } from "./audience.mjs";
@@ -320,9 +321,9 @@ export function narratorSelectorFromEnv(env=process.env,opts={}) {
   return undefined;
 }
 function hash(s) {let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
-export function createNarrator({enabled=false, nicknames=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400} = {}) {
+export function createNarrator({enabled=false, nicknames=false, natural=false, completionDriven=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400} = {}) {
   let revision=0, cue=null, pending=null, serial=0, prevStage="", prevShot="", prevGame="", lastAt=-Infinity, lastRevealKey="", heldReveal=null, lastAbility="", readyRound="", closed=false;
-  const used=new Set(), phraseHistory=new Map();let lastPhrase="";
+  const used=new Set(), phraseHistory=new Map(),naturalHistory=new Map();let lastPhrase="",lastNatural="",queued=[],captionOnly=false;
   function setNicknames(value,isHost){if(!isHost||typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed||value===nicknames)return;nicknames=value;revision++;}
   function nickname(v,id){
     if(!nicknames||!id)return "";
@@ -331,14 +332,22 @@ export function createNarrator({enabled=false, nicknames=false, selector, now=Da
     return name.trim();
   }
 
-  function clear(){const existed=!!pending||!!cue;if(pending){pending.abort(); pending=null;} if(cue){cue=null;revision++;}if(existed)try{onClear();}catch{} }
+  function clear(resetQueue=true){captionOnly=false;if(resetQueue)queued=[];const existed=!!pending||!!cue;if(pending){pending.abort(); pending=null;} if(cue){cue=null;revision++;}if(existed)try{onClear();}catch{} }
   function setEnabled(value,isHost){ if(!isHost || typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed)return; if(value===enabled)return;enabled=value;clear();revision++;prevStage="";prevShot="";heldReveal=null; }
-  function emit(e,v,key,major=false,subjectId=null) {
+  function emit(e,v,key,major=false,subjectId=null,fromQueue=false) {
     if(!e||!enabled||closed||!key||used.has(key))return;
-    if(!major&&now()-lastAt<cooldownMs)return;
+    if(!major&&now()-lastAt<cooldownMs&&!fromQueue)return;
+    if(completionDriven&&!fromQueue&&((cue&&!captionOnly)||pending)){
+      if(!queued.some(x=>x.key===key)){
+        const priority=e.kind==="ability"?2:e.kind==="ready"?1:0;
+        queued.push({e,v,key,major,subjectId,priority,shot:prevShot,phaseId:String(v.phaseId||"")});
+        if(queued.length>4)queued.splice(queued.findIndex(x=>x.priority===Math.min(...queued.map(x=>x.priority))),1);
+      }
+      return;
+    }
     used.add(key); // bounded per game; reset at lobby/new game
     lastAt=now();
-    clear(); const ctrl=new AbortController(); pending=ctrl;
+    clear(!fromQueue); const ctrl=new AbortController(); pending=ctrl;
     const id=`voice-${++serial}`, phaseId=String(v.phaseId||"");
     const bankKey=e.category||e.kind, historyKey=e.mode+"|"+bankKey;
     const contextual=contextualPhrases(e);
@@ -365,9 +374,19 @@ export function createNarrator({enabled=false, nicknames=false, selector, now=Da
       const picked=e.quips[choice];remembered.add(picked);lastPhrase=picked;
       // Nickname is inserted only AFTER model selection. No name in provider payload.
       const prefix=localName?(["reveal","card-open"].includes(e.kind)?"Досье: "+localName+".":e.kind==="turn"?localName+", ваш ход.":e.kind==="elimination"?"Игровой персонаж: "+localName+".":""):"";
-      const text=[prefix,e.fact,picked].filter(Boolean).join(" ").slice(0,340);
-      const spokenText=[prefix,e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600);
-      cue={id,phaseId,cueKey:directorCue(e).cueKey,text,spokenText,source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
+      const fallbackSubtitle=[prefix,e.fact,picked].filter(Boolean).join(" ").slice(0,340);
+      // The exact previous bank-compatible phrase stays as fallback; nicknames are
+      // excluded from built-in voice because arbitrary names have no recorded clip.
+      const fallbackText=[e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600);
+      const chooseNatural=(group,lines)=>{
+        if(!lines.length)return "";
+        const k=e.mode+"|"+group,seen=naturalHistory.get(k)||new Set();
+        if(lines.every(x=>seen.has(x)||x===lastNatural))seen.clear();
+        let fresh=lines.filter(x=>!seen.has(x)&&x!==lastNatural);if(!fresh.length)fresh=lines;
+        const chosen=fresh[hash(key+"|"+group)%fresh.length];seen.add(chosen);naturalHistory.set(k,seen);lastNatural=chosen;return chosen;
+      };
+      const rendered=natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:[prefix,e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600)};
+      cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text,spokenText:rendered.spokenText,...(natural?{fallbackText}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
       try{Promise.resolve(onCue({...cue})).catch(()=>{});}catch{}
     };
     if(!selector){finish(fallback,"script");return;}
@@ -376,14 +395,33 @@ export function createNarrator({enabled=false, nicknames=false, selector, now=Da
       if(!Number.isInteger(choice)||choice<0||choice>=e.quips.length)throw Error("Invalid selection"); finish(choice,["groq","cloudflare","ollama"].includes(selector.label)?selector.label:"script");
     }).catch(()=>finish(fallback,"script")).finally(()=>clearTimeout(timer));
   }
+  function completeCue(id,{retainCaption=false}={}){
+    if(!completionDriven||!cue||cue.id!==id||captionOnly)return false;
+    const phaseId=cue.phaseId,shot=prevShot;
+    // Discard stale queue entries before deciding whether to retain a completed
+    // caption. A missing voice is a valid visual-only cue, not a blocking audio.
+    queued=queued.filter(x=>x.phaseId===phaseId&&x.shot===shot);
+    if(retainCaption&&!queued.length){
+      captionOnly=true;
+      return true;
+    }
+    clear(false);
+    if(queued.length){
+      // Chronological order for public abilities; readiness after pending abilities.
+      const high=Math.max(...queued.map(x=>x.priority)),idx=queued.findIndex(x=>x.priority===high);
+      const next=queued.splice(idx,1)[0];
+      emit(next.e,next.v,next.key,next.major,next.subjectId,true);
+    }
+    return true;
+  }
   function observe(v) {
     // Refuse obvious private projections accidentally supplied by caller.
     if(!v || typeof v!=="object" || Object.hasOwn(v,"me") || Object.hasOwn(v,"votes") || Object.hasOwn(v,"seed") || Object.hasOwn(v,"game"))throw Error("Требуется только публичное представление игры");
     if(v.phase==="lobby" || !v.gameId){
-      if(prevGame){clear();used.clear();phraseHistory.clear();lastPhrase="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";}
+      if(prevGame){clear();used.clear();phraseHistory.clear();naturalHistory.clear();lastPhrase="";lastNatural="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";}
       prevGame="";prevStage="";prevShot="";return;
     }
-    if(v.gameId!==prevGame){clear();used.clear();phraseHistory.clear();lastPhrase="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";prevStage="";prevShot="";lastAt=-Infinity;prevGame=v.gameId;}
+    if(v.gameId!==prevGame){clear();used.clear();phraseHistory.clear();naturalHistory.clear();lastPhrase="";lastNatural="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";prevStage="";prevShot="";lastAt=-Infinity;prevGame=v.gameId;}
     const shot=seenKey(v),stage=stageKey(v),major=stage!==prevStage,shotChanged=shot!==prevShot;
     prevStage=stage;prevShot=shot;
     const card=publicCard(v);
@@ -414,15 +452,16 @@ export function createNarrator({enabled=false, nicknames=false, selector, now=Da
       return;
     }
     if(v.phase==="reveal"&&v.speakerStage==="choose"&&shotChanged){
-      emit(event(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId,false,v.activeId);
+      if(!completionDriven)emit(event(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId,false,v.activeId);
       return;
     }
     if(abilityChanged && a?.round===v.round){emit(event(v,"ability",{abilityKind:a.kind,publicEventId:a.id}),v,v.gameId+"|ability|"+a.id,true);return;}
     if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(event(v,"ready"),v,v.gameId+"|ready|"+stage);}
   }
-  return {observe,setEnabled,setNicknames,snapshot:()=>({revision,enabled,nicknames,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};
+  return {observe,setEnabled,setNicknames,completeCue,snapshot:()=>({revision,enabled,nicknames,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};
 }
 // Build-time voice bank enumeration; never called from a phone endpoint.
 export function voiceBankStaticLines(){
  return [...Object.values(events).flatMap(x=>x.quips),...Object.values(revealQuips).flat(),...Object.values(adultQuips).flat(),...Object.values(adultRevealQuips).flat()];
 }
+

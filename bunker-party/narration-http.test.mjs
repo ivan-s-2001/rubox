@@ -31,9 +31,9 @@ test('Actual LAN optional host narration: disabled by default, host-only, TV-onl
  const id=v.narration.mediaId;assert.ok(id);assert.equal(v.narration.cueId,v.narrator.cue.id);
  const phoneMedia=await fetch(url+'/tts-audio/'+id,{headers:{'X-Screen':'mobile'}});assert.equal(phoneMedia.status,404);
  const audio=await fetch(url+'/tts-audio/'+id,{headers:{'X-Screen':'tv'}});assert.equal(audio.status,200);assert.equal(audio.headers.get('content-type'),'audio/wav');assert.equal(Buffer.from(await audio.arrayBuffer()).subarray(0,4).toString(),'RIFF');
- await action(0,'advance');const old=await fetch(url+'/tts-audio/'+id,{headers:{'X-Screen':'tv'}});assert.equal(old.status,404);
+ await action(0,'advance',{skipNarration:true});const old=await fetch(url+'/tts-audio/'+id,{headers:{'X-Screen':'tv'}});assert.equal(old.status,404);
  // Reach actual speech; no narrator cue or media may interrupt the participant.
- await action(0,'advance');await action(0,'advance');await action(0,'advance');
+ await action(0,'advance',{skipNarration:true});await action(0,'advance',{skipNarration:true});await action(0,'advance',{skipNarration:true});
  const state=await clients[0](), ids=await Promise.all(clients.map(async c=>(await c()).mine));assert.equal(state.phase,'reveal');const active=ids.indexOf(state.activeId);const privateState=await clients[active]();
  const card=privateState.me.cards.find(c=>c.categoryId==='profession');await action(active,'reveal',{cardId:card.id});
  v=await tv();if(v.speakerStage==='announcing'){await action(active,'begin-speech');v=await tv();}assert.equal(v.speakerStage,'speaking');assert.equal(v.narrator.cue,null);assert.equal(v.narration.mediaId,undefined);

@@ -17,18 +17,18 @@ export async function discoverVoiceRuntime(root){
 export function createHybridTTS({bank,config,local=createLocalTTS({config}),fallback=createBankTTS({bank})}){
  let enabled=false,closed=false,revision=0,active=null;
  const preferLive=()=>local.readyForSpeech(),readyCache=()=>fallback.readyForSpeech();
- const canCache=text=>Boolean(bank?.split(text));
+ const canCache=text=>typeof text==="string"&&Boolean(bank?.split(text));
  function clear(){active=null;local.clear();fallback.clear();revision++;}
  function setEnabled(on,isHost){if(isHost!==true||typeof on!=='boolean')throw Error('Только ведущий');if(closed)return false;enabled=on;clear();local.setEnabled(on,true);fallback.setEnabled(on,true);revision++;return true;}
  function offer(cue){
   if(!enabled||closed||!cue||typeof cue.text!=='string')return false;if(active?.cue.id===cue.id&&active.cue.phaseId===cue.phaseId)return false;
-  clear();const useLive=preferLive()||!canCache(cue.text);const selected=useLive?local:fallback;active={cue,selected};return selected.offer(cue);
+  clear();const fallbackText=canCache(cue.text)?cue.text:canCache(cue.fallbackText)?cue.fallbackText:null;const useLive=preferLive()||!fallbackText;const selected=useLive?local:fallback;active={cue,selected,fallbackText};return selected.offer(useLive?cue:{...cue,text:fallbackText});
  }
  function selectedStatus(tv){
   if(!active)return {source:preferLive()?'local':'built-in',status:(preferLive()?local:fallback).status({tv})};
   let s=active.selected.status({tv});
-  if(active.selected===local&&s.state==='error'&&readyCache()&&canCache(active.cue.text)){
-    const cue=active.cue;local.clear();active.selected=fallback;fallback.offer(cue);revision++;s=fallback.status({tv});
+  if(active.selected===local&&s.state==='error'&&readyCache()&&active.fallbackText){
+    const cue=active.cue;local.clear();active.selected=fallback;fallback.offer({...cue,text:active.fallbackText});revision++;s=fallback.status({tv});
   }
   return {source:active.selected===local?'local':'built-in',status:s};
  }

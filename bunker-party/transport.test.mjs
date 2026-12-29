@@ -49,7 +49,7 @@ async function run(n, t) {
   const get = c => c.send();
   const update = async () => state = await tv.send();
   const cmd = async (c, type, extra = {}) => {
-    const data = await c.send({type, phaseId:state.phaseId, ...extra});
+    const data = await c.send({type, phaseId:state.phaseId, ...(["advance","rule-next"].includes(type)?{skipNarration:true}:{}), ...extra});
     await update();
     return data;
   };

@@ -112,7 +112,7 @@ function cardImage(c) {
   return Object.hasOwn(categoryImages, c.categoryId) ? categoryImages[c.categoryId] : "c06.png";
 }
 function cardArt(c) {
-  return '<img alt="" class="ico" src="a/' + cardImage(c) + '">';
+  return '<img alt="" class="ico atlas-illustration" src="a/' + cardImage(c) + '">';
 }
 function trait(n, cls = "glyph") {
   return '<img class="' + cls + '" src="a/c' + num(n) + '.png">';

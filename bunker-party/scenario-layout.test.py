@@ -19,7 +19,7 @@ with sync_playwright() as pw:
    cs=[b.new_context() for _ in range(4)];tv=b.new_context(viewport={'width':1280,'height':720});p=tv.new_page();p.goto(URL+'/tv');p.wait_for_function("()=>typeof v!=='undefined'&&v?.phase==='lobby'")
    def get(i): return cs[i].request.get(URL+'/api',headers=H).json()
    def act(i,t,**kwargs):
-    z=cs[i].request.post(URL+'/api',headers=H,data={'type':t,'phaseId':get(i)['phaseId'],**kwargs}).json()
+    z=cs[i].request.post(URL+'/api',headers=H,data={'type':t,'phaseId':get(i)['phaseId'],**({'skipNarration':True} if t in ('advance','rule-next') else {}),**kwargs}).json()
     assert 'error' not in z,z
     return z
    for i in range(4):act(i,'join',avatar=i+1,value='Участник '+str(i+1)+' ДлинныйНик')

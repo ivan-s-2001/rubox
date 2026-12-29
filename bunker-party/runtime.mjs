@@ -8,13 +8,14 @@ import QR from "./qr/index.js";
 import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
 import { createLocalTTS, readTTSConfig } from "./local-tts.mjs";
-import { createVoiceBank, createBankTTS } from "./voice-bank.mjs";
+import { createVoiceBank, createBankTTS, readPCM16 } from "./voice-bank.mjs";
 import { createHybridTTS, discoverVoiceRuntime } from "./hybrid-tts.mjs";
+import { createVoiceGate } from "./voice-gate.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
 // The CLI, packaged desktop and transport tests all use this exact server.
-export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, voiceRuntimeDir, narratorSelector } = {}) {
+export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, voiceRuntimeDir, narratorSelector, voiceGateOptions } = {}) {
   if (!root) throw new Error("Укажите папку public");
   const host = { role: "host", id: "tv" },
     sessions = new Map();
@@ -71,8 +72,54 @@ if(voiceConfig===undefined){
 try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;config=null;tts=createLocalTTS(); }
 const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice||discovered;
 if(autoVoice)tts.setEnabled(true,true);
-const narrator=createNarrator({enabled:autoVoice,selector,onCue:c=>tts.offer({...c,text:c.spokenText||c.text}),onClear:()=>tts.clear()});
+const voiceGate=createVoiceGate(voiceGateOptions);
+const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:true,selector,onCue:c=>{
+  const v=view(s,null);
+  const outdated=(c.cueKey==="bunker.ability.used"&&v.lastAbility?.id!==c.publicEventId)||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
+  const naturalText=c.spokenText||c.text;const text=bank&&!liveVoice&&!bank.split(naturalText)?c.fallbackText||naturalText:naturalText;
+  const offered=!outdated&&tts.offer({...c,text,fallbackText:c.fallbackText});voiceGate.begin(c,offered);
+  // No stuck queue if bank/worker refuses a cue or an old discussion event is no longer visible.
+  if(!offered)queueMicrotask(()=>{if(narrator.snapshot().cue?.id===c.id)finishVoice({id:c.id,phaseId:c.phaseId,key:c.cueKey,reason:outdated?"outdated":"unavailable"});});
+},onClear:()=>{tts.clear();voiceGate.clear();}});
 const observeNarration=()=>{try{narrator.observe(view(s,null));}catch{/* optional observer may never block the game */}};
+const currentPhase=()=>s.game?.phaseId??view(s,null).phaseId;
+const voiceProjection=()=>voiceGate.snapshot(currentPhase());
+let durationId=null,durationMs=null,announcementPhase=null,announcementAt=0;
+function durationOf(status){
+  if(!status?.mediaId)return null;
+  if(durationId===status.mediaId)return durationMs;
+  durationId=status.mediaId;durationMs=null;
+  try{const wav=tts.media(status.mediaId,{tv:true}),pcm=readPCM16(wav);durationMs=1000*pcm.pcm.length/(2*pcm.rate);}catch{}
+  return durationMs;
+}
+function releaseAnnouncement(){
+  if(s.game?.phase!=="reveal"||s.game.speakerStage!=="announcing"||!s.game.activeId)return false;
+  s=dispatch(s,{role:"player",id:s.game.activeId},{type:"begin-speech",phaseId:s.game.phaseId},Date.now(),secureRandom);
+  observeNarration();return true;
+}
+function finishVoice(receipt){
+  if(!receipt)return;
+  // The actual natural (or failed) readout releases the actor automatically.
+  // No TV game commands or automatic advancement of ordinary game phases.
+  if(receipt.phaseId===currentPhase()&&receipt.key==="bunker.reveal.card-open"&&releaseAnnouncement())return;
+  try{
+    // Missing/stalled physical playback keeps the current visual caption, but
+    // invalidates any late WAV before the next scene or queued comment.
+    const keepCaption=["unavailable","no-playback","playback-timeout"].includes(receipt.reason);
+    if(keepCaption)tts.clear();
+    narrator.completeCue?.(receipt.id,{retainCaption:keepCaption});
+  }catch{}
+}
+function pollVoice(){
+  const phase=currentPhase(),status=tts.status({tv:true});
+  finishVoice(voiceGate.tick(phase,status,durationOf(status)));
+  if(s.game?.phase==="reveal"&&s.game.speakerStage==="announcing"){
+    const id=s.game.phaseId;if(announcementPhase!==id){announcementPhase=id;announcementAt=Date.now();}
+    const projection=voiceProjection();
+    // Even absent/disabled/unavailable narration never traps a player in this beat.
+    if(!projection.active&&(projection.state==="done"||Date.now()-announcementAt>=3000))releaseAnnouncement();
+  }else announcementPhase=null;
+}
 // The use of a presentation beat is exclusively a server decision, contingent
 // on a real initialized local voice. No client can add or remove that beat.
 const withCardAnnouncement=a=>{
@@ -89,7 +136,7 @@ const withCardAnnouncement=a=>{
   return clean;
 };
 const narratorMode=selector?.label && ["ollama","cloudflare","groq"].includes(selector.label)?selector.label:"script";
-const stampFor=(tv,isLeader)=>s.id+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-"+s.revision;
+const stampFor=(tv,isLeader)=>s.id+"-gate"+voiceProjection().revision+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-"+s.revision;
 
 const leaderTimer = setInterval(() => {
   const now = Date.now();
@@ -110,11 +157,12 @@ const leaderTimer = setInterval(() => {
   }
 }, 2000);
 const phaseTimer = setInterval(() => {
-  if(s.roster.some(p=>p.bot===true))botController.tick({publicView:()=>view(s,null),viewFor:id=>view(s,id),send:(id,a,now)=>{
+  try{pollVoice();}catch{voiceGate.clear();}
+  if(s.roster.some(p=>p.bot===true))botController.tick({publicView:()=>({...view(s,null),voiceGate:voiceProjection()}),viewFor:id=>({...view(s,id),voiceGate:voiceProjection()}),send:(id,a,now)=>{
     if(!s.roster.some(p=>p.id===id&&p.bot===true))throw Error("Бот удалён");
     s=dispatch(s,{role:"player",id},withCardAnnouncement(a),now);observeNarration();
   },now:Date.now()});
-  if (s.game?.deadline && Date.now() >= s.game.deadline) {
+  if (s.game?.deadline && Date.now() >= s.game.deadline && !(s.game.phase==="discussion"&&voiceProjection().active)) {
     const revision=s.revision;
     s = dispatch(s, host, { type: "tick", phaseId: s.game.phaseId });
     if(s.revision!==revision)observeNarration();
@@ -150,6 +198,15 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     try {
+      if(path==="/tts-playback"){
+        // Passive TV may report only exact local audio playback, not command the game.
+        if(req.method!=="POST"||!tv||req.headers.origin!=="http://"+req.headers.host){res.writeHead(403);return res.end();}
+        let body="";req.setEncoding("utf8");for await(const chunk of req){body+=chunk;if(body.length>800){res.writeHead(413);return res.end();}}
+        let message;try{message=JSON.parse(body);}catch{res.writeHead(400);return res.end();}
+        const status=tts.status({tv:true}),result=voiceGate.ack(message,currentPhase(),status,durationOf(status));
+        if(!result.ok){res.writeHead(409);return res.end();}
+        finishVoice(result.done);res.writeHead(204);return res.end();
+      }
       const audioMatch=/^\/tts-audio\/([a-f0-9-]{36})$/i.exec(path);
       if(audioMatch){
         const wav=req.method==="GET"&&tv&&tts.media(audioMatch[1],{tv:true});
@@ -211,6 +268,9 @@ const server = http.createServer(async (req, res) => {
           )
             throw Error("Выберите свободный портрет");
           const beforeRevision=s.revision;
+          // Host's normal Next waits for current narration, but an explicitly
+          // labeled skip remains instant. Card selection is NEVER gated by voice.
+          if(id===leader&&["advance","rule-next"].includes(a.type)&&a.phaseId===currentPhase()&&voiceProjection().active&&a.skipNarration!==true)throw Error("Диктор ещё говорит. Дождитесь окончания или выберите «Пропустить озвучку».");
           if(["bot-add","bot-remove","bot-clear","bot-fast"].includes(a.type)){
             if(id!==leader||!s.roster.some(p=>p.id===id&&p.bot!==true)||view(s).phase!=="lobby"||a.phaseId!==view(s).phaseId)
               throw Error("Боты доступны только ведущему в лобби");
@@ -299,6 +359,7 @@ const server = http.createServer(async (req, res) => {
             tv,
             leader,
             stamp,
+            voiceGate:voiceProjection(),
             ...(tv ? {narrator:narrator.snapshot(),narration:tts.status({tv:true})} : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice||!builtInVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
             ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
             ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true,voiceSpace:tts.status().available}}:{}),

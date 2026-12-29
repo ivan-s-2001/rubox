@@ -191,7 +191,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   }
   function createVoiceElement(){
     const a=makeAudio(),originalPlay=a.play.bind(a),originalPause=a.pause.bind(a);
-    const owner=++voiceSeq;let source=null,active=false,serial=0,chain=[];
+    const owner=++voiceSeq;let source=null,active=false,serial=0,chain=[],tailTimer=0,fadeTimer=0;
     function wire(){
       source=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null;
       try{if(ctx.createConvolver&&ctx.createBuffer&&ctx.createBiquadFilter){
@@ -203,8 +203,18 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       }}catch{for(const n of chain.slice(2))try{n.disconnect();}catch{}chain=chain.slice(0,2);wet=null;band=null;reflection=null;}
       voiceMix={owner,dry,band,wet,reflection};
     }
-    const cleanup=()=>{serial++;active=false;if(voiceMix?.owner===owner){for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];source=null;releaseVoice(owner);};
-    a.addEventListener('ended',cleanup,{once:true});a.addEventListener('error',cleanup,{once:true});
+    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];source=null;releaseVoice(owner);};
+    // Natural speech ending leaves the room response time to decay. Any explicit
+    // pause/cancel still disconnects every node immediately, including tail.
+    a.addEventListener('ended',()=>{
+      if(!active||voiceMix?.owner!==owner||!voiceMix?.wet||settings.voiceSpace<=0){cleanup();return;}
+      fadeTimer=setTimeout(()=>{
+        if(voiceMix?.owner!==owner)return;
+        const t=ctx.currentTime;
+        for(const n of [voiceMix.wet,voiceMix.reflection])if(n)ramp(n.gain,0,t,.14);
+      },900);
+      tailTimer=setTimeout(cleanup,1040);
+    },{once:true});a.addEventListener('error',cleanup,{once:true});
     a.play=async()=>{
       const generation=++serial;if(closed||!(await ensureRunning())||generation!==serial)throw Error('Локальный звук недоступен');
       if(!source)wire();
@@ -228,3 +238,4 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   }
   return {sync,setSettings,createVoiceElement,unlock,close,state:()=>({running:ctx?.state==='running',settings:{...settings},levels:audioLevels(settings,{speaking:!!voiceOwner,playerSpeaking:scene?.playerSpeaking,conversation:scene?.conversation,paused:scene?.paused}),scene:{...scene},cacheBytes})};
 }
+

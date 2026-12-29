@@ -23,7 +23,7 @@ function policy(v,id,used){
         const cards=me.cards.filter(c=>!c.revealed&&(v.round!==1||c.categoryId==="profession"));
         const card=pick(cards,key);return card?{type:"reveal",cardId:card.id}:null;
       }
-      if(me.canBeginSpeech)return {type:"begin-speech"};
+      if(me.canBeginSpeech)return v.voiceGate?null:{type:"begin-speech"}; // Server releases actual readout after natural end/fallback.
       if(me.canDone)return {type:"done"};
       if(v.speakerStage==="speaking"&&v.activeId!==id&&hash(key)%7===0&&!used.has(key+"|react"))return {type:"react",value:pick(["👏","💡","❤️","❓"],key+"reaction")};
       return null;

@@ -24,7 +24,8 @@ for(const n of [4,5,16])test("HTTP one human + "+(n-1)+" server bots",{concurren
   await human({type:"transfer",phaseId:v.phaseId,targetId:bots[0].id},400);
   await human({type:"bot-add",phaseId:v.phaseId,count:16},400);
   await cmd("bot-remove",{targetId:bots.at(-1).id});assert.equal(v.roster.length,n-1);await cmd("bot-add",{count:1});
-  await cmd("ready",{value:true});await cmd("start");
+  // This is a headless mechanics test, not a TV playback simulation.
+  await cmd("narration",{value:false});await cmd("ready",{value:true});await cmd("start");
   await human({type:"bot-add",phaseId:v.phaseId,count:1},400);
   await cmd("rule-skip");let turns=0,snapshot;
   const start=Date.now();

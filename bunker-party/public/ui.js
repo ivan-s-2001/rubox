@@ -144,6 +144,28 @@ modal.addEventListener("close", () => {
   if (toast) document.body.append(toast);
   modal.replaceChildren();
 });
+// A reveal is irreversible within this round. Keep confirmation in the page,
+// never rely on mobile/browser-native dialogs which may be suppressed.
+let pendingReveal=null, pendingVoiceAdvance=null;
+function legalRevealCard(id){
+  if(!v||ph!=="reveal"||v.speakerStage!=="choose"||v.activeId!==v.mine||!me?.canReveal)return null;
+  return me.cards?.find(c=>c.id===id&&!c.revealed&&(v.round!==1||c.categoryId==="profession"))||null;
+}
+function showRevealConfirm(id){
+  const card=legalRevealCard(id);
+  if(!card){note("Сейчас нельзя раскрыть эту карту. Дождись своего хода.");void request();return;}
+  pendingReveal={id,phaseId:v.phaseId};
+  show('<section class="reveal-confirm" aria-labelledby="reveal-confirm-title"><h2 id="reveal-confirm-title">Раскрыть характеристику?</h2>'+phoneCard(card,false)+'<p>Эту карту увидят все участники.</p>'+btn('reveal-confirm:'+id,'Раскрыть всем','wide gold phone-primary')+btn('reveal-cancel','Отмена','wide')+'</section>');
+  modal.dataset.menu="reveal-confirm";
+  modal.querySelector('[data-key="reveal-cancel"]')?.focus();
+}
+function currentVoiceGate(){return v?.voiceGate?.phaseId===v?.phaseId&&v.voiceGate.active===true?v.voiceGate:null;}
+function showVoiceAdvance(type){
+  pendingVoiceAdvance={type,phaseId:v.phaseId};
+  show('<section class="reveal-confirm" aria-labelledby="voice-skip-title"><h2 id="voice-skip-title">Пропустить озвучку?</h2><p>Диктор не закончит текущую реплику. Продолжить этап?</p>'+btn('voice-skip-confirm','Пропустить и продолжить','wide gold phone-primary')+btn('voice-skip-cancel','Оставить озвучку','wide')+'</section>');
+  modal.dataset.menu="voice-skip";
+  modal.querySelector('[data-key="voice-skip-cancel"]')?.focus();
+}
 function show(t) {
   document.body.append($("#toast"));
   modal.dataset.menu = "";
@@ -577,6 +599,7 @@ function tvCurrentAbility(){return tvAbilityActive||(ph==="discussion"&&v.lastAb
 const abilityVisualOps=Object.freeze({"revealOwn":"reveal","revealOther":"reveal","revealOwnRandom":"reveal","revealOtherRandom":"reveal","revealOwnPair":"reveal","revealOtherPair":"reveal","revealOwnAll":"reveal","mutualReveal":"reveal","mutualRandomReveal":"reveal","revealCategoryOthers":"reveal","revealCategoryAll":"reveal","revealChosenPlus":"reveal","rerollOwn":"reroll","rerollOther":"reroll","rerollOwnRandom":"reroll","rerollOtherRandom":"reroll","rerollOwnPair":"reroll","rerollOtherPair":"reroll","rerollMutual":"reroll","rerollOwnAll":"reroll","rerollCategoryAll":"reroll","swapHidden":"swap","swapRandom":"swap","swapPair":"swap","swapAll":"swap","rotateThree":"swap","rotateAll":"swap","peekOther":"peek","peekOtherRandom":"peek","peekOtherPair":"peek","peekOtherAll":"peek","peekChosenPlus":"peek","peekCategory":"peek","peekEveryoneRandom":"peek","peekReserve":"reserve","peekReservePair":"reserve","doubleVote":"voteBoost","boostOther":"voteBoost","protectSelf":"voteShield","protectOther":"voteShield","deflectSelf":"voteDeflect","deflectOther":"voteDeflect","cancelBoost":"voteCancelBoost","banBoost":"voteBanBoost","discoverNext":"discover","discoverAll":"discover","discoverLast":"discover"});
 function abilityOp(event){return event?.effectKind||abilityVisualOps[event?.kind]||"";}
 function abilityCardArt(kind){
+  if(typeof kind==="string"&&Object.hasOwn(abilityIllustrations,kind))return abilityIllustrations[kind].replace(/\.webp$/,"");
   return ({reveal:"prop06",reroll:"prop04",swap:"sys12",peek:"sys09",reserve:"prop01",voteBoost:"badge05",voteShield:"badge06",voteDeflect:"stamp03",voteCancelBoost:"sys16",voteBanBoost:"prop07",discover:"prop10"})[abilityVisualOps[kind]]||"badge07";
 }
 function publicAbilityCards(event){
@@ -601,7 +624,7 @@ function abilityEffectArt(event) {
     case "voteBanBoost":left=ballot;right=art("prop07","ability-effect-icon");before="Усиление";after="Запрет";break;
     case "discover":right=art("prop10","ability-effect-icon");before="Скрыто";after=event.discovered?.length>1?"Отчётов "+event.discovered.length:"Открыто";break;
   }
-  return '<div class="ability-effect-figures"><div class="ability-before">'+left+'<span>'+before+'</span></div>'+art(arrow,"ability-effect-arrow")+'<div class="ability-after">'+right+'<span>'+after+'</span></div></div>';
+  return '<div class="ability-effect-figures">'+art(abilityCardArt(event.kind),"ability-card-illustration atlas-illustration")+'<div class="ability-before">'+left+'<span>'+before+'</span></div>'+art(arrow,"ability-effect-arrow")+'<div class="ability-after">'+right+'<span>'+after+'</span></div></div>';
 }
 function abilityPublicCaption(event) {
   const op=abilityOp(event), opened=publicAbilityCards(event);
@@ -1102,9 +1125,9 @@ function controls(inline = false) {
       ? ""
       : btn(
           "advance",
-          handles() + next[v.introBeat || ph],
+          handles() + (currentVoiceGate()?"Пропустить озвучку и продолжить":next[v.introBeat || ph]),
           "wide " + (primary ? "gold" : ""),
-          v.paused,
+          v.paused || Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip),
         );
   const pause =
     (["vote", "runoff"].includes(ph) && (v.deadline || v.paused))
@@ -1485,6 +1508,8 @@ async function request(action) {
     v = data;
     if(v.phase==="lobby"&&chosen&&!v.scenarioOptions?.includes(chosen))chosen="";
     render(keep);
+    if(modal.open&&modal.dataset.menu==="reveal-confirm"&&(!pendingReveal||pendingReveal.phaseId!==v.phaseId||!legalRevealCard(pendingReveal.id))){pendingReveal=null;modal.close();note("Карта больше недоступна на этом ходу.");}
+    if(modal.open&&modal.dataset.menu==="voice-skip"&&(!pendingVoiceAdvance||pendingVoiceAdvance.phaseId!==v.phaseId||!currentVoiceGate()?.canSkip)){pendingVoiceAdvance=null;modal.close();}
     syncNarration(data);
     const voiceStatus=modal.open&&modal.querySelector(".voice-status");
     if(voiceStatus&&boss&&v.narratorSettings)voiceStatus.textContent=narrationStatusText(v.narratorSettings);
@@ -1616,6 +1641,7 @@ document.onclick = (e) => {
     case "rule-next":
     case "rule-skip":
       if(!boss||ph!=="rules")return;
+      if(currentVoiceGate()){if(!currentVoiceGate().canSkip)return;return showVoiceAdvance(type);}
       break;
     case "bot-add":
       if(!boss||ph!=="lobby")return;
@@ -1636,17 +1662,27 @@ document.onclick = (e) => {
       a.scenarioId = chosen || undefined;
       break;
     case "reveal":
-      if (
-        !confirm(
-          "Раскрыть карту «" + me.cards.find((c) => c.id === x).text + "»?",
-        )
-      )
-        return;
-      a.cardId = x;
-      break;
+      return showRevealConfirm(x);
+    case "reveal-cancel":
+      pendingReveal=null;modal.close();return;
+    case "reveal-confirm": {
+      const p=pendingReveal;pendingReveal=null;
+      if(!p||p.id!==x||p.phaseId!==v.phaseId||!legalRevealCard(x)){
+        modal.close();note("Ход изменился. Выбери доступную карту заново.");void request();return;
+      }
+      a.type="reveal";a.cardId=x;a.phaseId=p.phaseId;modal.close();break;
+    }
     case "begin-speech":
       if(!me?.canBeginSpeech)return;
+      a.skipNarration=true;
       break;
+    case "voice-skip-cancel":
+      pendingVoiceAdvance=null;modal.close();return;
+    case "voice-skip-confirm": {
+      const p=pendingVoiceAdvance;pendingVoiceAdvance=null;
+      if(!p||!boss||p.phaseId!==v.phaseId||!currentVoiceGate()?.canSkip){modal.close();note("Этап изменился. Продолжи с нового экрана.");void request();return;}
+      a.type=p.type;a.phaseId=p.phaseId;a.skipNarration=true;a.confirm=true;modal.close();break;
+    }
     case "react":
       a.value = x;
       break;
@@ -1709,6 +1745,7 @@ document.onclick = (e) => {
       a.value = draft.trim();
       break;
     case "advance":
+      if(currentVoiceGate()){if(!boss||!currentVoiceGate().canSkip)return;return showVoiceAdvance(type);}
       if (
         (ph === "discussion" && v.submitted < v.quorum) ||
         ["vote", "runoff", "threat"].includes(ph) ||

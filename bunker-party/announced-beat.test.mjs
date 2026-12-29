@@ -54,7 +54,7 @@ async function httpCase(mode,enable){
  const srv=await startServer({port:0,root,voiceConfig:cfg,narratorSelector:null});const base=`http://127.0.0.1:${srv.port}`;
  function client(screen='mobile'){let cookie='';return async(a,status=200)=>{const r=await fetch(base+'/api',{method:a?'POST':'GET',headers:{'X-Screen':screen,Origin:base,Cookie:cookie},body:a?JSON.stringify(a):undefined});cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie;assert.equal(r.status,status);return r.json();};}
  const clients=Array.from({length:4},()=>client()), tv=client('tv');
- const act=async(i,type,x={},status=200)=>clients[i]({type,phaseId:(await clients[i]()).phaseId,...x},status);
+ const act=async(i,type,x={},status=200)=>clients[i]({type,phaseId:(await clients[i]()).phaseId,...(["advance","rule-next"].includes(type)?{skipNarration:true}:{}),...x},status);
  try{
    const nicknames=['Север','Ветер','Маяк','Кедр'];for(let i=0;i<4;i++)await act(i,'join',{avatar:i+1,value:nicknames[i]});
    assert.equal((await clients[0]()).narratorSettings.nicknames,false);await act(1,'narration-nicknames',{value:true},400);await act(0,'narration-nicknames',{value:true});assert.equal((await clients[0]()).narratorSettings.nicknames,true);assert.equal((await clients[1]()).narratorSettings,undefined);

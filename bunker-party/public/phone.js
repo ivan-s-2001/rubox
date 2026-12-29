@@ -44,7 +44,7 @@ function phoneSpecialCard(a){
   const id=phoneAbilityId(a), queued=a.pending||a.timing==="queued", can=a.canUse&&!queued&&!a.used;
   let status=a.used?"Использовано":queued?"В очереди":can?a.timing==="later"?"Можно запланировать":"Можно применить":"Спецкарта";
   const inspected=a.inspectedCards?.length?a.inspectedCards:(a.inspected?[a.inspected]:[]);
-  return phonePanel('phone-special',art(abilityCardArt(a.kind),'special')+phoneTag(status)+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+
+  return phonePanel('phone-special',art(abilityCardArt(a.kind),'special atlas-illustration')+phoneTag(status)+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+
     (a.notice?'<p class="phone-notice">'+esc(a.notice)+'</p>':'')+
     (queued?'<p class="phone-hint">Спецкарта применится в безопасный момент. До этого можно отменить.</p>'+btn('cancel-ability:'+id,'Отменить запланированное','wide'):"")+
     (can?'<label for="'+(a.id?'power-'+esc(id):'power')+'">Выберите действие</label><select id="'+(a.id?'power-'+esc(id):'power')+'" aria-label="Цель · '+esc(a.title)+'">'+join(a.options.map(o=>'<option value="'+esc(phoneOptionKey(o))+'">'+phoneAbilityOptionLabel(o)+'</option>'))+'</select>'+btn(a.id?'ability:'+id:'ability',trait(7)+(a.timing==="later"?'Запланировать':'Применить'),'gold wide phone-primary'):"")+
@@ -55,7 +55,10 @@ function phoneHand(){
     abilities=phoneAbilities(), list='<div class="phone-card-list">'+join(me.cards.map(c=>phoneCard(c,legal(c))))+'</div>',
     special=abilities.length?phonePanel('phone-special-list',phoneTag('СПЕЦКАРТЫ · '+abilities.filter(a=>!a.used).length+' / '+abilities.length,'badge07')+join(abilities.map(phoneSpecialCard))):"",
     goal=me.goal?phonePanel('phone-special',art('prop09','special')+phoneTag('Личная цель')+'<h3>'+esc(me.goal.title)+'</h3><p>'+esc(me.goal.description)+'</p>'):"";
-  return (me.canReveal?list+special:special+list)+goal+phonePrivateAbility();
+  const reason=me.canReveal?(v.round===1?'Сейчас можно раскрыть профессию.':'Сейчас можно раскрыть одну закрытую характеристику.'):
+    !me.alive?'Ты в лагере на поверхности. Досье доступно для просмотра.':v.phase==='reveal'&&v.activeId===v.mine&&v.speakerStage==='announcing'?'Карта уже открыта. Дождись окончания озвучки или пропусти её.':v.phase==='reveal'&&v.activeId===v.mine?'Карта уже открыта. Сейчас твоё выступление.':v.phase==='reveal'?'Дождись своего хода, чтобы раскрыть характеристику.':'Раскрывать характеристики можно только в свой ход.';
+  const status='<p class="phone-card-help" role="status">'+reason+'</p>';
+  return status+(me.canReveal?list+special:special+list)+goal+phonePrivateAbility();
 }
 function phoneSpecialShortcut(){
   const a=phoneAbilities(), available=a.filter(x=>x.canUse&&!x.used&&!x.pending).length,pending=a.filter(x=>x.pending||x.timing==="queued").length;
@@ -119,7 +122,7 @@ function phoneGoalOutcome(g) {
 function phoneRules(){
   const g=v.rulesGuide;
   return phonePanel('phone-rules',phoneHeading(g.title,'Правила · '+g.page+' / '+g.total,'badge05')+
-    (boss?btn('rule-next',g.page===g.total?'Начать катастрофу →':'Дальше →','gold wide phone-primary')+btn('rule-skip','Пропустить правила','wide')+btn('host',art('sys11')+'Ведущий','wide hostMenu'):'<p class="phone-hint">Смотрите общий экран. Продолжает ведущий.</p>')+
+    (boss?btn('rule-next',currentVoiceGate()?'Пропустить озвучку и продолжить':g.page===g.total?'Начать катастрофу →':'Дальше →','gold wide phone-primary',Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip))+btn('rule-skip','Пропустить правила','wide',Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip))+btn('host',art('sys11')+'Ведущий','wide hostMenu'):'<p class="phone-hint">Смотрите общий экран. Продолжает ведущий.</p>')+
     '<p>'+esc(g.lead)+'</p><div class="phone-rule-list">'+g.items.map(x=>'<div class="phone-rule-item">'+art(x.icon)+'<div><b>'+esc(x.title)+'</b><p>'+esc(x.text)+'</p></div></div>').join('')+'</div>');
 }
 function phoneStage() {
@@ -136,9 +139,9 @@ function phoneStage() {
       if((speaking||announcing) && c) body+='<div class="phone-revealed-card">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2></div></div>';
       else if(speaking)body+='<p>Все карты открыты. Можно аргументировать свою кандидатуру.</p>';
       else body+='<p>'+ (me?.canReveal?(v.round===1?'Открой профессию группе.':'Выбери одну закрытую карту для группы.'):'Ждём, пока участник выберет карту.')+'</p>';
-      if(announcing)body+='<p>'+ (mine?'Диктор читает открытую карточку. Можно начать речь сразу.':'Ждём начала выступления.')+'</p>';
+      if(announcing){const gate=v.voiceGate?.phaseId===v.phaseId?v.voiceGate:null;body+='<p role="status">'+(gate?.state==='playing'?'Диктор читает открытую карточку.':gate?.state==='waiting'?'Подготовка реплики.':gate?.state==='done'?'Озвучка завершена.':'Карточка открыта. Ожидаем начало речи.')+'</p>';}
       body+='<div id="emoji" aria-hidden="true"></div>';
-      if(me?.canBeginSpeech)body+=btn('begin-speech',art('sys15')+'Начать выступление','wide gold phone-primary');
+      if(me?.canBeginSpeech)body+=btn('begin-speech',art('sys15')+(v.voiceGate?.active?'Пропустить озвучку и начать речь':'Начать выступление'),'wide gold phone-primary',v.voiceGate?.active&&!v.voiceGate.canSkip);
       else if(me?.canDone) body+=btn('done',art('sys15')+'Завершить речь','wide gold phone-primary');
       else if(me&&speaking)body+='<div class="phone-reaction-label">Реакция на выступление</div><div class="emotes">'+join(rx.map(x=>btn('react:'+x,reaction(x))))+'</div>';
       if(me?.canReveal){const legal=me.cards.filter(c=>!c.revealed&&(v.round!==1||c.categoryId==='profession'));body+='<div class="phone-card-list">'+join(legal.map(c=>phoneCard(c,true)))+'</div>';}

@@ -93,3 +93,5 @@
 /* Modal contents begin below the close affordance, without compressed columns. */
 .phone dialog>.phone-special-list,.phone dialog>.phone-card-list{clear:both;width:100%;min-width:0}
 .phone dialog>.phone-special-list{padding:0;border:0;background:none;box-shadow:none}
+
+.phone .reveal-confirm{clear:both;width:100%;min-width:0;display:grid;gap:12px;padding:8px 0 0}.phone .reveal-confirm .phone-card{min-width:0;width:100%;overflow-wrap:anywhere}.phone .reveal-confirm button{min-height:44px;width:100%;white-space:normal}.phone .phone-card-help{clear:both;width:100%;min-width:0;font-size:13px;line-height:1.45;color:#e0d9c8;margin:0 0 9px}

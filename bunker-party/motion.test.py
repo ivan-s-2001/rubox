@@ -89,7 +89,7 @@ def run(n, pw):
     def st(i=0): return req(actors[i])
     def act(i,t,**kwargs):
         now=st(i)
-        return req(actors[i],{'type':t,'phaseId':now['phaseId'],**kwargs})
+        return req(actors[i],{'type':t,'phaseId':now['phaseId'],**({'skipNarration':True} if t in ('advance','rule-next') else {}),**kwargs})
     def sync(p,data):
         until(p,"(x)=>typeof v!=='undefined'&&v?.phaseId===x.phaseId&&(v?.stamp===x.stamp||(+String(v?.stamp).split('-').at(-1)>=+String(x.stamp).split('-').at(-1)))",arg={'phaseId':data['phaseId'],'stamp':data['stamp']},timeout=5000)
         # 2 RAFs and font/images load; no fake motion
@@ -129,6 +129,11 @@ def run(n, pw):
             locator=page.locator('[data-key=advance]:visible').first
         if not locator.count(): raise RuntimeError(f'No clickable {key} {prev["phase"]}')
         locator.click(timeout=3000)
+        if key.startswith('reveal:'):
+            page.locator('[data-key="reveal-confirm:'+key.split(':',1)[1]+'"]:visible').click(timeout=3000)
+        elif key in ('advance','rule-next','rule-skip'):
+            confirm=page.locator('[data-key=voice-skip-confirm]:visible')
+            if confirm.count():confirm.click(timeout=3000)
         until(page,'(x)=>typeof v!=="undefined"&&v?.stamp!==x',arg=prev['stamp'],timeout=4500)
         return st(i)
     try:
