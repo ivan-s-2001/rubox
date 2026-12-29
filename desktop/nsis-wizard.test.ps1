@@ -5,7 +5,7 @@ param(
   [Parameter(Mandatory=$true)][string]$Installer,
   [string]$OutDir = (Join-Path $PWD 'qa/native-installer'),
   [string]$ProductPattern = '(?i)Шлюз|Shlyuz',
-  [string]$WelcomePattern = '(?i)добро пожаловать|welcome|мастер установки',
+  [string]$WelcomePattern = '(?i)добро пожаловать|welcome|мастер установки|вход в убежище',
   [string]$CurrentUserPattern = '(?i)только\s*(для\s*)?меня|текущ[а-я]*\s*пользовател|just me|only for me|current user',
   [int]$ExpectedDpi = 0,
   [int]$TimeoutSeconds = 600,
@@ -212,15 +212,33 @@ try {
   if(@(Get-Entries HKCU).Count -or @(Get-Entries HKLM).Count){throw 'Fresh isolated account required: existing matching installation detected.'}
   Run-Wizard -Exe $Installer -Mode install
   $reg=@(Get-Entries HKCU);if($reg.Count -ne 1 -or @(Get-Entries HKLM).Count){throw 'User-only registration not exactly one HKCU and zero HKLM'}
-  $entry=$reg[0];$location=[IO.Path]::GetFullPath($entry.InstallLocation.Trim('"'));$allowed=[IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Programs'))+'\'
-  if(-not $location.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase) -or -not(Test-Path -LiteralPath $location -PathType Container)){throw "InstallLocation outside current user's Programs: $location"}
-  $m=[regex]::Match($entry.UninstallString,'^\s*"([^"]+\.exe)"|^\s*(.+?\.exe)(?:\s|$)',[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+  $entry=$reg[0]
+  # Electron-builder NSIS can omit InstallLocation. Resolve only the executable
+  # explicitly registered in HKCU, then derive its containing directory if needed.
+  $uninstallReg=$entry.PSObject.Properties['UninstallString'];if($null -eq $uninstallReg -or [string]::IsNullOrWhiteSpace([string]$uninstallReg.Value)){throw 'Missing registered UninstallString'}
+  $raw=[Environment]::ExpandEnvironmentVariables([string]$uninstallReg.Value)
+  $m=[regex]::Match($raw,'^\s*"([^"\r\n]+\.exe)"|^\s*(.+?\.exe)(?:\s|$)',[Text.RegularExpressions.RegexOptions]::IgnoreCase)
   if(-not $m.Success){throw 'Cannot safely resolve registered uninstaller'}
-  $uninstaller=[IO.Path]::GetFullPath($(if($m.Groups[1].Success){$m.Groups[1].Value}else{$m.Groups[2].Value}))
-  if(-not $uninstaller.StartsWith($location.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or -not(Test-Path -LiteralPath $uninstaller -PathType Leaf)){throw 'Registered uninstaller is not inside the installed application directory'}
+  $uninstallerRaw=if($m.Groups[1].Success){$m.Groups[1].Value}else{$m.Groups[2].Value};if(-not [IO.Path]::IsPathRooted($uninstallerRaw)){throw 'Registered uninstaller is not absolute'}
+  $uninstaller=[IO.Path]::GetFullPath($uninstallerRaw);if(-not(Test-Path -LiteralPath $uninstaller -PathType Leaf)){throw 'Registered uninstaller executable missing'}
+  $locReg=$entry.PSObject.Properties['InstallLocation'];$locationSource='InstallLocation'
+  if($null -eq $locReg -or [string]::IsNullOrWhiteSpace([string]$locReg.Value)){$location=[IO.Path]::GetDirectoryName($uninstaller);$locationSource='UninstallString directory'}
+  else{$rawLoc=[Environment]::ExpandEnvironmentVariables(([string]$locReg.Value).Trim('"'));if(-not [IO.Path]::IsPathRooted($rawLoc)){throw 'InstallLocation must be absolute'};$location=[IO.Path]::GetFullPath($rawLoc)}
+  $location=$location.TrimEnd([char[]]@([char]92,[char]47));$allowed=[IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Programs')).TrimEnd([char[]]@([char]92,[char]47))+'\'
+  if(-not $location.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase) -or -not(Test-Path -LiteralPath $location -PathType Container)){throw "Registered install location outside current user's Programs: $location"}
+  if(-not $uninstaller.StartsWith($location+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Registered uninstaller is not inside the installed application directory'}
+  $iconReg=$entry.PSObject.Properties['DisplayIcon'];$displayIcon=if($null -ne $iconReg){[string]$iconReg.Value}else{$null}
+  if(-not [string]::IsNullOrWhiteSpace($displayIcon)){
+    $iconRaw=[Environment]::ExpandEnvironmentVariables($displayIcon);$iconPath=($iconRaw -replace ',\s*-?\d+\s*$','').Trim().Trim('"')
+    if(-not [IO.Path]::IsPathRooted($iconPath)){throw 'Registered DisplayIcon is not an absolute file path'}
+    $iconPath=[IO.Path]::GetFullPath($iconPath);if(-not $iconPath.StartsWith($location+'\',[StringComparison]::OrdinalIgnoreCase) -or -not(Test-Path -LiteralPath $iconPath -PathType Leaf)){throw 'Registered DisplayIcon is not a real installed application file'}
+  }
   $apps=@(Get-ChildItem -LiteralPath $location -Filter '*.exe' -File|Where-Object FullName -ne $uninstaller);if($apps.Count -lt 1){throw 'Installed application executable missing'}
-  $script:report.registration=[ordered]@{displayName=$entry.DisplayName;location=$location;uninstaller=$uninstaller;displayIcon=$entry.DisplayIcon;version=$entry.DisplayVersion;hive='HKCU'}
+  $verReg=$entry.PSObject.Properties['DisplayVersion'];$version=if($null -ne $verReg){[string]$verReg.Value}else{$null}
+  $script:report.registration=[ordered]@{displayName=$entry.DisplayName;location=$location;locationSource=$locationSource;uninstaller=$uninstaller;displayIcon=$displayIcon;version=$version;hive='HKCU';installedExecutableCount=$apps.Count}
   Run-Wizard -Exe $uninstaller -Mode uninstall
+  $removeDeadline=[DateTime]::UtcNow.AddSeconds(15)
+  while([DateTime]::UtcNow -lt $removeDeadline -and (@(Get-Entries HKCU).Count -or @(Get-Entries HKLM).Count -or (Test-Path -LiteralPath $uninstaller))){Start-Sleep -Milliseconds 200}
   if(@(Get-Entries HKCU).Count -or @(Get-Entries HKLM).Count){throw 'Uninstaller did not remove matching registration'}
   if(Test-Path -LiteralPath $uninstaller){throw 'Uninstaller remains after finished wizard'}
   $script:report.checks+='Uninstaller removed current-user registration and executable'
