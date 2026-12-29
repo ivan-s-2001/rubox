@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { table,step } from './demo.mjs';
-import { applyGameAction } from './rules.ts';
+import { applyGameAction,validatePack } from './rules.ts';
+import { createNarrator } from './ai-host.mjs';
+import { familyPack } from './audience.mjs';
+import classic from './classic.json' with {type:'json'};
 import { createBotController } from './bot-controller.mjs';
 import { startServer } from './runtime.mjs';
 const root=fileURLToPath(new URL('./public/',import.meta.url));
@@ -10,6 +13,14 @@ const fixture=fileURLToPath(new URL('./fixture-worker.mjs',import.meta.url));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const host={role:'host',id:'tv'};
 const actor=id=>({role:'player',id});
+// The two authored slash alternatives are deliberately expanded for natural Russian speech.
+const spokenProfession=text=>({'Медсестра / медбрат':'Медсестра или медбрат','Швея / портной':'Швея или портной'})[text]??text;
+test('all 60 family professions retain exact caption and deliberate spoken normalization, including both slash alternatives',()=>{
+ const cards=validatePack(familyPack(classic)).categories.find(c=>c.id==='profession').cards;assert.equal(cards.length,60);let expanded=0;
+ for(const source of cards){const card={...source,title:'Профессия',categoryId:'profession',revealed:true};const n=createNarrator({enabled:true,natural:true,nicknames:true,cooldownMs:0});
+  try{n.observe({gameId:'test',phase:'reveal',phaseId:'open',speakerStage:'announcing',round:1,rounds:5,activeId:'p1',players:[{id:'p1',name:'Север',alive:true,revealed:[card]}],lastRevealed:{playerId:'p1',card},config:{audience:'family'}});const cue=n.snapshot().cue;assert.equal(cue.cueKey,'bunker.reveal.card-open');assert(cue.text.includes(card.text),card.text);const expected=spokenProfession(card.text);assert(cue.spokenText.includes(expected),JSON.stringify({card:card.text,expected,actual:cue.spokenText}));assert(cue.spokenText.includes('Север'),card.text);if(expected!==card.text){assert(!cue.spokenText.includes(card.text));expanded++;}}finally{n.close();}
+ }assert.equal(expanded,2);
+});
 function revealCard(g){return g.players.find(p=>p.id===g.activeId).cards.find(c=>!c.revealed&&(g.round!==1||c.categoryId==='profession'));}
 for(const n of [4,5,16])test(`deterministic full ${n}-player game with optional spoken card beat`,()=>{
  const t=table(n,{specialMode:'off'},42,'05');let announced=0,begun=0,hostAuto=0;
@@ -71,7 +82,7 @@ async function httpCase(mode,enable){
      const q=await clients[idx]();assert.equal(q.me.canBeginSpeech,true);assert.equal(q.me.canDone,false);assert.equal(q.narration,undefined);
      const other=(idx+1)%clients.length;assert.equal((await clients[other]()).me.canBeginSpeech,false);await act(other,'begin-speech',{},400);await act(idx,'done',{},400);await act(0,'advance',{},400);
      for(let i=0;i<100&&!v.narration?.mediaId;i++){await wait(15);v=await tv();}
-     assert.equal(v.narrator.cue.cueKey,'bunker.reveal.card-open');assert(v.narrator.cue.spokenText.includes(card.text));assert(v.narrator.cue.spokenText.includes(nicknames[idx]));assert(v.narration.mediaId);const oldMedia=v.narration.mediaId;assert.equal((await fetch(base+'/tts-audio/'+oldMedia,{headers:{'X-Screen':'tv'}})).status,200);
+     assert.equal(v.narrator.cue.cueKey,'bunker.reveal.card-open');assert(v.narrator.cue.text.includes(card.text),card.text);assert(v.narrator.cue.spokenText.includes(spokenProfession(card.text)),JSON.stringify({card:card.text,expected:spokenProfession(card.text),actual:v.narrator.cue.spokenText}));assert(v.narrator.cue.spokenText.includes(nicknames[idx]));assert(v.narration.mediaId);const oldMedia=v.narration.mediaId;assert.equal((await fetch(base+'/tts-audio/'+oldMedia,{headers:{'X-Screen':'tv'}})).status,200);
      const before=v.phaseId;await act(idx,'begin-speech');v=await tv();assert.equal(v.speakerStage,'speaking');assert.notEqual(v.phaseId,before);assert.equal(v.activeId,q.activeId);assert.equal(v.narrator.cue,null);assert.equal(v.narration.mediaId,undefined);assert.equal((await fetch(base+'/tts-audio/'+oldMedia,{headers:{'X-Screen':'tv'}})).status,404);await clients[idx]({type:'begin-speech',phaseId:before},400);
      // A second card validates confirmed host beginning someone else's speech.
      await act(idx,'done');v=await tv();assert.equal(v.speakerStage,'choose');idx=ids.indexOf(v.activeId);
