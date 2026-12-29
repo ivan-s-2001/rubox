@@ -1,0 +1,55 @@
+name: Shlyuz neutral Safari-engine and Firefox proof
+on:
+  push:
+    branches: [shlyuz-neutral-browser-compat-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Adapt only test browser launch; product files unchanged
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+        run: |
+          python - <<'PY'
+          import os,re,pathlib
+          engine=os.environ['QA_ENGINE'];root=pathlib.Path('bunker-party')
+          for name in ['browser.test.py','onboard-browser.test.py','phone-actions.test.py']:
+            p=root/name;s=p.read_text();s,n=re.subn(r"pw\.chromium\.launch\(executable_path=[^\n]+?args=\[[^\]]+\]\)",f'pw.{engine}.launch()',s)
+            assert n==1,name
+            # Firefox Playwright does not implement is_mobile viewport emulation;
+            # keep actual touch and 320/390 narrow viewport, without claiming iOS.
+            if engine=='firefox':s=s.replace('is_mobile=True','is_mobile=False')
+            (root/('compat-'+name)).write_text(s)
+          PY
+      - run: python bunker-party/compat-onboard-browser.test.py
+        env:
+          OUT: browser-compat/onboard
+      - run: python bunker-party/compat-phone-actions.test.py
+        env:
+          OUT: browser-compat/phone-actions
+      - run: python bunker-party/compat-browser.test.py 5
+        env:
+          OUT: browser-compat/full-5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compatibility-${{ matrix.engine }}-actual-browser-proof
+          path: browser-compat
