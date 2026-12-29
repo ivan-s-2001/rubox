@@ -266,34 +266,6 @@ function dossier(p) {
     "</details>"
   );
 }
-let audioCtx,
-  sound = false;
-function cue() {
-  if (!audioCtx || !sound) return;
-  const o = audioCtx.createOscillator(),
-    gain = audioCtx.createGain(),
-    t = audioCtx.currentTime;
-  o.type = "triangle";
-  o.frequency.value = 670;
-  o.frequency.exponentialRampToValueAtTime(270, t + 0.12);
-  gain.gain.setValueAtTime(0.14, t);
-  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-  o.connect(gain);
-  gain.connect(audioCtx.destination);
-  o.start();
-  o.stop(t + 0.17);
-}
-function ear() {
-  return btn(
-    "sound",
-    art(
-      sound ? "sys01" : "sys02",
-      "glyph",
-      sound ? "Выключить сигнал" : "Включить сигнал",
-    ),
-    "sound",
-  );
-}
 function handles() {
   const next =
     ph === "final"
@@ -308,16 +280,13 @@ function handles() {
   return art(next);
 }
 function honours() {
-  const top = v.highlights.reduce((a, b) => (a.applause >= b.applause ? a : b));
-  return top.applause
-    ? tag(
-        art("badge01") +
-          "Аплодисменты • " +
-          nameOf(top.playerId) +
-          " × " +
-          top.applause,
-      )
-    : "";
+  const all=v.highlights||[];
+  const max=Math.max(0,...all.map(x=>x.applause));
+  const winners=all.filter(x=>x.applause===max);
+  if(max>0&&winners.length===1)return tag(art("badge01")+"Аплодисменты • "+nameOf(winners[0].playerId)+" × "+max);
+  const trust=Math.max(0,...all.map(x=>x.firstPicks));const trusted=all.filter(x=>x.firstPicks===trust);
+  if(trust>0&&trusted.length===1)return tag(art("badge06")+"Доверие в начале • "+nameOf(trusted[0].playerId)+" × "+trust);
+  return ""; // A tied result is not an invented individual award.
 }
 function handbook() {
   const groups = [

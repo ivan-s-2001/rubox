@@ -158,7 +158,13 @@ def run(n, pw):
         for step in range(maxsteps):
             s=st(); phase=s['phase'];round_=s.get('round',0)
             events.append((phase,round_,s.get('speakerStage'),s.get('introBeat'),s.get('submitted')))
-            if phase=='intro':
+            if phase=='rules':
+                shot('rules'+str(s['rulesGuide']['page']),s)
+                assert s.get('scenario') is None and s.get('deadline') is None
+                assert not st(1)['me']['cards']
+                if n==16 and s['rulesGuide']['page']==2: browser_click(0,'rule-skip')
+                else: browser_click(0,'rule-next')
+            elif phase=='intro':
                 shot(s['introBeat'],s)
                 browser_click(0,'advance')
             elif phase=='round':

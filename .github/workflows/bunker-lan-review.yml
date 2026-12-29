@@ -52,7 +52,7 @@ jobs:
       - name: Install exact illustrated LAN candidate
         shell: pwsh
         run: |
-          $setup = Get-Item desktop/out/RuBox-Bunker-LAN-0.6.1-Setup.exe
+          $setup = Get-Item desktop/out/RuBox-Bunker-LAN-0.6.2-Setup.exe
           $run = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
           if ($run.ExitCode -ne 0) { throw "Installer exit $($run.ExitCode)" }
           $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'RuBox Bunker LAN.exe' -Recurse | Select-Object -First 1
@@ -107,4 +107,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: RuBox-Bunker-LAN-Windows-candidate
-          path: desktop/out/RuBox-Bunker-LAN-0.6.1-Setup.exe
+          path: desktop/out/RuBox-Bunker-LAN-0.6.2-Setup.exe

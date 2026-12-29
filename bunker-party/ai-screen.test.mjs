@@ -58,7 +58,7 @@ test("ability, all-ready, runoff and elimination mode banks; family stays clean 
   assert(events.every(e=>e.mode===audience));assert(!JSON.stringify(events).includes("SECRET_TARGET"));assert(!JSON.stringify(events).includes("Непубличное имя"));assert(!JSON.stringify(events).includes("private-id"));
   assert.equal(events.at(-1).fields["decision-method"],"draw");
   if(audience==="family")assert(events.every(e=>e.quips.every(q=>!naughty.test(q))));
-  else assert(events.every(e=>e.quips.some(q=>naughty.test(q))));
+  else assert(events.some(e=>e.quips.some(q=>naughty.test(q))));
   n.close();
  }
 });

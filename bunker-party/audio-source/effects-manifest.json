@@ -1,0 +1,86 @@
+{
+  "provenance": "Original finite procedural effects for this project: modal synthesis and brief paper rustle. No external samples or continuous noise. New v2 effects only; original rejected score/ambience not included.",
+  "sfx": {
+    "card": {
+      "file": "audio/sfx-card.ogg",
+      "loop": false,
+      "duration": 0.316,
+      "rmsDbfs": -23.24,
+      "peakDbfs": -6.64,
+      "sha256": "8e4eb598e0e8b8cf034946e71d78d2b66bd8e1ebf2d231d8e3e4b90863dbd136",
+      "bytes": 7337
+    },
+    "dossier": {
+      "file": "audio/sfx-dossier.ogg",
+      "loop": false,
+      "duration": 0.556,
+      "rmsDbfs": -23.12,
+      "peakDbfs": -7.17,
+      "sha256": "47974082f43a085b880f7a7b435951ebddafacf99600fd032e7f22ce2d56007b",
+      "bytes": 9384
+    },
+    "door": {
+      "file": "audio/sfx-door.ogg",
+      "loop": false,
+      "duration": 1.16,
+      "rmsDbfs": -24.12,
+      "peakDbfs": -5.9,
+      "sha256": "23c32370a4c3baf339206873f6d8cdeef7d69e1419ead7a32a05c6f6cd9bce5e",
+      "bytes": 8456
+    },
+    "vote": {
+      "file": "audio/sfx-vote.ogg",
+      "loop": false,
+      "duration": 0.346,
+      "rmsDbfs": -23.05,
+      "peakDbfs": -9.12,
+      "sha256": "94745c49ccc1cd533100fd5ba94b03c53d0d39c09947f89ef6dab8636e987c97",
+      "bytes": 5728
+    },
+    "reveal": {
+      "file": "audio/sfx-reveal.ogg",
+      "loop": false,
+      "duration": 0.556,
+      "rmsDbfs": -23.07,
+      "peakDbfs": -7.15,
+      "sha256": "387a2a9193683c48b8adeba2119363c2b6f4f87d3d242705037ff1b5aea9277f",
+      "bytes": 7536
+    },
+    "tally": {
+      "file": "audio/sfx-tally.ogg",
+      "loop": false,
+      "duration": 0.366,
+      "rmsDbfs": -23.03,
+      "peakDbfs": -8.1,
+      "sha256": "31acf49fbad79241bb397f69f4ea3ee69412c5ff1f0e7b45ba24039357460724",
+      "bytes": 5631
+    },
+    "eliminated": {
+      "file": "audio/sfx-eliminated.ogg",
+      "loop": false,
+      "duration": 0.696,
+      "rmsDbfs": -23.02,
+      "peakDbfs": -8.57,
+      "sha256": "0ec3fbbe42306a5694dcea3acd416f2232d2bc161b859279a41885269ed1f6af",
+      "bytes": 6224
+    },
+    "finale": {
+      "file": "audio/sfx-finale.ogg",
+      "loop": false,
+      "duration": 1.1,
+      "rmsDbfs": -23.07,
+      "peakDbfs": -8.95,
+      "sha256": "de66dbfab57efa2ca69edf9c70b4ed90d15d4d6da78f14c1ae5c6034f0d6bb46",
+      "bytes": 7305
+    },
+    "ready": {
+      "file": "audio/sfx-ready.ogg",
+      "loop": false,
+      "duration": 0.316,
+      "rmsDbfs": -22.97,
+      "peakDbfs": -7.97,
+      "sha256": "dc17f790056d5bace4353738ad109b9bb6888a024169f89e3da2b00d3fb4bb89",
+      "bytes": 5329
+    }
+  }
+}

@@ -15,7 +15,7 @@ export function createTVNarration({ fetchAudio=fetch,createAudio=()=>new Audio()
       const response=await fetchAudio('/tts-audio/'+id,{headers:{'X-Screen':'tv'},signal:ac.signal,cache:'no-store'});
       if(!response.ok||!/^audio\/wav(?:;|$)/i.test(response.headers.get('Content-Type')||''))return;
       const blob=await response.blob();
-      if(token!==serial||ac.signal.aborted||blob.size<44||blob.size>2*1024*1024)return;
+      if(token!==serial||ac.signal.aborted||blob.size<44||blob.size>8*1024*1024)return;
       url=urls.createObjectURL(blob);audio=createAudio();audio.src=url;
       const a=audio;
       a.addEventListener('ended',()=>{if(token===serial)stop();},{once:true});

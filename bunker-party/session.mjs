@@ -9,15 +9,18 @@ import { scenario } from "./scenario.mjs";
 import classic from "./classic.json" with { type: "json" };
 import { randomUUID } from "node:crypto";
 import {familyPack,adultPack,familyTextAllowed,scenarioIdsFor} from "./audience.mjs";
+import {rulesGuidePages} from "./rules-guide.mjs";
 export function lobby(id = randomUUID()) {
   return {
     id,
     roster: [],
     game: null,
+    tutorialPage: null,
     revision: 0,
     serial: 0,
     config: {
       audience: "family",
+      rulesGuide: true,
       specialMode: "mixed",
       campVotes: true,
       pace: "standard",
@@ -27,6 +30,7 @@ export function lobby(id = randomUUID()) {
     },
   };
 }
+const phaseIdFor=s=>Number.isInteger(s.tutorialPage)?s.id+":rules:"+s.serial+":"+s.tutorialPage:(s.game?.phaseId??s.id+":lobby:"+s.serial);
 export function view(s, viewer = null) {
   const shared = {
     revision: s.revision,
@@ -36,6 +40,16 @@ export function view(s, viewer = null) {
   };
   if (!s.game)
     return { ...shared, phase: "lobby", phaseId: s.id + ":lobby:" + s.serial };
+  if(Number.isInteger(s.tutorialPage)) {
+    const pages=rulesGuidePages(s.config,s.roster.length),i=s.tutorialPage;
+    const players=s.roster.map(p=>({...p,alive:true,revealed:[]}));
+    const self=viewer!==null&&players.find(p=>p.id===viewer);
+    // The cards are dealt internally but no scenario or private hand is projected here.
+    return {...shared,phase:"rules",phaseId:phaseIdFor(s),gameId:s.game.gameId,round:0,rounds:5,
+      capacity:Math.floor(players.length/2),players,scenario:null,introBeat:null,deadline:null,paused:false,reactions:[],
+      rulesGuide:{...pages[i],page:i+1,total:pages.length},
+      ...(self?{me:{id:self.id,alive:true,cards:[],canReveal:false,canVote:false,canReady:false,canAdvise:false}}:{})};
+  }
   const game =
     viewer === null
       ? getPublicView(s.game, s.roster)
@@ -46,7 +60,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   const host = actor.role === "host",
     p = s.roster.find((x) => x.id === actor.id);
   if (!host && actor.role !== "player") throw Error("Недопустимая роль");
-  if (a.phaseId !== (s.game?.phaseId ?? s.id + ":lobby:" + s.serial))
+  if (a.phaseId !== phaseIdFor(s))
     throw Error("Этот этап завершён");
   if(s.config.audience==="family"&&["join","advice"].includes(a.type)&&!familyTextAllowed(a.value))throw Error("Семейный режим: выберите выражение без ненормативной лексики и откровенных тем");
   const next = { ...s, revision: s.revision + 1 };
@@ -54,9 +68,15 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     return {
       ...next,
       game: null,
+      tutorialPage:null,
       serial: s.serial + 1,
       roster: s.roster.map((x) => ({ ...x, ready: false })),
     };
+  if(s.game&&Number.isInteger(s.tutorialPage)){
+    if(!host||!["rule-next","rule-skip"].includes(a.type))throw Error("Правила переключает ведущий");
+    const nextPage=s.tutorialPage+1;
+    return {...next,tutorialPage:a.type==="rule-skip"||nextPage>=rulesGuidePages(s.config,s.roster.length).length?null:nextPage};
+  }
   if (s.game) {
     const game = applyGameAction(s.game, actor, a, now);
     return game === s.game ? s : { ...next, game };
@@ -127,7 +147,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
       stages,
       randomSource,
     });
-    return { ...next, game };
+    return { ...next, game, tutorialPage:s.config.rulesGuide?0:null };
   }
   throw Error("Команда недоступна");
 }

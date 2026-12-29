@@ -49,6 +49,12 @@ function phoneGoalOutcome(g) {
   const condition={together:who+' и '+target+' должны попасть в бункер.',outlast:who+' — в бункере, '+target+' — на поверхности.',sponsor:target+' должен попасть в бункер.'}[g.kind]||('Цель: '+target);
   return '<article class="phone-goal-result">'+phoneTag(who+' · '+(g.achieved?'Выполнена':'Не выполнена'),g.achieved?'bulb_green':'bulb_red')+'<h3>'+esc(g.title)+'</h3><p>'+condition+'</p></article>';
 }
+function phoneRules(){
+  const g=v.rulesGuide;
+  return phonePanel('phone-rules',phoneHeading(g.title,'Правила · '+g.page+' / '+g.total,'badge05')+
+    (boss?btn('rule-next',g.page===g.total?'Начать катастрофу →':'Дальше →','gold wide phone-primary')+btn('rule-skip','Пропустить правила','wide')+btn('host',art('sys11')+'Ведущий','wide hostMenu'):'<p class="phone-hint">Смотрите общий экран. Продолжает ведущий.</p>')+
+    '<p>'+esc(g.lead)+'</p><div class="phone-rule-list">'+g.items.map(x=>'<div class="phone-rule-item">'+art(x.icon)+'<div><b>'+esc(x.title)+'</b><p>'+esc(x.text)+'</p></div></div>').join('')+'</div>');
+}
 function phoneStage() {
   const a=v.activeId,r=v.result,e=r?.eliminatedId,ids=ph==='defense'?r.tiedIds:v.candidates;
   switch(ph){

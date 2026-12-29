@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 // a request to infer game state from HTML. No DOM, player IDs, hidden fields in prompts.
 const scene = (cueKey,when,fields,tone,instruction,quiet=false)=>Object.freeze({cueKey,when,fields:Object.freeze(fields),tone,instruction,quiet});
 export const DIRECTOR_CUES=Object.freeze({
+  "rules-survival":scene("bunker.rules.survival","after-rules-reveal",["guide-page","guide-total"],"clear","Прочитай задачу, роль телефона и режим. Не раскрывай сценарий."),
+  "rules-cards":scene("bunker.rules.cards","after-rules-reveal",["guide-page","guide-total"],"clear","Объясни порядок раскрытия досье. Не выдавай карты."),
+  "rules-discussion":scene("bunker.rules.discussion","after-rules-reveal",["guide-page","guide-total"],"clear","Объясни выступление, способности и готовность. Не добавляй ограничений."),
+  "rules-vote":scene("bunker.rules.vote","after-rules-reveal",["guide-page","guide-total"],"grave","Объясни голосование и выход на поверхность. Не прогнозируй решение."),
   lobby:scene("bunker.lobby","on-room-entry",["ready","total"],"warm","Приветствуй компанию до старта. Не перечисляй имена; при ожидании молчи.",true),
   catastrophe:scene("bunker.intro.catastrophe","after-intro-reveal",["scenario-title","scenario-description"],"grave","Коротко обозначь опасность; не пересказывай описание. Дай людям прочитать."),
   shelter:scene("bunker.intro.shelter","after-shelter-reveal",["shelter","capacity","total"],"grave","Подчеркни нехватку мест; без оценки людей. Пауза после объявления."),

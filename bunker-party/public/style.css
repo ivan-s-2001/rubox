@@ -1833,7 +1833,7 @@ dialog button {
    become the visual lead instead of small labels inside large empty panels. */
 .tv .broadcast-face,.tv .broadcast-hero-face {border:0;background:transparent;box-shadow:none}
 .tv .broadcast-grid.grid5.dossiers {grid-template-columns:repeat(6,minmax(0,1fr))}
-.tv .broadcast-grid.grid5.dossiers .broadcast-player {grid-column:span 2;align-items:center;gap:.8em;padding:1em}
+.tv .broadcast-grid.grid5.dossiers .broadcast-player {grid-column:span 2;align-items:center;gap:.65em;padding:.65em .8em}
 .tv .broadcast-grid.grid5.dossiers:has(> :nth-child(5):last-child) > :nth-child(4) {grid-column:2 / span 2}
 .tv .broadcast-grid.grid5.dossiers:has(> :nth-child(4):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
 .tv .broadcast-grid.grid5.dossiers:has(> :nth-child(4):last-child) .broadcast-player {grid-column:span 1}
@@ -1924,3 +1924,34 @@ dialog button {
 .tv .broadcast-footer #timer.broadcast-urgent {color:#ffd2a2;animation:bunkerVoteUrgency .72s ease-in-out infinite alternate}
 @keyframes bunkerVoteUrgency {from{opacity:1}to{opacity:.64}}
 @media(prefers-reduced-motion:reduce){.tv .broadcast-footer #timer.broadcast-urgent{animation:none}}
+
+/* Brief illustrated guide; actual game data remains sealed until catastrophe. */
+.tv .broadcast-rules{width:100%;display:grid;grid-template-columns:37% minmax(0,1fr);gap:2.4em;align-items:center;min-height:0}
+.tv .broadcast-rules-hero{display:grid;gap:.45em;justify-items:start;min-width:0}
+.tv .broadcast-rules-symbol{width:8em;height:8em;object-fit:contain;filter:drop-shadow(0 .4em .5em #0009)}
+.tv .broadcast-rules .broadcast-title{font-size:clamp(2.4em,4vw,3.8em);line-height:1.04}
+.tv .broadcast-rules-lead{font-size:1.04em!important;line-height:1.38!important;margin:0}
+.tv .broadcast-rule-list{display:grid;gap:.72em;min-width:0}
+.tv .broadcast-rule-item{display:flex;align-items:center;gap:1em;padding:.95em 1.1em;background:linear-gradient(#121a1dec,#151d20ec),url(a/tile_riveted_olive_steel.webp) left top/180px 180px repeat;min-width:0;border:5px solid var(--edge);border-image:url(a/frame_hollow_olive_steel.webp) 34 / 5px / 0 stretch}
+.tv .broadcast-rule-item .glyph{width:3.4em;height:3.4em;flex:none;object-fit:contain}
+.tv .broadcast-rule-item h3{margin:0 0 .22em;font:600 1.48em/1.18 Oswald,sans-serif;color:var(--amber)}
+.tv .broadcast-rule-item p{margin:0;font-size:1em;line-height:1.35;max-width:none}
+
+/* Live public participation feedback, no secret-vote indicators. */
+.tv.lobby .broadcast-player[data-status="ready"],.tv.discussion .broadcast-player[data-status="ready"]{box-shadow:inset 0 0 0 1px #98d7a073,0 .2em .5em #0003}
+.tv.lobby .broadcast-player[data-status="offline"],.tv.discussion .broadcast-player[data-status="offline"]{box-shadow:inset 0 0 0 1px #df87666b,0 .2em .5em #0003}
+.tv .broadcast-reveal #emoji{max-width:100%;min-height:2.1em;max-height:2.25em;display:flex;flex-wrap:nowrap;gap:.22em;align-items:center;overflow:visible}
+.tv .broadcast-reaction-group{display:inline-flex;min-width:0;align-items:center;gap:.08em;flex-shrink:0;transform-origin:center}
+.tv .broadcast-reveal #emoji .broadcast-reaction-group .reaction{width:1.55em;height:1.55em;flex-shrink:0}
+.tv .broadcast-reaction-count,.tv .broadcast-reaction-more{font:700 .73em Oswald,sans-serif;white-space:nowrap;color:var(--amber)}
+.tv .broadcast-reaction-more{padding:.12em .2em;background:#1a2224d1;border:1px solid var(--edge)}
+/* Legacy #emoji had 2.2em type, enlarging the whole new group. Set an
+   explicit rail scale so the largest confirmed burst stays in its column. */
+.tv .broadcast-reveal #emoji{font-size:1em;width:100%;min-width:0}
+.tv .broadcast-reveal #emoji .broadcast-reaction-group .reaction{width:1.85em;height:1.85em}
+/* All published candidates, including zero-vote names, are shown. Dense results
+   have a wide name track rather than wrapping every long nickname into 2 rows. */
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)){padding:.62em;gap:.12em;max-height:100%}
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-title{font-size:1.75em;margin-bottom:.1em}
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar{grid-template-columns:1.3em minmax(0,18em) minmax(0,1fr) 2ch;gap:.35em;font-size:.78em;min-height:1.22em}
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar strong{line-height:1.18;overflow-wrap:anywhere;min-width:0}

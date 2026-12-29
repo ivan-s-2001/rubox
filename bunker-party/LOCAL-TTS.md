@@ -14,7 +14,7 @@ PyTorch/Numpy и локальные файлы модели; модель не �
 утверждён. Пример конфигурации (пути и голос оператор заменяет своими):
 
 ```json
-{"executable":"C:\\RuBox\\voice\\python.exe","args":["C:\\RuBox\\voice\\silero-worker.py","--model","C:\\RuBox\\voice\\model.pt","--speaker","ru_alexandr"],"modelId":"silero-v5-cis-alexandr-local","settings":{},"threads":2,"startupMs":60000,"synthMs":15000,"cacheBytes":25165824}
+{"executable":"C:\\RuBox\\voice\\python.exe","args":["C:\\RuBox\\voice\\silero-worker.py","--model","C:\\RuBox\\voice\\model.pt","--speaker","ru_alexandr"],"modelId":"silero-v5-cis-alexandr-local","settings":{},"threads":2,"startupMs":60000,"synthMs":60000,"cacheBytes":25165824}
 ```
 
 Переменная окружения `RUBOX_TTS_CONFIG` указывает на этот JSON. Отсутствие
@@ -35,8 +35,8 @@ stdout исключительно JSONL (UTF-8); stderr отдельный, не
 Сначала `{"type":"ready","protocol":1}`; stdin request
 `{"type":"speak","id":"uuid","text":"...","settings":{}}`; stdout response
 `{"type":"speech","id":"uuid","ok":true,"wav":"base64PCM16monoWAV"}`
-либо `{"type":"speech","id":"uuid","ok":false}`. WAV 8–48 кГц, <=2 MiB,
-<=30 секунд, только ненулевой PCM. Сервер проверяет лимиты, формат и ID.
+либо `{"type":"speech","id":"uuid","ok":false}`. WAV 8–48 кГц, <=8 MiB,
+<=120 секунд, только ненулевой PCM. Сервер проверяет лимиты, формат и ID.
 Один запрос в процессе и один ожидающий (последний), вытеснение исключает
 устаревшую речь. LRU в RAM до 24 MiB и 100 фраз, ключ включает текст, ID модели
 и статические параметры. Ошибка терминальна до ручного повторного включения.
@@ -46,3 +46,5 @@ stdout исключительно JSONL (UTF-8); stderr отдельный, не
 Тестовый fixture выдаёт ненулевой PCM для проверки транспорта, это не
 генератор речи и не продуктовый голос. Реальные тесты производительности
 проведены отдельно; гарантий скорости на неизвестном Windows CPU нет.
+
+Полные объявления катастрофы, подробности убежища и публичные правила могут содержать до 1600 символов. Локальный рабочий процесс разбивает длинный текст на предложения, соединяет звук с короткими паузами; WAV ограничен 8 MiB и 120 секундами. Если ведущий переключил сцену, прежний результат синтеза и звук немедленно становятся недоступны. Игра не ждёт реплику.

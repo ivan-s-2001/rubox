@@ -1,7 +1,7 @@
 {
   "name": "rubox-bunker-desktop",
   "productName": "RuBox Bunker LAN",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "private": true,
   "main": "electron.cjs",
   "description": "RuBox: локальная ролевая игра на 4–16 участников",

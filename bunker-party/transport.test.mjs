@@ -70,6 +70,12 @@ async function run(n, t) {
   const knownSeed="attacker-known-seed";
   const roster=state.roster.map(p=>({id:p.id,name:p.name,ready:true}));
   await cmd(leader,"start",{scenarioId:"05",seed:knownSeed});
+  assert.equal(state.phase,"rules"); assert.equal(state.rulesGuide.page,1);assert.equal(state.scenario,null);assert.equal(state.deadline,null);
+  assert.equal((await get(phones[1])).me.cards.length,0);
+  assert.ok((await phones[1].send({type:"rule-next",phaseId:state.phaseId},phoneBase,400)).error);
+  await cmd(leader,"rule-next");assert.equal(state.rulesGuide.page,2);
+  if(n===5){await cmd(leader,"rule-next");await cmd(leader,"rule-next");await cmd(leader,"rule-next");}
+  else await cmd(leader,"rule-skip");
   assert.equal(state.phase,"intro"); assert.equal(state.introBeat,"catastrophe");
   assert(!state.scenario.shelter);
   assert.equal((await get(phones[1])).me.cards.length,0);

@@ -1,3 +1,4 @@
+import { familyTextAllowed } from "./audience.mjs";
 import { DEFAULT_DIRECTOR, directorCue, directorSystem, loadDirectorProfile } from "./ai-director.mjs";
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -22,7 +23,18 @@ const quote = (x, max) => `«${tidy(x, max).replace(/[«»]/gu, "")}»`;
 const n = (x, min = 0, max = 32) => Number.isInteger(x) && x >= min && x <= max ? x : 0;
 const player = (v, id) => v.players?.find((p) => p.id === id);
 const modeOf=v=>v.config?.audience==="adult"?"adult":"family";
+const spokenPublic=(value,mode,max=1000)=>{
+  const raw=typeof value==="string"?value.normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Cs}<>]/gu," ").replace(/\s+/gu," ").trim():"";
+  if(!raw||raw.length>max||mode==="family"&&!familyTextAllowed(raw))return "";
+  return raw.replace(/м²/gu,"квадратных метров").replace(/°C/gu,"градусов Цельсия");
+};
+const sentence=x=>x ? /[.!?…]$/u.test(x)?x:x+"." : "";
+
 const events = {
+  "rules-survival": {fact:()=>"Цель игры.",quips:["Начинаем с самого главного.","Главное — помнить, что это роль.","У каждого будет шанс."]},
+  "rules-cards": {fact:()=>"Личное досье.",quips:["Остальное узнаете по ходу партии.","Не надо раскрывать всё сразу.","Информация — тоже ресурс."]},
+  "rules-discussion": {fact:()=>"Обсуждение.",quips:["Услышьте аргументы друг друга.","Пусть каждый успеет высказаться.","Говорите по делу, а не наперегонки."]},
+  "rules-vote": {fact:()=>"Голосование.",quips:["Думайте до того, как нажать кнопку.","Не торопитесь с выводами.","Теперь можно начинать."]},
   catastrophe: {
     quips: ["Спокойствие. Пока ещё есть время.", "Приятного в сводке мало.", "План Б становится планом А."],
     fact: () => "Катастрофа объявлена.",
@@ -87,39 +99,40 @@ const revealQuips = {
 };
 // Original reviewed banks: family is never derived by censoring adult language.
 const adultQuips=Object.freeze({
-  catastrophe:["Ну всё, приехали. План Б тоже пошёл к чёрту.","Вот же дерьмо. Но действовать ещё можно.","Пиздец по протоколу. Паника пока необязательна."],
-  shelter:["Мест мало, а оптимизма до хрена.","Недобор коек — хреновый сюрприз.","Убежище не резиновое, чёрт возьми."],
-  briefing:["Громкое обещание — ещё не охрененный аргумент.","Без паники. Раскройте карту, дальше разберёмся.","Ну что, хватит трепаться про везение."],
-  round:["Вот теперь начинается интересная хреновина.","Чёрт, ещё одна неизвестная. Разбираемся.","Новый раунд, новые аргументы. Поехали."],
-  turn:["Смотрим, что за чертовщина в досье.","Следующая карта. Без паники, блин.","Давайте уже разберёмся с очередной загадкой."],
-  discussion:["Не превращайте аргументы в базар. Чёрт возьми.","Сравним карты, а не количество громких слов.","Пора разбираться, что за хрень нам досталась."],
-  ready:["Наконец-то. Чёрт с сомнениями, пора решать.","Все готовы. Можно двигаться дальше.","Ну вот, ещё немного и дело сдвинется."],
-  ability:["Вот это поворот, чёрт возьми.","Какого хрена? Протокол придётся поправить.","Класс. Только этого поворота не хватало."],
-  vote:["Ну всё, пришло время охрененно трудного выбора.","Тайна бюллетеня, никаких разговоров о выборе.","Чёрт, легко от такого решения не станет."],
-  runoff:["Голоса разошлись. Вот же блин.","Чёрт, опять к выбору. Спокойно.","Ничего не поделаешь. Ещё один заход."],
-  elimination:["Тяжёлое решение. Без лишнего шума.","Хреновое дело, но протокол закрыт.","Чёрт возьми. Дальше только по игре."],
-  threat:["Вот это задачка, чёрт возьми.","Ну, ещё одна хреновина напоследок.","Последний рывок. Давайте без лишней суеты."],
-  final:["Вот и всё. Чёрт, непросто было.","Протокол закрыт. Спасибо всем.","Ну что, выживание — не хрен собачий."],
+  catastrophe:["Сводка оптимизма не вселяет. Хорошо, что план эвакуации пока не отменили.","План Б только что стал планом А. Хрен теперь разберёт, где был план А.","Судя по прогнозу, отпуск придётся перенести."],
+  shelter:["Койки в дефиците. Отличный момент вспомнить, чем вы полезны.","Прогноз жизнерадостный: на всех хватит только очереди.","Мест меньше, чем желающих. Вот хрень, но халявных мест не будет."],
+  briefing:["В резюме пишут «стрессоустойчивость». Вот и проверим.","Сначала открываем профессию. Написать «хрен знает» в графе опыта уже поздно.","Трудовая книжка сегодня неожиданно пригодилась."],
+  round:["Убежище опять подкинуло задачку. Оптимизма бы столько же.","Новый сектор — новые заботы. Ремонт, блин, сам себя не сделает.","В архиве ещё один повод переписать план."],
+  turn:["Рекламная пауза отменяется. Смотрим следующее досье.","Следующая заявка на место. Без канцелярского ада, пожалуйста.","Профиль кандидата загружается. Блин, без зависаний."],
+  discussion:["Ресурсы складываем, амбиции оставляем за дверью.","С красивыми речами трубы не починишь. Давайте по делу.","Убежище не групповой чат. Чёрт, всё-таки придётся договориться."],
+  ready:["Собрались. Осталось принять решение, за которое не захочется краснеть.","Протокол дождался согласия. Вот это, блин, сюрприз.","Репетиция закончена. Переходим к делу."],
+  ability:["Пункт мелким шрифтом оказался не таким уж мелким.","У протокола появился неожиданный поворот. Вот хрень, придётся пересчитать.","А я-то думал, заявление уже обработано."],
+  vote:["Бюллетень короткий, последствия длинные.","Ну вот, чёрт возьми, пора выбрать, а не спорить.","Голосование секретное. Никаких обещаний за кулисами."],
+  runoff:["Голоса разошлись. Протоколу понадобится ещё один лист.","Ничья. Вот хрень, снова считать.","Не все аргументы пережили первую проверку. Второй шанс."],
+  elimination:["Итог уже не переписать. Оставим спор протоколу.","Хреновое решение, но оно принято. Дальше по процедуре.","Места распределены не окончательно. Продолжаем спокойно."],
+  threat:["Последняя задача. Надеюсь, у кого-нибудь остался запасной план.","Вопрос на засыпку. Чёрт, а хотелось уже закрыть архив.","На словах выживают все. Теперь нужен конкретный план."],
+  final:["Дверь закрыта, бюллетени в архиве. Спасибо всем.","План эвакуации выдержал проверку. Блин, даже не пришлось перепечатывать его в третий раз.","Протокол закрыт. В следующий раз начнём с запасного выхода."],
 });
 const adultRevealQuips=Object.freeze({
-  occupation:["Вот это поворот в трудовой книжке, чёрт возьми.","От дипломов, блин, зависит не вся жизнь.","Резюме убежища — штука непростая."],
-  bio:["Досье бывает чертовски неожиданным.","Факты важнее предположений, чёрт возьми.","Не будем спешить с выводами."],
-  health:["Вот почему с выводами лучше не спешить, чёрт возьми.","Медицинское досье — не повод для балагана.","Серьёзный пункт. Тут без фигни."],
-  hobby:["Внезапно пригодилась ещё одна чертовщина.","Хобби и выживание — интересная смесь, блин.","Надо понять, что из этого можно сделать."],
-  baggage:["Вот это содержимое чемодана, чёрт возьми.","Главное — не набрать лишней хреновины.","Интересно, пригодится ли находка."],
-  facts:["В архиве снова сюрпризы, чёрт возьми.","Блин, досье всё никак не перестаёт удивлять.","Ещё один необычный факт к размышлению."],
+  occupation:["Проверим, пригодится ли опыт за пределами резюме.","Диплом в рамку не поставишь: стены ещё надо построить.","Трудовая книжка — не швейцарский нож. Но, чёрт, иногда помогает."],
+  bio:["Досье не инструкция к человеку. Оценивать будем полезные возможности.","В условиях задачи хватает переменных. Ещё одна, блин.","У архива свои сюрпризы. Не торопимся с выводами."],
+  health:["Медицинское досье требует аккуратности, не шуточек.","Пункт серьёзный. Чёрт с формальностями, важна взаимная помощь.","В уравнении появился ещё один фактор. Учтём его."],
+  hobby:["Вот почему иногда важнее увлечение, чем строка в дипломе.","В мирной жизни это хобби. Тут, блин, может стать работой.","Не все полезные навыки выдаются вместе с удостоверением."],
+  baggage:["Чемодан интересный. Посмотрим, чего он стоит не на кассе.","Вот куда уходил багажный лимит. Чёрт, теперь пригодится каждый предмет.","Оценим находку: запас места в убежище ограничен."],
+  facts:["В архиве нашлась сноска. Иногда сноски меняют весь смысл.","Досье опять распухло. Блин, надо будет подшить ещё один лист.","Факт необычный. Важнее понять, когда он пригодится."],
 });
 const categoryKey = (c) => ({profession:"occupation",biology:"bio",fact:"facts",inventory:"baggage"}[c?.categoryId] || (Object.hasOwn(categories,c?.categoryId) ? c.categoryId : "facts"));
 function revealEvent(v,card) {
   const key = categoryKey(card);
   const mode=modeOf(v);
-  return { kind:"reveal", mode, category:key,context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
+  return { kind:"reveal", mode, category:key,context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[`Характеристика: ${categories[key]}.`,sentence(spokenPublic(card?.text,mode,500))].filter(Boolean).join(" "), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
     // Only the just-disclosed text, never the card object or full player projection.
     disclosed: tidy(card?.text,90) };
 }
 function publicContext(v){return {alive:n(v.players?.filter(p=>p.alive===true).length),total:n(v.players?.length),capacity:n(v.capacity),rounds:n(v.rounds),submitted:n(v.submitted),eligible:n(v.eligible),hasVote:v.hasVote===true};}
 function semanticFields(v,kind) {
   switch(kind) {
+    case "rules-survival":case "rules-cards":case "rules-discussion":case "rules-vote":return {"guide-page":n(v.rulesGuide?.page),"guide-total":n(v.rulesGuide?.total)};
     case "catastrophe": return {"scenario-title":tidy(v.scenario?.title,72),"scenario-description":tidy(v.scenario?.description,120)};
     case "shelter": return {shelter:tidy(v.scenario?.shelter,120),capacity:n(v.capacity),total:n(v.players?.length)};
     case "briefing": return {"round-rules":"В первом раунде открывают профессию."};
@@ -136,17 +149,35 @@ function semanticFields(v,kind) {
     default:return {};
   }
 }
+function fullReadout(v,kind,fact,details={}){
+  const mode=modeOf(v), read=(x,max)=>sentence(spokenPublic(x,mode,max));
+  switch(kind){
+    case "rules-survival":case "rules-cards":case "rules-discussion":case "rules-vote": {
+      const guide=v.rulesGuide;
+      if(guide?.key!==kind.slice(6))return fact;
+      return [read(guide.title,120),read(guide.lead,300),...(Array.isArray(guide.items)?guide.items.slice(0,4).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ")||fact;
+    }
+    case "catastrophe": return [read(v.scenario?.title,120),read(v.scenario?.description,1000)].filter(Boolean).join(" ")||fact;
+    case "shelter": return [fact,read(v.scenario?.shelter,500),"Ограниченный ресурс. Не все смогут попасть внутрь."].filter(Boolean).join(" ");
+    case "briefing": return "В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.";
+    case "round": return [fact,read(v.discoveries?.at(-1),500),v.hasVote?"Изгнаний в этом раунде: "+n(v.schedule?.[v.round-1])+".":"В этом раунде никого не изгоняют."].filter(Boolean).join(" ");
+    case "threat": return [fact,read(v.scenario?.finalChallenge,500)].filter(Boolean).join(" ");
+    case "elimination": return [fact,v.result?.method==="draw"?"Исход определён жребием.":"", n(v.result?.ballots)>0?"Бюллетеней: "+n(v.result.ballots)+".":""].filter(Boolean).join(" ");
+    default:return fact;
+  }
+}
 function event(v,kind,details={}) {
   const def=events[kind];
   if(!def)return null;
   const mode=modeOf(v);
-  return {kind,mode,fact:def.fact(v,details),quips:mode==="adult"?(adultQuips[kind]??def.quips):def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
+  const fact=def.fact(v,details);
+  return {kind,mode,fact,readout:fullReadout(v,kind,fact,details),quips:mode==="adult"?(adultQuips[kind]??def.quips):def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
 }
 function seenKey(v) {
   return [v.gameId||"lobby",v.phase??"",v.introBeat??"",v.phaseId||"",v.activeId||"",v.speakerStage||""] .join("|");
 }
 function stageKey(v) {
-  return [v.gameId||"lobby",v.phase,v.introBeat||"",v.round||0, v.phase==="vote"||v.phase==="runoff"||v.phase==="elimination"?v.ballot||0:0].join("|");
+  return [v.gameId||"lobby",v.phase,v.introBeat||v.rulesGuide?.key||"",v.round||0, v.phase==="vote"||v.phase==="runoff"||v.phase==="elimination"?v.ballot||0:0].join("|");
 }
 function publicCard(v) {
   const r=v.lastRevealed;
@@ -306,7 +337,8 @@ export function createNarrator({enabled=false, selector, now=Date.now, cooldownM
     // For ordinary turns, skip the joke if unavailable to keep game moving.
     const finish=(choice,source)=>{if(closed||!enabled||pending!==ctrl)return; pending=null;
       const text=[e.fact,e.quips[choice]].filter(Boolean).join(" ").slice(0,340);
-      cue={id,phaseId,cueKey:directorCue(e).cueKey,text,source};revision++;
+      const spokenText=[e.readout||e.fact,e.quips[choice]].filter(Boolean).join(" ").slice(0,1600);
+      cue={id,phaseId,cueKey:directorCue(e).cueKey,text,spokenText,source};revision++;
       try{Promise.resolve(onCue({...cue})).catch(()=>{});}catch{}
     };
     if(!selector){finish(fallback,"script");return;}
@@ -337,6 +369,7 @@ export function createNarrator({enabled=false, selector, now=Date.now, cooldownM
     if(isTalking(v)||v.paused)return;
     if(major){
       const key=v.gameId+"|stage|"+stage;
+      if(v.phase==="rules"){const page=v.rulesGuide?.key;if(["survival","cards","discussion","vote"].includes(page))emit(event(v,"rules-"+page),v,key,true);return;}
       if(v.phase==="intro"){emit(event(v,v.introBeat),v,key,true);return;}
       if(v.phase==="discussion"){
         const held=heldReveal;heldReveal=null;

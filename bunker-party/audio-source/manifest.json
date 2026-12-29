@@ -1,0 +1,525 @@
+{
+  "notes": "All source OGG files are exact, unmodified CC0 files from documented mirror and verified by SHA256. MP3 only for audition. Descriptions based on published mirror metadata and objective signal analysis; no subjective human audition claimed. The creator explicitly disclaims endorsement of AI training/NFT/unmodified-resale; bundled in game only. Do not mix background ambience/noise. Track switching by phase should use crossfade only where appropriate. Lower base music gain for speech and duck voice absolutely.",
+  "primary_license_source": "https://tallbeard.itch.io/music-loop-bundle",
+  "license_deed": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "mirror_manifest": "https://github.com/todd-apptivity/video-background-music/blob/main/manifest.json",
+  "scenario_to_score": {
+    "01": {
+      "title": "Летальный вирус",
+      "score": "sketchbook-2024-03-30_02.ogg",
+      "thematic_group": "bio",
+      "rationale": "Тихое настороженное фортепиано: заражение, биологическая угроза, неизвестное.",
+      "family_available": false
+    },
+    "02": {
+      "title": "За день до ядерной войны",
+      "score": "sketchbook-2024-10-13.ogg",
+      "thematic_group": "conflict",
+      "rationale": "Оркестровая драма с фортепиано: крупный общественный кризис, распад привычного мира.",
+      "family_available": false
+    },
+    "03": {
+      "title": "Заражение мирового океана",
+      "score": "sketchbook-2024-03-30_02.ogg",
+      "thematic_group": "bio",
+      "rationale": "Тихое настороженное фортепиано: заражение, биологическая угроза, неизвестное.",
+      "family_available": true
+    },
+    "04": {
+      "title": "Зомби-вирус",
+      "score": "sketchbook-2024-03-30_02.ogg",
+      "thematic_group": "bio",
+      "rationale": "Тихое настороженное фортепиано: заражение, биологическая угроза, неизвестное.",
+      "family_available": false
+    },
+    "05": {
+      "title": "Климатическая катастрофа",
+      "score": "sketchbook-2024-12-18.ogg",
+      "thematic_group": "climate",
+      "rationale": "Апатичное меланхоличное фортепиано: стихия, утрата, безысходность.",
+      "family_available": true
+    },
+    "06": {
+      "title": "Гражданская война",
+      "score": "sketchbook-2024-10-13.ogg",
+      "thematic_group": "conflict",
+      "rationale": "Оркестровая драма с фортепиано: крупный общественный кризис, распад привычного мира.",
+      "family_available": false
+    },
+    "07": {
+      "title": "Террористическая атака",
+      "score": "sketchbook-2024-10-13.ogg",
+      "thematic_group": "conflict",
+      "rationale": "Оркестровая драма с фортепиано: крупный общественный кризис, распад привычного мира.",
+      "family_available": false
+    },
+    "08": {
+      "title": "Атака инопланетного корабля",
+      "score": "sketchbook-2024-11-13.ogg",
+      "thematic_group": "cosmic",
+      "rationale": "Медленная оркестровая тревога: космическая перспектива и масштаб угрозы.",
+      "family_available": false
+    },
+    "09": {
+      "title": "Корпорация контролирует сознание людей",
+      "score": "week-2---ruined-lands-hope.ogg",
+      "thematic_group": "technology",
+      "rationale": "Сдержанное кинематографическое напряжение технологического краха.",
+      "family_available": false
+    },
+    "10": {
+      "title": "Инопланетный геноцид",
+      "score": "sketchbook-2024-11-13.ogg",
+      "thematic_group": "cosmic",
+      "rationale": "Медленная оркестровая тревога: космическая перспектива и масштаб угрозы.",
+      "family_available": false
+    },
+    "11": {
+      "title": "Потеря атмосферы",
+      "score": "sketchbook-2024-11-13.ogg",
+      "thematic_group": "cosmic",
+      "rationale": "Медленная оркестровая тревога: космическая перспектива и масштаб угрозы.",
+      "family_available": true
+    },
+    "12": {
+      "title": "Пробуждение вулканов",
+      "score": "sketchbook-2024-12-18.ogg",
+      "thematic_group": "climate",
+      "rationale": "Апатичное меланхоличное фортепиано: стихия, утрата, безысходность.",
+      "family_available": true
+    },
+    "13": {
+      "title": "Цунами",
+      "score": "sketchbook-2024-12-18.ogg",
+      "thematic_group": "climate",
+      "rationale": "Апатичное меланхоличное фортепиано: стихия, утрата, безысходность.",
+      "family_available": true
+    },
+    "14": {
+      "title": "Глобальное потепление",
+      "score": "sketchbook-2024-12-18.ogg",
+      "thematic_group": "climate",
+      "rationale": "Апатичное меланхоличное фортепиано: стихия, утрата, безысходность.",
+      "family_available": true
+    },
+    "15": {
+      "title": "Ядерная зима",
+      "score": "sketchbook-2024-10-13.ogg",
+      "thematic_group": "conflict",
+      "rationale": "Оркестровая драма с фортепиано: крупный общественный кризис, распад привычного мира.",
+      "family_available": false
+    },
+    "16": {
+      "title": "Зачистка планеты от людей",
+      "score": "week-2---ruined-lands-hope.ogg",
+      "thematic_group": "technology",
+      "rationale": "Сдержанное кинематографическое напряжение технологического краха.",
+      "family_available": false
+    },
+    "17": {
+      "title": "Нападение призраков",
+      "score": "vgma-challenge-30.ogg",
+      "thematic_group": "anomaly",
+      "rationale": "Загадочное медленное оркестровое фортепиано: необъяснимые аномалии.",
+      "family_available": false
+    },
+    "18": {
+      "title": "Нападение разумных обезьян",
+      "score": "sketchbook-2024-03-30_02.ogg",
+      "thematic_group": "bio",
+      "rationale": "Тихое настороженное фортепиано: заражение, биологическая угроза, неизвестное.",
+      "family_available": false
+    },
+    "19": {
+      "title": "Взлом военных систем",
+      "score": "week-2---ruined-lands-hope.ogg",
+      "thematic_group": "technology",
+      "rationale": "Сдержанное кинематографическое напряжение технологического краха.",
+      "family_available": false
+    },
+    "20": {
+      "title": "Корпоративная война",
+      "score": "sketchbook-2024-10-13.ogg",
+      "thematic_group": "conflict",
+      "rationale": "Оркестровая драма с фортепиано: крупный общественный кризис, распад привычного мира.",
+      "family_available": false
+    },
+    "21": {
+      "title": "Неконтролируемые нанороботы",
+      "score": "week-2---ruined-lands-hope.ogg",
+      "thematic_group": "technology",
+      "rationale": "Сдержанное кинематографическое напряжение технологического краха.",
+      "family_available": true
+    },
+    "22": {
+      "title": "Разлом пространства-времени",
+      "score": "vgma-challenge-30.ogg",
+      "thematic_group": "anomaly",
+      "rationale": "Загадочное медленное оркестровое фортепиано: необъяснимые аномалии.",
+      "family_available": true
+    },
+    "23": {
+      "title": "Сверхэволюция экосистемы",
+      "score": "sketchbook-2024-03-30_02.ogg",
+      "thematic_group": "bio",
+      "rationale": "Тихое настороженное фортепиано: заражение, биологическая угроза, неизвестное.",
+      "family_available": true
+    },
+    "24": {
+      "title": "Цифровой захват разума",
+      "score": "week-2---ruined-lands-hope.ogg",
+      "thematic_group": "technology",
+      "rationale": "Сдержанное кинематографическое напряжение технологического краха.",
+      "family_available": false
+    },
+    "25": {
+      "title": "Разрушение Луны",
+      "score": "sketchbook-2024-11-13.ogg",
+      "thematic_group": "cosmic",
+      "rationale": "Медленная оркестровая тревога: космическая перспектива и масштаб угрозы.",
+      "family_available": true
+    },
+    "26": {
+      "title": "Солнечный супер-шторм",
+      "score": "sketchbook-2024-11-13.ogg",
+      "thematic_group": "cosmic",
+      "rationale": "Медленная оркестровая тревога: космическая перспектива и масштаб угрозы.",
+      "family_available": true
+    },
+    "27": {
+      "title": "Загадочные миражи",
+      "score": "vgma-challenge-30.ogg",
+      "thematic_group": "anomaly",
+      "rationale": "Загадочное медленное оркестровое фортепиано: необъяснимые аномалии.",
+      "family_available": true
+    },
+    "28": {
+      "title": "Великий нефтяной кризис",
+      "score": "week-2---ruined-lands-hope.ogg",
+      "thematic_group": "technology",
+      "rationale": "Сдержанное кинематографическое напряжение технологического краха.",
+      "family_available": true
+    },
+    "29": {
+      "title": "Колодец в преисподнюю",
+      "score": "vgma-challenge-30.ogg",
+      "thematic_group": "anomaly",
+      "rationale": "Загадочное медленное оркестровое фортепиано: необъяснимые аномалии.",
+      "family_available": false
+    },
+    "30": {
+      "title": "Нулевая полярность",
+      "score": "sketchbook-2024-12-18.ogg",
+      "thematic_group": "climate",
+      "rationale": "Апатичное меланхоличное фортепиано: стихия, утрата, безысходность.",
+      "family_available": true
+    }
+  },
+  "phase_score": {
+    "lobby": "sketchbook-2024-12-18.ogg",
+    "shelter": "sketchbook-2024-03-30_02.ogg",
+    "reveal": "sketchbook-2024-03-30_02.ogg",
+    "discussion": "sketchbook-2024-12-18.ogg",
+    "voting": "dani-maccari-asset-pack---shadow-lurking.ogg",
+    "final": "sketchbook-2024-12-18.ogg",
+    "results": "sketchbook-2024-11-13.ogg"
+  },
+  "family_ids": [
+    "03",
+    "05",
+    "11",
+    "12",
+    "13",
+    "14",
+    "21",
+    "22",
+    "23",
+    "25",
+    "26",
+    "27",
+    "28",
+    "30"
+  ],
+  "tracks": [
+    {
+      "id": "dani-maccari-asset-pack---shadow-lurking",
+      "title": "Dani Maccari Asset Pack - Shadow Lurking",
+      "source_file": "dani-maccari-asset-pack---shadow-lurking.ogg",
+      "source_primary": "https://tallbeard.itch.io/music-loop-bundle",
+      "source_download": "https://github.com/todd-apptivity/video-background-music/releases/download/v1/dani-maccari-asset-pack---shadow-lurking.ogg",
+      "license": "CC0-1.0",
+      "authors": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "collection": "2026-q1",
+      "sha256": "4799b8f1aff544b87c6856c0658aedd80d9a4ce16c83c868f1b8d1c9c4c41872",
+      "source_sha256_expected": "4799b8f1aff544b87c6856c0658aedd80d9a4ce16c83c868f1b8d1c9c4c41872",
+      "decode_seconds": 25.263,
+      "peak_dBFS": -4.57,
+      "rms_dBFS": -20.52,
+      "lufs_source": -20.25,
+      "boundary_step_dBFS": -25.26,
+      "typical_sample_derivative_p95_dBFS": -34.51,
+      "harmonic_energy_proxy_percent": 75.7,
+      "spectral_flatness_median": 0.1027,
+      "treble_above_6k_percent": 0.08,
+      "bpm_source": 95,
+      "moods": [
+        "tense",
+        "epic"
+      ],
+      "styles": [
+        "medieval",
+        "cinematic",
+        "orchestral"
+      ],
+      "runtime_file": "audio/music-tension.ogg",
+      "runtime_sha256": "196e6e375f9e3389ea96bcc82d5db31d010dedc5a69ccf783f50d2d71687def6",
+      "runtime_bytes": 461429,
+      "runtime_sample_rate": 32000,
+      "runtime_seconds": 25.263,
+      "runtime_peak_dBFS": -4.539,
+      "runtime_rms_dBFS": -20.514,
+      "runtime_boundary_step_dBFS": -54.03,
+      "runtime_edit": "32kHz stereo Vorbis q5; 20ms circular bridge at loop seam"
+    },
+    {
+      "id": "sketchbook-2024-03-30_02",
+      "title": "Sketchbook 2024-03-30_02",
+      "source_file": "sketchbook-2024-03-30_02.ogg",
+      "source_primary": "https://tallbeard.itch.io/music-loop-bundle",
+      "source_download": "https://github.com/todd-apptivity/video-background-music/releases/download/v1/sketchbook-2024-03-30_02.ogg",
+      "license": "CC0-1.0",
+      "authors": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "collection": "2024-q1",
+      "sha256": "2338833b1333a8376071deadfec2db122148ecdfbe87806d15c6dbdd260886ea",
+      "source_sha256_expected": "2338833b1333a8376071deadfec2db122148ecdfbe87806d15c6dbdd260886ea",
+      "decode_seconds": 90.353,
+      "peak_dBFS": -3.32,
+      "rms_dBFS": -20.45,
+      "lufs_source": -19.31,
+      "boundary_step_dBFS": -34.1,
+      "typical_sample_derivative_p95_dBFS": -33.27,
+      "harmonic_energy_proxy_percent": 85.0,
+      "spectral_flatness_median": 0.0407,
+      "treble_above_6k_percent": 0.0,
+      "bpm_source": 85,
+      "moods": [
+        "mysterious",
+        "tense"
+      ],
+      "styles": [
+        "ambient",
+        "cinematic",
+        "piano"
+      ],
+      "runtime_file": "audio/music-mystery.ogg",
+      "runtime_sha256": "41644d194b08fb0aa1b2b70d2c7b536c9e5dc6f3bac6c097d2c947bb5ba9c26c",
+      "runtime_bytes": 1642214,
+      "runtime_sample_rate": 32000,
+      "runtime_seconds": 90.353,
+      "runtime_peak_dBFS": -3.27,
+      "runtime_rms_dBFS": -20.419,
+      "runtime_boundary_step_dBFS": -36.946,
+      "runtime_edit": "32kHz stereo Vorbis q5; no composition edit"
+    },
+    {
+      "id": "sketchbook-2024-10-13",
+      "title": "Sketchbook 2024-10-13",
+      "source_file": "sketchbook-2024-10-13.ogg",
+      "source_primary": "https://tallbeard.itch.io/music-loop-bundle",
+      "source_download": "https://github.com/todd-apptivity/video-background-music/releases/download/v1/sketchbook-2024-10-13.ogg",
+      "license": "CC0-1.0",
+      "authors": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "collection": "2024-q4",
+      "sha256": "1d01c2398fe4ab70e34343226f02a1ef4fe5822b4ddc23fe7c386bac4181b8eb",
+      "source_sha256_expected": "1d01c2398fe4ab70e34343226f02a1ef4fe5822b4ddc23fe7c386bac4181b8eb",
+      "decode_seconds": 118.154,
+      "peak_dBFS": -4.49,
+      "rms_dBFS": -19.44,
+      "lufs_source": -17.88,
+      "boundary_step_dBFS": -37.66,
+      "typical_sample_derivative_p95_dBFS": -32.8,
+      "harmonic_energy_proxy_percent": 70.4,
+      "spectral_flatness_median": 0.041,
+      "treble_above_6k_percent": 0.01,
+      "bpm_source": 130,
+      "moods": [
+        "epic",
+        "tense"
+      ],
+      "styles": [
+        "orchestral",
+        "cinematic",
+        "piano"
+      ],
+      "runtime_file": "audio/music-conflict.ogg",
+      "runtime_sha256": "ebebc26fe744cf3f92bbee71cb7f9ff92b79a23cbd089c6d232b4be9c6a60244",
+      "runtime_bytes": 2019149,
+      "runtime_sample_rate": 32000,
+      "runtime_seconds": 118.154,
+      "runtime_peak_dBFS": -4.438,
+      "runtime_rms_dBFS": -19.443,
+      "runtime_boundary_step_dBFS": -37.836,
+      "runtime_edit": "32kHz stereo Vorbis q5; no composition edit"
+    },
+    {
+      "id": "week-2---ruined-lands-hope",
+      "title": "Ruined Lands HOPE",
+      "source_file": "week-2---ruined-lands-hope.ogg",
+      "source_primary": "https://tallbeard.itch.io/music-loop-bundle",
+      "source_download": "https://github.com/todd-apptivity/video-background-music/releases/download/v1/week-2---ruined-lands-hope.ogg",
+      "license": "CC0-1.0",
+      "authors": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "collection": "2026-q1",
+      "sha256": "c9c9970d75fb61101b12ac65be3367dcb382341564620cfd17ff91023721f5a5",
+      "source_sha256_expected": "c9c9970d75fb61101b12ac65be3367dcb382341564620cfd17ff91023721f5a5",
+      "decode_seconds": 36.0,
+      "peak_dBFS": -1.01,
+      "rms_dBFS": -16.85,
+      "lufs_source": -16.25,
+      "boundary_step_dBFS": -46.1,
+      "typical_sample_derivative_p95_dBFS": -32.22,
+      "harmonic_energy_proxy_percent": 83.5,
+      "spectral_flatness_median": 0.0911,
+      "treble_above_6k_percent": 0.01,
+      "bpm_source": 106,
+      "moods": [
+        "mysterious",
+        "tense"
+      ],
+      "styles": [
+        "ambient",
+        "cinematic",
+        "orchestral"
+      ],
+      "runtime_file": "audio/music-technology.ogg",
+      "runtime_sha256": "a5b72bc7ad328982439b9e72e5352d5443d355e2f941f2ecf6025b8fd326510c",
+      "runtime_bytes": 583477,
+      "runtime_sample_rate": 32000,
+      "runtime_seconds": 36.0,
+      "runtime_peak_dBFS": -0.985,
+      "runtime_rms_dBFS": -16.829,
+      "runtime_boundary_step_dBFS": -41.744,
+      "runtime_edit": "32kHz stereo Vorbis q5; no composition edit"
+    },
+    {
+      "id": "sketchbook-2024-11-13",
+      "title": "Sketchbook 2024-11-13",
+      "source_file": "sketchbook-2024-11-13.ogg",
+      "source_primary": "https://tallbeard.itch.io/music-loop-bundle",
+      "source_download": "https://github.com/todd-apptivity/video-background-music/releases/download/v1/sketchbook-2024-11-13.ogg",
+      "license": "CC0-1.0",
+      "authors": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "collection": "2024-q4",
+      "sha256": "3fe9326b7567f0cdd0d0f8f4c06b82d62c7ae1201c918ded08a64054b5009122",
+      "source_sha256_expected": "3fe9326b7567f0cdd0d0f8f4c06b82d62c7ae1201c918ded08a64054b5009122",
+      "decode_seconds": 102.4,
+      "peak_dBFS": -6.88,
+      "rms_dBFS": -22.63,
+      "lufs_source": -21.84,
+      "boundary_step_dBFS": -55.46,
+      "typical_sample_derivative_p95_dBFS": -38.07,
+      "harmonic_energy_proxy_percent": 70.7,
+      "spectral_flatness_median": 0.0702,
+      "treble_above_6k_percent": 0.0,
+      "bpm_source": 30,
+      "moods": [
+        "epic",
+        "tense"
+      ],
+      "styles": [
+        "orchestral",
+        "cinematic",
+        "medieval"
+      ],
+      "runtime_file": "audio/music-cosmic.ogg",
+      "runtime_sha256": "026c102fe00b0e66936b4eb76f6ed6f92a6b1b0139ed5e7207516a8e7b6ce3ca",
+      "runtime_bytes": 1708178,
+      "runtime_sample_rate": 32000,
+      "runtime_seconds": 102.4,
+      "runtime_peak_dBFS": -6.915,
+      "runtime_rms_dBFS": -22.633,
+      "runtime_boundary_step_dBFS": -46.608,
+      "runtime_edit": "32kHz stereo Vorbis q5; no composition edit"
+    },
+    {
+      "id": "sketchbook-2024-12-18",
+      "title": "Sketchbook 2024-12-18",
+      "source_file": "sketchbook-2024-12-18.ogg",
+      "source_primary": "https://tallbeard.itch.io/music-loop-bundle",
+      "source_download": "https://github.com/todd-apptivity/video-background-music/releases/download/v1/sketchbook-2024-12-18.ogg",
+      "license": "CC0-1.0",
+      "authors": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "collection": "2024-q4",
+      "sha256": "bf0a8d7f337c45b541db3e8a943d0b3dfcaf329833dacc379bcb0d4340321ed3",
+      "source_sha256_expected": "bf0a8d7f337c45b541db3e8a943d0b3dfcaf329833dacc379bcb0d4340321ed3",
+      "decode_seconds": 57.121,
+      "peak_dBFS": -5.74,
+      "rms_dBFS": -21.68,
+      "lufs_source": -19.17,
+      "boundary_step_dBFS": -32.19,
+      "typical_sample_derivative_p95_dBFS": -35.85,
+      "harmonic_energy_proxy_percent": 76.3,
+      "spectral_flatness_median": 0.0138,
+      "treble_above_6k_percent": 0.0,
+      "bpm_source": 92,
+      "moods": [
+        "melancholic",
+        "calm"
+      ],
+      "styles": [
+        "ambient",
+        "piano"
+      ],
+      "runtime_file": "audio/music-climate.ogg",
+      "runtime_sha256": "11991c62dbeb0a5192cbf765c587fad85782e576a77bdfa99f0da50061b0f32b",
+      "runtime_bytes": 908432,
+      "runtime_sample_rate": 32000,
+      "runtime_seconds": 57.121,
+      "runtime_peak_dBFS": -5.686,
+      "runtime_rms_dBFS": -21.657,
+      "runtime_boundary_step_dBFS": -31.371,
+      "runtime_edit": "32kHz stereo Vorbis q5; no composition edit"
+    },
+    {
+      "id": "vgma-challenge-30",
+      "title": "VGMA Challenge 30",
+      "source_file": "vgma-challenge-30.ogg",
+      "source_primary": "https://tallbeard.itch.io/music-loop-bundle",
+      "source_download": "https://github.com/todd-apptivity/video-background-music/releases/download/v1/vgma-challenge-30.ogg",
+      "license": "CC0-1.0",
+      "authors": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "collection": "pre2023",
+      "sha256": "353819ae622bfae64ddf288026dc7b5d4943757a5b63567650dbe2366c6276f5",
+      "source_sha256_expected": "353819ae622bfae64ddf288026dc7b5d4943757a5b63567650dbe2366c6276f5",
+      "decode_seconds": 27.429,
+      "peak_dBFS": -0.92,
+      "rms_dBFS": -16.24,
+      "lufs_source": -14.31,
+      "boundary_step_dBFS": -33.3,
+      "typical_sample_derivative_p95_dBFS": -29.34,
+      "harmonic_energy_proxy_percent": 81.0,
+      "spectral_flatness_median": 0.0302,
+      "treble_above_6k_percent": 0.0,
+      "bpm_source": 70,
+      "moods": [
+        "mysterious",
+        "tense"
+      ],
+      "styles": [
+        "orchestral",
+        "piano",
+        "cinematic"
+      ],
+      "runtime_file": "audio/music-anomaly.ogg",
+      "runtime_sha256": "1da3d4ef1baaee5d67c7e84ceb163d22db361a7d52bc2178a364488a6709fdbd",
+      "runtime_bytes": 461886,
+      "runtime_sample_rate": 32000,
+      "runtime_seconds": 27.429,
+      "runtime_peak_dBFS": -0.85,
+      "runtime_rms_dBFS": -16.203,
+      "runtime_boundary_step_dBFS": -34.093,
+      "runtime_edit": "32kHz stereo Vorbis q5; no composition edit"
+    }
+  ],
+  "runtime_notes": "Only verified CC0 music. No continuous ambience. Source IDs preserved for attribution; local OGG copies converted for playback; no external streaming. Audition approval not inferred."
+}

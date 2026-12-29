@@ -4,7 +4,7 @@ import { isAbsolute } from 'node:path';
 import { readFile } from 'node:fs/promises';
 
 // Only the PC operator chooses this configuration. Never populate it from a phone.
-const MAX_TEXT = 360, MAX_WAV = 2 * 1024 * 1024, MAX_LINE = 3 * 1024 * 1024;
+const MAX_TEXT = 1600, MAX_WAV = 8 * 1024 * 1024, MAX_LINE = 12 * 1024 * 1024;
 const norm = t => String(t ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g,' ').trim();
 const integer = (n, low, high, fallback) => Number.isInteger(n) && n >= low && n <= high ? n : fallback;
 const hash = (...v) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
@@ -22,7 +22,7 @@ export function validateConfig(c) {
   const settings = c.settings ?? {};
   if (!settings || Array.isArray(settings) || typeof settings !== 'object' || JSON.stringify(settings).length > 1000) throw Error('Некорректные настройки озвучки');
   return { executable:c.executable,args:[...c.args],modelId:c.modelId,settings:structuredClone(settings),
-    startupMs:integer(c.startupMs,100,90000,30000),synthMs:integer(c.synthMs,100,60000,20000),
+    startupMs:integer(c.startupMs,100,90000,30000),synthMs:integer(c.synthMs,100,120000,60000),
     threads:integer(c.threads,1,8,2),cacheBytes:integer(c.cacheBytes,4096,64*1024*1024,24*1024*1024) };
 }
 function workerEnv(threads) {
@@ -47,7 +47,7 @@ export function checkedWav(encoded) {
     if(kind==='data') { if(data)throw Error('Повтор аудиоданных'); data=b.subarray(start,end); }
     i=end+(size%2);
   }
-  if(!fmt||!data||fmt.format!==1||fmt.channels!==1||fmt.bits!==16||fmt.align!==2||fmt.bytes!==2*fmt.rate||fmt.rate<8000||fmt.rate>48000||data.length%2||data.length<fmt.rate*.12||data.length>fmt.rate*2*30||!data.some(x=>x!==0))throw Error('Требуется слышимый mono PCM16, не более 30 секунд');
+  if(!fmt||!data||fmt.format!==1||fmt.channels!==1||fmt.bits!==16||fmt.align!==2||fmt.bytes!==2*fmt.rate||fmt.rate<8000||fmt.rate>48000||data.length%2||data.length<fmt.rate*.12||data.length>fmt.rate*2*120||!data.some(x=>x!==0))throw Error('Требуется слышимый mono PCM16, не более 120 секунд');
   return b;
 }
 

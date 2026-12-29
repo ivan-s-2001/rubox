@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     assert 'error' not in z,z
     return z
    for i in range(4):act(i,'join',avatar=i+1,value='Участник '+str(i+1)+' ДлинныйНик')
-   act(0,'settings',value={'audience':'adult'})
+   act(0,'settings',value={'audience':'adult','rulesGuide':False})
    for i in range(4):act(i,'ready',value=True)
    s=act(0,'start',scenarioId=scenario)
    p.wait_for_function("(id)=>typeof v!=='undefined'&&v?.scenario?.id===id",arg=scenario)

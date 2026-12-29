@@ -1,5 +1,5 @@
 """Optional CPU-only local adapter; no model downloads. Model must be trusted and licensed."""
-import argparse, base64, io, json, os, sys, wave
+import argparse, base64, io, json, os, sys, wave, re
 # Reserve stdout solely for the protocol; model diagnostic chatter goes to stderr.
 wire=sys.stdout
 sys.stdout=sys.stderr
@@ -23,12 +23,25 @@ for line in sys.stdin:
     x={}
     try:
         x=json.loads(line)
-        if x.get('type')!='speak' or not isinstance(x.get('id'),str) or not isinstance(x.get('text'),str) or not 1<=len(x['text'])<=360: raise ValueError('Некорректный запрос')
-        with torch.inference_mode():
-            audio=model.apply_tts(text=x['text'],speaker=a.speaker,sample_rate=24000)
-        audio=audio.detach().cpu().contiguous().view(-1).numpy()
+        if x.get('type')!='speak' or not isinstance(x.get('id'),str) or not isinstance(x.get('text'),str) or not 1<=len(x['text'])<=1600: raise ValueError('Некорректный запрос')
         import numpy as np
-        audio=np.nan_to_num(audio)
+        # Split long public readouts at sentence/word boundaries, never truncate.
+        chunks=[];current=''
+        for sentence in re.split(r'(?<=[.!?…])\s+',x['text']):
+            for word in sentence.split():
+                if current and len(current)+1+len(word)>280:
+                    chunks.append(current);current=''
+                current=(current+' '+word).strip()
+            if current: chunks.append(current);current=''
+        if not chunks or len(chunks)>20: raise ValueError('Некорректная длинная реплика')
+        parts=[]
+        with torch.inference_mode():
+            for chunk in chunks:
+                pcm=model.apply_tts(text=chunk,speaker=a.speaker,sample_rate=24000).detach().cpu().contiguous().view(-1).numpy()
+                if parts: parts.append(np.zeros(3600,np.float32))
+                parts.append(np.nan_to_num(pcm))
+        audio=np.concatenate(parts)
+        if len(audio)>120*24000: raise ValueError('Реплика слишком длинная')
         # Conservative peak limiter; never normalise whispering noise to full volume.
         audio=audio*(.8/max(.8,float(np.max(np.abs(audio)))))
         buf=io.BytesIO()

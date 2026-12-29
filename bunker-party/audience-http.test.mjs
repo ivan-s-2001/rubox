@@ -18,6 +18,8 @@ for(const audience of ['family','adult'])test(`Real HTTP ${audience} host-select
  assert.equal(state.config.audience,audience);assert.equal(state.scenarioOptions.length,audience==='family'?14:30);
  assert.ok((await act(0,'settings',{value:{audience:audience==='family'?'adult':'family'}})).error);
  await ok(0,'narration',{value:true});
+ const guide=await (await fetch(url+'/api',{headers:{'X-Screen':'tv'}})).json();assert.equal(guide.phase,'rules');assert.equal(guide.scenario,null);assert.equal(guide.narrator.cue?.cueKey,'bunker.rules.survival');
+ await ok(0,'rule-skip');
  const tv=await (await fetch(url+'/api',{headers:{'X-Screen':'tv'}})).json();assert.equal(tv.config.audience,audience);assert.equal(tv.narrator.cue?.cueKey,'bunker.intro.catastrophe');
  assert.equal(tv.scenario.id,audience==='family'?'05':'01');
  await ok(0,'advance');await ok(0,'advance');

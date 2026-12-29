@@ -7,6 +7,8 @@ import QR from "./qr/index.js";
 import { resolve } from "node:path";
 import { createNarrator, narratorSelectorFromEnv } from "./ai-host.mjs";
 import { createLocalTTS, readTTSConfig } from "./local-tts.mjs";
+import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
+import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
 // The CLI, packaged desktop and transport tests all use this exact server.
 export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, narratorSelector } = {}) {
@@ -44,6 +46,7 @@ function qr(url) {
 }
 let s = lobby(),
   leader = null;
+let audioSettings={...DEFAULT_AUDIO};
 const seen = new Map();
 const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
 // Optional operator-provided local voice and explicitly configured selector.
@@ -53,7 +56,7 @@ try { if (selector === undefined) selector=narratorSelectorFromEnv(); } catch { 
 if (config === undefined) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
 let tts;
 try { tts=createLocalTTS({config}); } catch { tts=createLocalTTS(); }
-const narrator=createNarrator({enabled:false,selector,onCue:c=>tts.offer(c),onClear:()=>tts.clear()});
+const narrator=createNarrator({enabled:false,selector,onCue:c=>tts.offer({...c,text:c.spokenText||c.text}),onClear:()=>tts.clear()});
 const observeNarration=()=>{try{narrator.observe(view(s,null));}catch{/* optional observer may never block the game */}};
 const narratorMode=selector?.label && ["ollama","cloudflare","groq"].includes(selector.label)?selector.label:"script";
 const stampFor=(tv,isLeader)=>s.id+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-"+s.revision;
@@ -120,6 +123,13 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(200,{"Content-Type":"audio/wav","Content-Length":wav.length,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
         return res.end(wav);
       }
+      if(/^\/audio\/(music|amb|sfx)-[a-z0-9-]+\.ogg$/.test(path)){
+        if(req.method!=="GET"||!tv){res.writeHead(404);return res.end();}
+        const bytes=readFileSync(resolve(root,path.slice(1)));
+        if(bytes.length>4*1024*1024)throw Error("Неверный размер звукового ресурса");
+        res.writeHead(200,{"Content-Type":"audio/ogg","Content-Length":bytes.length,"Cache-Control":"private, max-age=3600","X-Content-Type-Options":"nosniff"});
+        return res.end(bytes);
+      }
       if (path === "/api") {
         res.setHeader("Cache-Control", "no-store");
         res.setHeader("Content-Type", "application/json");
@@ -166,7 +176,10 @@ const server = http.createServer(async (req, res) => {
           )
             throw Error("Выберите свободный портрет");
           const beforeRevision=s.revision;
-          if (a.type === "narration") {
+          if(a.type==="audio-settings"){
+            if(id!==leader||a.phaseId!==view(s).phaseId)throw Error("Звук ТВ доступен только ведущему текущего этапа");
+            audioSettings={...audioSettings,...validatedAudioPatch(a.value)};s.revision++;
+          } else if (a.type === "narration") {
             if(id!==leader || a.phaseId!==view(s).phaseId || typeof a.value!=="boolean")throw Error("Настройка доступна только ведущему текущего этапа");
             // Silence on any explicit disable; no voice files, paths or model keys accepted over LAN.
             if(tts.status().available)tts.setEnabled(a.value,true);
@@ -190,6 +203,8 @@ const server = http.createServer(async (req, res) => {
                 [
                   "settings",
                   "start",
+                  "rule-next",
+                  "rule-skip",
                   "advance",
                   "pause",
                   "resume",
@@ -221,6 +236,7 @@ const server = http.createServer(async (req, res) => {
             leader,
             stamp,
             ...(tv ? {narrator:narrator.snapshot(),narration:tts.status({tv:true})} : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
+            ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true}}:{}),
             clock: Date.now(),
             urls: tv ? urls : [],
           }),

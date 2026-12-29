@@ -24,6 +24,8 @@ test('Actual LAN optional host narration: disabled by default, host-only, TV-onl
  for(let i=0;i<4;i++)await action(i,'ready',{value:true});
  let host=await action(0,'narration',{value:true,text:'ЧУЖАЯ КОМАНДА НЕ ДОЛЖНА ПОПАСТЬ В РЕЧЬ'});assert.equal(host.narratorSettings.enabled,true);assert.equal(host.narratorSettings.voiceAvailable,true);
  await action(0,'start',{scenarioId:'05'});
+ let rules=await tv();assert.equal(rules.phase,'rules');assert.equal(rules.narrator.cue.cueKey,'bunker.rules.survival');
+ await action(0,'rule-skip');
  for(let i=0;i<80;i++){v=await tv();if(v.narration.mediaId)break;await wait(100);}
  assert.equal(v.phase,'intro'); assert.equal(v.narrator.cue.phaseId,v.phaseId);assert.equal(v.narrator.cue.cueKey,"bunker.intro.catastrophe");assert.match(v.narrator.cue.text,/Катастрофа объявлена/);assert.doesNotMatch(v.narrator.cue.text,/ЧУЖАЯ/);
  const id=v.narration.mediaId;assert.ok(id);assert.equal(v.narration.cueId,v.narrator.cue.id);
