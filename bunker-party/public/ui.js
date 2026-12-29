@@ -9,7 +9,11 @@ const $ = (q) => document.querySelector(q),
   assets = window.files || {},
   img = (k) => assets[k] || k,
   photo = (n, c = "") =>
-    '<img class="pic ' + c + '" src="' + img("a/" + num(n) + ".png") + '">',
+    '<img alt="" class="pic ' +
+    c +
+    '" src="' +
+    img("a/" + num(n) + ".png") +
+    '">',
   icon = cardArt;
 const main = $("main"),
   modal = $("dialog"),
@@ -37,14 +41,17 @@ let v,
   chosen = "",
   av = 1,
   busy = false,
-  tab = "",
+  polling = false,
   offset = 0,
   toastTimer,
   network = 0,
   draft = "",
   seq = 0;
 function note(t) {
-  $("#toast").textContent = t;
+  const toast = $("#toast");
+  if (modal.open) modal.append(toast);
+  else document.body.append(toast);
+  toast.textContent = t;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => ($("#toast").textContent = ""), 3200);
 }
@@ -79,9 +86,18 @@ function lineup(list, sub = () => "", cls = "") {
     "</div>"
   );
 }
+modal.addEventListener("close", () => {
+  if (modal.open) return;
+  const toast = $("#toast");
+  if (toast) document.body.append(toast);
+  modal.replaceChildren();
+});
 function show(t) {
+  document.body.append($("#toast"));
+  modal.dataset.menu = "";
   modal.innerHTML = btn("close", "×", "close") + t;
-  modal.showModal();
+  labelItems(modal);
+  if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
 }
 function info() {
@@ -203,10 +219,17 @@ function lobbyUI() {
       "</footer>"
     );
   if (!v.mine) {
-    if (ps.some((p) => p.avatar === av))
+    if (ps.length >= 16)
+      return (
+        title("Все места заняты") +
+        "<p>В комнате уже 16 игроков. Если ты потерял связь, открой прежнюю вкладку на том же устройстве.</p>"
+      );
+    if (ps.some((p) => p.avatar === av)) {
+      if (draft) note("Портрет заняли. Проверь новый выбор.");
       av = Array.from({ length: 16 }, (_, i) => i + 1).find(
         (n) => !ps.some((p) => p.avatar === n),
       );
+    }
     return (
       "<h1>БУНКЕР</h1>" +
       tag(art("sys05") + "Выбери портрет") +
@@ -221,7 +244,7 @@ function lobbyUI() {
           ),
         ),
       ) +
-      '</div><input maxlength="20" placeholder="Твоё имя" value="' +
+      '</div><input aria-label="Твоё имя" enterkeyhint="go" autocomplete="nickname" maxlength="20" placeholder="Твоё имя" value="' +
       esc(draft) +
       '">' +
       btn("join", "Войти в бункер", "gold wide", !av)
@@ -230,18 +253,17 @@ function lobbyUI() {
   return (
     tag(art("sys06") + "Лобби   /   " + ps.length + " из 16") +
     title("Бункер") +
-    join(
-      ps.map((p) =>
-        row(
-          p,
-          tag(
-            (v.leader === p.id ? art("sys11") : "") +
-              art(p.ready ? "bulb_green" : "bulb_off") +
-              (p.ready ? "готов" : "…"),
-          ),
-        ),
-      ),
-    ) +
+    '<p class="hint">' +
+    (ps.length < 4
+      ? "Для старта нужно минимум 4 игрока."
+      : !ready(v.mine)
+        ? "Нажми «Я готов», когда можно начинать."
+        : ps.some((p) => !p.ready)
+          ? "Ждём игроков • " + ps.filter((p) => !p.ready).length
+          : boss
+            ? "Все готовы. Можно начинать."
+            : "Игру запускает " + nameOf(v.leader)) +
+    "</p>" +
     btn(
       "ready",
       art(ready(v.mine) ? "w07" : "w06") +
@@ -264,6 +286,19 @@ function lobbyUI() {
           ps.length < 4 || ps.some((p) => !p.ready),
         )
       : "") +
+    tag("Готовы　" + ps.filter((p) => p.ready).length + " / " + ps.length) +
+    join(
+      ps.map((p) =>
+        row(
+          p,
+          tag(
+            (v.leader === p.id ? art("sys11") : "") +
+              art(p.ready ? "bulb_green" : "bulb_off") +
+              (p.ready ? "готов" : "…"),
+          ),
+        ),
+      ),
+    ) +
     btn("help", art("sys05") + "Как играть", "wide")
   );
 }
@@ -304,7 +339,7 @@ function hand() {
         "</h3>" +
         esc(a.description) +
         (a.canUse
-          ? '<select id="power">' +
+          ? '<select id="power" aria-label="Цель спецкарты">' +
             join(
               a.options.map(
                 (o, i) =>
@@ -422,6 +457,15 @@ function stage() {
                   : "Выбор карты",
             )) +
         '</div></div><div id="emoji"></div>' +
+        (me?.canReveal
+          ? '<p class="hint">' +
+            (v.round === 1
+              ? "Нажми на профессию, чтобы открыть её группе."
+              : "Выбери одну закрытую карту для группы.") +
+            "</p>"
+          : me && v.speakerStage === "choose"
+            ? '<p class="hint">Ждём, пока игрок выберет карту.</p>'
+            : "") +
         (me?.canDone
           ? btn("done", art("sys15") + "Завершить речь", "wide gold")
           : me && v.speakerStage === "speaking"
@@ -456,9 +500,22 @@ function stage() {
             esc(v.lastAbility.title) +
             "</p>"
           : "") +
+        (me?.ability?.canUse
+          ? btn(
+              "hand",
+              trait(7) + "Спецкарта • " + esc(me.ability.title),
+              "wide power",
+            )
+          : "") +
         summary() +
         (me && v.round === 1
-          ? btn("impression", "Кому доверяешь?", "wide")
+          ? btn(
+              "impression",
+              me.firstPick
+                ? "Доверяю • " + nameOf(me.firstPick)
+                : "Кому доверяешь?",
+              "wide",
+            )
           : "")
       );
     case "defense":
@@ -478,6 +535,13 @@ function stage() {
                 : "Кого изгнать?"),
         ) +
         (ph === "defense" ? "<p>У кандидатов есть последнее слово.</p>" : "") +
+        (me?.voteTargetId
+          ? '<p class="receipt">' +
+            art("prop02") +
+            "Голос принят. Ждём остальных.</p>"
+          : me && !v.paused && !me.canVote
+            ? "<p>Лагерь наблюдает за голосованием.</p>"
+            : "") +
         (me?.canVote
           ? join(
               ids
@@ -498,7 +562,7 @@ function stage() {
                     ? "✓"
                     : "",
               ids.length > 8 ? "many" : "",
-            ) + (me?.voteTargetId ? tag(art("prop02") + "Голос принят") : ""))
+            ))
       );
     case "elimination":
       return (
@@ -520,8 +584,11 @@ function stage() {
         "<p>" +
         esc(sc.finalChallenge) +
         "</p>" +
+        (me?.advice
+          ? '<p class="receipt">Совет отправлен. Ждём остальных.</p>'
+          : "") +
         (me?.canAdvise
-          ? '<textarea maxlength="240" placeholder="Как поступить группе?">' +
+          ? '<textarea aria-label="Совет группе" maxlength="240" placeholder="Как поступить группе?">' +
             esc(draft) +
             "</textarea>" +
             btn("advice", "Отправить совет", "gold wide")
@@ -571,38 +638,125 @@ function stage() {
       );
   }
 }
-function controls() {
-  return (
-    (ph === "final"
-      ? btn("lobby", art("sys13") + "В лобби", "gold wide")
+function controls(inline = false) {
+  const next = {
+    catastrophe: "Показать бункер",
+    shelter: "Перейти к раздаче",
+    briefing: "Начать первый раунд",
+    round: "Начать выступления",
+    defense: "Начать переголосование",
+    elimination:
+      ps.filter((p) => p.alive).length === v.capacity
+        ? "Последнее испытание"
+        : v.ballot < v.schedule[v.round - 1]
+          ? "Вернуться к обсуждению"
+          : "Следующий раунд",
+    discussion: v.hasVote ? "Перейти к голосованию" : "Следующий раунд",
+    vote: "Завершить голосование",
+    runoff: "Завершить голосование",
+    threat: "Показать итог",
+    reveal:
+      v.speakerStage === "choose"
+        ? "Открыть за игрока"
+        : "Завершить чужую речь",
+  };
+  const primary = ["intro", "round", "elimination", "defense"].includes(ph);
+  const skip = ph === "reveal" && v.activeId === v.mine;
+  const advance =
+    skip || ph === "final"
+      ? ""
       : btn(
           "advance",
-          handles() +
-            (ph === "reveal" && v.speakerStage === "choose"
-              ? "Открыть за игрока"
-              : ph === "vote" || ph === "runoff"
-                ? "Завершить голосование"
-                : ph === "threat"
-                  ? "Показать итог"
-                  : "Дальше"),
-          "wide " +
-            (["intro", "round", "elimination", "defense"].includes(ph)
-              ? "gold"
-              : ""),
+          handles() + next[v.introBeat || ph],
+          "wide " + (primary ? "gold" : ""),
           v.paused,
-        )) +
-    (v.deadline || v.paused
+        );
+  const pause =
+    v.deadline || v.paused
       ? btn(
           v.paused ? "resume" : "pause",
           art(v.paused ? "bulb_green" : "bulb_amber") +
             (v.paused ? "Продолжить" : "Пауза"),
           "wide",
         )
-      : "") +
+      : "";
+  if (inline) return primary ? advance : v.paused ? pause : "";
+  return (
+    pause +
+    (ph === "final"
+      ? btn("lobby", art("sys13") + "В лобби", "gold wide")
+      : advance) +
     btn("manage", "Передать ведение", "wide")
   );
 }
-function render() {
+function labelItems(root) {
+  const portraits = [
+    "Красный противогаз",
+    "Синий шлем",
+    "Сварщик",
+    "Зелёный защитный костюм",
+    "Фиолетовая ушанка",
+    "Шахтёр",
+    "Бирюзовый капюшон",
+    "Розовый шарф",
+    "Пожарный",
+    "Пилот",
+    "Коралловый костюм",
+    "Водолаз",
+    "Жёлтый плащ",
+    "Бордовая маска",
+    "Механик",
+    "Песочный шлем",
+  ];
+  const rxNames = [
+    "Аплодисменты",
+    "Против",
+    "Вопрос",
+    "Восклицание",
+    "Шок",
+    "Смех",
+    "Огонь",
+    "Череп",
+    "Сердце",
+    "Идея",
+    "Сомнение",
+    "Комментарий",
+  ];
+  for (const el of root.querySelectorAll("button[data-key]")) {
+    const [key, id] = el.dataset.key.split(":");
+    if (key === "set") {
+      el.setAttribute("role", "switch");
+      el.setAttribute(
+        "aria-checked",
+        String([true, "fast", "abilities"].includes(v.config[id])),
+      );
+    }
+    if (key === "av") {
+      el.setAttribute("aria-label", portraits[id - 1]);
+      el.setAttribute("aria-pressed", String(+id === av));
+    }
+    if (key === "react")
+      el.setAttribute("aria-label", rxNames[rx.indexOf(id)] || id);
+    if (key === "close") el.setAttribute("aria-label", "Закрыть");
+    if (key === "ready")
+      el.setAttribute("aria-pressed", String(!!ready(v.mine)));
+    if (["vote", "kick", "transfer", "impression"].includes(key) && id)
+      el.setAttribute(
+        "aria-label",
+        {
+          vote: "Голос против",
+          kick: "Удалить",
+          transfer: "Передать ведение",
+          impression: "Доверяю",
+        }[key] +
+          " • " +
+          person(id).name,
+      );
+    if (key === "sound") el.setAttribute("aria-pressed", String(sound));
+  }
+  root.querySelectorAll("img:not([alt])").forEach((i) => (i.alt = ""));
+}
+function render(keep = false) {
   ph = v.phase;
   ps = v.players || v.roster;
   me = v.me;
@@ -650,7 +804,11 @@ function render() {
     let stat =
       tag(
         ["discussion", "threat", "vote", "runoff"].includes(ph)
-          ? (ph === "discussion" ? "Готовы" : "Ответы") +
+          ? (ph === "discussion"
+              ? "Готовы"
+              : ph === "threat"
+                ? "Советы"
+                : "Голоса") +
               "　" +
               v.submitted +
               " / " +
@@ -678,7 +836,14 @@ function render() {
         btn("info", incident(sc.id) + brief + "　ⓘ", "brief") +
         '<div class="status">' +
         stat +
+        (boss ? btn("host", art("sys11") + "Ведущий", "hostMenu") : "") +
         "</div>" +
+        (boss ? controls(true) : "") +
+        (v.paused
+          ? '<p class="receipt">Пауза • ' +
+            nameOf(v.leader) +
+            " продолжит игру</p>"
+          : "") +
         (me.alive
           ? ""
           : tag(
@@ -686,6 +851,9 @@ function render() {
             )) +
         stage() +
         (me.canReveal ? hand() : "") +
+        (!boss && ["intro", "round", "defense", "elimination"].includes(ph)
+          ? '<p class="hint">Продолжает ведущий • ' + nameOf(v.leader) + "</p>"
+          : "") +
         (me.cards.length
           ? "<nav>" +
             btn("hand", art("prop04") + "Мои карты") +
@@ -694,14 +862,46 @@ function render() {
             btn("journal", trait(15) + "Журнал") +
             "</nav>"
           : "") +
-        (boss
-          ? '<div class="host">' +
-            tag(art("badge05") + "Ведущий") +
-            controls() +
-            "</div>"
+        (boss && ph === "final"
+          ? btn("lobby", art("sys13") + "В лобби", "gold wide")
           : "");
   }
-  main.innerHTML = header + body;
+  const active = document.activeElement,
+    key = keep && active?.dataset?.key;
+  if (
+    keep &&
+    main.contains(active) &&
+    active.matches("input,textarea") &&
+    (ph !== "lobby" || ps.length < 16)
+  ) {
+    const tmp = document.createElement("template");
+    tmp.innerHTML = header + body;
+    for (const sel of [".pick", ".status", "header", "[data-key=join]"]) {
+      const fresh = tmp.content.querySelector(sel),
+        old = main.querySelector(sel);
+      if (fresh && old) old.replaceWith(fresh);
+    }
+  } else main.innerHTML = header + body;
+  labelItems(main);
+  if (key && !modal.open)
+    Array.from(main.querySelectorAll("button"))
+      .find((el) => el.dataset.key === key)
+      ?.focus({ preventScroll: true });
+  if (v.tv && ph === "lobby" && v.urls[network]?.startsWith("http://127.")) {
+    main.querySelector("aside").innerHTML =
+      "<b>Нет адреса Wi-Fi</b>Подключите ПК к сети<br>и перезапустите игру";
+  }
+  if (v.paused)
+    main
+      .querySelectorAll(
+        '[data-key=ready],[data-key=advice],[data-key^="react:"]',
+      )
+      .forEach((el) => (el.disabled = true));
+  if (!keep)
+    $("#announce").textContent =
+      (labels[v.introBeat || ph] || "Лобби") +
+      (me?.canReveal ? " • Твой ход" : "");
+
   if (
     v.tv &&
     ph !== "lobby" &&
@@ -744,29 +944,59 @@ function clock() {
           Math.max(0, Math.ceil((v.deadline - now) / 1000)) +
           " сек"
         : "";
-  if ($("#emoji"))
-    $("#emoji").innerHTML = v.reactions
+  if ($("#emoji")) {
+    const html = v.reactions
       .filter((r) => now - r.at < 3800)
       .map((r) => reaction(r.emoji))
       .join(" ");
+    if ($("#emoji").innerHTML !== html) $("#emoji").innerHTML = html;
+  }
 }
 async function request(action) {
-  if (busy && !action) return;
+  if (busy || (!action && polling)) return;
+  if (!action) polling = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
   let n = ++seq;
   try {
-    if (action) busy = true;
+    if (action) {
+      busy = true;
+      main.setAttribute("aria-busy", "true");
+    }
     let data;
     {
       let res = await fetch("/api" + (!action && v ? "?" + v.stamp : ""), {
+        signal: controller.signal,
         method: action ? "POST" : "GET",
         headers: { "X-Screen": screenTV ? "tv" : "mobile" },
         body: action ? JSON.stringify(action) : undefined,
       });
+      if (n !== seq) return;
+      $("#connection").textContent = "";
       if (res.status === 204) return;
       data = await res.json();
-      if (data.error) throw Error(data.error);
+      if (data.error) {
+        note(data.error);
+        return;
+      }
     }
     if (n !== seq || !data) return;
+    if (v?.mine && v.leader !== data.leader && v.mine === data.mine)
+      note(
+        data.leader === data.mine
+          ? "Теперь ты ведущий"
+          : "Новый ведущий • " +
+              data.roster.find((p) => p.id === data.leader)?.name,
+      );
+    if (v?.mine && !data.mine) note("Ты вышел из комнаты. Можно войти снова.");
+    if (
+      v?.phase === "discussion" &&
+      data.phase === "discussion" &&
+      ready(v.mine) &&
+      !data.players.find((p) => p.id === v.mine)?.ready &&
+      data.abilityEvents.length !== v.abilityEvents.length
+    )
+      note("Сыграна спецкарта. Подтверди готовность заново.");
     if (
       v?.phaseId !== data.phaseId ||
       v?.mine !== data.mine ||
@@ -775,8 +1005,19 @@ async function request(action) {
       v?.abilityEvents?.length !== data.abilityEvents?.length
     ) {
       modal.close();
-      if (v?.phaseId !== data.phaseId || action?.type === "join") draft = "";
-      if (v?.phaseId !== data.phaseId || v?.mine !== data.mine)
+      if (
+        action?.type === "join" ||
+        (v?.phaseId !== data.phaseId &&
+          !(v?.phase === "lobby" && data.phase === "lobby" && !data.mine))
+      )
+        draft = "";
+      if (
+        (v?.phaseId !== data.phaseId &&
+          !(v?.phase === "lobby" && !data.mine && data.phase === "lobby")) ||
+        v?.mine !== data.mine ||
+        action?.type === "vote" ||
+        action?.type === "advice"
+      )
         window.scrollTo(0, 0);
     }
     if (
@@ -785,17 +1026,61 @@ async function request(action) {
       (data.me?.canReveal || data.me?.canVote || data.phase === "discussion")
     )
       cue();
+    const keep =
+      !action &&
+      v?.mine === data.mine &&
+      ((v?.phaseId === data.phaseId && v?.leader === data.leader) ||
+        (v?.phase === "lobby" && !data.mine && data.phase === "lobby"));
+    if (
+      v?.phase === "lobby" &&
+      data.phase === "lobby" &&
+      v.mine &&
+      data.mine &&
+      v.phaseId !== data.phaseId
+    )
+      note("Настройки изменились. Подтверди готовность заново.");
     offset = data.clock - Date.now();
     v = data;
-    render();
+    render(keep);
+    if (action?.type === "settings" && boss && ph === "lobby") {
+      show(settings());
+      modal.dataset.menu = "settings";
+      modal
+        .querySelector('[data-key="set:' + Object.keys(action.value)[0] + '"]')
+        ?.focus();
+    }
+    if (
+      modal.open &&
+      modal.dataset.menu === "host" &&
+      boss &&
+      ph !== "lobby" &&
+      !!(v.deadline || v.paused) !==
+        !!modal.querySelector("[data-key=pause],[data-key=resume]")
+    ) {
+      show(title("Ведущий") + controls());
+      modal.dataset.menu = "host";
+    }
+    if (action?.type === "impression") note("Выбор сохранён");
+    if (action?.type === "ability" && me?.ability?.inspected)
+      show(title("Только для тебя") + hand());
   } catch (e) {
-    note(e.message);
+    if (n === seq)
+      $("#connection").textContent = "Связь с ПК потеряна. Восстанавливаем…";
     console.warn(e);
   } finally {
-    if (action) busy = false;
+    clearTimeout(timeout);
+    if (action) {
+      busy = false;
+      main.removeAttribute("aria-busy");
+    } else polling = false;
   }
 }
+document.onkeydown = (e) => {
+  if (e.key === "Enter" && !e.isComposing && e.target.matches("input"))
+    main.querySelector("[data-key=join]")?.click();
+};
 document.oninput = (e) => {
+  if (e.target.matches("input,textarea")) e.target.setCustomValidity("");
   if (e.target.matches("input,textarea")) draft = e.target.value;
   if (e.target.id === "scenario") chosen = e.target.value;
 };
@@ -806,6 +1091,10 @@ document.onclick = (e) => {
     x = xs.join(":"),
     a = { type, phaseId: v.phaseId };
   switch (type) {
+    case "host":
+      show(title("Ведущий") + controls());
+      modal.dataset.menu = "host";
+      return;
     case "help":
       return show(handbook());
     case "journal":
@@ -828,11 +1117,19 @@ document.onclick = (e) => {
       av = +x;
       return render();
     case "join":
-      a.value = draft;
+      if (!draft.trim()) {
+        const field = $("input");
+        field.setCustomValidity("Введи имя");
+        field.reportValidity();
+        return;
+      }
+      a.value = draft.trim();
       a.avatar = av;
       break;
     case "settings":
-      return show(settings());
+      show(settings());
+      modal.dataset.menu = "settings";
+      return;
     case "manage":
       return show(manage());
     case "info":
@@ -840,7 +1137,7 @@ document.onclick = (e) => {
     case "hand":
       return show(title(art("prop05") + "Мои карты") + hand());
     case "list":
-      return show(title(art("badge06")+"Игроки") + join(ps.map(dossier)));
+      return show(title(art("badge06") + "Игроки") + join(ps.map(dossier)));
     case "set":
       a.type = "settings";
       a.value = {
@@ -885,7 +1182,7 @@ document.onclick = (e) => {
             ),
         );
       a.targetId = x;
-      note("Выбор сохранён");
+
       break;
     case "kick":
     case "transfer":
@@ -906,24 +1203,42 @@ document.onclick = (e) => {
       a.targetId = x;
       break;
     case "ability":
-      if (!confirm("Потратить спецкарту?")) return;
+      if (
+        !confirm(
+          "Сыграть «" +
+            me.ability.title +
+            "»? " +
+            $("#power").selectedOptions[0].textContent,
+        )
+      )
+        return;
       Object.assign(a, me.ability.options[+$("#power").value], {
         confirm: true,
       });
       break;
     case "advice":
-      a.value = draft;
+      if (!draft.trim()) {
+        const field = $("textarea");
+        field.setCustomValidity("Напиши совет группе");
+        field.reportValidity();
+        return;
+      }
+      a.value = draft.trim();
       break;
     case "advance":
       if (
         (ph === "discussion" && v.submitted < v.quorum) ||
         ["vote", "runoff", "threat"].includes(ph) ||
-        (ph === "reveal" && v.speakerStage === "choose")
+        ph === "reveal"
       ) {
         if (
           !confirm(
             ph === "reveal"
-              ? "Автоматически раскрыть карту за игрока?"
+              ? v.speakerStage === "choose"
+                ? "Автоматически раскрыть карту за игрока?"
+                : "Завершить выступление игрока " +
+                  person(v.activeId).name +
+                  "?"
               : "Завершить этап досрочно?",
           )
         )
@@ -941,19 +1256,28 @@ request();
 function adjustTV() {
   if (!v?.tv) return;
   main.style.zoom = "";
-  main.style.minHeight = "100vh";
-  if (main.offsetHeight > innerHeight + 2) {
+  main.style.minHeight = "calc(100vh - 1px)";
+  if (main.offsetHeight > innerHeight) {
     let scale = Math.min(1, (innerHeight - 4) / main.offsetHeight);
     main.style.zoom = scale;
-    main.style.minHeight = 100 / scale + "vh";
+    main.style.minHeight = (innerHeight - 2) / scale + "px";
   }
 }
-window.addEventListener("resize", adjustTV);
+let frame = 0;
+function queueFit() {
+  if (v?.tv && !frame)
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      adjustTV();
+    });
+}
+window.addEventListener("resize", queueFit);
 document.fonts.ready.then(adjustTV);
 main.addEventListener(
   "load",
   (e) => {
-    if (e.target.tagName === "IMG") adjustTV();
+    if (e.target.tagName === "IMG" && !e.target.closest("#emoji,#timer"))
+      queueFit();
   },
   true,
 );

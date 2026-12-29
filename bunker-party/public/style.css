@@ -1316,3 +1316,339 @@ dialog::-webkit-scrollbar-track {
     gap: 0;
   }
 }
+
+/* Input, keyboard and phone safe areas */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#connection:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 0.8em;
+  background: #7a2c15;
+  color: #fff;
+  text-align: center;
+}
+:focus-visible {
+  outline: 3px solid #ffdc65;
+  outline-offset: 3px;
+}
+.phone main {
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+.phone main:has(nav) {
+  padding-bottom: calc(94px + env(safe-area-inset-bottom));
+}
+.phone nav {
+  position: fixed;
+  bottom: env(safe-area-inset-bottom);
+  width: min(96%, 510px);
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 -8px 12px #08090790;
+}
+.phone main :is(button, input, textarea, select) {
+  scroll-margin: 20px 0 106px;
+}
+.phone :is(button, summary),
+dialog button {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+}
+.phone .sound {
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+.phone .close {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  min-width: 44px;
+}
+.phone header {
+  gap: 6px;
+  padding-bottom: 0.65em;
+}
+.phone header > b:not(.brand) {
+  max-width: 34%;
+  overflow-wrap: anywhere;
+}
+.phone header > .brand {
+  font-size: 1.32em;
+}
+.phone header small {
+  font-size: 0.77em;
+  letter-spacing: 0.045em;
+}
+.phone .hint,
+.receipt {
+  line-height: 1.4;
+  padding: 0.6em 0.8em;
+  border-left: 3px solid #ffbf36;
+  background: #0d1416dc;
+  color: #fff6e3;
+}
+.phone .receipt {
+  border-color: #b1e19a;
+}
+.phone .power {
+  color: #fff4db;
+}
+.phone.lobby main:has(.pick) {
+  gap: 7px;
+  min-height: 0;
+}
+.phone.lobby main:has(.pick) h1 {
+  font-size: clamp(38px, 8.5svh, 78px);
+}
+.phone .pick {
+  width: min(100%, 52svh);
+  align-self: center;
+  gap: 4px;
+}
+.phone .pick button img {
+  max-height: 12svh;
+  object-fit: contain;
+}
+.phone .pick button.sel {
+  outline: 2px solid #ffce68;
+  outline-offset: -1px;
+}
+.phone .pick button {
+  position: relative;
+}
+.phone .pick button.sel:after {
+  content: "✓";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: #171811;
+  background: #ffca44;
+  font-weight: bold;
+  width: 1.25em;
+  border-radius: 50%;
+}
+.phone.lobby main:has(.pick) input {
+  padding: 9px;
+}
+.phone .brief {
+  line-height: 1.4;
+  padding: 0.5em;
+}
+.phone .status {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: 1;
+  background-color: #101719;
+}
+.phone .status:has(#timer:empty) {
+  position: static;
+}
+.phone .focus h2 {
+  line-height: 1.25;
+}
+.phone .row {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.phone .row > div,
+.phone .focus > div,
+.phone .host,
+.phone .summary > div {
+  min-width: 0;
+}
+.phone .row .glyph {
+  flex-shrink: 0;
+}
+.phone .row button.danger {
+  font-size: 0.9em;
+}
+.phone .row button[data-key^="transfer:"] {
+  font-size: 0.9em;
+  padding: 0.6em;
+}
+.phone .posters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.phone .posters button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.6em;
+}
+.phone .host:has(> [data-key="manage"]:only-of-type) {
+  padding: 4px 12px;
+  background: none;
+  border: none;
+}
+.tv .summary small {
+  font-size: 1em;
+}
+.tv .story > .line .passport strong {
+  color: #fff9e4;
+  text-shadow: 0 1px 3px #000;
+  background-image: linear-gradient(#12141188, #12141188), url(a/frame09.webp);
+}
+@media (max-width: 370px) {
+  .phone main {
+    gap: 8px;
+  }
+  .phone header {
+    gap: 4px;
+  }
+  .phone header > .brand {
+    font-size: 1.2em;
+  }
+  .phone .row {
+    gap: 6px;
+  }
+  .phone .row img.pic {
+    width: 37px;
+  }
+  .phone .row:has([data-key^="transfer:"]) {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 44px;
+  }
+  .phone .row:has([data-key^="transfer:"]) b {
+    grid-column: 2/4;
+  }
+  .phone .row [data-key^="transfer:"] {
+    grid-column: 1/3;
+  }
+  .phone h2,
+  dialog h2 {
+    font-size: 1.8em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .phone .pick {
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+  }
+  .phone main:has(.pick) h1 {
+    display: none;
+  }
+  .phone nav .glyph {
+    display: none;
+  }
+  .phone .status {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+.tv.lobby .home aside {
+  max-width: 27vw;
+}
+.phone .status + button[data-key="resume"] {
+  background-color: #37382a;
+}
+.phone .row button[data-key^="vote:"] {
+  flex-shrink: 0;
+}
+.phone .row:has([data-key^="vote:"]) {
+  padding-block: 0.32em;
+}
+.phone.vote main,
+.phone.runoff main {
+  gap: 6px;
+}
+.phone.vote main > .row,
+.phone.runoff main > .row {
+  min-height: 56px;
+}
+.phone main[aria-busy="true"] {
+  cursor: progress;
+}
+@media (min-width: 600px) {
+  .phone .pick {
+    max-width: 365px;
+  }
+}
+.phone .status:has(.hostMenu) {
+  position: sticky;
+  gap: 4px;
+  padding: 4px 8px;
+  top: env(safe-area-inset-top);
+}
+.phone .hostMenu {
+  font-size: 0.86em;
+  white-space: nowrap;
+  padding: 0.45em;
+  background: #343421;
+  border-color: #ad9052;
+}
+.phone .hostMenu img {
+  width: 1.45em;
+  margin-right: 0.22em;
+}
+.phone .status:has(.hostMenu) #timer {
+  font-size: 1em;
+}
+.phone .status:has(.hostMenu) small {
+  letter-spacing: 0.02em;
+}
+.phone main :is(button, input, textarea, select) {
+  scroll-margin-top: 78px;
+}
+.phone .status .hostMenu {
+  scroll-margin: 0;
+}
+@media (max-width: 380px) {
+  .phone .status:has(.hostMenu) .dial {
+    display: none;
+  }
+  .phone .status:has(.hostMenu) small {
+    font-size: 0.77em;
+  }
+}
+@media (max-height: 500px) {
+  .phone .status:has(.hostMenu) {
+    position: static;
+  }
+}
+.phone dialog .wide {
+  margin: 8px 0;
+}
+.tv .passport strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.tv .passport strong:has(+ small) {
+  padding-block: 0.16em;
+}
+.tv .story > .line .passport strong {
+  padding: 0.32em 0.45em;
+}
+.tv main {
+  min-height: calc(100vh - 1px);
+}
+.phone .hostMenu:focus-visible {
+  outline-offset: 0;
+}
+.phone .status:has(.hostMenu) {
+  gap: 6px;
+}
+@media (max-width: 370px) {
+  .phone header:has(b:nth-of-type(2)) .brand {
+    font-size: 1.04em;
+  }
+  .phone header small {
+    font-size: 0.74em;
+  }
+  .phone header > b:not(.brand) {
+    font-size: 0.9em;
+  }
+}
