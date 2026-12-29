@@ -111,12 +111,12 @@ export function createBankTTS({bank=null}={}){
  function offer(cue){
   if(!enabled||closed||!bank||!cue||typeof cue.id!=="string"||!cue.id||cue.id.length>200||typeof cue.phaseId!=="string"||!cue.phaseId||cue.phaseId.length>200||typeof cue.text!=="string"||cue.text.length>MAX_TEXT)return false;
   if(active?.cueId===cue.id&&active.phaseId===cue.phaseId)return false;
-  clear();const ctrl=controller=new AbortController(),q=active={cueId:cue.id,phaseId:cue.phaseId,mediaId:randomUUID(),wav:null};
+  clear();const ctrl=controller=new AbortController(),q=active={cueId:cue.id,phaseId:cue.phaseId,mediaId:randomUUID(),wav:null,captionText:normalize(cue.text)};
   update("loading");
   void bank.render(cue.text,{signal:ctrl.signal}).then(wav=>{if(controller!==ctrl||closed||!enabled)return;if(wav){q.wav=wav;update("ready");}else{active=null;update("caption");}}).catch(()=>{if(controller===ctrl){active=null;update("error");}});
   return true;
  }
- function status({tv=false}={}){return {available:Boolean(bank),enabled,state,revision,source:"built-in",...(tv&&active?.wav&&enabled?{mediaId:active.mediaId,cueId:active.cueId,phaseId:active.phaseId}:{})};}
+ function status({tv=false}={}){return {available:Boolean(bank),enabled,state,revision,source:"built-in",...(tv&&active&&enabled?{captionCueId:active.cueId,captionPhaseId:active.phaseId,captionText:active.captionText}:{}),...(tv&&active?.wav&&enabled?{mediaId:active.mediaId,cueId:active.cueId,phaseId:active.phaseId}:{})};}
  function media(id,{tv=false}={}){return tv&&enabled&&active?.mediaId===id&&active.wav instanceof Buffer?active.wav:null;}
  return {preload:async()=>Boolean(bank),setEnabled,offer,clear,status,media,readyForSpeech:()=>Boolean(bank&&enabled&&!closed&&state!=="error"),close:()=>{closed=true;enabled=false;clear();update("off");}};
 }

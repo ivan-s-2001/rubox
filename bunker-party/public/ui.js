@@ -140,13 +140,42 @@ function lineup(list, sub = () => "", cls = "") {
 }
 modal.addEventListener("close", () => {
   if (modal.open) return;
+  pendingAction=null;
   const toast = $("#toast");
   if (toast) document.body.append(toast);
   modal.replaceChildren();
 });
 // A reveal is irreversible within this round. Keep confirmation in the page,
 // never rely on mobile/browser-native dialogs which may be suppressed.
-let pendingReveal=null, pendingVoiceAdvance=null;
+let pendingReveal=null, pendingVoiceAdvance=null, pendingAction=null;
+// Every irreversible mobile action uses the same in-page confirmation. Keep
+// identity and phase in memory only, and validate again both here and on the server.
+function legalAction(a) {
+  if(!a || !v?.mine || a.phaseId!==v.phaseId) return false;
+  if(a.type==='vote') return !v.paused && me?.canVote && a.targetId!==v.mine && v.candidates?.includes(a.targetId);
+  if(a.type==='kick'||a.type==='transfer') return !!boss && a.targetId!==v.mine && (a.type!=='kick'||ph==='lobby') && v.roster.some(p=>p.id===a.targetId&&(a.type!=='transfer'||!p.bot));
+  if(a.type==='ability') {
+    const card=phoneAbilities().find(c=>phoneAbilityId(c)===a.abilityId)||(!a.abilityId?phoneAbilities()[0]:null);
+    return !!card?.canUse&&!card.used&&!card.pending&&card.timing!=='queued'&&card.options.some(o=>o.targetId===a.targetId&&o.categoryId===a.categoryId);
+  }
+  if(a.type==='advance')return !!boss && !v.paused && !currentVoiceGate() && ((ph==='discussion'&&v.submitted<v.quorum)||['vote','runoff','threat','reveal'].includes(ph));
+  return false;
+}
+function showActionConfirm(a, heading, body, accept, returnTo) {
+  if(!legalAction(a)){note('Действие больше недоступно. Проверь текущий этап.');void request();return;}
+  pendingAction={action:{...a},returnTo};
+  show('<section class="reveal-confirm phone-action-confirm" aria-labelledby="action-confirm-title"><h2 id="action-confirm-title">'+esc(heading)+'</h2>'+body+'<div class="phone-action-choices">'+btn('action-confirm',esc(accept),'wide '+(a.type==='vote'||a.type==='kick'?'danger':'gold phone-primary'))+btn('action-cancel','Отмена','wide')+'</div></section>');
+  modal.dataset.menu='action-confirm';
+  modal.querySelector('[data-key="action-cancel"]')?.focus();
+}
+function cancelAction() {
+  const back=pendingAction?.returnTo;pendingAction=null;
+  if(back==='hand'){show(title(art('prop05')+'Мои карты')+phoneHand());return;}
+  if(back==='manage'&&boss){show(manage());return;}
+  if(back==='host'&&boss){show(title('Ведущий')+controls());modal.dataset.menu='host';return;}
+  modal.close();
+}
+
 function legalRevealCard(id){
   if(!v||ph!=="reveal"||v.speakerStage!=="choose"||v.activeId!==v.mine||!me?.canReveal)return null;
   return me.cards?.find(c=>c.id===id&&!c.revealed&&(v.round!==1||c.categoryId==="profession"))||null;
@@ -1509,6 +1538,7 @@ async function request(action) {
     if(v.phase==="lobby"&&chosen&&!v.scenarioOptions?.includes(chosen))chosen="";
     render(keep);
     if(modal.open&&modal.dataset.menu==="reveal-confirm"&&(!pendingReveal||pendingReveal.phaseId!==v.phaseId||!legalRevealCard(pendingReveal.id))){pendingReveal=null;modal.close();note("Карта больше недоступна на этом ходу.");}
+    if(modal.open&&modal.dataset.menu==='action-confirm'&&!legalAction(pendingAction?.action)){pendingAction=null;modal.close();note('Действие больше недоступно. Проверь текущий этап.');}
     if(modal.open&&modal.dataset.menu==="voice-skip"&&(!pendingVoiceAdvance||pendingVoiceAdvance.phaseId!==v.phaseId||!currentVoiceGate()?.canSkip)){pendingVoiceAdvance=null;modal.close();}
     syncNarration(data);
     const voiceStatus=modal.open&&modal.querySelector(".voice-status");
@@ -1701,22 +1731,18 @@ document.onclick = (e) => {
       break;
     case "kick":
     case "transfer":
-    case "vote":
-      if (
-        !confirm(
-          {
-            vote: "Голос против",
-            kick: "Удалить из лобби",
-            transfer: "Передать ведение игроку",
-          }[type] +
-            " «" +
-            person(x).name +
-            "»?",
-        )
-      )
-        return;
-      a.targetId = x;
-      break;
+    case "vote": {
+      a.targetId=x;
+      const verbs={vote:['Изгнать участника?','Подтвердить голос'],kick:['Удалить из лобби?','Удалить'],transfer:['Передать ведение?','Передать ведение']};
+      const hint={vote:'Твой выбор окончательный. Другие игроки не увидят его до результата.',kick:'Место игрока освободится.',transfer:'Управление партией перейдёт этому участнику.'};
+      return showActionConfirm(a,verbs[type][0],phoneRosterRow({id:x})+'<p>'+hint[type]+'</p>',verbs[type][1],type==='vote'?null:'manage');
+    }
+    case 'action-cancel': return cancelAction();
+    case 'action-confirm': {
+      const p=pendingAction;pendingAction=null;
+      if(!legalAction(p?.action)){modal.close();note('Действие больше недоступно. Проверь текущий этап.');void request();return;}
+      modal.close();return request(p.action);
+    }
     case "ability": {
       const selected=phoneAbilities().find(a=>phoneAbilityId(a)===x)||(!x?phoneAbilities()[0]:null);
       const select=selected?document.getElementById(selected.id?"power-"+phoneAbilityId(selected):"power"):null;
@@ -1725,10 +1751,9 @@ document.onclick = (e) => {
         note("Эта цель больше недоступна. Выбери другую.");
         return show(title(art("prop05")+"Мои карты")+phoneHand());
       }
-      if(!confirm((selected.timing==="later"?"Запланировать":"Сыграть")+" «"+selected.title+"»? "+select.selectedOptions[0].textContent))return;
       Object.assign(a,{targetId:option.targetId,categoryId:option.categoryId,confirm:true});
       if(selected.id)a.abilityId=selected.id;
-      break;
+      return showActionConfirm(a,selected.timing==='later'?'Запланировать спецкарту?':'Сыграть спецкарту?',phonePanel('phone-action-power',art(abilityCardArt(selected.kind),'special atlas-illustration')+'<h3>'+esc(selected.title)+'</h3><p>'+esc(selected.description)+'</p><p><b>Цель:</b> '+esc(select.selectedOptions[0].textContent)+'</p>'),selected.timing==='later'?'Запланировать':'Применить','hand');
     }
     case "cancel-ability": {
       const selected=phoneAbilities().find(a=>phoneAbilityId(a)===x);
@@ -1751,21 +1776,9 @@ document.onclick = (e) => {
         ["vote", "runoff", "threat"].includes(ph) ||
         ph === "reveal"
       ) {
-        if (
-          !confirm(
-            ph === "reveal"
-              ? v.speakerStage === "choose"
-                ? "Автоматически раскрыть карту за игрока?"
-                : v.speakerStage === "announcing"
-                  ? "Начать речь игрока, не дожидаясь диктора?"
-                  : "Завершить выступление игрока " +
-                  person(v.activeId).name +
-                  "?"
-              : "Завершить этап досрочно?",
-          )
-        )
-          return;
-        a.confirm = true;
+        a.confirm=true;
+        const reason=ph==='reveal'?v.speakerStage==='choose'?'Автоматически раскрыть карту за игрока?':v.speakerStage==='announcing'?'Начать речь игрока, не дожидаясь диктора?':'Завершить выступление игрока '+person(v.activeId).name+'?':'Завершить этап досрочно?';
+        return showActionConfirm(a,reason,'<p>Партия продолжится без ожидания остальных действий текущего этапа.</p>','Продолжить этап','host');
       }
       break;
   }

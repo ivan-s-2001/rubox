@@ -48,7 +48,14 @@
   !define MUI_WELCOMEPAGE_TEXT "Удалится игра, её иллюстрации и встроенный голосовой движок.$\r$\n$\r$\nПеред удалением завершите партию и закройте игру. Системные файлы и другие приложения не затрагиваются."
   !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.ShlyuzWelcomeShown
   !insertmacro MUI_UNPAGE_WELCOME
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.ShlyuzProgressShown
+!macroend
+
+; The stock per-user uninstall mode page consumes the next SHOW hook even
+; when skipped; use the supported actual removal section hook instead.
+!macro customUnInstall
+  ${IfNot} ${Silent}
+    Call un.ShlyuzProgressShown
+  ${EndIf}
 !macroend
 
 ; The stock assisted template inserts MUI_UNPAGE_FINISH after this hook.
@@ -61,7 +68,7 @@
 ; Use real native controls; no simulated progress. The measured dialog
 ; contains nested page #32770, status 1006 and msctls_progress32 1004.
 ; Keep native action buttons and status text intact.
-!macro ShlyuzProgressPalette
+!macro ShlyuzProgressPalette STATUS
   Push $0
   Push $1
   Push $2
@@ -91,7 +98,7 @@
   GetDlgItem $1 $0 1006
   System::Call 'user32::MoveWindow(p r1,i r3,i r4,i r5,i r6,i 1)i'
   SetCtlColors $1 EDE0C6 20282A
-  SendMessage $1 ${WM_SETTEXT} 0 "STR:Подготовка локальных файлов…"
+  SendMessage $1 ${WM_SETTEXT} 0 "STR:${STATUS}"
   GetDlgItem $1 $HWNDPARENT 1037
   SetCtlColors $1 EDE0C6 20282A
   GetDlgItem $1 $HWNDPARENT 1038
@@ -112,7 +119,7 @@
       SendMessage $0 ${WM_SETTEXT} 0 "STR:Установить"
     FunctionEnd
     Function ShlyuzProgressShown
-      !insertmacro ShlyuzProgressPalette
+      !insertmacro ShlyuzProgressPalette "Подготовка локальных файлов…"
     FunctionEnd
   !else
     Function un.ShlyuzWelcomeShown
@@ -120,7 +127,7 @@
       SendMessage $0 ${WM_SETTEXT} 0 "STR:Удалить"
     FunctionEnd
     Function un.ShlyuzProgressShown
-      !insertmacro ShlyuzProgressPalette
+      !insertmacro ShlyuzProgressPalette "Удаление локальных файлов…"
     FunctionEnd
   !endif
 !macroend

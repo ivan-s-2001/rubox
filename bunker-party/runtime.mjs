@@ -3,7 +3,7 @@ import {createBotController} from "./bot-controller.mjs";
 import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { lobby, view, dispatch } from "./session.mjs";
+import { lobby, view, dispatch, phaseIdFor } from "./session.mjs";
 import QR from "./qr/index.js";
 import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
@@ -82,8 +82,20 @@ const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:t
   if(!offered)queueMicrotask(()=>{if(narrator.snapshot().cue?.id===c.id)finishVoice({id:c.id,phaseId:c.phaseId,key:c.cueKey,reason:outdated?"outdated":"unavailable"});});
 },onClear:()=>{tts.clear();voiceGate.clear();}});
 const observeNarration=()=>{try{narrator.observe(view(s,null));}catch{/* optional observer may never block the game */}};
-const currentPhase=()=>s.game?.phaseId??view(s,null).phaseId;
+const currentPhase=()=>phaseIdFor(s);
 const voiceProjection=()=>voiceGate.snapshot(currentPhase());
+// The TV's visible live line must track the actual audio variant. A reserved
+// cached voice can contain a different, vetted remark. Never show that remark
+// as if it were the live one; never expose this text on phone projections.
+const tvVoiceProjection=()=>{
+ const model=narrator.snapshot(),audio=tts.status({tv:true}),c=model.cue;
+ if(c&&audio.source==="built-in"&&audio.captionCueId===c.id&&audio.captionPhaseId===c.phaseId&&typeof audio.captionText==="string"){
+  const full=audio.captionText;
+  const truncated=full.length>340?full.slice(0,337).replace(/\s+\S*$/u,"")+"…":full;
+  model.cue={...c,text:truncated,spokenText:full};
+ }
+ return {narrator:model,narration:audio};
+};
 let durationId=null,durationMs=null,announcementPhase=null,announcementAt=0;
 function durationOf(status){
   if(!status?.mediaId)return null;
@@ -136,7 +148,7 @@ const withCardAnnouncement=a=>{
   return clean;
 };
 const narratorMode=selector?.label && ["ollama","cloudflare","groq"].includes(selector.label)?selector.label:"script";
-const stampFor=(tv,isLeader)=>s.id+"-gate"+voiceProjection().revision+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-"+s.revision;
+const stampFor=(tv,isLeader,mine)=>s.id+"-viewer"+(tv?"tv":mine??"guest")+"-gate"+voiceProjection().revision+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-"+s.revision;
 
 const leaderTimer = setInterval(() => {
   const now = Date.now();
@@ -227,7 +239,8 @@ const server = http.createServer(async (req, res) => {
         if (!["tv", "mobile"].includes(req.headers["x-screen"]))
           throw Error("Нет доступа");
         let token = req.headers.cookie?.match(/(?:^|; )rb=([\w-]+)/)?.[1];
-        if (!sessions.has(token)) {
+        const freshSession = !sessions.has(token);
+        if (freshSession) {
           token = randomUUID();
           sessions.set(token, randomUUID());
           res.setHeader(
@@ -346,12 +359,13 @@ const server = http.createServer(async (req, res) => {
           if (a.type === "join") Object.assign(s.roster.at(-1), { avatar: a.avatar, online: true });
           if(s.revision!==beforeRevision)observeNarration();
         }
-        const stamp=stampFor(tv,id===leader);
-        if (req.url === "/api?" + stamp) {
+        const mine = !tv && s.roster.some((p) => p.id === id) ? id : null;
+        const stamp=stampFor(tv,id===leader,mine);
+        // Poll validators belong to the authenticated projection, not just the room.
+        if (req.method === "GET" && !freshSession && req.url === "/api?" + stamp) {
           res.writeHead(204);
           return res.end();
         }
-        const mine = !tv && s.roster.some((p) => p.id === id) ? id : null;
         return res.end(
           JSON.stringify({
             ...view(s, mine),
@@ -360,7 +374,7 @@ const server = http.createServer(async (req, res) => {
             leader,
             stamp,
             voiceGate:voiceProjection(),
-            ...(tv ? {narrator:narrator.snapshot(),narration:tts.status({tv:true})} : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice||!builtInVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
+            ...(tv ? tvVoiceProjection() : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice||!builtInVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
             ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
             ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true,voiceSpace:tts.status().available}}:{}),
             clock: Date.now(),

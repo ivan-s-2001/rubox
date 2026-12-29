@@ -30,7 +30,7 @@ export function lobby(id = randomUUID()) {
     },
   };
 }
-const phaseIdFor=s=>Number.isInteger(s.tutorialPage)?s.id+":rules:"+s.serial+":"+s.tutorialPage:(s.game?.phaseId??s.id+":lobby:"+s.serial);
+export const phaseIdFor=s=>Number.isInteger(s.tutorialPage)?s.id+":rules:"+s.serial+":"+s.tutorialPage:(s.game?.phaseId??s.id+":lobby:"+s.serial);
 export function view(s, viewer = null) {
   const shared = {
     revision: s.revision,

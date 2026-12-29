@@ -39,7 +39,10 @@ def run(br,fast):
    if key=='advance' and not loc.count():phone.locator('[data-key=host]').click();loc=phone.locator('[data-key=advance]:visible').first
    assert loc.count(),(key,old['phase'],old.get('speakerStage'))
    if wait:
-    with phone.expect_response(lambda r:r.url.endswith('/api') and r.request.method=='POST',timeout=8000) as ev:loc.click(timeout=5000)
+    with phone.expect_response(lambda r:r.url.endswith('/api') and r.request.method=='POST',timeout=8000) as ev:
+     loc.click(timeout=5000)
+     confirm=phone.locator('[data-key=action-confirm]:visible')
+     if confirm.count():confirm.click(timeout=5000)
     r=ev.value;d=r.json();result['actions'].append({'at':round((time.monotonic()-begin)*1000),'key':key,'status':r.status,'phase':old['phase'],'stage':old.get('speakerStage'),'round':old.get('round'),'responsePhase':d.get('phase'),'responseStage':d.get('speakerStage'),'error':d.get('error'),'request':r.request.post_data_json});assert r.status==200,(key,d);until(phone,"(x)=>v?.phaseId===x.phaseId&&+String(v?.stamp).split('-').at(-1)>=+String(x.stamp).split('-').at(-1)",{'phaseId':d['phaseId'],'stamp':d['stamp']},timeout=8000);return d
    loc.click(timeout=5000);return st()
   def host_next(key='advance',skip=False):
@@ -116,7 +119,7 @@ def run(br,fast):
    if e['event']=='playing':by[e['element']]=e
    if e['event']=='interrupted' and e['element'] in by:
     old=by[e['element']];cuts.append({'originalCue':old['cueKey'],'originalActive':old['active'],'human':old['active']==me,'oldStage':old['stage'],'elapsedAudio':e['time'],'duration':e['duration'],'cutAtNewStage':e['stage'],'cutAtNewActive':e['active'],'fraction':e['time']/e['duration'] if e['duration'] else None})
-  result['cuts']=cuts;botCardCues={e['cueId'] for e in result['timeline'] if e['cueKey']=='bunker.reveal.card-open' and not e['human'] and e['cueId']};played={e['cue'] for e in result['voiceEvents'] if e['event']=='playing'};finished={e['cue'] for e in result['voiceEvents'] if e['event']=='ended'};result['botCardVoice']={'observed':len(botCardCues),'played':len(botCardCues&played),'ended':len(botCardCues&finished),'cut':sum(x['originalCue']=='bunker.reveal.card-open' and not x['human'] for x in cuts)};assert botCardCues and botCardCues<=played and botCardCues<=finished,result['botCardVoice'];assert not any(x['originalCue']=='bunker.reveal.card-open' and not x['human'] for x in cuts),cuts;assert not any('Раскрыть карту' in d['message'] for d in result['dialogs']);
+  result['cuts']=cuts;botCardCues={e['cueId'] for e in result['timeline'] if e['cueKey']=='bunker.reveal.card-open' and not e['human'] and e['cueId']};played={e['cue'] for e in result['voiceEvents'] if e['event']=='playing'};finished={e['cue'] for e in result['voiceEvents'] if e['event']=='ended'};result['botCardVoice']={'observed':len(botCardCues),'played':len(botCardCues&played),'ended':len(botCardCues&finished),'cut':sum(x['originalCue']=='bunker.reveal.card-open' and not x['human'] for x in cuts)};assert botCardCues and botCardCues<=played and botCardCues<=finished,result['botCardVoice'];assert not any(x['originalCue']=='bunker.reveal.card-open' and not x['human'] for x in cuts),cuts;assert not result['dialogs'],result['dialogs'];
   if EXPECT_LIVE:
    actual=[e for e in result['voiceEvents'] if e['event']=='playing' and e['cueKey']=='bunker.reveal.card-open'];assert actual and all(e['source']=='local' for e in actual),actual;result['liveCardVoicePlayed']=len(actual)
   result['success']=repro and endedHuman and not result['errors'];assert result['success'],result['checks'];print('PASS',label,'characteristic',repro,'voice events',len(result['voiceEvents']),'cuts',cuts,flush=True)

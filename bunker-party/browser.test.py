@@ -132,6 +132,8 @@ def run(n, pw):
         elif key in ('advance','rule-next','rule-skip'):
             confirm=page.locator('[data-key=voice-skip-confirm]:visible')
             if confirm.count():confirm.click(timeout=3000)
+        action_confirm=page.locator('[data-key=action-confirm]:visible')
+        if action_confirm.count():action_confirm.click(timeout=3000)
         until(page,'(x)=>typeof v!=="undefined"&&v?.stamp!==x',arg=prev['stamp'],timeout=4500)
         return st(i)
     try:

@@ -52,3 +52,48 @@ test("completion-driven production skips redundant turn speech, then speaks actu
  n.observe(v({phase:"reveal",phaseId:"open",speakerStage:"announcing",activeId:"p1",players:[{id:"p1",alive:true,revealed:[card]}],lastRevealed:{playerId:"p1",card}}));assert.match(n.snapshot().cue.spokenText,/Диджей/);
  n.completeCue(n.snapshot().cue.id);n.observe(v({phase:"reveal",phaseId:"speaking",speakerStage:"speaking"}));assert.equal(n.snapshot().cue,null);n.close();
 });
+
+// Runtime natural mode is enabled by production, not merely the legacy voice bank.
+test("five production stage palettes have 30 unique short family-safe variations, delivered by natural narrator",async()=>{
+ const {livePhaseBanks,naturalCue}=await import("./voice-natural.mjs");
+ const keys={vote:"vote",runoff:"runoff",readyVote:"ready",ready:"ready",discussion:"discussion"};
+ for(const [key,bank] of Object.entries(livePhaseBanks)){
+  assert.equal(bank.length,30,key);assert.equal(new Set(bank).size,30,key);
+  const spoken=bank.map((line,i)=>naturalCue({kind:keys[key],mode:"family",fact:"",readout:""},v({hasVote:key==="readyVote"}) ,"",(group,lines)=>lines[i]).spokenText);
+  assert.deepEqual(spoken,bank);assert(spoken.every(x=>x.length<180&&familyTextAllowed(x)),key);
+ }
+});
+test("all 47 committed ability cues describe actual public rule, never hidden value, cache fallback remains old",async()=>{
+ const {abilityMeta}=await import("./ability-catalog.ts");
+ const {generatePlan,createSegmenter}=await import("./voice-bank-plan.mjs");
+ const {fileURLToPath}=await import("node:url");const split=createSegmenter(generatePlan(fileURLToPath(new URL(".",import.meta.url))));
+ for(const audience of ["family","adult"])for(const [kind,meta] of Object.entries(abilityMeta)){
+  const narrator=createNarrator({enabled:true,natural:true,cooldownMs:0});
+  narrator.observe(v({config:{audience}}));
+  narrator.observe(v({config:{audience},lastAbility:{id:"a1",kind,round:2,privateValue:"SECRET_DO_NOT_READ"}}));
+  const cue=narrator.snapshot().cue;
+  assert.equal(cue.cueKey,"bunker.ability.used");assert(cue.spokenText.includes(meta.title));assert(cue.spokenText.includes(meta.text));
+  assert(!cue.spokenText.includes("SECRET_DO_NOT_READ"));assert(split(cue.fallbackText),"old cached fallback for "+kind);
+  if(audience==="family")assert(familyTextAllowed(cue.spokenText));
+  narrator.close();
+ }
+});
+test("all 900 audience cards preserve values and old cache readouts; human-sized unit pronunciation",async()=>{
+ const {familyPack,adultPack}=await import("./audience.mjs");
+ const {default:classic}=await import("./classic.json",{with:{type:"json"}});
+ const {generatePlan,createSegmenter}=await import("./voice-bank-plan.mjs");
+ const {fileURLToPath}=await import("node:url");const split=createSegmenter(generatePlan(fileURLToPath(new URL(".",import.meta.url))));
+ let total=0;
+ for(const [audience,pack] of [["family",familyPack(classic)],["adult",adultPack(classic)]])for(const cat of pack.categories)for(const card of cat.cards){
+  const c={...card,categoryId:cat.id,title:cat.title,revealed:true};
+  const narrator=createNarrator({enabled:true,natural:true,cooldownMs:0});
+  narrator.observe(v({config:{audience},phase:"reveal",phaseId:"open",speakerStage:"announcing",activeId:"p1",players:[{id:"p1",name:"Тест",alive:true,revealed:[c]}],lastRevealed:{playerId:"p1",card:c}}));
+  const cue=narrator.snapshot().cue;assert.equal(cue.cueKey,"bunker.reveal.card-open");
+  assert(cue.text.includes(c.text),c.id);assert(split(cue.fallbackText),c.id);
+  if(audience==="family")assert(familyTextAllowed(cue.spokenText),c.id);
+  if(c.text.includes("183 см"))assert(cue.spokenText.includes("183 сантиметра"));
+  if(c.text.includes("105 кг"))assert(cue.spokenText.includes("105 килограммов"));
+  narrator.close();total++;
+ }
+ assert.equal(total,900);
+});

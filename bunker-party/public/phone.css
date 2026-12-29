@@ -95,3 +95,28 @@
 .phone dialog>.phone-special-list{padding:0;border:0;background:none;box-shadow:none}
 
 .phone .reveal-confirm{clear:both;width:100%;min-width:0;display:grid;gap:12px;padding:8px 0 0}.phone .reveal-confirm .phone-card{min-width:0;width:100%;overflow-wrap:anywhere}.phone .reveal-confirm button{min-height:44px;width:100%;white-space:normal}.phone .phone-card-help{clear:both;width:100%;min-width:0;font-size:13px;line-height:1.45;color:#e0d9c8;margin:0 0 9px}
+
+/* Confirmation screens for irreversible player/host actions. */
+.phone .phone-action-confirm h2{clear:both;font-size:clamp(22px,6vw,28px);line-height:1.15;overflow-wrap:anywhere;max-width:100%}
+.phone .phone-action-confirm .phone-person{width:100%;min-height:60px}
+.phone .phone-action-confirm p{font-size:14px;line-height:1.5;color:var(--mobile-ink);overflow-wrap:anywhere}
+.phone .phone-action-power{gap:10px;padding:12px;min-width:0;background:#282c2c;border-color:#bba16a}
+.phone .phone-action-power>.special{position:relative;inset:auto;width:64px;height:64px;object-fit:contain}
+.phone .phone-action-confirm [data-key=action-confirm]{min-height:48px}
+.phone .phone-special select{min-height:48px;font-size:16px;max-width:100%;width:100%;white-space:normal}
+.phone :is(button,input,textarea,select):focus-visible{outline:2px solid #ffdc8c;outline-offset:2px}
+/* Put the close affordance in the heading, rather than spending a full row.
+   Keep both choices visible on a short landscape phone whenever feasible. */
+.phone dialog:has(.phone-action-confirm){padding:12px;max-height:92svh}
+.phone dialog:has(.phone-action-confirm)>.close{position:absolute;top:10px;right:10px;float:none;margin:0}
+.phone .phone-action-confirm{padding:2px 0 0;margin:0;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.phone .phone-action-confirm>*{min-width:0;grid-column:1/-1}
+.phone .phone-action-confirm h2{padding-right:52px;min-height:44px;display:flex;align-items:center;margin:0}
+.phone .phone-action-confirm button.wide{margin:0;min-height:48px}
+.phone .phone-action-choices{display:flex;flex-direction:column;gap:12px;width:100%}
+@media (max-height:500px) and (orientation:landscape){
+ .phone .phone-action-confirm{gap:8px}
+ .phone .phone-action-choices{flex-direction:row-reverse;gap:8px}
+ .phone .phone-action-choices button{flex:1;min-width:0}
+ .phone .phone-action-confirm p{margin:0}
+}
