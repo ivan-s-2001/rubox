@@ -14,6 +14,15 @@ import { createVoiceGate } from "./voice-gate.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
+// A mistyped LAN link is a navigation error, not an API failure. Never leak
+// filesystem paths or serve user-provided HTML in this response.
+const ROOM_NOT_FOUND_HTML=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Шлюз · Ссылка не найдена</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:linear-gradient(#0b1217b5,#0b1217ec),url('/a/bg_lobby_entrance.webp') center/cover;color:#f3eee1;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,36rem);padding:24px;border:1px solid #ad956b;background:#152027e8;box-shadow:0 12px 40px #0008}small{color:#ffdc8c;font-weight:800;letter-spacing:.14em}h1{font-size:clamp(24px,6vw,36px);line-height:1.15;margin:12px 0}p{margin:0 0 20px}a{display:block;padding:12px;text-align:center;background:#ffbf36;color:#1b1810;font-weight:800;text-decoration:none;border:1px solid #ffd370;border-radius:3px}a:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><main><small>ШЛЮЗ</small><h1>Ссылка не найдена</h1><p>Проверь ссылку или снова отсканируй QR-код на телевизоре.</p><a href="/">Открыть вход в игру</a></main></html>`;
+function routeNotFound(req,res){
+  const page=req.method==='GET' && /\btext\/html\b/i.test(req.headers.accept||'');
+  res.writeHead(404,{'Content-Type':page?'text/html; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+  return res.end(page?ROOM_NOT_FOUND_HTML:'Ресурс не найден');
+}
 // The CLI, packaged desktop and transport tests all use this exact server.
 export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig, voiceRuntimeDir, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces } = {}) {
   if (!root) throw new Error("Укажите папку public");
@@ -241,7 +250,13 @@ const server = http.createServer(async (req, res) => {
       }
       if(/^\/audio\/(music|amb|sfx)-[a-z0-9-]+\.ogg$/.test(path)){
         if(req.method!=="GET"||!tv){res.writeHead(404);return res.end();}
-        const bytes=readFileSync(resolve(root,path.slice(1)));
+        let bytes;
+        try{bytes=readFileSync(resolve(root,path.slice(1)));}
+        catch(error){
+          if(error?.code==='ENOENT'||error?.code==='ENOTDIR')return routeNotFound(req,res);
+          res.writeHead(500,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+          return res.end('Не удалось открыть ресурс');
+        }
         if(bytes.length>4*1024*1024)throw Error("Неверный размер звукового ресурса");
         res.writeHead(200,{"Content-Type":"audio/ogg","Content-Length":bytes.length,"Cache-Control":"private, max-age=3600","X-Content-Type-Options":"nosniff"});
         return res.end(bytes);
@@ -405,6 +420,7 @@ const server = http.createServer(async (req, res) => {
         return res.end(
           JSON.stringify({
             ...view(s, mine),
+            roomInstanceId: s.id,
             mine,
             tv,
             leader,
@@ -426,10 +442,16 @@ const server = http.createServer(async (req, res) => {
         return res.end(qr(current));
       }
       const file = ["/", "/tv"].includes(path) ? "/index.html" : path;
-      if (!/^\/(a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)) throw Error();
+      if (!/^\/(a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)) return routeNotFound(req,res);
+      let data;
+      try{data=readFileSync(resolve(root,file.slice(1)));}
+      catch(error){
+        if(error?.code==='ENOENT'||error?.code==='ENOTDIR')return routeNotFound(req,res);
+        res.writeHead(500,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+        return res.end('Не удалось открыть ресурс');
+      }
       if (/\.(webp|png)$/.test(file))
         res.setHeader("Cache-Control", "private, max-age=3600");
-      const data = readFileSync(resolve(root, file.slice(1)));
       res.setHeader(
         "Content-Type",
         {

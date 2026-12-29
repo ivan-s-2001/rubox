@@ -1359,8 +1359,7 @@ function render(keep = false) {
         : "") +
     "</header>";
   if (!v.tv && ph !== "lobby" && !me) {
-    main.innerHTML =
-      header + title("Игра уже идёт") + "Дождитесь следующей партии.";
+    main.innerHTML = header+phonePanel('phone-waiting',phoneHeading('Игра уже идёт','Подключение','sys03')+'<p>Новые участники смогут войти в следующую партию. Этот экран обновится автоматически.</p><p class="phone-hint">Если ты уже играл, открой игру в прежнем браузере или старой вкладке. После удаления данных сайта или смены браузера вернуть своё место не получится.</p>');
     return;
   }
   if (v.tv) header = tvHeader();
@@ -1514,10 +1513,14 @@ async function request(action) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
   let n = ++seq;
+  // While the join request is in flight, show its state on touch screens too.
+  const joinButton=action?.type==='join'?main.querySelector('[data-key="join"]'):null;
+  const joinLabel=joinButton?.innerHTML;
   try {
     if (action) {
       busy = true;
       main.setAttribute("aria-busy", "true");
+      if(joinButton){joinButton.disabled=true;joinButton.textContent='Подключаемся…';joinButton.setAttribute('aria-busy','true');}
     }
     let data;
     {
@@ -1544,7 +1547,10 @@ async function request(action) {
           : "Новый ведущий • " +
               data.roster.find((p) => p.id === data.leader)?.name,
       );
-    if (v?.mine && !data.mine) note("Ты вышел из комнаты. Можно войти снова.");
+    const restarted = !!v?.roomInstanceId && !!data.roomInstanceId &&
+      v.roomInstanceId !== data.roomInstanceId;
+    if (restarted) note("Сервер перезапущен. Начните новую партию.");
+    else if (v?.mine && !data.mine) note("Ты вышел из комнаты. Можно войти снова.");
     if (
       v?.phase === "discussion" &&
       data.phase === "discussion" &&
@@ -1649,6 +1655,7 @@ async function request(action) {
     if (action) {
       busy = false;
       main.removeAttribute("aria-busy");
+      if(joinButton?.isConnected){joinButton.innerHTML=joinLabel;joinButton.disabled=false;joinButton.removeAttribute('aria-busy');}
     } else polling = false;
   }
 }

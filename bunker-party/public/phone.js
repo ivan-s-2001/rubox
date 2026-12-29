@@ -21,7 +21,7 @@ function phoneRosterRow(p, extra='') {
 }
 function phoneLobby() {
   if (!v.mine) {
-    if (ps.length >= 16) return phonePanel('phone-join',phoneHeading('Все места заняты','16 из 16','sys06')+'<p>В комнате уже 16 игроков. Для переподключения открой прежнюю вкладку на том же устройстве.</p>');
+    if (ps.length >= 16) return phonePanel('phone-join',phoneHeading('Все места заняты','16 из 16','sys06')+'<p>В комнате уже 16 игроков. Если ты уже участник, открой игру в прежнем браузере или старой вкладке. После удаления данных сайта прежнее место восстановить нельзя.</p>');
     if (ps.some(p=>p.avatar===av)) { if (draft) note('Портрет заняли. Проверь новый выбор.'); av=Array.from({length:16},(_,i)=>i+1).find(n=>!ps.some(p=>p.avatar===n)); }
     return phonePanel('phone-join',phoneHeading('Вход в бункер',v.config.audience==='adult'?'Режим 18+':'Семейный режим','sys03')+'<p>Выбери портрет и введи имя.</p><div class="pick">'+join(Array.from({length:16},(_,i)=>btn('av:'+(i+1),photo(i+1),av===i+1?'sel':'',ps.some(p=>p.avatar===i+1))))+'</div><input aria-label="Твоё имя" enterkeyhint="go" autocomplete="nickname" maxlength="20" placeholder="Твоё имя" value="'+esc(draft)+'">'+btn('join','Войти в бункер →','gold wide phone-primary',!av));
   }

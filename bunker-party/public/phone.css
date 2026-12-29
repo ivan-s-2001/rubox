@@ -133,3 +133,6 @@
 .phone .phone-status>#timer:empty{display:none}
 /* Long setting labels wrap even when accessibility font enlargement is active. */
 .phone dialog button.wide{overflow-wrap:anywhere;word-break:normal;max-width:100%}
+
+.phone .phone-join button[data-key=join][aria-busy=true]{background:#d7b765;color:#241906;border:1px solid #e1c47b;border-image:none;opacity:1;box-shadow:none;cursor:progress}
+.phone .phone-waiting p{overflow-wrap:anywhere;line-height:1.5}
