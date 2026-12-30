@@ -217,3 +217,6 @@ async function main(){
  }
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)main().catch(e=>{console.error(e.message);process.exitCode=1;});
+
+// Explicit extension uses the exact verified original model and approval.
+export {engineFor,pickSamples,verifyApproval,render,validClip};

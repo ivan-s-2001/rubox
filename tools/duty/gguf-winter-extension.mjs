@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {prepared,engineFor,pickSamples,verifyApproval,render,validClip} from './gguf-run.mjs';
+import {sha} from './duty-catalog.mjs';
+import {canonicalHash} from './stress-run.mjs';
+const here=path.dirname(fileURLToPath(import.meta.url)),temp=process.env.RUNNER_TEMP;
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const old=prepared(),root=path.join(temp,'duty-exact-cache');
+const b=await engineFor({proof:path.join(root,'exact-icl-proof.json'),server:path.join(root,'runtime/llama-b13368/llama-server'),talker:path.join(root,'exact-talk-Q8_0.gguf'),mmproj:path.join(root,'exact-mmproj-bf16.gguf'),threads:4},old);
+const run=path.join(temp,'duty-common-run',canonicalHash(b.engine).slice(0,20)),cache=path.join(run,'cache');
+const approval=verifyApproval(run,pickSamples(old),cache,b.engine);
+const baseManifest=read(path.join(run,'inputs.json'));
+if(baseManifest.entries.length!==3346||canonicalHash(baseManifest.engine)!==canonicalHash(b.engine)||baseManifest.sourceFingerprint!==old.plan.fingerprint)throw Error('Different published source');
+const exact=read(path.join(here,'../../bunker-party/winter-challenges.json'));
+const input=read(path.join(here,'gguf-winter-extension-inputs.json'));
+if(input.version!==1||input.challenges.length!==8||Object.keys(exact).length!==8)throw Error('Wrong extension count');
+const rows=input.challenges.map(({id,text,stressInput})=>{
+ if(exact[id]!==text||stressInput.replace(/\u0301/gu,'')!==text||!/\u0301/u.test(stressInput)||/[0-9A-Za-z/%°×+]/u.test(stressInput)||[...stressInput].some((c,i)=>c==='\u0301'&&!/[аеёиоуыэюя]/iu.test(stressInput[i-1]??'')))throw Error('Mismatch challenge '+id);
+ const audioId=sha(text);if(old.entries.some(e=>e.audioId===audioId))throw Error('Not a new exact clip');
+ return {audioId,renderText:text,stressInput,stressInputSha256:sha(stressInput),source:'manual',seed:(parseInt(audioId.slice(0,8),16)+2027)>>>0};
+});
+if(new Set(rows.map(e=>e.audioId)).size!==8)throw Error('Duplicate challenges');
+await render(old,b,run,cache,rows);
+const dst=path.join(temp,'duty-winter-extension');fs.mkdirSync(dst,{recursive:true});
+for(const e of rows){const meta=validClip(cache,e,b.engine);if(!meta)throw Error('Missing valid extension '+e.audioId);for(const ext of ['wav','json'])fs.copyFileSync(path.join(cache,e.audioId+'.'+ext),path.join(dst,e.audioId+'.'+ext));}
+fs.copyFileSync(path.join(run,'inputs.json'),path.join(dst,'base-inputs.json'));
+fs.copyFileSync(path.join(here,'gguf-winter-extension-inputs.json'),path.join(dst,'extension-inputs.json'));
+fs.writeFileSync(path.join(dst,'proof.json'),JSON.stringify({version:1,engine:b.engine,engineHash:canonicalHash(b.engine),approval,baseSourceFingerprint:old.plan.fingerprint,rows},null,2)+'\n');
+console.log('Verified exact 8 winter challenge recordings with same approved ICL engine.');
