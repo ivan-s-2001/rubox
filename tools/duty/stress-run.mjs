@@ -76,9 +76,9 @@ function sampleIds(plan,overrides){
  return xs.slice(0,8);
 }
 function invokePython(args){
- let executable=process.platform==='win32'?'py':'python3',prefix=process.platform==='win32'?['-3.12']:[];
+ let executable=process.env.SHLYUZ_PYTHON_EXE||(process.platform==='win32'?'py':'python3'),prefix=process.platform==='win32'&&!process.env.SHLYUZ_PYTHON_EXE?['-3.12']:[];
  const probe=spawnSync(executable,[...prefix,'-c','import sys,struct;assert sys.version_info[:2]==(3,12) and struct.calcsize("P")==8'],{stdio:'ignore'});
- if(probe.status!==0&&process.platform==='win32'){executable='python.exe';prefix=[];}
+ if(probe.status!==0&&process.platform==='win32'&&!process.env.SHLYUZ_PYTHON_EXE){executable='python.exe';prefix=[];}else if(probe.status!==0)throw Error('Python 3.12 x64 не найден или не запускается.');
  const r=spawnSync(executable,[...prefix,path.join(here,'stress-bootstrap.py'),...args],{cwd:here,stdio:'inherit',env:{...process.env,PYTHONUTF8:'1'}});
  if(r.status!==0)throw Error('Python 3.12 RU-Stress завершился с ошибкой. WAV в кэше сохранены.');
 }

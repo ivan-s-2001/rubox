@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
-[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $logDir = Join-Path $PSScriptRoot 'start-logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir ('start-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.log')
@@ -38,7 +38,7 @@ function Run-Checked([string]$Exe,[string[]]$Arguments,[string]$Label) {
 function Probe-Node([string]$Candidate) {
     if (-not $Candidate -or -not (Test-Path -LiteralPath $Candidate -PathType Leaf)) { return $null }
     try {
-        $p = & $Candidate -p 'parseInt(process.versions.node)>=24 ? process.execPath : ""' 2>$null
+        $p = & $Candidate -p 'parseInt(process.versions.node)>=24 ? process.execPath : String()' 2>$null
         if ($LASTEXITCODE -eq 0 -and $p -and (Test-Path -LiteralPath ([string]$p) -PathType Leaf)) { return [string]$p }
     } catch {}
     return $null
@@ -70,7 +70,7 @@ function Install-Package([string]$Id,[string[]]$Extra=@()) {
 function Locate-Python {
     $py=Get-Command py.exe -ErrorAction SilentlyContinue
     if($py){
-      try{ $p=& $py.Source -3.12 -c 'import sys,struct;assert sys.version_info[:2]==(3,12) and struct.calcsize("P")==8;print(sys.executable)' 2>$null
+      try{ $p=& $py.Source -3.12 -c 'import sys;assert sys.version_info[:2]==(3,12) and sys.maxsize>2**32;print(sys.executable)' 2>$null
       if($LASTEXITCODE -eq 0 -and $p -and (Test-Path -LiteralPath ([string]$p) -PathType Leaf)){return [string]$p} }catch{}
     }
     $candidates=@()
@@ -80,7 +80,7 @@ function Locate-Python {
     $candidates+= (Join-Path $env:ProgramFiles 'Python312\python.exe')
     foreach($p in $candidates){
       if(Test-Path -LiteralPath $p -PathType Leaf){try{
-        $ok=& $p -c 'import sys,struct;assert sys.version_info[:2]==(3,12) and struct.calcsize("P")==8;print(sys.executable)' 2>$null
+        $ok=& $p -c 'import sys;assert sys.version_info[:2]==(3,12) and sys.maxsize>2**32;print(sys.executable)' 2>$null
         if($LASTEXITCODE -eq 0 -and $ok){return [string]$ok}
       }catch{}}
     }
@@ -102,6 +102,7 @@ try {
     if(-not $python){Install-Package 'Python.Python.3.12' @('--architecture','x64');$python=Locate-Python}
     if(-not $python){throw 'Python 3.12 x64 не найден после установки. Перезапустите START.cmd.'}
     Add-ProcessPath (Split-Path -Parent $python)
+    $env:SHLYUZ_PYTHON_EXE=$python
     $git=Get-Command git.exe -ErrorAction SilentlyContinue
     if(-not $git){Install-Package 'Git.Git';$git=Get-Command git.exe -ErrorAction SilentlyContinue}
     if(-not $git){throw 'Git не найден после установки. Перезапустите START.cmd.'}
