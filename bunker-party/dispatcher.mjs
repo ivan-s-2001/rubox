@@ -1,5 +1,6 @@
 import {createHash} from "node:crypto";
-import {readFileSync} from "node:fs";
+import {existsSync,readFileSync} from "node:fs";
+import {loadDutySelector} from "./duty-pools.mjs";
 import {join} from "node:path";
 import {createVoiceBank, readPCM16} from "./voice-bank.mjs";
 import clips from "./dispatcher.json" with {type:"json"};
@@ -30,10 +31,14 @@ export function dispatchLine(key,v){
 
 // A selected replacement must never mix with the legacy actor.
 export function withDispatcher(factory,dir,customDir){
-  const exclusive=Boolean(customDir)||process.env.SHLYUZ_DUTY_ONLY==="1";
+  // A complete published Duty bank is the new default, without an env var.
+  // An explicit path remains authoritative. Never blend in the old actor.
+  const published=join(dir,"duty");
+  const selected=customDir||(existsSync(join(published,"voice-bank.json"))?published:undefined);
+  const exclusive=Boolean(selected)||process.env.SHLYUZ_DUTY_ONLY==="1";
   let custom;
-  if(customDir)try{
-    custom=createVoiceBank({manifestPath:join(customDir,"voice-bank.json"),packPath:customDir});
+  if(selected)try{
+    custom=createVoiceBank({manifestPath:join(selected,"voice-bank.json"),packPath:selected});
   }catch{ console.warn("Банк Voicebox недоступен. Остаются Дежурный и титры."); }
   const lines=new Map(),audio=new Map();
   for(const [id,{text,sha256}] of Object.entries(clips)){
@@ -45,18 +50,27 @@ export function withDispatcher(factory,dir,customDir){
       audio.set(text,data);
     }catch{ /* an incomplete update falls back one line at a time */ }
   }
+  const choose=loadDutySelector(selected,custom);
   return {
     available:true,
-    line:(key,v)=>lines.get(dispatchLine(key,v)),
-    split:text=>audio.has(text)?[{text}]:exclusive?(custom?.split(text)??null):factory.split(text),
+    line:(key,v,naturalText,fallbackText)=>{
+      const picked=choose(key,v);
+      if(picked)return picked;
+      // Use the full recorded factual readout when the replacement has it.
+      // Keep short vetted dispatcher recordings as a last resort only.
+      if(custom&&((typeof naturalText==="string"&&custom.split(naturalText))||
+                 (typeof fallbackText==="string"&&custom.split(fallbackText))))return undefined;
+      return lines.get(dispatchLine(key,v));
+    },
+    split:text=>custom?.split(text)??(audio.has(text)?[{text}]:exclusive?null:factory.split(text)),
     async render(text,opts){
       if(opts?.signal?.aborted)return null;
-      if(audio.has(text))return audio.get(text);
       if(custom?.split(text)){
         const recording=await custom.render(text,opts).catch(()=>null);
         if(opts?.signal?.aborted)return null;
         if(recording)return recording;
       }
+      if(audio.has(text))return audio.get(text);
       return exclusive?null:factory.render(text,opts);
     }
   };
