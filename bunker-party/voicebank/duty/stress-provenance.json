@@ -2,9 +2,9 @@
   "version": 1,
   "model": "siriusfreak/qwen3-tts-12hz-1.7b-ru-stress-cf",
   "revision": "c16b3af3db3095120efc1ebb73f6522442bcb3b1",
-  "sourceFingerprint": "a9ef6aecbe446b5fd236febbd6e8430df937cef88930a41c516a639c8621b31f",
-  "inputManifestHash": "5e0137ece8803648f409e4989d9730a8f7f3c8cde8eb75afd187d03bcce12b83",
-  "overridesSha256": "a392a8580150ca287c595a8bdfb5b8d8e8d491225f312577ae925a86610aa6fd",
+  "sourceFingerprint": "ef4f50b9d5640f9dc142641193e7cc74cca37662837713636cbfa0dd5c36baaa",
+  "inputManifestHash": "35c9d1cd115eb0e4395fefc791ed6c8f8da8fc7f8cad81a640e3da37524bac5b",
+  "overridesSha256": "a056c06fcd8ac3cd6bc2b2dd154ab6862a98e35d7b25286dba3db4fed0ce468e",
   "referenceSha256": "cf8dad4374af008fe16a80e2f4aa2a45416c8dfb917408b4ed9e77817ba56381",
   "engine": {
     "backend": "llama.cpp/tts",
@@ -2432,6 +2432,16 @@
       "frames": 53760,
       "retryIndex": 0,
       "seedUsed": 321911742
+    },
+    {
+      "id": "134a1a0d65a4660f618c226e58f00ef14f84fd2b01d2e2d0a9924627082cc1dd",
+      "inputSha256": "64b837e0edce1b50bb31236cfec39f1f577cb7f324800be87745f8c677c0e7b8",
+      "wavSha256": "eaf4b367a8bbefbd8e1800a8adfd8eab59901d00a8bf8029d7bc5367854f6193",
+      "pcmSha256": "181a7718d6f679754199e79de14e4d4cfefde41c7bfa048623baff19b0661bda",
+      "sampleRate": 24000,
+      "frames": 111360,
+      "retryIndex": 0,
+      "seedUsed": 323625464
     },
     {
       "id": "1359c302347559d542bc21fff1f1d386fc3df9a02c2e7d5a2663e62a70b09f33",
@@ -12014,6 +12024,16 @@
       "seedUsed": 1559054541
     },
     {
+      "id": "5d003ad0c4732fd77694ce13f749c1b1428cfc78dac2c9bcd6b1df3192d12b42",
+      "inputSha256": "507d23ba16c85a6d7c26861e40e7daaf62e673c8e9bb65db3f7c0f34d34fc841",
+      "wavSha256": "2f66e48ee28f831e02c1e556321bfa993cfc3f62cda0f3a5a39ffcb2b9630d2a",
+      "pcmSha256": "7bcb29b6b05c60f17091d7fc99d9db428333afdc27fee7e3b60858aafc876f09",
+      "sampleRate": 24000,
+      "frames": 103680,
+      "retryIndex": 0,
+      "seedUsed": 1560298171
+    },
+    {
       "id": "5d0ad13618a08cce5f669ff78ca85c8245e24cd60014592eb70446ffb102f44a",
       "inputSha256": "c55b3f2884967d70d7b47b8f2f5c5393f1a82213a2636cefe61b03801640378d",
       "wavSha256": "0c504030e87fb705dba811e32362fc4d0eb1aa946638f9ecd83070143479c45e",
@@ -12392,6 +12412,16 @@
       "frames": 741120,
       "retryIndex": 0,
       "seedUsed": 1616031923
+    },
+    {
+      "id": "60684e0d93fe3b8ae205bbddde0297c031877c622bc901df0c6a1a356e717a3f",
+      "inputSha256": "a47d3dee379d34c6755066b83398b06c29d909a5d0180077e7cbae2f213b9be0",
+      "wavSha256": "6dca3be4a4ad985daa023cda4f3ccdba638bb10ad1d01ac8918b43088ec74945",
+      "pcmSha256": "f4d422079047f381beb269d2cc681e96b95b7e406bee9b4805ca3538f28fa402",
+      "sampleRate": 24000,
+      "frames": 80640,
+      "retryIndex": 0,
+      "seedUsed": 1617450488
     },
     {
       "id": "607d8d496b7d28ed88a935438d8e3ea434eac6e91e6563ee49f3665121707a27",
@@ -20084,6 +20114,16 @@
       "seedUsed": 2557927728
     },
     {
+      "id": "9884270f0ccd289005fd602e1a208be65a70cf9d68012f376aec984d693a1910",
+      "inputSha256": "3f9314ec1e59c39a3ca43c35ebb14f7ef67be2fcb4a8aa11009c135d42ef4843",
+      "wavSha256": "e9a351476f398fe00398a750f9f1bd7caa300683f91fd96f1eac10853441bc59",
+      "pcmSha256": "3651fc34077ee3278263b898ff91eb12fd2e53c658923e3349fad4d8cc978ee2",
+      "sampleRate": 24000,
+      "frames": 101760,
+      "retryIndex": 0,
+      "seedUsed": 2558799610
+    },
+    {
       "id": "98add7db591d9147e96c4989f1256fbc9d510d82043fbefa761c40b869ec96ab",
       "inputSha256": "7a036d0c793ba049620b59676c8b645a334b3fb26324ed4862aadcf1748ca062",
       "wavSha256": "e6a574d86d2d77f053d0fd7e96aaf23dcf839e42ac89b0457c641999ed26962e",
@@ -23194,6 +23234,16 @@
       "seedUsed": 2954235282
     },
     {
+      "id": "b01fa6c7986b301fcd7c2045d817841d39df3b29b1466baefb229b3518bf49a6",
+      "inputSha256": "c92ded520678bd0765d1ea6c7200d48d3c6a24c1a3b8f9badf664242e5544f29",
+      "wavSha256": "d282c94ef6f46ebcc839a3f552035bc52a99a15ed4aafe0aec71726baec59aa9",
+      "pcmSha256": "5f2c77ceae3d373feb0c189f87070b84cd22b01283067804838a0084f56294dc",
+      "sampleRate": 24000,
+      "frames": 109440,
+      "retryIndex": 0,
+      "seedUsed": 2954866354
+    },
+    {
       "id": "b02cb426109f1181e7d51139ee481a26764de911875a0367384e5a427b0a462f",
       "inputSha256": "93afee6845233fcfb56a559fbd36ef0b57860eefd0e5ed841f83b445dd497c66",
       "wavSha256": "1603d5cf879a658b7732e678a26d7bbb9a905e41c7365920f24e6fee162b097a",
@@ -26062,6 +26112,16 @@
       "frames": 122880,
       "retryIndex": 0,
       "seedUsed": 3357355668
+    },
+    {
+      "id": "c84f05878c3e2d4f1fa843de6b13005a008241413404bcc03d3a121b3cb8eaca",
+      "inputSha256": "5b5c44a6afd5e44b3da5ad4b5da07b5efefda679d486b9d1991eac6a6f1e92b8",
+      "wavSha256": "b9ba58fa81b5d806352b678cb55f43bb43787f9f2c489b702aa5216bb7fc2473",
+      "pcmSha256": "cc2a7d04a6909cdde11dabce9792209e6830ce345774985eaad6c110ff305d91",
+      "sampleRate": 24000,
+      "frames": 120960,
+      "retryIndex": 0,
+      "seedUsed": 3360623986
     },
     {
       "id": "c85ac5722b613d778c582cb8d1b9dfc2f1579bb9157797c127f619ba98ad2246",
@@ -29594,6 +29654,16 @@
       "seedUsed": 3800669420
     },
     {
+      "id": "e2a594eb98b661a140f061ea45519bfbf5bec1e28842fee5bce289c5a199c285",
+      "inputSha256": "0e3cc5f3f9c269843ec8646e6f9419eb4cb0af22ae2ebad219cbb445f1e34809",
+      "wavSha256": "c6d858d729646f88aceb34e033c732267dc06e4074e43f27dc18e7e22beefc36",
+      "pcmSha256": "1d93ac7b173addb0be62cf69849b987d2b29b8ed99b55fc4ab63e27b416a4392",
+      "sampleRate": 24000,
+      "frames": 115200,
+      "retryIndex": 0,
+      "seedUsed": 3802504406
+    },
+    {
       "id": "e2adbb56e0b6cc011a5230792e1c1de86ec934ec3daa3ef674416ef48354d16c",
       "inputSha256": "3662d1e2b2bc185df7b283cef45a9b27e746594d75dcb65b06e1ee41b4ad6820",
       "wavSha256": "f762b9ffb13b48499474f95adc1f3cf7286a5256674960be2e650eaf149b788e",
@@ -32382,6 +32452,16 @@
       "frames": 71040,
       "retryIndex": 0,
       "seedUsed": 4171556981
+    },
+    {
+      "id": "f8a58d7c4041d3612d042c856b82a5e1d3f1f8bebbc955c1b9260d85dc5f315d",
+      "inputSha256": "57928b9e4fac1c9c76334eb382c0dd64b5ae6348455613b454e3d922858a8fb9",
+      "wavSha256": "e6425e6f28d65e970cd6905b57f9bf4f834f991deff3ea0ac28e9e0a8321efa3",
+      "pcmSha256": "49423cd1cd7b7dd901c596c00d988b9ed5bb5e96b0de93e8e98bbbeb807742f0",
+      "sampleRate": 24000,
+      "frames": 113280,
+      "retryIndex": 0,
+      "seedUsed": 4171601255
     },
     {
       "id": "f8b2e2e602b72f3f1fcbd634d392e3fec4f98db2d31cbbb8ab675d46f02e1309",

@@ -17,6 +17,20 @@ jobs:
       - run: npm ci
       - name: Mixer, route, assets, privacy, narrator and LAN tests
         run: node --test bunker-party/audio-assets.test.mjs bunker-party/audio-http.test.mjs bunker-party/audio-mixer.test.mjs bunker-party/audio-mixer-tail.test.mjs bunker-party/audio-mixer-direction.test.mjs bunker-party/sfx-routing.test.mjs bunker-party/loudness.test.mjs bunker-party/voice-room.test.mjs bunker-party/duty-pools.test.mjs bunker-party/transport.test.mjs bunker-party/winter.test.mjs
+      - name: Complete newly recorded voice bank and all winter challenges
+        run: |
+          node qa-duty-published.mjs
+          node qa-duty-published-http.mjs
+          node qa-duty-published-default.mjs
+      - name: Verify the packaged runtime includes the actual voice and audio assets
+        run: |
+          node desktop/prepare.mjs
+          cmp bunker-party/voicebank/duty/voice-bank.json desktop/voicebank/duty/voice-bank.json
+          cmp bunker-party/voicebank/duty/stress-provenance.json desktop/voicebank/duty/stress-provenance.json
+          cmp bunker-party/voicebank/duty/voice-0283.bin desktop/voicebank/duty/voice-0283.bin
+          cmp bunker-party/public/audio/music-discussion-watch.ogg desktop/web/audio/music-discussion-watch.ogg
+          cmp bunker-party/public/audio/sfx-profession-v1.ogg desktop/web/audio/sfx-profession-v1.ogg
+          RUBOX_RUNTIME_BUNDLE=1 node --test bunker-party/transport.test.mjs bunker-party/winter.test.mjs bunker-party/winter-assets-http.test.mjs
   audio-chromium:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04

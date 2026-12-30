@@ -2,7 +2,7 @@ import http from "node:http";
 import {createBotController} from "./bot-controller.mjs";
 import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { lobby, view, dispatch, phaseIdFor } from "./session.mjs";
 import QR from "./qr/index.js";
 import { resolve } from "node:path";
@@ -82,14 +82,16 @@ let selector = narratorSelector, config = voiceConfig;
 // Production uses the instant local procedural director. A selector may only be explicitly injected by an operator/test.
 // No discovery of an old installed voice runtime. Only an explicit operator
 // config (or an injected test fixture) can opt into the legacy worker.
-if(config===undefined&&!recordedOnly) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
 let bank=null,tts;
 if(voiceConfig===undefined){
-  try{
-    const dir=resolve(root,"../voicebank");
-    const factory=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});
-    bank=config?factory:withDispatcher(factory,dir,process.env.SHLYUZ_VOICE_BANK);
-  }catch{/* captions only */}
+  const dir=resolve(root,"../voicebank");
+  const requestedDuty=Boolean(process.env.SHLYUZ_VOICE_BANK)||process.env.SHLYUZ_DUTY_ONLY==="1"||existsSync(resolve(dir,"duty/voice-bank.json"));
+  // A published complete Duty bank is the default even when an old TTS
+  // config remains on the machine. Explicit injected voiceConfig is separate.
+  if(!requestedDuty&&!recordedOnly) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
+  let factory=null;
+  if(!requestedDuty)try{factory=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});}catch{/* legacy bank optional */}
+  try{const selected=config?factory:withDispatcher(factory,dir,process.env.SHLYUZ_VOICE_BANK);bank=selected?.available?selected:null;}catch{/* captions only */}
 }
 try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;config=null;tts=createLocalTTS(); }
 const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice;

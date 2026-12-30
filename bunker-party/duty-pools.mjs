@@ -93,10 +93,8 @@ export function composeCardReadout({key, v, card, bank, choose, naturalText, raw
     }
   }
   endings.push(required);
-  // A winter detail may not yet be covered by an explicitly incomplete bank.
-  // The actual card value still must be included. If not, let the old verified
-  // fallback handle it instead of playing only the introducer.
-  if(detail)endings.push(value);
+  // A partial bank must not read the value while silently dropping its detail.
+  // No complete recording means captions, not an incomplete factual readout.
   for(const tail of [...new Set(endings)]){
     const text=normalize(intro+' '+tail);
     if(bank.split(text))return text;

@@ -83,6 +83,7 @@ function loadIndex(manifestPath,packPath){
 export function winterFallbackText(cue,bank){
  const full=cue?.fallbackText;
  if(!bank||typeof full!=="string"||bank.split(full))return full;
+ if(bank.exclusive)return full; // selected Duty cannot silently drop visible seasonal facts
  if(typeof cue?.baseFallbackText==="string"&&bank.split(cue.baseFallbackText))return cue.baseFallbackText;
  let options=[];
  switch(cue?.cueKey){

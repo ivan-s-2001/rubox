@@ -10,7 +10,7 @@ await rm(join(desktop, 'web'), { recursive: true, force: true });
 await cp(join(root, 'bunker-party', 'public'), join(desktop, 'web'), { recursive: true });
 await rm(join(desktop,'voicebank'),{recursive:true,force:true});
 const bankRoot=join(root,'bunker-party','voicebank');
-let hasBank=true;try{await access(join(bankRoot,'voice-bank.json'));}catch(e){if(e.code==='ENOENT')hasBank=false;else throw e;}
+let hasBank=false;for(const relative of ['voice-bank.json','duty/voice-bank.json']){try{await access(join(bankRoot,relative));hasBank=true;}catch(e){if(e.code!=='ENOENT')throw e;}}
 if(hasBank)await cp(bankRoot,join(desktop,'voicebank'),{recursive:true});
 await build({
   entryPoints: [join(root, 'bunker-party', 'runtime.mjs')],
