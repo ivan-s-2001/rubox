@@ -28,13 +28,13 @@ export function dispatchLine(key,v){
   }
 }
 
-// A complete, pre-packed Voicebox replacement is optional. Its failure (even
-// a corrupt shard on disk) never removes the factory cache or starts a worker.
+// A selected replacement must never mix with the legacy actor.
 export function withDispatcher(factory,dir,customDir){
+  const exclusive=Boolean(customDir)||process.env.SHLYUZ_DUTY_ONLY==="1";
   let custom;
   if(customDir)try{
     custom=createVoiceBank({manifestPath:join(customDir,"voice-bank.json"),packPath:customDir});
-  }catch{ console.warn("Банк Voicebox недоступен. Использую встроенные записи."); }
+  }catch{ console.warn("Банк Voicebox недоступен. Остаются Дежурный и титры."); }
   const lines=new Map(),audio=new Map();
   for(const [id,{text,sha256}] of Object.entries(clips)){
     try{
@@ -48,7 +48,7 @@ export function withDispatcher(factory,dir,customDir){
   return {
     available:true,
     line:(key,v)=>lines.get(dispatchLine(key,v)),
-    split:text=>audio.has(text)?[{text}]:factory.split(text),
+    split:text=>audio.has(text)?[{text}]:exclusive?(custom?.split(text)??null):factory.split(text),
     async render(text,opts){
       if(opts?.signal?.aborted)return null;
       if(audio.has(text))return audio.get(text);
@@ -57,7 +57,7 @@ export function withDispatcher(factory,dir,customDir){
         if(opts?.signal?.aborted)return null;
         if(recording)return recording;
       }
-      return factory.render(text,opts);
+      return exclusive?null:factory.render(text,opts);
     }
   };
 }
