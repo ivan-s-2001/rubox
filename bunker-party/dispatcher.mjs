@@ -17,7 +17,7 @@ export function dispatchLine(key,v){
       // A round without a ballot is not a last chance to stay.
       return id==="talk-4"&&!v.hasVote ? "talk-5" : id;
     }
-    case "bunker.vote.open": return "vote-"+(1+((v.results?.length??turn)%3));
+    case "bunker.vote.open": return v.config?.anonymousVote===false?"vote-2":"vote-"+(1+((v.results?.length??turn)%3));
     case "bunker.vote.tie": return "tie";
     case "bunker.final.threat": {
       const id=v.scenario?.id;

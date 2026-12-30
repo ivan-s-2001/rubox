@@ -108,7 +108,7 @@ function syncNarration(data) {
   const c=data.narrator?.cue;
   if(tvCinematic&&!tvCinematic.ending&&!tvCinematic.cueId&&data.narrator?.enabled===true&&c?.phaseId===tvCinematic.phaseId&&tvCueKeys(data).includes(c.cueKey)){
     const slate=tvCinematic;slate.cueId=c.id;
-    const hold=slate.node.dataset.cinematicKind==="card-open"?1400:2000;
+    const hold=slate.node.dataset.cinematicKind==="catastrophe"?3200:slate.node.dataset.cinematicKind==="card-open"?1900:2000;
     clearTimeout(tvCinematicTimer);tvCinematicTimer=setTimeout(endTVCinematic,Math.max(0,slate.opened+hold-performance.now()));
   }
   const visibleAbilityCue=x=>x?.cueKey!=="bunker.ability.used"||(!!x.publicEventId&&main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId===x.publicEventId);
@@ -154,7 +154,7 @@ window.addEventListener("pagehide",()=>{
   clearTimeout(tvAbilityTimer);tvAbilityTimer=0;clearTimeout(narrativeTimer);narrativeSerial++;
   if(!screenTV)return;
   tvAudioSuspended=true;
-  clearTVCinematic();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];
+  clearTVCinematic();clearTVActorFlight();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];
   const playback=narrationPlayback,mix=audioMixer; // capture old instances; never close the resumed mixer
   narrationPlayback=null;audioMixer=null;
   if(playback)void playback.then(p=>p?.close()).finally(()=>mix?.then(m=>m?.close()));
@@ -173,6 +173,7 @@ let v,
   sc,
   chosen = "",
   av = 1,
+  profileAvatar = 1,
   busy = false,
   polling = false,
   offset = 0,
@@ -192,6 +193,9 @@ const person = (id) => v.roster.find((p) => p.id === id) || {},
   nameOf = (id) => esc(person(id).name),
   avatar = (id) => photo(person(id).avatar || 1),
   ready = (id) => ps.find((p) => p.id === id)?.ready;
+// The approved CSS renderer (phone enhancement) keeps the chosen avatar identity.
+// The existing portrait is only the accessible fallback, no extra bitmap bank.
+function miniAvatar(id){const n=Number(person(id).avatar)||1;return photo(n,"mini-portrait");}
 function lineup(list, sub = () => "", cls = "") {
   return (
     '<div class="line ' +
@@ -328,7 +332,7 @@ function info() {
 function row(p, x = "") {
   return (
     '<div class="row">' +
-    avatar(p.id) +
+    (v.tv?avatar(p.id):miniAvatar(p.id)) +
     "<b>" +
     nameOf(p.id) +
     "</b>" +
@@ -359,7 +363,9 @@ function settings() {
   return (
     title(art("w05") + "Настройки") +
     btn("set:audience", "Режим: "+(v.config.audience==="adult"?"18+":"Семейный")+"　"+art(v.config.audience==="adult"?"w02":"w03"),"wide")+
-    '<p class="hint">'+(v.config.audience==="adult"?"Взрослые темы и ситуативная ненормативная лексика.":"Без ненормативной лексики и откровенных тем в колоде; вымышленные катастрофы остаются.")+'</p>'+join(
+    '<p class="hint">'+(v.config.audience==="adult"?"Взрослые темы и ситуативная ненормативная лексика.":"Без ненормативной лексики и откровенных тем в колоде; вымышленные катастрофы остаются.")+'</p>'+
+    btn("set:anonymousVote","Голосование: "+(v.config.anonymousVote===false?"Открытое":"Тайное")+"　"+art(v.config.anonymousVote===false?"w03":"w02"),"wide")+
+    '<p class="hint phone-vote-mode-hint">'+(v.config.anonymousVote===false?"На общем экране сразу видно, кто за кого проголосовал.":"На общем экране видно, кто уже проголосовал, но не за кого.")+'</p>'+join(
       Object.entries({
         newYear: "Новый год: оформление и карточки",
         rulesGuide: "Показывать правила перед партией",
@@ -653,7 +659,34 @@ const tvLabel = (t) => '<div class="broadcast-kicker">' + t + '</div>',
   tvCount = (n, d) => '<span class="broadcast-count">' + n + '<em> / ' + d + '</em></span>',
   tvAlive = () => ps.filter(p => p.alive),
   tvGroup = (list, sub = () => "", extra = "") => '<div class="broadcast-grid ' + (list.length > 10 ? "grid16" : list.length > 6 ? "grid10" : "grid5") + ' ' + extra + '">' +
-    join(list.map(p => '<article class="broadcast-player" data-player="'+esc(p.id)+'" data-status="'+(p.online===false?"offline":(["lobby","discussion"].includes(ph)&&p.ready?"ready":"idle"))+'"><div class="broadcast-face">' + avatar(p.id) + '</div><div class="broadcast-player-info"><strong>' +nameOf(p.id) + '</strong>' + (p.online === false && ph==="lobby" ? '<span class="offline">Нет связи</span>' : sub(p)) + '</div></article>')) + '</div>';
+    join(list.map(p => '<article class="broadcast-player" data-player="'+esc(p.id)+'" data-status="'+(p.online===false?"offline":(["lobby","discussion"].includes(ph)&&p.ready?"ready":"idle"))+'"><div class="broadcast-face">' + avatar(p.id) + (ph==="lobby"?tvLobbyStatus(p):"") + '</div><div class="broadcast-player-info"><strong>' +nameOf(p.id) + '</strong>' + sub(p) + '</div></article>')) + '</div>';
+/* The ballot roster contains all participants; candidacy and submission are
+   independent public facts. A target enters this renderer only in explicitly open ballots. */
+function tvBallotGroup(ids){
+  const candidates=new Set(ids),dense=ps.length>6,open=v.config?.anonymousVote===false;
+  const received=new Map();
+  if(open)for(const voter of ps){
+    const target=voter.ballotTargetId;
+    if(voter.ballotState!=="submitted"||typeof target!=="string"||!candidates.has(target))continue;
+    if(!received.has(target))received.set(target,[]);
+    received.get(target).push(voter);
+  }
+  return '<div class="broadcast-grid '+(ps.length>10?"grid16":dense?"grid10":"grid5")+' candidates ballot-roster'+(open?' public-ballot':'')+'">'+
+    join(ps.map(p=>{
+      const eligible=(p.alive||v.campVotes)&&ids.some(id=>id!==p.id);
+      // Older public fixtures have no per-voter field. Only actual eligible
+      // participants may be shown pending; never infer a submitted ballot.
+      const state=["submitted","pending","ineligible"].includes(p.ballotState)?p.ballotState:(eligible?"pending":"ineligible");
+      const candidate=candidates.has(p.id),status=state==="submitted"?"Голос принят":state==="ineligible"?"Не голосует":p.online===false?"Нет связи":"Ожидает";
+      const role=candidate?"Кандидат":p.alive?"Вне выбора":"На поверхности";
+      const statusIcon=state==="submitted"?"sys15":state==="ineligible"||p.online===false?"sys16":"sys07";
+      const voters=received.get(p.id)||[];
+      const targetCluster=open?'<div class="ballot-received" data-received="'+voters.length+'" aria-label="Голосов против: '+voters.length+'"><span class="ballot-received-count">'+(voters.length||'')+'</span><div class="ballot-received-heads">'+join(voters.map(voter=>'<span class="ballot-voter-head" data-voter="'+esc(voter.id)+'" title="'+nameOf(voter.id)+'" aria-label="'+nameOf(voter.id)+'">'+miniAvatar(voter.id)+'</span>'))+'</div></div>':"";
+      return '<article class="broadcast-player" data-player="'+esc(p.id)+'" data-candidate="'+(candidate?"yes":"no")+'" data-ballot-state="'+state+'" data-status="'+state+'">'+
+        '<div class="broadcast-face ballot-face">'+(typeof miniAvatar==="function"?miniAvatar(p.id):avatar(p.id))+'<span class="ballot-status-mark" data-icon="'+statusIcon+'" title="'+esc(status)+'" aria-label="'+esc(status)+'">'+art(statusIcon,"ballot-status-glyph")+'</span></div>'+
+        '<div class="broadcast-player-info"><strong title="'+esc(role)+'">'+nameOf(p.id)+'</strong>'+targetCluster+'</div></article>';
+    }))+'</div>';
+}
 function tvMetrics() {
   const match=String(sc?.shelter || "").match(/([\d.,]+)\s*м²/), time=String(sc?.shelter || "").match(/Изоляция\s*[—–-]\s*(.*?)\. Еда на всех/i), food=String(sc?.shelter || "").match(/Еда на всех\s*[—–-]\s*(.+)$/i);
   return [
@@ -674,11 +707,27 @@ function tvFooter() {
     ["discussion","vote","runoff","threat"].includes(ph) ? '<span>'+({discussion:"Готовы",vote:"Голоса",runoff:"Голоса",threat:"Советы"}[ph])+'</span>'+tvCount(v.submitted,v.eligible) :
     '<span>'+({elimination:"Остались",final:"В убежище"}[ph]||"В отборе")+'</span>'+tvCount(tvAlive().length,ps.length);
   const pct=ph==="lobby" ? (ps.length?100*ps.filter(p=>p.ready).length/ps.length:0) : ["discussion","vote","runoff","threat"].includes(ph) ? (v.eligible?100*v.submitted/v.eligible:0) : "";
-  const msg={rules:"Ведущий может продолжить или пропустить правила с телефона",lobby:"Телефоны • одна сеть Wi-Fi",intro:"Следующий шаг объявит ведущий",round:"Приготовьтесь к раскрытию карт",reveal:v.speakerStage==="announcing"?"Карточка открыта • участник может начать речь с телефона":"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:"Тайное голосование на телефонах",runoff:"Повторное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Бункер и лагерь на поверхности выбирают общий план",final:v.plans?.total?"Советы группы — на телефонах":"Партия завершена"}[ph];
+  const msg={rules:"Далее или пропуск — на телефоне ведущего",lobby:"Подключитесь и подтвердите готовность",intro:v.introBeat==="shelter"?"Посмотрите, что есть внутри":v.introBeat==="briefing"?"Ведущий начнёт первый раунд":"",round:"",reveal:v.speakerStage==="announcing"?"Карточка открыта • участник может начать речь с телефона":"Ход передаётся по очереди",discussion:v.hasVote?"Обсудите и подтвердите готовность на телефоне":"Обсудите карты и продолжайте",vote:v.config?.anonymousVote===false?"Открытое голосование на телефонах":"Тайное голосование на телефонах",runoff:v.config?.anonymousVote===false?"Повторное открытое голосование на телефонах":"Повторное тайное голосование на телефонах",defense:"У кандидатов последнее слово",elimination:"Решение принято",threat:"Бункер и лагерь на поверхности выбирают общий план",final:v.plans?.total?"Советы группы — на телефонах":"Партия завершена"}[ph];
   return '<footer class="broadcast-footer"><div>'+status+'</div>'+(pct!==""?'<div class="broadcast-meter"><i style="width:'+pct+'%"></i></div>':"")+(tvAbilityActive&&tvAbilityCompactPhase()?tvAbilityStrip(tvAbilityActive,true):"")+tvNarrationFooter(msg)+(["vote","runoff"].includes(ph)?'':'<b id="timer"></b>')+'</footer>';
 }
+/* Roster pictograms are public state, not decorations or colour guesses.
+   Atlas source: check, clock and cross. Text equivalents stay accessible. */
+function tvLobbyGlyph(key,id,label,cls="lobby-status-chip"){
+  return '<span class="'+cls+'" data-lobby-state="'+key+'" role="img" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+art(id,'lobby-status-art','')+'</span>';
+}
+function tvLobbyStatus(p){
+  const key=p.online===false?"offline":p.ready?"ready":"waiting";
+  const [id,label]=({ready:["sys15","Готов"],waiting:["sys07","Ожидает"],offline:["sys16","Нет связи"]})[key];
+  return tvLobbyGlyph(key,id,label)+(p.id===v.leader?tvLobbyGlyph("leader","sys11","Ведущий","lobby-role-chip"):p.bot===true?tvLobbyGlyph("bot","sys08","Бот","lobby-role-chip"):"");
+}
+function tvLobbyLegend(){
+  const entries=[["ready","sys15","Готов"],["waiting","sys07","Ожидает"],["offline","sys16","Нет связи"]];
+  if(ps.some(p=>p.id===v.leader))entries.push(["leader","sys11","Ведущий"]);
+  if(ps.some(p=>p.bot===true))entries.push(["bot","sys08","Бот"]);
+  return '<div class="lobby-status-legend" aria-label="Обозначения">'+entries.map(([key,id,label])=>'<span data-lobby-legend="'+key+'">'+art(id,'lobby-status-art','')+'<b>'+esc(label)+'</b></span>').join('')+'</div>';
+}
 function tvLobby() {
-  return '<section class="broadcast-lobby"><div class="broadcast-join">'+tvLabel('ПРОТОКОЛ ВЫЖИВАНИЯ · '+(v.config.audience==="adult"?"18+":"СЕМЕЙНЫЙ"))+'<h1>ШЛЮЗ</h1><p>Останутся не все.</p><aside><img alt="QR-код подключения" src="/qr'+network+'?v='+encodeURIComponent(v.urls[network]||"")+'"><div><b>Подключись с телефона</b><span>'+esc(v.urls[network]?.replace("http://",""))+'</span><small>Та же сеть Wi-Fi</small></div></aside></div><div class="broadcast-lobby-roster">'+tvLabel('ПРИБЫЛИ '+ps.length+' ИЗ 16')+(ps.length?tvGroup(ps,p=>'<span class="'+(p.ready?"yes":"")+'">'+(p.id===v.leader?"Ведущий · ":p.bot===true?"Бот · ":"")+(p.ready?"✓ Готов":"Ожидание")+'</span>'):'<p>Ожидаем первых участников. Партия от четырёх игроков.</p>')+'</div></section>'+tvFooter();
+  return '<section class="broadcast-lobby"><div class="broadcast-join">'+tvLabel(v.config.audience==="adult"?"ИГРА 18+":"СЕМЕЙНАЯ ИГРА")+'<h1>ШЛЮЗ</h1><p>Останутся не все.</p><div class="opening-lobby-art"><img alt="" src="'+esc(sceneArt())+'"></div><aside><img alt="QR-код подключения" src="/qr'+network+'?v='+encodeURIComponent(v.urls[network]||"")+'"><div><b>Сканируйте QR-код</b><span>'+esc(v.urls[network]?.replace("http://",""))+'</span><small>Одна сеть Wi-Fi для всех</small></div></aside></div><div class="broadcast-lobby-roster">'+'<div class="lobby-roster-heading">'+tvLabel('ПРИБЫЛИ '+ps.length+' ИЗ 16')+(ps.length?tvLobbyLegend():"")+'</div>'+(ps.length?tvGroup(ps):'<p>Для старта нужно минимум четыре игрока.</p>')+'</div></section>'+tvFooter();
 }
 function voteConstraintText(){
   const c=v.voteConstraints||{}, items=[];
@@ -702,7 +751,7 @@ function tvGoal(g) {
 }
 function tvRules() {
   const g=v.rulesGuide;
-  return '<div class="broadcast-rules"><div class="broadcast-rules-hero">'+tvLabel('ПРАВИЛА · '+g.page+' ИЗ '+g.total)+art(g.illustration,'broadcast-rules-symbol')+tvTitle(esc(g.title))+'<p class="broadcast-rules-lead">'+esc(g.lead)+'</p></div><div class="broadcast-rule-list">'+g.items.map(x=>'<article class="broadcast-rule-item">'+art(x.icon)+'<div><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div></article>').join('')+'</div></div>';
+  return '<div class="broadcast-rules"><div class="broadcast-rules-hero">'+tvLabel('ПРАВИЛА · '+g.page+' ИЗ '+g.total)+'<div class="opening-rule-visual"><img class="opening-rule-scene" alt="" src="'+esc(artPath(['bg_lobby_entrance','bg_secret_vault','bg_corkboard','bg_finale_safe_room'][g.page-1]||'bg_bunker_wall'))+'">'+art(g.illustration,'broadcast-rules-symbol')+'</div>'+tvTitle(esc(g.title))+'<p class="broadcast-rules-lead">'+esc(g.lead)+'</p></div><div class="broadcast-rule-list">'+g.items.map(x=>'<article class="broadcast-rule-item">'+art(x.icon)+'<div><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div></article>').join('')+'</div></div>';
 }
 /* The public effect never reads private cards. Only a card already published by
    revealOwn/revealOther can become the right-hand illustration. */
@@ -808,13 +857,19 @@ function abilityTakeoverCaption(event){
 function tvAbilityCompactPhase(){return ["reveal","defense","vote","runoff"].includes(ph);}
 function tvAbilityTakeover(){
   const event=tvAbilityActive;if(!event||tvAbilityCompactPhase())return "";
-  return '<div class="broadcast-ability broadcast-ability-takeover" data-ability-kind="'+esc(event.kind)+'" data-ability-id="'+esc(event.id)+'">'+
+  // The actual current illustrated location continues through the interruption.
+  // Same portrait -> mounted object -> explanation grammar as every reveal.
+  return '<div class="broadcast-ability broadcast-ability-takeover" data-ability-kind="'+esc(event.kind)+'" data-ability-id="'+esc(event.id)+'" style="--ability-scene:url(&quot;'+esc(sceneArt())+'&quot;)">'+
     '<div class="ability-takeover-plate">'+
-      '<div class="ability-takeover-mast">'+tvLabel("ПРИМЕНЕНА СПЕЦКАРТА")+(tvAbilityQueue.length?'<span>В очереди: '+tvAbilityQueue.length+'</span>':'')+'</div>'+
+      '<div class="ability-takeover-actor">'+
+        '<div class="ability-takeover-mast">'+tvLabel("СПЕЦКАРТА")+'</div>'+
+        '<div class="ability-author-portrait">'+avatar(event.playerId)+'</div>'+
+        '<div class="ability-takeover-author"><b>'+nameOf(event.playerId)+'</b><span>Применил карту</span></div>'+
+        (tvAbilityQueue.length?'<span class="ability-takeover-queue">В очереди: '+tvAbilityQueue.length+'</span>':'')+
+      '</div>'+
       '<div class="ability-takeover-art">'+art(abilityCardArt(event.kind),"ability-card-illustration atlas-illustration")+'</div>'+
       '<div class="ability-takeover-info">'+
         '<h2>'+esc(event.title)+'</h2>'+
-        '<div class="ability-takeover-author">'+avatar(event.playerId)+'<span>Применил участник <b>'+nameOf(event.playerId)+'</b></span></div>'+
         abilityEffectArt(event,true)+
         '<div class="ability-takeover-caption">'+abilityTakeoverCaption(event)+'</div>'+
       '</div>'+
@@ -822,34 +877,168 @@ function tvAbilityTakeover(){
 }
 function animatePublicAbility(event) {
   const strip=main.querySelector(".broadcast-ability");
-  if(!strip||!event)return;
-  strip.getAnimations().forEach(x=>x.cancel());
-  if(strip.classList.contains("broadcast-ability-takeover")){
-    const remaining=tvAbilityUntil-performance.now();
+  if(!strip||!event||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  strip.getAnimations({subtree:true}).forEach(x=>x.cancel());
+  const takeover=strip.classList.contains("broadcast-ability-takeover"),
+    op=abilityOp(event),remaining=Math.max(0,tvAbilityUntil-performance.now()),
+    first=strip.querySelector(".ability-before"),second=strip.querySelector(".ability-after"),
+    left=first?.querySelector("img"),right=second?.querySelector("img"),
+    leftText=first?.querySelector("span"),rightText=second?.querySelector("span"),
+    arrow=strip.querySelector(".ability-effect-arrow"),
+    card=strip.querySelector(".ability-card-illustration"),
+    lead=takeover?290:50,ease="cubic-bezier(.18,.72,.28,1)";
+  strip.dataset.abilityMotion=op;
+  const motion=(el,frames,duration,delay=0,extra={})=>{
+    if(!el||remaining<delay+90)return null;
+    return el.animate(frames,{duration:Math.min(duration,remaining-delay-35),delay,
+      easing:ease,fill:"backwards",...extra});
+  };
+  if(takeover){
     if(remaining>200)strip.animate([{opacity:1},{opacity:0}],{duration:140,delay:remaining-140,fill:"forwards",easing:"ease-in"});
-    const plate=strip.querySelector(".ability-takeover-plate");
-    // Authored short dossier entrance. The effect remains readable while
-    // audio plays; only the plate fades in, never the surrounding clock.
-    plate?.getAnimations().forEach(x=>x.cancel());
-    plate?.animate([{opacity:.7,transform:"translateY(17px) rotate(-.65deg)"},{opacity:1,transform:"translateY(0) rotate(0)"}],{duration:280,easing:"cubic-bezier(.15,.7,.25,1)"});
-    strip.querySelector(".ability-takeover-art")?.animate([{transform:"translateX(-22px) rotate(-2deg)",opacity:.75},{transform:"translateX(0) rotate(0)",opacity:1}],{duration:340,easing:"cubic-bezier(.15,.7,.25,1)"});
-  }else strip.animate([{opacity:.65},{opacity:1}],{duration:190});
-  const first=strip.querySelector(".ability-before"),second=strip.querySelector(".ability-after"),arrow=strip.querySelector(".ability-effect-arrow");
-  const opts={duration:460,easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"};
-  if(abilityOp(event)==="reveal"){
-    first?.animate([{opacity:1},{opacity:.4,offset:.55},{opacity:1}],opts);
-    second?.animate([{opacity:.1,transform:"perspective(500px) rotateY(-70deg)"},{opacity:1,transform:"perspective(500px) rotateY(0)"}],{...opts,delay:80});
-    const ids=new Set(publicAbilityCards(event).map(x=>x.card.id));
-    if(ids.size)for(const el of main.querySelectorAll(".broadcast-open[data-card]"))if(ids.has(el.dataset.card))
-      el.animate([{backgroundColor:"#dca84566",boxShadow:"inset 0 0 0 1px #e8ba6f"},{backgroundColor:"transparent",boxShadow:"none"}],{duration:740});
-  }else if(abilityOp(event)==="swap"){
-    first?.animate([{transform:"translateX(0)"},{transform:"translateX(7px)",offset:.45},{transform:"translateX(0)"}],opts);
-    second?.animate([{transform:"translateX(0)"},{transform:"translateX(-7px)",offset:.45},{transform:"translateX(0)"}],opts);
-    arrow?.animate([{transform:"rotate(0)"},{transform:"rotate(180deg)"}],opts);
-  }else if(abilityOp(event)==="reroll"){
-    first?.animate([{opacity:1,transform:"translateY(0)"},{opacity:.3,transform:"translateY(-8px)",offset:.5},{opacity:1,transform:"translateY(0)"}],opts);
-    second?.animate([{opacity:.1,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],opts);
-  }else second?.animate([{opacity:.35,transform:"scale(.82)"},{opacity:1,transform:"scale(1.13)",offset:.65},{opacity:1,transform:"scale(1)"}],opts);
+    motion(strip.querySelector(".ability-takeover-plate"),[
+      {opacity:.55,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}
+    ],230);
+    // The real mounted ability illustration lands first, and only then
+    // demonstrates the operation. Neither the engine phase nor clock waits.
+    motion(card,[
+      {opacity:0,transform:"translate(-22px,-48px) rotate(-8deg) scale(1.14)"},
+      {opacity:1,transform:"translate(1px,5px) rotate(1deg) scale(.98)",offset:.74},
+      {opacity:1,transform:"translate(0,0) rotate(0) scale(1)"}
+    ],370);
+    motion(strip.querySelector(".ability-takeover-actor"),[
+      {opacity:.25,transform:"translateX(-26px)"},{opacity:1,transform:"translateX(0)"}
+    ],270,40);
+    motion(strip.querySelector(".ability-takeover-info h2"),[
+      {opacity:0,transform:"translateX(24px)"},{opacity:1,transform:"translateX(0)"}
+    ],260,195);
+    motion(strip.querySelector(".ability-takeover-caption"),[
+      {opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}
+    ],250,lead+230);
+  }else{
+    motion(strip,[{opacity:.68},{opacity:1}],160);
+    motion(card,[{transform:"translateY(-7px) rotate(-4deg)",opacity:.4},{transform:"translateY(0) rotate(0)",opacity:1}],220);
+  }
+  const dx=left&&right?right.getBoundingClientRect().left-left.getBoundingClientRect().left:0,
+    lift=takeover?Math.min(33,(left?.getBoundingClientRect().height||30)*.4):7;
+  const flash=(el,delay=lead+430)=>motion(el,[
+    {opacity:.65,transform:"scale(.92)"},{opacity:1,transform:"scale(1.13)",offset:.55},
+    {opacity:1,transform:"scale(1)"}
+  ],230,delay);
+  const drawArrow=(delay=lead+70)=>motion(arrow,[
+    {opacity:.2,transform:"translateX(-4px)"},{opacity:1,transform:"translateX(0)"}
+  ],210,delay);
+  // Public card state only: the existing before/after illustrations contain
+  // no closed value. None of these motions fetch or inspect a player's hand.
+  switch(op){
+    case "reveal": {
+      motion(left,[{opacity:1,transform:"rotate(0)"},
+        {opacity:.45,transform:"translateY(-4px) rotate(-12deg)",offset:.38},
+        {opacity:0,transform:"translateY(-8px) rotate(-9deg)",offset:.62},
+        {opacity:1,transform:"translateY(0) rotate(0)"}],650,lead);
+      // A genuine unlocked prop briefly replaces the locked one before the
+      // published card turns over. Decorative only, not a new game event.
+      if(takeover&&first&&left&&remaining>lead+700){
+        const openIcon=document.createElement("img");
+        openIcon.className="ability-unlock-ghost";
+        openIcon.src=artPath("prop06");openIcon.alt="";openIcon.setAttribute("aria-hidden","true");
+        first.append(openIcon);
+        const unlock=motion(openIcon,[
+          {opacity:0,transform:"translate(-50%,0) scale(.9)"},
+          {opacity:1,transform:"translate(-50%,0) scale(1.05)",offset:.32},
+          {opacity:1,transform:"translate(-50%,0) scale(1)",offset:.7},
+          {opacity:0,transform:"translate(-50%,-6px) scale(.94)"}
+        ],430,lead+170);
+        unlock?.finished.then(()=>openIcon.remove(),()=>openIcon.remove());
+      }
+      motion(right,[{opacity:0,transform:"perspective(550px) rotateY(-88deg) scale(.92)"},
+        {opacity:.7,transform:"perspective(550px) rotateY(-24deg) scale(1)",offset:.58},
+        {opacity:1,transform:"perspective(550px) rotateY(0) scale(1)"}],510,lead+260);
+      drawArrow(lead+160);flash(rightText,lead+580);
+      const ids=new Set(publicAbilityCards(event).map(x=>x.card.id));
+      for(const el of main.querySelectorAll(".broadcast-open[data-card]"))
+        if(ids.has(el.dataset.card))motion(el,[{boxShadow:"inset 0 0 0 2px #e8ba6f"},{boxShadow:"none"}],780,lead+320);
+      break;
+    }
+    case "swap":
+      // Two real closed cards cross on opposite arcs, with their labels
+      // stationary. They are intentionally identical sealed icons: no hidden
+      // details appear, and returning the elements to their anchors is seamless.
+      motion(left,[{transform:"translate(0,0) rotate(0)"},
+        {transform:"translate("+dx*.48+"px,"+(-lift)+"px) rotate(-13deg)",offset:.45},
+        {transform:"translate("+dx+"px,0) rotate(0)"}],takeover?720:440,lead);
+      motion(right,[{transform:"translate(0,0) rotate(0)"},
+        {transform:"translate("+(-dx*.48)+"px,"+lift+"px) rotate(13deg)",offset:.45},
+        {transform:"translate("+(-dx)+"px,0) rotate(0)"}],takeover?720:440,lead);
+      motion(arrow,[{transform:"rotate(0)"},{transform:"rotate(180deg)",offset:.5},
+        {transform:"rotate(360deg)"}],takeover?650:400,lead+40);
+      break;
+    case "reroll":
+      motion(left,[{opacity:1,transform:"translate(0,0) rotate(0)"},
+        {opacity:0,transform:"translate(-18px,-"+lift+"px) rotate(-13deg)",offset:.46},
+        {opacity:0,transform:"translate(0,0) rotate(0)",offset:.48},
+        {opacity:1,transform:"translate(0,0) rotate(0)"}],650,lead);
+      motion(right,[{opacity:0,transform:"translate(22px,"+lift+"px) rotate(8deg)"},
+        {opacity:1,transform:"translate(-2px,2px) rotate(-1deg)",offset:.76},
+        {opacity:1,transform:"translate(0,0) rotate(0)"}],500,lead+180);
+      drawArrow();flash(rightText,lead+460);
+      break;
+    case "peek":
+      motion(left,[{opacity:1,transform:"scale(1)"},{opacity:.4,transform:"scale(.94)",offset:.5},
+        {opacity:1,transform:"scale(1)"}],570,lead);
+      motion(right,[{opacity:.12,clipPath:"inset(48% 0 48% 0)"},
+        {opacity:1,clipPath:"inset(0 0 0 0)",offset:.6},{opacity:1,clipPath:"inset(0 0 0 0)"}],480,lead+130);
+      drawArrow();flash(rightText,lead+520);
+      break;
+    case "reserve":
+      motion(left,[{transform:"translateY(0)"},{transform:"translateY(-"+lift*.45+"px) rotate(-8deg)",offset:.45},
+        {transform:"translateY(0)"}],510,lead);
+      motion(right,[{opacity:0,transform:"translateX("+(-dx*.35)+"px) scale(.78)"},
+        {opacity:1,transform:"translateX(0) scale(1)"}],490,lead+210);
+      flash(rightText,lead+490);
+      break;
+    case "voteShield":
+      drawArrow();motion(right,[{opacity:0,transform:"translateY(-"+(takeover?26:9)+"px) rotate(-12deg) scale(1.28)"},
+        {opacity:1,transform:"translateY(2px) rotate(2deg) scale(.96)",offset:.67},
+        {opacity:1,transform:"translateY(0) rotate(0) scale(1)"}],430,lead+100);
+      motion(second,[{filter:"drop-shadow(0 0 0 #e8ba6f)"},{filter:"drop-shadow(0 0 13px #e8ba6f)",offset:.38},
+        {filter:"drop-shadow(0 0 0 #e8ba6f)"}],520,lead+330);
+      flash(rightText,lead+420);
+      break;
+    case "voteBoost":
+      motion(right,[{opacity:.2,transform:"translateX("+(-dx*.65)+"px) scale(.72)"},
+        {opacity:1,transform:"translateX(0) scale(1.14)",offset:.7},
+        {opacity:1,transform:"translateX(0) scale(1)"}],510,lead+100);
+      flash(rightText,lead+440);drawArrow();
+      break;
+    case "voteDeflect":
+      motion(left,[{transform:"translateX(0)"},{transform:"translateX(-9px) rotate(-8deg)",offset:.45},
+        {transform:"translateX(0)"}],440,lead+90);
+      motion(right,[{opacity:0,transform:"translate("+lift+"px,-"+lift+"px) rotate(-14deg) scale(1.28)"},
+        {opacity:1,transform:"translate(0,0) rotate(0) scale(.96)",offset:.7},
+        {opacity:1,transform:"translate(0,0) rotate(0) scale(1)"}],430,lead+230);
+      flash(rightText,lead+480);
+      break;
+    case "voteCancelBoost":
+      motion(left,[{transform:"scale(1)"},{transform:"scale(1.13)",offset:.32},
+        {transform:"scale(.87)",opacity:.4,offset:.7},{transform:"scale(1)",opacity:1}],530,lead);
+      motion(right,[{transform:"scale(.65)",opacity:0},{transform:"scale(1)",opacity:1}],430,lead+170);
+      drawArrow();flash(rightText,lead+480);
+      break;
+    case "voteBanBoost":
+      motion(right,[{opacity:0,transform:"scaleX(.2) rotate(12deg)"},
+        {opacity:1,transform:"scaleX(1.1) rotate(-2deg)",offset:.68},
+        {opacity:1,transform:"scaleX(1) rotate(0)"}],520,lead+80);
+      drawArrow();flash(rightText,lead+450);
+      break;
+    case "discover":
+      motion(left,[{transform:"rotate(0)"},{transform:"translateY(-"+lift*.4+"px) rotate(-15deg)",opacity:.38,offset:.54},
+        {transform:"rotate(0)",opacity:1}],540,lead);
+      motion(right,[{opacity:0,clipPath:"inset(0 100% 0 0)",transform:"rotate(-5deg)"},
+        {opacity:1,clipPath:"inset(0 0 0 0)",transform:"rotate(0)"}],540,lead+180);
+      flash(rightText,lead+560);drawArrow();
+      break;
+    default: flash(right,lead);break;
+  }
 }
 function tvDossierCards(p){
   // Public view already contains the authoritative open cards across all rounds.
@@ -867,27 +1056,59 @@ function tvDossierCards(p){
   picked.sort((a,b)=>Number(b.categoryId==="profession")-Number(a.categoryId==="profession"));
   return {cards:picked.map(card=>({card,current:currentIds.has(card.id)})),more:all.length-picked.length};
 }
+/* Editorial reveal: the same current participant and card on one continuous stage. */
+function tvRevealDetail(c){return v.config?.newYear===true&&typeof c?.description==="string"&&String(c.id||"").split(":").at(-1).startsWith("ny-")?c.description:"";}
+function tvRevealScale(c){const n=Array.from(String(c?.text||"")).length,detail=Array.from(tvRevealDetail(c)).length;return n>90||n+detail>220?"dense":n>49||n+detail>145?"long":n>24?"medium":"short";}
+function tvRebrandActor(id,cinematic=false){
+  const order=v.order||[],turn=order.indexOf(id)+1,n=Array.from(ps.find(p=>p.id===id)?.name||"").length;
+  const state=v.speakerStage==="announcing"?"Карта открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту";
+  return '<div class="broadcast-speaker rebrand-actor actor-identity" data-actor-id="'+esc(id)+'" data-speaker-stage="'+esc(v.speakerStage||"")+'" data-name-size="'+(n>25?"dense":n>18?"long":"normal")+'">'+
+    '<div class="actor-turn"><b>ХОД</b> <strong>'+num(turn)+'</strong><span> / '+num(order.length)+'</span></div>'+
+    '<div class="actor-portrait">'+avatar(id)+'</div><h2 class="actor-name">'+nameOf(id)+'</h2>'+
+    '<span class="actor-status">'+state+'</span></div>';
+}
+function tvRebrandCard(c){
+  const exhausted=v.speakerStage==="speaking",detail=tvRevealDetail(c),title=c?c.text:exhausted?"Все карты открыты":v.round===1?"Профессия":"Выбор карты";
+  return '<div class="broadcast-card rebrand-feature '+(c?"unsealed":"sealed")+'"'+(c?' data-card-category="'+esc(c.categoryId)+'" data-copy-scale="'+tvRevealScale(c)+'"':'')+'>'+
+    '<div class="broadcast-art dossier-art">'+(c?icon(c):art("prop05","broadcast-lock"))+'</div>'+
+    '<div class="dossier-copy"><div class="broadcast-kicker dossier-category">'+esc(c?c.title:"ЛИЧНОЕ ДОСЬЕ")+'</div>'+
+    '<h2 class="broadcast-title dossier-value">'+esc(title)+'</h2>'+
+    (detail?'<p class="winter-card-note">'+esc(detail)+'</p>':!c?'<p class="rebrand-closed-note">'+(exhausted?"Участник объясняет, чем пригодится.":"Откройте карту на телефоне")+'</p>':'')+
+    '<div class="rebrand-card-status"><span>РАУНД '+num(v.round)+'</span><b>'+(c?"РАСКРЫТО":"ЗАКРЫТО")+'</b></div></div></div>';
+}
+function tvRebrandFrame(c,id,cinematic=false){
+  return '<div class="rebrand-frame'+(cinematic?' rebrand-frame-focus cinematic-panel':'')+'" data-frame-actor="'+esc(id)+'">'+tvRebrandActor(id,cinematic)+tvRebrandCard(c)+'</div>';
+}
+function tvRebrandQueue(order,a){
+  const cols=order.length<=6?Math.max(1,order.length):Math.ceil(order.length/2),current=order.indexOf(a);
+  return '<div class="broadcast-order rebrand-queue'+(order.length>6?' dense-queue':'')+'" style="--queue-cols:'+cols+'"><div class="broadcast-kicker">ОЧЕРЕДЬ / '+(current+1)+' ИЗ '+order.length+'</div>'+
+    join(order.map((id,i)=>{const status=id===a?"on":i<current?"done":"";return '<div class="'+status+'" data-order-player="'+esc(id)+'" data-order-status="'+(status||"waiting")+'" aria-label="'+nameOf(id)+' · '+(status==="on"?"Сейчас ход":status==="done"?"Ход завершён":"Ожидает")+'"><span class="queue-ordinal"><b>'+num(i+1)+'</b>'+art(status==="on"?"sys03":status==="done"?"sys15":"sys07","queue-state-icon","")+'</span>'+miniAvatar(id)+'<b>'+nameOf(id)+'</b></div>';}))+'</div>';
+}
 function tvStage() {
   const r=v.result, a=v.activeId;
   switch(ph) {
     case "intro":
-      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe'+(v.config?.newYear===true&&String(sc.description??"").length>420?" long-copy":"")+'">'+tvLabel('ЧРЕЗВЫЧАЙНОЕ ПОЛОЖЕНИЕ · СЦЕНАРИЙ '+scenarioDisplayId(sc.id))+scenarioWordmark(sc.id,"broadcast-wordmark",sc.title)+'<p>'+esc(sc.description)+'</p><div class="broadcast-seal">'+art("badge09")+'<span>Ознакомьтесь с обстановкой</span></div></div>';
-      if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div>'+tvLabel('ДОСЬЕ УБЕЖИЩА')+tvTitle('Бункер № '+scenarioDisplayId(sc.id))+(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p>')+'</div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
-      return '<div class="broadcast-brief"><div class="brief-mission"><div class="brief-capacity">'+tvLabel('МЕСТА В УБЕЖИЩЕ')+'<div class="brief-numbers"><strong>'+v.capacity+'</strong><span>из '+ps.length+'</span></div></div><div class="brief-task">'+tvLabel('ДОСЬЕ РОЗДАНЫ')+tvTitle('Убедите группу оставить вас')+'<p>В первом раунде откройте профессию. Далее — по одной закрытой карте за раунд.</p></div></div>'+tvGroup(ps,()=>'<span class="yes" aria-label="Досье получено" title="Досье получено">✓</span>')+'</div>';
+      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe'+(String(sc.description??"").length>(v.config?.newYear===true?420:500)?" long-copy":"")+'"><div class="scene-catastrophe-logo-target">'+scenarioWordmark(sc.id,'scene-catastrophe-logo broadcast-wordmark',sc.title)+'</div><div class="opening-report"><p>'+esc(sc.description)+'</p></div></div>';
+      if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div class="opening-report">'+tvLabel('ВАШЕ УБЕЖИЩЕ')+tvTitle('Бункер № '+scenarioDisplayId(sc.id))+(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p>')+'</div><div class="opening-image-box"><img class="opening-scene-art" alt="" src="'+esc(sceneArt())+'"></div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
+      return '<div class="broadcast-brief"><div class="brief-mission"><div class="brief-capacity">'+tvLabel('МЕСТА В УБЕЖИЩЕ')+'<div class="brief-numbers"><strong>'+v.capacity+'</strong><span>из '+ps.length+'</span></div></div><div class="brief-task">'+tvLabel('ВАША ЦЕЛЬ')+tvTitle('Убедите остальных')+'<p>Сначала откройте профессию. Затем — по одной закрытой карте за раунд.</p></div></div>'+tvGroup(ps,()=>'<span class="yes" aria-label="Досье получено" title="Досье получено">✓</span>')+'</div>';
     case "round":{
       const d=currentDiscovery(), secret=d.startsWith("Секрет");
-      return '<div class="broadcast-round"><div class="broadcast-roundno">'+art("badge05","broadcast-insignia")+tvLabel('НОВЫЙ РАУНД')+'<strong>'+num(v.round)+'</strong><span>ИЗ '+v.rounds+'</span>'+'</div><div class="broadcast-discovery">'+tvLabel(secret?"РАНЕЕ СКРЫТАЯ ЗОНА":"НОВАЯ ИНФОРМАЦИЯ")+sheet(d)+(currentDiscoveryEntry()?.description?'<p class="winter-room-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+'<div class="round-directive'+(v.hasVote?' has-vote':'')+'">'+tvLabel('УСЛОВИЯ РАУНДА')+'<strong>'+(v.hasVote?'Изгнаний: '+v.schedule[v.round-1]:'Никого не изгоняют')+'</strong></div></div></div>';
+      return '<div class="broadcast-round"><div class="broadcast-roundno">'+art("badge05","broadcast-insignia")+tvLabel('РАУНД')+'<strong>'+num(v.round)+'</strong><span>ИЗ '+v.rounds+'</span>'+'<div class="opening-round-visual"><img alt="" src="'+esc(secret?sceneArt():artPath('bg_finale_safe_room'))+'"></div></div><div class="broadcast-discovery">'+tvLabel(secret?"СЕКРЕТНАЯ КОМНАТА":"ЧТО НАШЛИ")+sheet(d)+(currentDiscoveryEntry()?.description?'<p class="winter-room-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+'<p class="round-next-action">'+(v.round===1?'Дальше — откройте профессию на телефоне':'Дальше — откройте одну закрытую карту')+'</p><div class="round-directive'+(v.hasVote?' has-vote':'')+'">'+tvLabel('В ЭТОМ РАУНДЕ')+'<strong>'+(v.hasVote?'На поверхность: '+v.schedule[v.round-1]:'Никого не изгоняют')+'</strong></div></div></div>';
     }
     case "reveal":{
       const c=v.speakerStage!=="choose"&&v.lastRevealed?.card, order=v.order||[];
-      return '<div class="broadcast-reveal"><div class="broadcast-speaker" data-speaker-stage="'+esc(v.speakerStage||"")+'">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+(c&&c.text.length>35?" extended-copy":"")+(winterCardDetail(c)?" has-winter-detail":"")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
+      return '<div class="broadcast-reveal rebrand-reveal">'+tvRebrandFrame(c,a)+'<div id="emoji" class="scene-reactions" role="status" aria-label="Реакции игроков"></div>'+tvRebrandQueue(order,a)+'</div>';
     }
     case "discussion":{
       return '<div class="broadcast-discussion"><div class="broadcast-heading"><div>'+tvLabel('СВОДКА РАУНДА '+v.round)+tvTitle('Обсуждение')+(tvAlive().length>6?'<div class="broadcast-status-legend"><span>— обсуждает</span><span class="yes">✓ готов</span>'+(tvAlive().some(p=>p.online===false)?'<span class="offline">! нет связи</span>':'')+'<span>+число · остальные карты на телефоне</span></div>':'')+'</div></div>'+tvGroup(tvAlive(),p=>{let cs=tvDossierCards(p),dense=tvAlive().length>6,status=p.online===false?"Нет связи":p.ready?"Готов":"Обсуждает";return '<span class="broadcast-ready '+(p.online===false?"offline":p.ready?"yes":"")+(dense?" is-compact":"")+'" title="'+status+'" aria-label="'+status+'">'+(dense?(p.online===false?"!":p.ready?"✓":"—"):(p.online===false?"Нет связи":p.ready?"✓ Готов":"Обсуждает"))+'</span>'+join(cs.cards.map(x=>'<div class="broadcast-open'+(x.current?' is-current':'')+'" data-card="'+esc(x.card.id)+'">'+icon(x.card)+'<div><small>'+esc(x.card.title)+'</small><b>'+esc(x.card.text)+'</b></div></div>'))+(cs.more?'<small class="broadcast-more'+(dense?' is-compact':'')+'" title="Ещё '+cs.more+' · на телефоне" aria-label="Ещё '+cs.more+' карты на телефоне">'+(dense?'+'+cs.more:'Ещё '+cs.more+' · на телефоне')+'</small>':"");},"dossiers")+(v.campVotes&&v.hasVote&&ps.some(p=>!p.alive)?'<div class="broadcast-campwatch"><b>Лагерь на поверхности</b>'+ps.filter(p=>!p.alive).map(p=>'<span class="'+(p.ready?"yes":"")+'">'+nameOf(p.id)+" · "+(p.online===false?"нет связи":p.ready?"✓ готов":"ожидание")+'</span>').join("")+'</div>':"")+'</div>';
     }
-    case "vote":case "runoff":case "defense":{
-      const ids=ph==="defense"?r.tiedIds:v.candidates;
-      return '<div class="broadcast-vote"><div class="broadcast-heading"><div>'+tvLabel(ph==="defense"?"ГОЛОСА РАЗДЕЛИЛИСЬ":"ТАЙНОЕ ГОЛОСОВАНИЕ")+tvTitle(ph==="defense"?"Последнее слово":ph==="runoff"?"Повторный выбор":"Кого изгнать?")+'</div>'+(ph==="defense"?'<span>'+tvBallots(r)+'</span>':'<div class="broadcast-ballot-head"><b id="timer" class="broadcast-ballot-timer" aria-label="Время голосования"></b><div class="broadcast-tally"><span>Кандидатов</span>'+tvCount(ids.length,ps.length)+(voteConstraintText()?'<small class="broadcast-vote-constraints">'+voteConstraintText()+'</small>':"")+'</div></div>')+'</div>'+tvGroup(ps.filter(p=>ids.includes(p.id)),p=>ph==="defense"?'<span>'+r.counts[p.id]+' гол.</span>':'',"candidates")+'</div>';
+    case "vote":case "runoff":{
+      const ids=v.candidates;
+      return '<div class="broadcast-vote ballot-scene"><div class="broadcast-heading ballot-title-scene">'+tvLabel((ph==="runoff"?"ПОВТОРНОЕ ":"")+(v.config?.anonymousVote===false?"ОТКРЫТОЕ ГОЛОСОВАНИЕ":"ТАЙНОЕ ГОЛОСОВАНИЕ"))+tvTitle('Выберите, кто покинет убежище')+'</div>'+tvBallotGroup(ids)+'<div class="broadcast-ballot-head ballot-end-line"><div class="broadcast-tally"><span>Кандидатов</span>'+tvCount(ids.length,ps.length)+(voteConstraintText()?'<small class="broadcast-vote-constraints">'+voteConstraintText()+'</small>':"")+'</div><b id="timer" class="broadcast-ballot-timer" aria-label="Время голосования"></b><p class="ballot-help">Карты игроков — на телефоне</p></div></div>';
+    }
+    case "defense":{
+      const ids=r.tiedIds;
+      return '<div class="broadcast-vote"><div class="broadcast-heading"><div>'+tvLabel("ГОЛОСА РАЗДЕЛИЛИСЬ")+tvTitle("Последнее слово")+'</div><span>'+tvBallots(r)+'</span></div>'+tvGroup(ps.filter(p=>ids.includes(p.id)),p=>'<span>'+r.counts[p.id]+' гол.</span>',"candidates")+'</div>';
     }
     case "elimination":{
       const pairs=Object.entries(r.counts).sort((a,b)=>b[1]-a[1]), max=Math.max(1,...pairs.map(p=>p[1]));
@@ -903,7 +1124,7 @@ function tvStage() {
         '<div class="broadcast-uplink">'+hatchSeal()+'<div><b>На телефоне напишите план</b><span>Можно приложить открытую карту любого игрока</span>'+
         '<div class="uplink-progress"><strong>'+tvCount(v.submitted,v.eligible)+'</strong><span>планы приняты</span></div><div class="uplink-lights" aria-hidden="true">'+Array.from({length:v.eligible},(_,i)=>'<i class="'+(i<v.submitted?'received':'')+'"></i>').join('')+'</div></div></div></div>';
     }
-    case "final": return '<div class="broadcast-final"><div class="broadcast-survivors">'+tvLabel('ШЛЮЗ ЗАКРЫТ')+tvTitle(hatchSeal()+'В убежище <span class="final-seat-count">'+tvAlive().length+'</span>')+tvGroup(tvAlive(),()=>'<span class="yes" aria-label="В убежище">✓ Внутри</span>')+'<section class="broadcast-camp" aria-label="На поверхности"><div class="broadcast-camp-title">На поверхности · '+ps.filter(p=>!p.alive).length+'</div><ul>'+ps.filter(p=>!p.alive).map(p=>'<li>'+nameOf(p.id)+'</li>').join('')+'</ul></section>'+honours()+'</div><div class="broadcast-goals">'+tvLabel('ЛИЧНЫЕ ЦЕЛИ')+(v.goalResults.length?join(v.goalResults.map(tvGoal)):'<p>В этом режиме личных целей нет.</p>')+tvPlanResult()+'</div></div>';
+    case "final": return '<div class="broadcast-final"><div class="broadcast-survivors">'+tvLabel('ШЛЮЗ ЗАКРЫТ')+tvTitle(hatchSeal()+'В убежище <span class="final-seat-count">'+tvAlive().length+'</span>')+tvGroup(tvAlive(),()=>'<span class="yes" aria-label="В убежище">✓ Внутри</span>')+'<section class="broadcast-camp" aria-label="На поверхности"><div class="broadcast-camp-title">На поверхности · '+ps.filter(p=>!p.alive).length+'</div><ul>'+ps.filter(p=>!p.alive).map(p=>'<li>'+avatar(p.id)+'<span>'+nameOf(p.id)+'</span></li>').join('')+'</ul></section>'+honours()+'</div><div class="broadcast-goals">'+tvLabel('ЛИЧНЫЕ ЦЕЛИ')+(v.goalResults.length?join(v.goalResults.map(tvGoal)):'<p>В этом режиме личных целей нет.</p>')+tvPlanResult()+'</div></div>';
   }
 }
 function tvPlanResult(){
@@ -921,9 +1142,9 @@ function tvPlanResult(){
 function hatchSeal(){
   return '<span class="hatch-seal" aria-hidden="true"></span>';
 }
-function lockHatch(){
+function lockHatch(previous=tvPreviousFrame){
   const seal=main.querySelector(".hatch-seal");
-  if(!seal||tvPreviousFrame?.phase!=="threat"||tvPreviousFrame.gameId!==v.gameId)return;
+  if(!seal||previous?.phase!=="threat"||previous.gameId!==v.gameId)return;
   const frames=Array.from({length:16},(_,i)=>({
     backgroundPosition:(i%4)*100/3+'% '+Math.floor(i/4)*100/3+'%',
     easing:"steps(1,end)"
@@ -1005,7 +1226,7 @@ function setTVBackdrop(path) {
   if(typeof image.decode!=="function"){if(image.complete&&image.naturalWidth)commit();else{image.addEventListener("load",commit,{once:true});image.addEventListener("error",failed,{once:true});}return;}
   void image.decode().then(commit,failed);
 }
-function tvCinematography() {
+function tvCinematography(previous=tvPreviousFrame) {
   const part=(sel,frames,duration=360,delay=0)=>main.querySelector(sel)?.animate(frames,{duration,delay,easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"});
   const enters=(sel,frames,base=320,step=55)=>main.querySelectorAll(sel).forEach((el,i)=>el.animate(frames,{duration:base,delay:Math.min(230,i*step),easing:"cubic-bezier(.15,.55,.3,1)",fill:"backwards"}));
   const lift=[{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}];
@@ -1013,7 +1234,7 @@ function tvCinematography() {
   switch(v.introBeat||ph) {
     case "rules":
       part(".broadcast-rules-symbol",[{opacity:0,transform:"scale(.86) rotate(-5deg)"},{opacity:1,transform:"scale(1) rotate(0)"}],420);
-      enters(".broadcast-rule-item",side,330,75);
+      enters(".broadcast-rule-item",[{opacity:0,transform:"translateY(-9px) rotate(-1.6deg)"},{opacity:1,transform:"translateY(0) rotate(0)"}],340,75);
       break;
     case "lobby":
       part(".broadcast-join h1",[{opacity:.15,transform:"translateY(15px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],430);
@@ -1027,7 +1248,7 @@ function tvCinematography() {
       break;
     case "shelter":
       part(".broadcast-shelter > div:first-child",[{opacity:.7,transform:"translateX(-9px)"},{opacity:1,transform:"translateX(0)"}],260);
-      enters(".broadcast-metrics article",[{opacity:.55,transform:"translateX(9px)"},{opacity:1,transform:"translateX(0)"}],260,45);
+      enters(".broadcast-metrics article",[{opacity:0,transform:"translateY(10px) scale(.93)"},{opacity:1,transform:"translateY(0) scale(1.025)",offset:.78},{opacity:1,transform:"translateY(0) scale(1)"}],360,95);
       break;
     case "briefing":
       part(".broadcast-brief .broadcast-title",lift,320,30);
@@ -1052,12 +1273,13 @@ function tvCinematography() {
       // Keep public dossiers readable from first paint; their plates settle
       // individually, with motion only on entry rather than each poll.
       part(".broadcast-heading",[{opacity:.72},{opacity:1}],220);
-      enters(".broadcast-discussion .broadcast-player",[{opacity:.64,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],260,24);
+      const pinned=[...main.querySelectorAll(".broadcast-discussion .broadcast-player")];
+      pinned.forEach((card,i)=>card.animate([{opacity:.25,transform:"translateY(13px) rotate("+(i%2===0?-3:3)+"deg) scale(.98)"},{opacity:1,transform:"translateY(0) rotate(0) scale(1)"}],{duration:420,delay:Math.min(240,i*45),fill:"backwards",easing:"cubic-bezier(.16,.8,.27,1)"}));
       break;
     case "vote":case "runoff":
       // Ballot identities and the clock are readable immediately. Only the
       // paper-like entrance of candidate plates carries the scene transition.
-      part(".broadcast-tally",[{opacity:.7},{opacity:1}],240);
+      part(".broadcast-tally",[{opacity:.7,transform:"scale(.97)"},{opacity:1,transform:"scale(1)"}],250);
       enters(".broadcast-vote .broadcast-player",[{opacity:.7,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],280,28);
       break;
     case "defense":
@@ -1074,7 +1296,7 @@ function tvCinematography() {
       part(".broadcast-siren",[{opacity:.2,transform:"scale(.88)"},{opacity:1,transform:"scale(1.08)",offset:.65},{opacity:1,transform:"scale(1)"}],430);
       break;
     case "final":
-      lockHatch();
+      lockHatch(previous);
       part(".broadcast-survivors .broadcast-title",[{opacity:.65,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],280);
       enters(".broadcast-survivors .broadcast-player",[{opacity:.55,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],300,38);
       part(".broadcast-camp",[{opacity:.65},{opacity:1}],220,155);
@@ -1095,7 +1317,7 @@ function tvRosterEvents(shot) {
       if(!next)continue;
       if(!prev && ph==="lobby")tile.animate([{opacity:0,transform:"translateY(12px) scale(.96)"},{opacity:1,transform:"translateY(0) scale(1.015)",offset:.72},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:420,easing:"cubic-bezier(.15,.55,.3,1)"});
       else if(prev && (prev.ready!==next.ready || prev.online!==next.online)) {
-        const status=tile.querySelector(".broadcast-player-info > span"), face=tile.querySelector(".broadcast-face");
+        const status=tile.querySelector(ph==="lobby"?".lobby-status-chip":".broadcast-player-info > span"), face=tile.querySelector(".broadcast-face");
         status?.animate([{opacity:.25,transform:"scale(.92)"},{opacity:1,transform:"scale(1.075)",offset:.62},{opacity:1,transform:"scale(1)"}],{duration:340});
         if(next.ready || prev.online!==next.online)face?.animate([{transform:"scale(.96)"},{transform:"scale(1.08)",offset:.62},{transform:"scale(1)"}],{duration:380});
       }
@@ -1148,7 +1370,7 @@ function tvPublicAccents(shot,newShot,motion){
   tvPublicProgress={shot,value:progress};
 }
 /* Latest reaction from each participant, grouped by actual emoji, never by
-   inferred opinion or secret vote. Five visible kinds plus an overflow count
+   inferred opinion or secret vote. Ten to twelve kinds plus an overflow count
    keeps a sixteen-person burst inside the current speaker's shot. */
 function tvReactions(box,now) {
   const latest=new Map();
@@ -1158,7 +1380,8 @@ function tvReactions(box,now) {
     const g=groups.get(r.emoji)||{emoji:r.emoji,count:0,at:0};
     g.count++;g.at=Math.max(g.at,r.at);groups.set(r.emoji,g);
   }
-  const sorted=[...groups.values()].sort((a,b)=>b.at-a.at||a.emoji.localeCompare(b.emoji)), shown=sorted.slice(0,5), hidden=sorted.slice(5).reduce((sum,g)=>sum+g.count,0);
+  const sorted=[...groups.values()].sort((a,b)=>b.at-a.at||a.emoji.localeCompare(b.emoji));
+  const limit=innerWidth>=1500?12:10,shown=sorted.slice(0,limit), hidden=sorted.slice(limit).reduce((sum,g)=>sum+g.count,0);
   if(hidden)shown.push({emoji:"__more",count:hidden,at:0});
   const old=new Map([...box.children].map(el=>[el.dataset.reaction,el])), wanted=new Set(shown.map(g=>g.emoji));
   for(const el of [...box.children])if(!wanted.has(el.dataset.reaction))el.remove();
@@ -1179,7 +1402,11 @@ function tvReactions(box,now) {
     if(box.children[i]!==el)box.insertBefore(el,box.children[i]||null);
     if(changed&&g.emoji!=="__more"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
       el.getAnimations().forEach(a=>a.cancel());
-      el.animate(fresh?[{opacity:0,transform:"translateY(8px) scale(.58)"},{opacity:1,transform:"translateY(-3px) scale(1.12)",offset:.62},{opacity:1,transform:"translateY(0) scale(1)"}]:[{transform:"scale(.94)"},{transform:"scale(1.12)",offset:.6},{transform:"scale(1)"}],{duration:330});
+      // Each existing reaction artwork enters with its own small, bounded
+      // arc. More energy, no random collisions and no resize/reflow.
+      const lane=Array.from(g.emoji).reduce((n,ch)=>n+ch.codePointAt(0),0)%5-2;
+      const turn=lane*5,dx=lane*8;
+      el.animate(fresh?[{opacity:0,transform:"translate("+dx+"px,12px) rotate("+turn+"deg) scale(.48)"},{opacity:1,transform:"translate("+(-dx/3)+"px,-6px) rotate("+(-turn/3)+"deg) scale(1.12)",offset:.65},{opacity:1,transform:"translate(0,0) rotate(0) scale(1)"}]:[{transform:"scale(.94)"},{transform:"rotate("+turn/3+"deg) scale(1.16)",offset:.48},{transform:"rotate(0) scale(1)"}],{duration:420,easing:"cubic-bezier(.16,.76,.25,1)"});
     }
   }
 }
@@ -1204,33 +1431,58 @@ function clearTVCinematic(settle=false){
   clearTimeout(tvCinematicTimer);tvCinematicTimer=0;
   if(!tvCinematic)return;
   const c=tvCinematic;tvCinematic=null;
-  c.node.remove();c.morphLayer?.remove();delete document.body.dataset.cinematicMorph;
+  if(c.catastropheReel?.onMotion)c.catastropheReel.motion.removeEventListener("change",c.catastropheReel.onMotion);
+  c.node.remove();c.morphLayer?.remove();delete document.body.dataset.cinematicMorph;delete document.body.dataset.rebrandFocus;
   if(settle&&!c.morphLayer&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    if(ph!=="round"){
-      // Late scene reveal never translates already tightly fitted content.
-      // Original choreography already ran under the slate; bring each
-      // information group into view without changing its measured geometry.
-      const selectors=({
-        rules:".broadcast-rules-symbol,.broadcast-rule-item",
-        catastrophe:".broadcast-wordmark,.broadcast-catastrophe p,.broadcast-seal",
-        shelter:".broadcast-shelter > div:first-child,.broadcast-metrics article",
-        briefing:".brief-mission,.broadcast-brief .broadcast-player",
-        discussion:".broadcast-discussion .broadcast-heading,.broadcast-discussion .broadcast-player",
-        elimination:".broadcast-poll,.broadcast-expelled",
-        threat:".broadcast-threat .alarm-label,.broadcast-threat .broadcast-title,.broadcast-threat > p,.broadcast-uplink",
-        final:".broadcast-survivors,.broadcast-goals"
-      })[v.introBeat||ph];
-      if(selectors)main.querySelectorAll(selectors).forEach((el,i)=>el.animate([{opacity:.55},{opacity:1}],{duration:280,delay:Math.min(i*35,220),fill:"backwards",easing:"ease-out"}));
-      return;
-    }
-    settleTVRound();
+    // Real information enters AFTER the slate, not invisibly behind it. Each
+    // phase has its own choreography and no second logo flight.
+    if(ph==="round"){settleTVRound();return;}
+    if(c.node.classList.contains("scene-catastrophe-reel"))return;
+    tvCinematography(c.previousFrame);
+    if(ph==="elimination")animateTVVerdict();
   }
 }
 /* Shared-element transition, not two copies fading through each other.
    Actual title nodes leave the slate, follow their measured destination and
    stay opaque. The authoritative destination is hidden only while in flight. */
+/* Whole-stage FLIP; uniform transform, no duplicated visual actor. */
+function rebrandValidRect(r){return r&&r.width>0&&r.height>0&&Number.isFinite(r.left)&&Number.isFinite(r.top);}
+function beginRebrandFocus(c){
+  const target=main.querySelector(".rebrand-reveal > .rebrand-frame"),frame=c.node.querySelector(".rebrand-frame-focus"),r=target?.getBoundingClientRect();
+  if(!target||!frame||target.dataset.frameActor!==frame.dataset.frameActor||!rebrandValidRect(r))return false;
+  c.node.classList.add("rebrand-focus");
+  Object.assign(frame.style,{position:"absolute",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",transformOrigin:"0 0",margin:"0"});
+  const scale=Math.max(1,Math.min(1.18,innerWidth*.96/r.width,innerHeight*.87/r.height));
+  const dx=(innerWidth-r.width*scale)/2-r.left,dy=(innerHeight-r.height*scale)/2-r.top;
+  c.rebrandFocus={frame,base:{left:r.left,top:r.top,width:r.width,height:r.height}};document.body.dataset.rebrandFocus="active";
+  frame.animate([{transform:"translate(0px,0px) scale(1)"},{transform:"translate("+dx+"px,"+dy+"px) scale("+scale+")"}],{duration:420,easing:"cubic-bezier(.22,.82,.22,1)",fill:"forwards"});
+  // The actual framed atlas image first takes centre stage, then moves
+  // uniformly to its destination. Copy is wiped on, never horizontally
+  // scaled. The participant remains a fixed, recognizable anchor.
+  const feature=frame.querySelector(".rebrand-feature"),image=feature?.querySelector(".dossier-art img"),copy=feature?.querySelector(".dossier-copy");
+  const ir=image?.getBoundingClientRect(),fr=feature?.getBoundingClientRect();
+  if(image&&copy&&rebrandValidRect(ir)&&rebrandValidRect(fr)){
+    const ix=fr.left+fr.width*.53-(ir.left+ir.width/2);
+    const iy=fr.top+fr.height*.48-(ir.top+ir.height/2);
+    const large=Math.max(1,Math.min(1.7,fr.height*.96/ir.height,fr.width*.62/ir.width));
+    const hero="translate("+ix+"px,"+iy+"px) scale("+large+")";
+    image.animate([{transform:hero,opacity:0,offset:0},{transform:hero,opacity:1,offset:.12},{transform:hero,opacity:1,offset:.37,easing:"cubic-bezier(.22,.75,.22,1)"},{transform:"translate(0px,0px) scale(1)",opacity:1,offset:.80},{transform:"translate(0px,0px) scale(1)",opacity:1,offset:1}],{duration:1440,easing:"linear",fill:"both"});
+    copy.animate([{clipPath:"inset(-8px 100% -8px -8px)",opacity:0},{clipPath:"inset(-8px -8px -8px -8px)",opacity:1}],{duration:620,delay:780,easing:"cubic-bezier(.22,.82,.22,1)",fill:"both"});
+  }
+  return true;
+}
+function returnRebrandFocus(c){
+  const {frame,base}=c.rebrandFocus,target=main.querySelector(".rebrand-reveal > .rebrand-frame"),r=target?.getBoundingClientRect();
+  if(!target||target.dataset.frameActor!==frame.dataset.frameActor||!rebrandValidRect(r))return false;
+  const current=getComputedStyle(frame).transform,scale=Math.min(r.width/base.width,r.height/base.height),dx=r.left+(r.width-base.width*scale)/2-base.left,dy=r.top+(r.height-base.height*scale)/2-base.top;
+  frame.getAnimations().forEach(a=>a.cancel());c.node.classList.add("rebrand-focus-out","broadcast-morph-layer");frame.dataset.morphPart="stage";
+  for(const [part,selector] of [["card",".dossier-art img"],["actor-portrait",".actor-portrait"],["actor-name",".actor-name"],["category",".dossier-category"],["value",".dossier-value"]]){const e=frame.querySelector(selector);if(e)e.dataset.morphPart=part;}
+  frame.animate([{transform:current},{transform:"translate("+dx+"px,"+dy+"px) scale("+scale+")"}],{duration:480,easing:"cubic-bezier(.22,.82,.22,1)",fill:"forwards"});
+  tvCinematicTimer=setTimeout(()=>{if(tvCinematic===c)clearTVCinematic(false);},480);return true;
+}
 function beginTVMorph(c){
   const kind=c.node.dataset.cinematicKind;
+  if(kind==="card-open"&&c.rebrandFocus)return returnRebrandFocus(c);
   const pairs=kind==="round"?[
     ["number",c.node.querySelector(".cinematic-round-number"),main.querySelector(".broadcast-roundno strong")],
     ["badge",c.node.querySelector(".cinematic-mark img"),main.querySelector(".broadcast-roundno .broadcast-insignia")]
@@ -1270,13 +1522,62 @@ function endTVCinematic(){
   c.node.classList.add("cinematic-out");
   tvCinematicTimer=setTimeout(()=>{if(tvCinematic===c)clearTVCinematic(true);},320);
 }
+/* Presentation-only choreography. No game state, phase, or narrator gate is
+   held. A different shot, pause or reduced-motion cancels the scene instantly. */
+async function runTVCatastropheReel(c){
+  const r=c.catastropheReel;
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  r.motion=motion;r.onMotion=()=>{if(motion.matches&&tvCinematic===c)clearTVCinematic(false);};
+  motion.addEventListener("change",r.onMotion);
+  const active=()=>tvCinematic===c&&!v.paused&&tvShotKey()===c.shot&&!motion.matches;
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const decoded=img=>typeof img.decode==="function"?img.decode().then(()=>img.naturalWidth>0,()=>false):new Promise(resolve=>{
+    if(img.complete){resolve(img.naturalWidth>0);return;}
+    img.addEventListener("load",()=>resolve(true),{once:true});
+    img.addEventListener("error",()=>resolve(false),{once:true});
+  });
+  // A slow decode extends the black title, not a half-painted flight. Bounded
+  // deadline protects broken local art; ordinary loaded paths never use it.
+  const ok=await Promise.race([
+    Promise.all([r.picture,...r.logo.querySelectorAll("img")].map(decoded)).then(a=>a.every(Boolean)),
+    wait(1200).then(()=>false)
+  ]);
+  if(!active())return;
+  if(!ok){clearTVCinematic(false);return;}
+  c.node.dataset.reelStage="logo";
+  await wait(720);
+  if(!active())return;
+  c.node.dataset.reelStage="flight";
+  const ease="cubic-bezier(.36,.03,.24,1)";
+  const picture=r.picture.animate([{opacity:0},{opacity:1}],{duration:1150,easing:ease,fill:"forwards"});
+  const logo=r.logo.animate([{transform:r.initial},{transform:"translate(0px,0px) scale(1)"}],{duration:1150,easing:ease,fill:"forwards"});
+  await Promise.all([picture.finished,logo.finished].map(p=>p.catch(()=>null)));
+  if(!active())return;
+  // This is a true hold on a decoded, fully opaque picture and finished,
+  // stationary corner logo. No report, grade, generic captions or footer.
+  c.node.dataset.reelStage="hold";
+  await wait(1700);
+  if(!active())return;
+  c.node.dataset.reelStage="handoff";
+  document.body.dataset.catastropheCopy=c.shot;
+  r.handoff=true;c.ending=true;
+  clearTVCinematic(false);
+  // One additional picture-only beat on the actual working stage. The
+  // description and dark reading gradient then enter together on their own.
+  await wait(420);
+  if(tvShotKey()===c.shot&&document.body.dataset.catastropheCopy===c.shot)
+    delete document.body.dataset.catastropheCopy;
+}
 function tvCinematicPlayback(ev){
   const c=tvCinematic;
   if(!c||c.ending||ev.event!=="started"||ev.phaseId!==c.phaseId||ev.cueId!==c.cueId)return;
   // Actual audio onset: retain title at least 700 ms after it begins, never
   // wait indefinitely for audio or delay the next authoritative phase.
+  // The catastrophe reel owns an image-decoded visual timeline. Actual
+  // narrator playback may start independently, but never shorten that hold.
+  if(c.catastropheReel)return;
   const card=c.node.dataset.cinematicKind==="card-open";
-  const due=Math.min(c.opened+(card?1700:2300),Math.max(c.opened+(card?900:1250),performance.now()+(card?500:700)));
+  const due=Math.min(c.opened+(card?2100:2300),Math.max(c.opened+(card?1900:1250),performance.now()+(card?500:700)));
   clearTimeout(tvCinematicTimer);tvCinematicTimer=setTimeout(endTVCinematic,Math.max(0,due-performance.now()));
 }
 function tvCinematicSpec(){
@@ -1287,8 +1588,8 @@ function tvCinematicSpec(){
   }
   const specs={
     catastrophe:["ЭКСТРЕННОЕ СООБЩЕНИЕ","Катастрофа","Сведения о происшествии","badge09"],
-    shelter:["ОБЪЕКТ ЗАСЕКРЕЧЕН","Убежище","Доступ ограничен","prop04"],
-    briefing:["ПРОТОКОЛ ОТБОРА","Места ограничены",v.capacity+" из "+ps.length+" попадут внутрь","badge05"],
+    shelter:["ВАШЕ УБЕЖИЩЕ","Что внутри?","","prop04"],
+    briefing:["ВАША ЦЕЛЬ","Места ограничены",v.capacity+" из "+ps.length+" попадут внутрь","badge05"],
     discussion:["ОТКРЫТЫЕ ДОСЬЕ","Обсуждение","Слово за вами","prop04"],
     elimination:["ГОЛОСА ПОДСЧИТАНЫ","Решение принято","Итоги голосования","stamp01"],
     threat:["ПРОТОКОЛ СПАСЕНИЯ","Последний совет","Решается судьба убежища","badge09"],
@@ -1300,7 +1601,7 @@ function tvCinematicSpec(){
 }
 function syncTVCinematic(shot,newShot){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(newShot||v.paused||tvAbilityActive||reduced){tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];}
+  if(newShot||v.paused||tvAbilityActive||reduced){tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];delete document.body.dataset.catastropheCopy;}
   if(tvCinematic&&(tvCinematic.shot!==shot||v.paused||tvAbilityActive||reduced||(tvCinematic.node.dataset.cinematicKind==="card-open"&&v.speakerStage!=="announcing")))clearTVCinematic();
   if(!newShot||!tvPreviousFrame||(tvPreviousFrame.gameId!==v.gameId&&tvPreviousFrame.phase!=="lobby")||v.paused||tvAbilityActive||reduced)return;
   const c=tvCinematicSpec();if(!c)return;
@@ -1309,35 +1610,34 @@ function syncTVCinematic(shot,newShot){
   node.style.setProperty("--cinematic-image",'url("'+new URL(sceneArt(),location.origin+"/").href+'")');
   const mark=c.card?icon(c.card):c.kind==="catastrophe"?incident(sc.id):c.kind==="final"?hatchSeal():art(c.artKey);
   const heading=c.kind==="round"?'<span class="cinematic-round-label">РАУНД</span> <strong class="cinematic-round-number">'+num(v.round)+'</strong>':esc(c.heading);
-  node.innerHTML='<div class="cinematic-panel"><div class="cinematic-kicker">'+esc(c.kicker)+'</div><div class="cinematic-mark">'+mark+'</div><div class="cinematic-heading">'+heading+'</div><div class="cinematic-detail">'+esc(c.detail)+'</div></div>';
+  node.innerHTML=c.card?tvRebrandFrame(c.card,v.activeId,true):'<div class="cinematic-panel"><div class="cinematic-kicker">'+esc(c.kicker)+'</div><div class="cinematic-mark">'+mark+'</div><div class="cinematic-heading">'+heading+'</div><div class="cinematic-detail">'+esc(c.detail)+'</div></div>';
+  let catastropheReel=null;
+  if(c.kind==="catastrophe"){
+    const target=main.querySelector(".scene-catastrophe-logo-target");
+    const rect=target?.getBoundingClientRect();
+    if(target&&rect?.width>0&&rect.height>0){
+      node.classList.add("scene-catastrophe-reel");
+      node.dataset.reelStage="preparing";
+      node.replaceChildren();
+      const picture=document.createElement("img");picture.className="scene-catastrophe-reel-art";picture.alt="";picture.src=scenarioPicture(sc.id);node.append(picture);
+      // Exact target content, uniformly scaled. No substitute wordmark and
+      // no text/description slates while the original logo is on stage.
+      const logo=target.cloneNode(true);logo.classList.add("scene-catastrophe-flight");
+      const scale=Math.min(innerWidth*.8/rect.width,innerHeight*.72/rect.height);
+      const dx=innerWidth/2-(rect.left+rect.width/2),dy=innerHeight/2-(rect.top+rect.height/2);
+      const initial="translate("+dx+"px,"+dy+"px) scale("+scale+")";
+      Object.assign(logo.style,{left:rect.left+"px",top:rect.top+"px",right:"auto",width:rect.width+"px",height:rect.height+"px",maxHeight:"none",transformOrigin:"center",pointerEvents:"none",transform:initial});
+      node.append(logo);catastropheReel={picture,logo,initial,handoff:false};
+    }
+  }
   document.body.appendChild(node);
   const cue=v.narrator?.cue,expected=v.narrator?.enabled===true&&cue?.phaseId===v.phaseId&&tvCueKeys(v).includes(cue.cueKey);
-  tvCinematic={node,shot,phaseId:v.phaseId,cueId:expected?cue.id:null,opened:performance.now(),ending:false};
-  tvCinematicTimer=setTimeout(endTVCinematic,c.kind==="card-open"?(expected?1400:850):expected?2000:1250);
+  tvCinematic={node,shot,phaseId:v.phaseId,cueId:expected?cue.id:null,opened:performance.now(),ending:false,previousFrame:tvPreviousFrame,catastropheReel};
+  if(catastropheReel){void runTVCatastropheReel(tvCinematic);return;}
+  if(c.card&&!beginRebrandFocus(tvCinematic)){clearTVCinematic();return;}
+  tvCinematicTimer=setTimeout(endTVCinematic,c.kind==="card-open"?1900:expected?2000:1250);
 }
-function animateTV() {
-  const k=tvShotKey(),a=tvCurrentAbility()?.id||"",newShot=k!==tvBeat,opening=tvRevealOpening();
-  const speakingNow=tvSameSpeaker()&&tvPreviousFrame.speakerStage==="announcing"&&v.speakerStage==="speaking";
-  if(newShot)tvShotOpened=performance.now();
-  syncTVCinematic(k,newShot);
-  // Prewarm assets in either motion mode, without touching authoritative game timing.
-  warmTVBackdrops();
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    if(newShot) {
-      tvCinematography();
-      const beat=v.introBeat||ph;
-      if(!["catastrophe","shelter","reveal","discussion","vote","runoff","elimination","final"].includes(beat))main.querySelector(".broadcast-stage,.broadcast-lobby")?.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"cubic-bezier(.15,.55,.3,1)"});
-      if(ph==="reveal"){
-        const card=main.querySelector(".broadcast-card");
-        // Fast reveal after a handoff may reuse the card node while its folder
-        // entrance is still active. Cancel that motion, not the speaker/queue.
-        if(opening)card?.getAnimations().forEach(x=>x.cancel());
-        card?.animate(v.speakerStage!=="choose"?
-          [{transform:"perspective(900px) rotateY(-46deg) scale(.96)",opacity:.58},{transform:"perspective(900px) rotateY(0) scale(1.012)",opacity:1,offset:.77},{transform:"perspective(900px) rotateY(0) scale(1)",opacity:1}]:
-          [{transform:"translateY(14px) rotate(-1.3deg)",opacity:.65},{transform:"translateY(0) rotate(0)",opacity:1}],{duration:v.speakerStage!=="choose"?460:360,easing:"cubic-bezier(.15,.7,.25,1)"});
-        if(v.speakerStage!=="choose")main.querySelector(".broadcast-cardseal")?.animate([{transform:"rotate(-8deg) scale(1.18)",opacity:0},{transform:"rotate(-8deg) scale(1)",opacity:.7}],{duration:180,delay:260,easing:"ease-out",fill:"backwards"});
-      }
-      if(ph==="elimination") {
+function animateTVVerdict(){
         // Real published count first, verdict second, stamp last. A bounded
         // stagger keeps even sixteen rows within one second. Zero never
         // fabricates a filled bar. All numeric labels remain legible.
@@ -1351,7 +1651,115 @@ function animateTV() {
         main.querySelector(".broadcast-expelled .broadcast-hero-face")?.animate([{opacity:.38,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:240,delay:400,fill:"backwards"});
         main.querySelectorAll(".broadcast-expelled .broadcast-title,.broadcast-expelled > span").forEach(el=>el.animate([{opacity:.65},{opacity:1}],{duration:200,delay:485,fill:"backwards"}));
         main.querySelector(".broadcast-verdictstamp")?.animate([{transform:"rotate(-13deg) scale(1.12)",opacity:0},{transform:"rotate(-13deg) scale(1)",opacity:1}],{duration:235,delay:650,fill:"backwards"});
+}
+/* Portrait flight is a presentation-only handoff. Real preceding DOM
+   portraits, not re-created avatars, move from / to the exact measured slots.
+   The queue's current-player portrait is an empty reserved slot. */
+let tvActorFlight=null;
+function clearTVActorFlight(){
+  if(!tvActorFlight)return;
+  const f=tvActorFlight;tvActorFlight=null;
+  clearTimeout(f.timer);clearTimeout(f.arriveTimer);for(const t of f.swapTimers||[])clearTimeout(t);
+  f.layer.remove();delete document.body.dataset.actorHandoff;delete document.body.dataset.actorHandoffOut;delete document.body.dataset.actorHandoffIn;
+  for(const a of f.animations)a.cancel();
+}
+function tvQueuePortrait(id,root=main){
+  return [...root.querySelectorAll(".rebrand-queue>[data-order-player]")].find(el=>el.dataset.orderPlayer===id)?.querySelector(".mini-portrait");
+}
+function tvFlightRect(el){const r=el?.getBoundingClientRect();return rebrandValidRect(r)?{left:r.left,top:r.top,width:r.width,height:r.height}:null;}
+function prepareTVActorFlight(){
+  const old=tvPreviousFrame,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(tvActorFlight&&(ph!=="reveal"||v.speakerStage!=="choose"||v.activeId!==tvActorFlight.inId||v.paused||tvAbilityActive||reduce))clearTVActorFlight();
+  if(!old||reduce||v.paused||tvAbilityActive||ph!=="reveal"||v.speakerStage!=="choose"||old.gameId!==v.gameId||old.activeId===v.activeId)return null;
+  if(old.phase!=="reveal")return old.phase==="round"?{inId:v.activeId,first:true}:null;
+  clearTVActorFlight();if(tvCinematic)clearTVCinematic();
+  const stage=main.querySelector(".rebrand-reveal>.rebrand-frame"),out=stage?.querySelector(".actor-portrait img"),incoming=tvQueuePortrait(v.activeId);
+  const outRect=tvFlightRect(out),inRect=tvFlightRect(incoming),stageRect=tvFlightRect(stage);
+  if(!outRect||!inRect||!stageRect||stage.dataset.frameActor!==old.activeId)return null;
+  const layer=document.createElement("div");layer.className="scene-actor-flight";layer.setAttribute("aria-hidden","true");document.body.append(layer);
+  // Preserve the old public card for a very short visual departure; actual
+  // old active portrait is removed before the old scene is reparented.
+  out.remove();incoming.remove();stage.classList.add("scene-departing-frame");
+  Object.assign(stage.style,{position:"fixed",left:stageRect.left+"px",top:stageRect.top+"px",width:stageRect.width+"px",height:stageRect.height+"px",margin:"0"});
+  layer.append(stage);
+  return {layer,out,incoming,outRect,inRect,outId:old.activeId,inId:v.activeId,stage};
+}
+function beginTVActorFlight(f){
+  if(!f)return;
+  let target=main.querySelector(".rebrand-reveal>.rebrand-frame .actor-portrait img"),to=tvFlightRect(target);
+  if(f.first){
+    const incoming=tvQueuePortrait(f.inId),r=tvFlightRect(incoming);
+    if(!incoming||!r||!to)return;
+    const layer=document.createElement("div");layer.className="scene-actor-flight";layer.setAttribute("aria-hidden","true");document.body.append(layer);
+    // Initial queue avatar is hidden but has real layout; preserve its
+    // slot with a hidden clone while the original is flown to focus.
+    incoming.replaceWith(incoming.cloneNode(true));
+    Object.assign(f,{layer,incoming,inRect:r});
+  }
+  const outTarget=f.outId?tvQueuePortrait(f.outId):null,outTo=tvFlightRect(outTarget);
+  if(!to||!target||!f.incoming||f.outId&&!outTo){f.layer?.remove();return;}
+  tvActorFlight=f;f.animations=[];f.swapTimers=[];document.body.dataset.actorHandoff="active";
+  const css=document.createElement("style");
+  if(f.outId)css.textContent=".tv[data-actor-handoff]:not([data-actor-handoff-out]) .rebrand-queue>[data-order-player=" +CSS.escape(f.outId)+"] .mini-portrait{visibility:hidden!important}";
+  f.layer.append(css);
+  const fly=(el,from,dest,id,delay,duration)=>{
+    el.classList.add("scene-flying-portrait");el.dataset.flightPlayer=id;
+    Object.assign(el.style,{position:"fixed",left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px",maxWidth:"none",maxHeight:"none",margin:"0",padding:"0",objectFit:"contain",transformOrigin:"0 0",visibility:"visible"});
+    f.layer.append(el);
+    const scale=Math.min(dest.width/from.width,dest.height/from.height),dx=dest.left+(dest.width-from.width*scale)/2-from.left,dy=dest.top+(dest.height-from.height*scale)/2-from.top;
+    f.animations.push(el.animate([{transform:"translate(0px,0px) scale(1)"},{transform:"translate("+dx+"px,"+dy+"px) scale("+scale+")"}],{delay,duration,easing:"cubic-bezier(.24,.76,.22,1)",fill:"both"}));
+  };
+  if(f.out)fly(f.out,f.outRect,outTo,f.outId,100,430);
+  fly(f.incoming,f.inRect,to,f.inId,f.out?440:0,f.out?470:580);
+  // Only after the same moving DOM node arrives at the exact destination
+  // may the artwork graduate from portrait to head (or head to portrait).
+  // Both representations share one position during the 140 ms crossfade.
+  const swapAt=(source,arrival,marker,other)=>{
+    f.swapTimers.push(setTimeout(()=>{
+      if(tvActorFlight!==f)return;
+      if(!other?.complete||!other.naturalWidth)return; // keep the real source until cleanup
+      document.body.dataset[marker]="settled";
+      f.animations.push(source.animate([{opacity:1},{opacity:0}],{duration:140,easing:"ease-out",fill:"forwards"}));
+      f.animations.push(other.animate([{opacity:0},{opacity:1}],{duration:140,easing:"ease-out",fill:"forwards"}));
+    },arrival));
+  };
+  if(f.out)swapAt(f.out,530,"actorHandoffOut",outTarget);
+  swapAt(f.incoming,f.out?910:580,"actorHandoffIn",target);
+  if(f.stage)f.animations.push(f.stage.animate([{opacity:1},{opacity:0}],{duration:270,easing:"ease-out",fill:"forwards"}));
+  const settle=f.out?910:580;
+  f.arriveTimer=setTimeout(()=>{
+    if(tvActorFlight!==f)return;
+    document.body.dataset.actorHandoff="arriving";
+    const nodes=main.querySelectorAll(".rebrand-reveal>.rebrand-frame :is(.actor-turn,.actor-name,.actor-status,.rebrand-feature)");
+    nodes.forEach(el=>f.animations.push(el.animate([{opacity:0,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],{duration:270,easing:"ease-out",fill:"both"})));
+  },settle-230);
+  f.timer=setTimeout(clearTVActorFlight,settle+155);
+}
+function animateTV() {
+  const k=tvShotKey(),a=tvCurrentAbility()?.id||"",newShot=k!==tvBeat,opening=tvRevealOpening();
+  const speakingNow=tvSameSpeaker()&&tvPreviousFrame.speakerStage==="announcing"&&v.speakerStage==="speaking";
+  if(newShot)tvShotOpened=performance.now();
+  syncTVCinematic(k,newShot);
+  // Prewarm assets in either motion mode, without touching authoritative game timing.
+  warmTVBackdrops();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    if(newShot) {
+      if(!tvCinematic)tvCinematography();
+      const beat=v.introBeat||ph;
+      if(!tvCinematic&&!["catastrophe","shelter","reveal","discussion","vote","runoff","elimination","final"].includes(beat))main.querySelector(".broadcast-stage,.broadcast-lobby")?.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"cubic-bezier(.15,.55,.3,1)"});
+      if(ph==="reveal"){
+        const card=main.querySelector(".broadcast-card");
+        // Fast reveal after a handoff may reuse the card node while its folder
+        // entrance is still active. Cancel that motion, not the speaker/queue.
+        if(opening)card?.getAnimations().forEach(x=>x.cancel());
+        // Editorial reveal is already animated as one measured frame. The old
+        // independent 3D flip extends the hidden card outside the TV viewport.
+        if(!card?.classList.contains("rebrand-feature"))card?.animate(v.speakerStage!=="choose"?
+          [{transform:"perspective(900px) rotateY(-46deg) scale(.96)",opacity:.58},{transform:"perspective(900px) rotateY(0) scale(1.012)",opacity:1,offset:.77},{transform:"perspective(900px) rotateY(0) scale(1)",opacity:1}]:
+          [{transform:"translateY(14px) rotate(-1.3deg)",opacity:.65},{transform:"translateY(0) rotate(0)",opacity:1}],{duration:v.speakerStage!=="choose"?460:360,easing:"cubic-bezier(.15,.7,.25,1)"});
+        if(v.speakerStage!=="choose")main.querySelector(".broadcast-cardseal")?.animate([{transform:"rotate(-8deg) scale(1.18)",opacity:0},{transform:"rotate(-8deg) scale(1)",opacity:.7}],{duration:180,delay:260,easing:"ease-out",fill:"backwards"});
       }
+      if(ph==="elimination"&&!tvCinematic)animateTVVerdict();
       // Player entrance choreography is owned by tvCinematography.
     }
     if(!newShot&&ph==="threat"&&v.submitted>tvPreviousFrame?.submitted){
@@ -1661,22 +2069,10 @@ function controls(inline = false) {
 }
 function labelItems(root) {
   const portraits = [
-    "Красный противогаз",
-    "Синий шлем",
-    "Сварщик",
-    "Зелёный защитный костюм",
-    "Фиолетовая ушанка",
-    "Шахтёр",
-    "Бирюзовый капюшон",
-    "Розовый шарф",
-    "Пожарный",
-    "Пилот",
-    "Коралловый костюм",
-    "Водолаз",
-    "Жёлтый плащ",
-    "Бордовая маска",
-    "Механик",
-    "Песочный шлем",
+    "Оранжевый с очками", "Мятный с ушками", "Жёлтый в каске", "Розовый с ушками",
+    "Фиолетовый в цилиндре", "Зелёный циклоп", "Оранжевый в маске", "Кремовое облако",
+    "Голубой с висячими ушами", "Медная лиса", "Мятный робот", "Фиолетовая медуза",
+    "Зелёный купол", "Янтарный с листочком", "Розовый с крылышками", "Синий с гребнем",
   ];
   const rxNames = [
     "Аплодисменты",
@@ -1705,9 +2101,9 @@ function labelItems(root) {
         el.setAttribute("aria-checked", String([true, "fast"].includes(v.config[id])));
       }
     }
-    if (key === "av") {
+    if (key === "av"||key==="profile-av") {
       el.setAttribute("aria-label", portraits[id - 1]);
-      el.setAttribute("aria-pressed", String(+id === av));
+      el.setAttribute("aria-pressed", String(+id === (key==="av"?av:profileAvatar)));
     }
     if (key === "react")
       el.setAttribute("aria-label", rxNames[rx.indexOf(id)] || id);
@@ -1732,6 +2128,23 @@ function labelItems(root) {
 // Preserve the current broadcast shot while only public status changes. Replacing
 // the complete main element on every readiness/reaction would cancel animations.
 function patchTV(parent, incoming) {
+  if(parent instanceof Element&&parent.matches(".ballot-received-heads")){
+    // Preserve identities in a receiving pile; only a newly cast ballot
+    // creates a new animated head. Server order does not restart old heads.
+    const next=new Map([...incoming.children].map(node=>[node.dataset.voter,node]));
+    const existing=new Map([...parent.children].map(node=>[node.dataset.voter,node]));
+    for(const [id,node] of existing)if(!next.has(id))node.remove();
+    for(const [id,node] of next){
+      if(!existing.has(id))parent.append(node.cloneNode(true));
+      else{
+        const old=existing.get(id);
+        for(const attr of [...old.attributes])if(!node.hasAttribute(attr.name))old.removeAttribute(attr.name);
+        for(const attr of [...node.attributes])if(old.getAttribute(attr.name)!==attr.value)old.setAttribute(attr.name,attr.value);
+        patchTV(old,node);
+      }
+    }
+    return;
+  }
   const fresh = [...incoming.childNodes];
   for (let i=0;i<fresh.length;i++) {
     const next=fresh[i], old=parent.childNodes[i];
@@ -1751,6 +2164,91 @@ function patchTV(parent, incoming) {
   }
   while(parent.childNodes.length>fresh.length) parent.lastChild.remove();
 }
+/* The approved illustrated TV view follows server events, never the demo's timeline.
+   The original phone controls, sessions, voice gates and server remain authoritative. */
+let approvedShotKey="",approvedFinalKey="",approvedFinalBeat="",approvedFinalPage=0,
+    approvedFinalTimer=0,approvedTransitionTimer=0;
+function approvedFit(){
+  const stage=main.querySelector(".approved-stage");
+  if(stage)stage.style.setProperty("--approved-tv-scale",String(Math.min(innerWidth/1600,innerHeight/900)));
+}
+function approvedTransitionKind(oldKey){
+  if(tvCurrentAbility())return "bang";
+  if(v.phase==="intro")return ({catastrophe:"light",shelter:"down",briefing:"push"})[v.introBeat]||"cut";
+  if(v.phase==="round")return "shutter";
+  if(v.phase==="reveal")return v.speakerStage==="choose"?"push":v.speakerStage==="announcing"?"bang":"pass";
+  if(v.phase==="discussion")return "pull";
+  if(["vote","runoff","threat"].includes(v.phase))return "alarm";
+  if(v.phase==="elimination")return "slam";
+  if(v.phase==="final")return approvedFinalBeat?"cut":"seal";
+  return "cut";
+}
+function scheduleApprovedFinal(){
+  if(approvedFinalTimer||v.phase!=="final")return;
+  const game=v.gameId, goals=v.goalResults||[], hasPlan=!!v.plans?.closed, awards=(v.highlights||[]).some(x=>x.firstPicks>0||x.applause>0||x.votesAgainst>0);
+  if(!goals.length&&!hasPlan&&!awards)return;
+  approvedFinalTimer=setTimeout(()=>{
+    approvedFinalTimer=0;
+    if(v.phase!=="final"||v.gameId!==game)return;
+    if(!approvedFinalBeat) {
+      approvedFinalBeat=goals.length?"goals":awards?"honours":"plan";approvedFinalPage=0;
+    }else if(approvedFinalBeat==="goals"&&approvedFinalPage+1<Math.ceil(goals.length/8)){
+      approvedFinalPage++;
+    }else if(approvedFinalBeat==="goals"&&awards){
+      approvedFinalBeat="honours";
+    }else if(["goals","honours"].includes(approvedFinalBeat)&&v.plans?.closed){
+      approvedFinalBeat="plan";
+    }else{approvedFinalBeat="";approvedFinalPage=0;}
+    render(true);syncNarration(v);
+  },approvedFinalBeat?7800:8500);
+}
+function renderApprovedTV(){
+  const api=window.ShlyuzApproved;
+  if(!api)return false;
+  const fk=v.phase==="final"?(v.gameId||v.phaseId):"";
+  if(approvedFinalKey!==fk){clearTimeout(approvedFinalTimer);approvedFinalTimer=0;approvedFinalKey=fk;approvedFinalBeat="";approvedFinalPage=0;}
+  const usable=(v.urls||[]).map((url,i)=>({url,i})).filter(x=>!/^http:\/\/127\./.test(x.url));
+  if(usable.length&&!usable.some(x=>x.i===network))network=usable[0].i;
+  const urls=[v.urls?.[network],...(v.urls||[]).filter((_,i)=>i!==network)].filter(Boolean);
+  const connect=urls[0]||"";
+  const qr=connect&&!/^http:\/\/127\./.test(connect)?'<img alt="QR-код подключения" style="width:100%;height:100%;object-fit:contain" src="/qr'+network+'?v='+encodeURIComponent(connect)+'">':'<span style="font:21px approved-bold;color:#17121b;text-align:center;padding:12px">Подключите компьютер к Wi-Fi</span>';
+  const cue=v.narrator?.cue,active=v.narrator?.enabled===true&&cue?.phaseId===v.phaseId&&tvCueKeys(v).includes(cue.cueKey);
+  const ctx={players:ps,urls:connect&&!/^http:\/\/127\./.test(connect)?urls:[],qr,currentDiscovery:sc?currentDiscovery():"",discoveryDescription:sc?currentDiscoveryEntry()?.description:"",
+    metrics:sc?tvMetrics().map(x=>({label:x[2],value:x[1]})):[],rules:v.rulesGuide,narration:{text:active?cue.text:"",active},
+    voteConstraintText:voteConstraintText(),ability:tvCurrentAbility(),finalBeat:approvedFinalBeat,finalPage:approvedFinalPage};
+  const html=api.render(v,ctx);
+  if(html==null)return false;
+  document.body.classList.add("approved-ui");
+  const key=[v.gameId||"lobby",v.phaseId,v.phase,v.introBeat,v.rulesGuide?.page,v.activeId,v.speakerStage,ctx.ability?.id,approvedFinalBeat,approvedFinalPage].join("|");
+  const changed=approvedShotKey!==key;
+  let stage=main.querySelector(".approved-stage");
+  if(!stage){main.innerHTML='<section id="approved-stage" class="approved-stage" data-approved-stage role="img"></section>';stage=main.firstElementChild;}
+  stage.setAttribute("aria-label",labels[v.introBeat||ph]||"Шлюз");
+  stage.dataset.phase=v.phase;
+  const content='<div class="approved-shot">'+html+'</div><span class="broadcast-instruction approved-stage-caption" data-base-text=""></span>';
+  if(changed||!stage.firstElementChild){
+    clearTimeout(approvedTransitionTimer);
+    const prev=approvedShotKey;
+    stage.innerHTML=content;
+    tvShotOpened=performance.now();
+    approvedShotKey=key;
+    if(prev&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const f=api.transition(approvedTransitionKind(prev));
+      const shot=stage.querySelector(".approved-shot");
+      if(f.entrance)shot.style.animation=f.entrance+" both";
+      if(f.overlay){const fx=document.createElement("div");fx.className="approved-transition";fx.innerHTML=f.overlay;stage.append(fx);approvedTransitionTimer=setTimeout(()=>fx.remove(),900);}
+    }
+  }else{
+    const temp=document.createElement("template");temp.innerHTML=content;
+    // Keep active motion, individually updating public text and status. Transition layer is outside this patch.
+    const shot=stage.querySelector(".approved-shot");patchTV(shot,temp.content.firstElementChild);
+    // Only sync the live caption via syncNarration; do not restart audio on every poll.
+  }
+  approvedFit();scheduleApprovedFinal();
+  $("#announce").textContent=labels[v.introBeat||ph]||"Шлюз";
+  clock();
+  return true;
+}
 function render(keep = false) {
   if(v.tv&&network>=v.urls.length)network=0;
   ph = v.phase;
@@ -1761,6 +2259,7 @@ function render(keep = false) {
   if(v.tv)syncTVAbilityQueue();
   document.body.className = (v.tv ? "tv" : "phone") + " " + ph;
   setSeasonTheme(v.config?.newYear===true,v.winterCatalog);
+  if(v.tv&&renderApprovedTV())return;
   const bg = v.tv ? sceneArt() : phoneSceneArt();
   if(v.tv)setTVBackdrop(bg);
   else if ($("#scene").dataset.id !== bg) {
@@ -1788,7 +2287,7 @@ function render(keep = false) {
                 "</span> / 5",
         )
       : v.mine
-        ? "<b>" + nameOf(v.mine) + (boss ? art("sys11") : "") + "</b>"
+        ? '<b class="phone-identity">'+miniAvatar(v.mine)+'<span>'+nameOf(v.mine)+'</span>'+(boss?art("sys11"):"")+'</b>'
         : "") +
     "</header>";
   if (!v.tv && ph !== "lobby" && !me) {
@@ -1827,7 +2326,7 @@ function render(keep = false) {
     else
       body =
         (["discussion","vote","runoff","defense","threat","final"].includes(ph)?"":phoneBrief()) + phoneStatus(stat) +
-        (boss ? controls(true) : "") +
+        (boss && !["intro","round","elimination","defense"].includes(ph) ? controls(true) : "") +
         (v.paused
           ? '<p class="receipt">Пауза • ' +
             nameOf(v.leader) +
@@ -1839,6 +2338,7 @@ function render(keep = false) {
               art("sys14") + "Лагерь на поверхности" + art("stamp09", "seal"),
             )) +
         phoneStage() +
+        (boss && ["intro","round","elimination","defense"].includes(ph) ? controls(true) : "") +
         (!["discussion","threat","final"].includes(ph)?phoneAbilityNotice(v.lastAbility):"")+
         (!boss && ["intro", "round", "defense", "elimination"].includes(ph)
           ? '<p class="hint">Продолжает ведущий • ' + nameOf(v.leader) + "</p>"
@@ -1855,6 +2355,7 @@ function render(keep = false) {
           ? btn("lobby", art("sys13") + "В лобби", "gold wide")
           : "");
   }
+  const actorFlight=v.tv?prepareTVActorFlight():null;
   const active = document.activeElement,
     key = keep && active?.dataset?.key;
   if (v.tv && (tvBeat===tvShotKey()||tvRevealOpening()) && main.firstElementChild) {
@@ -1876,7 +2377,7 @@ function render(keep = false) {
     }
   } else main.innerHTML = header + body;
   labelItems(main);
-  if (!v.tv) { phoneSceneMotion(); animatePhoneAbility(); }
+  if (!v.tv) { phoneSceneMotion(); animatePhoneAbility(); window.approvedPhoneEnhance?.(main,v); }
   if (key && !modal.open)
     Array.from(main.querySelectorAll("button"))
       .find((el) => el.dataset.key === key)
@@ -1899,13 +2400,15 @@ function render(keep = false) {
 
   if (v.tv) animateTV();
   adjustTV();
+  if(actorFlight)beginTVActorFlight(actorFlight);
   clock();
 }
 function clock() {
   if (!v) return;
   const now = Date.now() + offset;
   if (v.tv && ph === "lobby" && v.urls?.length > 1) {
-    let i = Math.floor(now / 15000) % v.urls.length;
+    const available=v.urls.map((url,i)=>({url,i})).filter(x=>!/^http:\/\/127\./.test(x.url));
+    let i = available.length?available[Math.floor(now / 15000)%available.length].i:0;
     if (i !== network) {
       network = i;
       render();
@@ -1914,11 +2417,11 @@ function clock() {
   }
   if ($("#timer"))
     $("#timer").innerHTML = v.paused
-      ? art("sys07") + "Пауза"
-      : v.deadline && ph === "discussion"
+      ? (v.tv&&document.body.classList.contains("approved-ui")?"Пауза":art("sys07") + "Пауза")
+      : v.deadline && ph === "discussion" && v.eligible>0 && v.submitted===v.eligible
         ? "Все готовы · переход…"
         : v.deadline && ["vote","runoff"].includes(ph)
-        ? '<span class="dial"><img src="'+artPath('timer_hand_red')+'" style="transform:rotate(' +
+        ? v.tv ? String(Math.max(0,Math.ceil((v.deadline-now)/1000))) : '<span class="dial"><img src="'+artPath('timer_hand_red')+'" style="transform:rotate(' +
           (360 -
             (360 * Math.max(0, v.deadline - now)) /
               (ph === "discussion"
@@ -2086,6 +2589,7 @@ async function request(action) {
       modal.dataset.menu = "host";
     }
     if (action?.type === "impression") note("Выбор сохранён");
+    if(action?.type==="profile")note("Пропуск обновлён");
     if (action?.type === "cancelAbility") note("Очередь отменена. Спецкарта возвращена в руку.");
     if(action?.type==="ability"){
       const used=phoneAbilities().find(a=>phoneAbilityId(a)===action.abilityId)||(!action.abilityId?phoneAbilities()[0]:null);
@@ -2114,12 +2618,15 @@ async function request(action) {
   }
 }
 document.onkeydown = (e) => {
-  if (e.key === "Enter" && !e.isComposing && e.target.matches("input"))
+  if (e.key === "Enter" && !e.isComposing && e.target.matches("input")){
+    if(e.target.id==="profile-name"){e.preventDefault();modal.querySelector("[data-key=profile-save]")?.click();return;}
     main.querySelector("[data-key=join]")?.click();
+  }
 };
 document.oninput = (e) => {
   if(e.target.matches('input[data-audio-level]')){const out=e.target.closest('label')?.querySelector('output');if(out)out.value=e.target.value+'%';return;}
   if (e.target.matches("input,textarea")) e.target.setCustomValidity("");
+  if(e.target.id==="profile-name")return;
   if (e.target.matches("input,textarea")) draft = e.target.value;
   if (e.target.matches("textarea") && $("#plan-size")) $("#plan-size").textContent=draft.length+" / 240";
   if (e.target.id === "scenario") chosen = e.target.value;
@@ -2143,7 +2650,9 @@ document.onclick = (e) => {
     case "help":
       return show(handbook());
     case "journal":
-      return show(journal());
+      show(journal());
+      modal.dataset.menu = "journal";
+      return;
     case "stories":
       return chooseStory();
     case "choose":
@@ -2165,6 +2674,24 @@ document.onclick = (e) => {
       a.value = draft.trim();
       a.avatar = av;
       break;
+    case "profile-edit":
+      if(ph!=="lobby"||!v.mine)return;
+      profileAvatar=Number(person(v.mine).avatar)||1;
+      show(approvedProfileEditor());modal.dataset.menu="profile";return;
+    case "profile-av": {
+      if(ph!=="lobby"||!v.mine)return;
+      const n=Number(x);if(!Number.isInteger(n)||n<1||n>16||ps.some(p=>p.id!==v.mine&&p.avatar===n)){note("Этот аватар уже занят.");return;}
+      profileAvatar=n;
+      const value=modal.querySelector("#profile-name")?.value||"";
+      show(approvedProfileEditor(value));modal.dataset.menu="profile";return;
+    }
+    case "profile-save": {
+      if(ph!=="lobby"||!v.mine)return;
+      const field=modal.querySelector("#profile-name");const name=field?.value.trim()||"";
+      if(!name||name.length>32){field?.setCustomValidity("Введите имя от 1 до 32 символов");field?.reportValidity();return;}
+      if(ps.some(p=>p.id!==v.mine&&p.avatar===profileAvatar)){note("Этот аватар уже занят. Выберите другой.");return;}
+      a.type="profile";a.value={name,avatar:profileAvatar};break;
+    }
     case "settings":
       show(settings());
       modal.dataset.menu = "settings";
@@ -2291,8 +2818,9 @@ document.onclick = (e) => {
     case "transfer":
     case "vote": {
       a.targetId=x;
-      const verbs={vote:['Изгнать участника?','Подтвердить голос'],kick:['Удалить из лобби?','Удалить'],transfer:['Передать ведение?','Передать ведение']};
-      const hint={vote:'Твой выбор окончательный. Другие игроки не увидят его до результата.',kick:'Место игрока освободится.',transfer:'Управление партией перейдёт этому участнику.'};
+      const openVote=v.config?.anonymousVote===false;
+      const verbs={vote:['Изгнать участника?',openVote?'Открыто проголосовать':'Подтвердить голос'],kick:['Удалить из лобби?','Удалить'],transfer:['Передать ведение?','Передать ведение']};
+      const hint={vote:openVote?'Твой выбор окончательный. После подтверждения твоё имя и выбор будут видны на общем экране.':'Твой выбор окончательный. Другие игроки не увидят, за кого ты проголосовал.',kick:'Место игрока освободится.',transfer:'Управление партией перейдёт этому участнику.'};
       return showActionConfirm(a,verbs[type][0],phoneRosterRow({id:x})+'<p>'+hint[type]+'</p>',verbs[type][1],type==='vote'?null:'manage');
     }
     case 'action-cancel': return cancelAction();
@@ -2351,6 +2879,7 @@ request();
 
 function adjustTV() {
   if (!v?.tv) return;
+  if(document.body.classList.contains("approved-ui")){approvedFit();return;}
   main.style.zoom = "";
   main.style.minHeight = "calc(100vh - 1px)";
   if (main.offsetHeight > innerHeight) {
@@ -2367,8 +2896,8 @@ function queueFit() {
       adjustTV();
     });
 }
-window.addEventListener("resize",()=>{if(tvCinematic)clearTVCinematic();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];queueFit();});
-matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",()=>{if(tvCinematic)clearTVCinematic();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];});
+window.addEventListener("resize",()=>{if(tvCinematic)clearTVCinematic();clearTVActorFlight();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];queueFit();});
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",()=>{if(tvCinematic)clearTVCinematic();clearTVActorFlight();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];});
 document.fonts.ready.then(adjustTV);
 main.addEventListener(
   "load",

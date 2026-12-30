@@ -72,7 +72,7 @@ const events = {
   },
   vote: {
     quips: ["Коллективная ответственность — вещь неудобная.", "Теперь аргументы проверяются выбором.", "Никто не обещал лёгкого решения."],
-    fact: () => "Началось тайное голосование.",
+    fact: v => v.config?.anonymousVote===false?"Голосование.":"Началось тайное голосование.",
   },
   runoff: {
     quips: ["С первого раза не договорились.", "Ещё один шанс подумать.", "Протокол возвращается на досмотр."],
@@ -159,6 +159,10 @@ function fullReadout(v,kind,fact,details={},editorial=true){
     case "rules-survival":case "rules-cards":case "rules-discussion":case "rules-vote": {
       const guide=v.rulesGuide;
       if(guide?.key!==kind.slice(6))return fact;
+      // Open ballots have new visible rule copy. Reuse verified, mode-neutral
+      // Duty recordings for the guide rather than announcing a false secret.
+      if(kind==="rules-vote"&&v.config?.anonymousVote===false)
+        return [read(guide.title,120),"Голосование.","Выбор.","Откройте список кандидатов на телефоне. Выберите, против кого голосуете.",...(Array.isArray(guide.items)?guide.items.slice(1).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ");
       return [read(guide.title,120),read(guide.lead,300),...(Array.isArray(guide.items)?guide.items.slice(0,4).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ")||fact;
     }
     case "catastrophe": return [editorial?read(winterGreeting(v),240):"",read(v.scenario?.title,120),read(v.scenario?.description,1000)].filter(Boolean).join(" ")||fact;

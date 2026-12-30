@@ -20,7 +20,7 @@ export const DIRECTOR_CUES=Object.freeze({
   discussion:scene("bunker.discussion.open","after-discussion-title",["round"],"clear","Одна фраза о задаче обсуждения, дальше дай людям говорить."),
   ready:scene("bunker.discussion.ready","after-all-ready",["submitted","eligible","has-vote"],"energetic","Отметь завершение подготовки, не раскрывай индивидуальный выбор."),
   ability:scene("bunker.ability.used","after-ability-reveal",["ability-kind","round"],"dry","Сдержанное удивление; не раскрывай скрытую цель или результат разведки."),
-  vote:scene("bunker.vote.open","after-vote-title",["eligible","round"],"grave","Объяви тайное голосование. Не угадывай исход и не советуй, кого выбрать."),
+  vote:scene("bunker.vote.open","after-vote-title",["eligible","round"],"grave","Объяви голосование, не обещай тайну. Не угадывай исход и не советуй, кого выбрать."),
   voteClose:scene("bunker.vote.close","after-vote-close",["result-counts"],"grave","После закрытия — только подтверждённый итог. Не домысливай мотивы.",true),
   defense:scene("bunker.vote.defense","during-player-speech",[],"quiet","Участники защищаются; абсолютная тишина.",true),
   runoff:scene("bunker.vote.tie","after-runoff-title",["ballot"],"grave","Повторное голосование: спокойная интрига, без обвинений и прогнозов."),

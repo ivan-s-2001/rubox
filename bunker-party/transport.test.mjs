@@ -116,6 +116,8 @@ async function run(n, t) {
             if (["vote","runoff"].includes(state.phase)) {
               assert(!state.votes);
               assert(state.players.every(x=>x.ready===false));
+              assert.equal(state.players.find(x=>x.id===id).ballotState,"submitted");
+              assert(state.players.every(x=>!Object.hasOwn(x,"voteTargetId")));
             }
           }
         }

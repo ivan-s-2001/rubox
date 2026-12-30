@@ -199,6 +199,7 @@ function poster() {
 function sceneArt() {
   if (!v.tv) return artPath("bg_phone_clipboard_9x16");
   if (ph === "lobby") return artPath("bg_lobby_entrance");
+  if (ph === "rules") return artPath("bg_corkboard");
   if ((ph === "intro" && v.introBeat === "catastrophe") || ph === "threat")
     return scenarioPicture(sc.id);
   if (ph === "round" && currentDiscovery().startsWith("Секрет"))
@@ -247,6 +248,7 @@ function journal() {
           nameOf(r.eliminatedId) +
           " — на поверхности" +
           (r.method === "draw" ? " • жребий" : "") +
+          (v.config?.anonymousVote===false&&Array.isArray(r.openBallots)?'<details class="journal-open-votes"><summary>Кто за кого голосовал</summary><ul>'+r.openBallots.map(b=>'<li>'+nameOf(b.voterId)+' → '+nameOf(b.targetId)+'</li>').join('')+'</ul></details>':'')+
           "</article>",
       ),
     ) +

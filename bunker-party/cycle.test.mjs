@@ -136,7 +136,11 @@ test("Без таймера, снятие готовности и порог 75%
   t.send("p1", "vote", { targetId: "p2" });
   assert.equal(t.show().submitted, 1);
   assert(!t.show().votes);
+  assert.equal(t.show().players.find(p=>p.id==="p1").ballotState,"submitted");
+  assert.equal(t.show().players.find(p=>p.id==="p2").ballotState,"pending");
+  assert(t.show().players.every(p=>p.ready===false && !Object.hasOwn(p,"voteTargetId")));
   assert.equal(t.show("p2").me.voteTargetId, undefined);
+  assert.equal(t.show("p2").players.find(p=>p.id==="p1").ballotState,"submitted");
   assert.throws(() => t.send("p1", "vote", { targetId: "p3" }));
   assert.throws(() => t.send("p3", "vote", { targetId: "p3" }));
 });
@@ -154,12 +158,33 @@ test("Ничья, защита, переголосование и жребий",
   }
   equal();
   assert.equal(t.g.phase, "defense");
+  assert(t.show().players.every(p=>!Object.hasOwn(p,"ballotState")));
   assert.deepEqual(t.g.candidates, ["p1", "p2"]);
   step(t);
+  assert.equal(t.g.phase,"runoff");
+  assert(t.show().players.every(p=>p.ballotState==="pending"));
   assert.throws(() => t.send("p1", "vote", { targetId: "p3" }));
   equal();
   assert.equal(t.g.result.method, "draw");
   assert.ok(["p1", "p2"].includes(t.g.result.eliminatedId));
+});
+test("Статус бюллетеня не раскрывает выбор и не выдаёт выбывшего за голосующего",()=>{
+  for(const campVotes of [false,true]){
+    const t=table(5,{campVotes},42);
+    until(t,"elimination",3);
+    const outsider=t.g.players.find(p=>!p.alive).id;
+    until(t,"vote",4);
+    assert.equal(t.show().players.find(p=>p.id===outsider).ballotState,campVotes?"pending":"ineligible");
+    const voter=t.g.players.find(p=>p.alive&&t.show(p.id).me.canVote).id;
+    const target=t.show().candidates.find(id=>id!==voter);
+    t.send(voter,"vote",{targetId:target});
+    const pub=t.show(),other=t.g.players.find(p=>p.id!==voter).id;
+    assert.equal(pub.players.find(p=>p.id===voter).ballotState,"submitted");
+    assert.equal(pub.submitted,1);
+    assert(!Object.hasOwn(pub,"votes"));
+    assert(!Object.hasOwn(pub.players.find(p=>p.id===voter),"voteTargetId"));
+    assert.equal(t.show(other).me.voteTargetId,undefined);
+  }
 });
 test("Пауза, пустое голосование и истечение времени", () => {
   const t = table(5);

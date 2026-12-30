@@ -13,7 +13,7 @@ function render(v, tv=false) {
     animate:(frames,options)=>calls.push({selector,frames,options})
   })};
   const ctx={main,v,ph:v.phase,ps:v.players,me:v.me,sc:v.scenario,draft:"",
-    art:()=>"",avatar:()=>"",honours:()=>"",btn:()=>"",join:list=>list.join(""),
+    art:()=>"",avatar:()=>"",miniAvatar:()=>"",honours:()=>"",btn:()=>"",join:list=>list.join(""),
     person:id=>v.roster.find(p=>p.id===id),tvPreviousFrame:{gameId:v.gameId,phase:'threat'}};
   const code=section('esc = (x)','num = (n)').trim().slice(0,-1)+';\n'+
     'const nameOf=id=>esc(person(id).name);\n'+read('phone.js')+

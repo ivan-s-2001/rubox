@@ -337,6 +337,11 @@ const server = http.createServer(async (req, res) => {
               s.roster.some((p) => p.avatar === a.avatar))
           )
             throw Error("Выберите свободный портрет");
+          // A profile edit is a player action even when the caller is leader.
+          // An unjoined (or kicked) cookie must never create or change a seat.
+          if (a.type === "profile" &&
+              !s.roster.some(p => p.id === id && p.bot !== true))
+            throw Error("Профиль можно изменить только лично в лобби");
           const beforeRevision=s.revision;
           // Host's normal Next waits for current narration, but an explicitly
           // labeled skip remains instant. Card selection is NEVER gated by voice.
@@ -465,7 +470,7 @@ const server = http.createServer(async (req, res) => {
       // Same CSS bytes, but a seasonal URL gives all relative art references
       // the new/ root. Only the two public stylesheets are aliases.
       const file = ["/", "/tv"].includes(path) ? "/index.html" : ["/new/style.css","/new/phone.css"].includes(path)?path.slice(4):path;
-      if (!/^\/(?:a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)&&!/^\/new\/(?:a\/)?[\w-]+\.(png|webp)$/.test(file)) return routeNotFound(req,res);
+      if (!/^\/(?:a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)&&!/^\/new\/(?:a\/)?[\w-]+\.(png|webp)$/.test(file)&&!/^\/approved-(?:head|bold|body|hand)\.woff$/.test(file)) return routeNotFound(req,res);
       let data;
       try{data=readFileSync(resolve(root,file.slice(1)));}
       catch(error){
@@ -473,7 +478,7 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(500,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
         return res.end('Не удалось открыть ресурс');
       }
-      if (/\.(webp|png)$/.test(file))
+      if (/\.(webp|png|woff)$/.test(file))
         res.setHeader("Cache-Control", "private, max-age=3600");
       res.setHeader(
         "Content-Type",
@@ -483,6 +488,7 @@ const server = http.createServer(async (req, res) => {
           css: "text/css",
           png: "image/png",
           webp: "image/webp",
+          woff: "font/woff",
         }[file.split(".").pop()],
       );
       res.end(data);

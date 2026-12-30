@@ -162,8 +162,10 @@ export function naturalCue(e,v,name,choose){
  }
  case "discussion":spoken=subtitle=choose("discussion",liveLines("discussion",e.mode));break;
  case "ready":{const k=v.hasVote?"readyVote":"ready";spoken=subtitle=choose(k,liveLines(k,e.mode));break;}
- case "vote":spoken=subtitle=choose("vote",liveLines("vote",e.mode));break;
- case "runoff":spoken=subtitle=choose("runoff",liveLines("runoff",e.mode));break;
+ case "vote":case "runoff":{
+   const k=e.kind,lines=liveLines(k,e.mode),open=v.config?.anonymousVote===false;
+   spoken=subtitle=choose(open?k+"-open":k,open?lines.filter(x=>!/тайн|скрыт|аноним|секрет|не узна/iu.test(x)):lines);break;
+ }
  case "elimination":{
    const confirmed=Boolean(v.result?.eliminatedId&&v.players?.some(p=>p.id===v.result.eliminatedId));
    const lead=choose("result",["Решено.","Итог известен.","Голоса подсчитаны.","Результат объявлен.","Подсчёт завершён.","Решение принято."]);

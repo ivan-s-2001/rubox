@@ -1,0 +1,165 @@
+/* REVEAL / Retro emergency television. Open editorial composition rather than
+   framed objects. Shared visual stage: only a single participant and one fact. */
+.tv.reveal{
+  --tx-paper:#F4F0E7;--tx-ink:#172129;--tx-signal:#C8322D;--tx-ready:#246C67;--tx-muted:#5A6467;
+}
+.tv.reveal #scene{background-color:var(--tx-paper)!important}
+.tv.reveal #scene::before,.tv.reveal #scene::after{display:none!important}
+.tv.reveal .broadcast-reveal.rebrand-reveal{
+  width:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;
+  gap:clamp(7px,1.1vh,14px);color:var(--tx-ink);
+}
+.tv.reveal .rebrand-frame{
+  width:min(86vw,1600px);height:min(57vh,615px);
+  display:grid;grid-template-columns:minmax(0,.28fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:center;
+  gap:clamp(24px,3vw,60px);min-width:0;min-height:0;
+  background:var(--tx-paper);border:0;box-shadow:none;padding:0;
+  color:var(--tx-ink);text-align:left;
+}
+.tv.reveal .rebrand-frame .rebrand-actor{
+  min-width:0;min-height:0;height:100%;display:grid;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;
+  align-content:stretch;align-items:start;justify-items:start;gap:clamp(6px,1vh,13px);
+  color:var(--tx-ink);padding:0 0 .25em;position:relative;
+}
+.tv.reveal .rebrand-frame .actor-turn{
+  display:flex;align-items:baseline;gap:.22em;white-space:nowrap;
+  font:700 clamp(20px,2.25vw,43px)/.95 Oswald,sans-serif;color:var(--tx-signal);
+}
+.tv.reveal .rebrand-frame .actor-turn b{font-size:.64em;letter-spacing:.085em}
+.tv.reveal .rebrand-frame .actor-turn strong{font-size:1.75em;line-height:.96;font-variant-numeric:tabular-nums}
+.tv.reveal .rebrand-frame .actor-turn span{color:var(--tx-muted);font-size:.7em}
+.tv.reveal .rebrand-frame .actor-portrait{
+  height:100%;max-height:24vh;width:auto;max-width:100%;aspect-ratio:1;
+  min-height:0;align-self:center;justify-self:start;overflow:hidden;
+  border:0;background:none;box-shadow:none;position:relative;
+}
+.tv.reveal .rebrand-frame .actor-portrait img,
+.tv.reveal .rebrand-focus .actor-portrait img{
+  display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;margin:0;
+  transform:scale(1.11);transform-origin:center;border:0;box-shadow:none;
+}
+.tv.reveal .rebrand-frame .actor-name{
+  font:700 clamp(30px,3.2vw,56px)/1.01 Oswald,sans-serif;
+  color:var(--tx-ink);text-shadow:none;text-transform:uppercase;
+  letter-spacing:-.025em;margin:0;max-width:100%;width:fit-content;overflow-wrap:anywhere;text-wrap:pretty;
+}
+.tv.reveal .rebrand-frame .rebrand-actor[data-name-size="long"] .actor-name{font-size:clamp(25px,2.6vw,46px)}
+.tv.reveal .rebrand-frame .rebrand-actor[data-name-size="dense"] .actor-name{font-size:clamp(23px,2.25vw,40px)}
+.tv.reveal .rebrand-frame .actor-status{
+  font:650 clamp(18px,1.55vw,28px)/1.25 Manrope,Arial,sans-serif;
+  min-height:2.5em;color:var(--tx-muted);overflow-wrap:anywhere;
+}
+.tv.reveal .rebrand-frame .rebrand-actor[data-speaker-stage="announcing"] .actor-status{color:var(--tx-ready)}
+.tv.reveal .rebrand-frame .rebrand-actor[data-speaker-stage="speaking"] .actor-status{color:var(--tx-ink)}
+.tv.reveal .rebrand-frame .rebrand-actor :is(#emoji,.actor-reactions-spacer){
+  height:clamp(16px,2.7vh,30px);min-height:0;max-height:none;width:100%;
+}
+.tv.reveal .rebrand-frame .broadcast-card.rebrand-feature,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .broadcast-card.rebrand-feature{
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);
+  gap:clamp(20px,2.6vw,48px);width:100%;height:100%;min-width:0;min-height:0;
+  align-content:stretch;align-items:center;justify-items:stretch;
+  background:none;border:0;border-image:none;border-radius:0;box-shadow:none;
+  padding:0;text-align:left;color:var(--tx-ink);
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art{
+  display:grid;place-items:center;min-height:0;min-width:0;
+  width:100%;height:auto;max-height:none;aspect-ratio:1;align-self:center;justify-self:center;
+  background:none;border:0;padding:0;box-shadow:none;
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-art img{
+  display:block;width:min(100%,44vh);height:auto;max-width:100%;max-height:none;aspect-ratio:1;object-fit:contain;
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0;filter:none;padding:0;margin:0;
+}
+.tv.reveal .rebrand-frame .rebrand-feature.sealed .dossier-art img{width:min(78%,36vh)}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-copy{
+  min-width:0;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);
+  align-content:center;justify-items:start;gap:clamp(9px,1.5vh,20px);
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-category{
+  display:flex;align-items:center;gap:.6em;color:var(--tx-signal);
+  font:700 clamp(20px,1.9vw,36px)/1.06 Oswald,sans-serif;text-transform:uppercase;
+  letter-spacing:.1em;margin:0;padding:0;text-align:left;
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-category::before{
+  content:"";height:.23em;width:1.25em;background:currentColor;flex:none;
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-value,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-value{
+  display:block;width:fit-content;max-width:100%;min-width:0;padding:0;margin:0;text-align:left;
+  color:var(--tx-ink);text-shadow:none;font:700 clamp(43px,5vw,93px)/.98 Oswald,sans-serif;
+  letter-spacing:-.028em;text-transform:none;overflow-wrap:anywhere;text-wrap:pretty;
+}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="medium"] .dossier-value{font-size:clamp(35px,4.2vw,76px)}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="long"] .dossier-value{font-size:clamp(30px,3.45vw,62px);line-height:1.05}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="dense"] .dossier-value{font-size:clamp(26px,2.85vw,51px);line-height:1.09}
+.tv.reveal .rebrand-frame .rebrand-feature :is(.winter-card-note,.rebrand-closed-note),
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .winter-card-note{
+  color:var(--tx-muted);font:600 clamp(17px,1.46vw,27px)/1.30 Manrope,Arial,sans-serif;
+  text-shadow:none;text-align:left;overflow-wrap:anywhere;width:100%;margin:0;max-width:100%;
+}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="dense"] .winter-card-note{font-size:clamp(15px,1.25vw,23px)}
+.tv.reveal .rebrand-frame .rebrand-card-status{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:.5em;
+  border-top:2px solid var(--tx-ink);padding-top:.55em;
+  font:700 clamp(16px,1.35vw,25px)/1 Oswald,sans-serif;letter-spacing:.055em;color:var(--tx-muted);
+}
+.tv.reveal .rebrand-frame .rebrand-card-status b{color:var(--tx-signal)}
+.tv.reveal .rebrand-frame .rebrand-feature.unsealed .rebrand-card-status b{color:var(--tx-ready)}
+/* Flat playing order. 16 remains visible at once, not hidden behind pages. */
+.tv.reveal .rebrand-reveal .broadcast-order.rebrand-queue{
+  width:min(86vw,1600px);min-width:0;min-height:0;max-width:none;display:grid;
+  grid-template-columns:repeat(var(--queue-cols),minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:auto;
+  align-self:center;align-items:stretch;gap:clamp(5px,.6vw,10px);padding:0;border:0;background:none;color:var(--tx-ink);
+}
+.tv.reveal .rebrand-queue>.broadcast-kicker{grid-column:1/-1;color:var(--tx-muted);font:700 clamp(15px,1.15vw,21px)/1.05 Oswald,sans-serif;letter-spacing:.09em;margin:0}
+.tv.reveal .rebrand-reveal .rebrand-queue>div:not(.broadcast-kicker){
+  display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;
+  min-height:clamp(36px,4.8vh,52px);min-width:0;gap:clamp(4px,.45vw,8px);
+  padding:clamp(4px,.4vw,8px) 0;background:none;border:0;border-bottom:1px solid #17212935;
+  color:var(--tx-ink);font:650 clamp(16px,1.22vw,22px)/1.12 Manrope,Arial,sans-serif;
+}
+.tv.reveal .rebrand-reveal .rebrand-queue.dense-queue>div:not(.broadcast-kicker){min-height:clamp(34px,4.6vh,50px);font-size:clamp(12px,1.0vw,18px);gap:clamp(3px,.3vw,6px)}
+.tv.reveal .rebrand-reveal .rebrand-queue .pic{width:clamp(26px,2.3vw,42px);height:auto;max-height:none;aspect-ratio:1;object-fit:cover;margin:0}
+.tv.reveal .rebrand-reveal .rebrand-queue.dense-queue .pic{width:clamp(20px,1.7vw,32px)}
+.tv.reveal .rebrand-reveal .rebrand-queue>div>span{font:700 1em Oswald,sans-serif;color:var(--tx-muted)}
+.tv.reveal .rebrand-reveal .rebrand-queue b{min-width:0;overflow-wrap:anywhere;line-height:1.14;font-weight:650}
+.tv.reveal .rebrand-reveal .rebrand-queue>div.on{border-bottom:3px solid var(--tx-signal);color:var(--tx-ink);background:none;border-left:0}
+.tv.reveal .rebrand-reveal .rebrand-queue>div.on>span{color:var(--tx-signal)}
+.tv.reveal .rebrand-reveal .rebrand-queue>div.done>span{color:var(--tx-ready)}
+/* Entire original editorial frame moves; only the ivory backdrop fades. */
+.tv.reveal .broadcast-cinematic.rebrand-focus{
+  position:fixed;inset:0;z-index:80;display:block;background:none!important;
+  border:0!important;overflow:hidden;animation:none!important;
+}
+.tv.reveal .broadcast-cinematic.rebrand-focus::before{
+  content:"";position:absolute;inset:0;background:var(--tx-paper);
+  animation:rebrandFocusIn .42s ease-out both;pointer-events:none;
+}
+.tv.reveal .broadcast-cinematic.rebrand-focus.rebrand-focus-out::before{animation:rebrandFocusOut .48s ease-out both}
+.tv.reveal .broadcast-cinematic[data-cinematic-kind="card-open"].rebrand-focus .rebrand-frame-focus{
+  position:absolute;display:grid;grid-template-columns:minmax(0,.28fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);align-items:center;justify-items:stretch;align-content:stretch;
+  max-width:none;max-height:none;min-height:0;min-width:0;
+  gap:clamp(24px,3vw,60px);padding:0;margin:0;text-align:left;
+  background:var(--tx-paper);border:0;box-shadow:none;animation:none!important;
+}
+.tv.reveal[data-rebrand-focus="active"] .rebrand-reveal > .rebrand-frame{visibility:hidden!important}
+@keyframes rebrandFocusIn{from{opacity:0}to{opacity:1}}
+@keyframes rebrandFocusOut{from{opacity:1}to{opacity:0}}
+/* Override legacy ready/name ink inherited from dark TV mode. */
+.tv.reveal .rebrand-reveal .rebrand-queue>div b{color:var(--tx-ink)!important}
+.tv.reveal .rebrand-reveal .rebrand-queue>div.on b{color:var(--tx-signal)!important}
+/* Red signal sweep connects the reveal into its permanent category rule; the
+   actual atlas/participant artwork remains the focal point, never a placeholder. */
+.tv.reveal .rebrand-frame .actor-portrait{max-height:29vh}
+.tv.reveal .rebrand-frame .rebrand-feature.unsealed .dossier-art img{width:min(100%,48vh)}
+.tv.reveal .rebrand-focus:not(.rebrand-focus-out) .dossier-category::before{
+  transform-origin:right center;animation:rebrandSignal .53s cubic-bezier(.18,.8,.24,1) both;
+}
+@keyframes rebrandSignal{0%{transform:scaleX(0);opacity:0}42%{transform:scaleX(3.2);opacity:1}100%{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.tv.reveal .rebrand-focus .dossier-category::before{animation:none!important}}

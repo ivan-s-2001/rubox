@@ -45,8 +45,12 @@ export function createDutySelector(index, bank, {random = n => randomInt(n)} = {
     if (key === 'bunker.discussion.ready' && !(v.eligible > 0 && v.submitted === v.eligible)) return undefined;
     // No implicit switch to adult if the requested mode is missing.
     const mode = v.config?.audience === 'adult' ? 'adult' : 'family';
-    const poolKey = key+'|'+mode, pool = pools.get(poolKey);
-    if (!pool) return undefined;
+    const baseKey = key+'|'+mode, source = pools.get(baseKey);
+    if (!source) return undefined;
+    const open=v.config?.anonymousVote===false&&['bunker.vote.open','bunker.vote.tie'].includes(key);
+    const poolKey=open?baseKey+'|open':baseKey;
+    const pool=open?source.filter(x=>!/тайн|скрыт|аноним|секрет|не узна/iu.test(x.text)):source;
+    if(!pool.length)return undefined;
     const history = recent.get(poolKey) || [];
     let choices = pool.filter(x => !history.includes(x.id));
     if (!choices.length) choices = pool.filter(x => x.id !== history.at(-1));

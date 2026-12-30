@@ -25,6 +25,7 @@ export function lobby(id = randomUUID()) {
       rulesGuide: true,
       specialMode: "mixed",
       campVotes: true,
+      anonymousVote: true,
       pace: "standard",
       secret: true,
       risk: true,
@@ -67,6 +68,29 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     throw Error("Этот этап завершён");
   if(s.config.audience==="family"&&["join","advice"].includes(a.type)&&!familyTextAllowed(a.value))throw Error("Семейный режим: выберите выражение без ненормативной лексики и откровенных тем");
   const next = { ...s, revision: s.revision + 1 };
+  // A profile belongs to its authenticated human session, not to the leader.
+  // Keep the seat, identity and all other players' readiness untouched.
+  if (a.type === "profile") {
+    if (host || !p || p.bot === true || s.game)
+      throw Error("Профиль можно изменить только лично в лобби");
+    const value=a.value;
+    if (!value || typeof value !== "object" || Array.isArray(value) ||
+          Object.keys(value).length !== 2 ||
+          !Object.hasOwn(value,"name") || !Object.hasOwn(value,"avatar") ||
+          ["targetId","playerId","id"].some(k=>Object.hasOwn(a,k)))
+      throw Error("Недопустимый профиль");
+    const name=typeof value.name==="string" ? value.name.trim() : "";
+    if (!name || name.length>32)
+      throw Error("Недопустимое имя");
+    if (s.config.audience==="family"&&!familyTextAllowed(name))
+      throw Error("Семейный режим: выберите выражение без ненормативной лексики и откровенных тем");
+    const avatar=value.avatar;
+    if (!Number.isInteger(avatar) || avatar<1 || avatar>16 ||
+          s.roster.some(x=>x.id!==p.id && x.avatar===avatar))
+      throw Error("Выберите свободный портрет");
+    if (p.name===name && p.avatar===avatar) return s;
+    return {...next,roster:s.roster.map(x=>x.id===p.id?{...x,name,avatar,ready:false}:x)};
+  }
   if (host && a.type === "lobby" && s.game?.phase === "final")
     return {
       ...next,

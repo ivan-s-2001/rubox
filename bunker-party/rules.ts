@@ -144,6 +144,7 @@ type VoteResult = {
   tiedIds: string[];
   method: "majority" | "runoff" | "draw";
   ballots: number;
+  openBallots?: {voterId:string;targetId:string}[];
   weightBonus?: { playerId: string; applied: boolean };
   shield?: { playerId: string };
   deflection?: { playerId: string; applied: boolean };
@@ -157,6 +158,7 @@ export type Game = {
   order: string[];
   readyIds: string[];
   campVotes: boolean;
+  anonymousVote: boolean;
   stages: string[];
   roundCards: { playerId: string; card: DealtCard }[];
   results: (VoteResult & { round: number; ballot: number })[];
@@ -349,6 +351,7 @@ export function createGame({
   timing = {},
   specialMode = "abilities",
   campVotes = true,
+  anonymousVote = true,
   stages = [],
   scenarioId,
   randomSource,
@@ -362,6 +365,7 @@ export function createGame({
   timing?: Timing;
   specialMode?: SpecialMode;
   campVotes?: boolean;
+  anonymousVote?: boolean;
   stages?: string[];
   scenarioId?: string;
   randomSource?: () => number;
@@ -483,6 +487,7 @@ export function createGame({
     order: [],
     readyIds: [],
     campVotes,
+    anonymousVote: anonymousVote!==false,
     stages: stages.slice(),
     roundCards: [],
     results: [],
@@ -573,6 +578,9 @@ function voteFinished(g: Game, now: number) {
   const max = Math.max(...Object.values(counts));
   const tiedIds = g.candidates.filter((id) => counts[id] === max);
   const abstained = electorate(g).length - Object.keys(g.votes).length;
+  // In an openly configured game the final submitted ballot is visible too,
+  // even when it immediately closes the phase. Stable roster order, no timestamps.
+  const openBallots=g.anonymousVote===false ? g.players.filter(p=>Object.hasOwn(g.votes,p.id)).map(p=>({voterId:p.id,targetId:g.votes[p.id]})) : undefined;
   if (tiedIds.length > 1 && g.phase === "vote") {
     g.result = {
       counts,
@@ -581,6 +589,7 @@ function voteFinished(g: Game, now: number) {
       tiedIds,
       method: "runoff",
       ballots,
+      ...(openBallots ? {openBallots} : {}),
       weightBonus: bonus,
       ...(shield ? {shield} : {}),
       ...(deflection ? {deflection} : {}),
@@ -604,6 +613,7 @@ function voteFinished(g: Game, now: number) {
     tiedIds,
     method: tiedIds.length === 1 ? "majority" : "draw",
     ballots,
+    ...(openBallots ? {openBallots} : {}),
     weightBonus: bonus,
     ...(shield ? {shield} : {}),
     ...(deflection ? {deflection} : {}),
@@ -1209,6 +1219,7 @@ export function getPublicView(g: Game, roster: Roster) {
     ballot: g.ballot,
     schedule: g.schedule.slice(),
     campVotes: g.campVotes,
+    anonymousVote: g.anonymousVote!==false,
     quorum: quorum(g),
     hasVote: hasVote(g),
     roundCards: structuredClone(g.roundCards),
@@ -1258,6 +1269,12 @@ export function getPublicView(g: Game, roster: Roster) {
         seat: r?.seat,
         alive: p.alive,
         ready: votePhase ? false : ready(p.id),
+        // A public readiness indicator is not a ballot. Never expose target,
+        // choice, weight or submission order before the aggregate result.
+        ...(votePhase ? {ballotState: !(p.alive || g.campVotes) || !g.candidates.some(id=>id!==p.id)
+          ? "ineligible" : Object.hasOwn(g.votes,p.id) ? "submitted" : "pending",
+          ...(g.anonymousVote===false && Object.hasOwn(g.votes,p.id) && g.candidates.includes(g.votes[p.id])
+            ? {ballotTargetId:g.votes[p.id]} : {})} : {}),
         revealed: p.cards.filter((c) => c.revealed).map((c) => ({ ...c })),
       };
     }),

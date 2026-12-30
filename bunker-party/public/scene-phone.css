@@ -1,0 +1,408 @@
+/* SHLYUZ · Personal field clipboard. The paper is a physical, illustrated
+ * object, not a series of website panels. Nine-slice preserves original
+ * clip/corners/edge art while the blank writing surface grows with dossiers.
+ * This retains the verified structure & server actions of the phone client. */
+body.phone{
+ --mobile-bg:#e9dfc6;--mobile-surface:#e9dfc6;--mobile-ink:#262921;--mobile-muted:#534b3a;--mobile-line:#61553f66;--mobile-gold:#6e481a;
+ --signal:#795020;--signal-ok:#2c6352;--signal-ink:#262921;--signal-white:#f2e7cb;
+ background:#222b25;color:#262921;
+}
+body.phone #scene{background:#242d28 url(a/tile_riveted_olive_steel.webp) center/220px!important;background-image:url(a/tile_riveted_olive_steel.webp)!important}
+body.phone #scene::after{display:block!important;background:#222c28a8!important}
+body.phone main{
+ width:min(100%,560px);min-height:100dvh;margin:0 auto;
+ border:solid transparent;
+ border-width:76px 31px 49px;
+ border-image:url(a/bg_phone_clipboard_9x16.webp) 274 82 182 82 fill stretch;
+ background:none;color:#262921;box-shadow:none;padding:0 6px 6px;gap:15px;
+}
+body.phone main:has(nav){padding-bottom:calc(67px + env(safe-area-inset-bottom))}
+body.phone header{border:0;border-bottom:1px solid #695a3daa;padding-bottom:7px;min-height:42px}
+body.phone header .brand{
+ border:2px solid #594d36;outline:1px solid #594d3640;outline-offset:3px;
+ background:none;color:#51432e;padding:3px 6px 5px;
+ font:700 clamp(21px,5.9vw,28px)/1 Oswald,Arial,sans-serif;letter-spacing:-.03em;transform:rotate(-3deg)
+}
+body.phone header>small:nth-child(2){font:700 11px/1.2 Manrope,Arial,sans-serif;color:#544932;letter-spacing:.025em;overflow-wrap:anywhere}
+body.phone header .phone-identity .pic{width:37px;height:37px;background:none;border:0;object-fit:contain}
+body.phone header .phone-identity span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#262921;line-height:1.2}
+body.phone header .phone-identity{max-width:123px!important}
+body.phone .phone-panel,body.phone[data-theme="new-year"] .phone-panel{background:none;border:0;border-image:none;padding:0;gap:13px}
+body.phone .phone-heading>h2,body.phone .phone-join .phone-heading>h2{
+ font:700 clamp(34px,9vw,43px)/1.02 Oswald,Arial,sans-serif;letter-spacing:-.025em;color:#262921;text-shadow:none;
+}
+body.phone .phone-heading .phone-kicker{color:#694918;letter-spacing:.07em;font:800 12px/1.3 Manrope,Arial,sans-serif}
+body.phone .phone-heading .phone-kicker .glyph{display:inline-block;width:20px;height:20px;object-fit:contain}
+body.phone .phone-kicker{color:#53452d;font:800 12px/1.3 Manrope,Arial,sans-serif;letter-spacing:.04em}
+body.phone .phone-panel p,body.phone .phone-join p,body.phone .phone-hint,body.phone .phone-notice{
+ color:#262921!important;text-shadow:none;font:500 16px/1.4 Manrope,Arial,sans-serif!important
+}
+body.phone .phone-panel .phone-muted{color:#504a3c!important}
+body.phone .phone-enrollment{gap:7px}
+body.phone .phone-enrollment label{font:800 14px/1.25 Manrope,Arial,sans-serif;color:#514325}
+body.phone .phone-enrollment input,body.phone[data-theme="new-year"] .phone-enrollment input{
+ background:#f6ebd0;border:1px solid #87704a;border-bottom:2px solid #614d2a;border-radius:1px;padding:8px;
+ font:700 16px/1.3 Manrope,Arial,sans-serif;color:#272821;min-height:46px;box-shadow:inset 0 1px 3px #8f754f22;
+}
+body.phone .phone-enrollment input::placeholder{color:#5b5546}
+body.phone .phone-join .pick{gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+body.phone .phone-join .pick button,body.phone[data-theme="new-year"] .phone-join .pick button{
+ border:0;background:#b9ab8799;padding:2px;box-shadow:0 1px 2px #4c43263d;border-radius:2px;min-width:44px;min-height:44px;
+}
+body.phone .phone-join .pick button img{max-height:62px;padding:0;object-fit:contain;width:100%}
+body.phone .phone-join .pick button.sel{border:2px solid #936021;background:#b48847;box-shadow:0 0 0 1px #694618}
+body.phone .phone-join .pick button.sel:after{background:#765021;color:#fff4d9;border:1px solid #b99051;content:"✓";line-height:20px;width:20px;height:20px}
+body.phone .phone-join .pick button:disabled{opacity:.48;filter:grayscale(.85)}
+/* Amber metal switch, illustrated from existing set. Ink shown directly on
+   gold plate; secondary commands are written on paper or olive instrument.
+   Red is reserved for destructive actions, never UI branding. */
+body.phone button:is(.wide,.danger):not(.row),body.phone[data-theme="new-year"] button:is(.wide,.danger):not(.row){
+ border:1px solid #786644;border-image:none;border-radius:0;background:#dfd0ac url(a/list_row_manila_paper.webp) center/100% 100%;
+ color:#262921;box-shadow:0 1px 2px #5b4b3026;padding:10px 8px;min-height:48px;
+ font:800 15px/1.28 Manrope,Arial,sans-serif;letter-spacing:0;text-shadow:none;
+}
+body.phone button:is(.wide.gold,.phone-primary),body.phone[data-theme="new-year"] button:is(.wide.gold,.phone-primary){
+ border:8px solid transparent;border-image:url(a/btn_amber_normal.webp) 21% 15% fill stretch;
+ background:none;color:#281d0b;text-shadow:none;box-shadow:0 2px 3px #433b2873;
+ font:800 16px/1.2 Manrope,Arial,sans-serif;min-height:54px;padding:6px 5px;
+}
+body.phone button:is(.wide.gold,.phone-primary):is(:hover,:focus-visible),body.phone[data-theme="new-year"] button:is(.wide.gold,.phone-primary):is(:hover,:focus-visible){border-image-source:url(a/btn_amber_hover.webp)}
+body.phone button:is(.wide.gold,.phone-primary):active,body.phone[data-theme="new-year"] button:is(.wide.gold,.phone-primary):active{border-image-source:url(a/btn_amber_pressed.webp)}
+body.phone button.wide.phone-secondary,body.phone[data-theme="new-year"] button.wide.phone-secondary{border:1px solid #6f5c3c;background:#e4d4b0;color:#29271e;box-shadow:none;min-height:46px}
+body.phone button.danger:not(.row),body.phone[data-theme="new-year"] button.danger:not(.row){border:1px solid #88452b;background:#ead4b5;color:#6b2619;min-height:44px;box-shadow:none;padding:8px}
+body.phone button:is(.wide,.danger,.phone-primary):disabled,body.phone[data-theme="new-year"] button:is(.wide,.danger,.phone-primary):disabled{border:1px solid #9c9172;border-image:none;background:#d3c7ac;color:#5a574b;box-shadow:none;min-height:48px;opacity:.86}
+body.phone button[data-key=join][aria-busy=true]{background:#d7c79b;color:#29271e;border:1px solid #796241}
+body.phone .phone-status,body.phone .phone-status:not(:has(.hostMenu)){
+ background:#e9dfc6;border-top:1px solid #6e5d3b;border-bottom:1px solid #6e5d3b;padding:5px 0;gap:5px;min-height:44px;box-shadow:none;color:#262921;
+}
+body.phone .phone-status:has(.hostMenu){box-shadow:0 4px 0 #e9dfc6}
+body.phone .phone-round{font:700 17px/1 Oswald,Arial,sans-serif;color:#4f402a}
+body.phone .phone-round b{color:#6e481a;font-size:25px}
+body.phone .phone-status small{color:#262921;font-size:13px;font-weight:800}
+body.phone .phone-status .hostMenu{background:#303e33;border:1px solid #17291e;color:#f6ead1;min-height:44px;font:800 12px/1.2 Manrope,Arial,sans-serif;padding:4px 7px;box-shadow:0 1px 2px #594d36a6}
+body.phone .phone-status #timer:not(:empty){font:700 22px/1 Oswald,Arial,sans-serif;color:#772b1c}
+body.phone .phone-brief{color:#262921;background:none;border-left:3px solid #89632b}
+body.phone .phone-brief b,body.phone .phone-brief small,body.phone .phone-brief i{color:#51452d}
+body.phone .phone-progress{height:9px;background:#a79c7a77;border:1px solid #83734d55}
+body.phone .phone-progress span{background:#4b6a48;box-shadow:inset 0 1px 1px #fff3;min-height:8px}
+body.phone .phone-count{color:#352d1d;font:800 16px/1.25 Manrope,Arial,sans-serif}
+body.phone .phone-roster,body.phone .phone-summary-panel,body.phone .phone-testing-tools{border-top:2px solid #756342!important}
+body.phone .phone-roster>.phone-kicker,body.phone .phone-summary-panel>.phone-kicker{color:#4b422f;font:700 22px/1.15 Oswald,Arial,sans-serif}
+body.phone .phone-roster>.phone-kicker .glyph,body.phone .phone-summary-panel>.phone-kicker .glyph{display:inline-block;width:24px;height:24px}
+body.phone .phone-person.row,body.phone dialog .phone-person.row{border-bottom:1px solid #6c5e3d55;background:none;color:#262921;gap:8px;min-height:60px}
+body.phone .phone-person>.pic,body.phone .phone-vote .phone-person .pic{object-fit:contain;background:none;border:none}
+body.phone .phone-person-name b,body.phone .phone-vote .phone-person-name b{color:#29281f;font-weight:800}
+body.phone .phone-roster-status{color:#355840}
+body.phone .phone-offline{color:#752d1c}
+body.phone .phone-turn-person{border-bottom:2px solid #5b4b30;grid-template-columns:64px minmax(0,1fr);gap:10px;padding-block:5px 9px}
+body.phone .phone-turn-person>.pic,body.phone .phone-elimination .phone-turn-person>.pic{
+ object-fit:contain;width:64px;height:72px;background:none;border:0;border-image:none;filter:none;
+}
+body.phone .phone-turn-person b{color:#29281f;font:700 clamp(28px,7vw,39px)/1.02 Oswald,Arial,sans-serif;letter-spacing:-.02em}
+body.phone .phone-turn-mine b{color:#5e3e18}
+body.phone .phone-turn-person .phone-kicker{color:#665330;font-size:12px}
+body.phone .phone-turn-person .phone-kicker .glyph{display:inline-block;width:20px;height:20px}
+body.phone .phone-card-list{gap:8px}
+body.phone .phone-turn-open .phone-revealed-card,body.phone[data-theme="new-year"] .phone-turn-open .phone-revealed-card{
+ background:#f1e4c7 url(a/tile_aged_manila_paper.webp) center/240px;border:5px solid transparent;
+ border-image:url(a/frame_hollow_brass.webp) 34/5px stretch;color:#262921;text-shadow:none;box-shadow:0 2px 4px #69593854;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:12px;min-height:131px;
+}
+body.phone .phone-turn-open .phone-revealed-card .ico{width:100%;height:auto;max-height:120px;object-fit:contain}
+body.phone .phone-turn-open .phone-revealed-card h2{color:#2e2b21;font:700 clamp(24px,6.8vw,33px)/1.08 Oswald,Arial,sans-serif;text-shadow:none;overflow-wrap:anywhere}
+body.phone .phone-turn-open .phone-revealed-card .phone-kicker,body.phone[data-theme="new-year"] .phone-turn-open .phone-revealed-card .phone-kicker{color:#6c4a1b}
+body.phone .phone-card.row,body.phone[data-theme="new-year"] .phone-card.row,
+body.phone .phone-card.row.open,body.phone[data-theme="new-year"] .phone-card.row.open{background:none;border:0;border-bottom:1px solid #75654366;border-image:none;box-shadow:none;gap:10px;min-width:0;padding:9px 0;min-height:70px;color:#262921}
+body.phone .phone-turn-own.phone-turn-choose .phone-card.open,
+body.phone[data-theme="new-year"] .phone-turn-own.phone-turn-choose .phone-card.open,
+body.phone dialog .phone-card.row.open,body.phone[data-theme="new-year"] dialog .phone-card.row.open{
+ border:4px solid transparent;border-image:url(a/frame_hollow_brass.webp) 34/4px stretch;
+ background:#ebd9b2 url(a/tile_aged_manila_paper.webp) center/230px;
+ box-shadow:0 2px 3px #6a52343d;padding:8px;min-height:82px;margin:0;
+}
+body.phone .phone-card.row .ico{width:51px;height:51px}
+body.phone .phone-card.row .phone-card-copy b,body.phone[data-theme="new-year"] .phone-card.row.open .phone-card-copy b{font:800 17px/1.28 Manrope,Arial,sans-serif;color:#262921}
+body.phone .phone-card.row .phone-card-copy small,
+body.phone .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-copy small,
+body.phone[data-theme="new-year"] .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-copy small{color:#625130}
+body.phone .phone-card.row .phone-card-state,body.phone[data-theme="new-year"] .phone-card.row.open .phone-card-state{color:#594e37;background:none;padding:0}
+body.phone .phone-card.row.open .phone-card-state,body.phone .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-state,
+body.phone[data-theme="new-year"] .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-state{color:#684318}
+body.phone .phone-card.row.shown .phone-card-state{color:#2c6352}
+body.phone .phone-catastrophe,body.phone[data-theme="new-year"] .phone-catastrophe{padding:0;gap:11px}
+body.phone .phone-catastrophe .phone-cat-image{width:100%;height:clamp(128px,25svh,210px);border:4px solid #e8dcc0;box-shadow:0 1px 5px #6553337a;transform:rotate(-1deg);object-fit:cover}
+body.phone .phone-catastrophe .phone-heading h2{font-size:clamp(31px,9vw,42px)}
+body.phone .phone-shelter .phone-heading,body.phone .phone-round-intro .phone-heading,body.phone .phone-briefing .phone-heading{border-bottom:2px solid #756342}
+body.phone .phone-shelter .spec>div,body.phone dialog .spec>div{background:#ddcdaa88;border:0;border-top:2px solid #89764e;color:#262921;text-shadow:none;padding:9px 7px}
+body.phone .phone-round-intro .plans>small,body.phone dialog .plans>small{color:#634718}
+body.phone .phone-round-intro .plans>.unit,body.phone dialog .plans>.unit{border-bottom:1px solid #75654366;color:#262921}
+body.phone .phone-schedule>div{border:0;border-top:2px solid #756342;background:#d9c9a677;padding:5px;color:#262921}
+body.phone .phone-schedule b{color:#6b4c20}
+body.phone .phone-rule-item{border-color:#75654366}
+body.phone .phone-rule-item .glyph{width:42px;height:42px;object-fit:contain}
+body.phone .phone-rule-item b{color:#29281f}
+body.phone .phone-rules-actions{gap:7px}
+body.phone .phone-cue{background:#d9c9a688;border-left:4px solid #937039;color:#29281f!important}
+body.phone .phone-voice-wait{color:#29281f!important}
+body.phone .phone-turn .emotes button{background:#dfd0ad;border:1px solid #8a7956;min-height:44px;border-radius:2px}
+body.phone .phone-reaction-label{color:#554b36}
+body.phone .phone-summary-entry{border-bottom:1px solid #75654366;background:none}
+body.phone .phone-summary-card{background:#dfcfae88;border:0;border-left:3px solid #927b50;color:#262921;padding:8px}
+body.phone .phone-summary-card b{color:#262921}
+body.phone .phone-summary-card small{color:#665330}
+body.phone .phone-vote .phone-heading h2{color:#342b1e;font-size:clamp(35px,10vw,45px)}
+body.phone .phone-vote .phone-heading .phone-kicker{color:#704523}
+body.phone .phone-vote .phone-person-list{border-top:2px solid #756342}
+body.phone .phone-vote .phone-person .danger{min-width:79px;padding:7px 5px;color:#6c271b;font-size:14px}
+body.phone .phone-ballot-receipt{background:#344f3d url(a/tile_riveted_olive_steel.webp) center/140px;background-blend-mode:multiply;
+ border:4px solid transparent;border-image:url(a/frame_hollow_olive_steel.webp) 34/4px stretch;color:#f4ead1;padding:13px;
+ box-shadow:0 2px 3px #685d406b}
+body.phone .phone-ballot-receipt p,body.phone .phone-ballot-receipt b{color:#f4ead1!important}
+body.phone .phone-vote-submitted .phone-heading h2,body.phone .phone-vote-submitted .phone-heading .phone-kicker{color:#285544}
+body.phone .phone-elimination .phone-turn-person h2{color:#6e3224;font:700 clamp(31px,8.5vw,41px)/1 Oswald,Arial,sans-serif}
+body.phone .phone-verdict-personal{border-left:4px solid #476844;background:#d1d9bc;color:#29281f!important}
+body.phone .phone-verdict-personal.expelled{background:#e2c6a9;border-color:#82432e;color:#29281f!important}
+body.phone .phone-result-list{border-top:2px solid #756342}
+body.phone .phone-result-list strong{color:#51432b}
+body.phone .phone-final #crew,body.phone .plan-board{border-top:2px solid #756342}
+body.phone .phone-final .phone-goal-result,body.phone .plan-board .phone-goal-result{border-bottom:1px solid #75654366;color:#262921}
+body.phone .plan-board .plan-winner{background:#c9d4b8;border-left:4px solid #3c6348}
+body.phone .plan-receipt{background:#c9d4b8;border-left:4px solid #3c6348}
+body.phone :is(.phone-threat textarea,input,select,textarea){background:#f3e7ca;color:#29281f;border:1px solid #8b7651}
+body.phone .plan-tools button{border:1px solid #8b7651;color:#29281f;background:#e0d1af}
+body.phone .phone-special-list .phone-special,body.phone[data-theme="new-year"] .phone-special-list .phone-special{
+ background:#eadbbc url(a/tile_aged_manila_paper.webp) center/230px;
+ border:4px solid transparent;border-image:url(a/frame_hollow_brass.webp) 34/4px stretch;box-shadow:0 2px 3px #6b58374d;
+ padding:11px;gap:8px;color:#29281f;grid-template-columns:62px minmax(0,1fr);
+}
+body.phone .phone-special-list .phone-special>.special{width:62px;height:62px}
+body.phone .phone-special-list .phone-special h3{color:#29281f;font:700 23px/1.1 Oswald,Arial,sans-serif;overflow-wrap:anywhere}
+body.phone .phone-special-list .phone-special>.phone-kicker{color:#5d4b28}
+body.phone .phone-special-list .phone-special>p,body.phone .phone-special-list .phone-special label{color:#29281f!important}
+body.phone .phone-special-list .phone-special .phone-inspected,body.phone .phone-ability-private{
+ border:1px dashed #416047;background:#d6ddbf;color:#29281f;
+}
+body.phone .phone-ability-effect{border:4px solid transparent;border-image:url(a/frame_hollow_brass.webp) 34/4px stretch;
+ background:#e9d8b7 url(a/tile_aged_manila_paper.webp) center/240px;box-shadow:0 2px 3px #69583866;color:#29281f;
+}
+body.phone .phone-ability-effect :is(.ability-before,.ability-after) span,body.phone .phone-ability-private :is(.ability-before,.ability-after) span{color:#29281f}
+body.phone .phone-ability-effect .ability-after span,body.phone .phone-ability-private .ability-after span{color:#235643}
+body.phone .phone-card-help,body.phone .phone-notice{background:#ddcdaa;color:#29281f!important;border-left-color:#8e6940}
+body.phone .phone-testing-tools .bot-controls h3{color:#5a4628}
+body.phone .phone-host-options button{font-size:14px!important}
+body.phone :is(.host,.receipt){background:#ded0ad;color:#29281f!important;border-left:3px solid #877348}
+body.phone nav{
+ width:min(calc(100% - 14px),546px);bottom:env(safe-area-inset-bottom);background:#26332c url(a/tile_riveted_olive_steel.webp) center/150px;
+ background-blend-mode:multiply;border:5px solid transparent;border-image:url(a/frame_hollow_olive_steel.webp) 34/5px stretch;
+ box-shadow:0 -4px 9px #11180f5e;color:#f6ecd2;padding:4px 1px;gap:2px;
+}
+body.phone nav button{border:0;background:none;color:#f6ecd2;min-height:54px;font:700 12px/1.18 Manrope,Arial,sans-serif;text-shadow:0 1px 2px #111a16}
+body.phone nav button+button{border-left:1px solid #a48f5c66}
+body.phone nav .glyph{width:25px;height:25px}
+body.phone nav button:active{background:#785d31;color:#f9efd6}
+body.phone.threat nav{width:100%;background:#29352c}
+body.phone.threat main{padding-bottom:8px}
+body.phone dialog{
+ width:min(calc(100% - 24px),520px);border:7px solid transparent;border-image:url(a/frame_hollow_brass.webp) 34/7px stretch;
+ background:#e9ddbd url(a/tile_aged_manila_paper.webp) center/260px;color:#29281f;box-shadow:0 6px 22px #172119a8;
+ border-radius:0;padding:11px;max-height:calc(93dvh - env(safe-area-inset-top));
+}
+body.phone dialog .close{color:#fff3d4;background:#34443a;border:1px solid #253126;min-width:44px;min-height:44px;font-size:18px}
+body.phone dialog h2{color:#29281f;font:700 clamp(28px,8.2vw,40px)/1.06 Oswald,Arial,sans-serif;letter-spacing:-.015em}
+body.phone dialog p,body.phone dialog h3{color:#29281f!important}
+body.phone dialog .row:not(.phone-card){color:#29281f;border-bottom:1px solid #75654377}
+body.phone dialog .row b,body.phone dialog .row small{color:#29281f}
+body.phone dialog .row button{color:#29281f;border:1px solid #887554;background:#e3d3b3}
+body.phone dialog[data-menu="settings"] button[data-key^="set:"],
+body.phone[data-theme="new-year"] dialog[data-menu="settings"] button[data-key^="set:"]{
+ color:#29281f;background:none;border-bottom:1px solid #75654377;min-height:52px;padding:10px 0
+}
+body.phone dialog[data-menu="settings"]>p.hint,body.phone dialog p.hint,body.phone .hint,body.phone .receipt,
+body.phone dialog .phone-card-help{color:#29281f!important;background:#ddcdaa;border-left-color:#8e6940}
+body.phone dialog[data-menu="settings"] h3{border-top:2px solid #756342;color:#5a4628}
+body.phone .audio-controls{border-color:#756342;color:#29281f}
+body.phone .audio-controls input[type=range]{accent-color:#43674f}
+body.phone .audio-controls output{color:#285544}
+body.phone #toast:not(:empty){background:#713e27;color:#fff3d4;border:1px solid #946d43;box-shadow:0 2px 4px #111a1655}
+body.phone button:focus-visible,body.phone input:focus-visible,body.phone select:focus-visible,body.phone textarea:focus-visible{outline:3px solid #365c4d;outline-offset:2px}
+body.phone main>small:has(.seal){color:#6e3224}
+/* Physical edge width tracks screen width. Keep content clear of clip and
+   nav on small screens; never squash portraits below 44px controls. */
+@media(max-width:370px){
+ body.phone main{width:100%;border-width:64px 21px 42px;padding-inline:5px;gap:12px}
+ body.phone header .brand{font-size:21px;padding:3px 5px 4px}
+ body.phone header .phone-identity{max-width:118px!important}
+ body.phone header .phone-identity .pic{width:29px;height:29px}
+ body.phone .phone-panel,body.phone[data-theme="new-year"] .phone-panel{gap:10px}
+ body.phone .phone-turn-person{grid-template-columns:57px minmax(0,1fr);gap:8px}
+ body.phone .phone-turn-person>.pic,body.phone .phone-elimination .phone-turn-person>.pic{width:57px;height:62px}
+ body.phone .phone-turn-open .phone-revealed-card{min-height:115px;padding:8px;gap:8px}
+ body.phone .phone-vote .phone-person .pic{width:35px;height:35px}
+ body.phone .phone-vote .phone-person .danger{min-width:71px}
+}
+@media(max-width:370px) and (max-height:640px) and (orientation:portrait){
+ body.phone main{border-top-width:56px;padding-top:0;}
+ body.phone.lobby header{min-height:38px;padding-bottom:4px}
+ body.phone .phone-join{gap:8px}
+ body.phone .phone-join .phone-heading>h2{font-size:32px}
+ body.phone .phone-enrollment{gap:5px}
+ body.phone .phone-enrollment input{min-height:44px;padding:8px}
+ body.phone .phone-join .pick{gap:5px}
+ body.phone .phone-join .pick button img{max-height:45px}
+ body.phone .phone-join button[data-key=join]{min-height:48px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.phone main{width:min(100%,680px);border-width:54px 27px 32px;padding-inline:6px;}
+ body.phone .phone-join .pick{grid-template-columns:repeat(8,minmax(0,1fr))}
+ body.phone .phone-join .pick button img{max-height:43px}
+ body.phone nav{width:min(calc(100% - 14px),666px)}
+ body.phone nav button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){body.phone *{transition:none!important;scroll-behavior:auto!important}}
+/* A long winter description belongs below its icon/title rather than a
+   100px text column. The card keeps a proper stage-sized action area.
+   The permanently available Bunker navigation replaces duplicated brief
+   during the active reveal. */
+body.phone.reveal .phone-brief{display:none}
+body.phone .phone-turn-open .phone-revealed-card,
+body.phone[data-theme="new-year"] .phone-turn-open .phone-revealed-card{
+ grid-template-columns:74px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;
+}
+body.phone .phone-turn-open .phone-revealed-card>div{display:contents}
+body.phone .phone-turn-open .phone-revealed-card>.ico{grid-column:1;grid-row:1/span 2;align-self:center;width:74px;height:74px;max-height:none;object-fit:contain}
+body.phone .phone-turn-open .phone-revealed-card .phone-kicker{grid-column:2;grid-row:1;align-self:end}
+body.phone .phone-turn-open .phone-revealed-card h2{grid-column:2;grid-row:2;align-self:start;margin:0}
+body.phone .phone-turn-open .phone-revealed-card .winter-card-note{grid-column:1/-1;grid-row:3;color:#4a4b38!important;font-size:15px!important;line-height:1.35!important}
+body.phone .phone-roster-status{max-width:none;white-space:nowrap;flex-shrink:0;gap:4px;}
+@media(max-width:370px){
+ body.phone main{padding-inline:7px;}
+ body.phone .phone-roster-status{font-size:12px}
+ body.phone .phone-roster-status .glyph{width:15px;height:15px}
+ body.phone .phone-turn-open .phone-revealed-card{grid-template-columns:58px minmax(0,1fr)}
+ body.phone .phone-turn-open .phone-revealed-card>.ico{width:58px;height:58px}
+}
+/* Approved atlas mat: all cutout glyphs are printed on the same small
+   rectangle as artwork cards. Full-bleed illustrations and the preframed
+   portrait assets deliberately keep their source edges untouched. */
+body.phone img:is(.glyph,.ico,.special,.reaction,.ability-effect-icon,.atlas-illustration){
+ box-sizing:border-box;background-color:#e9e1ce;border:1px solid #a48c63;
+ border-radius:1px;padding:2px;box-shadow:none;object-fit:contain;filter:none;
+}
+body.phone .phone-kicker .glyph,body.phone .phone-roster-status .glyph{padding:1px}
+body.phone img:is(.pic,.phone-cat-image){background-color:transparent;padding:0}
+/* Explicit writing-surface fallback if an asset is unavailable, also keeps
+   computed accessibility contrast anchored to the actual pale paper rather
+   than the dark environmental layer behind this physical object. */
+body.phone main{background-color:#e9dfc6;background-clip:padding-box}
+/* Final personal goal is printed on the same writing surface, not an
+   inherited amber-on-dark headline. Preserve 4.5:1 on the actual paper. */
+body.phone .phone-final .phone-goal-result h3,
+body.phone .phone-final .plan-board .phone-goal-result h3{
+ color:#29281f;text-shadow:none;
+}
+/* Revised illustration mount: actual aging/manila material from the game's
+   atlas, warm bronze hairline rather than an arbitrary flat pale tile.
+   The image occupies almost the entire mount; preserve original alpha/shape.
+   Portraits, seals, full-scene artwork and backgrounds are not altered. */
+body.phone img:is(.glyph,.ico,.special,.reaction,.ability-effect-icon,.atlas-illustration){
+ background-color:#e3d2af;background-image:url(a/tile_aged_manila_paper.webp);
+ background-position:center;background-size:142px 142px;
+ border:1px solid #9b815b;border-radius:1px;padding:1px;
+ box-shadow:inset 0 0 0 1px #b19d7240;object-fit:contain;filter:none;
+}
+body.phone .phone-kicker .glyph,body.phone .phone-roster-status .glyph,body.phone nav .glyph{
+ padding:0;background-size:80px 80px;border-color:#93805b;
+}
+body.phone img:is(.pic,.phone-cat-image){background-color:transparent;background-image:none;padding:0}
+/* True illustrated mounting frame from the same material set. Its source
+   has an alpha-transparent center; a 9-slice retains the actual illustrated
+   corners at different icon sizes. Thin controls keep their original art
+   footprint, larger card artwork gets a visible brass mounting edge.
+   Seasonal files use the exact parallel asset root, including the frost. */
+body.phone{
+ --phone-icon-frame:url(a/frame_hollow_brass.webp);
+ --phone-icon-paper:url(a/tile_aged_manila_paper.webp);
+}
+body.phone[data-theme="new-year"]{
+ --phone-icon-frame:url(new/a/frame_hollow_brass.webp);
+ --phone-icon-paper:url(new/a/tile_aged_manila_paper.webp);
+}
+body.phone img:is(.glyph,.ico,.special,.reaction,.ability-effect-icon,.atlas-illustration){
+ border:3px solid transparent;
+ border-image:var(--phone-icon-frame) 34/3px/0 stretch;
+ border-radius:0;background-image:var(--phone-icon-paper);background-clip:padding-box;
+ padding:0;box-shadow:none;
+}
+body.phone .phone-kicker .glyph,body.phone .phone-roster-status .glyph,
+body.phone nav .glyph,body.phone .hostMenu .glyph,body.phone .phone-status .glyph{
+ border-width:2px;border-image-width:2px;background-size:80px 80px;
+}
+body.phone .phone-card .ico,body.phone .phone-summary-card .ico{
+ border-width:4px;border-image-width:4px;
+}
+body.phone .phone-revealed-card .ico,body.phone .phone-special .special,
+body.phone .phone-action-power>.special,body.phone .phone-rule-item .glyph{
+ border-width:5px;border-image-width:5px;
+}
+body.phone .phone-ballot-receipt>.glyph{border-width:5px;border-image-width:5px}
+body.phone .phone-ability-effect img:is(.ability-effect-icon,.ico),
+body.phone .phone-ability-private img:is(.ability-effect-icon,.ico){border-width:4px;border-image-width:4px}
+body.phone img:is(.pic,.phone-cat-image){border-image:none;background-image:none}
+/* Identity-marker tier uses the separate hand-illustrated transparent heads.
+   Do not mount them on card backing, stamp a frame around them, or substitute
+   the small crop for a large personal portrait in the reveal/elimination scene. */
+body.phone header .phone-identity>.mini-portrait,
+body.phone .row>.mini-portrait{
+ background:none!important;background-image:none!important;border:0!important;
+ border-image:none!important;box-shadow:none!important;border-radius:0!important;
+ padding:0!important;object-fit:contain;filter:none;flex:none;margin:0;
+}
+body.phone header .phone-identity>.mini-portrait{width:37px;height:37px}
+body.phone .row>.mini-portrait{width:41px;height:41px}
+body.phone .phone-vote .phone-person>.mini-portrait{width:42px;height:42px}
+body.phone .phone-result-list .phone-person>.mini-portrait{width:40px;height:40px}
+body.phone .phone-action-confirm .phone-person>.mini-portrait{width:47px;height:47px}
+@media(max-width:370px){
+ body.phone header .phone-identity>.mini-portrait{width:30px;height:30px}
+ body.phone .row>.mini-portrait{width:36px;height:36px}
+ body.phone .phone-vote .phone-person>.mini-portrait{width:36px;height:36px}
+}
+body.phone dialog:has(.journal-open-votes) article,body.phone dialog .journal-entry{
+ background:none;border:0;border-bottom:1px solid #75654366;box-shadow:none;
+ color:#29281f;text-shadow:none;padding:12px 0;margin:0;
+ font:700 16px/1.4 Manrope,Arial,sans-serif;overflow-wrap:anywhere;min-width:0;
+}
+body.phone dialog:has(.journal-open-votes) article>small,body.phone dialog .journal-entry>small{
+ color:#625130;font:800 13px/1.3 Manrope,Arial,sans-serif;letter-spacing:0;
+}
+body.phone .journal-open-votes{margin-top:9px;color:#29281f;min-width:0}
+body.phone .journal-open-votes>summary{
+ min-height:44px;padding:11px 6px;cursor:pointer;background:#ddcdaa88;border:0;border-top:1px solid #89764e;
+ color:#29281f;font:800 16px/1.35 Manrope,Arial,sans-serif;overflow-wrap:anywhere;
+}
+body.phone .journal-open-votes>summary:focus-visible{outline:3px solid #365c4d;outline-offset:1px}
+body.phone .journal-open-votes>ul{
+ margin:0;padding:0 6px;list-style:none;background:transparent;color:#29281f;min-width:0;
+}
+body.phone .journal-open-votes li{
+ padding:10px 0;border-bottom:1px solid #75654355;min-width:0;
+ color:#29281f;font:600 16px/1.35 Manrope,Arial,sans-serif;overflow-wrap:anywhere;
+}
+/* Explicit journal dialog identity also fixes the secret-result entries,
+   which intentionally have no public open-vote details element. */
+body.phone dialog[data-menu="journal"] article{
+ background:none;border:0;border-bottom:1px solid #75654366;
+ box-shadow:none;color:#29281f;text-shadow:none;padding:12px 0;margin:0;
+ font:700 16px/1.4 Manrope,Arial,sans-serif;overflow-wrap:anywhere;min-width:0;
+}
+body.phone dialog[data-menu="journal"] article>small{
+ color:#625130;font:800 13px/1.3 Manrope,Arial,sans-serif;letter-spacing:0;
+}
+body.phone .journal-open-votes>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;
+}
+body.phone .journal-open-votes>summary::-webkit-details-marker{display:none}
+body.phone .journal-open-votes>summary::after{
+ content:"＋";flex:none;color:#694918;font:700 19px/1 Manrope,Arial,sans-serif;
+}
+body.phone .journal-open-votes[open]>summary::after{content:"−"}
