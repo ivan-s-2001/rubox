@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
-import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync,cpSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -16,7 +16,8 @@ const root=fileURLToPath(new URL("./voicebank/",import.meta.url));
 const silence={split:()=>null,render:async()=>null};
 const sha=x=>createHash("sha256").update(x).digest("hex");
 test('real dispatcher WAVs, matching TV captions, no speech during defense or player turns',async()=>{
-  const bank=withDispatcher(silence,root),tts=createBankTTS({bank});
+  const dir=mkdtempSync(join(tmpdir(),'legacy-dispatcher-'));cpSync(join(root,'dispatcher'),join(dir,'dispatcher'),{recursive:true});
+  const bank=withDispatcher(silence,dir),tts=createBankTTS({bank});
   tts.setEnabled(true,true);
   for(const [id,{text,sha256}] of Object.entries(clips)){
     const wav=await bank.render(text);
@@ -30,6 +31,7 @@ test('real dispatcher WAVs, matching TV captions, no speech during defense or pl
     assert.equal(tts.media(tv.mediaId),null);
   }
   tts.close();
+  rmSync(dir,{recursive:true,force:true});
   assert.equal(bank.line("bunker.vote.defense",{}),undefined);
   assert.equal(bank.line("bunker.reveal.card-open",{}),undefined);
   assert.equal(withDispatcher(silence,join(root,"absent")).line("bunker.vote.tie",{}),undefined);
@@ -40,7 +42,8 @@ test('real dispatcher WAVs, matching TV captions, no speech during defense or pl
   for(let n=0;n<3;n++)assert.equal(bank.line("bunker.vote.open",{results:Array(n)}),clips["vote-"+(n+1)].text);
 });
 test('eight winter challenges use their own recordings and preserve full visible questions',()=>{
-  const questions=new Set(),bank=withDispatcher(silence,root);
+  const dir=mkdtempSync(join(tmpdir(),'legacy-winter-'));cpSync(join(root,'dispatcher'),join(dir,'dispatcher'),{recursive:true});
+  const questions=new Set(),bank=withDispatcher(silence,dir);
   for(let i=1;i<=8;i++){
     const id="ny0"+i,config={newYear:true,audience:"adult"};
     const s=scenario(5,42,id,config).scenario;
@@ -48,7 +51,7 @@ test('eight winter challenges use their own recordings and preserve full visible
     assert.ok(s.finalChallenge.startsWith(bank.line("bunker.final.threat",{config,scenario:s})));
     questions.add(s.finalChallenge);
   }
-  assert.equal(questions.size,8);
+  assert.equal(questions.size,8);rmSync(dir,{recursive:true,force:true});
 });
 test("offline Voicebox workflow submits only source lines, resumes clips and packs before launch",async t=>{
   const dir=mkdtempSync(join(tmpdir(),"shlyuz-bake-"));
@@ -90,7 +93,8 @@ test("offline Voicebox workflow submits only source lines, resumes clips and pac
   const missing=withDispatcher(fallback,root,join(dir,"missing"));
   assert.equal(missing.split(text[0]),null);
   assert.equal(await missing.render(text[0]),null);
-  assert.ok(await missing.render(clips.sealed.text));
+  assert.equal(missing.available,false);
+  assert.equal(await missing.render(clips.sealed.text),null);
   const offline=withDispatcher(fallback,root,ready.bank);
   assert.deepEqual(readPCM16(await offline.render(text.join(" "))).pcm.length,readPCM16(wav).pcm.length*2+3840);
   assert.equal(await offline.render("Нет в банке"),null);

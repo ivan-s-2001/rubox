@@ -2,7 +2,7 @@ import {createHash} from "node:crypto";
 import {existsSync,readFileSync} from "node:fs";
 import {loadDutySelector,composeCardReadout} from "./duty-pools.mjs";
 import {join} from "node:path";
-import {createVoiceBank, readPCM16} from "./voice-bank.mjs";
+import {createVoiceBank, readPCM16, normalize} from "./voice-bank.mjs";
 import clips from "./dispatcher.json" with {type:"json"};
 import challenges from "./winter-challenges.json" with {type:"json"};
 
@@ -39,9 +39,9 @@ export function withDispatcher(factory,dir,customDir){
   let custom;
   if(selected)try{
     custom=createVoiceBank({manifestPath:join(selected,"voice-bank.json"),packPath:selected});
-  }catch{ console.warn("Банк Voicebox недоступен. Остаются Дежурный и титры."); }
+  }catch{ console.warn("Банк Дежурного недоступен. Остаются титры."); }
   const lines=new Map(),audio=new Map();
-  for(const [id,{text,sha256}] of Object.entries(clips)){
+  if(!exclusive)for(const [id,{text,sha256}] of Object.entries(clips)){
     try{
       const data=readFileSync(join(dir,"dispatcher",id+".wav"));
       if(createHash("sha256").update(data).digest("hex")!==sha256)continue;
@@ -52,19 +52,30 @@ export function withDispatcher(factory,dir,customDir){
   }
   const choose=loadDutySelector(selected,custom);
   return {
-    available:true,
+    available:exclusive?Boolean(custom):Boolean(factory||audio.size),
+    exclusive,
     line:(key,v,naturalText,fallbackText,cardVoice,rawFallback)=>{
       const cardLine=composeCardReadout({key,v,card:cardVoice,bank:custom,choose,naturalText,rawFallback});
       if(cardLine)return cardLine;
       const picked=choose(key,v);
       if(picked)return picked;
+      // For a winter challenge, the question is required, not optional color.
+      // Do not accept a generic short fallback even when its clip exists.
+      if(exclusive&&key==="bunker.final.threat"&&v.config?.newYear&&typeof v.scenario?.finalChallenge==="string"){
+        const question=normalize(v.scenario.finalChallenge),required="Последнее испытание. Отправьте свой совет с телефона. "+question;
+        for(const candidate of [naturalText,fallbackText,required]){
+          if(typeof candidate==="string"&&normalize(candidate).includes(question)&&custom?.split(candidate))return candidate;
+        }
+        // Force a complete caption if the actual question is not recorded.
+        return typeof naturalText==="string"&&normalize(naturalText).includes(question)?naturalText:required;
+      }
       // Use the full recorded factual readout when the replacement has it.
-      // Keep short vetted dispatcher recordings as a last resort only.
       if(custom&&((typeof naturalText==="string"&&custom.split(naturalText))||
                  (typeof fallbackText==="string"&&custom.split(fallbackText))))return undefined;
+      if(exclusive)return undefined;
       return lines.get(dispatchLine(key,v));
     },
-    split:text=>custom?.split(text)??(audio.has(text)?[{text}]:exclusive?null:factory.split(text)),
+    split:text=>custom?.split(text)??(audio.has(text)?[{text}]:exclusive?null:factory?.split(text)??null),
     async render(text,opts){
       if(opts?.signal?.aborted)return null;
       if(custom?.split(text)){
@@ -73,7 +84,7 @@ export function withDispatcher(factory,dir,customDir){
         if(recording)return recording;
       }
       if(audio.has(text))return audio.get(text);
-      return exclusive?null:factory.render(text,opts);
+      return exclusive?null:factory?.render(text,opts)??null;
     }
   };
 }

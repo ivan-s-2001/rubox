@@ -76,8 +76,8 @@ test('all curated source pools complete their distinct mode cycles against exact
  const p=loadPlan(base,catalog);
  const mapped=new Map(p.segments.map(x=>[x.text,x]));
  const choose=createDutySelector({version:1,pools:p.pools},{split:text=>mapped.has(text)?[mapped.get(text)]:null},{random:()=>0});
- assert.equal(p.segments.length,3347);
- assert.equal(new Set(p.segments.map(x=>x.audioId)).size,3346);
+ assert.equal(p.segments.length,3355);
+ assert.equal(new Set(p.segments.map(x=>x.audioId)).size,3354);
  for(const [key,modes] of Object.entries(p.pools)){
   for(const [mode,entries] of Object.entries(modes)){
    const v={config:{audience:mode},eligible:5,submitted:5};
@@ -130,4 +130,25 @@ test('card introductions preserve every exact visible card and use only the corr
  assert.equal(count-winterCount,900);assert.ok(winterCount>=60);
  console.log('Exact source readouts:',count,'including winter',winterCount);
  assert.equal(composeCardReadout({key:'bunker.reveal.card-open',v:{config:{audience:'family'}},card:{category:'facts',value:'Неизвестный факт без записи.'},bank,choose}),undefined);
+});
+
+test('partial replacement never drops an already visible card detail or winter challenge',async()=>{
+ const {composeCardReadout}=await import('./duty-pools.mjs');
+ const {winterFallbackText}=await import('./voice-bank.mjs');
+ const intro='Посмотрим, что удалось прихватить.',value='Старый радиоприёмник.',detail='Принимает только местные станции.';
+ const bank={exclusive:true,split:text=>text===intro+' '+value||text==='Последнее испытание. Отправьте свой совет с телефона.'?[{}]:null};
+ assert.equal(composeCardReadout({key:'bunker.reveal.card-open',v:{config:{audience:'family'}},card:{category:'baggage',value,detail},bank,choose:()=>intro}),undefined);
+ const full='Последнее испытание. Отправьте свой совет с телефона. Кто и как передаст лагерю весточку из вчерашнего дня?';
+ assert.equal(winterFallbackText({cueKey:'bunker.final.threat',fallbackText:full},bank),full);
+});
+
+test('winter factual challenge never chooses a generic-only fallback even with its recording',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'duty-missing-question-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const dest=join(dir,'duty'),wavdir=join(dir,'wav');mkdirSync(dest);mkdirSync(wavdir);
+ const generic='Последнее испытание. Отправьте свой совет с телефона.',question='Кто и как передаст лагерю весточку из вчерашнего дня?',full=generic+' '+question;
+ const row=entry(generic),fixture=readFileSync(new URL('./voicebank/dispatcher/sealed.wav',import.meta.url));
+ writeFileSync(join(wavdir,row.audioId+'.wav'),fixture);writeFileSync(join(dir,'plan.json'),JSON.stringify({segments:[row],renders:[{id:row.audioId,text:row.renderText}]}));
+ const pack=spawnSync(process.execPath,[new URL('./pack-voice-bank.mjs',import.meta.url).pathname,join(dir,'plan.json'),wavdir,dest],{encoding:'utf8'});assert.equal(pack.status,0,pack.stderr);
+ const bank=withDispatcher(null,dir),v={config:{newYear:true,audience:'family'},scenario:{finalChallenge:question}};
+ assert.ok(bank.split(generic));assert.equal(bank.line('bunker.final.threat',v,full,generic),full);assert.equal(await bank.render(full),null);
 });
