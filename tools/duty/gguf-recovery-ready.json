@@ -1,0 +1,123 @@
+{
+  "verifiedAt": "2026-12-30T13:29:50.674Z",
+  "sourceRuns": [
+    52742628823,
+    52745870162,
+    52750232433
+  ],
+  "expected": 3346,
+  "shards": [
+    {
+      "job": 163241709959,
+      "name": "synthesize (00)",
+      "verified": 209,
+      "total": 209,
+      "cache": "00"
+    },
+    {
+      "job": 163241709928,
+      "name": "synthesize (01)",
+      "verified": 209,
+      "total": 209,
+      "cache": "01"
+    },
+    {
+      "job": 163241710049,
+      "name": "synthesize (02)",
+      "verified": 210,
+      "total": 210,
+      "cache": "02"
+    },
+    {
+      "job": 163265105190,
+      "name": "synthesize (03)",
+      "verified": 209,
+      "total": 209,
+      "cache": "03"
+    },
+    {
+      "job": 163241709980,
+      "name": "synthesize (04)",
+      "verified": 209,
+      "total": 209,
+      "cache": "04"
+    },
+    {
+      "job": 163241709887,
+      "name": "synthesize (05)",
+      "verified": 209,
+      "total": 209,
+      "cache": "05"
+    },
+    {
+      "job": 163241709857,
+      "name": "synthesize (06)",
+      "verified": 209,
+      "total": 209,
+      "cache": "06"
+    },
+    {
+      "job": 163241709864,
+      "name": "synthesize (07)",
+      "verified": 209,
+      "total": 209,
+      "cache": "07"
+    },
+    {
+      "job": 163241709971,
+      "name": "synthesize (08)",
+      "verified": 209,
+      "total": 209,
+      "cache": "08"
+    },
+    {
+      "job": 163250329933,
+      "name": "synthesize (09)",
+      "verified": 209,
+      "total": 209,
+      "cache": "09"
+    },
+    {
+      "job": 163241709936,
+      "name": "synthesize (10)",
+      "verified": 209,
+      "total": 209,
+      "cache": "10"
+    },
+    {
+      "job": 163241710010,
+      "name": "synthesize (11)",
+      "verified": 210,
+      "total": 210,
+      "cache": "11"
+    },
+    {
+      "job": 163241709953,
+      "name": "synthesize (12)",
+      "verified": 209,
+      "total": 209,
+      "cache": "12"
+    },
+    {
+      "job": 163241710174,
+      "name": "synthesize (13)",
+      "verified": 209,
+      "total": 209,
+      "cache": "13"
+    },
+    {
+      "job": 163241709883,
+      "name": "synthesize (14)",
+      "verified": 209,
+      "total": 209,
+      "cache": "14"
+    },
+    {
+      "job": 163241709918,
+      "name": "synthesize (15)",
+      "verified": 209,
+      "total": 209,
+      "cache": "15"
+    }
+  ]
+}
