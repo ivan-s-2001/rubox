@@ -184,6 +184,7 @@ def run(n, pw):
             else:
                 d=req(c); req(c,{'type':'join','phaseId':d['phaseId'],'avatar':i+1,'value':f'Участник {i+1:02d} ДлинныйНик'[:20]})
         ids=[st(i)['mine'] for i in range(n)]
+        act(0,'settings',value={'storyMode':False})
         p=pgs[0];sync(p,st())
         shot('lobby',st())
         # select scenario through host UI

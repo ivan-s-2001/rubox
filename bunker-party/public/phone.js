@@ -8,7 +8,7 @@ function phoneBrief() {
   return btn('info',incident(sc.id)+'<span><b>'+esc(sc.title)+'</b><small>Убежище · '+v.capacity+seats+'</small></span><i aria-hidden="true">›</i>','phone-brief brief');
 }
 function phoneStatus(stat) {
-  const round = ['threat','final'].includes(ph)?'<span class="phone-round">'+(ph==='threat'?'Испытание':'Финал')+'</span>':v.round > 0 ? '<span class="phone-round">Раунд <b>'+num(v.round)+'</b></span>' : '<span class="phone-round">Вступление</span>';
+  const round = ph==='intro'?'<span class="phone-round">Вступление</span>':['threat','final'].includes(ph)?'<span class="phone-round">'+(ph==='threat'?'Испытание':'Финал')+'</span>':v.round > 0 ? '<span class="phone-round">Раунд <b>'+num(v.round)+'</b></span>' : '<span class="phone-round">Вступление</span>';
   return '<div class="status phone-status">'+round+stat+(boss ? btn('host',art('sys11')+'Ведущий','hostMenu') : '')+'</div>';
 }
 function phoneOffline(id){return person(id).online===false ? '<span class="phone-offline">Нет связи</span>' : '';}
@@ -189,12 +189,135 @@ function phonePlans(answers){
     }).join('')+'</div>';
 }
 
+
+// Story UI uses only the server's public topology and the receiving phone's
+// private choice receipt. The map never reconstructs hidden sectors or flags.
+const storyCapabilityNames={access:"Доступ",water:"Вода","water-filtration":"Очистка воды",food:"Пища",energy:"Энергия",medical:"Медпомощь",monitoring:"Наблюдение",storage:"Запасы",ventilation:"Вентиляция",communications:"Связь",workshop:"Ремонт"};
+const storyRoomStatus={available:["Работает","bulb_green"],disabled:["Недоступна","bulb_red"],locked:["Закрыто","sys10"],discovered:["Обнаружена","bulb_green"]};
+function phoneStoryChoice(id){return v.story?.ballot?.options?.find(o=>o.id===id)||null;}
+function phoneCanStoryVote(id){
+  const option=phoneStoryChoice(id);
+  return ph==="story-vote"&&!v.paused&&me?.canStoryVote===true&&!me.storyChoiceId&&option?.enabled===true;
+}
+function phoneStoryConfirmBody(id){
+  const option=phoneStoryChoice(id);
+  if(!option)return '<p>Этот вариант больше не существует.</p>';
+  const secret=v.story?.ballot?.kind==="secret";
+  return '<div class="phone-story-confirm">'+art(secret?"sys10":"prop07","ico")+'<h3>'+esc(option.label)+'</h3>'+
+    (option.cost?'<p><b>Цена:</b> '+esc(option.cost)+'</p>':'')+
+    '<p>Голосование тайное. Другие игроки не увидят твой выбор. После подтверждения изменить голос нельзя.</p></div>';
+}
+function phoneStoryContributionChoice(optionId,cardId){
+  return me?.storyContributionOptions?.find(o=>o.optionId===optionId&&o.cardId===cardId)||null;
+}
+function phoneCanStoryContribute(optionId,cardId){
+  return ph==="story-prepare"&&!v.story?.pending?.contribution&&Boolean(v.story?.pending?.options?.find(o=>o.id===optionId)&&phoneStoryContributionChoice(optionId,cardId));
+}
+function phoneStoryContributionConfirmBody(optionId,cardId){
+  const c=phoneStoryContributionChoice(optionId,cardId),option=v.story?.pending?.options?.find(o=>o.id===optionId);
+  if(!c||!option)return '<p>Этот вклад больше недоступен.</p>';
+  return '<div class="phone-story-confirm">'+art("prop04","ico")+'<h3>'+esc(c.label)+'</h3><p>Ты предлагаешь открыть вариант: '+esc(option.label)+'.</p>'+(option.cost?'<p><b>Цена:</b> '+esc(option.cost)+'</p>':'')+'<p>Группа увидит только уже открытую карту и твой подтверждённый вклад. Окончательное решение принимается тайным голосованием.</p></div>';
+}
+function phoneStoryCapabilities(story){
+  const names=(story?.capabilities||[]).map(k=>storyCapabilityNames[k]).filter(Boolean);
+  return names.length?'<div class="phone-story-capabilities" aria-label="Доступные возможности">'+names.map(t=>'<span>'+esc(t)+'</span>').join("")+'</div>':"";
+}
+function phoneStoryMap(story){
+  if(!story)return "";
+  const base=(story.rooms||[]).filter(r=>Number.isInteger(r.x)&&Number.isInteger(r.y)&&r.x>=0&&r.y>=0&&r.x<=20&&r.y<=20);
+  const known=new Map(base.map((r,i)=>[r.id,{...r,n:i+1}]));
+  const cols=Math.max(1,...base.map(r=>r.x+1)),rows=Math.max(1,...base.map(r=>r.y+1));
+  const pct=(n,total)=>((n/total)*100).toFixed(3);
+  const lines=(items,dependency)=>join((items||[]).map(l=>{
+    const a=known.get(l.from),b=known.get(l.to);if(!a||!b)return"";
+    const dx=b.x-a.x,dy=b.y-a.y,len=Math.sqrt(dx*dx+dy*dy),angle=Math.atan2(dy,dx)*180/Math.PI;
+    const style="left:"+pct(a.x+.5,cols)+"%;top:"+pct(a.y+.5,rows)+"%;width:"+pct(len,cols)+"%;transform:rotate("+angle.toFixed(3)+"deg)";
+    return '<span class="phone-story-link '+(dependency?"dependency":"passage")+(l.available===false?" unavailable":"")+'" style="'+style+'"></span>';
+  }));
+  const diagram=base.length&&story.topology?'<div class="phone-story-map-diagram" role="img" aria-label="Схема расположения помещений. Номера соответствуют списку под схемой." style="--story-cols:'+cols+';--story-rows:'+rows+'">'+
+    lines(story.topology.passages,false)+lines(story.topology.dependencies,true)+
+    join([...known.values()].map(r=>'<div class="phone-story-map-node '+(r.available===true?"available":"unavailable")+(r.id===story.topology.entry?" entry":"")+'" style="left:'+pct(r.x+.5,cols)+'%;top:'+pct(r.y+.5,rows)+'%"><b>'+r.n+'</b>'+art(r.id===story.topology.entry?"sys03":r.available===true?"bulb_green":"bulb_red")+'</div>'))+
+    '</div><div class="phone-story-map-legend"><span>━━ Проход</span><span>┄┄ Зависимость</span></div>':"";
+  const list=join((story.rooms||[]).map(r=>{
+    const status=storyRoomStatus[r.status]||[r.available===true?"Работает":"Недоступна",r.available===true?"bulb_green":"bulb_red"],number=known.get(r.id)?.n;
+    const supports=(r.support||[]).map(l=>{const room=(story.rooms||[]).find(x=>x.id===l.roomId);return '<li><b>'+esc(room?.title||"Помещение")+'</b> · '+(l.available===false?'Недоступно':'Доступно')+(l.description?' — '+esc(l.description):'')+'</li>';}).join("");
+    return '<li class="phone-story-room '+(r.available===true?"available":"unavailable")+'"><span class="phone-story-room-symbol">'+(number?'<b>'+number+'</b>':art(r.secret?"prop09":"sys10","glyph"))+'</span><div><h3>'+esc(r.title)+'</h3><span class="phone-story-room-status">'+art(status[1])+status[0]+(story.topology?.entry===r.id?" · Вход":"")+'</span>'+(r.description?'<p>'+esc(r.description)+'</p>':'')+(supports?'<ul class="phone-story-support">'+supports+'</ul>':'')+'</div></li>';
+  }));
+  return '<div class="phone-story-map"><h3>'+esc(story.shelterTitle||"Убежище")+'</h3>'+diagram+phoneStoryCapabilities(story)+'<ul class="phone-story-rooms" aria-label="Помещения и их состояние">'+list+'</ul></div>';
+}
+function phoneStoryHistory(story){
+  const rows=story?.decisions||[];
+  if(!rows.length)return"";
+  return '<section class="phone-story-history"><h3>Что изменилось</h3>'+join(rows.map(d=>'<article><b>'+esc(d.label)+'</b><p>'+esc(d.consequence)+'</p>'+(d.cost?'<small>'+esc(d.cost)+'</small>':'')+'</article>'))+'</section>';
+}
+function phoneStoryInfo(){
+  const story=v.story;if(!story)return "";
+  return '<section class="phone-story-info">'+phoneTag("СХЕМА УБЕЖИЩА") + phoneStoryMap(story)+phoneStoryHistory(story)+'</section>';
+}
+function phoneStoryFold(story,defaultOpen=false){
+  return '<details class="phone-story-fold" data-story-fold="map"'+(defaultOpen?' open':'')+'><summary>Схема убежища и помещения</summary>'+phoneStoryMap(story)+phoneStoryHistory(story)+'</details>';
+}
+function phoneStoryProgress(ballot) {
+  const submitted=Math.max(0,Number(ballot?.submitted)||0),eligible=Math.max(0,Number(ballot?.eligible)||0);
+  return '<div class="phone-story-progress" role="status"><b class="phone-count">Голоса '+submitted+' из '+eligible+'</b><div class="phone-progress" role="progressbar" aria-label="Голоса приняты" aria-valuenow="'+Math.min(eligible,submitted)+'" aria-valuemin="0" aria-valuemax="'+eligible+'"><span style="width:'+Math.min(100,100*submitted/Math.max(1,eligible))+'%"></span></div></div>';
+}
+function phoneStoryStage(){
+  const story=v.story;
+  if(!story)return phonePanel("phone-story",phoneHeading("Ждём сведения","Убежище","prop04")+'<p>Состояние обновится автоматически.</p>');
+  const b=story.ballot,result=story.result;
+  if(ph==="story-result"){
+    if(!result)return phonePanel("phone-story",phoneHeading("Решение принято","Убежище","w07") + '<p>Сведения обновятся автоматически.</p>');
+    const method=result.method==="tie"?"Равный счёт · решено по правилам":result.method==="abstained"?"Нет голосов · сработал запасной вариант":"Решение группы";
+    const total=Object.values(result.counts||{}).filter(n=>Number.isFinite(n)&&n>=0).reduce((a,b)=>a+b,0);
+    const count=Number(result.counts?.[result.optionId]);
+    const opened=result.kind==='secret'?(story.rooms||[]).find(r=>r.secret):null;
+    const tally=(result.options||[]).map(o=>'<li><span>'+esc(o.label)+'</span><b>'+Math.max(0,Number(result.counts?.[o.id])||0)+'</b></li>').join("");
+    return phonePanel("phone-story phone-story-result",phoneHeading(result.kind==="secret"?"Сектор открыт":"Решение принято",method,"w07")+
+      '<article class="phone-story-result-card">'+art(result.kind==="secret"?"prop09":"badge12","ico")+'<h3>'+esc(opened?.title||result.label||"Решение группы")+'</h3><p>'+esc(result.consequence||"")+'</p>'+(Number.isFinite(count)&&total>0?'<b>Голосов за решение: '+count+' из '+total+'</b>':'')+'</article>'+
+      (result.rationale?'<p class="phone-hint">'+esc(result.rationale)+'</p>':'')+(tally?'<ul class="phone-story-tally" aria-label="Общие итоги тайного голосования">'+tally+'</ul>':'')+
+      '<p class="phone-hint">Обновлённое состояние действует до конца партии.</p>'+phoneStoryFold(story,true));
+  }
+  if(ph==="story-prepare"){
+    const pending=story.pending;
+    if(!pending)return phonePanel("phone-story",phoneHeading("Обсуждение плана","Убежище","prop04")+'<p>Смотри общий экран.</p>');
+    const contribution=pending.contribution;
+    const offers=join((pending.options||[]).map((o,i)=>{
+      const pledges=(me?.storyContributionOptions||[]).filter(c=>c.optionId===o.id&&phoneCanStoryContribute(c.optionId,c.cardId));
+      return '<article class="phone-story-option '+(o.enabled===true?"enabled":"unavailable")+'"><span class="phone-story-option-stamp"><b>'+String.fromCharCode(1040+i)+'</b></span><div class="phone-story-option-copy"><h3>'+esc(o.label)+'</h3>'+(o.cost?'<p><b>Цена:</b> '+esc(o.cost)+'</p>':'')+(o.enabled===true?'<p class="phone-story-enabled">Вариант доступен.</p>':o.reason?'<p class="phone-story-denied">'+esc(o.reason)+'</p>':'')+'</div>'+
+        (pledges.length?'<div class="phone-story-pledges"><b>Твои открытые карты</b>'+join(pledges.map(c=>btn("story-contribute:"+esc(c.optionId)+":"+esc(encodeURIComponent(c.cardId)),esc(c.label)+" · Предложить","wide gold phone-primary",!phoneCanStoryContribute(c.optionId,c.cardId))))+'</div>':'')+'</article>';
+    }));
+    return phonePanel("phone-story phone-story-prepare",phoneHeading(pending.title,"Обсуждение плана","prop04")+'<p class="phone-story-description">'+esc(pending.description)+'</p>'+
+      '<p class="phone-hint">Обсудите варианты. Времени на разговор не ограничено. Ведущий запустит голосование отдельно.</p>'+
+      (contribution?'<p class="phone-story-contribution" role="status">Вклад подтверждён: '+esc(contribution.text||"открытая карта")+'</p>':'')+'<div class="phone-story-options">'+offers+'</div>'+phoneStoryFold(story));
+  }
+  if(!b)return phonePanel("phone-story",phoneHeading("Ждём голосование","Убежище","prop04")+'<p>Смотри общий экран.</p>');
+  const secret=b.kind==="secret", pending=story.pending;
+  const myId=me?.storyChoiceId, mine=b.options?.find(o=>o.id===myId);
+  const heading=secret?"Какой сектор открыть?":pending?.title||"Как поступить?";
+  const description=secret?"Доступны два закрытых сектора. Содержимое узнаем только после выбора.":pending?.description||"Обсудите варианты и примите решение.";
+  const can=me?.canStoryVote===true&&!v.paused&&!myId;
+  const choices=join((b.options||[]).map((o,i)=>{
+    const choice=phoneCanStoryVote(o.id);
+    const content='<span class="phone-story-option-stamp">'+(secret?art("sys10","ico"):'<b>'+String.fromCharCode(1040+i)+'</b>')+'</span><div class="phone-story-option-copy"><h3>'+esc(o.label)+'</h3>'+(o.cost?'<p><b>Цена:</b> '+esc(o.cost)+'</p>':'')+(!o.enabled&&o.reason?'<p class="phone-story-denied" role="status">'+esc(o.reason)+'</p>':'')+'</div>';
+    return '<article class="phone-story-option '+(o.enabled===true?"enabled":"unavailable")+'">'+content+(can?btn("story-vote:"+esc(o.id),o.enabled===true?"Выбрать":"Недоступно","wide "+(o.enabled===true?"gold phone-primary":"phone-secondary"),!choice):"")+'</article>';
+  }));
+  const receipt=myId?'<div class="phone-ballot-receipt phone-story-receipt" role="status">'+art("w07")+'<div><b>Твой голос принят</b>'+(mine?'<p>'+esc(mine.label)+'</p>':'')+'<p>Только ты видишь свой выбор. Ждём остальных.</p></div></div>':"";
+  const contribution=pending?.contribution?'<p class="phone-story-contribution" role="status">Вклад подтверждён: '+esc(pending.contribution.text||"открытая карта")+'</p>':"";
+  return phonePanel("phone-story phone-story-vote",phoneHeading(heading,"Тайное голосование",secret?"sys10":"sys07")+
+    '<p class="phone-story-description">'+esc(description)+'</p>'+
+    (v.paused?'<p class="phone-hint">Голосование на паузе.</p>':!can&&!myId?'<p class="phone-hint">Ты наблюдаешь. Итог станет известен после голосования.</p>':"")+
+    contribution+receipt+(myId?"":'<div class="phone-story-options">'+choices+'</div>')+phoneStoryProgress(b)+phoneStoryFold(story));
+}
+
 function phoneStage() {
   const a=v.activeId,r=v.result,e=r?.eliminatedId,ids=ph==='defense'?r.tiedIds:v.candidates;
   switch(ph){
+    case 'story-prepare':
+    case 'story-vote':
+    case 'story-result': return phoneStoryStage();
     case 'intro':
       if(v.introBeat==='catastrophe') return phonePanel('phone-catastrophe', (window.ShlyuzApproved?.scenario?.(sc,320,'phone-cat-image')||'')+phoneHeading(sc.title,'Экстренное сообщение','sys03')+'<p>'+esc(sc.description)+'</p>');
-      if(v.introBeat==='shelter') return phonePanel('phone-shelter',phoneHeading('Бункер № '+scenarioDisplayId(sc.id),'Укрытие обнаружено','badge11')+shelter()+(sc.shelterDescription?'<p class="room-detail-note">'+esc(sc.shelterDescription)+'</p>':''));
+      if(v.introBeat==='shelter') return phonePanel('phone-shelter',phoneHeading(v.story?.shelterTitle||('Бункер № '+scenarioDisplayId(sc.id)),'Укрытие обнаружено','badge11')+(v.story?'<div class="phone-story-shelter-fact">'+art('badge11')+'<b>Мест: '+v.capacity+'</b></div>':shelter())+(v.story?phoneStoryFold(v.story,true):(sc.shelterDescription?'<p class="room-detail-note">'+esc(sc.shelterDescription)+'</p>':'')));
       return phonePanel('phone-briefing',phoneHeading('Мест всего '+v.capacity,'Задача группы','prop07')+'<p>В первом раунде раскрой профессию. Затем каждый круг выбирай по одной карте и убеждай группу оставить тебя в бункере.</p><div class="phone-schedule">'+v.schedule.map((n,i)=>'<div><small>Раунд '+(i+1)+'</small><b>'+n+'</b></div>').join('')+'</div><p class="phone-muted">Число изгнаний в каждом раунде.</p>'+btn('hand',art('prop04')+'Изучить свои карты','wide'));
     case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+(currentDiscoveryEntry()?.description?'<p class="room-detail-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));
     case 'reveal': {
@@ -267,10 +390,10 @@ function phoneStage() {
 let phoneMotionKey, phoneProgressKey, phoneProgressValue;
 function phoneSceneMotion() {
   if(v.tv)return;
-  const key=[v.gameId,ph,v.rulesGuide?.page,v.introBeat,v.round,v.activeId,v.speakerStage,v.result?.eliminatedId,ph==='vote'||ph==='runoff'?v.ballot:null,Boolean(me?.voteTargetId),!!v.plans?.closed].join('|');
+  const key=[v.gameId,ph,v.rulesGuide?.page,v.introBeat,v.round,v.activeId,v.speakerStage,v.result?.eliminatedId,ph==='vote'||ph==='runoff'?v.ballot:null,Boolean(me?.voteTargetId),!!v.plans?.closed,v.story?.ballot?.id,v.story?.result?.id,Boolean(me?.storyChoiceId),v.story?.pending?.contribution?.optionId].join('|');
   const progress=main.querySelector(".phone-progress span");
-  const progressScope=ph==='lobby'?[ph,v.gameId].join('|'):[v.gameId,ph,v.round,v.ballot].join('|');
-  const progressValue=ph==='lobby'?ps.filter(p=>p.ready).length/Math.max(1,ps.length):v.submitted/Math.max(1,v.eligible);
+  const progressScope=ph==='lobby'?[ph,v.gameId].join('|'):[v.gameId,ph,v.round,v.ballot,v.story?.ballot?.id].join('|');
+  const progressValue=ph==='lobby'?ps.filter(p=>p.ready).length/Math.max(1,ps.length):ph==='story-vote'?(v.story?.ballot?.submitted||0)/Math.max(1,v.story?.ballot?.eligible||0):v.submitted/Math.max(1,v.eligible);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(progress&&phoneProgressKey===progressScope&&!reduce&&Number.isFinite(progressValue)&&Number.isFinite(phoneProgressValue)&&progressValue!==phoneProgressValue){
     const from=Math.max(0,Math.min(1,phoneProgressValue)),to=Math.max(0,Math.min(1,progressValue));
@@ -282,7 +405,7 @@ function phoneSceneMotion() {
   if(key===phoneMotionKey)return;
   const old=phoneMotionKey;phoneMotionKey=key;
   if(!old||reduce||document.activeElement?.matches('input,textarea,select'))return;
-  const panel=document.querySelector('.phone-lobby-actions,.phone-rules,.phone-turn,.phone-elimination,.phone-catastrophe,.phone-shelter,.phone-briefing,.phone-round-intro,.phone-discuss-actions,.phone-vote,.phone-threat,.phone-final');
+  const panel=document.querySelector('.phone-lobby-actions,.phone-rules,.phone-turn,.phone-elimination,.phone-catastrophe,.phone-shelter,.phone-briefing,.phone-round-intro,.phone-discuss-actions,.phone-vote,.phone-threat,.phone-final,.phone-story');
   let el=panel,frames=[{opacity:.68,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],duration=230;
   if(ph==='reveal'&&v.speakerStage==='announcing'){
     el=panel?.querySelector('.phone-revealed-card')||panel;

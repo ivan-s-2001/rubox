@@ -1,3 +1,4 @@
+import adultNew from "./story-design/adult-narrator-bank.json" with {type:"json"};
 import {naturalCue} from "./voice-natural.mjs";
 import {CATEGORY_INTROS} from "./voice-category-intros.mjs";
 import {paletteFor,ADULT_EXTRA,contextualPhrases} from "./voice-phrases.mjs";
@@ -37,6 +38,7 @@ const sentence=x=>x ? /[.!?…]$/u.test(x)?x:x+"." : "";
 const events = {
   "rules-survival": {fact:()=>"Цель игры.",quips:["Начинаем с самого главного.","Главное — помнить, что это роль.","У каждого будет шанс."]},
   "rules-cards": {fact:()=>"Личное досье.",quips:["Остальное узнаете по ходу партии.","Не надо раскрывать всё сразу.","Информация — тоже ресурс."]},
+  "rules-shelter": {fact:()=>"Устройство убежища.",quips:["Каждое помещение имеет свои возможности.","План будет меняться по вашим решениям.","Закрытые комнаты пока остаются тайной."]},
   "rules-discussion": {fact:()=>"Обсуждение.",quips:["Услышьте аргументы друг друга.","Пусть каждый успеет высказаться.","Говорите по делу, а не наперегонки."]},
   "rules-vote": {fact:()=>"Голосование.",quips:["Думайте до того, как нажать кнопку.","Не торопитесь с выводами.","Теперь можно начинать."]},
   catastrophe: {
@@ -84,6 +86,11 @@ const events = {
     fact: (v) => v.result?.eliminatedId && player(v,v.result.eliminatedId)
       ? "Решено: один участник уходит на поверхность." : "Голосование завершено.",
   },
+  "story-secret":{fact:()=>"Выберите один из закрытых секторов.",quips:["Какую дверь откроем?","За дверью пока неизвестность. Выбор за вами."]},
+  "story-prepare":{fact:()=>"Появилась задача для убежища.",quips:["Обсудите варианты. Открытая карта может дать новый способ.","Посмотрите, какие возможности есть у команды."]},
+  "story-choice":{fact:()=>"Выберите решение на телефоне. Голосование тайное.",quips:["У каждого решения свои последствия.","Речь об общем плане, а не об изгнании."]},
+  "story-discovery":{fact:()=>"Загадка закрытого сектора раскрыта.",quips:["На плане появилось новое помещение.","Проверьте, как находка меняет ваш план."]},
+  "story-consequence":{fact:()=>"Решение группы принято.",quips:["Состояние убежища изменилось.","Учитывайте это в следующих раундах."]},
   threat: {
     quips: ["Последний совет может оказаться решающим.", "Теперь пригодится хороший план.", "Здесь уже не до красивых обещаний."],
     fact: () => "Последнее испытание. Отправьте свой совет с телефона.",
@@ -144,7 +151,7 @@ function revealEvent(v,card) {
 function publicContext(v){return {alive:n(v.players?.filter(p=>p.alive===true).length),total:n(v.players?.length),capacity:n(v.capacity),rounds:n(v.rounds),submitted:n(v.submitted),eligible:n(v.eligible),hasVote:v.hasVote===true};}
 function semanticFields(v,kind) {
   switch(kind) {
-    case "rules-survival":case "rules-cards":case "rules-discussion":case "rules-vote":return {"guide-page":n(v.rulesGuide?.page),"guide-total":n(v.rulesGuide?.total)};
+    case "rules-survival":case "rules-cards":case "rules-shelter":case "rules-discussion":case "rules-vote":return {"guide-page":n(v.rulesGuide?.page),"guide-total":n(v.rulesGuide?.total)};
     case "catastrophe": return {"scenario-title":tidy(v.scenario?.title,72),"scenario-description":tidy(v.scenario?.description,120)};
     case "shelter": return {shelter:tidy(v.scenario?.shelter,120),capacity:n(v.capacity),total:n(v.players?.length)};
     case "briefing": return {"round-rules":"В первом раунде открывают профессию."};
@@ -156,6 +163,9 @@ function semanticFields(v,kind) {
     case "vote": return {round:n(v.round),eligible:n(v.eligible)};
     case "runoff": return {ballot:n(v.ballot)};
     case "elimination": return {"decision-method":["majority","runoff","draw"].includes(v.result?.method)?v.result.method:null,"result-counts":Object.values(v.result?.counts??{}).map(x=>n(x)).sort((a,b)=>b-a).slice(0,16)};
+    case "story-prepare":return {"story-title":tidy(v.story?.pending?.title,72),"story-description":tidy(v.story?.pending?.description,120)};
+    case "story-choice":return {"story-title":tidy(v.story?.pending?.title,72)};
+    case "story-discovery":case "story-consequence":return {"story-result":tidy(v.story?.result?.consequence,120)};
     case "threat": return {challenge:tidy(v.scenario?.finalChallenge,120)};
     case "final": return {"survivor-count":n(v.survivors?.length),round:n(v.round)};
     default:return {};
@@ -164,19 +174,26 @@ function semanticFields(v,kind) {
 function fullReadout(v,kind,fact,details={},editorial=true){
   const mode=modeOf(v), read=(x,max)=>sentence(spokenPublic(x,mode,max));
   switch(kind){
-    case "rules-survival":case "rules-cards":case "rules-discussion":case "rules-vote": {
+    case "rules-survival":case "rules-cards":case "rules-shelter":case "rules-discussion":case "rules-vote": {
       const guide=v.rulesGuide;
       if(guide?.key!==kind.slice(6))return fact;
       // Open ballots have new visible rule copy. Reuse verified, mode-neutral
       // Duty recordings for the guide rather than announcing a false secret.
-      if(kind==="rules-vote"&&v.config?.anonymousVote===false)
+      if(kind==="rules-vote"&&v.config?.anonymousVote===false&&!v.config?.storyMode)
         return [read(guide.title,120),"Голосование.","Выбор.","Откройте список кандидатов на телефоне. Выберите, против кого голосуете.",...(Array.isArray(guide.items)?guide.items.slice(1).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ");
       return [read(guide.title,120),read(guide.lead,300),...(Array.isArray(guide.items)?guide.items.slice(0,4).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ")||fact;
     }
     case "catastrophe": return [read(v.scenario?.title,120),read(v.scenario?.description,1000)].filter(Boolean).join(" ")||fact;
-    case "shelter": return [fact,read(editorial&&v.scenario?.shelterDescription?String(v.scenario.shelter||"").replace(/^\d+\s+мест(?:а)?,\s*/u,""):v.scenario?.shelter,500),"Ограниченный ресурс. Не все смогут попасть внутрь.",editorial?read(v.scenario?.shelterDescription,600):""].filter(Boolean).join(" ");
+    case "shelter": {
+      if(v.story){const rooms=v.story.rooms||[],open=rooms.filter(room=>room.status!=="locked");const links=v.story.topology?.dependencies||[];
+        return [fact,read(v.story.shelterTitle,120),...open.map(r=>read(r.title,120)),...links.map(l=>read(l.description,250)),rooms.some(r=>r.status==="locked")?"Есть закрытые сектора. Содержимое пока неизвестно.":"", "Изучите план убежища перед раскрытием карт."].filter(Boolean).join(" ");
+      }
+      return [fact,read(editorial&&v.scenario?.shelterDescription?String(v.scenario.shelter||"").replace(/^\d+\s+мест(?:а)?,\s*/u,""):v.scenario?.shelter,500),"Ограниченный ресурс. Не все смогут попасть внутрь.",editorial?read(v.scenario?.shelterDescription,600):""].filter(Boolean).join(" ");}
     case "briefing": return "В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.";
     case "round": return [fact,read(currentDiscovery(v),500),editorial?read(currentDiscoveryNote(v),500):"",v.hasVote?"Изгнаний в этом раунде: "+n(v.schedule?.[v.round-1])+".":"В этом раунде никого не изгоняют."].filter(Boolean).join(" ");
+    case "story-prepare":return [read(v.story?.pending?.title,100),read(v.story?.pending?.description,500),"Предложите вклад открытой карты, если он доступен. Затем голосуем."].filter(Boolean).join(" ");
+    case "story-choice":return [read(v.story?.pending?.title,100),fact].filter(Boolean).join(" ");
+    case "story-discovery":case "story-consequence":return [fact,read(v.story?.result?.consequence,500)].filter(Boolean).join(" ");
     case "threat": return [fact,read(v.scenario?.finalChallenge,500)].filter(Boolean).join(" ");
     case "elimination": return [fact,v.result?.method==="draw"?"Исход определён жребием.":"", n(v.result?.ballots)>0?"Бюллетеней: "+n(v.result.ballots)+".":""].filter(Boolean).join(" ");
     default:return fact;
@@ -187,7 +204,9 @@ function event(v,kind,details={}) {
   if(!def)return null;
   const mode=modeOf(v);
   const fact=def.fact(v,details),readout=fullReadout(v,kind,fact,details),legacyReadout=fullReadout(v,kind,fact,details,false);
-  return {kind,mode,fact,readout,...(readout!==legacyReadout?{legacyReadout}:{}),...(readout!==legacyReadout&&["shelter","round"].includes(kind)?{editorialDetail:true}:{}),quips:mode==="adult"?(adultQuips[kind]??def.quips):def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
+  const newKey={"story-secret":"bunker.story.secret","story-prepare":"bunker.story.choice","story-choice":"bunker.story.choice","story-discovery":"bunker.story.discovery","story-consequence":"bunker.story.consequence"}[kind];
+  const extra=mode==="adult"&&newKey?adultNew[newKey]||[]:[];
+  return {kind,mode,fact,readout,...(readout!==legacyReadout?{legacyReadout}:{}),...(readout!==legacyReadout&&["shelter","round"].includes(kind)?{editorialDetail:true}:{}),quips:mode==="adult"?[...(adultQuips[kind]??def.quips),...extra]:def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
 }
 function seenKey(v) {
   return [v.gameId||"lobby",v.phase??"",v.introBeat??"",v.phaseId||"",v.activeId||"",v.speakerStage||""] .join("|");
@@ -461,7 +480,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
     if(isTalking(v)||v.paused)return;
     if(major){
       const key=v.gameId+"|stage|"+stage;
-      if(v.phase==="rules"){const page=v.rulesGuide?.key;if(["survival","cards","discussion","vote"].includes(page))emit(event(v,"rules-"+page),v,key,true);return;}
+      if(v.phase==="rules"){const page=v.rulesGuide?.key;if(["survival","cards","shelter","discussion","vote"].includes(page))emit(event(v,"rules-"+page),v,key,true);return;}
       if(v.phase==="intro"){emit(event(v,v.introBeat),v,key,true);return;}
       if(v.phase==="discussion"){
         const held=heldReveal;heldReveal=null;
@@ -469,6 +488,10 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
         const publicShown=shown&&player(v,shown.playerId)?.revealed?.find(c=>c.id===shown.card.id&&c.revealed===true);
         if(publicShown)emit({...revealEvent(v,publicShown),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true,shown.playerId);
         else emit(event(v,"discussion"),v,key,true);return;
+      }
+      if(["story-prepare","story-vote","story-result"].includes(v.phase)){
+        const kind=v.phase==="story-prepare"?"story-prepare":v.phase==="story-vote"?(v.story?.ballot?.kind==="secret"?"story-secret":"story-choice"):(v.story?.result?.kind==="secret"?"story-discovery":"story-consequence");
+        heldReveal=null;emit(event(v,kind),v,key,true);return;
       }
       if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(event(v,v.phase),v,key,true,v.phase==="elimination"?v.result?.eliminatedId:null);return;}
     }
@@ -488,6 +511,6 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
 }
 // Build-time voice bank enumeration; never called from a phone endpoint.
 export function voiceBankStaticLines(){
- return [...Object.values(events).flatMap(x=>x.quips),...Object.values(revealQuips).flat(),...Object.values(adultQuips).flat(),...Object.values(adultRevealQuips).flat()];
+ return [...Object.values(events).flatMap(x=>x.quips),...Object.values(revealQuips).flat(),...Object.values(adultQuips).flat(),...Object.values(adultRevealQuips).flat(),...Object.values(adultNew).flat()];
 }
 

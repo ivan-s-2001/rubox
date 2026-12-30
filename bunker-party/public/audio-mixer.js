@@ -69,7 +69,7 @@ export function audioLevels(settings=DEFAULT_AUDIO,{speaking=false,playerSpeakin
 const file=(kind,k)=>k?'/audio/'+kind+'-'+k+'.ogg':null;
 export function sceneAudio(v,manifest={}){
   const phase=v?.phase||'lobby', intro=v?.introBeat, sid=String(v?.scenario?.id??'');
-  const phaseKey=phase==='intro'?'shelter':phase;
+  const phaseKey=phase==='intro'?'shelter':({'story-prepare':'discussion','story-vote':'vote','story-result':'round'}[phase]||phase);
   const phaseMusic=manifest.phaseProfile==='v2'?{...manifest.phaseMusic,...manifest.phaseMusicV2}:manifest.phaseMusic;
   const catastrophe=phase==='intro'&&intro==='catastrophe';
   const authoredMood=v?.scenarioCatalog?.[sid]?.mood;const declared=typeof authoredMood==='string'&&Object.hasOwn(MUSIC_TRIM_DB,authoredMood)?authoredMood:null;
@@ -79,7 +79,7 @@ export function sceneAudio(v,manifest={}){
   const cinematicFallback=manifest.phaseMusicCinematic?.shelter?.key;
   const fallback=mix&&Object.hasOwn(MUSIC_TRIM_DB,cinematicFallback)?cinematicFallback:phaseMusic?.shelter;
   const key=catastrophe?(manifest.scenarioMusic?.[sid]??declared??fallback):((mix&&approvedTrack)||phaseMusic?.[phaseKey]);
-  return {music:manifest.enabled&&key?file('music',key):null,ambience:null,playerSpeaking:phase==='defense'||(phase==='reveal'&&v.speakerStage==='speaking'),conversation:phase==='discussion',paused:!!v?.paused,...(mix?{musicMix:mix,musicStartSec:Number.isFinite(mood.startSec)?Math.max(0,Math.min(149,mood.startSec)):0}:{})};
+  return {music:manifest.enabled&&key?file('music',key):null,ambience:null,playerSpeaking:phase==='defense'||(phase==='reveal'&&v.speakerStage==='speaking'),conversation:phase==='discussion'||phase==='story-prepare',paused:!!v?.paused,...(mix?{musicMix:mix,musicStartSec:Number.isFinite(mood.startSec)?Math.max(0,Math.min(149,mood.startSec)):0}:{})};
 }
 const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',health:'health',hobby:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact'});
 const CARD_SOUNDS=new Set(Object.values(CARD_SOUND));
@@ -113,6 +113,9 @@ export function eventSfx(old,v,visibleAbility=null){
     if(old.speakerStage==='choose'&&old.activeId===v.activeId&&v.lastRevealed?.playerId===v.activeId&&c?.revealed)return CARD_SOUND[c.categoryId]||'dossier';
     if(v.speakerStage==='speaking')return null;
   }
+  if(old.phase!==v.phase&&v.phase==='story-prepare')return 'dossier';
+  if(old.phase!==v.phase&&v.phase==='story-vote')return 'vote';
+  if(old.phase!==v.phase&&v.phase==='story-result')return v.story?.result?.kind==='secret'?'door':'tally';
   if(old.phase!==v.phase&&["vote","runoff","elimination","final"].includes(v.phase))return {vote:"vote",runoff:"tally",elimination:"ballot-close",final:"finale"}[v.phase];
   if(old.gameId===v.gameId&&old.phase==="final"&&v.phase==="final"&&old.plans?.closed===false&&v.plans?.closed&&v.plans.submitted)return "tally";
   if(visibleAbility){const k=abilitySound(visibleAbility);if(k)return k;}

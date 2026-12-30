@@ -39,15 +39,16 @@
     if(cls)node.className=cls;
     return node;
   }
-  function rememberFold(details,view,key){
+  function rememberFold(details,view,key,initial=false){
     const id=[view.gameId,view.phaseId,view.phase,key].join(":");
-    details.open=disclosures.get(id)===true;
+    details.open=disclosures.has(id)?disclosures.get(id)===true:initial;
     details.addEventListener("toggle",()=>{disclosures.set(id,details.open);if(disclosures.size>64)disclosures.delete(disclosures.keys().next().value);});
   }
   function compose(root,view) {
     if(!root || !view || !document.body.classList.contains("phone"))return;
     const people=view.roster||view.players||[], mine=people.find(p=>p.id===view.mine);
     const stage=view.phase;
+    for(const fold of root.querySelectorAll("details[data-story-fold]"))if(fold.dataset.storyRemembered!=="true"){fold.dataset.storyRemembered="true";rememberFold(fold,view,"story-"+fold.dataset.storyFold,fold.open);}
     if(mine && !root.querySelector(".approved-phone-footer")){
       const footer=document.createElement("div");
       footer.className="approved-phone-footer";

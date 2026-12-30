@@ -77,7 +77,8 @@ function normEvent(e,universal=false,final=false){
  const shelterIds=arr(e.shelterIds);if(shelterIds.some(x=>typeof x!=='string'))fail('Неверные убежища '+id);
  const stage=final?'late':e.stage;if(!STAGES.includes(stage))fail('Неверный этап '+id);
  const options=arr(e.options).map((o,i)=>normOption(o,id,i));distinct(options,id);
- if(!final&&options.length!==2)fail('Нужны два решения '+id);
+ if(!final&&![2,3].includes(options.length))fail('Нужны два или три решения '+id);
+ if(!final&&options.length===3&&options.filter(o=>!o.contribution).length<2)fail('Два общих решения обязательны '+id);
  if(options.length&&!options.some(o=>!o.contribution))fail('Нужен доступный всем запасной вариант '+id);
  const title=final?(e.title||'Последнее испытание'):only(e.title,'event.title');
  const description=final?(e.question||e.description):e.description;

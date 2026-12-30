@@ -1,3 +1,4 @@
+import {createLiveStory,setupStoryScenario,prepareStoryBallot,storyCast,storyResolve,storyContributionOptions,storyOffer,storyCardTags,finishLiveStory,projectStory} from "./story-design/live.mjs";
 import {normalizedCatalogue,careerStartAge} from "./content/card-definitions.mjs";
 import { abilityMeta, abilityKinds, type AbilityKind, type PowerOp } from "./ability-catalog.ts";
 export type { AbilityKind } from "./ability-catalog.ts";
@@ -34,6 +35,9 @@ export type Phase =
   | "reveal"
   | "discussion"
   | "vote"
+  | "story-prepare"
+  | "story-vote"
+  | "story-result"
   | "runoff"
   | "elimination"
   | "threat"
@@ -50,6 +54,8 @@ export type GameAction = {
     | "resume"
     | "reveal"
     | "vote"
+    | "story-vote"
+    | "story-contribute"
     | "advice"
     | "support-plan"
     | "close-plans"
@@ -154,6 +160,7 @@ type VoteResult = {
   boostBlocked?: boolean;
 };
 export type Game = {
+  story?: ReturnType<typeof createLiveStory>;
   impressions: Record<string, string>;
   applause: Record<string, number>;
   schedule: number[];
@@ -357,7 +364,7 @@ function phase(g: Game, p: Phase, now: number) {
   g.revision++;
   g.phaseId = g.gameId + ":" + g.revision;
   g.deadline =
-    p === "vote" || p === "runoff" ? now + voteDuration[g.pace] : null;
+    p === "vote" || p === "runoff" || p === "story-vote" ? now + voteDuration[g.pace] : null;
   g.paused = false;
   g.remainingMs = null;
   if (p !== "intro") g.introBeat = null;
@@ -394,6 +401,8 @@ export function createGame({
   stageDetails,
   scenarioId,
   randomSource,
+  storyMode=false,
+  secret=true,
 }: {
   pack: unknown;
   playerIds: readonly string[];
@@ -409,6 +418,8 @@ export function createGame({
   stageDetails?: (string|null)[];
   scenarioId?: string;
   randomSource?: () => number;
+  storyMode?: boolean;
+  secret?: boolean;
 }): Game {
   const bank = validatePack(normalizedCatalogue(validatePack(pack)));
   if (!["abilities", "mixed", "off"].includes(specialMode))
@@ -459,6 +470,8 @@ export function createGame({
   // Live transport supplies cryptographic entropy; offline simulations retain
   // deterministic seeds for reproducible tests without exposing live hands.
   const random = randomSource ?? rng(nseed);
+  const story=storyMode&&scenarioId!==undefined?createLiveStory(scenarioId,nseed,{secret}):null;
+  if(story){stages=[];stageDetails=undefined;}
   const reserveSizes = bank.categories.filter(c=>c.id!=="profession"&&!/^професси/iu.test(c.title))
     .map(c=>Math.max(0, c.cards.length-playerIds.length));
   const kinds = abilityKinds.filter(k => {
@@ -556,7 +569,8 @@ export function createGame({
     round: 1,
     rounds,
     capacity,
-    scenario:
+    ...(story?{story}:{}),
+    scenario:story?setupStoryScenario(bank.scenarios.find(x=>x.id===scenarioId)!,playerIds.length,story):
       bank.scenarios.find((x) => x.id === scenarioId) ??
       bank.scenarios[Math.floor(random() * bank.scenarios.length)],
     players,
@@ -710,6 +724,19 @@ function speaker(g: Game, now: number, index: number) {
 function nextSpeaker(g: Game, now: number) {
   return speaker(g, now, g.speakerIndex + 1);
 }
+function afterDiscussion(g:Game,now:number) {
+  if (!hasVote(g)) {g.round++;return roundStart(g,now);}
+  g.votes={};g.candidates=alive(g).filter(p=>p.id!==g.voteShield).map(p=>p.id);g.result=null;
+  return phase(g,"vote",now);
+}
+function storyPublicCards(g:Game){
+ return {players:g.players.map(p=>({id:p.id,alive:p.alive,revealed:p.cards.filter(c=>c.revealed).map(c=>({...c,relatedTags:storyCardTags(c)}))}))};
+}
+function closeStoryVote(g:Game,now:number) {
+  if(!g.story?.ballot) return fail("Голосование по истории закрыто");
+  storyResolve(g.story,g.round,hash,storyPublicCards(g));
+  return phase(g,"story-result",now);
+}
 function advance(g: Game, now: number, confirm = false, announceCard = false): Game {
   switch (g.phase) {
     case "intro":
@@ -746,15 +773,20 @@ function advance(g: Game, now: number, confirm = false, announceCard = false): G
           "Недостаточно готовых. Для ручного перехода требуется подтверждение",
         );
       g.readyIds = [];
-      if (!hasVote(g)) {
-        g.round++;
-        return roundStart(g, now);
+      if(g.story && prepareStoryBallot(g.story,g.round)){
+        const publicCards=storyPublicCards(g);
+        const offered=g.players.some(p=>storyContributionOptions(g.story,publicCards,p.id).length>0);
+        return phase(g,offered?"story-prepare":"story-vote",now);
       }
-      g.votes = {};
-      g.candidates = alive(g).filter(p => p.id !== g.voteShield).map((p) => p.id);
-      g.result = null;
-      return phase(g, "vote", now);
+      return afterDiscussion(g,now);
     }
+    case "story-prepare":
+      return phase(g,"story-vote",now);
+    case "story-vote":
+      if(g.deadline!==null&&now<g.deadline&&!confirm)return fail("Голосование ещё идёт");
+      return closeStoryVote(g,now);
+    case "story-result":
+      return afterDiscussion(g,now);
     case "vote":
     case "runoff":
       if (g.deadline !== null && now < g.deadline && !confirm)
@@ -765,6 +797,7 @@ function advance(g: Game, now: number, confirm = false, announceCard = false): G
     case "elimination":
       if (alive(g).length === g.capacity) {
         for (const p of alive(g)) for (const c of p.cards) c.revealed = true;
+        if(g.story){const ending=finishLiveStory(g.story);g.scenario.threat=ending.title;g.scenario.finalChallenge=ending.question;}
         return phase(g, "threat", now);
       }
       if (g.ballot < g.schedule[g.round - 1]) {
@@ -1071,7 +1104,7 @@ function reduceAction(
   const g = structuredClone(state);
   if (actor.role === "host") {
     if (action.type === "pause") {
-      if (g.phase !== "vote" && g.phase !== "runoff") return fail("Пауза только во время голосования");
+      if (g.phase !== "vote" && g.phase !== "runoff" && g.phase !== "story-vote") return fail("Пауза только во время голосования");
       if (g.paused || g.deadline === null) return state;
       g.paused = true;
       g.remainingMs = Math.max(0, g.deadline - now);
@@ -1100,7 +1133,7 @@ function reduceAction(
   const p = g.players.find((x) => x.id === actor.id);
   if (
     !p ||
-    (!p.alive && !["advice", "support-plan", "react", "vote", "ready"].includes(action.type))
+    (!p.alive && !["advice", "support-plan", "react", "vote", "story-vote", "ready"].includes(action.type))
   )
     return fail("Вы уже не участвуете в отборе");
   if (g.paused) fail("Игра на паузе");
@@ -1204,6 +1237,16 @@ function reduceAction(
       )
         fail("Сейчас не ваша очередь");
       return nextSpeaker(g, now);
+    case "story-contribute": {
+      if(g.phase!=="story-prepare"||!g.story?.ballot||!p.alive||typeof action.targetId!=="string"||typeof action.cardId!=="string")return fail("Вклад сейчас недоступен");
+      storyOffer(g.story,storyPublicCards(g),p.id,action.targetId,action.cardId);
+      return g;
+    }
+    case "story-vote": {
+      if(g.phase!=="story-vote"||!g.story?.ballot||(!p.alive&&!g.campVotes))return fail("Голосование по истории недоступно");
+      storyCast(g.story,p.id,action.targetId);
+      return electorate(g).every(x=>Object.hasOwn(g.story!.ballot!.choices,x.id))?closeStoryVote(g,now):g;
+    }
     case "vote": {
       if (!p.alive && !g.campVotes) return fail("Лагерь не голосует");
       if (g.phase !== "vote" && g.phase !== "runoff")
@@ -1256,6 +1299,7 @@ function planSummary(g:Game) {
 export function getPublicView(g: Game, roster: Roster) {
   const threatVisible = g.phase === "threat" || g.phase === "final";
   const votePhase = g.phase === "vote" || g.phase === "runoff";
+  const storyEligible=electorate(g).map(p=>p.id);
   const ready = (id: string) =>
     g.phase === "discussion"
       ? g.readyIds.includes(id)
@@ -1272,6 +1316,7 @@ export function getPublicView(g: Game, roster: Roster) {
       ? g.players
       : alive(g);
   return {
+    story:g.introBeat==="catastrophe"?null:projectStory(g.story,storyEligible),
     highlights:
       g.phase === "final"
         ? g.players.map((p) => ({
@@ -1429,6 +1474,9 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
             }
           : null,
       voteTargetId: g.votes[id],
+      storyChoiceId:g.story?.ballot?.choices[id],
+      storyContributionOptions:g.phase==="story-prepare"?storyContributionOptions(g.story,storyPublicCards(g),id):[],
+      canStoryVote:g.phase==="story-vote"&&!g.paused&&(p!.alive||g.campVotes)&&!!g.story?.ballot&&!Object.hasOwn(g.story.ballot.choices,id),
       canReveal:
         p!.alive &&
         !g.paused &&

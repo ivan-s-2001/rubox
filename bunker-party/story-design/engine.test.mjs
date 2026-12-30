@@ -35,7 +35,8 @@ test('five disaster catalogs: all shelter/seed paths, deterministic rooms, secre
    const before=state, offered=offerEvent(def,state,stage);
    assert.deepEqual(offered,offerEvent(def,state,stage));assert.equal(before.pending,null);
    assert.throws(()=>offerEvent(def,offered,stage));assert.throws(()=>finishStory(def,offered));
-   const view=publicStoryView(def,offered);assert.equal(view.pending.options.length,2);
+   const view=publicStoryView(def,offered);assert([2,3].includes(view.pending.options.length));
+   if(view.pending.options.length===3)assert(view.pending.options.slice(0,2).every(o=>o.enabled)&&!view.pending.options[2].enabled);
    assert(view.pending.options.some(o=>o.enabled),'fallback option must exist');
    const optionIndex=view.pending.options[seed%2].enabled?seed%2:view.pending.options.findIndex(o=>o.enabled);
    state=resolveEvent(def,offered,view.pending.id,optionIndex);
@@ -161,4 +162,89 @@ test('two sealed slots have a stable distinct hidden mapping; one choice unlocks
   }
   assert(proof>0,'Missing distinct secret next-event branches '+id);
  }
+});
+
+test('twenty authored gated alternatives are reachable, preserve two normal choices, and change a real story outcome',async()=>{
+ const cap=load('card-capabilities.json');
+ const {familyPack,adultPack}=await import('../audience.mjs');
+ const {default:classic}=await import('../classic.json',{with:{type:'json'}});
+ const {normalizedCatalogue}=await import('../content/card-definitions.mjs');
+ const {storyCardTags}=await import('./live.mjs');
+ const family=normalizedCatalogue(familyPack(classic)),adult=normalizedCatalogue(adultPack(classic));
+ const all=new Map([family,adult].flatMap(pack=>pack.categories.flatMap(cat=>cat.cards.map(c=>[c.id,{...c,categoryId:cat.id}]))));
+ const families=new Set(family.categories.flatMap(cat=>cat.cards.map(c=>c.id)));
+ assert.equal(Object.keys(cap.cards).length,159);
+ const allowed=new Set(['repair','cultivation','food','routes','communications','planning','medical','materials','power','water']);
+ for(const [id,rec] of Object.entries(cap.cards)){
+  const c=all.get(id);assert(c,id);assert.equal(c.text,rec.text,id);
+  const full={...c,id:c.categoryId+':'+c.id,revealed:true};
+  assert.deepEqual(storyCardTags(full),rec.tags,id);
+  assert.deepEqual(storyCardTags({...full,text:'Недостоверное значение'}),[],id);
+  assert(rec.tags.every(t=>allowed.has(t)),id);
+ }
+ let total=0,liveReachable=0,spent=0;
+ for(const [sid,def] of Object.entries(defs)){
+  const gated=def.events.filter(e=>e.options.length===3);
+  assert.equal(gated.length,4,sid);
+  const reachable=new Map(),live=new Map();
+  const save=(state,isLive=false)=>{
+   const e=def.events.find(x=>x.id===state.pending.eventId);
+   if(e?.options.length===3){if(!reachable.has(e.id))reachable.set(e.id,state);if(isLive&&!live.has(e.id))live.set(e.id,state);}
+  };
+  outer:for(let seed=1;seed<=160;seed++)for(const shelter of def.shelters){
+   const initial=createStory(def,{seed,shelterId:shelter.id,maxEvents:3});
+   const starts=[initial,...Array.from({length:Math.min(2,shelter.secretRooms.length)},(_,slot)=>openSecret(def,initial,slot))];
+   for(const start of starts){
+    const early=offerEvent(def,start,'early');save(early,true);
+    for(let i=0;i<2;i++){
+     const a=resolveEvent(def,early,early.pending.eventId,i);
+     const mid=offerEvent(def,a,'mid');save(mid);
+     const lateDirect=offerEvent(def,a,'late');save(lateDirect,true);
+     for(let j=0;j<2;j++){const b=resolveEvent(def,mid,mid.pending.eventId,j);save(offerEvent(def,b,'late'));}
+    }
+   }
+   if(reachable.size===gated.length&&live.size===gated.filter(e=>e.stage!=='mid').length)break outer;
+  }
+  assert.equal(reachable.size,gated.length,sid+': '+gated.filter(e=>!reachable.has(e.id)).map(e=>e.id).join(','));
+  for(const event of gated){
+   const pending=reachable.get(event.id),spec=event.options[2].contribution,p=publicStoryView(def,pending).pending;
+   assert(event.options.slice(0,2).every(o=>!o.contribution),event.id);
+   assert(spec&&spec.resourceTags.length===0&&spec.cardTags.every(t=>allowed.has(t)),event.id);
+   assert.deepEqual(p.options.map(o=>o.enabled),[true,true,false],event.id);
+   assert.throws(()=>resolveEvent(def,pending,event.id,2),event.id);
+   // Each alternate is reachable from a real family card, not an adult-only
+   // joke, synthetic capability, or inferred trait; all tags are reviewed.
+   const found=[...all].find(([id,c])=>families.has(id)&&spec.categories.includes(c.categoryId)&&cap.cards[id]?.tags.some(t=>spec.cardTags.includes(t)));
+   assert(found,event.id+' has no matching family card');const [id,c]=found;
+   const card={...c,id:c.categoryId+':'+id,revealed:true,relatedTags:cap.cards[id].tags};
+   const projection={players:[{id:'p1',alive:true,revealed:[card]}]};
+   const offer={eventId:event.id,optionIndex:2,actorId:'p1',cardRef:{playerId:'p1',cardId:card.id},publicView:projection};
+   assert.throws(()=>offerContribution(def,pending,{...offer,actorId:'p2'}));
+   assert.throws(()=>offerContribution(def,pending,{...offer,publicView:{players:[{id:'p1',alive:true,revealed:[]}]}}));
+   const confirmed=offerContribution(def,pending,offer);
+   assert.deepEqual(publicStoryView(def,confirmed).pending.options.map(o=>o.enabled),[true,true,true]);
+   const third=resolveEvent(def,confirmed,event.id,2,{publicView:projection});
+   const first=resolveEvent(def,pending,event.id,0),second=resolveEvent(def,pending,event.id,1);
+   const tags=new Set(third.tags);
+   assert(event.options[2].adds.every(t=>tags.has(t)));assert(event.options[2].removes.every(t=>!tags.has(t)));
+   // A real decision delta is observable by the finale; it is not merely
+   // an alternate label for either already available resolution.
+   const final=finishStory(def,third).finale;
+   assert.notEqual(final.id,finishStory(def,first).finale.id,event.id);
+   assert.notEqual(final.id,finishStory(def,second).finale.id,event.id);
+   const finale=def.finales.find(f=>f.id===final.id);
+   assert(finale.requires.some(t=>event.options[2].adds.includes(t)&&!first.tags.includes(t)&&!second.tags.includes(t)),event.id);
+   if(spec.consumeInventory){assert.deepEqual(third.spentInventory,[card.id]);spent++;}
+   else assert.deepEqual(third.spentInventory,[]);
+   assert.deepEqual(resolveEvent(def,confirmed,event.id,1,{publicView:projection}).spentInventory,[]);
+   if(event.stage==='late'){assert(live.has(event.id),event.id+' not reachable in actual two-event flow');liveReachable++;}
+   total++;
+  }
+ }
+ assert.equal(total,20);assert.equal(liveReachable,15);assert.equal(spent,2);
+});
+test('three options may never force contribution into either ordinary fallback',()=>{
+ const bad=cloneBad(name=>({label:name,cost:'Время',consequence:'План',adds:[],removes:[],contribution:{cardTags:['repair'],categories:['skill']}}));
+ function cloneBad(make){return {id:'bad',title:'Проверка',shelters:[{id:'s',title:'Укрытие',initialTags:[],rooms:[],secretRooms:[]}],events:[{id:'e',title:'Тест',description:'Действия',stage:'early',requires:[],excludes:[],options:[option('План'),make('Вклад'),make('Ещё вклад')]}],finales:[]};}
+ assert.throws(()=>compileStory(bad),/Два общих решения/);
 });

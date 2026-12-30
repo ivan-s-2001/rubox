@@ -5,7 +5,7 @@ import { step } from './demo.mjs';
 import { lobby,view,dispatch,phaseIdFor } from './session.mjs';
 const names=['Александр Константинопольский','КонстантинопольскийАлександрXX','Надежда','Елизавета','Владимир','Валентина','Семён','Анастасия','Дмитрий','Полина','Наталья','Екатерина','Михаил','Сергей','Варвара','Геннадий'];
 function table(n,config,seed){let s=lobby('ballotqa'),clock=1000;function send(id,type,a={}){const who=id===null?{role:'host',id:'tv'}:{role:'player',id};s=dispatch(s,who,{phaseId:phaseIdFor(s),type,...a},++clock);return s.game;}
- send(null,'settings',{value:{rulesGuide:false,...config}});for(let i=1;i<=n;i++){send('p'+i,'join',{value:names[i-1]});Object.assign(s.roster.at(-1),{avatar:i,online:true});send('p'+i,'ready',{value:true});}send(null,'start',{seed});return {send,get g(){return s.game;},get s(){return s;},show:id=>view(s,id)};}
+ send(null,'settings',{value:{rulesGuide:false,storyMode:false,...config}});for(let i=1;i<=n;i++){send('p'+i,'join',{value:names[i-1]});Object.assign(s.roster.at(-1),{avatar:i,online:true});send('p'+i,'ready',{value:true});}send(null,'start',{seed});return {send,get g(){return s.game;},get s(){return s;},show:id=>view(s,id)};}
 let cases=[],serial=0;
 function until(t,phase){for(let i=0;i<350;i++){if(t.g.phase===phase)return;step(t)}throw Error('Missing phase '+phase)}
 function eligible(t){return t.g.players.filter(p=>t.show(p.id).me.canVote).map(p=>p.id)}

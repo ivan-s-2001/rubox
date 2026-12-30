@@ -27,7 +27,7 @@ for(const n of [4,5,16])test("HTTP one human + "+(n-1)+" server bots",{concurren
   // This is a headless mechanics test, not a TV playback simulation.
   await cmd("narration",{value:false});await cmd("ready",{value:true});await cmd("start");
   await human({type:"bot-add",phaseId:v.phaseId,count:1},400);
-  await cmd("rule-skip");let turns=0,snapshot;
+  await cmd("rule-skip");let turns=0,snapshot;const storyResults=new Set(),prepared=new Map();
   const start=Date.now();
   while(Date.now()-start<210000){
    v=await human();snapshot=await tv();assert(!snapshot.me);assert.equal(v.mine,id);assert(v.roster.filter(p=>p.bot).every(p=>p.online));assert.equal(v.leader,id);
@@ -41,6 +41,17 @@ for(const n of [4,5,16])test("HTTP one human + "+(n-1)+" server bots",{concurren
     }else if(v.phase==="discussion"){
       if(me.canReady&&!v.players.find(p=>p.id===id).ready)await cmd("ready",{value:true});
       else if(v.eligible>0&&v.submitted===v.eligible)await cmd("advance");
+    }else if(v.phase==="story-prepare"){
+      const offered=me.storyContributionOptions?.[0];
+      if(offered)await cmd("story-contribute",{targetId:offered.optionId,cardId:offered.cardId});
+      else{
+        const at=prepared.get(v.phaseId)??Date.now();prepared.set(v.phaseId,at);
+        if(Date.now()-at>1500)await cmd("advance");
+      }
+    }else if(v.phase==="story-vote"){
+      if(me.canStoryVote)await cmd("story-vote",{targetId:v.story.ballot.options.find(o=>o.enabled).id});
+    }else if(v.phase==="story-result"){
+      storyResults.add(v.phaseId);await cmd("advance");
     }else if(["vote","runoff"].includes(v.phase)){
       if(me.canVote)await cmd("vote",{targetId:v.candidates.find(x=>x!==id)});
     }else if(v.phase==="threat"){
@@ -50,7 +61,7 @@ for(const n of [4,5,16])test("HTTP one human + "+(n-1)+" server bots",{concurren
    }catch(e){if(!/этап|Голосование|готовых|недоступно/.test(String(e)))throw e;}
    await wait(100);
   }
-  assert.equal(v.phase,"final");assert.equal(v.survivors.length,Math.floor(n/2));assert(turns>0);await cmd("lobby");assert.equal(v.roster.filter(p=>p.bot).length,n-1);
+  assert.equal(v.phase,"final");assert.equal(v.survivors.length,Math.floor(n/2));assert(turns>0);assert.equal(storyResults.size,3);assert.equal(v.story.decisions.length,2);await cmd("lobby");assert.equal(v.roster.filter(p=>p.bot).length,n-1);
   console.log(n,"total",Date.now()-start,"ms; human turns",turns);
  }finally{await server.close();}
 });

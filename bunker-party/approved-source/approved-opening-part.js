@@ -61,12 +61,13 @@ function approvedOpening(v,ctx) {
     const g=ctx.rules||v.rulesGuide||{},page=Math.max(1,Number(g.page||v.rulesGuide?.page)||1),total=v.rulesGuide?.total||4;
     const i=page-1, title=g.title||'',lead=g.lead||'',items=g.items||[];
     const capacity=v.capacity??Math.floor(n/2);
-    const art=[()=>txt(text(capacity),1082,415,291,Y,-8,'land',.2)+txt('из',1240,472,78,P,-9,'in',.36)+txt(text(n),1395,392,238,P,7,'land',.36),
-      ()=>many(3,k=>place(cardBack(),1136+k*84,433-k*21,360,496,.78,-21+20*k,'woosh',.13*k)),
-      ()=>n?head(0,1219,397,1.91,7)+mic(1092,547,1,-17):mic(1219,397,1.4,-17),
-      ()=>n>1?box(994,196,482,450,'',many(2,k=>head(k,118+k*236,233,1.19,k?6:-4,'up',.17+k*.14)+check(192+k*236,277,.8,k===1,.3))+
+    const art=({survival:()=>txt(text(capacity),1082,415,291,Y,-8,'land',.2)+txt('из',1240,472,78,P,-9,'in',.36)+txt(text(n),1395,392,238,P,7,'land',.36),
+      cards:()=>many(3,k=>place(cardBack(),1136+k*84,433-k*21,360,496,.78,-21+20*k,'woosh',.13*k)),
+      shelter:()=>vault(1219,397,.76,true)+folder(1102,585,.55,-9,'woosh',.42)+tag('Схема меняется',1270,668,30,Y,-4,.56,410),
+      discussion:()=>n?head(0,1219,397,1.91,7)+mic(1092,547,1,-17):mic(1219,397,1.4,-17),
+      vote:()=>n>1?box(994,196,482,450,'',many(2,k=>head(k,118+k*236,233,1.19,k?6:-4,'up',.17+k*.14)+check(192+k*236,277,.8,k===1,.3))+
         tag(config.anonymousVote===false?'Открыто':'Тайно',233,400,34,Y,-4,.71)):folder(1219,397,1.8)
-    ][i]||(()=>folder(1219,397,1.8));
+    })[g.key]||(()=>folder(1219,397,1.8));
     return room('green')+tag('Как играть   '+page+' / '+total,332,184,39,Y,-5,.08,374)+
       txt(text(title),538,308,size(title,99,2200,54),P,-4,'zip',.12,999)+
       copy(text(lead),536,425,905,105,size(lead,38,4800,25),rot(-2),'fade',.32)+

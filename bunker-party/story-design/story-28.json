@@ -212,6 +212,31 @@
             "parts_reserved"
           ],
           "removes": []
+        },
+        {
+          "label": "Предложить ремонтный вклад вместо передачи всего запаса",
+          "cost": "Открытый ремонтный специалист принимает часть работы соседей, используя существующий склад совместно; требуется рабочая смена.",
+          "consequence": "Стороны предлагают обмен ремонтной работой и продовольствием, но склад деталей не вывозится. Финал учитывает сохраняемый ремонтный резерв и конкретную форму договора.",
+          "adds": [
+            "food_exchange",
+            "pact",
+            "depot_service_exchange"
+          ],
+          "removes": [
+            "parts_reserved"
+          ],
+          "contribution": {
+            "cardTags": [
+              "repair"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
         }
       ]
     },
@@ -311,6 +336,31 @@
             "manual_reserve"
           ],
           "removes": []
+        },
+        {
+          "label": "Организовать ремонтную смену на ручной технике",
+          "cost": "Открытый специалист по ремонту берёт подготовку рабочих мест; другие группы помогают по согласованию.",
+          "consequence": "Ручной ремонт введён в план цеха как постоянная независимая работа. Финал учитывает способ ремонта без топлива и передачу знаний.",
+          "adds": [
+            "manual_repair",
+            "autonomy_plan",
+            "depot_manual_shift"
+          ],
+          "removes": [
+            "manual_reserve"
+          ],
+          "contribution": {
+            "cardTags": [
+              "repair"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
         }
       ]
     },
@@ -513,6 +563,30 @@
             "crop_conservative"
           ],
           "removes": []
+        },
+        {
+          "label": "Вести опытный участок под контролем специалиста",
+          "cost": "Открытый участник с навыком выращивания берёт отдельную учебную смену; результаты опыта нужно фиксировать до завершения.",
+          "consequence": "Опытная партия отделена от привычного урожая, а основное хозяйство сохраняет возможность стабильного выращивания. Финал включает наблюдение вместо гарантии успеха.",
+          "adds": [
+            "crop_experiment",
+            "greenhouse_trial_protocol"
+          ],
+          "removes": [
+            "crop_conservative"
+          ],
+          "contribution": {
+            "cardTags": [
+              "cultivation"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
         }
       ]
     },
@@ -713,6 +787,30 @@
             "cable_reserved"
           ],
           "removes": []
+        },
+        {
+          "label": "Подготовить согласованный порядок кабельной связи",
+          "cost": "Открытый специалист по связи готовит правила подтверждения сообщений и резервный радиографик. Согласие соседей не считается заранее полученным.",
+          "consequence": "Кабель включён в альтернативный план связи при условии согласия соседей, радиоканал сохраняется как резерв. Финал задаёт проверку этого соглашения.",
+          "adds": [
+            "cable_exchange",
+            "relay_verified_contact"
+          ],
+          "removes": [
+            "cable_reserved"
+          ],
+          "contribution": {
+            "cardTags": [
+              "communications"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
         }
       ]
     },
@@ -962,6 +1060,38 @@
       "id": "f_reserve",
       "requires": [],
       "question": "Что из ваших открытых карт и ресурсов сильнее всего поможет группе через два года?"
+    },
+    {
+      "id": "f_depot_manual_shift",
+      "requires": [
+        "manual_repair",
+        "depot_manual_shift"
+      ],
+      "question": "Ручная ремонтная смена организована. Как обеспечить обучение и доступ к таким работам для обеих групп, когда топливный резерв исчерпан?"
+    },
+    {
+      "id": "f_greenhouse_trial_protocol",
+      "requires": [
+        "crop_experiment",
+        "greenhouse_trial_protocol"
+      ],
+      "question": "Опытный участок работает отдельно от основного хозяйства. Кто фиксирует результат и решает, когда можно переносить удачный опыт на посевы обеих групп?"
+    },
+    {
+      "id": "f_relay_verified_contact",
+      "requires": [
+        "cable_exchange",
+        "relay_verified_contact"
+      ],
+      "question": "Есть согласуемый альтернативный кабельный канал. Как подтвердить соглашение соседей, а при отказе продолжить обмен через имеющуюся радиосвязь?"
+    },
+    {
+      "id": "f_depot_service_exchange",
+      "requires": [
+        "pact",
+        "depot_service_exchange"
+      ],
+      "question": "Обе группы согласовали обмен ремонтной работой на продовольствие без вывоза всего склада. Как определить очередь работ и сохранить нужный резерв деталей?"
     }
   ],
   "invariants": [

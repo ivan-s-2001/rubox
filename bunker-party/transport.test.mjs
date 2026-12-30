@@ -66,6 +66,7 @@ async function run(n, t) {
   assert.equal((await tv.send({type:"start",phaseId:state.phaseId},base,400)).error,"Только просмотр");
   assert.match((await phones[1].send({type:"settings",phaseId:state.phaseId,value:{risk:false}},phoneBase,400)).error,/недоступна/);
   assert.match((await leader.send({type:"settings",phaseId:state.phaseId,value:{risk:false}},"https://example.invalid",400)).error,/Нет доступа/);
+  await cmd(leader,"settings",{value:{storyMode:false}});
   for (const p of phones) await cmd(p,"ready",{value:true});
   const knownSeed="attacker-known-seed";
   const roster=state.roster.map(p=>({id:p.id,name:p.name,ready:true}));
@@ -82,7 +83,7 @@ async function run(n, t) {
   await cmd(leader,"advance"); await cmd(leader,"advance");
   assert.equal(state.introBeat,"briefing");
   const actual = await Promise.all(phones.map(async p => (await get(p)).me.cards.map(c=>c.id)));
-  const simulated=dispatch({...lobby("prediction"),roster}, {role:"host",id:"tv"},{type:"start",phaseId:"prediction:lobby:0",seed:knownSeed,scenarioId:"05"});
+  const simulated=dispatch({...lobby("prediction"),config:{...lobby("prediction").config,storyMode:false},roster}, {role:"host",id:"tv"},{type:"start",phaseId:"prediction:lobby:0",seed:knownSeed,scenarioId:"05"});
   const predicted=simulated.game.players.map(p=>p.cards.map(c=>c.id));
   assert.notDeepEqual(actual,predicted,"Клиентский seed не должен предсказывать закрытые карты");
   assert(actual.every(c=>c.length===10));

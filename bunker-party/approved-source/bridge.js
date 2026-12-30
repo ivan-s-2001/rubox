@@ -7,7 +7,9 @@ function approvedRender(v,ctx={}){
   ppl.splice(0,ppl.length,...players.map(p=>String(p.name??'Участник')));
   avatars=players.map((p,i)=>Number.isInteger(p.avatar)&&p.avatar>=1&&p.avatar<=32?p.avatar-1:i%16);
   const c={...ctx,players,index:id=>players.findIndex(p=>p.id===id),name:id=>esc(players.find(p=>p.id===id)?.name??'Участник')};
-  let html=c.ability&&!["reveal","defense","vote","runoff","lobby","rules"].includes(v.phase)?approvedPlay(v,c):null;
+  let html=approvedCatastropheIntro(v,c);
+  if(html==null)html=approvedStory(v,c);
+  if(html==null)html=c.ability&&!["reveal","defense","vote","runoff","lobby","rules"].includes(v.phase)?approvedPlay(v,c):null;
   if(html==null)html=approvedOpening(v,c);
   if(html==null)html=approvedPlay(v,c);
   if(html==null)return null;

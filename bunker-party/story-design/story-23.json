@@ -373,6 +373,30 @@
             "research-archive"
           ],
           "removes": []
+        },
+        {
+          "label": "Подготовить понятную памятку и картотеку",
+          "cost": "Открытый участник с опытом выращивания разбирает записи и проводит учебную смену. Остальные получают обязанности по подготовке.",
+          "consequence": "Общий инструктаж для обеих групп и полный архив сохранены вместе. В финале известна не только документация, но и порядок передачи опыта.",
+          "adds": [
+            "archive-exit-prepared",
+            "common-guide",
+            "research-archive",
+            "c23-field-manual"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "cultivation"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
         }
       ]
     },
@@ -566,6 +590,30 @@
             "distant-route"
           ],
           "removes": []
+        },
+        {
+          "label": "Собрать и проверить общий маршрутный справочник",
+          "cost": "Открытый участник с навыком ориентирования выделяет смену на сверку бумажных карт и наблюдений.",
+          "consequence": "Группы получают согласованный справочник с ближайшими и запасными путями; отсутствие радиоканала остаётся ограничением, но альтернативы известны.",
+          "adds": [
+            "station-route",
+            "near-route",
+            "distant-route",
+            "c23-paper-route-guide"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "routes"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
         }
       ]
     },
@@ -603,6 +651,27 @@
             "separate-water"
           ],
           "removes": []
+        },
+        {
+          "label": "Закрепить открытый предмет за раздельной выдачей воды",
+          "cost": "Владелец передаёт предмет водоснабжения в общий комплект выдачи. Предмет закрепляется за этой операцией, а не возвращается в сюжетный запас.",
+          "consequence": "Обе группы имеют отдельные резервы, а за выдачей закреплён конкретный предмет. Финальная задача строится на его контролируемом применении.",
+          "adds": [
+            "station-water-plan",
+            "separate-water",
+            "c23-water-transfer-kit"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "water"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "inventory"
+            ],
+            "consumeInventory": true
+          }
         }
       ]
     },
@@ -834,6 +903,29 @@
             "many-drop-points"
           ],
           "removes": []
+        },
+        {
+          "label": "Подготовить несколько маршрутов с порядком проверки",
+          "cost": "Открытый специалист по ориентированию собирает проверяемые схемы, а группа выделяет смену подготовки.",
+          "consequence": "Тоннель остаётся в работе, но маршруты выдачи теперь имеют запасной порядок проверки. Это меняет дальнейший план распределения припасов.",
+          "adds": [
+            "depot-distribution",
+            "many-drop-points",
+            "c23-verified-routes"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "routes"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
         }
       ]
     },
@@ -1474,6 +1566,38 @@
         "cold-storage-limited"
       ],
       "question": "Как организовать питание, если холодное хранение ограничено, не забыв о лагере?"
+    },
+    {
+      "id": "archive-field-manual-future",
+      "requires": [
+        "archive-exit-prepared",
+        "c23-field-manual"
+      ],
+      "question": "Памятка и подробная картотека готовы. Как обучить людей обеих групп наблюдению за незнакомыми растениями и проверке сведений?"
+    },
+    {
+      "id": "station-water-transfer-future",
+      "requires": [
+        "station-water-plan",
+        "c23-water-transfer-kit"
+      ],
+      "question": "Запасы разделены, средство выдачи закреплено. Кто следит за его исправностью и согласует пополнение так, чтобы обе группы сохранили воду?"
+    },
+    {
+      "id": "depot-verified-routes-future",
+      "requires": [
+        "depot-distribution",
+        "c23-verified-routes"
+      ],
+      "question": "Подготовлено несколько проверяемых маршрутов выдачи. Как сообщать об изменении проходов и сохранить снабжение обеих групп, если один маршрут перестанет быть доступен?"
+    },
+    {
+      "id": "station-paper-route-guide-future",
+      "requires": [
+        "radio-unavailable",
+        "c23-paper-route-guide"
+      ],
+      "question": "Радиоканал недоступен, но согласованный справочник путей готов. Как обновлять сведения для обеих групп и сообщать о перекрытом маршруте?"
     }
   ]
 }

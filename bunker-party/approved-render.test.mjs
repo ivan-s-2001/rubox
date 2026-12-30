@@ -44,7 +44,7 @@ function paint(v,ability,extra={}){
 function makeParty(n,config){
  let s=lobby('approved-qa-'+n),clock=1000;
  const t={send(id,type,a={}){s=dispatch(s,id==null?{role:'host',id:'tv'}:{role:'player',id},{phaseId:phaseIdFor(s),type,...a},++clock);return s.game},get g(){return s.game},get s(){return s},show(id){return view(s,id)}};
- t.send(null,'settings',{value:{rulesGuide:true,specialMode:'mixed',...config}});
+ t.send(null,'settings',{value:{rulesGuide:true,storyMode:false,specialMode:'mixed',...config}});
  for(let i=1;i<=n;i++){t.send('p'+i,'join',{value:'Участник '+i});const p=s.roster.at(-1);Object.assign(p,{avatar:i,online:true});if(i===2)p.name='Имя <b data-qa-injection=x>';if(i<n)t.send('p'+i,'ready',{value:true});}
  return t;
 }

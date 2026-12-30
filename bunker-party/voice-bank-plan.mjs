@@ -54,8 +54,8 @@ export function generatePlan(sourceRoot){
   add(adultScenarioVariants[c.id]?.intro||c.intro,"scenario",true);
   if(familyScenarioIds.includes(c.id))add(familyDescriptions[c.id],"scenario",true);
  }
- for(let n=4;n<=16;n++)for(const audience of ["family","adult"])for(const pace of ["fast","standard"])for(const campVotes of [true,false])for(const specialMode of ["mixed","abilities"]){
-  const pages=rulesGuidePages({audience,pace,campVotes,specialMode},n);
+ for(let n=4;n<=16;n++)for(const audience of ["family","adult"])for(const pace of ["fast","standard"])for(const campVotes of [true,false])for(const specialMode of ["mixed","abilities","off"])for(const storyMode of [false,true]){
+  const pages=rulesGuidePages({audience,pace,campVotes,specialMode,storyMode},n);
   for(const p of pages){add(p.title,"guide",true);add(p.lead,"guide",true);for(const item of p.items){add(item.title,"guide",true);add(item.text,"guide",true);}}
  }
  for(let n=4;n<=16;n++){
@@ -82,6 +82,20 @@ export function generatePlan(sourceRoot){
  for(let round=1;round<=5;round++)add("Раунд "+round+" из 5.","round");
  for(let n=0;n<=16;n++){add("Изгнаний в этом раунде: "+n+".","round");if(n) add("Бюллетеней: "+n+".","result");if(n<=8)add("Партия завершена. В убежище: "+n+" участников.","result");}
  addList(["Катастрофа объявлена.","Ограниченный ресурс. Не все смогут попасть внутрь.","В первом раунде откройте профессию, затем по одной закрытой карте. Убедите группу оставить вас в убежище.","В первом раунде открывайте профессию.","В этом раунде никого не изгоняют.","Следующее досье.","Обсудите открытые сведения.","Все готовы перейти к голосованию.","Все готовы продолжить раунд.","Началось тайное голосование.","Началось повторное голосование.","Решено: один участник уходит на поверхность.","Голосование завершено.","Исход определён жребием.","Последнее испытание. Отправьте свой совет с телефона.","Как группа в убежище и лагерь на поверхности справятся с условиями? Назовите конкретного человека и его ресурс.","Цель игры.","Личное досье.","Обсуждение.","Голосование."],"fact");
+ const storyDir=join(sourceRoot,"story-design");
+ for(const id of ["05","13","23","26","28","universal"]){
+   const data=JSON.parse(readFileSync(join(storyDir,"story-"+id+".json"),"utf8"));
+   for(const shelter of data.shelters||[]){
+     add(shelter.title,"story-room",true);
+     for(const room of shelter.secretRooms||[]){add(room.title,"story-room",true);add(room.description,"story-room",true);}
+   }
+   for(const e of data.events||[]){
+     add(e.title,"story-event",true);add(e.description,"story-event",true);
+     for(const option of e.options||[]){add(option.label,"story-option",true);add(option.cost,"story-option",true);add(option.consequence,"story-consequence",true);}
+   }
+   for(const ending of data.finales||[]){if(ending.title)add(ending.title,"story-final",true);add(ending.question,"story-final",true);}
+ }
+ addList(["Выберите один из закрытых секторов.","Появилась задача для убежища.","Выберите решение на телефоне. Голосование тайное.","Загадка закрытого сектора раскрыта.","Решение группы принято.","Предложите вклад открытой карты, если он доступен. Затем голосуем."],"story-cue");
  const segments=[...entries.values()].sort((a,b)=>a.id.localeCompare(b.id));
  const renders=[...new Map(segments.map(x=>[x.audioId,{id:x.audioId,text:x.renderText,kind:x.kind}])).values()].sort((a,b)=>a.id.localeCompare(b.id));
  return {version:1,segments,renders};

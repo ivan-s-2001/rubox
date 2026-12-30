@@ -1,3 +1,4 @@
+import adultNew from "./story-design/adult-narrator-bank.json" with {type:"json"};
 import { abilityMeta } from "./ability-catalog.ts";
 import { CATEGORY_INTROS } from "./voice-category-intros.mjs";
 // Natural Russian presenter: factual blocks first, rare concise contextual remark.
@@ -134,6 +135,12 @@ export function naturalCue(e,v,name,choose){
    const cat=categoryNames[e.category]||"Характеристика",raw=clean(e.readout||"");
    const prefix="Характеристика: "+cat+".",value=raw.startsWith(prefix)?raw.slice(prefix.length).trim():"";
    const actorIntro=name?'Досье игрока «'+name+'».':"";
+   const adultCategory={occupation:"profession",bio:"biology",baggage:"inventory",facts:"fact"}[e.category]||e.category;
+   const newIntro=v.config?.storyMode===true&&e.mode==="adult"&&e.cardVoice?adultNew["bunker.reveal.card-open."+adultCategory]:null;
+   if(newIntro?.length){
+     const intro=choose("adult-intro-"+adultCategory,newIntro)||newIntro[0],display=end(clean(e.cardVoice.value)),spokenValue=end(clean(e.cardVoice.spokenValue)||clean(e.cardVoice.value)),detail=end(clean(e.cardVoice.detail));
+     spoken=[actorIntro,intro,spokenValue,detail].filter(Boolean).join(" ");subtitle=[actorIntro,display?cat+" — "+display:end(cat),detail,intro].filter(Boolean).join(" ");break;
+   }
    const specifics=Object.hasOwn(CATEGORY_INTROS,e.category)?CATEGORY_INTROS[e.category]:null;
    if(specifics){
      const bank=specifics[e.mode==="adult"?"adult":"family"];
@@ -205,6 +212,14 @@ export function naturalCue(e,v,name,choose){
    // effect, not the privately held cards or the target's secret data.
    const meta=Object.hasOwn(abilityMeta,e.abilityKind)?abilityMeta[e.abilityKind]:null;
    spoken=subtitle=meta?"Спецкарта «"+meta.title+"». "+meta.text:e.fact;
+   break;
+ }
+ case "story-secret":case "story-prepare":case "story-choice":case "story-discovery":case "story-consequence":{
+   spoken=e.readout||e.fact;subtitle=e.fact;
+   const key={"story-secret":"bunker.story.secret","story-prepare":"bunker.story.choice","story-choice":"bunker.story.choice","story-discovery":"bunker.story.discovery","story-consequence":"bunker.story.consequence"}[e.kind];
+   // A timed vote is an instruction, not a long second narration. Result
+   // and preparation may add one distinct situational remark.
+   if(e.kind!=="story-choice"&&e.kind!=="story-secret"&&e.mode==="adult")comment=choose(key,adultNew[key]||[]);
    break;
  }
  case "threat":comment=remarks("threat");break;

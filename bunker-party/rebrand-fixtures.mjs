@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {lobby,view,dispatch,phaseIdFor} from './session.mjs';import {step} from './demo.mjs';import {scenarioIdsFor} from './audience.mjs';import {scenario} from './scenario.mjs';
 const names=['Александр Константинопольский','КонстантинопольскийАлександрXX','Надежда','Елизавета','Владимир','Валентина','Семён','Анастасия','Дмитрий','Полина','Наталья','Екатерина','Михаил','Сергей','Варвара','Геннадий'];
 function table(n,config,seed){let s=lobby('rebrandqa'),clock=1000;function send(id,type,a={}){const who=id===null?{role:'host',id:'tv'}:{role:'player',id};s=dispatch(s,who,{phaseId:phaseIdFor(s),type,...a},++clock);return s.game;}
- send(null,'settings',{value:{rulesGuide:true,...config}});for(let i=1;i<=n;i++){send('p'+i,'join',{value:names[i-1]});Object.assign(s.roster.at(-1),{avatar:i,online:true});send('p'+i,'ready',{value:i!==n});}return {send,get g(){return s.game;},get s(){return s;},show:id=>view(s,id)};}
+ send(null,'settings',{value:{rulesGuide:true,storyMode:false,...config}});for(let i=1;i<=n;i++){send('p'+i,'join',{value:names[i-1]});Object.assign(s.roster.at(-1),{avatar:i,online:true});send('p'+i,'ready',{value:i!==n});}return {send,get g(){return s.game;},get s(){return s;},show:id=>view(s,id)};}
 let parties=[];let serial=0;
 function makeSnap(t,tag,sentinel){const p=t.show(); const uid=p.activeId||p.candidates?.[0]||t.s.roster[1].id;const host=t.s.roster[0].id;
  const base={roomInstanceId:'rebrand-'+serial,stamp:'rebrand-'+serial+'-'+tag,leader:host,urls:['http://127.0.0.1'],narrator:{enabled:false},narration:{enabled:false,state:'off'},serverNow:1000,clock:1000};

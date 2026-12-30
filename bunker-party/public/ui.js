@@ -80,6 +80,9 @@ function tvCueKeys(data) {
   if(data.paused)return [];
   if(data.phase==="rules")return ["bunker.rules."+data.rulesGuide?.key];
   if(data.phase==="intro")return ["bunker.intro."+data.introBeat];
+  if(data.phase==="story-prepare")return ["bunker.story.prepare"];
+  if(data.phase==="story-vote")return [data.story?.ballot?.kind==="secret"?"bunker.story.secret":"bunker.story.choice"];
+  if(data.phase==="story-result")return [data.story?.result?.kind==="secret"?"bunker.story.discovery":"bunker.story.consequence"];
   if(data.phase==="round")return ["bunker.round.open"];
   if(data.phase==="reveal")return data.speakerStage==="choose"?["bunker.reveal.turn"]:data.speakerStage==="announcing"?["bunker.reveal.card-open"]:[];
   if(data.phase==="discussion")return ["bunker.discussion.open","bunker.reveal.card",...(data.eligible>0&&data.submitted===data.eligible?["bunker.discussion.ready"]:[]),...(data.lastAbility?.round===data.round&&(!tvAbilityActive||tvAbilityActive.id===data.lastAbility.id)?["bunker.ability.used"]:[])];
@@ -252,13 +255,15 @@ function legalAction(a) {
   if(a.type==='support-plan')return ph==='final'&&me?.canSupportPlan&&a.targetId!==v.mine&&Object.hasOwn(v.advice,a.targetId);
   if(a.type==='close-plans')return boss&&ph==='final'&&v.plans&&!v.plans.closed;
   if(a.type==='lobby')return boss&&ph==='final';
+  if(a.type==='story-vote') return phoneCanStoryVote(a.targetId);
+  if(a.type==='story-contribute') return typeof phoneCanStoryContribute==='function'&&phoneCanStoryContribute(a.targetId,a.cardId);
   if(a.type==='vote') return !v.paused && me?.canVote && a.targetId!==v.mine && v.candidates?.includes(a.targetId);
   if(a.type==='kick'||a.type==='transfer') return !!boss && a.targetId!==v.mine && (a.type!=='kick'||ph==='lobby') && v.roster.some(p=>p.id===a.targetId&&(a.type!=='transfer'||!p.bot));
   if(a.type==='ability') {
     const card=phoneAbilities().find(c=>phoneAbilityId(c)===a.abilityId)||(!a.abilityId?phoneAbilities()[0]:null);
     return !!card?.canUse&&!card.used&&!card.pending&&card.timing!=='queued'&&card.options.some(o=>o.targetId===a.targetId&&o.categoryId===a.categoryId);
   }
-  if(a.type==='advance')return !!boss && !v.paused && !currentVoiceGate() && ((ph==='discussion'&&v.submitted<v.quorum)||['vote','runoff','threat','reveal'].includes(ph));
+  if(a.type==='advance')return !!boss && !v.paused && !currentVoiceGate() && ((ph==='discussion'&&v.submitted<v.quorum)||['vote','runoff','story-vote','threat','reveal'].includes(ph));
   return false;
 }
 function showActionConfirm(a, heading, body, accept, returnTo) {
@@ -315,13 +320,13 @@ function info() {
     "<p>" +
     esc(sc.description) +
     "</p><h3>" +
-    esc(sc.shelter) +
-    "</h3>" +(sc.shelterDescription?'<p class="room-detail-note">'+esc(sc.shelterDescription)+'</p>':'') +
-    join(
+    esc(v.story?.shelterTitle||sc.shelter) +
+    "</h3>" +(!v.story&&sc.shelterDescription?'<p class="room-detail-note">'+esc(sc.shelterDescription)+'</p>':'') +
+    (v.story?phoneStoryInfo():join(
       discoveryEntries().map(
         (d) => "<p>" + tag("Раунд " + d.round) + sheet(d.text) + "</p>" +(d.description?'<p class="room-detail-note">'+esc(d.description)+'</p>':''),
       ),
-    )
+    ))
   );
 }
 function row(p, x = "") {
@@ -364,11 +369,11 @@ function settings() {
     btn("set:anonymousVote","Голосование: "+(v.config.anonymousVote===false?"Открытое":"Тайное")+"　"+art(v.config.anonymousVote===false?"w03":"w02"),"wide")+
     '<p class="hint phone-vote-mode-hint">'+(v.config.anonymousVote===false?"На общем экране сразу видно, кто за кого проголосовал.":"На общем экране видно, кто уже проголосовал, но не за кого.")+'</p>'+join(
       Object.entries({
+        storyMode: "Сюжетные события и карта убежища",
         rulesGuide: "Показывать правила перед партией",
         campVotes: "Голос изгнанных",
         secret: "Секретные комнаты",
-        risk: "Угрозы",
-        damage: "Повреждения",
+        ...(v.config.storyMode===false?{risk: "Угрозы",damage: "Повреждения"}:{}),
         pace: "Быстрый режим",
         specialMode: "Спецкарты: " + ({off:"выключены",abilities:"две на игрока",mixed:"две + личные цели"}[v.config.specialMode]||"две"),
       }).map(([k, t]) =>
@@ -641,6 +646,9 @@ const labels = {
   round: "Новый раунд",
   reveal: "Раскрытие",
   discussion: "Обсуждение",
+  "story-prepare": "Решение группы",
+  "story-vote": "Решение группы",
+  "story-result": "Последствия",
   vote: "Голосование",
   defense: "Последнее слово",
   runoff: "Переголосование",
@@ -2020,6 +2028,9 @@ function controls(inline = false) {
           ? "Вернуться к обсуждению"
           : "Следующий раунд",
     discussion: v.hasVote ? "Перейти к голосованию" : "Следующий раунд",
+    "story-prepare": "Начать голосование",
+    "story-vote": "Завершить голосование",
+    "story-result": "Продолжить партию",
     vote: "Завершить голосование",
     runoff: "Завершить голосование",
     threat: "Показать итог",
@@ -2030,7 +2041,7 @@ function controls(inline = false) {
           ? "Начать выступление игрока"
           : "Завершить чужую речь",
   };
-  const primary = ["intro", "round", "elimination", "defense"].includes(ph);
+  const primary = ["intro", "round", "elimination", "defense","story-prepare","story-result"].includes(ph);
   const skip = ph === "reveal" && v.activeId === v.mine;
   const gate = currentVoiceGate();
   const advance =
@@ -2043,7 +2054,7 @@ function controls(inline = false) {
           v.paused || Boolean(gate&&!gate.canSkip),
         );
   const pause =
-    (["vote", "runoff"].includes(ph) && (v.deadline || v.paused))
+    (["vote", "runoff","story-vote"].includes(ph) && (v.deadline || v.paused))
       ? btn(
           v.paused ? "resume" : "pause",
           art(v.paused ? "bulb_green" : "bulb_amber") +
@@ -2291,16 +2302,16 @@ function render(keep = false) {
   else {
     let stat =
       tag(
-        ["discussion", "threat", "vote", "runoff"].includes(ph)
+        ["discussion", "threat", "vote", "runoff","story-vote"].includes(ph)
           ? (ph === "discussion"
               ? "Готовы"
               : ph === "threat"
                 ? "Советы"
                 : "Голоса") +
               "　" +
-              v.submitted +
+              (ph==="story-vote"?v.story?.ballot?.submitted||0:v.submitted) +
               " / " +
-              v.eligible
+              (ph==="story-vote"?v.story?.ballot?.eligible||0:v.eligible)
           : (ph==="final"?"Внутри　":"В отборе　") + ps.filter((p) => p.alive).length + " / " + ps.length,
       ) + '<b id="timer"></b>';
     let brief =
@@ -2315,8 +2326,8 @@ function render(keep = false) {
       body = '<section class="broadcast-stage">' + tvStage() + tvAbilityTakeover() + "</section>" + tvFooter();
     else
       body =
-        (["discussion","vote","runoff","defense","threat","final"].includes(ph)?"":phoneBrief()) + phoneStatus(stat) +
-        (boss && !["intro","round","elimination","defense"].includes(ph) ? controls(true) : "") +
+        (["discussion","vote","runoff","defense","threat","final","story-prepare","story-vote","story-result"].includes(ph)||(ph==="intro"&&v.introBeat==="shelter"&&v.story)?"":phoneBrief()) + phoneStatus(stat) +
+        (boss && !["intro","round","elimination","defense","story-prepare","story-result"].includes(ph) ? controls(true) : "") +
         (v.paused
           ? '<p class="receipt">Пауза • ' +
             nameOf(v.leader) +
@@ -2328,9 +2339,9 @@ function render(keep = false) {
               art("sys14") + "Лагерь на поверхности" + art("stamp09", "seal"),
             )) +
         phoneStage() +
-        (boss && ["intro","round","elimination","defense"].includes(ph) ? controls(true) : "") +
+        (boss && ["intro","round","elimination","defense","story-prepare","story-result"].includes(ph) ? controls(true) : "") +
         (!["discussion","threat","final"].includes(ph)?phoneAbilityNotice(v.lastAbility):"")+
-        (!boss && ["intro", "round", "defense", "elimination"].includes(ph)
+        (!boss && ["intro", "round", "defense", "elimination","story-prepare","story-result"].includes(ph)
           ? '<p class="hint">Продолжает ведущий • ' + nameOf(v.leader) + "</p>"
           : "") +
         (me.cards.length
@@ -2410,10 +2421,10 @@ function clock() {
       ? (v.tv&&document.body.classList.contains("approved-ui")?"Пауза":art("sys07") + "Пауза")
       : v.deadline && ph === "discussion" && v.eligible>0 && v.submitted===v.eligible
         ? "Все готовы · переход…"
-        : v.deadline && ["vote","runoff"].includes(ph)
+        : v.deadline && ["vote","runoff","story-vote"].includes(ph)
         ? v.tv ? String(Math.max(0,Math.ceil((v.deadline-now)/1000))) : Math.max(0,Math.ceil((v.deadline-now)/1000))+" сек"
         : "";
-  if(v.tv&&$("#timer"))$("#timer").classList.toggle("broadcast-urgent",!v.paused&&["vote","runoff"].includes(ph)&&!!v.deadline&&v.deadline-now<=5000&&v.deadline>now);
+  if(v.tv&&$("#timer"))$("#timer").classList.toggle("broadcast-urgent",!v.paused&&["vote","runoff","story-vote"].includes(ph)&&!!v.deadline&&v.deadline-now<=5000&&v.deadline>now);
   if ($("#emoji")) {
     if(v.tv)tvReactions($("#emoji"),now);
     else {
@@ -2794,6 +2805,15 @@ document.onclick = (e) => {
       a.targetId = x;
 
       break;
+    case "story-vote": {
+      a.targetId=x;return showActionConfirm(a,"Подтвердить выбор?",phoneStoryConfirmBody(x),"Голосовать");
+    }
+    case "story-contribute": {
+      let cardId;try{cardId=decodeURIComponent(xs.slice(1).join(":"));}catch{return;}
+      a.targetId=xs[0];a.cardId=cardId;
+      if(typeof phoneCanStoryContribute!=="function"||!phoneCanStoryContribute(a.targetId,cardId))return;
+      return showActionConfirm(a,"Предложить вклад?",phoneStoryContributionConfirmBody(a.targetId,cardId),"Предложить");
+    }
     case "kick":
     case "transfer":
     case "vote": {
@@ -2840,7 +2860,7 @@ document.onclick = (e) => {
       if(currentVoiceGate()){if(!boss||!currentVoiceGate().canSkip)return;return showVoiceAdvance(type);}
       if (
         (ph === "discussion" && v.submitted < v.quorum) ||
-        ["vote", "runoff", "threat"].includes(ph) ||
+        ["vote", "runoff", "story-vote", "threat"].includes(ph) ||
         ph === "reveal"
       ) {
         a.confirm=true;

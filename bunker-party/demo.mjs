@@ -14,7 +14,7 @@ export function table(n, settings = {}, seed = 42, scenarioId) {
     );
     return s.game;
   }
-  send(null, "settings", { value: {rulesGuide:false,...settings} });
+  send(null, "settings", { value: {rulesGuide:false,storyMode:false,...settings} });
   for (let i = 1; i <= n; i++) {
     send("p" + i, "join", { value: "Участник " + i });
     send("p" + i, "ready", { value: true });

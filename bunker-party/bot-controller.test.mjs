@@ -9,7 +9,7 @@ test("normal full game 1 human + 3/4/15 bots; no host actions/read private human
  for(const n of [4,5,16])for(const audience of ["family","adult"]){
   const host={role:"host",id:"h"};let s=lobby(),now=1000,botCalls=0,stale=0,failed=0;
   const send=(actor,type,x={})=>s=dispatch(s,actor,{phaseId:view(s).phaseId,type,...x},now);
-  send(host,"settings",{value:{audience,rulesGuide:true}});
+  send(host,"settings",{value:{audience,rulesGuide:true,storyMode:false}});
   for(let i=0;i<n;i++){const id=i===0?"human":"bot-"+i,p={role:"player",id};send(p,"join",{value:i===0?"Человек":"Бот "+i});if(i)s.roster.at(-1).bot=true;send(p,"ready",{value:true});}
   send(host,"start",{seed:42});const b=createBotController({fast:true});
   const botActions=new Set();

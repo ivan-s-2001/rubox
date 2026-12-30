@@ -2,7 +2,7 @@
 // another player's private hand, writes state directly, or calls network/LLM.
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 const pick=(xs,key)=>xs.length?xs[hash(key)%xs.length]:null;
-const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","advice","support-plan"]);
+const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","story-vote","story-contribute","advice","support-plan"]);
 const safeAbility=(opt)=>({...(typeof opt?.targetId==="string"?{targetId:opt.targetId}:{}),...(typeof opt?.categoryId==="string"?{categoryId:opt.categoryId}:{})});
 function chooseVote(v,me,choices,key){
   const protect=me.goal?.kind==="together"||me.goal?.kind==="sponsor"?me.goal.targetId:null;
@@ -42,6 +42,13 @@ function policy(v,id,used){
         if(option)return {type:"ability",confirm:true,...(typeof power.id==="string"?{abilityId:power.id}:{}),...safeAbility(option)};
       }
       return self?.ready?null:{type:"ready",value:true};
+    }
+    case "story-prepare": {
+      const choice=pick(me.storyContributionOptions??[],key);return choice?{type:"story-contribute",targetId:choice.optionId,cardId:choice.cardId}:null;
+    }
+    case "story-vote": {
+      const targetId=me.canStoryVote&&pick(v.story?.ballot?.options?.filter(o=>o.enabled).map(o=>o.id)??[],key);
+      return targetId?{type:"story-vote",targetId}:null;
     }
     case "vote":case "runoff":
       if(me.canVote){
