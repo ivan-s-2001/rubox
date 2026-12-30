@@ -74,3 +74,5 @@ jobs:
         run: python bunker-party/tv-ability-takeover.test.py --queue --selector '.broadcast-ability-takeover[data-ability-id]'
         env:
           QA_PORT: '8902'
+      - name: All eligible scenario threat layouts at HD and Full HD
+        run: python bunker-party/threat-layout.test.py
