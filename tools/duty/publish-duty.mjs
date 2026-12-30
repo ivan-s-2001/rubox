@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,cpSync,readdirSync,lstatSync,rmSync,readFileSync,renameSync,mkdtempSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {verifyDuty} from './verify-duty.mjs';
-import {loadPlan} from './duty-catalog.mjs';
+import {loadPlan,sha} from './duty-catalog.mjs';
 export const REMOTE='https://github.com/ivan-s-2001/rubox.git', BRANCH='shlyuz-duty-bank-check', TARGET='bunker-party/voicebank/duty';
 const output=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const git=(cwd,...args)=>output('git',args,cwd);
@@ -31,6 +31,10 @@ export async function publishDuty(plan,bank,repo,{remoteUrl=REMOTE,branch=BRANCH
   if(!existsSync(sourceManifest)||!existsSync(sourceCatalog))throw Error('В ветке отсутствует актуальный сценарий голосового банка');
   if(loadPlan(sourceManifest,sourceCatalog).fingerprint!==plan.fingerprint)
     throw Error('Тексты в ветке обновились. Скачайте новый комплект и продолжите с прежнего кэша; старый банк не отправлен.');
+  const accents=join(repo,'tools','duty','stress-overrides.json'), provenance=join(bank,'stress-provenance.json');
+  if(existsSync(accents)&&existsSync(provenance)&&JSON.parse(readFileSync(accents,'utf8')).version>=2){
+    if(JSON.parse(readFileSync(provenance,'utf8')).overridesSha256!==sha(readFileSync(accents)))throw Error('Ударения в ветке обновились. Скачайте новый комплект.');
+  }
  }
  const dest=join(repo,TARGET);
  if(head!==remote){

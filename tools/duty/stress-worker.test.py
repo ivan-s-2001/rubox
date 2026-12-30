@@ -18,4 +18,15 @@ class StressTest(unittest.TestCase):
   w.verify_entries({'plan':plan},{'config':cfg,'entries':p})
   p[1]['seed']+=1
   with self.assertRaises(ValueError):w.verify_entries({'plan':plan},{'config':cfg,'entries':p})
+ def test_prepared_spoken_text(self):
+  original="Убежище рассчитано на два из пяти участников."
+  speech="Убежище рассчитано на двоих из пяти участников."
+  marked="Убе́жище рассчи́тано на двои́х из пяти́ уча́стников."
+  aid=w.sha(original);plan={'segments':[{'renderText':original,'audioId':aid}]};cfg={'seed':42}
+  ov={'speech':{original:speech},'prepared':{aid:marked}}
+  p=w.inputs(plan,{original:marked},cfg,lambda _:self.fail('No reannotation'),ov['speech'],ov['prepared'])
+  self.assertEqual(p[0]['speechText'],speech)
+  w.verify_entries({'plan':plan},{'config':cfg,'entries':p},ov)
+  p[0]['speechText']=original
+  with self.assertRaises(ValueError):w.verify_entries({'plan':plan},{'config':cfg,'entries':p},ov)
 if __name__=='__main__':unittest.main()

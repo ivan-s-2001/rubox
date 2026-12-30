@@ -44,17 +44,22 @@ def wavecheck(path):
         if f.getnchannels()!=1 or f.getsampwidth()!=2 or rate!=24000 or not 0.1*rate<frames<=120*rate or len(pcm)!=2*frames or not any(pcm):raise ValueError("Invalid/empty WAV")
         return {"rate":rate,"frames":frames}
 def get_seed(audio_id,seed):return (int(audio_id[:8],16)+seed)&0xFFFFFFFF
-def inputs(plan,overrides,config,annotate):
+def inputs(plan,overrides,config,annotate,normalization=None,prepared=None):
+    normalization=normalization or {};prepared=prepared or {}
     result=[];seen=set()
     for s in plan["segments"]:
         text=s["renderText"];aid=s["audioId"]
         if aid in seen:continue
         if sha(text)!=aid:raise ValueError("Canonical renderText hash mismatch")
         seen.add(aid)
+        speech=normalization.get(text,text)
         ismanual=text in overrides
-        marked=manual(text,overrides[text]) if ismanual else transfer_stress(text,annotate(lower_titles(text)))
-        marked=manual(text,marked)
-        result.append({"audioId":aid,"renderText":text,"stressInput":marked,"stressInputSha256":sha(marked),"source":"manual" if ismanual else "ruaccent","seed":get_seed(aid,config["seed"])})
+        marked=overrides[text] if ismanual else prepared.get(aid)
+        if marked is None:marked=transfer_stress(speech,annotate(lower_titles(speech)))
+        if prepared and prepared.get(aid)!=marked:raise ValueError("Prepared accent mismatch")
+        marked=manual(speech,marked)
+        if re.search(r"[0-9A-Za-z/%°×]",speech):raise ValueError("Unspoken number, abbreviation or symbol")
+        result.append({"audioId":aid,"renderText":text,**({"speechText":speech} if speech!=text else {}),"stressInput":marked,"stressInputSha256":sha(marked),"source":"manual" if ismanual else "ruaccent","seed":get_seed(aid,config["seed"])})
     return result
 def args():
     p=argparse.ArgumentParser()
@@ -69,25 +74,37 @@ def config(a,source):
       "referenceSha256":sha(a.reference.read_bytes()),"referenceText":source["referenceText"],"seed":a.seed,"device":dev,"dtype":dtype,"threads":a.threads,
       "qwenTts":md.version("qwen-tts"),"torch":torch.__version__,"ruaccent":md.version("ruaccent"),"accentModel":"small/dict-v2",
       "overridesSha256":sha(a.overrides.read_bytes()),"generation":{"do_sample":True,"temperature":0.8,"top_p":0.95}}
+def read_overrides(a,source):
+    o=json.loads(a.overrides.read_text(encoding="utf-8"))
+    if o.get("version") not in (1,2):raise ValueError("Unsupported overrides")
+    if o["version"]==2:
+        expected={s["audioId"]:s["renderText"] for s in source["plan"]["segments"]}
+        if o.get("sourceFingerprint")!=source["plan"]["fingerprint"] or set(o["prepared"])!=set(expected) or not set(o.get("speech",{}))<=set(expected.values()) or not set(o["phrases"])<=set(expected.values()):raise ValueError("Prepared accent manifest does not match script")
+    return o
 def prepare(a,source,cfg):
+    overrides=read_overrides(a,source)
     if a.inputs.exists():
         old=json.loads(a.inputs.read_text(encoding="utf-8"))
         if old.get("config")==cfg and old.get("integrity")==jsonsha({"config":cfg,"entries":old["entries"]}):
-            verify_entries(source,old);print("Reusing reviewed stress inputs",len(old["entries"]),flush=True);return
+            verify_entries(source,old,overrides);print("Reusing reviewed stress inputs",len(old["entries"]),flush=True);return
         raise ValueError("Stress input cache mismatch; select original device/options or move this run directory.")
-    from ruaccent import RUAccent
-    x=RUAccent();x.load(model="small",use_dictionary=True,threads=min(a.threads,4),workdir=os.environ.get("RUACCENT_WORKDIR",str(a.cache.parent/"ruaccent")))
-    overrides=json.loads(a.overrides.read_text(encoding="utf-8"))
-    if overrides.get("version")!=1:raise ValueError("Unsupported overrides")
-    entries=inputs(source["plan"],overrides["phrases"],cfg,x.process_all)
+    annotate=None
+    if overrides["version"]==1:
+        from ruaccent import RUAccent
+        x=RUAccent();x.load(model="small",use_dictionary=True,threads=min(a.threads,4),workdir=os.environ.get("RUACCENT_WORKDIR",str(a.cache.parent/"ruaccent")))
+        annotate=x.process_all
+    entries=inputs(source["plan"],overrides["phrases"],cfg,annotate,overrides.get("speech"),overrides.get("prepared"))
     d={"config":cfg,"entries":entries};atomic(a.inputs,{**d,"integrity":jsonsha(d)})
     print(f"Prepared {len(entries)} exact stressed inputs",flush=True)
-def verify_entries(source,d):
+def verify_entries(source,d,overrides=None):
+    overrides=overrides or {}
     expected={s["audioId"]:s["renderText"] for s in source["plan"]["segments"]}; seen=set()
     for x in d["entries"]:
         aid=x["audioId"];t=x["renderText"]
         if aid in seen or expected.get(aid)!=t or sha(t)!=aid or sha(x["stressInput"])!=x["stressInputSha256"] or x["seed"]!=get_seed(aid,d["config"]["seed"]):raise ValueError("Input/index mismatch")
-        manual(t,x["stressInput"]);seen.add(aid)
+        speech=overrides.get("speech",{}).get(t,t)
+        if x.get("speechText",t)!=speech or (overrides.get("prepared") and overrides["prepared"].get(aid)!=x["stressInput"]):raise ValueError("Unexpected spoken wording / accent")
+        manual(speech,x["stressInput"]);seen.add(aid)
     if seen!=set(expected):raise ValueError("Incomplete stressed inputs")
 def render(a,source,cfg):
     import numpy as np
@@ -95,7 +112,7 @@ def render(a,source,cfg):
     import soundfile as sf
     from huggingface_hub import snapshot_download
     from qwen_tts import Qwen3TTSModel
-    d=json.loads(a.inputs.read_text(encoding="utf-8"));verify_entries(source,d)
+    d=json.loads(a.inputs.read_text(encoding="utf-8"));verify_entries(source,d,read_overrides(a,source))
     if d["config"]!=cfg or d["integrity"]!=jsonsha({"config":cfg,"entries":d["entries"]}):raise ValueError("Input integrity/config mismatch")
     # Cache shared only for the SAME engine, speaker reference, settings and seed.
     engine={k:v for k,v in cfg.items() if k not in ("sourceFingerprint","overridesSha256")}
