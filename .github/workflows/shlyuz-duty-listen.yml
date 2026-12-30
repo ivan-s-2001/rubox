@@ -13,7 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/duty
+          sparse-checkout: |
+            tools/duty
+            docs
       - uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-13
@@ -70,9 +72,7 @@ jobs:
           (out/'README.md').write_text('# Дежурный — образцы готовой части 13\n\nЭто подлинные записи из уже проверенного кэша, не отдельный синтез.\n\n'+'\n'.join(f"{i}. [{t['text']}]({t['file']})" for i,t in enumerate(tracks,1))+'\n',encoding='utf-8')
           print('Verified actual clips:',len(tracks),'seconds:',sum(t['seconds'] for t in tracks))
           PY
-          ffmpeg -hide_banner -loglevel error -y -i docs/duty-preview/sampler.wav -c:a libmp3lame -b:a 96k docs/duty-preview/sampler.mp3
-          rm docs/duty-preview/sampler.wav
-          ffprobe -v error -show_entries format=duration,size -of json docs/duty-preview/sampler.mp3
+          ls -lh docs/duty-preview/sampler.wav
       - name: Publish preview to separate listening branch
         run: |
           set -euo pipefail
