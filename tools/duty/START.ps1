@@ -51,14 +51,21 @@ function Locate-Node {
 function Try-Fnm {
     $fnm = Get-Command fnm.exe -ErrorAction SilentlyContinue
     if (-not $fnm) { return $null }
+    # Windows PowerShell 5.1 may turn native stderr into a terminating error
+    # under Stop, so a failed lookup must not skip the install branch.
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
     try {
         $p = & $fnm.Source exec --using 24 node -p process.execPath 2>$null
-        if ($LASTEXITCODE -ne 0 -or -not $p) {
+        $code = $LASTEXITCODE
+        if ($code -ne 0 -or -not $p) {
             Run-Checked $fnm.Source @('install','24') 'Установка Node.js 24 через существующий fnm'
             $p = & $fnm.Source exec --using 24 node -p process.execPath 2>$null
+            $code = $LASTEXITCODE
         }
-        if ($LASTEXITCODE -eq 0 -and $p) { return (Probe-Node ([string]($p | Select-Object -Last 1))) }
-    } catch { Write-Warning 'fnm не предоставил Node 24; проверю системную установку.' }
+        if ($code -eq 0 -and $p) { return (Probe-Node ([string]($p | Select-Object -Last 1))) }
+    } catch { Write-Warning "fnm не предоставил Node 24: $($_.Exception.Message)" }
+    finally { $ErrorActionPreference = $old }
     return $null
 }
 function Install-Package([string]$Id,[string[]]$Extra=@()) {

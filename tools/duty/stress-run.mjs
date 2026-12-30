@@ -121,7 +121,7 @@ async function main(){
    write(path.join(dir,'sample-proof.json'),{integrity:inputs.integrity,clips:Object.fromEntries(ids.map(id=>[id,valid.get(id).wavSha256]))});
    console.log('Прослушайте 8 проб: '+dst+' (ничего не отправлено).');return;
  }
- if(valid.size!==inputs.entries.length){console.log('Сохранено '+valid.size+'/'+inputs.entries.length+'. Продолжите STRESS-FULL.cmd; ничего не отправлено.');return;}
+ if(valid.size!==inputs.entries.length){const message='Сохранено '+valid.size+'/'+inputs.entries.length+'. Повторите START.cmd; ничего не отправлено.';if(v.limit!==undefined){console.log(message);return;}throw Error(message);}
  console.log(await packStress(plan,inputs,desc,bank,overrides));console.log(await publishDuty(plan,bank,repo));
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)main().catch(e=>{console.error(e.message);process.exitCode=1;});
