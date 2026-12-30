@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,cpSync,readdirSync,lstatSync,rmSync,readFileSync,renameSync,mkdtempSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {verifyDuty} from './verify-duty.mjs';
+import {loadPlan} from './duty-catalog.mjs';
 export const REMOTE='https://github.com/ivan-s-2001/rubox.git', BRANCH='shlyuz-duty-bank-check', TARGET='bunker-party/voicebank/duty';
 const output=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const git=(cwd,...args)=>output('git',args,cwd);
@@ -21,6 +22,15 @@ export async function publishDuty(plan,bank,repo,{remoteUrl=REMOTE,branch=BRANCH
  let head=git(repo,'rev-parse','HEAD');const remote=git(repo,'rev-parse','FETCH_HEAD');
  if(head!==remote){let behind=false;try{git(repo,'merge-base','--is-ancestor',head,remote);behind=true;}catch{}
   if(behind){git(repo,'merge','--ff-only','FETCH_HEAD');head=git(repo,'rev-parse','HEAD');if(head!==remote)throw Error('Не удалось получить точную удалённую ветку');}
+ }
+ // The local generation may have taken hours. Refuse to publish an older
+ // text plan over a newer source checkout, even after a safe fast-forward.
+ const sourceManifest=join(repo,'tools','duty','voicebank','voice-bank.json');
+ const sourceCatalog=join(repo,'tools','duty','voicebank','event-pools.json');
+ if(remoteUrl===REMOTE||existsSync(sourceManifest)||existsSync(sourceCatalog)){
+  if(!existsSync(sourceManifest)||!existsSync(sourceCatalog))throw Error('В ветке отсутствует актуальный сценарий голосового банка');
+  if(loadPlan(sourceManifest,sourceCatalog).fingerprint!==plan.fingerprint)
+    throw Error('Тексты в ветке обновились. Скачайте новый комплект и продолжите с прежнего кэша; старый банк не отправлен.');
  }
  const dest=join(repo,TARGET);
  if(head!==remote){

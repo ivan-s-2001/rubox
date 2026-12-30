@@ -52,6 +52,14 @@ test('mock Voicebox, resume, event folders, exact packed verification, mode sepa
    g(seed,'pull','--ff-only',remote,BRANCH);writeFileSync(join(seed,'README.md'),'External update.');g(seed,'add','README.md');g(seed,'commit','-m','External update');g(seed,'push',remote,'HEAD:refs/heads/'+BRANCH);
    const ff=await publishDuty(plan,done.bank,clone,{remoteUrl});assert.equal(ff.pushed,false);assert.equal(g(clone,'rev-parse','HEAD'),g(seed,'rev-parse','HEAD'));assert.equal(readFileSync(join(clone,'README.md'),'utf8'),'External update.');
    writeFileSync(join(clone,'DIRTY'),'must not be staged');await assert.rejects(publishDuty(plan,done.bank,clone,{remoteUrl}),/не чист/);
+   rmSync(join(clone,'DIRTY'));
+   const sources=join(seed,'tools','duty','voicebank');mkdirSync(sources,{recursive:true});
+   writeFileSync(join(sources,'voice-bank.json'),readFileSync(m));
+   writeFileSync(join(sources,'event-pools.json'),JSON.stringify({version:1,pools:{'bunker.discussion.open':{family:[...family,segment('Ещё одна новая фраза.')],adult}}}));
+   g(seed,'add','tools/duty/voicebank');g(seed,'commit','-m','New source plan');g(seed,'push',remote,'HEAD:refs/heads/'+BRANCH);
+   await assert.rejects(publishDuty(plan,done.bank,clone,{remoteUrl}),/Тексты в ветке обновились/);
+   assert.equal(g(clone,'rev-parse','HEAD'),g(seed,'rev-parse','HEAD'));
+
   }finally{for(const k of ['GIT_AUTHOR_NAME','GIT_AUTHOR_EMAIL','GIT_COMMITTER_NAME','GIT_COMMITTER_EMAIL']){if(originalEnv[k]===undefined)delete process.env[k];else process.env[k]=originalEnv[k];}}
   const path=join(done.bank,'events',plan.pools['bunker.discussion.open'].family[0].file);
   writeFileSync(path,Buffer.alloc(100));assert.throws(()=>verifyEvents(plan,done.bank));

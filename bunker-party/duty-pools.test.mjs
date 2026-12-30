@@ -65,8 +65,8 @@ test('all curated source pools complete their distinct mode cycles against exact
  const p=loadPlan(base,catalog);
  const mapped=new Map(p.segments.map(x=>[x.text,x]));
  const choose=createDutySelector({version:1,pools:p.pools},{split:text=>mapped.has(text)?[mapped.get(text)]:null},{random:()=>0});
- assert.equal(p.segments.length,3088);
- assert.equal(new Set(p.segments.map(x=>x.audioId)).size,3087);
+ assert.equal(p.segments.length,3179);
+ assert.equal(new Set(p.segments.map(x=>x.audioId)).size,3178);
  for(const [key,modes] of Object.entries(p.pools)){
   for(const [mode,entries] of Object.entries(modes)){
    const v={config:{audience:mode},eligible:5,submitted:5};
