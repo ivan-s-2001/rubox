@@ -1,0 +1,258 @@
+diff --git a/bunker-party/dispatcher.mjs b/bunker-party/dispatcher.mjs
+index ee67be1..6795a4e 100644
+--- a/bunker-party/dispatcher.mjs
++++ b/bunker-party/dispatcher.mjs
+@@ -2,7 +2,7 @@ import {createHash} from "node:crypto";
+ import {existsSync,readFileSync} from "node:fs";
+ import {loadDutySelector,composeCardReadout} from "./duty-pools.mjs";
+ import {join} from "node:path";
+-import {createVoiceBank, readPCM16} from "./voice-bank.mjs";
++import {createVoiceBank, readPCM16, normalize} from "./voice-bank.mjs";
+ import clips from "./dispatcher.json" with {type:"json"};
+ import challenges from "./winter-challenges.json" with {type:"json"};
+ 
+@@ -39,9 +39,9 @@ export function withDispatcher(factory,dir,customDir){
+   let custom;
+   if(selected)try{
+     custom=createVoiceBank({manifestPath:join(selected,"voice-bank.json"),packPath:selected});
+-  }catch{ console.warn("Банк Voicebox недоступен. Остаются Дежурный и титры."); }
++  }catch{ console.warn("Банк Дежурного недоступен. Остаются титры."); }
+   const lines=new Map(),audio=new Map();
+-  for(const [id,{text,sha256}] of Object.entries(clips)){
++  if(!exclusive)for(const [id,{text,sha256}] of Object.entries(clips)){
+     try{
+       const data=readFileSync(join(dir,"dispatcher",id+".wav"));
+       if(createHash("sha256").update(data).digest("hex")!==sha256)continue;
+@@ -52,19 +52,30 @@ export function withDispatcher(factory,dir,customDir){
+   }
+   const choose=loadDutySelector(selected,custom);
+   return {
+-    available:true,
++    available:exclusive?Boolean(custom):Boolean(factory||audio.size),
++    exclusive,
+     line:(key,v,naturalText,fallbackText,cardVoice,rawFallback)=>{
+       const cardLine=composeCardReadout({key,v,card:cardVoice,bank:custom,choose,naturalText,rawFallback});
+       if(cardLine)return cardLine;
+       const picked=choose(key,v);
+       if(picked)return picked;
++      // For a winter challenge, the question is required, not optional color.
++      // Do not accept a generic short fallback even when its clip exists.
++      if(exclusive&&key==="bunker.final.threat"&&v.config?.newYear&&typeof v.scenario?.finalChallenge==="string"){
++        const question=normalize(v.scenario.finalChallenge),required="Последнее испытание. Отправьте свой совет с телефона. "+question;
++        for(const candidate of [naturalText,fallbackText,required]){
++          if(typeof candidate==="string"&&normalize(candidate).includes(question)&&custom?.split(candidate))return candidate;
++        }
++        // Force a complete caption if the actual question is not recorded.
++        return typeof naturalText==="string"&&normalize(naturalText).includes(question)?naturalText:required;
++      }
+       // Use the full recorded factual readout when the replacement has it.
+-      // Keep short vetted dispatcher recordings as a last resort only.
+       if(custom&&((typeof naturalText==="string"&&custom.split(naturalText))||
+                  (typeof fallbackText==="string"&&custom.split(fallbackText))))return undefined;
++      if(exclusive)return undefined;
+       return lines.get(dispatchLine(key,v));
+     },
+-    split:text=>custom?.split(text)??(audio.has(text)?[{text}]:exclusive?null:factory.split(text)),
++    split:text=>custom?.split(text)??(audio.has(text)?[{text}]:exclusive?null:factory?.split(text)??null),
+     async render(text,opts){
+       if(opts?.signal?.aborted)return null;
+       if(custom?.split(text)){
+@@ -73,7 +84,7 @@ export function withDispatcher(factory,dir,customDir){
+         if(recording)return recording;
+       }
+       if(audio.has(text))return audio.get(text);
+-      return exclusive?null:factory.render(text,opts);
++      return exclusive?null:factory?.render(text,opts)??null;
+     }
+   };
+ }
+diff --git a/bunker-party/dispatcher.test.mjs b/bunker-party/dispatcher.test.mjs
+index 99f2702..167479d 100644
+--- a/bunker-party/dispatcher.test.mjs
++++ b/bunker-party/dispatcher.test.mjs
+@@ -2,7 +2,7 @@ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {createHash} from 'node:crypto';
+ import {createServer} from 'node:http';
+-import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
++import {mkdtempSync,readFileSync,rmSync,writeFileSync,cpSync} from 'node:fs';
+ import {tmpdir} from 'node:os';
+ import {join} from 'node:path';
+ import {fileURLToPath} from 'node:url';
+@@ -16,7 +16,8 @@ const root=fileURLToPath(new URL("./voicebank/",import.meta.url));
+ const silence={split:()=>null,render:async()=>null};
+ const sha=x=>createHash("sha256").update(x).digest("hex");
+ test('real dispatcher WAVs, matching TV captions, no speech during defense or player turns',async()=>{
+-  const bank=withDispatcher(silence,root),tts=createBankTTS({bank});
++  const dir=mkdtempSync(join(tmpdir(),'legacy-dispatcher-'));cpSync(join(root,'dispatcher'),join(dir,'dispatcher'),{recursive:true});
++  const bank=withDispatcher(silence,dir),tts=createBankTTS({bank});
+   tts.setEnabled(true,true);
+   for(const [id,{text,sha256}] of Object.entries(clips)){
+     const wav=await bank.render(text);
+@@ -30,6 +31,7 @@ test('real dispatcher WAVs, matching TV captions, no speech during defense or pl
+     assert.equal(tts.media(tv.mediaId),null);
+   }
+   tts.close();
++  rmSync(dir,{recursive:true,force:true});
+   assert.equal(bank.line("bunker.vote.defense",{}),undefined);
+   assert.equal(bank.line("bunker.reveal.card-open",{}),undefined);
+   assert.equal(withDispatcher(silence,join(root,"absent")).line("bunker.vote.tie",{}),undefined);
+@@ -40,7 +42,8 @@ test('real dispatcher WAVs, matching TV captions, no speech during defense or pl
+   for(let n=0;n<3;n++)assert.equal(bank.line("bunker.vote.open",{results:Array(n)}),clips["vote-"+(n+1)].text);
+ });
+ test('eight winter challenges use their own recordings and preserve full visible questions',()=>{
+-  const questions=new Set(),bank=withDispatcher(silence,root);
++  const dir=mkdtempSync(join(tmpdir(),'legacy-winter-'));cpSync(join(root,'dispatcher'),join(dir,'dispatcher'),{recursive:true});
++  const questions=new Set(),bank=withDispatcher(silence,dir);
+   for(let i=1;i<=8;i++){
+     const id="ny0"+i,config={newYear:true,audience:"adult"};
+     const s=scenario(5,42,id,config).scenario;
+@@ -48,7 +51,7 @@ test('eight winter challenges use their own recordings and preserve full visible
+     assert.ok(s.finalChallenge.startsWith(bank.line("bunker.final.threat",{config,scenario:s})));
+     questions.add(s.finalChallenge);
+   }
+-  assert.equal(questions.size,8);
++  assert.equal(questions.size,8);rmSync(dir,{recursive:true,force:true});
+ });
+ test("offline Voicebox workflow submits only source lines, resumes clips and packs before launch",async t=>{
+   const dir=mkdtempSync(join(tmpdir(),"shlyuz-bake-"));
+@@ -90,7 +93,8 @@ test("offline Voicebox workflow submits only source lines, resumes clips and pac
+   const missing=withDispatcher(fallback,root,join(dir,"missing"));
+   assert.equal(missing.split(text[0]),null);
+   assert.equal(await missing.render(text[0]),null);
+-  assert.ok(await missing.render(clips.sealed.text));
++  assert.equal(missing.available,false);
++  assert.equal(await missing.render(clips.sealed.text),null);
+   const offline=withDispatcher(fallback,root,ready.bank);
+   assert.deepEqual(readPCM16(await offline.render(text.join(" "))).pcm.length,readPCM16(wav).pcm.length*2+3840);
+   assert.equal(await offline.render("Нет в банке"),null);
+diff --git a/bunker-party/duty-pools.mjs b/bunker-party/duty-pools.mjs
+index f0f18b6..5181a54 100644
+--- a/bunker-party/duty-pools.mjs
++++ b/bunker-party/duty-pools.mjs
+@@ -93,10 +93,8 @@ export function composeCardReadout({key, v, card, bank, choose, naturalText, raw
+     }
+   }
+   endings.push(required);
+-  // A winter detail may not yet be covered by an explicitly incomplete bank.
+-  // The actual card value still must be included. If not, let the old verified
+-  // fallback handle it instead of playing only the introducer.
+-  if(detail)endings.push(value);
++  // A partial bank must not read the value while silently dropping its detail.
++  // No complete recording means captions, not an incomplete factual readout.
+   for(const tail of [...new Set(endings)]){
+     const text=normalize(intro+' '+tail);
+     if(bank.split(text))return text;
+diff --git a/bunker-party/duty-pools.test.mjs b/bunker-party/duty-pools.test.mjs
+index f269930..db5962e 100644
+--- a/bunker-party/duty-pools.test.mjs
++++ b/bunker-party/duty-pools.test.mjs
+@@ -131,3 +131,24 @@ test('card introductions preserve every exact visible card and use only the corr
+  console.log('Exact source readouts:',count,'including winter',winterCount);
+  assert.equal(composeCardReadout({key:'bunker.reveal.card-open',v:{config:{audience:'family'}},card:{category:'facts',value:'Неизвестный факт без записи.'},bank,choose}),undefined);
+ });
++
++test('partial replacement never drops an already visible card detail or winter challenge',async()=>{
++ const {composeCardReadout}=await import('./duty-pools.mjs');
++ const {winterFallbackText}=await import('./voice-bank.mjs');
++ const intro='Посмотрим, что удалось прихватить.',value='Старый радиоприёмник.',detail='Принимает только местные станции.';
++ const bank={exclusive:true,split:text=>text===intro+' '+value||text==='Последнее испытание. Отправьте свой совет с телефона.'?[{}]:null};
++ assert.equal(composeCardReadout({key:'bunker.reveal.card-open',v:{config:{audience:'family'}},card:{category:'baggage',value,detail},bank,choose:()=>intro}),undefined);
++ const full='Последнее испытание. Отправьте свой совет с телефона. Кто и как передаст лагерю весточку из вчерашнего дня?';
++ assert.equal(winterFallbackText({cueKey:'bunker.final.threat',fallbackText:full},bank),full);
++});
++
++test('winter factual challenge never chooses a generic-only fallback even with its recording',async t=>{
++ const dir=mkdtempSync(join(tmpdir(),'duty-missing-question-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
++ const dest=join(dir,'duty'),wavdir=join(dir,'wav');mkdirSync(dest);mkdirSync(wavdir);
++ const generic='Последнее испытание. Отправьте свой совет с телефона.',question='Кто и как передаст лагерю весточку из вчерашнего дня?',full=generic+' '+question;
++ const row=entry(generic),fixture=readFileSync(new URL('./voicebank/dispatcher/sealed.wav',import.meta.url));
++ writeFileSync(join(wavdir,row.audioId+'.wav'),fixture);writeFileSync(join(dir,'plan.json'),JSON.stringify({segments:[row],renders:[{id:row.audioId,text:row.renderText}]}));
++ const pack=spawnSync(process.execPath,[new URL('./pack-voice-bank.mjs',import.meta.url).pathname,join(dir,'plan.json'),wavdir,dest],{encoding:'utf8'});assert.equal(pack.status,0,pack.stderr);
++ const bank=withDispatcher(null,dir),v={config:{newYear:true,audience:'family'},scenario:{finalChallenge:question}};
++ assert.ok(bank.split(generic));assert.equal(bank.line('bunker.final.threat',v,full,generic),full);assert.equal(await bank.render(full),null);
++});
+diff --git a/bunker-party/hybrid-http.test.mjs b/bunker-party/hybrid-http.test.mjs
+index 5eb8e1f..7089fd0 100644
+--- a/bunker-party/hybrid-http.test.mjs
++++ b/bunker-party/hybrid-http.test.mjs
+@@ -1,12 +1,15 @@
+ import test from 'node:test';import assert from 'node:assert/strict';
+-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {fileURLToPath} from 'node:url';
++import {mkdtempSync,writeFileSync,rmSync,readdirSync,mkdirSync,linkSync,copyFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,dirname} from 'node:path';import {fileURLToPath} from 'node:url';
+ import {startServer} from './runtime.mjs';import {checkedWav} from './local-tts.mjs';
+ const root=fileURLToPath(new URL('./public/',import.meta.url)),fixture=fileURLToPath(new URL('./fixture-worker.mjs',import.meta.url));
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ test('actual hybrid LAN: startup cache, local warm readout nickname, actor cancel and TV-only audio',{timeout:90000},async()=>{
+- const dir=mkdtempSync(join(tmpdir(),'hybrid-http-')),path=join(dir,'voice.json'),old=process.env.RUBOX_TTS_CONFIG;
++ const dir=mkdtempSync(join(dirname(root),'hybrid-http-')),path=join(dir,'voice.json'),old=process.env.RUBOX_TTS_CONFIG;
++ // Exercise legacy hybrid intentionally, isolated from auto-selected published Duty.
++ const legacyRoot=join(dir,'public'),legacyBank=join(dir,'voicebank'),sourceBank=join(dirname(root),'voicebank');mkdirSync(legacyRoot);mkdirSync(legacyBank);
++ for(const name of readdirSync(sourceBank).filter(x=>x==='voice-bank.json'||/^voice-\d{4}\.bin$/.test(x))){try{linkSync(join(sourceBank,name),join(legacyBank,name));}catch{copyFileSync(join(sourceBank,name),join(legacyBank,name));}}
+  const real=process.env.RUBOX_REAL_DYNAMIC_CONFIG;writeFileSync(path,JSON.stringify({executable:process.execPath,args:[fixture,'ok'],modelId:'fixture-only',startupMs:6000,synthMs:6000}));process.env.RUBOX_TTS_CONFIG=real||path;
+- let srv;try{const start=performance.now(),live=process.env.RUBOX_LIVE_BASE;if(!live)srv=await startServer({port:0,root,narratorSelector:null});const base=live||`http://127.0.0.1:${srv.port}`;
++ let srv;try{const start=performance.now(),live=process.env.RUBOX_LIVE_BASE;if(!live)srv=await startServer({port:0,root:legacyRoot,narratorSelector:null});const base=live||`http://127.0.0.1:${srv.port}`;
+   const client=screen=>{let cookie='';return async(a,status=200)=>{const r=await fetch(base+'/api',{method:a?'POST':'GET',headers:{'X-Screen':screen,Origin:base,Cookie:cookie},body:a?JSON.stringify(a):undefined});cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie;assert.equal(r.status,status);return r.json();};};
+   const tv=client('tv'),p=Array.from({length:4},()=>client('mobile'));const send=async(i,type,x={},status=200)=>p[i]({type,phaseId:(await p[i]()).phaseId,...(["advance","rule-next"].includes(type)?{skipNarration:true}:{}),...x},status);
+   assert.equal((await tv()).narration.configuredSource,'hybrid');assert.equal((await tv()).narrator.enabled,true);
+diff --git a/bunker-party/runtime.mjs b/bunker-party/runtime.mjs
+index 35080e1..0ad2a21 100644
+--- a/bunker-party/runtime.mjs
++++ b/bunker-party/runtime.mjs
+@@ -2,7 +2,7 @@ import http from "node:http";
+ import {createBotController} from "./bot-controller.mjs";
+ import os from "node:os";
+ import { randomInt, randomUUID } from "node:crypto";
+-import { readFileSync } from "node:fs";
++import { readFileSync, existsSync } from "node:fs";
+ import { lobby, view, dispatch, phaseIdFor } from "./session.mjs";
+ import QR from "./qr/index.js";
+ import { resolve } from "node:path";
+@@ -82,14 +82,16 @@ let selector = narratorSelector, config = voiceConfig;
+ // Production uses the instant local procedural director. A selector may only be explicitly injected by an operator/test.
+ // No discovery of an old installed voice runtime. Only an explicit operator
+ // config (or an injected test fixture) can opt into the legacy worker.
+-if(config===undefined&&!recordedOnly) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
+ let bank=null,tts;
+ if(voiceConfig===undefined){
+-  try{
+-    const dir=resolve(root,"../voicebank");
+-    const factory=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});
+-    bank=config?factory:withDispatcher(factory,dir,process.env.SHLYUZ_VOICE_BANK);
+-  }catch{/* captions only */}
++  const dir=resolve(root,"../voicebank");
++  const requestedDuty=Boolean(process.env.SHLYUZ_VOICE_BANK)||process.env.SHLYUZ_DUTY_ONLY==="1"||existsSync(resolve(dir,"duty/voice-bank.json"));
++  // A published complete Duty bank is the default even when an old TTS
++  // config remains on the machine. Explicit injected voiceConfig is separate.
++  if(!requestedDuty&&!recordedOnly) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
++  let factory=null;
++  if(!requestedDuty)try{factory=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});}catch{/* legacy bank optional */}
++  try{const selected=config?factory:withDispatcher(factory,dir,process.env.SHLYUZ_VOICE_BANK);bank=selected?.available?selected:null;}catch{/* captions only */}
+ }
+ try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;config=null;tts=createLocalTTS(); }
+ const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice;
+diff --git a/bunker-party/voice-bank.mjs b/bunker-party/voice-bank.mjs
+index 881dd19..0a13516 100644
+--- a/bunker-party/voice-bank.mjs
++++ b/bunker-party/voice-bank.mjs
+@@ -83,6 +83,7 @@ function loadIndex(manifestPath,packPath){
+ export function winterFallbackText(cue,bank){
+  const full=cue?.fallbackText;
+  if(!bank||typeof full!=="string"||bank.split(full))return full;
++ if(bank.exclusive)return full; // selected Duty cannot silently drop visible seasonal facts
+  if(typeof cue?.baseFallbackText==="string"&&bank.split(cue.baseFallbackText))return cue.baseFallbackText;
+  let options=[];
+  switch(cue?.cueKey){
+diff --git a/desktop/prepare.mjs b/desktop/prepare.mjs
+index 0468555..20ae708 100644
+--- a/desktop/prepare.mjs
++++ b/desktop/prepare.mjs
+@@ -10,7 +10,7 @@ await rm(join(desktop, 'web'), { recursive: true, force: true });
+ await cp(join(root, 'bunker-party', 'public'), join(desktop, 'web'), { recursive: true });
+ await rm(join(desktop,'voicebank'),{recursive:true,force:true});
+ const bankRoot=join(root,'bunker-party','voicebank');
+-let hasBank=true;try{await access(join(bankRoot,'voice-bank.json'));}catch(e){if(e.code==='ENOENT')hasBank=false;else throw e;}
++let hasBank=false;for(const relative of ['voice-bank.json','duty/voice-bank.json']){try{await access(join(bankRoot,relative));hasBank=true;}catch(e){if(e.code!=='ENOENT')throw e;}}
+ if(hasBank)await cp(bankRoot,join(desktop,'voicebank'),{recursive:true});
+ await build({
+   entryPoints: [join(root, 'bunker-party', 'runtime.mjs')],

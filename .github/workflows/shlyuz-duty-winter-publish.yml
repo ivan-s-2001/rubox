@@ -1,0 +1,80 @@
+name: Shlyuz Duty — verified winter extension and real integration
+on:
+  push:
+    branches: [shlyuz-duty-gguf-actions]
+    paths: ['tools/duty/append-winter-duty.mjs']
+permissions:
+  contents: write
+jobs:
+  publish-extension:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/duty
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/duty-winter-extension
+          key: duty-winter-extension-v1-52760102123
+          fail-on-cache-miss: true
+      - uses: actions/checkout@v4
+        with:
+          ref: shlyuz-duty-bank-check
+          path: publish-target
+          sparse-checkout: |
+            bunker-party
+            tools/duty
+            desktop
+      - name: Append exact eight generated questions, preserve original shards
+        run: |
+          set -euo pipefail
+          test "$(git -C publish-target rev-parse HEAD)" = "98e9443be8ff56b2275c053635b2271c6fe566b1"
+          node tools/duty/append-winter-duty.mjs --repo "$PWD/publish-target" --wav-dir "$RUNNER_TEMP/duty-winter-extension" --inputs "$RUNNER_TEMP/duty-winter-extension/base-inputs.json" --extension "$RUNNER_TEMP/duty-winter-extension/extension-inputs.json"
+      - name: Integrate exact fallback and default voice fixes
+        run: |
+          set -euo pipefail
+          HERE="$PWD"
+          cd publish-target
+          git apply --check --index "$HERE/tools/duty/winter-runtime-fix.patch"
+          git apply --index "$HERE/tools/duty/winter-runtime-fix.patch"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('bunker-party/duty-pools.test.mjs')
+          s=p.read_text()
+          assert s.count('p.segments.length,3347')==1 and s.count('p.segments.map(x=>x.audioId)).size,3346')==1
+          p.write_text(s.replace('p.segments.length,3347','p.segments.length,3355').replace('p.segments.map(x=>x.audioId)).size,3346','p.segments.map(x=>x.audioId)).size,3354'))
+          PY
+          cp "$HERE/tools/duty/qa-published-scripts/"*.mjs .
+          cp "$HERE/tools/duty/append-winter-duty.mjs" tools/duty/append-winter-duty.mjs
+          cp "$HERE/tools/duty/gguf-winter-extension-inputs.json" tools/duty/gguf-winter-extension-inputs.json
+          git add bunker-party/duty-pools.test.mjs qa-duty-published*.mjs tools/duty/append-winter-duty.mjs tools/duty/gguf-winter-extension-inputs.json
+          git diff --cached --check
+      - name: Actual published bank full engine and 1010 card reads
+        working-directory: publish-target
+        run: node qa-duty-published.mjs
+      - name: Actual 5-client HTTP, Duty-only stale configuration and regressions
+        working-directory: publish-target
+        run: |
+          set -euo pipefail
+          node qa-duty-published-http.mjs
+          node qa-duty-published-default.mjs
+          node --test bunker-party/dispatcher.test.mjs bunker-party/duty-pools.test.mjs bunker-party/builtin-voice-http.test.mjs bunker-party/hybrid-http.test.mjs
+      - name: Publish only verified full extension and integration
+        working-directory: publish-target
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "98e9443be8ff56b2275c053635b2271c6fe566b1"
+          test "$(git ls-remote --heads origin refs/heads/shlyuz-duty-bank-check | cut -f1)" = "98e9443be8ff56b2275c053635b2271c6fe566b1"
+          git diff --cached --name-status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Complete winter finale narration and enforce exclusive Duty voice (3354 clips)"
+          git push origin HEAD:refs/heads/shlyuz-duty-bank-check
+          test "$(git ls-remote --heads origin refs/heads/shlyuz-duty-bank-check | cut -f1)" = "$(git rev-parse HEAD)"
+          echo "Verified published full bank and runtime: $(git rev-parse HEAD)"
