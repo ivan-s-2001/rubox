@@ -85,7 +85,16 @@ export async function bake({out,profile,create=false,port=17493,model="qwen-tts-
   const cmd=spawnSync(process.execPath,[join(here,"pack-voice-bank.mjs"),plan,cache,stage],{encoding:"utf8"});
   if(cmd.status!==0)throw Error(cmd.stderr||"Ошибка упаковки");
   const bank=createVoiceBank({manifestPath:join(stage,"voice-bank.json"),packPath:stage});
-  if(!await bank.render(segments[0].text))throw Error("Не читается первый клип");
+  const verified=new Set();
+  for(const {text,audioId} of segments){
+    const parts=bank.split(text);
+    if(parts?.length!==1||parts[0].audioId!==audioId)throw Error("Ошибка привязки записи: "+text);
+    if(verified.has(audioId))continue;
+    const wav=await bank.render(text);
+    if(!wav||!readPCM16(wav).pcm.length)throw Error("Не читается запись: "+text);
+    verified.add(audioId);
+  }
+  if(verified.size!==lines.size)throw Error("Банк озвучки неполный");
   const dest=join(out,"bank");
   if(existsSync(dest))throw Error("Папка bank уже есть. Сборка сохранена в "+stage);
   renameSync(stage,dest);
