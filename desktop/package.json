@@ -67,6 +67,11 @@
       {
         "from": "build/icon.ico",
         "to": "icon.ico"
+      },
+      {
+        "from": "voicebank",
+        "to": "voicebank",
+        "filter": ["**/*"]
       }
     ]
   }

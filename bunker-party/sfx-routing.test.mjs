@@ -18,3 +18,11 @@ test('public all-ready edge is exactly once; initial refresh/identical or invali
  // A real new readiness cycle after a committed action may be celebrated again.
  assert.equal(eventSfx({...ready,submitted:0},ready),'ready');
 });
+test('new category groups have closest physical foley, not a generic dossier collapse',()=>{
+ const old={gameId:'g',phase:'reveal',phaseId:'c',activeId:'p',speakerStage:'choose'};
+ for(const [categoryId,want] of Object.entries({body:'biology',skill:'hobby',phobia:'fact',personality:'dossier'})){
+  const v={...old,phaseId:'open',speakerStage:'announcing',lastRevealed:{playerId:'p',card:{id:'x',categoryId,revealed:true}}};
+  assert.equal(eventSfx(old,v),want);assert(AUDIO_MANIFEST.sfx.includes(want));
+  assert.equal(eventSfx(v,{...v,phaseId:'speech',speakerStage:'speaking'}),null);
+ }
+});

@@ -65,6 +65,11 @@ jobs:
         run: |
           python bunker-party/phone-special-target.test.py
           python bunker-party/generated-special-phone-live.test.py
+      - name: Narrator presentation and live voice controls
+        run: |
+          python bunker-party/narrator-tv-browser.test.py
+          python bunker-party/audio-preview-browser.test.py
+          python bunker-party/audio-routing-browser.test.py
       - name: Actual story phone ballots
         run: python bunker-party/story-design/phone-browser.test.py
       - name: Actual story TV ballots

@@ -6,7 +6,7 @@ const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const sections=['bunker-party','desktop','scripts'];
 const excluded=new Set(['node_modules','__pycache__','web','out','voicebank','voice-stage','voice-runtime','server.cjs','studio']);
 const artifactNames=new Set(['editor-data.js','compiled.json','approved-prototype.js','approved-layout.css','approved-catastrophe-intro.css']);
-const tracked=new Set(execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));
+const tracked=new Set(execFileSync('git',['ls-files','--cached','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));
 const dirs=new Set([...tracked].flatMap(p=>{const a=p.split('/');return a.slice(0,-1).map((_,i)=>a.slice(0,i+1).join('/'));}));
 const keep=(path,entry)=>{
  const rel=relative(root,path).replaceAll('\\','/');
@@ -16,7 +16,7 @@ const keep=(path,entry)=>{
  if(entry.name==='__pycache__'||entry.name==='node_modules')return false;
  return !/\.(?:png|webp|jpe?g|gif|ogg|wav|woff2?|ico|bmp|mp4|zip|exe|gz|pyc)$/i.test(entry.name);
 };
-const lines=['# Карта файлов «Шлюза»','','Генерируется командой `npm run docs:files`. Медиа и временные артефакты скрыты; файлы, создаваемые сборкой/компилятором, помечены.','','```text'];
+const lines=['# Карта файлов «Шлюза»','','Генерируется командой `npm run docs:files`. Из файлов, добавленных в Git. Медиа и временные артефакты скрыты; файлы, создаваемые сборкой/компилятором, помечены.','','```text'];
 function tree(path,prefix,depth){
  const entries=readdirSync(path,{withFileTypes:true}).filter(e=>keep(join(path,e.name),e)).sort((a,b)=>Number(b.isDirectory())-Number(a.isDirectory())||a.name.localeCompare(b.name,'en'));
  for(let i=0;i<entries.length;i++){

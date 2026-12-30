@@ -13,6 +13,7 @@ const categoryCues=categories.map(x=>'bunker.reveal.card-open.'+x);
 const quietCues=new Set(Object.values(directorContract).filter(x=>x.quiet).map(x=>x.cueKey));
 const phaseCues=Object.values(directorContract).map(x=>x.cueKey).filter(x=>!['bunker.reveal.card-open','bunker.reveal.card'].includes(x));
 const allCues=new Set([...categoryCues,...phaseCues]);
+const abilityCues=new Set(phaseCues.filter(x=>x.startsWith('bunker.ability.')&&x!=='bunker.ability.used'));
 const safeId=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$/.test(s);
 const validText=(s,max=500)=>typeof s==='string'&&s.trim().length>0&&[...s].length<=max&&!/[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(s);
 const asMap=files=>files instanceof Map?files:new Map(Object.entries(files??{}));
@@ -55,7 +56,7 @@ export function validateNarrationFiles(files,manifest){
   const bankKey=b.cue+'|'+b.audience;
   if(!allCues.has(b.cue)||!['family','adult'].includes(b.audience)||seen.has(bankKey))issue(errors,path,'Неизвестный или повторный cue/режим');else seen.add(bankKey);
   const category=categoryCues.includes(b.cue)?b.cue.split('.').at(-1):null;
-  const wantPath=typeof b.cue==='string'?'narrator/'+(category?'categories/'+category:'phases/'+b.cue.replace(/^bunker\./,'').replaceAll('.','-'))+'.'+b.audience+'.json':null;
+  const wantPath=typeof b.cue==='string'?'narrator/'+(category?'categories/'+category:abilityCues.has(b.cue)?'abilities/'+b.cue.split('.').at(-1):'phases/'+b.cue.replace(/^bunker\./,'').replaceAll('.','-'))+'.'+b.audience+'.json':null;
   if(path!==wantPath)issue(errors,path,'Файл не совпадает с фиксированным cue/режимом');
   if(b.activation!==wants)issue(errors,path+'.activation','Quiet/active определяется движком и не редактируется');
   if(!Array.isArray(b.records)||b.records.length>1000){issue(errors,path+'.records','Ожидается массив не более тысячи записей');continue;}
@@ -81,7 +82,7 @@ export function validateNarrationFiles(files,manifest){
    if(['bunker.vote.open','bunker.vote.tie'].includes(b.cue)&&typeof r.text==='string'&&/тайн|скрыт|аноним|секрет|не узна|закрытыми|не видит ваш выбор|мнения остаются личными|публичного признания/iu.test(r.text+" "+r.spokenText)&&r.conditions?.anonymousVote!==true)issue(errors,p+'.conditions','Обещание тайны только в тайном режиме');
   }
  }
- for(const cue of allCues)for(const mode of ['family','adult'])if(!seen.has(cue+'|'+mode))issue(errors,'manifest.narrator','Отсутствует банк '+cue+' / '+mode);
+ for(const cue of allCues)for(const mode of ['family','adult'])if((!abilityCues.has(cue)||seen.has(cue+'|family')||seen.has(cue+'|adult'))&&!seen.has(cue+'|'+mode))issue(errors,'manifest.narrator','Отсутствует банк '+cue+' / '+mode);
  return errors;
 }
 export function compileNarrator(files,manifest){

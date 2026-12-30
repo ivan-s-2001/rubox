@@ -72,7 +72,7 @@ const events = {
   },
   ability: {
     quips: ["Поворот, которого никто не планировал.", "Протокол потребует поправки.", "Ах вот как. Принято к сведению."],
-    fact: (_v,e) => `Особое условие: ${quote(abilityTitles[e.abilityKind] || "Спецкарта")}.`,
+    fact: (_v,e) => e.abilityKind==="privateChange"?"Закрытое распоряжение. Подробности доступны владельцу.":`Особое условие: ${quote(abilityTitles[e.abilityKind] || "Спецкарта")}.`,
   },
   vote: {
     quips: ["Коллективная ответственность — вещь неудобная.", "Теперь аргументы проверяются выбором.", "Никто не обещал лёгкого решения."],
@@ -136,6 +136,14 @@ const adultRevealQuips=Object.freeze({
   facts:["В архиве нашлась сноска. Иногда сноски меняют весь смысл.","Досье опять распухло. Блин, надо будет подшить ещё один лист.","Факт необычный. Важнее понять, когда он пригодится."],
 });
 const categoryKey = (c) => ({profession:"occupation",biology:"bio",fact:"facts",inventory:"baggage"}[c?.categoryId] || (Object.hasOwn(categories,c?.categoryId) ? c.categoryId : "facts"));
+function publicCardRoomContext(v,card){
+ if(card?.revealed!==true||!["profession","hobby","skill","inventory"].includes(card.categoryId))return null;
+ const aliases={power:"energy",repair:"repair",cultivation:"cultivation",food:"food",water:"water",communications:"communications",medical:"medical",materials:"materials",routes:"routes",planning:"planning"};
+ const tags=new Set((Array.isArray(card.relatedTags)?card.relatedTags:[]).filter(t=>Object.hasOwn(aliases,t)).map(t=>aliases[t]));
+ const room=(v.story?.rooms||[]).filter(r=>r.status!=="locked"&&r.available===true&&r.capabilities?.some(c=>tags.has(c))).sort((a,b)=>String(a.id).localeCompare(String(b.id)))[0];
+ const title=room&&spokenPublic(room.title,modeOf(v),120);
+ return title?{roomTitle:title}:null;
+}
 function revealEvent(v,card) {
   const key = categoryKey(card);
   const mode=modeOf(v),value=card?.revealed===true?sentence(spokenPublic(card.text,mode,500)):"";
@@ -145,9 +153,38 @@ function revealEvent(v,card) {
   const specific=Object.hasOwn(CATEGORY_INTROS,key);
   const baseReadout=[specific?categories[key]+".":`Характеристика: ${categories[key]}.`,spokenValue].filter(Boolean).join(" ");
   const detail=card?.revealed===true?sentence(spokenPublic(card.description,mode,500)):"";
-  return { kind:"reveal", mode, category:key,cardVoice:{category:key,value,spokenValue,detail},context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[baseReadout,detail].filter(Boolean).join(" "),...(detail?{editorialDetail:true,legacyReadout:baseReadout}:{}), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
+  return { kind:"reveal", mode, category:key,cardVoice:{category:key,value,spokenValue,detail},roomContext:publicCardRoomContext(v,card),context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[baseReadout,detail].filter(Boolean).join(" "),...(detail?{editorialDetail:true,legacyReadout:baseReadout}:{}), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
     // Only the just-disclosed text, never the card object or full player projection.
     disclosed: tidy(card?.text,90) };
+}
+// A committed ability may expose a concrete new fact, but never a closed
+// card, a granted card identity, a private inspection, or draft effect data.
+function publicAbilityNarrative(v,a){
+ const mode=modeOf(v),read=x=>sentence(spokenPublic(x,mode,500));
+ const known=Object.hasOwn(abilityMeta,a.kind)?abilityMeta[a.kind]:null;
+ const op=a.effectKind==='privateChange'||a.kind==='privateChange'?'privateChange':known?.op;
+ if(!op)return null;
+ const bankCue='bunker.ability.'+op.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+ if(op==='privateChange')return {bankCue,extraText:'',extraSpeech:''};
+ const facts=[],spoken=[];
+ for(const item of Array.isArray(a.revealed)?a.revealed.slice(0,16):[]){
+  const actual=player(v,item.playerId)?.revealed?.find(c=>c.id===item.card?.id&&c.revealed===true);
+  if(!actual)continue;
+  const title=read(categories[categoryKey(actual)]),display=read(actual.text),value=read(actual.spokenText)||display;
+  if(!display)continue;
+  facts.push(title+' '+display);spoken.push(title+' '+value);
+ }
+ for(const item of Array.isArray(a.discovered)?a.discovered.slice(0,6):[]){
+  const published=v.discoveryEntries?.some(x=>x.text===item.text)||v.discoveries?.includes(item.text);
+  if(published&&read(item.text)){facts.push(read(item.text));spoken.push(read(item.text));}
+ }
+ const story=a.storyEffect;
+ if(story&&['discoverSecret','supplies','roomRepair','roomBreak'].includes(op)){
+  const label=read(story.title),description=read(story.text);
+  if(label&&!description.startsWith(label.replace(/[.!?…]$/u,"")))facts.push(label);if(description)facts.push(description);
+  if(label&&!description.startsWith(label.replace(/[.!?…]$/u,"")))spoken.push(label);if(description)spoken.push(description);
+ }
+ return {bankCue,extraText:facts.join(' '),extraSpeech:spoken.join(' ')};
 }
 function publicContext(v){return {alive:n(v.players?.filter(p=>p.alive===true).length),total:n(v.players?.length),capacity:n(v.capacity),rounds:n(v.rounds),submitted:n(v.submitted),eligible:n(v.eligible),hasVote:v.hasVote===true};}
 function semanticFields(v,kind) {
@@ -194,7 +231,7 @@ function fullReadout(v,kind,fact,details={},editorial=true,studio=false){
     case "round": return [fact,read(currentDiscovery(v),500),editorial?read(currentDiscoveryNote(v),500):"",v.hasVote?"Изгнаний в этом раунде: "+n(v.schedule?.[v.round-1])+".":"В этом раунде никого не изгоняют."].filter(Boolean).join(" ");
     case "story-prepare":return [read(v.story?.pending?.title,100),read(v.story?.pending?.description,500),"Предложите вклад открытой карты, если он доступен. Затем голосуем."].filter(Boolean).join(" ");
     case "story-choice":return [read(v.story?.pending?.title,100),fact].filter(Boolean).join(" ");
-    case "story-discovery":case "story-consequence":return [fact,read(v.story?.result?.consequence,500)].filter(Boolean).join(" ");
+    case "story-discovery":case "story-consequence":return [fact,read(v.story?.result?.label,200),read(v.story?.result?.consequence,500),read(v.story?.result?.rationale,250)].filter(Boolean).join(" ");
     case "threat": return [fact,read(v.scenario?.finalChallenge,500)].filter(Boolean).join(" ");
     case "elimination": return [fact,v.result?.method==="draw"?"Исход определён жребием.":"", n(v.result?.ballots)>0?"Бюллетеней: "+n(v.result.ballots)+".":""].filter(Boolean).join(" ");
     default:return fact;
@@ -359,7 +396,7 @@ function hash(s) {let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.i
 export function createNarrator({enabled=false, nicknames=false, natural=false, completionDriven=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400,studioCatalog=null} = {}) {
   const authoredEvent=(v,kind,details)=>event(v,kind,details,!!studioCatalog);
   let revision=0, cue=null, pending=null, serial=0, prevStage="", prevShot="", prevGame="", lastAt=-Infinity, lastRevealKey="", heldReveal=null, lastAbility="", readyRound="", closed=false;
-  const used=new Set(), phraseHistory=new Map(),naturalHistory=new Map();let lastPhrase="",lastNatural="",queued=[],captionOnly=false;
+  const seenAbilities=new Set(), deferredAbilities=new Map(), used=new Set(), phraseHistory=new Map(),naturalHistory=new Map();let lastPhrase="",lastNatural="",queued=[],captionOnly=false;
   function setNicknames(value,isHost){if(!isHost||typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed||value===nicknames)return;nicknames=value;revision++;}
   function nickname(v,id){
     if(!nicknames||!id)return "";
@@ -369,7 +406,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
   }
 
   function clear(resetQueue=true){captionOnly=false;if(resetQueue)queued=[];const existed=!!pending||!!cue;if(pending){pending.abort(); pending=null;} if(cue){cue=null;revision++;}if(existed)try{onClear();}catch{} }
-  function setEnabled(value,isHost){ if(!isHost || typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed)return; if(value===enabled)return;enabled=value;clear();revision++;prevStage="";prevShot="";heldReveal=null; }
+  function setEnabled(value,isHost){ if(!isHost || typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed)return; if(value===enabled)return;enabled=value;clear();deferredAbilities.clear();revision++;prevStage="";prevShot="";heldReveal=null; }
   function emit(e,v,key,major=false,subjectId=null,fromQueue=false) {
     if(!e||!enabled||closed||!key||used.has(key))return;
     if(!major&&now()-lastAt<cooldownMs&&!fromQueue)return;
@@ -377,7 +414,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       if(!queued.some(x=>x.key===key)){
         const priority=e.kind==="ability"?2:e.kind==="ready"?1:0;
         queued.push({e,v,key,major,subjectId,priority,shot:prevShot,phaseId:String(v.phaseId||"")});
-        if(queued.length>4)queued.splice(queued.findIndex(x=>x.priority===Math.min(...queued.map(x=>x.priority))),1);
+        if(queued.length>40){const removable=queued.findIndex(x=>x.priority<2);if(removable>=0)queued.splice(removable,1);}
       }
       return;
     }
@@ -433,7 +470,8 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       };
       const authored=studioNarratorCue(studioCatalog,directorCue(e).cueKey,e,v,localName,chooseNatural);
       const rendered=authored??(natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:(categorySpecific?[prefix,picked,e.cardVoice.spokenValue,e.cardVoice.detail]:[prefix,e.readout||e.fact,picked]).filter(Boolean).join(" ").slice(0,1600)});
-      cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text.slice(0,340),spokenText:rendered.spokenText.slice(0,1600),...(!authored&&natural?{fallbackText,...(baseFallbackText?{baseFallbackText}:{})}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
+      const narrative=!authored&&e.abilityNarrative;
+      cue={id,phaseId,cueKey:directorCue(e).cueKey,...(rendered.commentText?{commentText:rendered.commentText}:{}),text:[rendered.text,narrative?.extraText].filter(Boolean).join(" ").slice(0,340),spokenText:[rendered.spokenText,narrative?.extraSpeech].filter(Boolean).join(" ").slice(0,1600),...(!authored&&natural?{fallbackText,...(baseFallbackText?{baseFallbackText}:{})}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
       try{Promise.resolve(onCue({...cue,...(e.cardVoice?{cardVoice:{...e.cardVoice}}:{})})).catch(()=>{});}catch{}
     };
     if(studioCatalog||!selector){finish(fallback,"script");return;}
@@ -465,21 +503,34 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
     // Refuse obvious private projections accidentally supplied by caller.
     if(!v || typeof v!=="object" || Object.hasOwn(v,"me") || Object.hasOwn(v,"votes") || Object.hasOwn(v,"seed") || Object.hasOwn(v,"game"))throw Error("Требуется только публичное представление игры");
     if(v.phase==="lobby" || !v.gameId){
-      if(prevGame){clear();used.clear();phraseHistory.clear();naturalHistory.clear();lastPhrase="";lastNatural="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";}
+      if(prevGame){clear();seenAbilities.clear();deferredAbilities.clear();used.clear();phraseHistory.clear();naturalHistory.clear();lastPhrase="";lastNatural="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";}
       prevGame="";prevStage="";prevShot="";return;
     }
-    if(v.gameId!==prevGame){clear();used.clear();phraseHistory.clear();naturalHistory.clear();lastPhrase="";lastNatural="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";prevStage="";prevShot="";lastAt=-Infinity;prevGame=v.gameId;}
+    const freshGame=v.gameId!==prevGame;
+    if(freshGame){clear();seenAbilities.clear();deferredAbilities.clear();used.clear();phraseHistory.clear();naturalHistory.clear();lastPhrase="";lastNatural="";heldReveal=null;lastRevealKey="";lastAbility="";readyRound="";prevStage="";prevShot="";lastAt=-Infinity;prevGame=v.gameId;}
     const shot=seenKey(v),stage=stageKey(v),major=stage!==prevStage,shotChanged=shot!==prevShot;
     prevStage=stage;prevShot=shot;
     const card=publicCard(v);
     if(card){const k=[v.gameId,v.round,v.lastRevealed.playerId,card.id].join("|");if(k!==lastRevealKey){lastRevealKey=k;heldReveal={key:k,cardId:card.id,playerId:v.lastRevealed.playerId};}}
-    const a=v.phase==="discussion"?v.lastAbility:null;
-    const abilityChanged=Boolean(a?.id&&a.id!==lastAbility);
-    if(a?.id)lastAbility=a.id;
+    const events=Array.isArray(v.abilityEvents)?v.abilityEvents:(v.lastAbility?[v.lastAbility]:[]);
+    for(const [id,a] of deferredAbilities)if(a.round!==v.round)deferredAbilities.delete(id);
+    for(const a of events){
+      if(typeof a?.id!=="string"||seenAbilities.has(a.id))continue;
+      seenAbilities.add(a.id); // no replay on reconnect, pause, or next phase
+      if(!freshGame&&enabled&&a.round===v.round)deferredAbilities.set(a.id,a);
+    }
+    const emitAbilities=()=>{
+      if(!["discussion","round","story-result"].includes(v.phase)||isTalking(v)||v.paused)return;
+      for(const a of deferredAbilities.values()){
+        deferredAbilities.delete(a.id);
+        const narrative=publicAbilityNarrative(v,a);
+        if(narrative)emit(authoredEvent(v,"ability",{abilityKind:a.kind,publicEventId:a.id,abilityNarrative:narrative}),v,v.gameId+"|ability|"+a.id,true);
+      }
+    };
     if(!enabled)return;
     // `phaseId` changes at every actual phase/reveal/speaker transition, including
     // zero-deadline speech. Pending and visible spoken cues are invalidated immediately.
-    if(shotChanged||isTalking(v)||v.paused)clear();
+    if(shotChanged||isTalking(v))clear();
     if(isTalking(v)||v.paused)return;
     if(major){
       const key=v.gameId+"|stage|"+stage;
@@ -490,13 +541,13 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
         const shown=held&&v.roundCards?.find(x=>x.card?.id===held.cardId&&x.playerId===held.playerId&&x.card.revealed&&player(v,x.playerId)?.alive===true);
         const publicShown=shown&&player(v,shown.playerId)?.revealed?.find(c=>c.id===shown.card.id&&c.revealed===true);
         if(publicShown)emit({...revealEvent(v,publicShown),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true,shown.playerId);
-        else emit(authoredEvent(v,"discussion"),v,key,true);return;
+        else emit(authoredEvent(v,"discussion"),v,key,true);emitAbilities();return;
       }
       if(["story-prepare","story-vote","story-result"].includes(v.phase)){
         const kind=v.phase==="story-prepare"?"story-prepare":v.phase==="story-vote"?(v.story?.ballot?.kind==="secret"?"story-secret":"story-choice"):(v.story?.result?.kind==="secret"?"story-discovery":"story-consequence");
-        heldReveal=null;emit(authoredEvent(v,kind),v,key,true);return;
+        heldReveal=null;emit(authoredEvent(v,kind),v,key,true);emitAbilities();return;
       }
-      if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(authoredEvent(v,v.phase),v,key,true,v.phase==="elimination"?v.result?.eliminatedId:null);return;}
+      if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(authoredEvent(v,v.phase),v,key,true,v.phase==="elimination"?v.result?.eliminatedId:null);emitAbilities();return;}
     }
     if(v.phase==="reveal"&&v.speakerStage==="announcing"&&shotChanged&&card){
       heldReveal=null;
@@ -505,9 +556,9 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
     }
     if(v.phase==="reveal"&&v.speakerStage==="choose"&&shotChanged){
       if(!completionDriven)emit(authoredEvent(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId,false,v.activeId);
-      return;
+      emitAbilities();return;
     }
-    if(abilityChanged && a?.round===v.round){emit(authoredEvent(v,"ability",{abilityKind:a.kind,publicEventId:a.id}),v,v.gameId+"|ability|"+a.id,true);return;}
+    emitAbilities();
     if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(authoredEvent(v,"ready"),v,v.gameId+"|ready|"+stage);}
   }
   return {observe,setEnabled,setNicknames,completeCue,snapshot:()=>({revision,enabled,nicknames,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};

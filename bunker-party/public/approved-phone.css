@@ -631,3 +631,13 @@ body.phone.phone .phone-power-target select{min-width:0;width:100%;max-width:100
 body.phone.phone .phone-target-hint{margin:0;font:14px/1.3 approved-body,Manrope,sans-serif!important}
 body.phone.phone .phone-power-confirm-target{display:grid;gap:4px;padding:10px;border:2px solid var(--i);background:var(--y);color:var(--i)!important;overflow-wrap:anywhere}
 body.phone.phone .phone-power-confirm-target :is(b,span){color:var(--i)!important}
+
+/* Dedicated voice processing controls: same approved cream/ink system, readable touch targets. */
+body.phone.phone .voice-fx{display:grid;gap:5px;margin-top:12px;padding:10px 9px;background:#201b2b;border:3px solid var(--i);box-shadow:3px 3px var(--i);border-radius:5px}
+body.phone.phone .voice-fx h3{font:25px/1.1 approved-head,sans-serif;color:var(--y);margin:0}
+body.phone.phone .voice-fx .audio-level small{font:13px/1.2 approved-body,sans-serif;color:#ffefca;opacity:.85}
+body.phone.phone .voice-fx .audio-level output{font:18px/1 approved-bold,sans-serif;color:var(--m)}
+body.phone.phone .voice-fx-presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+body.phone.phone .voice-fx-presets button{font-size:18px!important;min-height:44px;overflow-wrap:anywhere;line-height:1.05}
+body.phone.phone .voice-fx button[data-key="audio-preview"]{background:var(--m)!important;color:var(--i)!important}
+body.phone.phone .voice-fx button[data-key="audio-preview"]:disabled{background:#3a3949!important;color:#aaa9b2!important}

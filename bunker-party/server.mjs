@@ -1,8 +1,10 @@
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { startServer } from "./runtime.mjs";
+import { startServer, loadVerifiedDutyBank } from "./runtime.mjs";
 
-const server = await startServer({ root: fileURLToPath(new URL("./public/", import.meta.url)) });
+const dir=process.env.SHLYUZ_DUTY_BANK_DIR;
+const voiceBank=dir?loadVerifiedDutyBank(dir):null;
+const server = await startServer({ voiceBank, root: fileURLToPath(new URL("./public/", import.meta.url)) });
 const url = `http://127.0.0.1:${server.port}/tv`;
 console.log("TV", url, server.urls);
 if (process.platform === "win32")

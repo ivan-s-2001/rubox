@@ -95,7 +95,8 @@
       "assets/rooms/cable.js",
       "assets/rooms/room-drawing.js",
       "scenes/story.js",
-      "scenes/special-result.js"
+      "scenes/special-result.js",
+      "scenes/narrator.js"
     ],
     [
       "assets/catastrophes/theme-registry.js",
@@ -124,7 +125,8 @@
     "styles/transition-layer.css",
     "styles/captions-reactions.css",
     "styles/surfaces.css",
-    "styles/animations/category-props.css"
+    "styles/animations/category-props.css",
+    "styles/narrator.css"
   ],
   "catastropheStyles": [
     "styles/catastrophes/base.css",

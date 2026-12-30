@@ -8,6 +8,7 @@ function approvedRender(v,ctx={}){
   avatars=players.map((p,i)=>Number.isInteger(p.avatar)&&p.avatar>=1&&p.avatar<=32?p.avatar-1:i%16);
   const c={...ctx,players,index:id=>players.findIndex(p=>p.id===id),name:id=>esc(players.find(p=>p.id===id)?.name??'Участник')};
   let html=approvedCatastropheIntro(v,c);
+  if(html==null&&v.phase==="story-result"&&c.ability)html=approvedPlay(v,c);
   if(html==null)html=approvedStory(v,c);
   if(html==null)html=c.ability&&!["reveal","defense","vote","runoff","lobby","rules"].includes(v.phase)?approvedPlay(v,c):null;
   if(html==null)html=approvedOpening(v,c);
@@ -15,7 +16,7 @@ function approvedRender(v,ctx={}){
   if(html==null)return null;
   // Match the exact public cue to the visible effect. The global audio mixer remains the sole owner of audio.
   if(c.ability&&html.includes('Спецкарта'))html+='<span class="broadcast-ability approved-effect-marker" aria-hidden="true" data-ability-id="'+esc(c.ability.id)+'"></span>';
-  return html;
+  return approvedNarratorScene(v,c,html);
 }
 function approvedGraphic(raw,size=48,cls="glyph",alt=""){
   const n=Math.max(16,Math.min(256,Number(size)||48));

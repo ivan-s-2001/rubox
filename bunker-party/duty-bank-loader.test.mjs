@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,writeFileSync,readFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import {inspectVerifiedDutyBank,currentDutyCatalogSha} from './duty-bank-loader.mjs';import {readPCM16} from './voice-bank.mjs';import reference from './content/voice-reference/profile.json' with {type:'json'};
+const sha=b=>createHash('sha256').update(b).digest('hex');
+test('accept only verified current dry Qwen RU-Stress reference and exact bank bytes; reject old and tampered profile',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'shlyuz-duty-profile-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const pcm=Buffer.alloc(24000);for(let i=0;i<pcm.length/2;i++)pcm.writeInt16LE((i%16-8)*100,i*2);const raw=gzipSync(pcm),id=sha('Внимание.'),file='voice-0000.bin';writeFileSync(join(dir,file),raw);
+ const index={version:1,codec:'gzip-pcm16le-mono-shards',sampleRate:24000,segments:[{id,text:'Внимание.',renderText:'Внимание.',audioId:id,pauseMs:200}],clips:[{id,parts:[{file,offset:0,length:raw.length}],length:raw.length,pcmBytes:pcm.length,sha256:sha(pcm)}],shards:[{file,bytes:raw.length}]};const data=JSON.stringify(index);writeFileSync(join(dir,'voice-bank.json'),data);
+ const p={format:'shlyuz-duty-qwen-rustress-dry',version:1,voice:reference.voice,profile:reference.profile,modelId:reference.modelId,modelRevision:reference.modelRevision,referenceSha256:reference.referenceSha256,planSha256:sha('plan-fixture'),compiledSha256:currentDutyCatalogSha(),bankIndexSha256:sha(data),count:1,rate:24000,sourceCommit:'a'.repeat(40),verified:true};
+ const save=changes=>writeFileSync(join(dir,'runtime-profile.json'),JSON.stringify({...p,...changes}));
+ save({});assert.throws(()=>inspectVerifiedDutyBank(dir),/не соответствует/);const r=inspectVerifiedDutyBank(dir,{minimum:1});assert.equal(r.files.length,3);assert.equal(readPCM16(await r.bank.render('Внимание.')).rate,24000);
+ for(const changes of [{format:'shlyuz-duty-piper-dry'},{verified:false},{modelRevision:'main'},{referenceSha256:sha('different')},{compiledSha256:sha('different')},{bankIndexSha256:sha('different')}]){save(changes);assert.throws(()=>inspectVerifiedDutyBank(dir,{minimum:1}));}
+ save({});writeFileSync(join(dir,file),Buffer.alloc(raw.length));const damaged=inspectVerifiedDutyBank(dir,{minimum:1});await assert.rejects(()=>damaged.bank.render('Внимание.'));
+});

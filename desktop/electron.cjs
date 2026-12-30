@@ -76,7 +76,10 @@ if(!lock){app.quit()}else{
    app.setAppUserModelId('ru.rubox.bunker.lan');
    contentApi=require('./server.cjs');
    activePath=path.join(app.getPath('userData'),'catalog-active.json');
-   server=await startWithAvailablePort(contentApi.startServer,{recordedOnly:true,root:path.join(__dirname,'web'),studioCatalogPath:activePath});
+   let voiceBank=null;
+   const dutyDir=path.join(process.resourcesPath,'voicebank');
+   if(fs.existsSync(path.join(dutyDir,'runtime-profile.json'))){try{voiceBank=contentApi.loadVerifiedDutyBank(dutyDir);}catch(e){dialog.showErrorBox('Дежурный: голосовой банк','Голосовой банк не прошёл проверку. Игра запустится с текстовыми репликами.');}}
+   server=await startWithAvailablePort(contentApi.startServer,{voiceBank,root:path.join(__dirname,'web'),studioCatalogPath:activePath});
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);

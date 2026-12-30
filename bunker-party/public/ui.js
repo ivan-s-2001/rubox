@@ -27,7 +27,7 @@ const main = $("main"),
   title = (t) => "<h2>" + t + "</h2>",
   join = (a) => a.join(""),
   logo = '<b class="brand">ШЛЮЗ</b>';
-let audioMixer=null,narrationPlayback=null,tvAudioSuspended=false;
+let audioMixer=null,narrationPlayback=null,tvAudioSuspended=false,tvPreviewRevision=0,tvPreviewSerial=0;
 let tvAbilityDwellMs=()=>2450;
 function startTVAudio(){
   if(!screenTV||audioMixer)return;
@@ -35,12 +35,22 @@ function startTVAudio(){
     tvAbilityDwellMs=event=>m.abilityPresentationMs(event,a.AUDIO_MANIFEST);
     return m.createAudioMixer({manifest:a.AUDIO_MANIFEST});
   }).catch(()=>null);
-  narrationPlayback=Promise.all([import("/local-tts-tv.js"),mix]).then(([m,instance])=>instance?m.createTVNarration({createAudio:()=>instance.createVoiceElement()}):null).catch(()=>null);
+  narrationPlayback=Promise.all([import("/local-tts-tv.js"),mix]).then(([m,instance])=>instance?m.createTVNarration({createAudio:()=>instance.createVoiceElement(),onPlayback:tvPlaybackChanged}):null).catch(()=>null);
 }
 startTVAudio();
 if(screenTV){for(const event of ["pointerdown","keydown"])document.addEventListener(event,()=>{void audioMixer?.then(m=>m?.unlock());});}
 let narrativeTimer=0,narrativeSerial=0,tvShotOpened=0,lastNarrationCue="",narrationCueAt=0;
-let presentedNarration=null,lastNarrationKey="",lastNarrationPhase="";
+let presentedNarration=null,lastNarrationKey="",lastNarrationPhase="",tvSpeakingCue=null;
+function setTVSpeaking(cue){tvSpeakingCue=cue;const lane=main.querySelector(".approved-narrator-lane");if(lane)lane.classList.toggle("is-speaking",!!cue&&lane.dataset.narratorCue===cue.id);}
+function tvPlaybackChanged(event){
+  if(!v?.tv||v.phaseId!==event.phaseId||v.narrator?.cue?.id!==event.cueId||lastNarrationCue!==event.cueId)return;
+  if(event.event==="started")setTVSpeaking({id:event.cueId,phaseId:event.phaseId,playbackId:event.playbackId});
+  else if(tvSpeakingCue?.playbackId===event.playbackId)setTVSpeaking(null);
+}
+function tvAbilityCueVisible(cue){return cue?.cueKey!=="bunker.ability.used"||!!cue.publicEventId&&tvCurrentAbility()?.id===cue.publicEventId&&main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId===cue.publicEventId;}
+function tvExactCue(data){const cue=data.narrator?.cue;return data.narrator?.enabled===true&&cue?.phaseId===data.phaseId&&tvCueKeys(data).includes(cue.cueKey)&&tvAbilityCueVisible(cue)?cue:null;}
+function tvCommentary(data,cue,base){const text=String(cue.commentText??"").trim();if(text)return text;const p=tvNarrationPresentation(data,cue,base);return p.compact?p.visible:((data.phase==="intro"||data.phase==="rules"||data.phase==="reveal"&&data.speakerStage==="announcing")?base:p.visible.length>148?base:p.visible);}
+
 // Main narrative scenes already print the authoritative story/rules/metrics.
 // Keep the extra spoken commentary visible, not the first 340 chars of the
 // identical story cut off mid-sentence. Only take verified exact substrings of
@@ -72,15 +82,16 @@ function tvNarrationPresentation(data,cue,baseText){
 }
 function tvNarrationMarkup(p){return p.compact?'<span class="broadcast-narration-remark" aria-hidden="true">'+esc(p.visible)+'</span><small class="broadcast-narration-hint" aria-hidden="true">'+esc(p.visible===p.baseText?'':p.baseText)+'</small>':esc(p.visible);}
 function tvCueKeys(data) {
-  if(data.paused)return [];
+  if(data.paused&&!(data.voiceGate?.active===true&&data.voiceGate.phaseId===data.phaseId&&data.voiceGate.cueId===data.narrator?.cue?.id))return [];
+  const ability=data.narrator?.cue?.cueKey==="bunker.ability.used"&&tvAbilityCueVisible(data.narrator.cue)?["bunker.ability.used"]:[];
   if(data.phase==="rules")return ["bunker.rules."+data.rulesGuide?.key];
   if(data.phase==="intro")return ["bunker.intro."+data.introBeat];
-  if(data.phase==="story-prepare")return ["bunker.story.prepare"];
+  if(data.phase==="story-prepare")return ["bunker.story.prepare",...ability];
   if(data.phase==="story-vote")return [data.story?.ballot?.kind==="secret"?"bunker.story.secret":"bunker.story.choice"];
-  if(data.phase==="story-result")return [data.story?.result?.kind==="secret"?"bunker.story.discovery":"bunker.story.consequence"];
-  if(data.phase==="round")return ["bunker.round.open"];
-  if(data.phase==="reveal")return data.speakerStage==="choose"?["bunker.reveal.turn"]:data.speakerStage==="announcing"?["bunker.reveal.card-open"]:[];
-  if(data.phase==="discussion")return ["bunker.discussion.open","bunker.reveal.card",...(data.eligible>0&&data.submitted===data.eligible?["bunker.discussion.ready"]:[]),...(data.lastAbility?.round===data.round&&(!tvAbilityActive||tvAbilityActive.id===data.lastAbility.id)?["bunker.ability.used"]:[])];
+  if(data.phase==="story-result")return [data.story?.result?.kind==="secret"?"bunker.story.discovery":"bunker.story.consequence",...ability];
+  if(data.phase==="round")return ["bunker.round.open",...ability];
+  if(data.phase==="reveal")return data.speakerStage==="choose"?["bunker.reveal.turn",...ability]:data.speakerStage==="announcing"?["bunker.reveal.card-open"]:[];
+  if(data.phase==="discussion")return ["bunker.discussion.open","bunker.reveal.card",...(data.eligible>0&&data.submitted===data.eligible?["bunker.discussion.ready"]:[]),...ability];
   return ({vote:["bunker.vote.open"],runoff:["bunker.vote.tie"],elimination:["bunker.vote.elimination"],threat:["bunker.final.threat"],final:["bunker.final.result"]}[data.phase]||[]);
 }
 function markTVPublicFields(data) {
@@ -95,15 +106,25 @@ function markTVPublicFields(data) {
 function syncNarration(data) {
   if(!data.tv||!narrationPlayback||tvAudioSuspended)return;
   const shownPower=main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId||null;
-  void audioMixer?.then(m=>m?.sync(data,shownPower));
+  void audioMixer?.then(async m=>{
+    if(!m)return;
+    m.sync(data,shownPower);
+    const revision=Number(data.audioPreviewRevision)||0;
+    const valid=data.phase==="lobby"&&data.audioPreviewAvailable===true&&revision>0&&Number(data.audioPreviewUntil)>Date.now()+offset&&!tvExactCue(data);
+    if(!valid){++tvPreviewSerial;m.stopVoicePreview?.();tvPreviewRevision=Math.max(tvPreviewRevision,revision);return;}
+    if(revision===tvPreviewRevision)return;
+    tvPreviewRevision=revision;
+    const serial=++tvPreviewSerial;
+    try{const result=await m.previewVoice?.();if(result===false&&serial===tvPreviewSerial&&v?.phase==="lobby")note("Проба голоса не запустилась. Проверь звук на телевизоре.");}
+    catch{if(serial===tvPreviewSerial&&v?.phase==="lobby")note("Не удалось прослушать пробу голоса.");}
+  });
   markTVPublicFields(data);
   const seq=++narrativeSerial;clearTimeout(narrativeTimer);
-  const c=data.narrator?.cue;
-  const visibleAbilityCue=x=>x?.cueKey!=="bunker.ability.used"||(!!x.publicEventId&&main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId===x.publicEventId);
-  const cue=data.narrator?.enabled===true&&c?.phaseId===data.phaseId&&tvCueKeys(data).includes(c.cueKey)&&visibleAbilityCue(c)?c:null;
+  const cue=tvExactCue(data);
   const instruction=main.querySelector(".broadcast-instruction");
   if(!cue||presentedNarration?.id!==cue.id){
-    presentedNarration=null;
+    const hadPresentation=!!presentedNarration;presentedNarration=null;setTVSpeaking(null);
+    if(hadPresentation&&document.body.classList.contains("approved-ui"))renderApprovedTV();
     if(instruction?.classList.contains("broadcast-narration")){
       instruction.textContent=instruction.dataset.baseText||"";
       instruction.classList.remove("broadcast-narration","broadcast-narration-compact");
@@ -113,11 +134,11 @@ function syncNarration(data) {
   if((cue?.id||"")!==lastNarrationCue){
     const soft=!data.paused&&lastNarrationPhase!==data.phaseId&&["bunker.vote.open","bunker.vote.tie"].includes(lastNarrationKey);
     lastNarrationCue=cue?.id||"";lastNarrationKey=cue?.cueKey||"";lastNarrationPhase=cue?.phaseId||"";
-    narrationCueAt=performance.now();void narrationPlayback.then(p=>p?.sync(null,{soft}));
+    narrationCueAt=performance.now();setTVSpeaking(null);void narrationPlayback.then(p=>p?.sync(null,{soft}));
   }
   if(!cue)return;
   const apply=()=>{
-    if(seq!==narrativeSerial||v?.phaseId!==cue.phaseId||v?.narrator?.cue?.id!==cue.id||!visibleAbilityCue(cue))return;
+    if(seq!==narrativeSerial||v?.phaseId!==cue.phaseId||v?.narrator?.cue?.id!==cue.id||!tvAbilityCueVisible(cue))return;
     const el=main.querySelector(".broadcast-instruction");
     if(el){
       const base=el.classList.contains("broadcast-narration")?el.dataset.baseText||"":el.textContent;
@@ -127,14 +148,17 @@ function syncNarration(data) {
         el.classList.add("broadcast-narration");el.classList.toggle("broadcast-narration-compact",p.compact);
         el.setAttribute("role","status");el.setAttribute("aria-label",label);el.setAttribute("title",p.full);
       }
-      presentedNarration=p;
+      const comment=tvCommentary(data,cue,base);
+      const changed=presentedNarration?.id!==p.id||presentedNarration?.comment!==comment;
+      presentedNarration={...p,comment};
+      if(changed&&document.body.classList.contains("approved-ui"))renderApprovedTV();
     }
     const media=data.narration?.phaseId===data.phaseId&&data.narration?.cueId===cue.id?data.narration:null;
     void narrationPlayback.then(p=>{if(seq===narrativeSerial)p?.sync(media);});
   };
   // These are presentation sync offsets only: the server never delays a player's action.
   const shotDelay=({rules:560,catastrophe:510,shelter:570,briefing:560,round:530,reveal:420,discussion:560,vote:450,runoff:450,elimination:810,threat:470,final:590})[data.introBeat||data.phase]||350;
-  const cueDelay=cue.cueKey==="bunker.ability.used"?300:0;
+  const cueDelay=cue.cueKey==="bunker.ability.used"?300:cue.cueKey==="bunker.reveal.card-open"?760:0;
   const delay=matchMedia("(prefers-reduced-motion: reduce)").matches?0:Math.max(0,tvShotOpened+shotDelay-performance.now(),narrationCueAt+cueDelay-performance.now());
   narrativeTimer=setTimeout(apply,delay);
 }
@@ -316,12 +340,45 @@ function narrationControl() {
   return btn("narration",art(n.enabled?"w02":"w03")+(n.enabled?"Выключить диктора":"Включить диктора"),"wide")+
     '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>'+(ph==="lobby"?btn("narration-nicknames",art(n.nicknames?"w02":"w03")+(n.nicknames?"Озвучивать игровые имена: да":"Озвучивать игровые имена: нет"),"wide",n.nicknamesSupported===false)+"<p class=\"hint\">"+(n.nicknamesSupported===false?"В готовых записях нет игровых имён. Имена видны на экране.":"Произносятся короткие русские игровые имена; никакой передачи во внешние сервисы.")+"</p>":"");
 }
-const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Диктор",voiceSpace:"Атмосфера диктора"};
+const voiceFxDefaults={voiceSpace:66,voiceMetal:45,voicePresence:40};
+const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Громкость диктора",voiceSpace:"Пространство",voiceMetal:"Радио и металл",voicePresence:"Плотность голоса"};
+const audioDescriptions={voiceSpace:"Гул и отражения бетонного убежища",voiceMetal:"Окрас старого громкоговорителя",voicePresence:"Акцент на низких и средних частотах"};
+let audioPending={},audioSendTimer=0;
+function audioValue(id){return audioPending[id]??v.audioSettings?.[id]??voiceFxDefaults[id]??100;}
+function audioSlider(id){const label=audioLabels[id],value=audioValue(id),fx=Object.hasOwn(voiceFxDefaults,id);
+ return '<label class="audio-level"><span>'+label+'<output>'+value+'%</output></span>'+(fx?'<small>'+audioDescriptions[id]+'</small>':'')+'<input type="range" min="0" max="100" step="'+(fx?'1':'5')+'" data-audio-level="'+id+'" aria-label="'+label+'" value="'+value+'"></label>';
+}
+function previewState(){
+ const available=v?.audioPreviewAvailable===true,wait=Number(v?.audioPreviewUntil)>Date.now()+offset,muted=v?.audioSettings?.muted===true;
+ return {disabled:!available||wait||muted,label:wait?"Проба запрошена…":"Прослушать голос",hint:!available?"Проба пока недоступна: нет готовой записи.":muted?"Включите звук, чтобы услышать пример.":wait?"Запрос отправлен на телевизор. Ползунки можно менять.":"Короткий пример прозвучит на телевизоре. Можно менять обработку во время пробы."};
+}
+function refreshPreviewControl(){if(!boss||ph!=="lobby")return;const button=modal.querySelector('[data-key="audio-preview"]'),hint=modal.querySelector('.audio-preview-hint');if(!button)return;const p=previewState();button.disabled=p.disabled;if(button.textContent!==p.label)button.textContent=p.label;if(hint&&hint.textContent!==p.hint)hint.textContent=p.hint;}
+function syncAudioControls(){
+ if(!boss||!modal.open||!v.audioSettings)return;
+ for(const el of modal.querySelectorAll('input[data-audio-level]')){const id=el.dataset.audioLevel;if(Object.hasOwn(audioPending,id))continue;const value=audioValue(id);if(el.value!==String(value))el.value=String(value);const out=el.closest('label')?.querySelector('output');if(out)out.value=value+'%';}
+ const mute=modal.querySelector('[data-key="audio-mute"]');if(mute)mute.innerHTML=art(v.audioSettings.muted?"sys02":"sys01")+(v.audioSettings.muted?"Включить звук":"Выключить звук");
+ refreshPreviewControl();
+}
+function flushAudioSettings(){
+ clearTimeout(audioSendTimer);audioSendTimer=0;
+ if(!boss||!v?.audioSettings){audioPending={};return;}
+ if(!Object.keys(audioPending).length)return;
+ if(busy){audioSendTimer=setTimeout(flushAudioSettings,150);return;}
+ const value=audioPending;audioPending={};
+ void request({type:"audio-settings",phaseId:v.phaseId,value});
+}
+function queueAudioSettings(value,immediate=false){Object.assign(audioPending,value);clearTimeout(audioSendTimer);audioSendTimer=setTimeout(flushAudioSettings,immediate?0:180);}
+
 function audioControl(){
   const a=v.audioSettings;if(!boss||!a)return "";
+  const fxAvailable=v.audioChannels?.voice===true,p=previewState();
   return '<section class="audio-controls"><h3>Звук телевизора</h3>'+btn("audio-mute",art(a.muted?"sys02":"sys01")+(a.muted?"Включить звук":"Выключить звук"),"wide")+
-    Object.entries(audioLabels).filter(([id])=>id==="master"||v.audioChannels?.[id]).map(([id,label])=>'<label class="audio-level"><span>'+label+'<output>'+a[id]+'%</output></span><input type="range" min="0" max="100" step="5" data-audio-level="'+id+'" aria-label="'+label+'" value="'+a[id]+'"></label>').join("")+
-    '<p class="hint">Звук звучит только на общем экране. '+(v.audioChannels?.voice?'Музыка и эффекты затихают во время речи диктора. ':'')+'Если браузер не запустил звук автоматически, один раз нажмите на общий экран.</p></section>';
+    Object.keys(audioLabels).filter(id=>!Object.hasOwn(voiceFxDefaults,id)&&(id==="master"||v.audioChannels?.[id])).map(audioSlider).join("")+
+    (fxAvailable?'<section class="voice-fx"><h3>Обработка голоса</h3><p class="hint">Настройте голос Дежурного без изменения записи.</p>'+
+      Object.keys(voiceFxDefaults).map(audioSlider).join("")+
+      '<div class="voice-fx-presets">'+btn("audio-fx:dry","Чистый голос","wide")+btn("audio-fx:default","По умолчанию","wide")+'</div>'+
+      (ph==="lobby"?btn("audio-preview",p.label,"wide",p.disabled)+'<p class="hint audio-preview-hint" role="status">'+p.hint+'</p>':'<p class="hint">Изменения действуют сразу. Проба голоса доступна в лобби.</p>')+'</section>':'')+
+    '<p class="hint">Звук звучит только на общем экране. '+(fxAvailable?'Музыка и эффекты затихают во время речи диктора. ':'')+'Если браузер не запустил звук автоматически, один раз нажмите на общий экран.</p></section>';
 }
 function settings() {
   return (
@@ -460,32 +517,54 @@ function tvBallots(r) {
 /* Visual queue is derived from the monotonic public event journal. It does
    not await or delay the engine. A phase change pauses the remaining cues;
    the live dossiers always reflect the authoritative newest public state. */
-let tvAbilityGame="",tvAbilitySeen=new Set(),tvAbilityQueue=[],tvAbilityActive=null,tvAbilityTimer=0;
+let tvAbilityGame="",tvAbilityPhase="",tvAbilityPhaseSince=0,tvAbilitySeen=new Set(),tvAbilityQueue=[],tvAbilityActive=null,tvAbilityTimer=0;
+function tvAbilitySceneAllowed(){
+  if(v.narrator?.enabled===true){
+    if(ph==="story-result"){
+      const c=v.narrator?.cue,exact=c?.cueKey==="bunker.ability.used"&&c.phaseId===v.phaseId&&tvAbilityQueue.some(e=>e.id===c.publicEventId);
+      return !!tvAbilityActive||(exact&&performance.now()-tvAbilityPhaseSince>=1200)||(!v.voiceGate?.active&&performance.now()-tvAbilityPhaseSince>=2300);
+    }
+    return ph==="round"||ph==="discussion";
+  }
+  return (ph==="intro"&&v.introBeat==="briefing")||["round","reveal","discussion","vote","runoff","defense","elimination","threat","final"].includes(ph);
+}
 function syncTVAbilityQueue(){
   const game=v.gameId||"";
   if(game!==tvAbilityGame){
-    clearTimeout(tvAbilityTimer);tvAbilityTimer=0;tvAbilityGame=game;
+    clearTimeout(tvAbilityTimer);tvAbilityTimer=0;tvAbilityGame=game;tvAbilityPhase=v.phaseId;tvAbilityPhaseSince=performance.now();
     tvAbilitySeen=new Set((v.abilityEvents||[]).map(e=>e.id));tvAbilityQueue=[];tvAbilityActive=null;
+  }
+  if(tvAbilityPhase!==v.phaseId){
+    tvAbilityPhase=v.phaseId;tvAbilityPhaseSince=performance.now();clearTimeout(tvAbilityTimer);tvAbilityTimer=0;tvAbilityActive=null;
   }
   for(const event of v.abilityEvents||[])if(!tvAbilitySeen.has(event.id)){
     tvAbilitySeen.add(event.id);tvAbilityQueue.push(event);
   }
-  if(!(ph==="intro"&&v.introBeat==="briefing")&&!["round","reveal","discussion","vote","runoff","defense","elimination","threat","final"].includes(ph)){
-    clearTimeout(tvAbilityTimer);tvAbilityTimer=0;
-    // An already presented event must never be shown again after navigation.
-    tvAbilityActive=null;
+  if(v.narrator?.enabled===true)tvAbilityQueue=tvAbilityQueue.filter(e=>e.round===v.round);
+  if(!tvAbilitySceneAllowed()){
+    clearTimeout(tvAbilityTimer);tvAbilityTimer=0;tvAbilityActive=null;
+    if(ph==="story-result"&&tvAbilityQueue.length&&v.narrator?.enabled===true&&!v.paused){
+      const phase=v.phaseId,wait=Math.max(200,2300-(performance.now()-tvAbilityPhaseSince));
+      tvAbilityTimer=setTimeout(()=>{tvAbilityTimer=0;if(v?.tv&&v.phaseId===phase){render();syncNarration(v);}},wait);
+    }
     return;
   }
-  // Pause may finish the one already presented card; queued cards are
-  // not consumed while audio is suspended. Resume continues in journal order.
   if(v.paused)return;
   if(!tvAbilityActive&&tvAbilityQueue.length){
-    tvAbilityActive=tvAbilityQueue.shift();
-    const dwell=tvAbilityDwellMs(tvAbilityActive);
-    tvAbilityTimer=setTimeout(()=>{
+    // Prefer the exact cue if it targets a queued public event; never voice an
+    // event under someone else's overlay.
+    const cue=v.narrator?.cue,ix=cue?.cueKey==="bunker.ability.used"?tvAbilityQueue.findIndex(e=>e.id===cue.publicEventId):-1;
+    if(v.narrator?.enabled===true&&v.voiceGate?.active===true&&v.voiceGate.phaseId===v.phaseId&&v.voiceGate.cueId===cue?.id&&ix<0)return;
+    tvAbilityActive=tvAbilityQueue.splice(ix>=0?ix:0,1)[0];
+    const active=tvAbilityActive,phase=v.phaseId,limit=performance.now()+145000;
+    const expire=()=>{
+      if(!v?.tv||v.phaseId!==phase||tvAbilityActive?.id!==active.id)return;
+      const c=v.narrator?.cue,g=v.voiceGate;
+      if(performance.now()<limit&&g?.active===true&&g.phaseId===phase&&g.cueId===c?.id&&c?.phaseId===phase&&c.cueKey==="bunker.ability.used"&&c.publicEventId===active.id){tvAbilityTimer=setTimeout(expire,250);return;}
       tvAbilityTimer=0;tvAbilityActive=null;
-      if(v?.tv&&((ph==="intro"&&v.introBeat==="briefing")||["round","reveal","discussion","vote","runoff","defense","elimination","threat","final"].includes(ph))){render();syncNarration(v);}
-    },dwell);
+      render();syncNarration(v);
+    };
+    tvAbilityTimer=setTimeout(expire,tvAbilityDwellMs(active));
   }
 }
 function tvCurrentAbility(){return tvAbilityActive;}
@@ -791,9 +870,9 @@ function renderApprovedTV(){
   const urls=[v.urls?.[network],...(v.urls||[]).filter((_,i)=>i!==network)].filter(Boolean);
   const connect=urls[0]||"";
   const qr=connect&&!/^http:\/\/127\./.test(connect)?'<img alt="QR-код подключения" style="width:100%;height:100%;object-fit:contain" src="/qr'+network+'?v='+encodeURIComponent(connect)+'">':'<span style="font:21px approved-bold;color:#17121b;text-align:center;padding:12px">Подключите компьютер к Wi-Fi</span>';
-  const cue=v.narrator?.cue,active=v.narrator?.enabled===true&&cue?.phaseId===v.phaseId&&tvCueKeys(v).includes(cue.cueKey);
+  const cue=tvExactCue(v),active=!!cue,shown=active&&presentedNarration?.id===cue.id&&presentedNarration.phaseId===cue.phaseId;
   const ctx={players:ps,urls:connect&&!/^http:\/\/127\./.test(connect)?urls:[],qr,currentDiscovery:sc?currentDiscovery():"",discoveryDescription:sc?currentDiscoveryEntry()?.description:"",
-    metrics:sc?tvMetrics().map(x=>({label:x[2],value:x[1]})):[],rules:v.rulesGuide,narration:{text:active?cue.text:"",active},
+    metrics:sc?tvMetrics().map(x=>({label:x[2],value:x[1]})):[],rules:v.rulesGuide,narration:{text:active?cue.text:"",active},narratorEnabled:v.narrator?.enabled===true,narrator:shown?{id:cue.id,phaseId:cue.phaseId,text:presentedNarration.comment,speaking:tvSpeakingCue?.id===cue.id&&tvSpeakingCue.phaseId===cue.phaseId}:null,
     voteConstraintText:voteConstraintText(),ability:tvCurrentAbility(),finalBeat:approvedFinalBeat,finalPage:approvedFinalPage};
   const html=api.render(v,ctx);
   if(html==null)return false;
@@ -943,6 +1022,7 @@ function render(keep = false) {
 function clock() {
   if (!v) return;
   const now = Date.now() + offset;
+  if(!v.tv)refreshPreviewControl();
   if (v.tv && ph === "lobby" && v.urls?.length > 1) {
     const available=v.urls.map((url,i)=>({url,i})).filter(x=>!/^http:\/\/127\./.test(x.url));
     let i = available.length?available[Math.floor(now / 15000)%available.length].i:0;
@@ -1029,11 +1109,12 @@ async function request(action) {
     // an open hand's private data while keeping valid selected targets.
     const retainedHand=!action&&abilityChanged&&samePhonePhase?phoneHandSnapshot():null;
     const retainAbilityConfirmation=!action&&abilityChanged&&samePhonePhase&&modal.open&&["action-confirm","reveal-confirm","voice-skip"].includes(modal.dataset.menu);
+    const keepAudioModal=modal.open&&["audio-settings","audio-preview"].includes(action?.type)&&v?.phaseId===data.phaseId&&v?.mine===data.mine&&v?.leader===data.leader;
     if (
       v?.phaseId !== data.phaseId ||
       v?.mine !== data.mine ||
       v?.leader !== data.leader ||
-      action ||
+      (action&&!keepAudioModal) ||
       (abilityChanged&&!retainedHand&&!retainAbilityConfirmation)
     ) {
       modal.close();
@@ -1088,9 +1169,11 @@ async function request(action) {
       }
     }
     syncNarration(data);
+    if(modal.open&&boss)refreshPreviewControl();
     const voiceStatus=modal.open&&modal.querySelector(".voice-status");
     if(voiceStatus&&boss&&v.narratorSettings)voiceStatus.textContent=narrationStatusText(v.narratorSettings);
-    if((action?.type==="narration"||action?.type==="audio-settings")&&boss){
+    if(keepAudioModal&&boss){syncAudioControls();}
+    else if((action?.type==="narration"||action?.type==="audio-settings")&&boss){
       if(narrationMenu==="settings"&&ph==="lobby"){show(settings());modal.dataset.menu="settings";}
       else if(ph!=="lobby"){show(title("Ведущий")+controls());modal.dataset.menu="host";}
       modal.scrollTop=menuSnapshot.scroll;
@@ -1145,20 +1228,20 @@ async function request(action) {
   }
 }
 document.onkeydown = (e) => {
-  if (e.key === "Enter" && !e.isComposing && e.target.matches("input")){
+  if (e.key === "Enter" && !e.isComposing && e.target.matches("input:not([type=range])")){
     if(e.target.id==="profile-name"){e.preventDefault();modal.querySelector("[data-key=profile-save]")?.click();return;}
     main.querySelector("[data-key=join]")?.click();
   }
 };
 document.oninput = (e) => {
-  if(e.target.matches('input[data-audio-level]')){const out=e.target.closest('label')?.querySelector('output');if(out)out.value=e.target.value+'%';return;}
+  if(e.target.matches('input[data-audio-level]')){const el=e.target,out=el.closest('label')?.querySelector('output'),key=el.dataset.audioLevel,n=Number(el.value);if(out)out.value=el.value+'%';if(boss&&v.audioSettings&&Object.hasOwn(audioLabels,key)&&Number.isInteger(n)&&n>=0&&n<=100)queueAudioSettings({[key]:n});return;}
   if (e.target.matches("input,textarea")) e.target.setCustomValidity("");
   if(e.target.id==="profile-name")return;
   if (e.target.matches("input,textarea")) draft = e.target.value;
   if (e.target.matches("textarea") && $("#plan-size")) $("#plan-size").textContent=draft.length+" / 240";
   if (e.target.id === "scenario") chosen = e.target.value;
 };
-document.addEventListener("change",e=>{const el=e.target;if(el.matches?.('input[data-audio-level]')&&boss&&v.audioSettings){const key=el.dataset.audioLevel,n=Number(el.value);if(Object.hasOwn(audioLabels,key)&&Number.isInteger(n)&&n>=0&&n<=100)void request({type:"audio-settings",phaseId:v.phaseId,value:{[key]:n}});}});
+document.addEventListener("change",e=>{const el=e.target;if(el.matches?.('input[data-audio-level]')&&boss&&v.audioSettings){const key=el.dataset.audioLevel,n=Number(el.value);if(Object.hasOwn(audioLabels,key)&&Number.isInteger(n)&&n>=0&&n<=100)queueAudioSettings({[key]:n},true);}});
 document.onclick = (e) => {
   let b = e.target.closest("button[data-key]");
   if (!b || busy) return;
@@ -1253,6 +1336,15 @@ document.onclick = (e) => {
       return showActionConfirm(a,"Вернуть всех в лобби?","<p>Итоги и советы этой партии исчезнут со всех экранов.</p>","В лобби");
     case "list":
       return show(title(art("badge06") + "Игроки") + join(ps.map(dossier)));
+    case "audio-fx":
+      if(!boss||!v.audioSettings||!v.audioChannels?.voice)return;
+      if(x!=="dry"&&x!=="default")return;
+      Object.assign(audioPending,x==="dry"?{voiceSpace:0,voiceMetal:0,voicePresence:0}:voiceFxDefaults);
+      for(const el of modal.querySelectorAll('input[data-audio-level]'))if(Object.hasOwn(voiceFxDefaults,el.dataset.audioLevel)){el.value=audioPending[el.dataset.audioLevel];const out=el.closest("label")?.querySelector("output");if(out)out.value=el.value+"%";}
+      queueAudioSettings({},true);return;
+    case "audio-preview":
+      if(!boss||ph!=="lobby"||previewState().disabled)return;
+      b.disabled=true;b.textContent="Проба запрошена…";break;
     case "audio-mute":
       if(!boss||!v.audioSettings)return;
       a.type="audio-settings";a.value={muted:!v.audioSettings.muted};

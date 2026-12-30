@@ -67,6 +67,8 @@ export type GameAction = {
   confirm?: boolean;
   /** Trusted transport only. LAN callers cannot choose narration stages. */
   announceCard?: boolean;
+  /** Trusted transport only: store final submission without cutting active presentation. */
+  holdPresentation?: boolean;
   phaseId?: string;
   cardId?: string;
   abilityId?: AbilityKind;
@@ -1341,7 +1343,7 @@ function reduceAction(
     case "story-vote": {
       if(g.phase!=="story-vote"||!g.story?.ballot||(!p.alive&&!g.campVotes))return fail("Голосование по истории недоступно");
       storyCast(g.story,p.id,action.targetId);
-      return electorate(g).every(x=>Object.hasOwn(g.story!.ballot!.choices,x.id))?closeStoryVote(g,now):g;
+      return action.holdPresentation!==true&&electorate(g).every(x=>Object.hasOwn(g.story!.ballot!.choices,x.id))?closeStoryVote(g,now):g;
     }
     case "vote": {
       if (!p.alive && !g.campVotes) return fail("Лагерь не голосует");
@@ -1353,7 +1355,7 @@ function reduceAction(
       if (!target || target === p.id || !g.candidates.includes(target))
         return fail("Нельзя голосовать за этого участника");
       g.votes[p.id] = target;
-      return ballotElectorate(g).every((x) => Object.hasOwn(g.votes, x.id))
+      return action.holdPresentation!==true && ballotElectorate(g).every((x) => Object.hasOwn(g.votes, x.id))
         ? voteFinished(g, now)
         : g;
     }
@@ -1367,7 +1369,7 @@ function reduceAction(
         g.planCards[p.id]={playerId:owner.id,cardId:card.id};
       }
       g.advice[p.id] = str(action.value, "совет", 240);
-      return g.players.every((x) => Object.hasOwn(g.advice, x.id))
+      return action.holdPresentation!==true && g.players.every((x) => Object.hasOwn(g.advice, x.id))
         ? advance(g, now)
         : g;
     case "support-plan": {

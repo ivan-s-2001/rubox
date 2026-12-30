@@ -24,7 +24,8 @@ export function studioAudioManifest(compiled,defaults){
 export function studioNarratorCue(compiled,cue,e,v,name,choose){
  const category=['reveal','card-open'].includes(e.kind)&&e.cardVoice;
  const categoryId=categoryAliases[e.category]||e.category;
- const key=category?'bunker.reveal.card-open.'+categoryId:cue;
+ const specific=e.abilityNarrative?.bankCue;
+ const key=category?'bunker.reveal.card-open.'+categoryId:specific&&studioNarratorLines(compiled,specific,e.mode)!==null?specific:cue;
  const context={storyMode:v.config?.storyMode===true,anonymousVote:v.config?.anonymousVote!==false,hasVote:v.hasVote===true};
  const bank=studioNarratorLines(compiled,key,e.mode,context);
  if(bank===null)return null;
@@ -38,17 +39,23 @@ export function studioNarratorCue(compiled,cue,e,v,name,choose){
  if(category){
   const line=chooseRecord('intro')||chooseRecord('comment');
   const actor=name?'Досье игрока «'+name+'».':'';
-  return {text:join(actor,e.fields?.['revealed-category']+' — '+e.cardVoice.value,e.cardVoice.detail,line?.text),
-    spokenText:join(actor,line?.spokenText||e.fields?.['revealed-category']+'.',e.cardVoice.spokenValue,e.cardVoice.detail)};
+  const room=e.roomContext?.roomTitle;
+  const contextual=room?choose('studio|room-context|'+categoryId,[
+    'Сопоставьте эту карту с доступным помещением: «'+room+'».',
+    'Подумайте, пригодится ли она там, где уже работает «'+room+'».',
+    'Есть рабочее помещение «'+room+'». Обсудите, как эта карта может в нём помочь.'
+  ]):'';
+  return {commentText:line?.text||e.fields?.['revealed-category'],text:join(actor,e.fields?.['revealed-category']+' — '+e.cardVoice.value,e.cardVoice.detail,line?.text),
+    spokenText:join(actor,line?.spokenText||e.fields?.['revealed-category']+'.',e.cardVoice.spokenValue,e.cardVoice.detail,contextual)};
  }
  // Use full actual readout for factual phases, including edited rules; only
  // replace generic prompts in phases where the instruction itself is the fact.
  const prompt=['turn','discussion','ready','vote','runoff'].includes(e.kind);
  const line=chooseRecord(prompt?'instruction':'comment')||chooseRecord('intro')||chooseRecord('comment');
  const actor=e.kind==='turn'&&name?'Игрок «'+name+'».':'';
- if(prompt&&line?.placement==='instruction')return {text:join(actor,line.text),spokenText:join(actor,line.spokenText)};
+ if(prompt&&line?.placement==='instruction')return {commentText:line.text,text:join(actor,line.text),spokenText:join(actor,line.spokenText)};
  const ability=e.kind==='ability'&&part(compiled,'specialCards').find(x=>x.value.kind==='abilities')?.value.records.find(r=>r.effectId===e.abilityKind&&r.enabled&&(r.audience===e.mode||r.audience==='both'));
  const base=ability?join('Спецкарта «'+ability.spokenTitle+'».',ability.spokenEffect):e.readout||e.fact;
  const fact=ability?join('Спецкарта «'+ability.title+'».',ability.effectText):e.fact;
- return {text:join(actor,fact,line?.text),spokenText:join(actor,base,line?.spokenText)};
+ return {commentText:line?.text||e.abilityNarrative?.extraText||e.fact,text:join(actor,fact,e.abilityNarrative?.extraText,line?.text),spokenText:join(actor,base,e.abilityNarrative?.extraSpeech,line?.spokenText)};
 }

@@ -66,7 +66,7 @@
    const human=card&&cue.includes('card-open')?'Открытие: '+card.title:titles[tail.split('.')[0]]||titles[key]||cue;
    return human+' · '+(translations[v?.audience]||v?.audience||'')+(v?.activation==='quiet'?' · Тихий этап':'');
   }
-  if(p==='special-cards/templates.json')return 'Шаблоны эффектов · черновик';
+  if(p==='special-cards/templates.json')return 'Шаблоны эффектов · '+(v?.mode==='generated'?'генеративная колода':'совместимый набор');
   if(p.startsWith('special-cards/'))return v?.kind==='goals'?'Личные цели':'Способности';
   if(p.startsWith('rules/'))return 'Правила игры';if(p.startsWith('audio/'))return 'Аудиоресурсы';
   if(p.startsWith('art/'))return 'Компоненты';if(p.startsWith('avatars/'))return 'Аватары';

@@ -15,7 +15,7 @@ test('Old voice files ignored by default; explicitly injected future voice prese
   disabled=await startServer({port:0,root,narratorSelector:null});
   const base='http://127.0.0.1:'+disabled.port;
   const tv=()=>fetch(base+'/api',{headers:{'X-Screen':'tv'}}).then(r=>r.json());
-  const q=await tv();assert.equal(q.narrator.enabled,false);assert.equal(q.narration.available,false);assert.equal(q.narration.enabled,false);assert(!q.voiceGate.active);
+  const q=await tv();assert.equal(q.narrator.enabled,true);assert.equal(q.narration.available,false);assert.equal(q.narration.enabled,false);assert(!q.voiceGate.active);
   assert.equal((await fetch(base+'/tts-audio/00000000-0000-0000-0000-000000000000',{headers:{'X-Screen':'tv'}})).status,404);
  }finally{await disabled?.close();keys.forEach((k,i)=>{if(before[i]===undefined)delete process.env[k];else process.env[k]=before[i]});}
  let srv;try{srv=await startServer({port:0,root,narratorSelector:null,voiceBank:createVoiceBank({manifestPath:join(bankDir,'voice-bank.json'),packPath:bankDir})});const base=`http://127.0.0.1:${srv.port}`;

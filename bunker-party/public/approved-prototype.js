@@ -1341,6 +1341,27 @@ function approvedSpecialResult(v,ctx,e){
    div('full special-effect-art',caseArt,'','data-effect-kind="'+esc(kind)+'" data-special-effect="new"')+
    box(0,622,1600,278,bg('#11101be8')+'border-top:7px solid var(--i);')+detail;
 }
+/* A dedicated illustrated broadcast lane. The caller supplies only the exact
+   currently visible public cue; no narration or game facts are inferred here. */
+function approvedNarratorScene(v,c,content){
+  const cue=c.narrator;
+  const valid=!!cue&&typeof cue.id==='string'&&cue.id.length>0&&v.phaseId!=null&&cue.phaseId===v.phaseId&&typeof cue.text==='string'&&cue.text.trim().length>0;
+  if(!c.narratorEnabled&&!valid)return content;
+  const visible=valid&&!(v.phase==='reveal'&&v.speakerStage==='speaking');
+  // Limit only the visual caption; the sound mixer plays the full public script.
+  // Never look at v.narrator/spokenText: that may contain an unplayed cue.
+  const source=visible?cue.text.trim().replace(/\s+/gu,' '):'';
+  const chars=Array.from(source);
+  const caption=chars.length>220?chars.slice(0,217).join('').replace(/\s+\S*$/u,'')+'…':source;
+  const talking=!!(visible&&cue.speaking);
+  const size=chars.length<=80?36:chars.length<=148?32:23;
+  return '<div class="approved-narrator-scene">'+content+'</div>'+
+    '<div class="approved-narrator-lane'+(talking?' is-speaking':'')+'"'+(visible?' data-narrator-cue="'+esc(cue.id)+'"':'')+'>'+
+      '<div class="approved-narrator-portrait" aria-hidden="true">'+radio(talking)+'</div>'+
+      '<div class="approved-narrator-air" aria-hidden="true"><i></i><i></i><i></i></div>'+
+      (visible?'<div class="approved-narrator-bubble" role="status"><span style="font-size:'+size+'px">'+esc(caption)+'</span></div>':'<div class="approved-narrator-idle" aria-hidden="true"></div>')+
+    '</div>';
+}
 
 /* Pure CSS catastrophe markup. No DOM access, timers, event handlers, or
    per-frame JavaScript. Repeated public state yields byte-identical markup
@@ -1401,6 +1422,7 @@ function approvedRender(v,ctx={}){
   avatars=players.map((p,i)=>Number.isInteger(p.avatar)&&p.avatar>=1&&p.avatar<=32?p.avatar-1:i%16);
   const c={...ctx,players,index:id=>players.findIndex(p=>p.id===id),name:id=>esc(players.find(p=>p.id===id)?.name??'Участник')};
   let html=approvedCatastropheIntro(v,c);
+  if(html==null&&v.phase==="story-result"&&c.ability)html=approvedPlay(v,c);
   if(html==null)html=approvedStory(v,c);
   if(html==null)html=c.ability&&!["reveal","defense","vote","runoff","lobby","rules"].includes(v.phase)?approvedPlay(v,c):null;
   if(html==null)html=approvedOpening(v,c);
@@ -1408,7 +1430,7 @@ function approvedRender(v,ctx={}){
   if(html==null)return null;
   // Match the exact public cue to the visible effect. The global audio mixer remains the sole owner of audio.
   if(c.ability&&html.includes('Спецкарта'))html+='<span class="broadcast-ability approved-effect-marker" aria-hidden="true" data-ability-id="'+esc(c.ability.id)+'"></span>';
-  return html;
+  return approvedNarratorScene(v,c,html);
 }
 function approvedGraphic(raw,size=48,cls="glyph",alt=""){
   const n=Math.max(16,Math.min(256,Number(size)||48));

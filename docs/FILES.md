@@ -1,6 +1,6 @@
 # Карта файлов «Шлюза»
 
-Генерируется командой `npm run docs:files`. Медиа и временные артефакты скрыты; файлы, создаваемые сборкой/компилятором, помечены.
+Генерируется командой `npm run docs:files`. Из файлов, добавленных в Git. Медиа и временные артефакты скрыты; файлы, создаваемые сборкой/компилятором, помечены.
 
 ```text
 bunker-party/
@@ -95,6 +95,7 @@ bunker-party/
 │   │       ├── skyline.js
 │   │       └── vault.js
 │   ├── scenes/
+│   │   ├── narrator.js
 │   │   ├── special-result.js
 │   │   └── story.js
 │   ├── styles/
@@ -124,6 +125,7 @@ bunker-party/
 │   │   │   └── water.css
 │   │   ├── captions-reactions.css
 │   │   ├── fonts.css
+│   │   ├── narrator.css
 │   │   ├── primitives.css
 │   │   ├── stage.css
 │   │   ├── surfaces.css
@@ -308,6 +310,51 @@ bunker-party/
 │   │   │       ├── scenario.json
 │   │   │       └── topology.json
 │   │   ├── narrator/
+│   │   │   ├── abilities/
+│   │   │   │   ├── cancel-special.adult.json
+│   │   │   │   ├── cancel-special.family.json
+│   │   │   │   ├── discover-secret.adult.json
+│   │   │   │   ├── discover-secret.family.json
+│   │   │   │   ├── discover.adult.json
+│   │   │   │   ├── discover.family.json
+│   │   │   │   ├── grant-special.adult.json
+│   │   │   │   ├── grant-special.family.json
+│   │   │   │   ├── heal.adult.json
+│   │   │   │   ├── heal.family.json
+│   │   │   │   ├── peek.adult.json
+│   │   │   │   ├── peek.family.json
+│   │   │   │   ├── private-change.adult.json
+│   │   │   │   ├── private-change.family.json
+│   │   │   │   ├── remove-phobia.adult.json
+│   │   │   │   ├── remove-phobia.family.json
+│   │   │   │   ├── reroll.adult.json
+│   │   │   │   ├── reroll.family.json
+│   │   │   │   ├── reserve.adult.json
+│   │   │   │   ├── reserve.family.json
+│   │   │   │   ├── reveal.adult.json
+│   │   │   │   ├── reveal.family.json
+│   │   │   │   ├── room-break.adult.json
+│   │   │   │   ├── room-break.family.json
+│   │   │   │   ├── room-repair.adult.json
+│   │   │   │   ├── room-repair.family.json
+│   │   │   │   ├── steal-inventory.adult.json
+│   │   │   │   ├── steal-inventory.family.json
+│   │   │   │   ├── supplies.adult.json
+│   │   │   │   ├── supplies.family.json
+│   │   │   │   ├── swap.adult.json
+│   │   │   │   ├── swap.family.json
+│   │   │   │   ├── vote-ban-boost.adult.json
+│   │   │   │   ├── vote-ban-boost.family.json
+│   │   │   │   ├── vote-ban.adult.json
+│   │   │   │   ├── vote-ban.family.json
+│   │   │   │   ├── vote-boost.adult.json
+│   │   │   │   ├── vote-boost.family.json
+│   │   │   │   ├── vote-cancel-boost.adult.json
+│   │   │   │   ├── vote-cancel-boost.family.json
+│   │   │   │   ├── vote-deflect.adult.json
+│   │   │   │   ├── vote-deflect.family.json
+│   │   │   │   ├── vote-shield.adult.json
+│   │   │   │   └── vote-shield.family.json
 │   │   │   ├── categories/
 │   │   │   │   ├── biology.adult.json
 │   │   │   │   ├── biology.family.json
@@ -421,6 +468,7 @@ bunker-party/
 │   │   ├── editor.test.py
 │   │   ├── generated-specials.test.mjs
 │   │   ├── migrate-baseline.mjs
+│   │   ├── narrative-events.test.mjs
 │   │   ├── narrator-contract.json
 │   │   ├── NARRATOR-SPECIAL.md
 │   │   ├── narrator-validator.mjs
@@ -436,7 +484,11 @@ bunker-party/
 │   │   ├── special-template-contract.json
 │   │   ├── special-template-validator.mjs
 │   │   ├── test-fixture.mjs
-│   │   └── validator.mjs
+│   │   ├── validator.mjs
+│   │   └── VOICE-BANK.md
+│   ├── voice-reference/
+│   │   ├── profile.json
+│   │   └── README.md
 │   ├── active-catalog.mjs
 │   ├── active-catalog.test.mjs
 │   ├── active-extension.json
@@ -552,6 +604,7 @@ bunker-party/
 ├── APPROVED-CSS.md
 ├── approved-font-http.test.mjs
 ├── approved-live.test.py
+├── approved-narrator-render.test.mjs
 ├── approved-package.test.mjs
 ├── approved-profile.test.mjs
 ├── approved-render.test.mjs
@@ -572,6 +625,8 @@ bunker-party/
 ├── AUDIO-MIXER-V2.md
 ├── audio-mixer.test.mjs
 ├── audio-music-cinematic.test.mjs
+├── audio-preview-browser.test.py
+├── audio-routing-browser.test.py
 ├── biology-icon-map.json
 ├── bot-browser.test.py
 ├── bot-clear.test.mjs
@@ -593,7 +648,11 @@ bunker-party/
 ├── DIRECTOR-CONTRACT.md
 ├── dispatcher.json
 ├── dispatcher.mjs
+├── duty-bank-loader.mjs
+├── duty-bank-loader.test.mjs
 ├── duty-pools.mjs
+├── duty-preview-http.test.mjs
+├── duty-preview-text.mjs
 ├── ENGINE.md
 ├── extra-categories.test.mjs
 ├── family-card-allowlist.json
@@ -611,6 +670,7 @@ bunker-party/
 ├── local-tts.test.mjs
 ├── loudness.test.mjs
 ├── narration-http.test.mjs
+├── narrator-tv-browser.test.py
 ├── natural.test.mjs
 ├── network-refresh.test.mjs
 ├── new-cards-manifest.json
@@ -622,11 +682,13 @@ bunker-party/
 ├── phone-actions.test.py
 ├── phone-direction.test.py
 ├── phone-special-target.test.py
+├── presentation-hold.test.mjs
 ├── README.md
 ├── rebrand-fixtures.mjs
 ├── reconnect-stamp.test.mjs
 ├── reveal-ui.test.mjs
 ├── room-icons.test.mjs
+├── RU-STRESS-REVIEW.md
 ├── rules-guide.mjs
 ├── rules-guide.test.mjs
 ├── rules-voice-gate.test.mjs
@@ -641,9 +703,13 @@ bunker-party/
 ├── sfx-routing.test.mjs
 ├── silero-worker.py
 ├── START.cmd
+├── studio-voice-plan.mjs
+├── studio-voice-plan.test.mjs
 ├── transport.test.mjs
 ├── tv-ability-fixtures.mjs
 ├── UX.md
+├── voice-accent.py
+├── voice-accent.test.py
 ├── voice-bank-coverage.test.mjs
 ├── voice-bank-plan.mjs
 ├── voice-bank.mjs

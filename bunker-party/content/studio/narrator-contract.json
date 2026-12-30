@@ -122,5 +122,93 @@
   "paused": {
     "cueKey": "bunker.paused",
     "quiet": true
+  },
+  "ability-reveal": {
+    "cueKey": "bunker.ability.reveal",
+    "quiet": false
+  },
+  "ability-reroll": {
+    "cueKey": "bunker.ability.reroll",
+    "quiet": false
+  },
+  "ability-swap": {
+    "cueKey": "bunker.ability.swap",
+    "quiet": false
+  },
+  "ability-heal": {
+    "cueKey": "bunker.ability.heal",
+    "quiet": false
+  },
+  "ability-remove-phobia": {
+    "cueKey": "bunker.ability.remove-phobia",
+    "quiet": false
+  },
+  "ability-steal-inventory": {
+    "cueKey": "bunker.ability.steal-inventory",
+    "quiet": false
+  },
+  "ability-vote-boost": {
+    "cueKey": "bunker.ability.vote-boost",
+    "quiet": false
+  },
+  "ability-vote-deflect": {
+    "cueKey": "bunker.ability.vote-deflect",
+    "quiet": false
+  },
+  "ability-vote-ban": {
+    "cueKey": "bunker.ability.vote-ban",
+    "quiet": false
+  },
+  "ability-vote-shield": {
+    "cueKey": "bunker.ability.vote-shield",
+    "quiet": false
+  },
+  "ability-discover-secret": {
+    "cueKey": "bunker.ability.discover-secret",
+    "quiet": false
+  },
+  "ability-supplies": {
+    "cueKey": "bunker.ability.supplies",
+    "quiet": false
+  },
+  "ability-room-repair": {
+    "cueKey": "bunker.ability.room-repair",
+    "quiet": false
+  },
+  "ability-room-break": {
+    "cueKey": "bunker.ability.room-break",
+    "quiet": false
+  },
+  "ability-grant-special": {
+    "cueKey": "bunker.ability.grant-special",
+    "quiet": false
+  },
+  "ability-cancel-special": {
+    "cueKey": "bunker.ability.cancel-special",
+    "quiet": false
+  },
+  "ability-peek": {
+    "cueKey": "bunker.ability.peek",
+    "quiet": false
+  },
+  "ability-reserve": {
+    "cueKey": "bunker.ability.reserve",
+    "quiet": false
+  },
+  "ability-discover": {
+    "cueKey": "bunker.ability.discover",
+    "quiet": false
+  },
+  "ability-vote-cancel-boost": {
+    "cueKey": "bunker.ability.vote-cancel-boost",
+    "quiet": false
+  },
+  "ability-vote-ban-boost": {
+    "cueKey": "bunker.ability.vote-ban-boost",
+    "quiet": false
+  },
+  "ability-private-change": {
+    "cueKey": "bunker.ability.private-change",
+    "quiet": false
   }
 }

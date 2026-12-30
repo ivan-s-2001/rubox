@@ -1,5 +1,5 @@
 // Passive TV only: local assets/voice, one shared Web Audio output. No OS/browser/cloud synthesis.
-export const DEFAULT_AUDIO=Object.freeze({muted:false,master:95,music:80,ambience:0,sfx:100,voice:100,voiceSpace:66});
+export const DEFAULT_AUDIO=Object.freeze({muted:false,master:95,music:80,ambience:0,sfx:100,voice:100,voiceSpace:66,voiceMetal:45,voicePresence:40});
 export const BUS_MAX=Object.freeze({music:.42,ambience:.18,sfx:.65,voice:.95});
 export const DUCK=Object.freeze({music:.20,ambience:.12,sfx:.24,voice:1});
 export const VOICE_CORE_GAIN=.88;
@@ -12,12 +12,22 @@ const buses=Object.keys(BUS_MAX);
 // A dry centered voice plus a parallel filtered announcement branch and dark
 // vault early reflections. Dense tail is an impulse response only, never played
 // as ambience. Per-cue graph is destroyed immediately on begin/skip.
-// Legacy is the approved Control 13 profile. V2 opens the direct voice for
-// the alternate score, without silently changing callers of this function.
-export function voiceRoomMix(percent,profile='legacy'){
+// Voice treatment is independent of phase music. Older radio profiles remain
+// explicit compatibility options; new sessions use the dry service robot.
+export function voiceRoomMix(percent,profile='legacy',metalPercent=45){
   const f=Math.max(0,Math.min(100,Number(percent)||0))/100;
+  if(profile==='service'){const metal=Math.max(0,Math.min(100,Number(metalPercent)||0))/100,band=.18*metal,wet=.105*f;return {dry:1-band,band,wet,reflection:.036*metal};}
   if(profile==='v2'){const band=Math.min(.38,.25*f/.66),wet=Math.min(.24,.16*f/.66);return {dry:1-band,band,wet,reflection:wet*.22};}
   const band=Math.min(.55,.46*f/.66),wet=Math.min(.34,.255*f/.66);return {dry:1-band,band,wet,reflection:wet*.28};
+}
+export const SERVICE_VOICE_ROOM_SECONDS=.28;
+export function serviceRoomImpulse(rate,channel=0){
+  const ir=new Float32Array(Math.ceil(rate*SERVICE_VOICE_ROOM_SECONDS));
+  // Sparse short metal enclosure reflections; no continuous noise, pitch
+  // shifting, bitcrushing, artificial drop-outs or long cavern tail.
+  const taps=[[.011,.75],[.017,-.31],[.024,.29],[.032,-.24],[.045,.19],[.058,-.14],[.076,.115],[.093,-.09],[.128,.065],[.166,-.042],[.208,.023],[.246,-.01]];
+  const shift=channel?.00065:0;for(const [offset,gain] of taps)ir[Math.round((offset+shift)*rate)]=gain;
+  const norm=Math.sqrt(ir.reduce((n,x)=>n+x*x,0))||1;for(let i=0;i<ir.length;i++)ir[i]/=norm;return ir;
 }
 export function roomImpulse(rate,channel=0){
   const pre=.072,rt=1.18,ir=new Float32Array(Math.ceil(rate*(pre+rt)));let seed=(5912+channel*173)>>>0;
@@ -28,7 +38,7 @@ export function roomImpulse(rate,channel=0){
 }
 export function validatedAudioPatch(value){
   if(!value||Array.isArray(value)||Object.getPrototypeOf(value)!==Object.prototype)throw Error('Неверные настройки звука');
-  const keys=Object.keys(value);if(!keys.length||keys.length>7)throw Error('Неверные настройки звука');
+  const keys=Object.keys(value);if(!keys.length||keys.length>Object.keys(DEFAULT_AUDIO).length)throw Error('Неверные настройки звука');
   for(const key of keys)if(!Object.hasOwn(DEFAULT_AUDIO,key)||!(key==='muted'?typeof value[key]==='boolean':Number.isInteger(value[key])&&value[key]>=0&&value[key]<=100))throw Error('Неверные настройки звука');
   return {...value};
 }
@@ -81,7 +91,9 @@ export function sceneAudio(v,manifest={}){
   const key=catastrophe?(manifest.scenarioMusic?.[sid]??declared??fallback):((mix&&approvedTrack)||phaseMusic?.[phaseKey]);
   return {music:manifest.enabled&&key?file('music',key):null,ambience:null,playerSpeaking:phase==='defense'||(phase==='reveal'&&v.speakerStage==='speaking'),conversation:phase==='discussion'||phase==='story-prepare',paused:!!v?.paused,...(mix?{musicMix:mix,musicStartSec:Number.isFinite(mood.startSec)?Math.max(0,Math.min(149,mood.startSec)):0}:{})};
 }
-const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',health:'health',hobby:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact'});
+// The new card groups reuse the closest existing physical materials, not a
+// single generic dossier: measured body sheet, memo, personal file, workbench.
+const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',body:'biology',health:'health',hobby:'hobby',skill:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact',phobia:'fact',personality:'dossier'});
 const CARD_SOUNDS=new Set(Object.values(CARD_SOUND));
 // Distinct source-backed foley is opt-in. The original variation registry is
 // unchanged so old profiles and missing assets remain safe.
@@ -89,28 +101,36 @@ function effectVariants(manifest,name){
   return manifest.effectProfile==='v3'&&Array.isArray(manifest.sfxVariantsV3?.[name])?manifest.sfxVariantsV3[name]:manifest.sfxVariants?.[name];
 }
 function effectDuration(manifest,name){return manifest.effectProfile==='v3'?(manifest.sfxDurationSecV3?.[name]??manifest.sfxDurationSec?.[name]):manifest.sfxDurationSec?.[name];}
-function abilitySound(event){return ({reveal:'ability-reveal',peek:'ability-private',reserve:'ability-private',reroll:'ability-change',swap:'ability-change',voteBoost:'ability-vote',voteShield:'ability-vote',voteDeflect:'ability-vote',voteCancelBoost:'ability-vote',voteBanBoost:'ability-vote',discover:'ability-reveal',heal:'ability-change',removePhobia:'ability-change',stealInventory:'ability-change',voteBan:'ability-vote',grantSpecial:'ability-private',cancelSpecial:'ability-vote',discoverSecret:'ability-reveal',supplies:'ability-change',roomRepair:'ability-change',roomBreak:'ability-change',privateChange:'ability-private'})[event?.effectKind]||null;}
+const ABILITY_FALLBACK=Object.freeze({reveal:'ability-reveal',peek:'ability-private',reserve:'ability-private',reroll:'ability-change',swap:'ability-change',voteBoost:'ability-vote',voteShield:'ability-vote',voteDeflect:'ability-vote',voteCancelBoost:'ability-vote',voteBanBoost:'ability-vote',discover:'ability-reveal',heal:'ability-change',removePhobia:'ability-change',stealInventory:'ability-change',voteBan:'ability-vote',grantSpecial:'ability-private',cancelSpecial:'ability-vote',discoverSecret:'ability-reveal',supplies:'ability-change',roomRepair:'ability-change',roomBreak:'ability-change',privateChange:'ability-private'});
+// Existing locally authored foley, chosen by physical action. No new or
+// private media; older manifests keep the original logical pools.
+const ABILITY_PREFERRED=Object.freeze({heal:'health',removePhobia:'ready',stealInventory:'inventory',supplies:'inventory',discoverSecret:'shelter',roomRepair:'shelter',roomBreak:'ballot-close'});
+export function abilitySound(event,manifest={}){
+  const op=event?.effectKind,preferred=Object.hasOwn(ABILITY_PREFERRED,op)?ABILITY_PREFERRED[op]:null;
+  return preferred&&manifest.sfx?.includes(preferred)?preferred:Object.hasOwn(ABILITY_FALLBACK,op)?ABILITY_FALLBACK[op]:null;
+}
+const BASE_EFFECT_DURATION=Object.freeze({'ability-reveal':1.68,'ability-private':1.09,'ability-change':1.47,'ability-vote':1.28,health:1.22,ready:1.38,inventory:1.28,shelter:1.32,'ballot-close':.57});
 // Ability overlays must remain visible long enough for their own authored
 // sound, including the 700ms cold-load budget already checked by Chromium.
 // This affects only TV presentation; never the server, voting or ability rules.
 export function abilityPresentationMs(event,manifest={}){
-  const key=abilitySound(event),floor=1450;
+  const key=abilitySound(event,manifest),floor=1450;
   if(!key)return floor;
   const pool=effectVariants(manifest,key);
   const files=(Array.isArray(pool)?pool:[]).filter(f=>typeof f==='string'&&f.startsWith('sfx-'+key+'-')&&/^sfx-[a-z0-9-]+\.ogg$/.test(f));
   const spans=files.map(f=>effectDuration(manifest,f)).filter(sec=>Number.isFinite(sec)&&sec>=.04&&sec<=2.3);
   // Old installations / a failed variant request may play the original cue.
   // Its measured maximum is included, so the real fallback also completes.
-  const legacy=({'ability-reveal':1.68,'ability-private':1.09,'ability-change':1.47,'ability-vote':1.28})[key];
-  const soundMs=Math.ceil(1000*Math.max(legacy,...spans));
+  const legacy=BASE_EFFECT_DURATION[ABILITY_FALLBACK[event?.effectKind]]??.7;
+  const soundMs=Math.ceil(1000*Math.max(legacy,BASE_EFFECT_DURATION[key]??.7,...spans));
   return Math.max(floor,soundMs+750);
 }
 
-export function eventSfx(old,v,visibleAbility=null){
+export function eventSfx(old,v,visibleAbility=null,manifest={}){
   if(!old||v?.paused||v?.phase==='defense')return null;
   if(v.phase==='reveal'&&['announcing','speaking'].includes(v.speakerStage)){
     const c=v.lastRevealed?.card;
-    if(old.speakerStage==='choose'&&old.activeId===v.activeId&&v.lastRevealed?.playerId===v.activeId&&c?.revealed)return CARD_SOUND[c.categoryId]||'dossier';
+    if(old.speakerStage==='choose'&&old.activeId===v.activeId&&v.lastRevealed?.playerId===v.activeId&&c?.revealed)return Object.hasOwn(CARD_SOUND,c.categoryId)?CARD_SOUND[c.categoryId]:'dossier';
     if(v.speakerStage==='speaking')return null;
   }
   if(old.phase!==v.phase&&v.phase==='story-prepare')return 'dossier';
@@ -118,7 +138,8 @@ export function eventSfx(old,v,visibleAbility=null){
   if(old.phase!==v.phase&&v.phase==='story-result')return v.story?.result?.kind==='secret'?'door':'tally';
   if(old.phase!==v.phase&&["vote","runoff","elimination","final"].includes(v.phase))return {vote:"vote",runoff:"tally",elimination:"ballot-close",final:"finale"}[v.phase];
   if(old.gameId===v.gameId&&old.phase==="final"&&v.phase==="final"&&old.plans?.closed===false&&v.plans?.closed&&v.plans.submitted)return "tally";
-  if(visibleAbility){const k=abilitySound(visibleAbility);if(k)return k;}
+  if(visibleAbility){const k=abilitySound(visibleAbility,manifest);if(k)return k;}
+  if(v.phase==='intro'&&v.introBeat==='catastrophe'&&(old.gameId!==v.gameId||old.phase!=='intro'||old.introBeat!=='catastrophe'))return 'door';
   if(old.gameId!==v.gameId&&v.phase==='intro')return 'door';
   if(old.phase===v.phase&&v.phase==='discussion'&&v.eligible>0&&old.submitted!==v.submitted&&v.eligible===v.submitted)return 'ready';
   if(old.phase===v.phase&&old.introBeat===v.introBeat&&old.phaseId===v.phaseId)return null;
@@ -162,18 +183,28 @@ const allowedPath=/^\/audio\/(music|amb|sfx)-[a-z0-9-]+\.ogg$/;
 // Resolve optional new scene cues only if the corresponding logical cue is
 // present in the shipped manifest. Legacy installations continue to work.
 export function stagedSfx(old,v,ability,manifest={}){
-  const first=eventSfx(old,v,ability),out=[];
+  const first=eventSfx(old,v,ability,manifest),out=[];
   if(!old||v?.paused||v?.phase==='defense')return out;
   let cue=first;
   const phaseChanged=old.phase!==v.phase||old.gameId!==v.gameId;
   if(phaseChanged&&v.phase==='discussion'&&manifest.sfx?.includes('discussion'))cue='discussion';
   if(first==='dossier'&&['rules','round'].includes(v.phase)&&manifest.sfx?.includes(v.phase))cue=v.phase;
   if(first==='door'&&v.phase==='intro'&&v.introBeat==='shelter'&&manifest.sfx?.includes('shelter'))cue='shelter';
+  if(phaseChanged&&v.phase==='story-prepare'&&manifest.sfx?.includes('discussion'))cue='discussion';
+  if(phaseChanged&&v.phase==='story-result'&&v.story?.result?.kind==='secret'&&manifest.sfx?.includes('shelter'))cue='shelter';
   if(cue)out.push(cue);
   // A composed ballot transition and displayed special-card cue must not
   // silently discard the latter. Play sequentially, not layered.
-  if(cue==='ballot-close'&&v.phase==='elimination')out.push('eliminated');
-  const extra=abilitySound(ability);if(extra&&!out.includes(extra))out.push(extra);
+  if(cue==='ballot-close'&&v.phase==='elimination'&&phaseChanged)out.push('eliminated');
+  // Ordinary story decisions receive a physical consequence only if public
+  // room state actually changes. Secret discoveries use their own hatch cue.
+  if(phaseChanged&&v.phase==='story-result'&&v.story?.result?.kind!=='secret'&&Array.isArray(old.story?.rooms)&&Array.isArray(v.story?.rooms)){
+    const prior=new Map(old.story.rooms.map(r=>[r.id,r.status]));
+    const changed=v.story.rooms.filter(r=>prior.has(r.id)&&prior.get(r.id)!==r.status);
+    if(changed.some(r=>r.status==='disabled'||r.status==='damaged'))out.push('ballot-close');
+    else if(changed.some(r=>['available','discovered'].includes(r.status)))out.push('shelter');
+  }
+  const extra=abilitySound(ability,manifest);if(extra&&!out.includes(extra))out.push(extra);
   return out.filter(x=>manifest.sfx?.includes(x));
 }
 const variationFile=/^sfx-[a-z0-9-]+\.ogg$/;
@@ -199,8 +230,10 @@ function ramp(param,value,time,duration){
 }
 export function createAudioMixer({Context=globalThis.AudioContext||globalThis.webkitAudioContext,fetchAudio=globalThis.fetch,makeAudio=()=>new Audio(),manifest={},wait=ms=>new Promise(r=>setTimeout(r,ms)),random=Math.random}={}){
   let ctx=null,master=null,compressor=null,closed=false,settings={...DEFAULT_AUDIO},scene=null,previous=null,voiceOwner=null,voiceSeq=0,sceneSeq=0,resumeTask=null,activeVoice=null;
-  let cacheBytes=0, sfxActive=null,sfxName=null,sfxSeq=0,sfxQuietUntil=0,abilityGame="",playedAbilities=new Set(),voiceMix=null,roomIR=null;
+  let cacheBytes=0, sfxActive=null,sfxName=null,sfxAbilityId=null,sfxSeq=0,sfxQuietUntil=0,abilityGame="",playedAbilities=new Set(),deferredAbilities=new Map(),voiceMix=null,roomIR=null,previewAudio=null;
   const pickSfx=createSfxPicker(manifest,random);
+  const voiceProfile=['legacy','v2','service'].includes(manifest.voiceProfile)?manifest.voiceProfile:'service';
+  const serviceVoice=voiceProfile==='service';
   const sourceGains=new WeakMap();
   const nodes={},loops={music:{key:null,seq:0,current:null,tail:null},ambience:{key:null,seq:0,current:null,tail:null}},cache=new Map(),pending=new Map(),failed=new Map(),abort=new AbortController();
   function initialise(){
@@ -234,7 +267,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const values=levels(),t=ctx.currentTime;
     ramp(master.gain,values.master,t,duration);
     for(const b of buses)ramp(nodes[b].gain,values[b],t,duration);
-    if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace,manifest.phaseProfile):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);}
+    if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace,voiceProfile,settings.voiceMetal):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);if(voiceMix.presence)ramp(voiceMix.presence.gain,2.5*settings.voicePresence/100,t,duration);}
   }
   async function load(path){
     if(!path||!allowedPath.test(path)||!ctx||closed)return null;
@@ -296,7 +329,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   }
   function stopSfx(){
     const before=levels().sfx;
-    sfxSeq++;sfxName=null;
+    sfxSeq++;sfxName=null;sfxAbilityId=null;
     if(sfxActive){sfxQuietUntil=Math.max(sfxQuietUntil,(ctx?.currentTime??0)+.04);fadeTrack(sfxActive,.018);sfxActive=null;}
     updateEffectLevel(before,.018);
   }
@@ -311,87 +344,115 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   const importantSfx=name=>majorBeats.has(name)||CARD_SOUNDS.has(name);
   const allowedDuringVoice=name=>publicBeats.has(name)||CARD_SOUNDS.has(name)||String(name).startsWith("ability-");
   const effectAllowed=name=>!!name&&!!ctx&&!closed&&!scene?.paused&&(!scene?.playerSpeaking||CARD_SOUNDS.has(name))&&(!voiceOwner||allowedDuringVoice(name))&&!settings.muted&&settings.sfx>0;
-  async function playEffect(name,after=[]){
-    if(!effectAllowed(name))return;
-    stopSfx();sfxName=name;const ticket=sfxSeq,st=sceneSeq,path=pickSfx(name);
+  function consumeAbility(id){
+    if(id===null)return;
+    deferredAbilities.delete(id);playedAbilities.add(id);
+  }
+  function flushMutedAbilities(){
+    for(const id of deferredAbilities.keys())consumeAbility(id);
+  }
+  function drainAbilities(){
+    if(sfxName||!ctx||closed||scene?.paused||scene?.playerSpeaking||!manifest.sfxEnabled||settings.muted||settings.sfx<=0)return;
+    const entry=deferredAbilities.entries().next().value;
+    if(entry)void playEffect(entry[1],[],entry[0]);
+  }
+  async function playEffect(name,after=[],abilityId=null){
+    if(!effectAllowed(name)||(abilityId!==null&&scene?.playerSpeaking))return;
+    stopSfx();sfxName=name;sfxAbilityId=abilityId;const ticket=sfxSeq,st=sceneSeq,path=pickSfx(name);
     const current=()=>!closed&&ticket===sfxSeq&&sceneSeq===st;
-    const next=()=>{if(!current())return;sfxName=null;if(after.length)void playEffect(after[0],after.slice(1));};
-    if(!path){next();return;}
+    const next=()=>{if(!current())return;sfxName=null;sfxAbilityId=null;if(after.length)void playEffect(after[0],after.slice(1));else drainAbilities();};
+    if(!path){consumeAbility(abilityId);next();return;}
     let buffer=await load(path);
     if(!buffer&&path!=='/audio/sfx-'+name+'.ogg'&&current())buffer=await load('/audio/sfx-'+name+'.ogg');
     if(!current())return;
-    // Missing/corrupt audio is optional; do not suppress a valid later cue.
-    if(!buffer){next();return;}
+    // A cold decode cancelled by a new phase has not consumed the ability:
+    // its public cue remains deferred. Missing files are terminal for this
+    // event, so the queue cannot spin or suppress later valid effects.
+    if(!buffer){consumeAbility(abilityId);next();return;}
     const hold=Math.max(0,(sfxQuietUntil-ctx.currentTime)*1000);
-    if(hold>0)await wait(Math.min(40,hold)); // only wait for an actual retiring effect
+    if(hold>0)await wait(Math.min(40,hold));
     if(!current())return;
-    if(!effectAllowed(name)){sfxName=null;return;}
+    if(!effectAllowed(name)||(abilityId!==null&&scene?.playerSpeaking)){sfxName=null;sfxAbilityId=null;return;}
     const before=levels().sfx;
     sfxActive=startBuffer('sfx',buffer,sourceGains.get(buffer)??0,false,entry=>{
       if(sfxActive!==entry)return;
       const prior=levels().sfx;sfxActive=null;updateEffectLevel(prior,.035);next();
     });
+    consumeAbility(abilityId);
     updateEffectLevel(before);
   }
-  function setSettings(patch){const clean=validatedAudioPatch(patch);if(Object.entries(clean).every(([k,v])=>settings[k]===v))return;settings={...settings,...clean};applyLevels(.08);if(settings.muted||settings.sfx===0)stopSfx();}
+  function setSettings(patch){
+    const clean=validatedAudioPatch(patch);if(Object.entries(clean).every(([k,v])=>settings[k]===v))return;
+    settings={...settings,...clean};applyLevels(.08);
+    if(settings.muted||settings.sfx===0){stopSfx();flushMutedAbilities();}
+  }
   async function sync(v,visibleAbilityId=null){
     if(closed||!v?.tv)return;
-    if(abilityGame!==v.gameId){abilityGame=v.gameId;playedAbilities.clear();}
-    const visibleAbility=visibleAbilityId&&!playedAbilities.has(visibleAbilityId)?v.abilityEvents?.find(e=>e.id===visibleAbilityId):null;
-    if(visibleAbility)playedAbilities.add(visibleAbility.id);
-    const next=sceneAudio(v,manifest),effects=stagedSfx(previous,v,visibleAbility,manifest);
+    if(abilityGame!==v.gameId){abilityGame=v.gameId;playedAbilities.clear();deferredAbilities.clear();}
     if(v.audioSettings)setSettings(v.audioSettings);
+    const visibleAbility=visibleAbilityId&&!playedAbilities.has(visibleAbilityId)&&!deferredAbilities.has(visibleAbilityId)?v.abilityEvents?.find(e=>e.id===visibleAbilityId):null;
+    if(visibleAbility){
+      const cue=abilitySound(visibleAbility,manifest);
+      // Only a renderer-visible public event is eligible. Private hand
+      // values are not inspected. Muted effects do not leak on later unmute.
+      if(cue&&manifest.sfx?.includes(cue)&&manifest.sfxEnabled&&!settings.muted&&settings.sfx>0)deferredAbilities.set(visibleAbility.id,cue);
+      else playedAbilities.add(visibleAbility.id);
+    }
+    const next=sceneAudio(v,manifest),effects=stagedSfx(previous,v,null,manifest);
     const changed=!scene||scene.music!==next.music||scene.ambience!==next.ambience||scene.playerSpeaking!==next.playerSpeaking||scene.conversation!==next.conversation||scene.paused!==next.paused||scene.musicMix?.idleLufs!==next.musicMix?.idleLufs||scene.musicMix?.duckDb!==next.musicMix?.duckDb||scene.musicMix?.playerDuckDb!==next.musicMix?.playerDuckDb;
     const shotChanged=!previous||previous.phaseId!==v.phaseId||previous.gameId!==v.gameId;
-    // A fast explicit narration skip starts the same player's speech while the
-    // just-revealed card's foley may still be decoding. Keep that one physical
-    // event across this roll-forward; dialogue attenuation still changes below.
-    // Other transitions, mute/pause/new cards and unrelated effects cancel.
+    // Keep an ordinary card foley across announcing -> speaking; queued
+    // ability audio waits through live speech/defense, even when it uses
+    // the same physical asset family as an ordinary card.
     const a=previous?.lastRevealed,b=v.lastRevealed;
-    const sameReveal=previous?.gameId===v.gameId&&previous?.phase==='reveal'&&v.phase==='reveal'&&previous.speakerStage==='announcing'&&v.speakerStage==='speaking'&&previous.activeId===v.activeId&&a?.playerId===v.activeId&&b?.playerId===v.activeId&&a?.card?.revealed&&b?.card?.revealed&&a.card.id===b.card.id&&a.card.categoryId===b.card.categoryId&&!next.paused&&CARD_SOUNDS.has(sfxName)&&effects.length===0;
+    const sameReveal=previous?.gameId===v.gameId&&previous?.phase==='reveal'&&v.phase==='reveal'&&previous.speakerStage==='announcing'&&v.speakerStage==='speaking'&&previous.activeId===v.activeId&&a?.playerId===v.activeId&&b?.playerId===v.activeId&&a?.card?.revealed&&b?.card?.revealed&&a.card.id===b.card.id&&a.card.categoryId===b.card.categoryId&&!next.paused&&sfxAbilityId===null&&CARD_SOUNDS.has(sfxName)&&effects.length===0;
     if((shotChanged||changed)&&!sameReveal){sceneSeq++;stopSfx();}
-    const gen=sceneSeq;scene=next;previous=v;
+    const gen=sceneSeq;scene=next;previous=v;if(previewAudio&&(next.playerSpeaking||shotChanged&&v.phase!=='lobby'))stopVoicePreview();
     if(!(await ensureRunning())||closed||gen!==sceneSeq)return;
     if(changed&&!voiceOwner)applyLevels(.10);
     else if(changed&&voiceOwner)applyLevels(ATTACK_MS/1000);
     void transition('music',next.music,next.musicStartSec);void transition('ambience',next.ambience);
     if(effects.length&&manifest.sfxEnabled)void playEffect(effects[0],effects.slice(1));
+    else drainAbilities();
   }
   function releaseVoice(owner){
     if(voiceOwner!==owner)return;voiceOwner=null;applyLevels(RELEASE_MS/1000);
   }
-  function createVoiceElement(){
+  function createVoiceElement({preview=false}={}){
     const a=makeAudio(),originalPlay=a.play.bind(a),originalPause=a.pause.bind(a);
     const owner=++voiceSeq;let source=null,active=false,serial=0,chain=[],tailTimer=0,fadeTimer=0;
     function wire(){
-      source??=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=manifest.phaseProfile==='v2'?VOICE_CORE_GAIN:1;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null;
+      source??=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=voiceProfile==='legacy'?1:VOICE_CORE_GAIN;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null,presence=null;
       try{if(ctx.createConvolver&&ctx.createBuffer&&ctx.createBiquadFilter){
         const filter=(type,hz)=>{const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=hz;chain.push(f);return f;};
-        const bh=filter('highpass',250),bl=filter('lowpass',3500),peak=filter('peaking',1600);peak.gain.value=2.4;peak.Q.value=1;band=ctx.createGain();chain.push(band);source.connect(bh);bh.connect(bl);bl.connect(peak);peak.connect(band);band.connect(sum);
-        if(!roomIR){roomIR=ctx.createBuffer(2,Math.ceil(ctx.sampleRate*1.252),ctx.sampleRate);for(let c=0;c<2;c++)roomIR.copyToChannel(roomImpulse(ctx.sampleRate,c),c);}
-        const hp=filter('highpass',150),lp=filter('lowpass',4900),room=ctx.createConvolver();wet=ctx.createGain();room.normalize=false;room.buffer=roomIR;chain.push(room,wet);sum.connect(hp);hp.connect(lp);lp.connect(room);room.connect(wet);wet.connect(nodes.voice);
-        if(ctx.createDelay){const rh=filter('highpass',250),rl=filter('lowpass',3100),delay=ctx.createDelay(.2);delay.delayTime.value=.116;reflection=ctx.createGain();chain.push(delay,reflection);sum.connect(rh);rh.connect(rl);rl.connect(delay);delay.connect(reflection);reflection.connect(nodes.voice);}
-      }}catch{for(const n of chain.slice(2))try{n.disconnect();}catch{}chain=chain.slice(0,2);wet=null;band=null;reflection=null;}
-      voiceMix={owner,dry,band,wet,reflection};
+        const bh=filter('highpass',serviceVoice?175:250),bl=filter('lowpass',serviceVoice?5300:3500),peak=filter('peaking',serviceVoice?2100:1600);peak.gain.value=serviceVoice?1.8:2.4;peak.Q.value=1;band=ctx.createGain();chain.push(band);source.connect(bh);bh.connect(bl);bl.connect(peak);peak.connect(band);band.connect(sum);
+        if(!roomIR){roomIR=ctx.createBuffer(2,Math.ceil(ctx.sampleRate*(serviceVoice?SERVICE_VOICE_ROOM_SECONDS:1.252)),ctx.sampleRate);for(let c=0;c<2;c++)roomIR.copyToChannel((serviceVoice?serviceRoomImpulse:roomImpulse)(ctx.sampleRate,c),c);}
+        const hp=filter('highpass',serviceVoice?210:150),lp=filter('lowpass',serviceVoice?4300:4900),room=ctx.createConvolver();wet=ctx.createGain();room.normalize=false;room.buffer=roomIR;chain.push(room,wet);sum.connect(hp);hp.connect(lp);lp.connect(room);room.connect(wet);wet.connect(nodes.voice);
+        if(ctx.createDelay){const rh=filter('highpass',serviceVoice?350:250),rl=filter('lowpass',serviceVoice?4100:3100),delay=ctx.createDelay(.2);delay.delayTime.value=serviceVoice?.034:.116;reflection=ctx.createGain();chain.push(delay,reflection);sum.connect(rh);rh.connect(rl);rl.connect(delay);delay.connect(reflection);reflection.connect(nodes.voice);}
+        if(serviceVoice){presence=filter('peaking',2200);presence.gain.value=0;presence.Q.value=.85;sum.disconnect(nodes.voice);sum.connect(presence);presence.connect(nodes.voice);}
+      }}catch{for(const n of chain.slice(2))try{n.disconnect();}catch{}chain=chain.slice(0,2);wet=null;band=null;reflection=null;presence=null;if(serviceVoice){try{sum.disconnect();sum.connect(nodes.voice);}catch{}}}
+      voiceMix={owner,dry,band,wet,reflection,presence};
     }
-    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}if(chain.length){try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];}if(activeVoice?.owner===owner)activeVoice=null;releaseVoice(owner);};
+    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}if(chain.length){try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];}if(activeVoice?.owner===owner)activeVoice=null;if(previewAudio===a)previewAudio=null;releaseVoice(owner);};
     // Natural speech ending leaves the room response time to decay. Any explicit
     // pause/cancel still disconnects every node immediately, including tail.
     a.addEventListener('ended',()=>{
-      if(!active||voiceMix?.owner!==owner||!voiceMix?.wet||settings.voiceSpace<=0){cleanup();return;}
+      if(!active||voiceMix?.owner!==owner||!voiceMix?.wet||(settings.voiceSpace<=0&&(!serviceVoice||settings.voiceMetal<=0))){cleanup();return;}
       fadeTimer=setTimeout(()=>{
         if(voiceMix?.owner!==owner)return;
         const t=ctx.currentTime;
-        for(const n of [voiceMix.wet,voiceMix.reflection])if(n)ramp(n.gain,0,t,.14);
-      },900);
-      tailTimer=setTimeout(cleanup,1040);
+        for(const n of [voiceMix.wet,voiceMix.reflection])if(n)ramp(n.gain,0,t,serviceVoice?.08:.14);
+      },serviceVoice?200:900);
+      tailTimer=setTimeout(cleanup,serviceVoice?280:1040);
     });a.addEventListener('error',()=>{if(active||chain.length)cleanup();});
     a.play=async()=>{
       const generation=++serial;if(closed||!(await ensureRunning())||generation!==serial)throw Error('Локальный звук недоступен');
+      if(preview&&(voiceOwner&&!activeVoice?.preview||scene?.playerSpeaking))throw Error('Диктор или игрок уже говорит');
+      if(!preview&&previewAudio)stopVoicePreview();
       voiceOwner=owner; // claim before cleanup of older tail, never briefly release duck
       if(activeVoice&&activeVoice.owner!==owner)activeVoice.retire();
       try{if(!chain.length)wire();}catch(e){cleanup();throw e;}
-      activeVoice={owner,retire:()=>{cleanup();try{originalPause();}catch{}}};active=true;applyLevels(ATTACK_MS/1000); // current event tail ducks; never start new SFX during speech
+      activeVoice={owner,preview,retire:()=>{cleanup();try{originalPause();}catch{}}};active=true;applyLevels(ATTACK_MS/1000); // current event tail ducks; never start new SFX during speech
       await wait(ATTACK_MS+15);
       if(closed||generation!==serial||!active||voiceOwner!==owner)throw Error('Реплика отменена');
       try{return await originalPlay();}catch(e){if(generation===serial)cleanup();throw e;}
@@ -408,15 +469,21 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     };
     return a;
   }
+  function stopVoicePreview(){const a=previewAudio;previewAudio=null;if(a)try{a.pause();}catch{}}
+  async function previewVoice(){
+    if(closed||voiceOwner&&!activeVoice?.preview||scene?.playerSpeaking)return false;
+    stopVoicePreview();const a=createVoiceElement({preview:true});previewAudio=a;a.src='/tts-preview';
+    try{await a.play();return previewAudio===a;}catch{if(previewAudio===a)stopVoicePreview();return false;}
+  }
   async function unlock(){
     if(!(await ensureRunning())||closed)return;
     applyLevels(.10);
-    if(scene){void transition('music',scene.music,scene.musicStartSec);void transition('ambience',scene.ambience);}
+    if(scene){void transition('music',scene.music,scene.musicStartSec);void transition('ambience',scene.ambience);drainAbilities();}
   }
   function close(){
-    if(closed)return;closed=true;activeVoice?.retire();abort.abort();stopSfx();for(const l of Object.values(loops)){l.seq++;disconnect(l.current);disconnect(l.tail);}
-    cache.clear();pending.clear();cacheBytes=0;voiceOwner=null;
+    if(closed)return;closed=true;stopVoicePreview();activeVoice?.retire();abort.abort();stopSfx();for(const l of Object.values(loops)){l.seq++;disconnect(l.current);disconnect(l.tail);}
+    cache.clear();pending.clear();deferredAbilities.clear();playedAbilities.clear();cacheBytes=0;voiceOwner=null;
     try{void ctx?.close();}catch{}
   }
-  return {sync,setSettings,createVoiceElement,unlock,close,state:()=>({running:ctx?.state==='running',settings:{...settings},levels:levels(),scene:{...scene},cacheBytes})};
+  return {sync,setSettings,createVoiceElement,previewVoice,stopVoicePreview,unlock,close,state:()=>({running:ctx?.state==='running',settings:{...settings},levels:levels(),scene:{...scene},cacheBytes})};
 }

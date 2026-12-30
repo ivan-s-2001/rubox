@@ -23,3 +23,23 @@ test('current TV natural playback auto releases actor; host skip intentional, ea
 test('no TV playback acknowledges; bounded fallback releases player without another tap',{timeout:8000},async()=>{
  const t=await setup({voiceGateOptions:{loadTimeoutMs:500,startTimeoutMs:250}});try{for(let i=0;i<4;i++)await t.send(0,'advance',{skipNarration:true});const {idx}=await chooseTurn(t);await until(t.tv,q=>q.speakerStage==='speaking',5000);assert((await t.p[idx]()).me.canDone);}finally{await t.srv.close();}
 });
+test('all story ballots commit during current announcement, only exact natural end advances phase',{timeout:15000},async()=>{
+ const t=await setup();try{
+  for(let i=0;i<4;i++)await t.send(0,'advance',{skipNarration:true});
+  let v=await t.tv();while(v.phase==='reveal'){
+   const idx=t.ids.indexOf(v.activeId);
+   if(v.speakerStage==='choose')await chooseTurn(t);
+   else if(v.speakerStage==='announcing')await t.send(idx,'begin-speech',{skipNarration:true});
+   else await t.send(idx,'done');
+   v=await t.tv();
+  }
+  assert.equal(v.phase,'discussion');await t.send(0,'advance',{confirm:true,skipNarration:true});v=await t.tv();if(v.phase==='story-prepare')await t.send(0,'advance',{confirm:true,skipNarration:true});
+  v=await until(t.tv,q=>q.phase==='story-vote'&&q.narration.mediaId&&q.voiceGate.active);const phase=v.phaseId;
+  assert.equal((await t.ack(v,'started')).status,204);
+  for(let i=0;i<4;i++)await t.send(i,'story-vote',{targetId:v.story.ballot.options[0].id,holdPresentation:false});
+  const held=await t.tv();assert.equal(held.phaseId,phase);assert.equal(held.story.ballot.submitted,4);assert.equal(held.story.result,null);
+  await t.send(0,'pause');const paused=await t.tv();assert(paused.paused);assert.equal(paused.narrator.cue.id,v.narrator.cue.id);assert.equal(paused.narration.mediaId,v.narration.mediaId);
+  assert.equal((await t.ack(v,'ended')).status,409);await wait(2100);
+  assert.equal((await t.ack(v,'ended')).status,204);assert.equal((await t.tv()).phaseId,phase);await t.send(0,'resume');const result=await until(t.tv,q=>q.phase==='story-result');assert.equal(result.story.result.counts[v.story.ballot.options[0].id],4);
+ }finally{await t.srv.close();}
+});

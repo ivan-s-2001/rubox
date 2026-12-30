@@ -3,9 +3,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {abilityMeta} from '../../ability-catalog.ts';
 import {DIRECTOR_CUES} from '../../ai-director.mjs';
-import {voiceBankStaticLines} from '../../ai-host.mjs';
-import {PHRASES,ADULT_EXTRA} from '../../voice-phrases.mjs';
-import {CATEGORY_INTROS} from '../../voice-category-intros.mjs';
 import {AUDIO_MANIFEST} from '../../public/audio-manifest.js';
 import {rulesGuidePages} from '../../rules-guide.mjs';
 import {validateNarrationFiles,compileNarrator,validateSpecialCardFiles,compileSpecialCards,validateAudioFiles,validateRulesFiles,renderCatalogRules} from './narrator-validator.mjs';
@@ -16,17 +13,12 @@ const manifest=read('../catalog/manifest.json'),sections=['narrator','specialCar
 const files=Object.fromEntries(sections.flatMap(k=>manifest[k].files).map(p=>[p,read('../catalog/'+p)]));
 const clone=()=>structuredClone(files);
 const narr=manifest.narrator.files.find(p=>p.endsWith('body.family.json'));
-test('authoring baseline contains every currently authored static line, exact adult bank, both modes, quiet cues silent',()=>{
+test('new authoring banks cover ten categories, two modes, every mechanic and all quiet cues withoutspeech copies',()=>{
  assert.deepEqual(validateNarrationFiles(files,manifest),[]);
- const all=new Set(manifest.narrator.files.flatMap(p=>files[p].records.map(r=>r.text)));
- for(const line of [...voiceBankStaticLines(),...Object.values(PHRASES).flat(),...Object.values(ADULT_EXTRA).flat(),...Object.values(CATEGORY_INTROS).flatMap(x=>[...x.family,...x.adult])])assert(all.has(line),line);
- const adultBank=read('../../story-design/adult-narrator-bank.json');let count=0;
- for(const [cue,lines] of Object.entries(adultBank)){
-  const file=manifest.narrator.files.map(p=>files[p]).find(f=>f.cue===cue&&f.audience==='adult');
-  assert(file,cue);for(const line of lines){assert(file.records.some(r=>r.text===line),line);count++;}
- }
- assert.equal(count,640);
- const compiled=compileNarrator(files,manifest);
+ const compiled=compileNarrator(files,manifest),cats=manifest.narrator.files.filter(p=>p.includes('/categories/')).map(p=>files[p]);
+ assert.equal(cats.length,20);for(const b of cats){assert(b.records.length>=30);assert(b.records.every(r=>r.placement==='intro'));assert.equal(new Set(b.records.map(r=>r.spokenText)).size,b.records.length);}
+ const abilities=manifest.narrator.files.filter(p=>p.includes('/abilities/')).map(p=>files[p]);assert.equal(abilities.length,44);for(const b of abilities)assert(b.records.length>=16);
+ const spoken=new Set(manifest.narrator.files.flatMap(p=>files[p].records.map(r=>r.spokenText)));assert(spoken.size>=2500);
  for(const d of Object.values(DIRECTOR_CUES))if(d.quiet)assert.deepEqual(compiled[d.cueKey],{family:[],adult:[]});
 });
 test('narrator CRUD validates edits, stable ID, family language and pronunciation; role/phase cannot leak',()=>{

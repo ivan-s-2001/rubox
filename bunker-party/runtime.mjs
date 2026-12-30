@@ -11,6 +11,7 @@ import sourceStudioRecord from "./content/studio/active.json" with {type:"json"}
 import defaultStudioCompiled from "./content/studio/compiled.json" with {type:"json"};
 import {ACTIVE_EXTENSION} from "./content/active-catalog.mjs";
 export {createActiveStudioRecord,validateActiveStudioRecord};
+export {loadVerifiedDutyBank,inspectVerifiedDutyBank} from "./duty-bank-loader.mjs";
 import {serveStaticHttp} from "./runtime/static-http.mjs";
 import {isLocalAddress,createLanAddresses} from "./runtime/network.mjs";
 import { createNarrator } from "./ai-host.mjs";
@@ -18,6 +19,7 @@ import { createLocalTTS } from "./local-tts.mjs";
 import { createBankTTS, readPCM16 } from "./voice-bank.mjs";
 import { createHybridTTS } from "./hybrid-tts.mjs";
 import { createVoiceGate } from "./voice-gate.mjs";
+import {DUTY_PREVIEW_TEXT} from "./duty-preview-text.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
@@ -46,7 +48,7 @@ const guestTokens = new Set(), MAX_GUEST_SESSIONS = 256;
 const {urls,refresh:refreshUrls}=createLanAddresses({ip,networkInterfaces,getPort:()=>port});
 let s = lobby(undefined,undefined,studio),
   leader = null;
-let audioSettings={...DEFAULT_AUDIO};
+let audioSettings={...DEFAULT_AUDIO},audioPreviewRevision=0,audioPreviewUntil=0;
 let botFast=false, botController=createBotController();
 const seen = new Map();
 const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
@@ -58,11 +60,14 @@ let selector = narratorSelector, config = voiceConfig;
 let bank=voiceBank?.available?voiceBank:null,tts;
 try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;config=null;tts=createLocalTTS(); }
 const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice;
+const audioPreviewAvailable=Boolean(bank?.split?.(DUTY_PREVIEW_TEXT));
+// New canonical stage always has a visual host; no old audio is activated.
+const autoHost=autoVoice||(!liveVoice&&Boolean(studio));
 if(autoVoice)tts.setEnabled(true,true);
 const voiceGate=createVoiceGate(voiceGateOptions);
-const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:true,selector,studioCatalog:studio,onCue:c=>{
+const narrator=createNarrator({enabled:autoHost,natural:true,completionDriven:true,selector,studioCatalog:studio,onCue:c=>{
   const v=view(s,null);
-  const outdated=(c.cueKey==="bunker.ability.used"&&v.lastAbility?.id!==c.publicEventId)||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
+  const outdated=(c.cueKey==="bunker.ability.used"&&!v.abilityEvents?.some(e=>e.id===c.publicEventId&&e.round===v.round))||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
   const naturalText=c.spokenText||c.text;
   const fallbackText=c.fallbackText;
   const text=bank?.line?.(c.cueKey,v,naturalText,fallbackText,c.cardVoice,c.fallbackText) ??
@@ -82,7 +87,7 @@ const tvVoiceProjection=()=>{
  if(c&&audio.source==="built-in"&&audio.captionCueId===c.id&&audio.captionPhaseId===c.phaseId&&typeof audio.captionText==="string"){
   const full=audio.captionText;
   const truncated=full.length>340?full.slice(0,337).replace(/\s+\S*$/u,"")+"…":full;
-  model.cue={...c,text:truncated,spokenText:full};
+  model.cue={...c,text:truncated,spokenText:full,...(full!==c.spokenText?{commentText:undefined}:{})};
  }
  return {narrator:model,narration:audio};
 };
@@ -125,13 +130,14 @@ function pollVoice(){
 // The use of a presentation beat is exclusively a server decision, contingent
 // on a real initialized local voice. No client can add or remove that beat.
 const withCardAnnouncement=a=>{
-  const {announceCard: _untrusted,...clean}=a;
+  const {announceCard: _untrusted,holdPresentation: _untrustedHold,...clean}=a;
+  if(voiceProjection().active&&["vote","story-vote","advice"].includes(clean.type))clean.holdPresentation=true;
   if ((clean.type==="reveal"||clean.type==="advance") && narrator.snapshot().enabled===true && tts.readyForSpeech()) {
     // Never force an extra tap for a custom card the installed bank cannot speak.
     let supported=true;
     if(bank&&s.game?.phase==="reveal"&&s.game.speakerStage==="choose"){
       const p=s.game.players.find(p=>p.id===s.game.activeId),c=clean.type==="reveal"?p?.cards.find(c=>clean.cardId?c.id===clean.cardId:c.categoryId===clean.categoryId):p?.cards.find(c=>!c.revealed&&(s.game.round!==1||c.categoryId==="profession"));
-      const text=c?.text||"";const spoken=/[.!?…]$/u.test(text)?text:text+".";supported=Boolean(text&&(tts.supportsText?tts.supportsText(spoken):bank.split(spoken)));
+      const text=c?.spokenText||c?.text||"";const spoken=/[.!?…]$/u.test(text)?text:text+".";supported=Boolean(text&&(tts.supportsText?tts.supportsText(spoken):bank.split(spoken)));
 
     }
     if(supported)clean.announceCard=true;
@@ -160,13 +166,23 @@ const leaderTimer = setInterval(() => {
     }
   }
 }, 2000);
+function releaseHeldPhase(){
+ // A complete ballot/answer remains committed while the exact current host
+ // cue finishes. Unlike extending a vote deadline, this cannot accept another
+ // ballot or change the result. No blocking when audio is missing or skipped.
+ if(voiceProjection().active||!s.game||s.game.paused)return;
+ const v=view(s,null),p=v.phase;
+ const ready=p==="story-vote"?v.story?.ballot:["vote","runoff","threat"].includes(p)?v:null;
+ if(!ready||!(ready.eligible>0&&ready.submitted===ready.eligible))return;
+ s=dispatch(s,host,{type:"advance",phaseId:v.phaseId,confirm:true},Date.now(),secureRandom);observeNarration();
+}
 const phaseTimer = setInterval(() => {
-  try{pollVoice();}catch{voiceGate.clear();}
+  try{pollVoice();releaseHeldPhase();}catch{voiceGate.clear();}
   if(s.roster.some(p=>p.bot===true))botController.tick({publicView:()=>({...view(s,null),voiceGate:voiceProjection()}),viewFor:id=>({...view(s,id),voiceGate:voiceProjection()}),send:(id,a,now)=>{
     if(!s.roster.some(p=>p.id===id&&p.bot===true))throw Error("Бот удалён");
     s=dispatch(s,{role:"player",id},withCardAnnouncement(a),now);observeNarration();
   },now:Date.now()});
-  if (s.game?.deadline && Date.now() >= s.game.deadline && !(s.game.phase==="discussion"&&voiceProjection().active)) {
+  if (s.game?.deadline && Date.now() >= s.game.deadline && !voiceProjection().active) {
     const revision=s.revision;
     s = dispatch(s, host, { type: "tick", phaseId: s.game.phaseId });
     if(s.revision!==revision)observeNarration();
@@ -206,6 +222,12 @@ const server = http.createServer(async (req, res) => {
         const status=tts.status({tv:true}),result=voiceGate.ack(message,currentPhase(),status,durationOf(status));
         if(!result.ok){res.writeHead(409);return res.end();}
         finishVoice(result.done);res.writeHead(204);return res.end();
+      }
+      if(path==="/tts-preview"){
+        if(!tv||req.method!=="GET"||view(s).phase!=="lobby"||!audioPreviewAvailable){res.writeHead(404);return res.end();}
+        const wav=await bank.render(DUTY_PREVIEW_TEXT);
+        if(!wav){res.writeHead(404);return res.end();}
+        res.writeHead(200,{"Content-Type":"audio/wav","Content-Length":wav.length,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});return res.end(wav);
       }
       const audioMatch=/^\/tts-audio\/([a-f0-9-]{36})$/i.exec(path);
       if(audioMatch){
@@ -313,6 +335,10 @@ const server = http.createServer(async (req, res) => {
               if(typeof a.value!=="boolean")throw Error("Недопустимый режим ботов");
               botFast=a.value;botController.close();botController=createBotController({fast:botFast});s.revision++;
             }
+          }else if(a.type==="audio-preview"){
+            if(id!==leader||a.phaseId!==view(s).phaseId||view(s).phase!=="lobby"||!audioPreviewAvailable)throw Error("Прослушивание Дежурного доступно ведущему в лобби после установки банка");
+            if(Date.now()<audioPreviewUntil)throw Error("Тестовая фраза уже воспроизводится");
+            audioPreviewRevision++;audioPreviewUntil=Date.now()+8000;s.revision++;
           }else if(a.type==="audio-settings"){
             if(id!==leader||a.phaseId!==view(s).phaseId)throw Error("Звук ТВ доступен только ведущему текущего этапа");
             audioSettings={...audioSettings,...validatedAudioPatch(a.value)};s.revision++;
@@ -391,7 +417,7 @@ const server = http.createServer(async (req, res) => {
             voiceGate:voiceProjection(),
             ...(tv ? tvVoiceProjection() : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
             ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
-            ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:audioManifest.enabled===true,ambience:audioManifest.ambienceEnabled===true,sfx:audioManifest.sfxEnabled===true,voice:tts.status().available,voiceSpace:tts.status().available}}:{}),
+            ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioPreviewRevision,audioPreviewUntil,audioPreviewAvailable,audioChannels:{music:audioManifest.enabled===true,ambience:audioManifest.ambienceEnabled===true,sfx:audioManifest.sfxEnabled===true,voice:tts.status().available,voiceSpace:tts.status().available}}:{}),
             clock: Date.now(),
             urls: tv ? urls : [],
           }),
