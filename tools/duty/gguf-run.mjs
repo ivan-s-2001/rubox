@@ -38,10 +38,13 @@ export function prepared(){
  }
  return {plan,entries,reference,referenceWav,overridesSha256:sha(fs.readFileSync(ovPath))};
 }
+export function retrySeed(e,attempt){if(!Number.isInteger(attempt)||attempt<0||attempt>5)fail('Invalid retry index');const seed=(e.seed+Math.imul(attempt,0x9e3779b9))>>>0;return seed===0xffffffff?0xfffffffe:seed;}
+class AudioCandidateError extends Error{}
 function validClip(cache,e,engine){
  try{
   const wav=fs.readFileSync(path.join(cache,e.audioId+'.wav')),m=read(path.join(cache,e.audioId+'.json')),{rate,pcm}=readPCM16(wav);
   if(!same(m.entry,e)||!same(m.engine,engine)||m.wavSha256!==sha(wav)||m.pcmSha256!==sha(pcm)||m.rate!==rate||rate!==24000||m.frames!==pcm.length/2||!audible(pcm))return null;
+  const retry=m.retryIndex??0;if(!Number.isInteger(retry)||retry<0||retry>5||(m.seedUsed??e.seed)!==retrySeed(e,retry))return null;
   return m;
  }catch{return null;}
 }
@@ -74,9 +77,9 @@ async function startServer(b,out){
    try{const r=await fetch(base+'/health',{headers:{authorization:'Bearer '+key},signal:AbortSignal.timeout(3000)});if(r.ok)break;}catch{}
    if(Date.now()>deadline)fail('Local GGUF server failed to become ready');await delay(500);
   }
-  return {stop,alive:()=>!ended,refFailure:()=>refFailure,generate:async(e,s)=>{
+  return {stop,alive:()=>!ended,refFailure:()=>refFailure,generate:async(e,s,seed)=>{
    if(ended||refFailure)fail('Server not usable: '+refFailure);
-   const maxFrames=cap(e),body={input:e.stressInput,lang:'ru',raw_prompt:true,speaker_ref_b64:s.referenceWav.toString('base64'),speaker_ref_text:s.reference.text,top_k:50,top_p:0.95,temperature:0.8,repeat_penalty:1.05,seed:e.seed,n_predict:maxFrames,response_format:'pcm16',stream:false};
+   const maxFrames=cap(e),body={input:e.stressInput,lang:'ru',raw_prompt:true,speaker_ref_b64:s.referenceWav.toString('base64'),speaker_ref_text:s.reference.text,top_k:50,top_p:0.95,temperature:0.8,repeat_penalty:1.05,seed,n_predict:maxFrames,response_format:'pcm16',stream:false};
    const response=await fetch(base+'/tts',{method:'POST',headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(3600000)});
    if(!response.ok)fail('Local TTS failed '+response.status+': '+(await response.text()).slice(0,400));
    const type=(response.headers.get('content-type')??'').toLowerCase().replace(/\s/g,'');
@@ -84,7 +87,7 @@ async function startServer(b,out){
    const pcm=Buffer.from(await response.arrayBuffer());await delay(80);
    if(refFailure||ended)fail('ICL or runtime failure: '+refFailure);
    const duration=pcm.length/48000;
-   if(pcm.length%2||duration<=Math.max(0.2,e.renderText.length/40)||duration>120||duration>=maxFrames/12.5*.98||!audible(pcm))fail('Silent/truncated/overlong generation: '+e.audioId);
+   if(pcm.length%2||duration<=Math.max(0.2,e.renderText.length/40)||duration>120||duration>=maxFrames/12.5*.98||!audible(pcm))throw new AudioCandidateError('Rejected PCM '+e.audioId+' duration='+duration.toFixed(3)+'s expectedMin='+Math.max(0.2,e.renderText.length/40).toFixed(3)+'s bytes='+pcm.length+' audible='+(! (pcm.length%2)&&audible(pcm)));
    const wav=wavPCM16(pcm,24000);readPCM16(wav);return {wav,pcm};
   }};
  }catch(e){await stop();throw e;}
@@ -107,18 +110,23 @@ async function render(s,b,run,cache,selected,limit){
  const server=await startServer(b,run);
  const interrupt=()=>{void server.stop().finally(()=>process.exit(130));};process.once('SIGINT',interrupt);process.once('SIGTERM',interrupt);
  try{
+  const unresolved=[];
   for(const [i,e] of pending.entries()){
-   console.log(`[${i+1}/${pending.length}] ${e.stressInput}`);const start=performance.now(),{wav,pcm}=await server.generate(e,s);
-   const meta={entry:e,engine:b.engine,wavSha256:sha(wav),pcmSha256:sha(pcm),rate:24000,frames:pcm.length/2,elapsedSeconds:(performance.now()-start)/1000,iclEvidence:'Reference transcript supplied, exact ICL encoder conversion verified, no fallback warning from pinned runtime'};
+   console.log(`[${i+1}/${pending.length}] ${e.stressInput}`);const start=performance.now();let audio,retryIndex=0,seedUsed=e.seed;
+   for(;retryIndex<=5;retryIndex++){seedUsed=retrySeed(e,retryIndex);try{audio=await server.generate(e,s,seedUsed);break;}catch(err){if(!(err instanceof AudioCandidateError))throw err;console.warn('Candidate '+(retryIndex+1)+'/6 rejected:',err.message);}}
+   if(!audio){unresolved.push(e.audioId);console.error('No valid candidate after six deterministic seeds:',e.audioId);continue;}
+   const {wav,pcm}=audio;
+   const meta={entry:e,engine:b.engine,wavSha256:sha(wav),pcmSha256:sha(pcm),rate:24000,frames:pcm.length/2,elapsedSeconds:(performance.now()-start)/1000,retryIndex,seedUsed,iclEvidence:'Reference transcript supplied, exact ICL encoder conversion verified, no fallback warning from pinned runtime'};
    const dst=path.join(cache,e.audioId+'.wav');fs.writeFileSync(dst+'.tmp',wav);fs.renameSync(dst+'.tmp',dst);write(path.join(cache,e.audioId+'.json'),meta);
-   if(!validClip(cache,e,b.engine))fail('Written clip failed integrity check');console.log(`${meta.elapsedSeconds.toFixed(2)} sec; ${(meta.frames/24000).toFixed(2)} audio sec`);
+   if(!validClip(cache,e,b.engine))fail('Written clip failed integrity check');console.log(`${meta.elapsedSeconds.toFixed(2)} sec; ${(meta.frames/24000).toFixed(2)} audio sec; retry=${retryIndex}`);
   }
+  if(unresolved.length)fail('Unresolved clips; verified remainder preserved: '+unresolved.join(','));
  }finally{process.removeListener('SIGINT',interrupt);process.removeListener('SIGTERM',interrupt);await server.stop();}
 }
 async function pack(s,b,run,cache,bank,approval){
  const metas=s.entries.map(e=>{const m=validClip(cache,e,b.engine);if(!m)fail('Incomplete bank: '+e.audioId);return m;});
  const inputManifest={sourceFingerprint:s.plan.fingerprint,overridesSha256:s.overridesSha256,engine:b.engine,entries:s.entries};
- const provenance={version:1,model:MODEL,revision:REV,sourceFingerprint:s.plan.fingerprint,inputManifestHash:canonicalHash(inputManifest),overridesSha256:s.overridesSha256,referenceSha256:REF_SHA,engine:b.engine,engineHash:canonicalHash(b.engine),approval,clips:metas.map(m=>({id:m.entry.audioId,inputSha256:m.entry.stressInputSha256,wavSha256:m.wavSha256,pcmSha256:m.pcmSha256,sampleRate:m.rate,frames:m.frames})).sort((a,b)=>a.id.localeCompare(b.id,'en'))};
+ const provenance={version:1,model:MODEL,revision:REV,sourceFingerprint:s.plan.fingerprint,inputManifestHash:canonicalHash(inputManifest),overridesSha256:s.overridesSha256,referenceSha256:REF_SHA,engine:b.engine,engineHash:canonicalHash(b.engine),retryPolicy:'Candidate 0 canonical seed; retry index 1..5 adds 0x9e3779b9 per index, uint32, excludes random sentinel. Same input/ICL; only structurally valid PCM saved.',approval,clips:metas.map(m=>({id:m.entry.audioId,inputSha256:m.entry.stressInputSha256,wavSha256:m.wavSha256,pcmSha256:m.pcmSha256,sampleRate:m.rate,frames:m.frames,retryIndex:m.retryIndex??0,seedUsed:m.seedUsed??m.entry.seed})).sort((a,b)=>a.id.localeCompare(b.id,'en'))};
  async function verifyExactBank(dir){
   const summary=await verifyDuty(s.plan,dir),p=read(path.join(dir,'stress-provenance.json'));
   if(!same(p,provenance))fail('GGUF provenance differs from current complete approved cache');return summary;

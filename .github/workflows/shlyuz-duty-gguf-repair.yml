@@ -1,0 +1,79 @@
+name: Shlyuz Duty — verified repair shards
+on:
+  push:
+    branches: [shlyuz-duty-gguf-actions]
+    paths:
+      - '.github/workflows/shlyuz-duty-gguf-repair.yml'
+permissions:
+  contents: read
+env:
+  DUTY_CACHE_RUN: '52742628823'
+concurrency:
+  group: shlyuz-duty-gguf-repair
+  cancel-in-progress: false
+jobs:
+  synthesize:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: ["09"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/duty
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore exact prepared ICL model and samples
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/duty-exact-cache
+            ${{ runner.temp }}/duty-common-run
+          key: duty-gguf-exact-v2-${{ env.DUTY_CACHE_RUN }}-common
+          fail-on-cache-miss: true
+      - name: Restore completed shard (when rerun)
+        id: part
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/duty-shards/shard-${{ matrix.shard }}
+          key: duty-gguf-exact-v2-${{ env.DUTY_CACHE_RUN }}-part-${{ matrix.shard }}
+          restore-keys: |
+            duty-gguf-exact-v2-${{ env.DUTY_CACHE_RUN }}-partial-${{ matrix.shard }}-
+      - name: Verify exact runtime files
+        run: |
+          cd "$RUNNER_TEMP/duty-exact-cache"
+          sha256sum -c runtime-files.sha256
+          sha256sum -c model-files.sha256
+      - name: Render assigned canonical phrases (resumable)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/duty-shards/shard-$SHARD"
+          mkdir -p "$out"
+          if ! find "$out" -name inputs.json -print -quit | grep -q .; then cp -a "$RUNNER_TEMP/duty-common-run/." "$out/"; fi
+          index=$((10#$SHARD))
+          for attempt in 1 2 3; do
+            if bash tools/duty/gguf-ci.sh render "$out" --shard-count 16 --shard-index "$index"; then exit 0; fi
+            echo "Render attempt $attempt failed; verified clips remain resumable"
+            sleep 3
+          done
+          exit 1
+      - name: Save only a completed shard
+        if: steps.part.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/duty-shards/shard-${{ matrix.shard }}
+          key: duty-gguf-exact-v2-${{ env.DUTY_CACHE_RUN }}-part-${{ matrix.shard }}
+      - name: Preserve verified partial shard if a candidate remains unresolved
+        if: failure() && steps.part.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/duty-shards/shard-${{ matrix.shard }}
+          key: duty-gguf-exact-v2-${{ env.DUTY_CACHE_RUN }}-partial-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
