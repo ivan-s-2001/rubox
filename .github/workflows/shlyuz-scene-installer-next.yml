@@ -1,0 +1,76 @@
+name: Shlyuz scene installer — offline Windows
+on:
+  push:
+    branches: [shlyuz-scene-installer-next]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Valid complete Duty voice bank
+        run: node qa-duty-published.mjs
+      - run: node desktop/prepare.mjs
+      - name: Verify packaged scene and voice assets
+        shell: pwsh
+        run: |
+          foreach ($file in @('scene-base.css','scene-opening.css','scene-resolution.css','scene-reveal.css','scene-phone.css')) {
+            if ((Get-FileHash "bunker-party/public/$file").Hash -ne (Get-FileHash "desktop/web/$file").Hash) { throw "Asset mismatch: $file" }
+          }
+          foreach ($file in @('voice-bank.json','stress-provenance.json','voice-0283.bin')) {
+            if ((Get-FileHash "bunker-party/voicebank/duty/$file").Hash -ne (Get-FileHash "desktop/voicebank/duty/$file").Hash) { throw "Voice mismatch: $file" }
+          }
+      - run: npm ci --prefix desktop --no-audit --no-fund
+      - run: npm run --prefix desktop dist:win -- --publish never
+      - name: Installer digest
+        shell: pwsh
+        run: |
+          $setup=Get-Item desktop/out/Shlyuz-0.7.5-Setup.exe
+          @{name=$setup.Name;length=$setup.Length;sha256=(Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant();sceneCommit='423df35357e5d6b4594b88b1dc1f077221a8cf7f'} | ConvertTo-Json | Set-Content installer-digest.json -Encoding UTF8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shlyuz-0.7.5-Scene-Setup
+          path: |
+            desktop/out/Shlyuz-0.7.5-Setup.exe
+            installer-digest.json
+      - name: Real native install and uninstall wizard
+        shell: pwsh
+        run: ./desktop/nsis-wizard.test.ps1 -Installer desktop/out/Shlyuz-0.7.5-Setup.exe -OutDir native-wizard-proof -WelcomePattern '(?i)вход в убежище|ШЛЮЗ'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scene-native-wizard-proof
+          path: native-wizard-proof
+      - name: Start clean installed recorded-only game
+        shell: pwsh
+        run: |
+          $setup=Get-Item desktop/out/Shlyuz-0.7.5-Setup.exe
+          $p=Start-Process $setup.FullName -ArgumentList '/S','/currentuser' -Wait -PassThru
+          if ($p.ExitCode -ne 0) {throw 'Silent install failed'}
+          $exe=Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'Шлюз.exe' -Recurse | Select-Object -First 1
+          if (!$exe) {throw 'Installed game executable not found'}
+          Start-Process $exe.FullName
+          $ready=$false
+          for ($i=0;$i -lt 60;$i++) {
+            try {
+              $api=Invoke-RestMethod 'http://127.0.0.1:8787/api' -Headers @{'X-Screen'='tv'} -TimeoutSec 2
+              if ($api.phase -eq 'lobby' -and $api.tv -and $api.narrator.enabled -and $api.narration.available) {$ready=$true;break}
+            } catch {}
+            Start-Sleep 1
+          }
+          if (!$ready) {throw 'Installed game or recorded narration unavailable'}
+          foreach ($file in @('scene-base.css','scene-opening.css','scene-resolution.css','scene-reveal.css','scene-phone.css')) {
+            $r=Invoke-WebRequest "http://127.0.0.1:8787/$file"
+            if ($r.StatusCode -ne 200) {throw "Missing installed scene asset: $file"}
+          }
+      - name: Real 16-client LAN game in installed EXE
+        run: node --test bunker-party/transport.test.mjs
+        env:
+          RUBOX_LIVE_BASE: http://127.0.0.1:8787
+          RUBOX_REAL_LAN: '1'
