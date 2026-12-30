@@ -11,6 +11,8 @@ export const DUTY_EVENT_KEYS = new Set([
   'bunker.intro.briefing','bunker.reveal.turn','bunker.discussion.open',
   'bunker.discussion.ready','bunker.vote.open','bunker.vote.tie'
 ]);
+export const CARD_CATEGORIES = ['occupation','bio','health','hobby','baggage','facts'];
+for (const category of CARD_CATEGORIES) DUTY_EVENT_KEYS.add('bunker.reveal.prefix.'+category);
 const MODES = ['family','adult'];
 const MAX_INDEX = 4*1024*1024;
 const MAX_ENTRIES = 100;
@@ -64,4 +66,40 @@ export function loadDutySelector(dir, bank, options) {
     if (statSync(file).size > MAX_INDEX) throw Error('Слишком большой каталог реплик');
     return createDutySelector(JSON.parse(readFileSync(file,'utf8')),bank,options);
   } catch { return () => undefined; }
+}
+
+// The category introducer is optional; the revealed information is not.
+// Only server-authored, already-public readout fields enter this composer.
+// It cannot substitute a joke for the card or choose a prefix for another type.
+export function composeCardReadout({key, v, card, bank, choose, naturalText, rawFallback}) {
+  if (!['bunker.reveal.card-open','bunker.reveal.card'].includes(key) ||
+      !CARD_CATEGORIES.includes(card?.category) || !bank?.split ||
+      typeof card.value !== 'string' || !card.value.trim()) return undefined;
+  const intro=choose('bunker.reveal.prefix.'+card.category,v);
+  if (!intro) return undefined;
+  const value=normalize(card.value), detail=normalize(card.detail||'');
+  const required=[value,detail].filter(Boolean).join(' ');
+  // Preserve existing contextual ending if its exact recording is available.
+  // Don't pronounce a generic label, an arbitrary nickname, or private content.
+  const categoryLabel={occupation:'Профессия',bio:'Биология',health:'Здоровье',hobby:'Увлечение',baggage:'Багаж',facts:'Личный факт'}[card.category];
+  const oldPrefix='Характеристика: '+categoryLabel+'. ';
+  const naturalPrefix=categoryLabel+' — ';
+  const endings=[];
+  for(const [text,prefix] of [[naturalText,naturalPrefix],[rawFallback,oldPrefix]]){
+    const normalized=normalize(text||'');
+    if(normalized.startsWith(prefix)){
+      const tail=normalized.slice(prefix.length);
+      if(tail===required||tail.startsWith(required+' ')) endings.push(tail);
+    }
+  }
+  endings.push(required);
+  // A winter detail may not yet be covered by an explicitly incomplete bank.
+  // The actual card value still must be included. If not, let the old verified
+  // fallback handle it instead of playing only the introducer.
+  if(detail)endings.push(value);
+  for(const tail of [...new Set(endings)]){
+    const text=normalize(intro+' '+tail);
+    if(bank.split(text))return text;
+  }
+  return undefined;
 }

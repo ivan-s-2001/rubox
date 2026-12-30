@@ -127,9 +127,9 @@ const adultRevealQuips=Object.freeze({
 const categoryKey = (c) => ({profession:"occupation",biology:"bio",fact:"facts",inventory:"baggage"}[c?.categoryId] || (Object.hasOwn(categories,c?.categoryId) ? c.categoryId : "facts"));
 function revealEvent(v,card) {
   const key = categoryKey(card);
-  const mode=modeOf(v),baseReadout=[`Характеристика: ${categories[key]}.`,sentence(spokenPublic(card?.text,mode,500))].filter(Boolean).join(" ");
+  const mode=modeOf(v),value=sentence(spokenPublic(card?.text,mode,500)),baseReadout=[`Характеристика: ${categories[key]}.`,value].filter(Boolean).join(" ");
   const detail=v.config?.newYear===true&&card?.revealed===true&&String(card.id).split(":").at(-1).startsWith("ny-")?sentence(spokenPublic(card.description,mode,500)):"";
-  return { kind:"reveal", mode, category:key,context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[baseReadout,detail].filter(Boolean).join(" "),...(detail?{editorialDetail:true,legacyReadout:baseReadout}:{}), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
+  return { kind:"reveal", mode, category:key,cardVoice:{category:key,value,detail},context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[baseReadout,detail].filter(Boolean).join(" "),...(detail?{editorialDetail:true,legacyReadout:baseReadout}:{}), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
     // Only the just-disclosed text, never the card object or full player projection.
     disclosed: tidy(card?.text,90) };
 }
@@ -399,7 +399,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       };
       const rendered=natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:[prefix,e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600)};
       cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text,spokenText:rendered.spokenText,...(natural?{fallbackText,...(baseFallbackText?{baseFallbackText}:{})}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
-      try{Promise.resolve(onCue({...cue})).catch(()=>{});}catch{}
+      try{Promise.resolve(onCue({...cue,...(e.cardVoice?{cardVoice:{...e.cardVoice}}:{})})).catch(()=>{});}catch{}
     };
     if(!selector){finish(fallback,"script");return;}
     let timer;const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{ctrl.abort();reject(Error("deadline"));},timeoutMs);});

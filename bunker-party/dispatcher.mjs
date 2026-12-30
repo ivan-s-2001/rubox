@@ -1,6 +1,6 @@
 import {createHash} from "node:crypto";
 import {existsSync,readFileSync} from "node:fs";
-import {loadDutySelector} from "./duty-pools.mjs";
+import {loadDutySelector,composeCardReadout} from "./duty-pools.mjs";
 import {join} from "node:path";
 import {createVoiceBank, readPCM16} from "./voice-bank.mjs";
 import clips from "./dispatcher.json" with {type:"json"};
@@ -53,7 +53,9 @@ export function withDispatcher(factory,dir,customDir){
   const choose=loadDutySelector(selected,custom);
   return {
     available:true,
-    line:(key,v,naturalText,fallbackText)=>{
+    line:(key,v,naturalText,fallbackText,cardVoice,rawFallback)=>{
+      const cardLine=composeCardReadout({key,v,card:cardVoice,bank:custom,choose,naturalText,rawFallback});
+      if(cardLine)return cardLine;
       const picked=choose(key,v);
       if(picked)return picked;
       // Use the full recorded factual readout when the replacement has it.

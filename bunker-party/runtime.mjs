@@ -100,7 +100,7 @@ const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:t
   const outdated=(c.cueKey==="bunker.ability.used"&&v.lastAbility?.id!==c.publicEventId)||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
   const naturalText=c.spokenText||c.text;
   const fallbackText=v.config?.newYear===true?winterFallbackText(c,bank):c.fallbackText;
-  const text=bank?.line?.(c.cueKey,v,naturalText,fallbackText) ??
+  const text=bank?.line?.(c.cueKey,v,naturalText,fallbackText,c.cardVoice,c.fallbackText) ??
     (bank&&!liveVoice&&!bank.split(naturalText)?fallbackText||naturalText:naturalText);
   const offered=!outdated&&tts.offer({...c,text,fallbackText});voiceGate.begin(c,offered);
   // No stuck queue if bank/worker refuses a cue or an old discussion event is no longer visible.

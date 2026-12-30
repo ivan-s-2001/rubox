@@ -65,8 +65,8 @@ test('all curated source pools complete their distinct mode cycles against exact
  const p=loadPlan(base,catalog);
  const mapped=new Map(p.segments.map(x=>[x.text,x]));
  const choose=createDutySelector({version:1,pools:p.pools},{split:text=>mapped.has(text)?[mapped.get(text)]:null},{random:()=>0});
- assert.equal(p.segments.length,3179);
- assert.equal(new Set(p.segments.map(x=>x.audioId)).size,3178);
+ assert.equal(p.segments.length,3347);
+ assert.equal(new Set(p.segments.map(x=>x.audioId)).size,3346);
  for(const [key,modes] of Object.entries(p.pools)){
   for(const [mode,entries] of Object.entries(modes)){
    const v={config:{audience:mode},eligible:5,submitted:5};
@@ -75,4 +75,48 @@ test('all curated source pools complete their distinct mode cycles against exact
    assert.notEqual(choose(key,v),actual.at(-1),key+'/'+mode);
   }
  }
+});
+
+test('card introductions preserve every exact visible card and use only the correct category and mode',async()=>{
+ const {loadPlan}=await import('../tools/duty/duty-catalog.mjs');
+ const {createSegmenter}=await import('./voice-bank-plan.mjs');
+ const {familyPack,adultPack}=await import('./audience.mjs');
+ const {default:classic}=await import('./classic.json',{with:{type:'json'}});
+ const {default:winter}=await import('./winter-content.json',{with:{type:'json'}});
+ const {composeCardReadout}=await import('./duty-pools.mjs');
+ const {createNarrator}=await import('./ai-host.mjs');
+ const {normalize}=await import('./voice-bank.mjs');
+ const plan=loadPlan(new URL('../tools/duty/voicebank/voice-bank.json',import.meta.url),new URL('../tools/duty/voicebank/event-pools.json',import.meta.url));
+ const map=new Map(plan.segments.map(x=>[x.id,x]));
+ const splitIds=createSegmenter(plan);
+ const bank={split:text=>splitIds(text)?.map(id=>map.get(id))??null};
+ const choose=createDutySelector({version:1,pools:plan.pools},bank,{random:()=>0});
+ const keys={profession:'occupation',biology:'bio',health:'health',hobby:'hobby',inventory:'baggage',fact:'facts'};
+ let count=0,winterCount=0;
+ for(const [audience,pack] of [['family',familyPack(classic)],['adult',adultPack(classic)]]){
+  for(const cat of pack.categories){
+   const seasonal=(winter.categories[cat.id]??[]).filter(x=>audience==='adult'||x.audience==='family');
+   for(const [c,isWinter] of [...cat.cards.map(x=>[x,false]),...seasonal.map(x=>[x,true])]){
+    const card={...c,categoryId:cat.id,title:cat.title,revealed:true};
+    let emitted;
+    const narrator=createNarrator({enabled:true,natural:true,cooldownMs:0,onCue:x=>{emitted=x;}});
+    const v={gameId:'test',phase:'reveal',phaseId:'open',speakerStage:'announcing',round:2,config:{audience,newYear:isWinter},activeId:'p1',players:[{id:'p1',name:'Тест',alive:true,revealed:[card]}],lastRevealed:{playerId:'p1',card},capacity:2,order:['p1']};
+    narrator.observe(v);
+    assert.equal(emitted?.cueKey,'bunker.reveal.card-open',c.id);
+    assert.equal(emitted.cardVoice.category,keys[cat.id],c.id);
+    assert.equal(narrator.snapshot().cue.cardVoice,undefined,'metadata internal only');
+    const text=composeCardReadout({key:emitted.cueKey,v,card:emitted.cardVoice,bank,choose,naturalText:emitted.spokenText,rawFallback:emitted.fallbackText});
+    const prefixPool=plan.pools['bunker.reveal.prefix.'+keys[cat.id]][audience];
+    assert.ok(typeof text==='string'&&prefixPool.some(x=>text.startsWith(x.text+' ')),c.id);
+    assert.ok(text.includes(normalize(emitted.cardVoice.value)),c.id);
+    if(isWinter&&emitted.cardVoice.detail)assert.ok(text.includes(normalize(emitted.cardVoice.detail)),c.id);
+    assert.ok(!text.startsWith('Характеристика:')&&!text.startsWith('Открыта карта'),c.id);
+    assert.ok(bank.split(text),c.id);
+    narrator.close();count++;if(isWinter)winterCount++;
+   }
+  }
+ }
+ assert.equal(count-winterCount,900);assert.ok(winterCount>=60);
+ console.log('Exact source readouts:',count,'including winter',winterCount);
+ assert.equal(composeCardReadout({key:'bunker.reveal.card-open',v:{config:{audience:'family'}},card:{category:'facts',value:'Неизвестный факт без записи.'},bank,choose}),undefined);
 });
