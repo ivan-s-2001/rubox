@@ -62,7 +62,7 @@ async function run(n,mode,id,seed){
     for(const p of v.players.filter(p=>p.alive)){
      const i=index(p.id),m=await phone[i]();const a=m.me?.abilities?.find(x=>x.canUse&&!x.used&&!x.pending&&x.options.length);
      if(!a)continue;const o=choose(a.options,random(key,'ao'+steps+p.id));stats.abilityRequests++;
-     await act(i,'ability',{confirm:true,abilityId:a.kind,...(o.targetId?{targetId:o.targetId}:{}),...(o.categoryId?{categoryId:o.categoryId}:{})});break;
+     await act(i,'ability',{confirm:true,abilityId:a.kind,...(o.targetId?{targetId:o.targetId}:{}),...(o.categoryId?{categoryId:o.categoryId}:{}),...(o.cardId?{cardId:o.cardId}:{})});break;
     }
     v=await tv();
    }
@@ -132,7 +132,7 @@ async function run(n,mode,id,seed){
      }
      if(special!=='off'){
       const p=v.players.find(p=>p.alive);const i=index(p.id),m=(await phone[i]()).me,a=m.abilities?.find(x=>!x.used&&!x.pending);
-      if(a){assert(!a.canUse);await act(i,'ability',{confirm:true,abilityId:a.kind,targetId:v.players.find(q=>q.id!==p.id)?.id,categoryId:'skill'},400);stats.abilityDuringStoryRejected++;}
+      if(a){if(a.canUse&&a.options.length&&a.timing==='later'){const o=a.options[0],before=JSON.stringify((await tv()).story.ballot);await act(i,'ability',{confirm:true,abilityId:a.kind,targetId:o.targetId,categoryId:o.categoryId,cardId:o.cardId});assert.equal(JSON.stringify((await tv()).story.ballot),before);assert((await phone[i]()).me.abilities.find(x=>x.kind===a.kind).pending);stats.abilityDuringStoryAccepted++;}else{await act(i,'ability',{confirm:true,abilityId:a.kind,targetId:'FORGED',categoryId:'skill',cardId:'FORGED'},400);stats.abilityDuringStoryRejected++;}}
      }
      for(const p of v.players){
       const i=index(p.id),own=(await phone[i]()).me;

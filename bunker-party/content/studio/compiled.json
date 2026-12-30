@@ -32223,6 +32223,496 @@
               "spokenEffect": "Последнее условие убежища открыто раньше срока.",
               "spokenTitle": "Запечатанный конверт",
               "title": "Запечатанный конверт"
+            },
+            {
+              "audience": "both",
+              "description": "Излечите уже открытое заболевание своего персонажа.",
+              "effect": {
+                "healthKind": "condition",
+                "kind": "heal",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "healSelfIllness",
+              "effectText": "Открытая карта здоровья обновлена.",
+              "enabled": true,
+              "id": "healSelfIllness",
+              "spokenDescription": "Излечите уже открытое заболевание своего персонажа.",
+              "spokenEffect": "Открытая карта здоровья обновлена.",
+              "spokenTitle": "Медпункт",
+              "title": "Медпункт"
+            },
+            {
+              "audience": "both",
+              "description": "Выберите участника с открытым заболеванием. Его состояние будет улучшено.",
+              "effect": {
+                "healthKind": "condition",
+                "kind": "heal",
+                "scope": "otherExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "healOtherIllness",
+              "effectText": "Открытая карта здоровья участника обновлена.",
+              "enabled": true,
+              "id": "healOtherIllness",
+              "spokenDescription": "Выберите участника с открытым заболеванием. Его состояние будет улучшено.",
+              "spokenEffect": "Открытая карта здоровья участника обновлена.",
+              "spokenTitle": "Врачебная помощь",
+              "title": "Врачебная помощь"
+            },
+            {
+              "audience": "both",
+              "description": "Вылечите открытую травму своего персонажа.",
+              "effect": {
+                "healthKind": "injury",
+                "kind": "heal",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "healSelfInjury",
+              "effectText": "Открытая травма вылечена.",
+              "enabled": true,
+              "id": "healSelfInjury",
+              "spokenDescription": "Вылечите открытую травму своего персонажа.",
+              "spokenEffect": "Открытая травма вылечена.",
+              "spokenTitle": "Перевязочная",
+              "title": "Перевязочная"
+            },
+            {
+              "audience": "both",
+              "description": "Вылечите открытую травму выбранного участника.",
+              "effect": {
+                "healthKind": "injury",
+                "kind": "heal",
+                "scope": "otherExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "healOtherInjury",
+              "effectText": "Открытая травма участника вылечена.",
+              "enabled": true,
+              "id": "healOtherInjury",
+              "spokenDescription": "Вылечите открытую травму выбранного участника.",
+              "spokenEffect": "Открытая травма участника вылечена.",
+              "spokenTitle": "Полевой медик",
+              "title": "Полевой медик"
+            },
+            {
+              "audience": "both",
+              "description": "Снимите свою уже открытую фобию.",
+              "effect": {
+                "kind": "removePhobia",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "removePhobiaSelf",
+              "effectText": "Открытая фобия снята.",
+              "enabled": true,
+              "id": "removePhobiaSelf",
+              "spokenDescription": "Снимите свою уже открытую фобию.",
+              "spokenEffect": "Открытая фобия снята.",
+              "spokenTitle": "Второе дыхание",
+              "title": "Второе дыхание"
+            },
+            {
+              "audience": "both",
+              "description": "Выберите участника с открытой фобией. Помогите её преодолеть.",
+              "effect": {
+                "kind": "removePhobia",
+                "scope": "otherExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "removePhobiaOther",
+              "effectText": "Открытая фобия участника снята.",
+              "enabled": true,
+              "id": "removePhobiaOther",
+              "spokenDescription": "Выберите участника с открытой фобией. Помогите её преодолеть.",
+              "spokenEffect": "Открытая фобия участника снята.",
+              "spokenTitle": "Без паники",
+              "title": "Без паники"
+            },
+            {
+              "audience": "both",
+              "description": "Получите открытый неизрасходованный предмет выбранного участника. Предмет не копируется.",
+              "effect": {
+                "kind": "stealInventory",
+                "scope": "otherExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "stealInventoryChosen",
+              "effectText": "Открытый предмет передан другому владельцу.",
+              "enabled": true,
+              "id": "stealInventoryChosen",
+              "spokenDescription": "Получите открытый неизрасходованный предмет выбранного участника. Предмет не копируется.",
+              "spokenEffect": "Открытый предмет передан другому владельцу.",
+              "spokenTitle": "Перераспределение",
+              "title": "Перераспределение"
+            },
+            {
+              "audience": "both",
+              "description": "Получите один случайный открытый неизрасходованный предмет другого участника.",
+              "effect": {
+                "kind": "stealInventory",
+                "scope": "otherRandom",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "stealInventoryRandom",
+              "effectText": "Открытый предмет передан другому владельцу.",
+              "enabled": true,
+              "id": "stealInventoryRandom",
+              "spokenDescription": "Получите один случайный открытый неизрасходованный предмет другого участника.",
+              "spokenEffect": "Открытый предмет передан другому владельцу.",
+              "spokenTitle": "Случайная находка",
+              "title": "Случайная находка"
+            },
+            {
+              "audience": "both",
+              "description": "Выбранный участник пропускает ближайшее обычное голосование, если сохраняется допустимый выбор.",
+              "effect": {
+                "kind": "voteBan",
+                "scope": "otherVote",
+                "timing": "discussion-or-story-result-before-ordinary-vote",
+                "visibility": "public-effect-no-hidden-values"
+              },
+              "effectId": "banVoteOther",
+              "effectText": "Участник пропустит ближайшее обычное голосование.",
+              "enabled": true,
+              "id": "banVoteOther",
+              "spokenDescription": "Выбранный участник пропускает ближайшее обычное голосование, если сохраняется допустимый выбор.",
+              "spokenEffect": "Участник пропустит ближайшее обычное голосование.",
+              "spokenTitle": "Отведённый бюллетень",
+              "title": "Отведённый бюллетень"
+            },
+            {
+              "audience": "both",
+              "description": "Выберите ещё закрытый сектор. Он откроется для группы; вместимость убежища не изменится.",
+              "effect": {
+                "kind": "discoverSecret",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "discoverRoomChosen",
+              "effectText": "Открыт дополнительный сектор убежища.",
+              "enabled": true,
+              "id": "discoverRoomChosen",
+              "spokenDescription": "Выберите ещё закрытый сектор. Он откроется для группы; вместимость убежища не изменится.",
+              "spokenEffect": "Открыт дополнительный сектор убежища.",
+              "spokenTitle": "Вторая дверь",
+              "title": "Вторая дверь"
+            },
+            {
+              "audience": "both",
+              "description": "Откройте случайный из оставшихся закрытых секторов убежища. Вместимость не изменится.",
+              "effect": {
+                "kind": "discoverSecret",
+                "scope": "selfRandom",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "discoverRoomRandom",
+              "effectText": "Открыт дополнительный сектор убежища.",
+              "enabled": true,
+              "id": "discoverRoomRandom",
+              "spokenDescription": "Откройте случайный из оставшихся закрытых секторов убежища. Вместимость не изменится.",
+              "spokenEffect": "Открыт дополнительный сектор убежища.",
+              "spokenTitle": "Секретный отсек",
+              "title": "Секретный отсек"
+            },
+            {
+              "audience": "both",
+              "description": "Восстановите одну единицу существующего запаса еды, если в нём есть место.",
+              "effect": {
+                "delta": 1,
+                "kind": "supplies",
+                "resource": "food",
+                "scope": "none",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "supplyReplenishFood",
+              "effectText": "Доступный запас еды увеличен.",
+              "enabled": true,
+              "id": "supplyReplenishFood",
+              "spokenDescription": "Восстановите одну единицу существующего запаса еды, если в нём есть место.",
+              "spokenEffect": "Доступный запас еды увеличен.",
+              "spokenTitle": "Продовольственный резерв",
+              "title": "Продовольственный резерв"
+            },
+            {
+              "audience": "both",
+              "description": "Восстановите одну единицу существующего запаса воды, если в нём есть место.",
+              "effect": {
+                "delta": 1,
+                "kind": "supplies",
+                "resource": "water",
+                "scope": "none",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "supplyReplenishWater",
+              "effectText": "Доступный запас воды увеличен.",
+              "enabled": true,
+              "id": "supplyReplenishWater",
+              "spokenDescription": "Восстановите одну единицу существующего запаса воды, если в нём есть место.",
+              "spokenEffect": "Доступный запас воды увеличен.",
+              "spokenTitle": "Запас воды",
+              "title": "Запас воды"
+            },
+            {
+              "audience": "both",
+              "description": "Восстановите одну единицу существующего запаса питания, если в нём есть место.",
+              "effect": {
+                "delta": 1,
+                "kind": "supplies",
+                "resource": "power",
+                "scope": "none",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "supplyReplenishPower",
+              "effectText": "Доступный запас питания увеличен.",
+              "enabled": true,
+              "id": "supplyReplenishPower",
+              "spokenDescription": "Восстановите одну единицу существующего запаса питания, если в нём есть место.",
+              "spokenEffect": "Доступный запас питания увеличен.",
+              "spokenTitle": "Запас питания",
+              "title": "Запас питания"
+            },
+            {
+              "audience": "both",
+              "description": "Убрать одну единицу существующего запаса еды.",
+              "effect": {
+                "delta": -1,
+                "kind": "supplies",
+                "resource": "food",
+                "scope": "none",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "supplyLoseFood",
+              "effectText": "Доступный запас еды уменьшен.",
+              "enabled": true,
+              "id": "supplyLoseFood",
+              "spokenDescription": "Убрать одну единицу существующего запаса еды.",
+              "spokenEffect": "Доступный запас еды уменьшен.",
+              "spokenTitle": "Недостача еды",
+              "title": "Недостача еды"
+            },
+            {
+              "audience": "both",
+              "description": "Убрать одну единицу существующего запаса воды.",
+              "effect": {
+                "delta": -1,
+                "kind": "supplies",
+                "resource": "water",
+                "scope": "none",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "supplyLoseWater",
+              "effectText": "Доступный запас воды уменьшен.",
+              "enabled": true,
+              "id": "supplyLoseWater",
+              "spokenDescription": "Убрать одну единицу существующего запаса воды.",
+              "spokenEffect": "Доступный запас воды уменьшен.",
+              "spokenTitle": "Утечка запаса",
+              "title": "Утечка запаса"
+            },
+            {
+              "audience": "both",
+              "description": "Убрать одну единицу существующего запаса питания.",
+              "effect": {
+                "delta": -1,
+                "kind": "supplies",
+                "resource": "power",
+                "scope": "none",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "supplyLosePower",
+              "effectText": "Доступный запас питания уменьшен.",
+              "enabled": true,
+              "id": "supplyLosePower",
+              "spokenDescription": "Убрать одну единицу существующего запаса питания.",
+              "spokenEffect": "Доступный запас питания уменьшен.",
+              "spokenTitle": "Разряд резерва",
+              "title": "Разряд резерва"
+            },
+            {
+              "audience": "both",
+              "description": "Верните в работу подходящее отключённое оборудование питания.",
+              "effect": {
+                "kind": "roomRepair",
+                "resource": "power",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "repairPower",
+              "effectText": "Оборудование питания восстановлено.",
+              "enabled": true,
+              "id": "repairPower",
+              "spokenDescription": "Верните в работу подходящее отключённое оборудование питания.",
+              "spokenEffect": "Оборудование питания восстановлено.",
+              "spokenTitle": "Возврат питания",
+              "title": "Возврат питания"
+            },
+            {
+              "audience": "both",
+              "description": "Верните в работу подходящее отключённое оборудование водоснабжения.",
+              "effect": {
+                "kind": "roomRepair",
+                "resource": "water",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "repairWater",
+              "effectText": "Оборудование водоснабжения восстановлено.",
+              "enabled": true,
+              "id": "repairWater",
+              "spokenDescription": "Верните в работу подходящее отключённое оборудование водоснабжения.",
+              "spokenEffect": "Оборудование водоснабжения восстановлено.",
+              "spokenTitle": "Водоснабжение восстановлено",
+              "title": "Водоснабжение восстановлено"
+            },
+            {
+              "audience": "both",
+              "description": "Верните в работу подходящее отключённое оборудование связи.",
+              "effect": {
+                "kind": "roomRepair",
+                "resource": "communications",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "repairCommunications",
+              "effectText": "Оборудование связи восстановлено.",
+              "enabled": true,
+              "id": "repairCommunications",
+              "spokenDescription": "Верните в работу подходящее отключённое оборудование связи.",
+              "spokenEffect": "Оборудование связи восстановлено.",
+              "spokenTitle": "Связь восстановлена",
+              "title": "Связь восстановлена"
+            },
+            {
+              "audience": "both",
+              "description": "Отключите подходящее действующее оборудование питания.",
+              "effect": {
+                "kind": "roomBreak",
+                "resource": "power",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "breakPower",
+              "effectText": "Оборудование питания отключено.",
+              "enabled": true,
+              "id": "breakPower",
+              "spokenDescription": "Отключите подходящее действующее оборудование питания.",
+              "spokenEffect": "Оборудование питания отключено.",
+              "spokenTitle": "Отказ питания",
+              "title": "Отказ питания"
+            },
+            {
+              "audience": "both",
+              "description": "Отключите подходящее действующее оборудование водоснабжения.",
+              "effect": {
+                "kind": "roomBreak",
+                "resource": "water",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "breakWater",
+              "effectText": "Оборудование водоснабжения отключено.",
+              "enabled": true,
+              "id": "breakWater",
+              "spokenDescription": "Отключите подходящее действующее оборудование водоснабжения.",
+              "spokenEffect": "Оборудование водоснабжения отключено.",
+              "spokenTitle": "Отказ водоснабжения",
+              "title": "Отказ водоснабжения"
+            },
+            {
+              "audience": "both",
+              "description": "Отключите подходящее действующее оборудование связи.",
+              "effect": {
+                "kind": "roomBreak",
+                "resource": "communications",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "public-result"
+              },
+              "effectId": "breakCommunications",
+              "effectText": "Оборудование связи отключено.",
+              "enabled": true,
+              "id": "breakCommunications",
+              "spokenDescription": "Отключите подходящее действующее оборудование связи.",
+              "spokenEffect": "Оборудование связи отключено.",
+              "spokenTitle": "Потеря связи",
+              "title": "Потеря связи"
+            },
+            {
+              "audience": "both",
+              "description": "Получите ещё одну не выданную спецкарту из резерва.",
+              "effect": {
+                "kind": "grantSpecial",
+                "scope": "selfExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "private-owner-result-public-ack"
+              },
+              "effectId": "grantSpecialSelf",
+              "effectText": "Из резерва выдана дополнительная спецкарта.",
+              "enabled": true,
+              "id": "grantSpecialSelf",
+              "spokenDescription": "Получите ещё одну не выданную спецкарту из резерва.",
+              "spokenEffect": "Из резерва выдана дополнительная спецкарта.",
+              "spokenTitle": "Запасное распоряжение",
+              "title": "Запасное распоряжение"
+            },
+            {
+              "audience": "both",
+              "description": "Выдайте выбранному участнику одну не выданную спецкарту из резерва.",
+              "effect": {
+                "kind": "grantSpecial",
+                "scope": "otherExact",
+                "timing": "discussion-or-story-result-or-round-after-first-before-turn",
+                "visibility": "private-owner-result-public-ack"
+              },
+              "effectId": "grantSpecialOther",
+              "effectText": "Из резерва выдана дополнительная спецкарта.",
+              "enabled": true,
+              "id": "grantSpecialOther",
+              "spokenDescription": "Выдайте выбранному участнику одну не выданную спецкарту из резерва.",
+              "spokenEffect": "Из резерва выдана дополнительная спецкарта.",
+              "spokenTitle": "Поручение союзнику",
+              "title": "Поручение союзнику"
+            },
+            {
+              "audience": "both",
+              "description": "Отмените один подтверждённый ещё не применившийся специальный эффект. Уже сыгранное действие не отменяется.",
+              "effect": {
+                "kind": "cancelSpecial",
+                "scope": "none",
+                "timing": "active-before-pending-flush",
+                "visibility": "public-effect-no-hidden-values"
+              },
+              "effectId": "cancelPendingSpecial",
+              "effectText": "Ожидающий специальный эффект отменён.",
+              "enabled": true,
+              "id": "cancelPendingSpecial",
+              "spokenDescription": "Отмените один подтверждённый ещё не применившийся специальный эффект. Уже сыгранное действие не отменяется.",
+              "spokenEffect": "Ожидающий специальный эффект отменён.",
+              "spokenTitle": "Отзыв распоряжения",
+              "title": "Отзыв распоряжения"
             }
           ],
           "version": 1
@@ -32290,7 +32780,7 @@
         "path": "special-cards/templates.json",
         "value": {
           "format": "shlyuz-special-templates",
-          "mode": "draft",
+          "mode": "generated",
           "templates": [
             {
               "domain": "cards",
@@ -32580,7 +33070,7 @@
                   "target": "other"
                 }
               ],
-              "status": "planned",
+              "status": "implemented",
               "timing": "discussion-or-round-after-first-before-turn"
             },
             {
@@ -32611,7 +33101,7 @@
                   "target": "other"
                 }
               ],
-              "status": "planned",
+              "status": "implemented",
               "timing": "discussion-or-round-after-first-before-turn"
             },
             {
@@ -32644,7 +33134,7 @@
                   "target": "other"
                 }
               ],
-              "status": "planned",
+              "status": "implemented",
               "timing": "discussion-or-round-after-first-before-turn"
             },
             {
@@ -32718,7 +33208,7 @@
                   "target": "other"
                 }
               ],
-              "status": "partial",
+              "status": "implemented",
               "timing": "discussion-before-ordinary-vote"
             },
             {
@@ -32785,7 +33275,7 @@
                   "target": "closed-room"
                 }
               ],
-              "status": "planned",
+              "status": "implemented",
               "timing": "discussion-before-story-decision"
             },
             {
@@ -32850,7 +33340,7 @@
                   "target": "resource"
                 }
               ],
-              "status": "planned",
+              "status": "implemented",
               "timing": "discussion-before-story-decision"
             },
             {
@@ -32915,7 +33405,7 @@
                   "target": "equipment"
                 }
               ],
-              "status": "planned",
+              "status": "implemented",
               "timing": "discussion-before-story-decision"
             },
             {
@@ -32947,7 +33437,7 @@
                   "target": "other"
                 }
               ],
-              "status": "planned",
+              "status": "implemented",
               "timing": "discussion-or-round-after-first-before-turn"
             },
             {
@@ -32980,7 +33470,7 @@
                   "target": "effect"
                 }
               ],
-              "status": "partial",
+              "status": "implemented",
               "timing": "before-target-effect-applied"
             }
           ],

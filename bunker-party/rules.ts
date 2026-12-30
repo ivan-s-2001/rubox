@@ -1,6 +1,7 @@
 import {createLiveStory,setupStoryScenario,prepareStoryBallot,storyCast,storyResolve,storyContributionOptions,storyOffer,storyCardTags,finishLiveStory,projectStory} from "./story-design/live.mjs";
+import * as storySpecial from "./story-design/live.mjs";
 import {normalizedCatalogue,careerStartAge} from "./content/card-definitions.mjs";
-import { abilityMeta, abilityKinds, type AbilityKind, type PowerOp } from "./ability-catalog.ts";
+import { abilityMeta, abilityKinds, allAbilityKinds, powerParams, type AbilityKind, type PowerOp } from "./ability-catalog.ts";
 export type { AbilityKind } from "./ability-catalog.ts";
 /** Original secure TypeScript adaptation of the gameplay flow documented by
  * H0-B0/Bunker @777bd180f65ffc18d2e1a5937d665c8bdb39f6bc (MIT).
@@ -78,14 +79,14 @@ export type DealtCard = Card & {
   title: string;
   revealed: boolean;
 };
-export type AbilityOption = { targetId?: string; categoryId?: string; label?: string };
+export type AbilityOption = { targetId?: string; categoryId?: string; cardId?: string; label?: string };
 type PrivateInspection = { targetId: string; card: DealtCard; reserve?: boolean };
-type PendingPower = { targetId?: string; categoryId?: string; sequence: number };
+type PendingPower = { targetId?: string; categoryId?: string; cardId?: string; sequence: number };
 export type AbilityEvent = {
   id: string;
   playerId: string;
-  kind: AbilityKind;
-  effectKind: PowerOp;
+  kind: AbilityKind | "privateChange";
+  effectKind: PowerOp | "privateChange";
   title: string;
   text: string;
   targetId?: string;
@@ -95,6 +96,7 @@ export type AbilityEvent = {
   revealed?: { playerId: string; card: DealtCard }[];
   discovered?: { round:number; text:string }[];
   affectedIds?: string[];
+  storyEffect?: {roomId?:string;slotId?:string;resourceId?:string;title?:string;text?:string;available?:boolean;amount?:number;delta?:number};
 };
 type AbilityState = {
   kind: AbilityKind;
@@ -158,6 +160,7 @@ type VoteResult = {
   shield?: { playerId: string };
   deflection?: { playerId: string; applied: boolean };
   boostBlocked?: boolean;
+  bannedIds?: string[];
 };
 export type Game = {
   story?: ReturnType<typeof createLiveStory>;
@@ -212,6 +215,9 @@ export type Game = {
   voteBoostBlocked: boolean;
   extraDiscoveries: number[];
   abilityQueueSerial: number;
+  voteBannedIds?: string[];
+  availableAbilityKinds?: AbilityKind[];
+  grantedSpecialCount?: number;
 };
 export type Roster = readonly {
   id: string;
@@ -483,7 +489,8 @@ export function createGame({
   if(story){stages=[];stageDetails=undefined;}
   const reserveSizes = bank.categories.filter(c=>c.id!=="profession"&&!/^професси/iu.test(c.title))
     .map(c=>Math.max(0, c.cards.length-playerIds.length));
-  const kinds = abilityKinds.filter(k => {
+  const generated=!!studioSpecial&&allAbilityKinds.some(k=>!abilityKinds.includes(k)&&Object.hasOwn(studioSpecial!.abilities,k));
+  const kinds = (generated?allAbilityKinds:abilityKinds).filter(k => {
     if(studioSpecial&&!Object.hasOwn(studioSpecial.abilities,k))return false;
     const {op,scope} = abilityMeta[k];
     if (op === "reroll" || op === "reserve") {
@@ -495,6 +502,7 @@ export function createGame({
       if(["mutualExact","categoryAll","categoryReservePair"].includes(scope)&&!double)return false;
     }
     if(op==="discover"&&stages.length<(scope==="next"?2:3))return false;
+    if(["discoverSecret","supplies","roomRepair","roomBreak"].includes(op)&&!storySpecial.storySpecialPossible(story,k))return false;
     return true;
   }).filter(k=>!studioSpecial||!["cancelBoost","banBoost"].includes(k)||["doubleVote","boostOther"].some(id=>Object.hasOwn(studioSpecial.abilities,id)));
   const assigned = specialMode === "off" ? [] : shuffle(kinds, random).slice(0,playerIds.length*2);
@@ -611,6 +619,7 @@ export function createGame({
     voteBoostBlocked: false,
     extraDiscoveries: [],
     abilityQueueSerial: 0,
+    ...(generated?{availableAbilityKinds:kinds,grantedSpecialCount:0,voteBannedIds:[]}:{}),
   };
 }
 // One ballot per round from the end, then a second in the later rounds.
@@ -626,6 +635,7 @@ export function plan(n: number) {
   ];
 }
 const electorate = (g: Game) => (g.campVotes ? g.players : alive(g));
+const ballotElectorate=(g:Game)=>{const all=electorate(g);if(g.phase!=="vote")return all;const eligible=all.filter(p=>!(g.voteBannedIds??[]).includes(p.id));return eligible.length?eligible:all;};
 const hasVote = (g: Game) => g.schedule[g.round - 1] >= g.ballot;
 const quorum = (g: Game) =>
   Math.ceil((hasVote(g) ? electorate(g) : alive(g)).length * 0.75);
@@ -645,6 +655,8 @@ function voteFinished(g: Game, now: number) {
       counts[id] += bonus?.playerId === voter ? 2 : 1;
   }
   const ballots = Object.keys(g.votes).length;
+  const bannedIds=g.phase==="vote"?electorate(g).filter(p=>!ballotElectorate(g).includes(p)).map(p=>p.id):[];
+  const abstained = ballotElectorate(g).length - ballots;
   if (!ballots) return phase(g, g.phase, now);
   const shield = g.phase === "vote" && g.voteShield ? {playerId:g.voteShield} : undefined;
   const deflection = g.phase === "vote" && g.voteDeflect ? {
@@ -658,7 +670,7 @@ function voteFinished(g: Game, now: number) {
   g.voteBoostBlocked = false;
   const max = Math.max(...Object.values(counts));
   const tiedIds = g.candidates.filter((id) => counts[id] === max);
-  const abstained = electorate(g).length - Object.keys(g.votes).length;
+  g.voteBannedIds=[];
   // In an openly configured game the final submitted ballot is visible too,
   // even when it immediately closes the phase. Stable roster order, no timestamps.
   const openBallots=g.anonymousVote===false ? g.players.filter(p=>Object.hasOwn(g.votes,p.id)).map(p=>({voterId:p.id,targetId:g.votes[p.id]})) : undefined;
@@ -671,6 +683,7 @@ function voteFinished(g: Game, now: number) {
       method: "runoff",
       ballots,
       ...(openBallots ? {openBallots} : {}),
+      ...(bannedIds.length?{bannedIds}:{}),
       weightBonus: bonus,
       ...(shield ? {shield} : {}),
       ...(deflection ? {deflection} : {}),
@@ -695,6 +708,7 @@ function voteFinished(g: Game, now: number) {
     method: tiedIds.length === 1 ? "majority" : "draw",
     ballots,
     ...(openBallots ? {openBallots} : {}),
+      ...(bannedIds.length?{bannedIds}:{}),
     weightBonus: bonus,
     ...(shield ? {shield} : {}),
     ...(deflection ? {deflection} : {}),
@@ -834,7 +848,9 @@ function nonprofession(c: DealtCard) {
   return c.categoryId !== "profession" && !/^професси/iu.test(c.title);
 }
 function closed(p: Player) {
-  return p.cards.filter((c) => !c.revealed && nonprofession(c));
+  // Historical category powers choose one closed card per category. A stolen extra
+  // baggage card remains individually openable by the regular reveal action.
+  return p.cards.filter((c,i,all) => !c.revealed && nonprofession(c) && all.findIndex(x=>!x.revealed&&x.categoryId===c.categoryId)===i);
 }
 type Cell = {p: Player; card: DealtCard};
 function powers(p:Player):AbilityState[] {
@@ -843,7 +859,7 @@ function powers(p:Player):AbilityState[] {
 function activePowerPhase(g:Game) {
   if(g.phase==="elimination"&&alive(g).length<=g.capacity)return false;
   return (g.phase === "intro" && g.introBeat === "briefing") ||
-    ["round","reveal","discussion","vote","runoff","elimination","defense"].includes(g.phase);
+    ["round","reveal","discussion","vote","runoff","elimination","defense","story-prepare","story-vote","story-result"].includes(g.phase);
 }
 function powerIsVote(kind:AbilityKind) { return abilityMeta[kind].op.startsWith("vote"); }
 function futureOrdinary(g:Game) {
@@ -855,12 +871,24 @@ function futureOrdinary(g:Game) {
 function canApplyNow(g:Game,p:Player,kind:AbilityKind) {
   if (g.paused || !p.alive || !activePowerPhase(g)) return false;
   const op = abilityMeta[kind].op;
-  if (powerIsVote(kind)) return g.phase === "discussion" && hasVote(g);
+  if(op==="cancelSpecial")return true; // cancellation must precede automatic queue flush
+  if (powerIsVote(kind)) return (g.phase === "discussion" || g.phase === "story-result") && hasVote(g);
+  if(g.phase==="story-prepare"||g.phase==="story-vote")return false; // do not mutate a pending story choice
   if (op === "peek" || op === "reserve")
     return g.phase !== "elimination"; // read-only; never changes another player's hand or a vote
-  if (g.phase === "discussion") return true;
+  if (g.phase === "discussion" || g.phase === "story-result") return true;
   return g.phase === "round" && g.round > 1; // before anyone selects a card
 }
+const newStoryOps = new Set(["discoverSecret","supplies","roomRepair","roomBreak"]);
+const spentBaggage=(g:Game,c:DealtCard)=>c.categoryId==="inventory"&&(g.story?.state.spentInventory??[]).includes(c.id);
+const baggage=(g:Game,p:Player)=>p.cards.filter(c=>c.categoryId==="inventory"&&c.revealed&&!spentBaggage(g,c));
+const categoryPermitted=(g:Game,op:PowerOp,c:DealtCard)=>!g.availableAbilityKinds||!(["reroll","swap"].includes(op)&&["biology","health"].includes(c.categoryId));
+const healedText=(c:DealtCard)=>c.details?.healthKind==="condition"||c.details?.healthKind==="injury";
+const afraid=(c:DealtCard)=>typeof c.details?.fear==="string"&&c.details.fear.trim()&&!/^(нет|без фобий|фобий нет|не выявлено)[.!]?$/iu.test(c.details.fear.trim());
+const giftPool=(g:Game,target:Player)=>{
+ const issued=new Set(g.players.flatMap(p=>powers(p).map(x=>x.kind)));
+ return (g.availableAbilityKinds??[]).filter(k=>!issued.has(k)&&!["grantSpecial","cancelSpecial"].includes(abilityMeta[k].op)&&availablePowerOptions(g,target,k).length>0);
+};
 function remainingDiscoveries(g:Game) {
   return g.stages.map((_,i)=>i).filter(i=>i >= g.round && !(g.extraDiscoveries??[]).includes(i));
 }
@@ -868,12 +896,28 @@ function availablePowerOptions(g: Game,p:Player,kind:AbilityKind):AbilityOption[
   if (!p.alive || !activePowerPhase(g) || g.paused) return [];
   const {op,scope} = abilityMeta[kind];
   const others = alive(g).filter(t=>t.id!==p.id);
-  const own = closed(p);
-  const cards=(t:Player)=>closed(t).filter(c=>op!=="reroll"||(g.unusedCards[c.categoryId]?.length??0)>0);
+  const own = closed(p).filter(c=>categoryPermitted(g,op,c));
+  const params=powerParams(kind);
+  if(newStoryOps.has(op)){const options=storySpecial.storySpecialOptions(g.story,kind);return kind==="discoverRoomRandom"?(options.length?[{label:"Открыть случайный закрытый сектор"}]:[]):options;}
+  if(op==="heal"||op==="removePhobia"){
+    const categoryId=op==="heal"?"health":"phobia",targets=scope==="selfExact"?[p]:others;
+    return targets.flatMap(t=>t.cards.filter(c=>c.categoryId===categoryId&&c.revealed&&(op==="heal"?healedText(c)&&c.details?.healthKind===params.healthKind:afraid(c)))
+      .map(c=>({targetId:t.id,categoryId,cardId:c.id,label:c.text})));
+  }
+  if(op==="stealInventory"){
+    if(p.cards.filter(c=>c.categoryId==="inventory").length>=2)return [];
+    return others.flatMap(t=>scope==="otherRandom"?(baggage(g,t).length?[{targetId:t.id,categoryId:"inventory",label:"Случайный предмет"}]:[]):baggage(g,t).filter(c=>c.revealed).map(c=>({targetId:t.id,categoryId:"inventory",cardId:c.id,label:c.text})));
+  }
+  if(op==="grantSpecial"){
+    if((g.grantedSpecialCount??0)>=Math.min(4,Math.floor(g.players.length/4)))return [];
+    return (scope==="selfExact"?[p]:others).filter(t=>powers(t).length<3&&giftPool(g,t).length).map(t=>({targetId:t.id,label:"Выдать одну спецкарту из резерва"}));
+  }
+  if(op==="cancelSpecial")return others.flatMap(t=>powers(t).filter(x=>x.pending&&!x.used).sort((a,b)=>a.pending!.sequence-b.pending!.sequence).map((x,i,queue)=>({targetId:t.id,cardId:"queued:"+x.pending!.sequence,label:queue.length>1?"Отложенное действие "+(i+1)+" из "+queue.length:"Отменить отложенное действие"})));
+  const cards=(t:Player)=>closed(t).filter(c=>categoryPermitted(g,op,c)&&(op!=="reroll"||(g.unusedCards[c.categoryId]?.length??0)>0));
   const same=(t:Player)=>cards(p).filter(c=>cards(t).some(x=>x.categoryId===c.categoryId));
-  const categoryTargets=(cat:string,includeSelf:boolean)=>alive(g).filter(t=>(includeSelf||t.id!==p.id)&&closed(t).some(c=>c.categoryId===cat));
+  const categoryTargets=(cat:string,includeSelf:boolean)=>alive(g).filter(t=>(includeSelf||t.id!==p.id)&&cards(t).some(c=>c.categoryId===cat));
   const ownCats=own.map(c=>c.categoryId);
-  const allCats=p.cards.filter(nonprofession).map(c=>c.categoryId);
+  const allCats=[...new Set(p.cards.filter(c=>nonprofession(c)&&categoryPermitted(g,op,c)).map(c=>c.categoryId))];
   const global=(cat:string,title:string)=>({categoryId:cat,label:title});
   const noTarget=(label:string)=>[{label}];
   const otherCount=(min:number,label:string)=>others.filter(t=>cards(t).length>=min).map(t=>({targetId:t.id,label}));
@@ -893,7 +937,8 @@ function availablePowerOptions(g: Game,p:Player,kind:AbilityKind):AbilityOption[
     if(op==="voteShield"&&(alive(g).length<3||(now&&g.voteShield)))return [];
     if(op==="voteDeflect"&&now&&g.voteDeflect)return [];
     const choices=scope==="selfVote"?[p]:others;
-    return choices.filter(t=> !now || (op!=="voteShield"||g.voteDeflect!==t.id)&&(op!=="voteDeflect"||g.voteShield!==t.id))
+    if(op==="voteBan"){const banned=g.voteBannedIds??[];return choices.filter(t=>!now||(!banned.includes(t.id)&&g.weightBonus!==t.id&&electorate(g).filter(x=>!banned.includes(x.id)&&x.id!==t.id).length>0)).map(t=>({targetId:t.id,label:"Лишить голоса в ближайшем обычном голосовании"}));}
+    return choices.filter(t=> !now || (op!=="voteShield"||g.voteDeflect!==t.id)&&(op!=="voteDeflect"||g.voteShield!==t.id)&&(op!=="voteBoost"||!(g.voteBannedIds??[]).includes(t.id)))
       .map(t=>({targetId:t.id,label:op==="voteBoost"?"Двойной вес":op==="voteShield"?"Не выдвигается":"Снять один входящий голос"}));
   }
   if(op==="reserve") {
@@ -938,7 +983,7 @@ function chooseCells(g:Game,p:Player,kind:AbilityKind,o:AbilityOption) {
   const target=o.targetId?g.players.find(t=>t.id===o.targetId):undefined;
   const others=alive(g).filter(t=>t.id!==p.id);
   const random=rng(g.seed^hash(g.phaseId+":"+p.id+":"+kind+":"+g.abilityEvents.length));
-  const cards=(t:Player)=>closed(t).filter(c=>op!=="reroll"||(g.unusedCards[c.categoryId]?.length??0)>0);
+  const cards=(t:Player)=>closed(t).filter(c=>categoryPermitted(g,op,c)&&(op!=="reroll"||(g.unusedCards[c.categoryId]?.length??0)>0));
   const exact=(t:Player|undefined,cat:string|undefined)=> t&&cat?cards(t).find(c=>c.categoryId===cat):undefined;
   const cell=(t:Player|undefined,c:DealtCard|undefined):Cell[]=>t&&c?[{p:t,card:c}]:[];
   const pick=(t:Player|undefined,n:number)=>t?shuffle(cards(t),random).slice(0,n).map(card=>({p:t,card})):[];
@@ -975,14 +1020,16 @@ function chooseCells(g:Game,p:Player,kind:AbilityKind,o:AbilityOption) {
     default:return [];
   }
 }
-function optionMatch(g:Game,p:Player,kind:AbilityKind,option:{targetId?:string;categoryId?:string}){
-  return availablePowerOptions(g,p,kind).find(o=>o.targetId===option.targetId&&o.categoryId===option.categoryId);
+function optionMatch(g:Game,p:Player,kind:AbilityKind,option:{targetId?:string;categoryId?:string;cardId?:string}){
+  return availablePowerOptions(g,p,kind).find(o=>o.targetId===option.targetId&&o.categoryId===option.categoryId&&o.cardId===option.cardId);
 }
 function commitPower(g:Game,p:Player,power:AbilityState,option:AbilityOption) {
   const kind=power.kind,{op,scope}=abilityMeta[kind],{title,text}=g.studioSpecial?.abilities[kind]??abilityMeta[kind];
   const cells=chooseCells(g,p,kind,option);
   const revealed:{playerId:string;card:DealtCard}[]=[];
   const discovered:{round:number;text:string}[]=[];
+  let privateChange=false,storyEffect:AbilityEvent["storyEffect"];
+  const target=option.targetId?g.players.find(t=>t.id===option.targetId&&t.alive):undefined;
   if(op==="reveal"){
     for(const {p:holder,card} of cells) {
       card.revealed=true;
@@ -1027,6 +1074,34 @@ function commitPower(g:Game,p:Player,power:AbilityState,option:AbilityOption) {
     power.inspectedCards=(g.unusedCards[option.categoryId!]??[]).slice(0,scope==="categoryReservePair"?2:1)
       .map(card=>({targetId:p.id,card:{...card},reserve:true}));
     power.inspected=power.inspectedCards[0];
+  } else if(op==="heal"||op==="removePhobia"){
+    const c=target?.cards.find(c=>c.id===option.cardId);if(!c)return fail("Карта больше недоступна");
+    if(op==="heal"){c.details={condition:"Здоров",healthKind:"healthy"};c.text="Здоров";c.spokenText="Здоров.";}
+    else{c.details={fear:"Фобий нет"};c.text="Фобий нет";c.spokenText="Фобий нет.";}
+    delete c.description;delete c.illustration;delete c.relatedTags;privateChange=!c.revealed;
+    if(c.revealed){revealed.push({playerId:target!.id,card:{...c}});}
+  } else if(op==="stealInventory"){
+    if(!target||target===p)return fail("Участник больше недоступен");
+    const items=baggage(g,target),random=rng(g.seed^hash(g.phaseId+":"+p.id+":"+kind+":"+g.abilityEvents.length));
+    const c=scope==="otherRandom"?shuffle(items,random)[0]:items.find(c=>c.id===option.cardId&&c.revealed);
+    if(!c||p.cards.filter(c=>c.categoryId==="inventory").length>=2)return fail("Предмет больше недоступен");
+    target.cards=target.cards.filter(x=>x.id!==c.id);p.cards.push(c);
+    if(c.revealed)revealed.push({playerId:p.id,card:{...c}});else privateChange=true;
+  } else if(op==="voteBan"){g.voteBannedIds=[...new Set([...(g.voteBannedIds??[]),option.targetId!])];}
+  else if(op==="grantSpecial"){
+    if(!target||powers(target).length>=3)return fail("Лимит дополнительных спецкарт");
+    const pool=giftPool(g,target),random=rng(g.seed^hash(g.phaseId+":"+p.id+":gift:"+g.abilityEvents.length));
+    const gift=shuffle(pool,random)[0];if(!gift)return fail("Нет доступных карт в резерве");
+    target.abilities=[...powers(target),{kind:gift,used:false}];target.ability=target.abilities[0];g.grantedSpecialCount=(g.grantedSpecialCount??0)+1;
+  } else if(op==="cancelSpecial"){
+    const pending=target&&powers(target).find(x=>x.pending&&"queued:"+x.pending.sequence===option.cardId&&!x.used);
+    if(!pending)return fail("Отложенное действие больше недоступно");
+    delete pending.pending;pending.used=true;pending.notice="Спецкарта отменена другим участником до применения.";
+  } else if(newStoryOps.has(op)){
+    if(!g.story)return fail("Условие убежища недоступно");
+    const selected=kind==="discoverRoomRandom"?shuffle(storySpecial.storySpecialOptions(g.story,kind),rng(g.seed^hash(g.phaseId+":"+p.id+":"+kind+":"+g.abilityEvents.length)))[0]?.cardId:option.cardId;
+    if(!selected)return fail("Условие убежища недоступно");
+    storyEffect=storySpecial.applyStorySpecial(g.story,kind,selected);
   } else if(op==="voteBoost")g.weightBonus=option.targetId??p.id;
   else if(op==="voteShield")g.voteShield=option.targetId??p.id;
   else if(op==="voteDeflect")g.voteDeflect=option.targetId??p.id;
@@ -1046,9 +1121,10 @@ function commitPower(g:Game,p:Player,power:AbilityState,option:AbilityOption) {
   }
   // Only cards that have actually become public, vote constraints and discoveries
   // carry target/category metadata. Operations on closed cards expose no location or ID.
-  const publicEffect=op==="reveal" || op==="discover" || powerIsVote(kind);
+  const publicEffect=!privateChange&&(op==="reveal" || op==="discover" || powerIsVote(kind)||["heal","removePhobia","stealInventory","grantSpecial","cancelSpecial"].includes(op));
   g.abilityEvents.push({
-    id:g.gameId+":ability:"+g.abilityEvents.length,playerId:p.id,kind,effectKind:op,title,text,
+    id:g.gameId+":ability:"+g.abilityEvents.length,playerId:p.id,kind:privateChange?"privateChange":kind,effectKind:privateChange?"privateChange":op,title:privateChange?"Закрытое распоряжение":title,text:privateChange?"Внесено конфиденциальное изменение. Подробности доступны владельцу.":text,
+    ...(storyEffect?{storyEffect}:{}),
     ...(publicEffect&&option.targetId?{targetId:option.targetId}:{}),
     ...(publicEffect&&option.categoryId?{categoryId:option.categoryId,categoryTitle:p.cards.find(c=>c.categoryId===option.categoryId)?.title}:{}),
     ...(revealed.length?{revealed,affectedIds:[...new Set(revealed.map(c=>c.playerId))]}:{}),
@@ -1071,7 +1147,7 @@ function playAbility(g:Game,p:Player,a:GameAction):Game {
   if(canApplyNow(g,p,power.kind)){
     try{commitPower(g,p,power,option);}catch(error){if(!(error instanceof IncompatibleCardChange))throw error;power.notice=error.message;}
   } else {
-    power.pending={targetId:option.targetId,categoryId:option.categoryId,sequence:g.abilityQueueSerial++};
+    power.pending={targetId:option.targetId,categoryId:option.categoryId,cardId:option.cardId,sequence:g.abilityQueueSerial++};
     power.notice="Действие ожидает подходящего этапа. Можно отменить.";
   }
   return g;
@@ -1271,12 +1347,13 @@ function reduceAction(
       if (!p.alive && !g.campVotes) return fail("Лагерь не голосует");
       if (g.phase !== "vote" && g.phase !== "runoff")
         fail("Голосование закрыто");
+      if(!ballotElectorate(g).some(x=>x.id===p.id))return fail("Вы лишены голоса в этом голосовании");
       if (Object.hasOwn(g.votes, p.id)) fail("Ваш голос уже принят");
       const target = action.targetId;
       if (!target || target === p.id || !g.candidates.includes(target))
         return fail("Нельзя голосовать за этого участника");
       g.votes[p.id] = target;
-      return electorate(g).every((x) => Object.hasOwn(g.votes, x.id))
+      return ballotElectorate(g).every((x) => Object.hasOwn(g.votes, x.id))
         ? voteFinished(g, now)
         : g;
     }
@@ -1330,7 +1407,7 @@ export function getPublicView(g: Game, roster: Roster) {
           : g.phase === "threat"
             ? Object.hasOwn(g.advice, id)
             : false;
-  const eligible =
+  const eligible = votePhase ? ballotElectorate(g) :
     g.phase === "threat" ||
     ((votePhase || (g.phase === "discussion" && hasVote(g))) && g.campVotes)
       ? g.players
@@ -1392,10 +1469,7 @@ export function getPublicView(g: Game, roster: Roster) {
           }
         : {}),
     },
-    categories: (g.players[0]?.cards ?? []).map((c) => ({
-      id: c.categoryId,
-      title: c.title,
-    })),
+    categories: [...new Map(g.players.flatMap(p=>p.cards).map(c=>[c.categoryId,{id:c.categoryId,title:c.title}])).values()],
     players: g.players.map((p) => {
       const r = roster.find((x) => x.id === p.id);
       return {
@@ -1407,7 +1481,7 @@ export function getPublicView(g: Game, roster: Roster) {
         ready: votePhase ? false : ready(p.id),
         // A public readiness indicator is not a ballot. Never expose target,
         // choice, weight or submission order before the aggregate result.
-        ...(votePhase ? {ballotState: !(p.alive || g.campVotes) || !g.candidates.some(id=>id!==p.id)
+        ...(votePhase ? {ballotState: !ballotElectorate(g).includes(p) || !g.candidates.some(id=>id!==p.id)
           ? "ineligible" : Object.hasOwn(g.votes,p.id) ? "submitted" : "pending",
           ...(g.anonymousVote===false && Object.hasOwn(g.votes,p.id) && g.candidates.includes(g.votes[p.id])
             ? {ballotTargetId:g.votes[p.id]} : {})} : {}),
@@ -1427,7 +1501,8 @@ export function getPublicView(g: Game, roster: Roster) {
       ...(g.voteShield?{shieldId:g.voteShield}:{}),
       ...(g.voteDeflect?{deflectId:g.voteDeflect}:{}),
       ...(g.weightBonus?{boostId:g.weightBonus}:{}),
-      ...(g.voteBoostBlocked?{boostBlocked:true}:{})
+      ...(g.voteBoostBlocked?{boostBlocked:true}:{}),
+      ...((g.voteBannedIds??[]).length?{bannedIds:[...g.voteBannedIds!]}:{})
     } : {},
     survivors: threatVisible ? alive(g).map((p) => p.id) : [],
     goalResults:
@@ -1458,9 +1533,9 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
   const powerView = (power:AbilityState) => {
     const options = abilityOptions(g,p!,power);
     const copy=g.studioSpecial?.abilities[power.kind]??abilityMeta[power.kind];
-    return {id:power.kind,kind:power.kind,title:copy.title,
+    return {id:power.kind,kind:power.kind,effectKind:abilityMeta[power.kind].op,params:powerParams(power.kind),title:copy.title,
       description:copy.description,used:power.used,pending:!!power.pending,
-      notice:power.notice,canUse:options.length>0,options,
+      notice:power.notice??(!power.used&&!power.pending&&newStoryOps.has(abilityMeta[power.kind].op)&&["story-prepare","story-vote"].includes(g.phase)?"Доступно после решения по событию убежища.":undefined),canUse:options.length>0,options,
       inspected:power.inspected ? structuredClone(power.inspected) : undefined,
       inspectedCards:power.inspectedCards ? structuredClone(power.inspectedCards) : undefined,
       timing:power.used?null:power.pending?"queued":canApplyNow(g,p!,power.kind)?"now":"later"
@@ -1513,7 +1588,7 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
         g.activeId === id &&
         g.speakerStage === "speaking",
       canVote:
-        (p!.alive || g.campVotes) &&
+        ballotElectorate(g).includes(p!) &&
         g.candidates.some((x) => x !== id) &&
         !g.paused &&
         (g.phase === "vote" || g.phase === "runoff") &&

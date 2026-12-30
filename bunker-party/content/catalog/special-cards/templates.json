@@ -1,7 +1,7 @@
 {
   "format": "shlyuz-special-templates",
   "version": 1,
-  "mode": "draft",
+  "mode": "generated",
   "templates": [
     {
       "id": "reveal",
@@ -258,7 +258,7 @@
       "id": "heal",
       "domain": "cards",
       "operation": "heal",
-      "status": "planned",
+      "status": "implemented",
       "timing": "discussion-or-round-after-first-before-turn",
       "preconditions": [
         "owner-active",
@@ -298,7 +298,7 @@
       "id": "remove-phobia",
       "domain": "cards",
       "operation": "removePhobia",
-      "status": "planned",
+      "status": "implemented",
       "timing": "discussion-or-round-after-first-before-turn",
       "preconditions": [
         "owner-active",
@@ -329,7 +329,7 @@
       "id": "take-baggage",
       "domain": "cards",
       "operation": "stealInventory",
-      "status": "planned",
+      "status": "implemented",
       "timing": "discussion-or-round-after-first-before-turn",
       "preconditions": [
         "owner-active",
@@ -396,7 +396,7 @@
       "id": "remove-vote",
       "domain": "vote",
       "operation": "voteBan",
-      "status": "partial",
+      "status": "implemented",
       "timing": "discussion-before-ordinary-vote",
       "preconditions": [
         "owner-active",
@@ -470,7 +470,7 @@
       "id": "discover-room",
       "domain": "story",
       "operation": "discoverSecret",
-      "status": "planned",
+      "status": "implemented",
       "timing": "discussion-before-story-decision",
       "preconditions": [
         "owner-active",
@@ -503,7 +503,7 @@
       "id": "change-supplies",
       "domain": "story",
       "operation": "supplies",
-      "status": "planned",
+      "status": "implemented",
       "timing": "discussion-before-story-decision",
       "preconditions": [
         "owner-active",
@@ -568,7 +568,7 @@
       "id": "change-equipment",
       "domain": "story",
       "operation": "roomState",
-      "status": "planned",
+      "status": "implemented",
       "timing": "discussion-before-story-decision",
       "preconditions": [
         "owner-active",
@@ -633,7 +633,7 @@
       "id": "grant-special",
       "domain": "special",
       "operation": "grantSpecial",
-      "status": "planned",
+      "status": "implemented",
       "timing": "discussion-or-round-after-first-before-turn",
       "preconditions": [
         "owner-active",
@@ -665,7 +665,7 @@
       "id": "cancel-special",
       "domain": "special",
       "operation": "cancelSpecial",
-      "status": "partial",
+      "status": "implemented",
       "timing": "before-target-effect-applied",
       "preconditions": [
         "owner-active",

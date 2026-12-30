@@ -86,11 +86,13 @@ function approvedPlay(v,ctx){
     return place(body,x,y,240,218,scale,compact?0:-4,'',0,(compact?'':anim(spec.motion))+'pointer-events:none;');
   }
   function abilityCompact(e,x,y,w=500){
+    if(approvedIsNewSpecial(e))return approvedSpecialCompact(v,ctx,e,x,y,w);
     const kind=e.effectKind, known=Object.hasOwn(powerVisual,kind), title=String(e.title||'Спецкарта');
     return (known?abilityEmblem(kind,x-w*.44,y,.24,true):'')+
       tag('Спецкарта · '+label(title),x+(known?28:0),y,size(title,24,16,w-65),M,-2,0,w-(known?58:0),'');
   }
   if(ability&&!['reveal','defense','vote','runoff'].includes(v.phase)){
+    if(approvedIsNewSpecial(ability))return approvedSpecialResult(v,ctx,ability);
     const actor=ability.playerId,title=String(ability.title||'Спецкарта'),kind=ability.effectKind,
       spec=Object.hasOwn(powerVisual,kind)?powerVisual[kind]:null,
       privacy=kind==='peek'||kind==='reserve';

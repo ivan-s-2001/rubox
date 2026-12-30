@@ -6,17 +6,18 @@ const same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
 const fail=(errors,path,message)=>errors.push({path,message});
 const idOk=s=>typeof s==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,80}$/.test(s);
 function listCount(doc){return (doc.templates??[]).reduce((n,t)=>n+(Array.isArray(t?.selectors)?t.selectors.length:0)*(Array.isArray(t?.parameterSets)?t.parameterSets.length:0),0);}
-export function validateTemplates(doc){
+export function validateTemplates(doc,{verifiedEffects=VERIFIED_NEW_TEMPLATE_EFFECTS}={}){
  const errors=[];
- if(!obj(doc)||doc.format!=='shlyuz-special-templates'||doc.version!==1||doc.mode!=='draft'||!Array.isArray(doc.templates))return [{path:'special-cards/templates.json',message:'Ожидается версия один, mode=draft, массив шаблонов'}];
+ if(!obj(doc)||doc.format!=='shlyuz-special-templates'||doc.version!==1||!['draft','generated'].includes(doc.mode)||!Array.isArray(doc.templates))return [{path:'special-cards/templates.json',message:'Ожидается версия один, mode=draft или generated, массив шаблонов'}];
  if(Object.keys(doc).some(k=>!['format','version','mode','templates'].includes(k)))fail(errors,'special-cards/templates.json','Неизвестное поле');
  const all=new Set();
  for(const [i,t] of doc.templates.entries()){
   const p='special-cards/templates.json.templates['+i+']';
   const base=obj(t)&&trusted.templates.find(x=>x.id===t.id);
   if(!base||all.has(t.id)){fail(errors,p+'.id','Неизвестный или повторный механический шаблон');continue;}all.add(t.id);
-  const immutable=['id','domain','operation','status','timing','preconditions'];
-  if(Object.keys(t).some(k=>![...immutable,'selectors','parameterSets'].includes(k))||immutable.some(k=>!same(t[k],base[k])))fail(errors,p,'Механика, время и предпосылки утверждены движком и неизменяемы');
+  const immutable=['id','domain','operation','timing','preconditions'];
+  const validStatus=t.status===base.status||doc.mode==='draft'&&['planned','partial'].includes(t.status);
+  if(Object.keys(t).some(k=>![...immutable,'status','selectors','parameterSets'].includes(k))||!validStatus||immutable.some(k=>!same(t[k],base[k])))fail(errors,p,'Механика, время и предпосылки утверждены движком и неизменяемы');
   for(const field of ['selectors','parameterSets']){
    const seen=new Set(),rows=t[field];
    if(!Array.isArray(rows)||!rows.length){fail(errors,p+'.'+field,'Нужен непустой список утверждённых вариантов');continue;}
@@ -28,6 +29,13 @@ export function validateTemplates(doc){
  }
  if(all.size!==14)fail(errors,'special-cards/templates.json.templates','Сохраняются четырнадцать базовых шаблонов; избирательно удаляйте их варианты');
  if(listCount(doc)<40)fail(errors,'special-cards/templates.json.templates','Для полного проекта оставьте не менее сорока различных сочетаний');
+ if(doc.mode==='generated'){
+  if(!verifiedEffects.length)fail(errors,'special-cards/templates.json.mode','Новые механики ещё не прошли проверку; используйте режим эскиза.');
+  if(!errors.length){
+   const available=doc.templates.filter(t=>!storyOnlyTemplate(t.id)).flatMap(t=>t.selectors.flatMap(s=>t.parameterSets.filter(p=>s.legacyEffectId||verifiedEffects.includes(effectIdFor(t,s,p)))));
+   if(available.length<32)fail(errors,'special-cards/templates.json.templates','В классической партии требуется не менее тридцати двух проверенных вариантов');
+  }
+ }
  return errors;
 }
 export function validateSpecialTemplatesFiles(files,manifest){
@@ -52,15 +60,45 @@ function plannedCopy(t,s,p){
   default:return {title:'Проектируемый эффект',description:'Требуется подключение утверждённой механики.',effectText:'Эффект ещё не подключён.'};
  }
 }
+// Every combination maps to one stable registry effect. There is no author
+// script, dynamic executable payload, or duplicate alias in a generated deck.
+const newEffectIds={
+ 'heal|self|illness':'healSelfIllness','heal|other|illness':'healOtherIllness',
+ 'heal|self|injury':'healSelfInjury','heal|other|injury':'healOtherInjury',
+ 'remove-phobia|self|default':'removePhobiaSelf','remove-phobia|other|default':'removePhobiaOther',
+ 'take-baggage|other-chosen|default':'stealInventoryChosen','take-baggage|other-random|default':'stealInventoryRandom',
+ 'remove-vote|other-ban|default':'banVoteOther',
+ 'discover-room|sector-chosen|default':'discoverRoomChosen','discover-room|sector-random|default':'discoverRoomRandom',
+ 'change-supplies|existing-stock|replenish-food':'supplyReplenishFood',
+ 'change-supplies|existing-stock|replenish-water':'supplyReplenishWater',
+ 'change-supplies|existing-stock|replenish-power':'supplyReplenishPower',
+ 'change-supplies|existing-stock|lose-food':'supplyLoseFood',
+ 'change-supplies|existing-stock|lose-water':'supplyLoseWater',
+ 'change-supplies|existing-stock|lose-power':'supplyLosePower',
+ 'change-equipment|existing-equipment|repair-power':'repairPower',
+ 'change-equipment|existing-equipment|repair-water':'repairWater',
+ 'change-equipment|existing-equipment|repair-communications':'repairCommunications',
+ 'change-equipment|existing-equipment|break-power':'breakPower',
+ 'change-equipment|existing-equipment|break-water':'breakWater',
+ 'change-equipment|existing-equipment|break-communications':'breakCommunications',
+ 'grant-special|self|default':'grantSpecialSelf','grant-special|other|default':'grantSpecialOther',
+ 'cancel-special|queued-effect|default':'cancelPendingSpecial'
+};
+export const newTemplateEffectIds=Object.freeze(Object.values(newEffectIds));
+const effectIdFor=(t,s,p)=>s.legacyEffectId??newEffectIds[t.id+'|'+s.id+'|'+p.id]??null;
+export const storyOnlyTemplate=(t)=>['discover-room','change-supplies','change-equipment'].includes(t);
+// Flip only after real rules/story reducer + browser QA verifies these IDs.
+export const VERIFIED_NEW_TEMPLATE_EFFECTS=Object.freeze([...newTemplateEffectIds]);
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619);}return h>>>0;};
-export function generateSpecialCards(doc,{seed=1,limit}={}){
- const errors=validateTemplates(doc);if(errors.length)throw Error(errors.map(x=>x.path+': '+x.message).join('\n'));
+export function generateSpecialCards(doc,{seed=1,limit,verifiedEffects=VERIFIED_NEW_TEMPLATE_EFFECTS}={}){
+ const errors=validateTemplates(doc,{verifiedEffects});if(errors.length)throw Error(errors.map(x=>x.path+': '+x.message).join('\n'));
  if(!Number.isSafeInteger(seed))throw Error('Неверный seed');
  const groups=doc.templates.map(t=>t.selectors.flatMap(s=>t.parameterSets.map(p=>{
   const id='draft-'+t.id+'-'+s.id+'-'+p.id;
   const legacy=s.legacyEffectId&&abilityMeta[s.legacyEffectId];
-  const copy=legacy?{title:legacy.title,description:legacy.description,effectText:legacy.text}:plannedCopy(t,s,p);
-  return {id,templateId:t.id,selectorId:s.id,parameters:structuredClone(p.values),domain:t.domain,operation:legacy?legacy.op:t.operation,scope:legacy?legacy.scope:s.id,preconditions:[...t.preconditions],timing:t.timing,audience:'both',...copy,spokenTitle:copy.title,spokenDescription:copy.description,spokenEffect:copy.effectText,legacyEffectId:legacy?s.legacyEffectId:null,implementation:legacy?'legacy-supported':'requires-server-integration'};
+  const effectId=effectIdFor(t,s,p),meta=effectId&&abilityMeta[effectId],verified=VERIFIED_NEW_TEMPLATE_EFFECTS.includes(effectId);
+  const copy=legacy?{title:legacy.title,description:legacy.description,effectText:legacy.text}:verified&&meta?{title:meta.title,description:meta.description,effectText:meta.text}:plannedCopy(t,s,p);
+  return {id,templateId:t.id,selectorId:s.id,parameters:structuredClone(p.values),domain:t.domain,operation:legacy?legacy.op:t.operation,scope:legacy?legacy.scope:s.id,preconditions:[...t.preconditions],timing:t.timing,audience:'both',...copy,spokenTitle:copy.title,spokenDescription:copy.description,spokenEffect:copy.effectText,effectId,legacyEffectId:legacy?s.legacyEffectId:null,implementation:legacy?'legacy-supported':verified?'server-supported':'requires-server-integration'};
  })).sort((a,b)=>hash(seed+'|'+a.id)-hash(seed+'|'+b.id)||a.id.localeCompare(b.id)));
  const total=groups.reduce((n,a)=>n+a.length,0),n=limit??total;
  if(!Number.isInteger(n)||n<14||n>total)throw Error('Неверный объём проекта');
@@ -68,4 +106,25 @@ export function generateSpecialCards(doc,{seed=1,limit}={}){
  // every mechanical family. Deterministic shuffle inside each family.
  const ordered=[];for(let i=0;ordered.length<total;i++)for(const g of groups)if(g[i])ordered.push(g[i]);
  return ordered.slice(0,n);
+}
+
+/** Runtime deck composition is separate from preview. All author records (legacy and new)
+ * restrict/copy their matching generated effect; only verified new IDs pass.
+ * Throws rather than silently dealing a short or unsupported deck. */
+export function generatedSpecialAbilities(doc,{audience,legacyRecords=[],storyMode=false,secret=true,seed=1,verifiedEffects=VERIFIED_NEW_TEMPLATE_EFFECTS}={}){
+ if(!['family','adult'].includes(audience))throw Error('Неверный режим спецкарт');
+ if(doc.mode!=='generated')throw Error('Генератор спецкарт пока в режиме эскиза');
+ const verified=new Set(verifiedEffects),out={};
+ if(!verified.size)throw Error('Новые механики ещё не прошли проверку; используйте режим эскиза.');
+ const legacyById=new Map(legacyRecords.filter(r=>r.enabled&&(r.audience===audience||r.audience==='both')).map(r=>[r.effectId,r]));
+ for(const c of generateSpecialCards(doc,{seed,verifiedEffects})){
+  if(!c.effectId||Object.hasOwn(out,c.effectId)||storyOnlyTemplate(c.templateId)&&!storyMode||c.templateId==='discover-room'&&!secret)continue;
+  const meta=abilityMeta[c.effectId];
+  if(!meta)continue;
+  if(!c.legacyEffectId&&!verified.has(c.effectId))continue;
+  const record=legacyById.get(c.effectId);if(!record)continue;
+  out[c.effectId]={title:record.title,description:record.description,text:record.effectText};
+ }
+ if(Object.keys(out).length<32)throw Error('Генератор: меньше тридцати двух доступных различных спецкарт; восстановите варианты или отключите спецкарты.');
+ return out;
 }

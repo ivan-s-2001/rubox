@@ -1,3 +1,5 @@
+import {abilityKinds} from '../../ability-catalog.ts';
+import {generatedSpecialAbilities} from './special-template-validator.mjs';
 /** Server-only adapter for a previously validated compiled studio catalogue.
  * Never expose the compiled object itself to LAN clients or accept it in actions. */
 import {compileStory} from '../../story-design/engine.mjs';
@@ -43,13 +45,16 @@ export function studioStoryDefinition(studio,id){
  }
  return definitions.get(id);
 }
-export function studioSpecialProfile(studio,audience,requested='mixed'){
+export function studioSpecialProfile(studio,audience,requested='mixed',options={}){
  const sections=studio.extras.specialCards;
  const abilities=sections.find(x=>x.value.kind==='abilities').value,goals=sections.find(x=>x.value.kind==='goals').value;
  const abilityRecords=abilities.records.filter(x=>x.enabled&&visible(x,audience));
  const goalRecords=goals.records.filter(x=>x.enabled&&visible(x,audience));
  const specialMode=requested==='off'||abilities.mode==='off'?'off':requested==='mixed'&&goals.mode==='mixed'?'mixed':'abilities';
- return {specialMode,abilities:Object.fromEntries(abilityRecords.map(x=>[x.effectId,{title:x.title,description:x.description,text:x.effectText}])),
+ const templates=studio.extras.specialTemplates?.find(x=>x.value.format==='shlyuz-special-templates')?.value;
+ const generated=templates?.mode==='generated'&&specialMode!=='off';
+ const pool=generated?generatedSpecialAbilities(templates,{audience,legacyRecords:abilityRecords,...options}):Object.fromEntries(abilityRecords.filter(x=>abilityKinds.includes(x.effectId)).map(x=>[x.effectId,{title:x.title,description:x.description,text:x.effectText}]));
+ return {specialMode,abilities:pool,
  goals:Object.fromEntries(goalRecords.map(x=>[x.effectId,{title:x.title,descriptionTemplate:x.descriptionTemplate}]))};
 }
 
@@ -69,7 +74,7 @@ export function sessionCatalogView({studio,extension=ACTIVE_EXTENSION,config}){
 export function prepareSessionContent({studio,extension=ACTIVE_EXTENSION,config,players,seed,scenarioId,randomSource}){
  if(studio){
   const selected=studioSelectedScenario(studio,scenarioId,config.storyMode,randomSource??rng(hash("studio-scenario:"+seed)));
-  const studioSpecial=studioSpecialProfile(studio,config.audience,config.specialMode);
+  const studioSpecial=studioSpecialProfile(studio,config.audience,config.specialMode,{storyMode:config.storyMode===true,secret:config.secret!==false,seed:typeof seed==='number'?seed>>>0:hash(String(seed))});
   if(config.storyMode){
    const storyDefinition=studioStoryDefinition(studio,selected.id);
    const cat={id:selected.id,title:selected.title,description:selected.descriptions[config.audience],mood:selected.mood,shelter:"Убежище",threat:"Последнее испытание"};

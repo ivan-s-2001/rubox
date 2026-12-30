@@ -1,5 +1,5 @@
 """Offline studio real browser test. QA_CHROME=/path/to/chrome python content/studio/editor.test.py"""
-import json,os
+import json,os,re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
@@ -105,6 +105,13 @@ def run(p,w):
  assert selector_field.get_by_role('button',name='Вернуть выбранное',exact=True).count()
  selector_field.get_by_role('button',name='Вернуть выбранное',exact=True).click()
  p.locator('#save').click();validate()
+ # The editor changes the whole template runtime mode without editing effect code.
+ original_mode=snap()['files']['special-cards/templates.json']['mode']
+ other_mode='draft' if original_mode=='generated' else 'generated'
+ for mode in [other_mode,original_mode]:
+  p.get_by_role('button',name=re.compile('^Колода:')).click()
+  p.locator('#special-template-mode').select_option(mode);p.locator('#modal-save').click();validate()
+  assert snap()['files']['special-cards/templates.json']['mode']==mode
  # Actual JSON export/import and undo remain local.
  with p.expect_download() as ev:p.locator('#export').click()
  downloaded=Path(ev.value.path());exported=json.loads(downloaded.read_text());assert exported['format']=='shlyuz-studio-pack'

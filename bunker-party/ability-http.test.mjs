@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {startServer} from './runtime.mjs';
+import {loadStudioPack,createActiveStudioRecord} from './content/studio/catalog.mjs';
+const legacyPack=await loadStudioPack();legacyPack.files['special-cards/templates.json'].mode='draft';const legacyRecord=createActiveStudioRecord(legacyPack,{approveFamily:true});
 const ROOT=fileURLToPath(new URL('./public/',import.meta.url));
 function client(base,screen='mobile'){
  let cookie='';return async (a)=>{const r=await fetch(base+'/api',{method:a?'POST':'GET',headers:{'X-Screen':screen,Origin:base,Cookie:cookie},body:a?JSON.stringify(a):undefined});cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie;return {status:r.status,...await r.json()};};
 }
 for(const n of [5,16])test(`HTTP simultaneous ${n} special cards, retry and privacy`,{timeout:30000},async t=>{
- const srv=await startServer({port:0,root:ROOT,voiceConfig:null,narratorSelector:null});t.after(()=>srv.close());
+ const srv=await startServer({port:0,root:ROOT,voiceConfig:null,narratorSelector:null,studioRecord:legacyRecord});t.after(()=>srv.close());
  const base=`http://127.0.0.1:${srv.port}`,tv=client(base,'tv'),p=Array.from({length:n},()=>client(base));let v=await tv();
  const call=async(i,type,x={})=>{const r=await p[i]({type,phaseId:v.phaseId,...x});assert.equal(r.status,200,JSON.stringify(r));v=await tv();return r;};
  for(let i=0;i<n;i++)await call(i,'join',{avatar:i+1,value:`Игрок ${i+1}`});

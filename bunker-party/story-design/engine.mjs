@@ -38,7 +38,11 @@ const NAMED_ROOMS=freeze({
 // a canister of drinking water. Extra condition protects the authored copy.
 const UNIVERSAL_EXTRA_REQUIREMENTS=freeze({'u-filter-decline':['water-filtration']});
 export function capabilityTags(raw){const tags=new Set(raw);return Object.keys(CAPABILITY_SOURCES).filter(key=>CAPABILITY_SOURCES[key].some(set=>set.every(t=>tags.has(t))));}
-const allTags=s=>new Set([...s.tags,...capabilityTags(s.tags)]);
+const STOCK_TAGS=new Set(['stock-food','stock-water','stock-power']);
+// Stock is stored even when equipment is broken, but a stock requirement is
+// satisfied only if the corresponding real source is usable. Phantom stock
+// tags from author effects (or unsupported old data) are never eligible.
+const allTags=s=>new Set([...s.tags.filter(tag=>!STOCK_TAGS.has(tag)||(s.supplies??[]).some(row=>row.stockTag===tag&&row.amount>0&&(row.requiredTags??[row.availableTag]).every(t=>s.tags.includes(t)))),...capabilityTags(s.tags)]);
 function matches(e,s){const tags=allTags(s);return (!e.shelterIds.length||e.shelterIds.includes(s.shelterId))&&e.requires.every(t=>tags.has(t))&&!e.excludes.some(t=>tags.has(t));}
 function distinct(items,ctx){if(uniq(items.map(x=>x.id)).length!==items.length)fail('Повтор идентификатора: '+ctx);}
 function normalizeRooms(s){
@@ -128,12 +132,13 @@ function check(def,state){
  if(state?.storyId!==def?.id||!def.shelters.some(s=>s.id===state.shelterId))fail('Состояние другой истории');
 }
 const shelterOf=(def,s)=>def.shelters.find(x=>x.id===s.shelterId);
-export function createStory(def,{seed=1,shelterId,maxEvents=2}={}){
+export function createStory(def,{seed=1,shelterId,maxEvents=2,resources=false}={}){
  if(![2,3].includes(maxEvents))fail('Только два или три крупных события');
  if(!Number.isSafeInteger(seed))fail('Неверный seed');
  const chosen=shelterId===undefined?pick(def.shelters,seed,'shelter'):def.shelters.find(x=>x.id===shelterId);
  if(!chosen)fail('Неизвестное убежище');
- return freeze({storyId:def.id,shelterId:chosen.id,seed,maxEvents,tags:sorted(chosen.initialTags),secretOpened:false,secretRoomId:null,secretSlot:null,pending:null,spentInventory:[],decisions:[],usedStages:[],finale:null});
+ const state={storyId:def.id,shelterId:chosen.id,seed,maxEvents,tags:sorted(chosen.initialTags),secretOpened:false,secretRoomId:null,secretSlot:null,secretFindings:[],pending:null,spentInventory:[],decisions:[],usedStages:[],finale:null,...(resources?{supplies:[]}:{})};
+ return freeze(resources?discoverSupplies(def,state):state);
 }
 function unavailable(state){if(state.finale)fail('История уже завершена');if(state.pending)fail('Сначала завершите предложенное событие');}
 // Two distinct generic locked doors, selected once. The seed fixes their
@@ -142,12 +147,102 @@ function secretSlots(def,state){
  const rooms=shelterOf(def,state).secretRooms;
  return [...rooms].sort((a,b)=>hash(state.seed+'|secret|'+state.shelterId+'|'+a.id)-hash(state.seed+'|secret|'+state.shelterId+'|'+b.id)||a.id.localeCompare(b.id)).slice(0,2);
 }
+// Keep the first-choice fields for existing clients and the whole list for
+// genuine additional discovery. No undiscovered identity enters public views.
+const findings=state=>state.secretFindings??(state.secretOpened?[{slot:state.secretSlot,id:state.secretRoomId}]:[]);
+function openSlot(def,state,slot){
+ const slots=secretSlots(def,state);
+ if(!Number.isInteger(slot)||slot<0||slot>=slots.length||findings(state).some(r=>r.slot===slot))fail('Неизвестный или уже открытый сектор');
+ const secret=slots[slot],first=!state.secretOpened;
+ const next={...state,secretOpened:true,secretRoomId:first?secret.id:state.secretRoomId,secretSlot:first?slot:state.secretSlot,
+  secretFindings:[...findings(state),{slot,id:secret.id}],tags:sorted([...state.tags,...secret.tags])};
+ return freeze(discoverSupplies(def,next));
+}
 export function openSecret(def,state,slot=0){
  check(def,state);unavailable(state);if(state.secretOpened)fail('Секрет уже открыт');
- const slots=secretSlots(def,state);
- if(!Number.isInteger(slot)||slot<0||slot>=slots.length)fail('Неизвестный закрытый сектор');
- const secret=slots[slot];
- return freeze({...state,secretOpened:true,secretRoomId:secret.id,secretSlot:slot,tags:sorted([...state.tags,...secret.tags])});
+ return openSlot(def,state,slot);
+}
+export function openAdditionalSecret(def,state,slot){
+ check(def,state);unavailable(state);if(!state.secretOpened)fail('Сначала откройте первый сектор');
+ return openSlot(def,state,slot);
+}
+const RESOURCE_CAPS=Object.freeze({food:{cap:'food',title:'Запас пищи'},water:{cap:'water',title:'Запас воды'},power:{cap:'energy',title:'Резерв энергии'},communications:{cap:'communications',title:'Связь'}});
+const roomSupport=(tag,cap,declared)=>CAPABILITY_SOURCES[cap]?.some(group=>group.includes(tag)&&group.every(t=>declared.has(t)))??false;
+function storyRoomSpecs(def,state){
+ const h=shelterOf(def,state);
+ const opened=findings(state).map(x=>h.secretRooms.find(r=>r.id===x.id)).filter(Boolean);
+ const declared=new Set([...h.initialTags,...opened.flatMap(r=>r.tags)]);
+ return [...h.rooms.map(r=>({id:r.id,title:r.title,tags:r.availabilityTag?[r.availabilityTag]:[],secret:false})),
+  ...opened.map(r=>({id:r.id,title:r.title,tags:r.tags,secret:true}))].map(r=>({...r,available:r.tags.every(t=>state.tags.includes(t)),
+    support:Object.fromEntries(Object.entries(RESOURCE_CAPS).map(([id,{cap}])=>[id,r.tags.filter(tag=>roomSupport(tag,cap,declared))]))}));
+}
+function discoverSupplies(def,state){
+ if(!state.supplies)return state;
+ const supplies=[...state.supplies],tags=[...state.tags];
+ for(const id of ['food','water','power']){
+  if(supplies.some(r=>r.id===id))continue;
+  const room=storyRoomSpecs(def,state).find(r=>r.available&&r.support[id].length&&state.tags.includes(r.support[id][0]));
+  if(!room)continue;
+  const stockTag='stock-'+id,availableTag=room.support[id][0];
+  supplies.push({id,title:RESOURCE_CAPS[id].title,amount:2,max:3,roomId:room.id,availableTag,requiredTags:[...room.tags],stockTag});tags.push(stockTag);
+ }
+ return {...state,supplies,tags:sorted(tags)};
+}
+function supplyAvailability(def,state,row){return storyRoomSpecs(def,state).some(r=>r.id===row.roomId&&r.available)&&state.tags.includes(row.availableTag);}
+function syncSupplyEffects(state,nextTags){
+ if(!state.supplies)return {};
+ return {supplies:state.supplies.map(row=>{
+  const positive=nextTags.includes(row.stockTag);
+  return {...row,amount:!positive?0:row.amount===0?1:row.amount};
+ })};
+}
+/** A legal room/resource target is always based on already known concrete
+ * shelter data. The ordinary collective ballot is never modified mid-decision. */
+/** Deal-time capability check uses the entire authored possibility set of
+ * the public shelter, not the seed-selected sealed slots. Two games with the
+ * same shelter and settings therefore never disclose secret contents through
+ * the dealt special-card pool. */
+export function storyResourcePossible(def,state,op,{resource,includeSecrets=false}={}){
+ check(def,state);
+ const h=shelterOf(def,state);
+ if(op==='discoverSecret')return includeSecrets&&h.secretRooms.length>=2;
+ if(!['supplies','roomRepair','roomBreak'].includes(op)||!Object.hasOwn(RESOURCE_CAPS,resource))return false;
+ if(op==='supplies'&&resource==='communications')return false;
+ const secrets=includeSecrets?h.secretRooms:[];
+ const declared=new Set([...h.initialTags,...secrets.flatMap(r=>r.tags)]);
+ const candidates=[...h.rooms.flatMap(r=>r.availabilityTag?[r.availabilityTag]:[]),...secrets.flatMap(r=>r.tags)];
+ return candidates.some(tag=>roomSupport(tag,RESOURCE_CAPS[resource].cap,declared));
+}
+export function storyResourceOptions(def,state,op,{resource,delta}={}){
+ check(def,state);if(state.pending||state.finale)return [];
+ if(op==='discoverSecret')return state.secretOpened?secretSlots(def,state).flatMap((_,i)=>findings(state).some(r=>r.slot===i)?[]:[{cardId:'secret-slot-'+(i+1),label:'Закрытый сектор '+(i+1)}]):[];
+ if(op==='supplies'){
+  if(delta!==1&&delta!==-1)return [];
+  return (state.supplies??[]).filter(row=>row.id===resource&&supplyAvailability(def,state,row)&&row.amount+delta>=0&&row.amount+delta<=row.max).map(row=>({cardId:row.id,label:row.title+' · '+row.amount+' из '+row.max}));
+ }
+ if(op!=='roomRepair'&&op!=='roomBreak'||!RESOURCE_CAPS[resource])return [];
+ return storyRoomSpecs(def,state).flatMap(room=>{
+  const candidates=room.support[resource],missing=room.tags.filter(tag=>!state.tags.includes(tag));
+  const tag=op==='roomRepair'&&missing.length===1&&candidates.includes(missing[0])?missing[0]:op==='roomBreak'&&room.available?candidates[0]:null;
+  return tag?[{cardId:room.id,label:room.title}]:[];
+ });
+}
+export function applyStoryResource(def,state,op,params,cardId){
+ check(def,state);unavailable(state);
+ if(!storyResourceOptions(def,state,op,params).some(o=>o.cardId===cardId))fail('Сектор или ресурс сейчас недоступен');
+ if(op==='discoverSecret'){
+  const slot=Number(cardId.split('-').at(-1))-1,next=openAdditionalSecret(def,state,slot),room=publicStoryView(def,next).rooms.find(r=>r.secret&&r.slot===slot);
+  return freeze({state:next,event:{slotId:cardId,roomId:room.id,title:room.title,text:room.description}});
+ }
+ if(op==='supplies'){
+  const row=state.supplies.find(r=>r.id===cardId),amount=row.amount+params.delta;
+  const tags=amount>0?sorted([...state.tags,row.stockTag]):state.tags.filter(t=>t!==row.stockTag);
+  return freeze({state:{...state,tags,supplies:state.supplies.map(r=>r.id===cardId?{...r,amount}:r)},event:{resourceId:row.id,title:row.title,delta:params.delta,amount,text:row.title+': '+amount+' из '+row.max+' условных единиц.'}});
+ }
+ const room=storyRoomSpecs(def,state).find(r=>r.id===cardId),repair=op==='roomRepair',tag=repair?room.tags.find(t=>!state.tags.includes(t)):room.support[params.resource][0];
+ const tags=repair?sorted([...state.tags,tag]):state.tags.filter(t=>t!==tag);
+ const next=discoverSupplies(def,{...state,tags});
+ return freeze({state:next,event:{roomId:room.id,title:room.title,available:repair,text:room.title+(repair?' снова работает.':' временно не работает.')}});
 }
 export function eligibleEvents(def,state,stage){
  check(def,state);if(!STAGES.includes(stage))fail('Неизвестный этап');
@@ -179,7 +274,7 @@ export function offerEvent(def,state,stage){
  const event=pool.length?pick(pool,state.seed,state.shelterId+'|'+stage+'|'+state.decisions.map(d=>d.eventId+':'+d.optionId).join('|')):fallbackEvent(stage);
  return freeze({...state,pending:{eventId:event.id,stage,contribution:null}});
 }
-function secretTags(def,s){return s.secretOpened?(shelterOf(def,s).secretRooms.find(r=>r.id===s.secretRoomId)?.tags??[]):[];}
+function secretTags(def,s){return findings(s).flatMap(x=>shelterOf(def,s).secretRooms.find(r=>r.id===x.id)?.tags??[]);}
 function publicCardRecord(publicView,playerId,cardId){
  if(!publicView||['me','votes','seed','game','privateCards'].some(k=>own(publicView,k))||!Array.isArray(publicView.players))fail('Требуется публичное представление');
  const player=publicView.players.find(p=>p.id===playerId);
@@ -237,9 +332,9 @@ export function resolveEvent(def,state,eventId,optionIndex,{publicView,cardRefs=
  const spent=contribution?.categoryId==='inventory'&&option.contribution.consumeInventory?[...state.spentInventory,contribution.cardId]:state.spentInventory;
  // Effects cannot invent physical rooms. Raw state records authored outcome
  // tags. Room view only reads actual declared room ids and discovery result.
- const newTags=sorted([...state.tags.filter(t=>!option.removes.includes(t)),...option.adds]);
+ const newTags=sorted([...state.tags.filter(t=>!option.removes.includes(t)),...option.adds]).filter(tag=>!STOCK_TAGS.has(tag)||(state.supplies??[]).some(row=>row.stockTag===tag));
  const decision={eventId,stage:event.stage,optionId:option.id,label:option.label,cost:option.cost,consequence:option.consequence,adds:[...option.adds],removes:[...option.removes],arguments:args,...(contribution?{contribution}:{}),...(access.source?{accessSource:access.source}:{})};
- return freeze({...state,tags:newTags,pending:null,spentInventory:spent,decisions:[...state.decisions,decision],usedStages:[...state.usedStages,event.stage]});
+ return freeze({...state,...syncSupplyEffects(state,newTags),tags:newTags,pending:null,spentInventory:spent,decisions:[...state.decisions,decision],usedStages:[...state.usedStages,event.stage]});
 }
 const FALLBACK_FINALE=freeze({id:'fallback-finale',title:'Последнее испытание',description:'Как обе группы применят уже открытые сведения и договорённости в следующем совместном шаге?',requires:[],options:[]});
 export function finishStory(def,state){
@@ -255,8 +350,9 @@ export function publicStoryView(def,state){
  check(def,state);const shelter=shelterOf(def,state),tags=new Set(state.tags);
  const roomCaps=r=>Object.entries(CAPABILITY_SOURCES).filter(([,groups])=>groups.some(group=>group.includes(r)&&group.every(tag=>tags.has(tag)))).map(([key])=>key);
  const rooms=shelter.rooms.map(r=>{const available=!r.availabilityTag||tags.has(r.availabilityTag);return {id:r.id,title:r.title,description:r.description,available,status:available?'available':'disabled',capabilities:available?roomCaps(r.availabilityTag??r.id):[]}});
- for(let i=0;i<secretSlots(def,state).length;i++)if(!state.secretOpened||state.secretSlot!==i)rooms.push({id:'secret-slot-'+(i+1),slot:i,title:'Закрытый сектор '+(i+1),description:state.secretOpened?'Открытие второго сектора не предусмотрено.':'Содержимое пока неизвестно.',available:false,status:'locked',selectable:!state.secretOpened,capabilities:[]});
- if(state.secretOpened&&state.secretRoomId){const secret=shelter.secretRooms.find(r=>r.id===state.secretRoomId);if(secret)rooms.push({id:secret.id,title:secret.title,description:secret.description,available:secret.tags.every(t=>tags.has(t)),status:secret.tags.every(t=>tags.has(t))?'discovered':'disabled',capabilities:uniq(secret.tags.flatMap(roomCaps)),secret:true,slot:state.secretSlot});}
+ const discovered=findings(state);
+ for(let i=0;i<secretSlots(def,state).length;i++)if(!discovered.some(x=>x.slot===i))rooms.push({id:'secret-slot-'+(i+1),slot:i,title:'Закрытый сектор '+(i+1),description:state.secretOpened?'Содержимое пока неизвестно. Может быть открыт спецкартой.':'Содержимое пока неизвестно.',available:false,status:'locked',selectable:!state.secretOpened,capabilities:[]});
+ for(const opened of discovered){const secret=shelter.secretRooms.find(r=>r.id===opened.id);if(secret)rooms.push({id:secret.id,title:secret.title,description:secret.description,available:secret.tags.every(t=>tags.has(t)),status:secret.tags.every(t=>tags.has(t))?'discovered':'disabled',capabilities:secret.tags.every(t=>tags.has(t))?uniq(secret.tags.flatMap(roomCaps)):[],secret:true,slot:opened.slot});}
  const layout=shelter.topology;
  let map=null;
  if(layout){
@@ -269,6 +365,7 @@ export function publicStoryView(def,state){
  }
  const pending=state.pending?eventById(def,state,state.pending.eventId):null;
  return freeze({storyId:state.storyId,shelterId:shelter.id,shelterTitle:shelter.title,rooms,topology:map,capabilities:capabilityTags(state.tags),secretOpened:state.secretOpened,
+  ...(state.supplies?{supplies:state.supplies.map(row=>({id:row.id,title:row.title,amount:row.amount,max:row.max,roomId:row.roomId,available:supplyAvailability(def,state,row)}))}:{}),
   pending:pending?{id:pending.id,title:pending.title,description:pending.description,stage:pending.stage,options:pending.options.map(o=>({id:o.id,label:o.label,cost:o.cost,...accessOption(state,o)})),contribution:state.pending.contribution?clone(state.pending.contribution):null}:null,
   decisions:state.decisions.map(d=>({eventId:d.eventId,stage:d.stage,optionId:d.optionId,label:d.label,cost:d.cost,consequence:d.consequence,arguments:clone(d.arguments),...(d.contribution?{contribution:clone(d.contribution)}:{}),...(d.accessSource?{accessSource:d.accessSource}:{})})),
   finale:state.finale?clone(state.finale):null});

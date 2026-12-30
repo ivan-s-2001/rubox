@@ -38,7 +38,7 @@ function integrity(g){
 }
 test('47 meaningful active cards and no duplicates in 32 dealt cards; off zero',()=>{
  assert.equal(abilityKinds.length,47);
- assert.equal(new Set(Object.values(abilityMeta).map(x=>x.title)).size,47);
+ assert.equal(new Set(abilityKinds.map(k=>abilityMeta[k].title)).size,47);
  for(const n of [4,5,16])for(const mode of ['abilities','mixed','off'])for(let seed=0;seed<5;seed++){
   const t=table(n,{specialMode:mode},seed),dealt=t.g.players.flatMap(p=>p.abilities.map(a=>a.kind));
   assert.equal(dealt.length,mode==='off'?0:n*2);

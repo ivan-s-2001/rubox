@@ -269,6 +269,12 @@
    if(own(draft,'description'))$('fields').append(btn('Убрать описание',()=>{delete draft.description;mark();renderFields();},'danger'));
   }
   if(path.startsWith('rules/')&&!locked){if(!own(draft,'leadVariants'))$('fields').append(btn('+ Варианты вступления',()=>{draft.leadVariants=[];mark();renderFields();}));if(!own(draft,'titleVariants'))$('fields').append(btn('+ Варианты заголовка',()=>{draft.titleVariants=[];mark();renderFields();}));}
+  if(path==='special-cards/templates.json'&&!locked){
+   const mode=files()[path].mode,modeLabel=mode==='generated'?'Генеративная колода':'Совместимая старая колода';
+   $('fields').append(btn('Колода: '+modeLabel,()=>{const sel=el('select','',{id:'special-template-mode'});
+    sel.append(el('option','Генеративная: проверенные механики',{value:'generated'}),el('option','Старая: совместимость',{value:'draft'}));sel.value=mode;
+    modal('Режим генератора',[el('p','Новый набор создаётся из конечных проверенных сочетаний. Старый режим использует совместимую колоду.'),el('label','Колода',{for:'special-template-mode'}),sel],()=>{if(dirty)throw Error('Сначала сохраните запись.');snapshot();files()[path].mode=sel.value;persisted();});}));
+  }
   if(path.startsWith('special-cards/')&&path!=='special-cards/templates.json'&&!locked)$('fields').append(btn('Режим всего набора',()=>{const sel=el('select','',{id:'special-mode'}),opts=files()[path].kind==='goals'?['mixed','off']:['enabled','off'];for(const o of opts)sel.append(el('option',translations[o]||o,{value:o}));sel.value=files()[path].mode;modal('Режим набора спецкарт',[el('label','Режим',{for:'special-mode'}),sel],()=>{if(dirty)throw Error('Сначала сохраните запись.');snapshot();files()[path].mode=sel.value;persisted();});}));
   if(path.startsWith('narrator/')&&draft.conditions===undefined&&!locked)$('fields').append(btn('+ Условия реплики',()=>{draft.conditions={};mark();renderFields();}));
   if(path.startsWith('narrator/')&&obj(draft.conditions)&&!locked){$('fields').append(btn('Убрать все условия',()=>{delete draft.conditions;mark();renderFields();},'danger'));for(const k of ['anonymousVote','hasVote','storyMode'])if(!own(draft.conditions,k))$('fields').append(btn('Добавить условие: '+labels[k],()=>{draft.conditions[k]=true;mark();renderFields();}));}

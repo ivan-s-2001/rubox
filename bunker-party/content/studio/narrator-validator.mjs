@@ -1,7 +1,8 @@
 // Authoring validation only. Server runtime still owns effect execution, privacy
 // and actual timing. These helpers cannot execute author data as code.
-import {abilityMeta} from '../../ability-catalog.ts';
+import {abilityMeta,abilityKinds,powerParams} from '../../ability-catalog.ts';
 import directorContract from './narrator-contract.json' with {type:'json'};
+import {generatedSpecialAbilities} from './special-template-validator.mjs';
 import {familyTextAllowed} from '../family-text.mjs';
 import {AUDIO_MANIFEST} from '../../public/audio-manifest.js';
 import audioBaseline from './audio-provenance-baseline.json' with {type:'json'};
@@ -92,6 +93,11 @@ export function compileNarrator(files,manifest){
 export function immutableAbilityEffect(effectId){
  const a=own(abilityMeta,effectId)?abilityMeta[effectId]:null;if(!a)return null;
  const op=a.op;
+ if(!abilityKinds.includes(effectId)){
+  const timing=op==='cancelSpecial'?'active-before-pending-flush':op==='voteBan'?'discussion-or-story-result-before-ordinary-vote':'discussion-or-story-result-or-round-after-first-before-turn';
+  const visibility=op==='grantSpecial'?'private-owner-result-public-ack':['heal','removePhobia','stealInventory','discoverSecret','supplies','roomRepair','roomBreak'].includes(op)?'public-result':'public-effect-no-hidden-values';
+  return {kind:op,scope:a.scope,timing,visibility,...powerParams(effectId)};
+ }
  return {kind:op,scope:a.scope,timing:op.startsWith('vote')?'discussion-before-ordinary-vote':op==='peek'||op==='reserve'?'active-stage-except-elimination':'discussion-or-round-after-first-before-turn',visibility:['peek','reserve'].includes(op)?'private-owner-result-public-ack':op==='reveal'||op==='discover'?'public-result':'public-effect-no-hidden-values'};
 }
 export function immutableGoalEffect(id){return ['together','outlast','sponsor'].includes(id)?{kind:id,target:'other-player',timing:'final',visibility:'owner-private-until-final'}:null;}
@@ -129,7 +135,15 @@ export function validateSpecialCardFiles(files,manifest){
     if(typeof r.descriptionTemplate==='string'&&((r.descriptionTemplate.match(/\{targetName\}/g)||[]).length!==1||/[{}]/.test(r.descriptionTemplate.replace('{targetName}',''))))issue(errors,p+'.descriptionTemplate','Разрешён только один приватный placeholder {targetName}');
    }
   }
-  if(ability&&g.mode==='enabled')for(const [mode,counts] of Object.entries(enabled))if(counts.size<32)issue(errors,path+'.records','Нужно не менее тридцати двух уникальных активных эффектов для '+mode+' (или явно отключить спецкарты)');
+  if(ability&&g.mode==='enabled'){
+   const templates=asMap(files).get('special-cards/templates.json');
+   for(const [mode,counts] of Object.entries(enabled)){
+    if(templates?.mode==='generated'){
+     try{generatedSpecialAbilities(templates,{audience:mode,legacyRecords:g.records,storyMode:false});}
+     catch(err){issue(errors,path+'.records',String(err.message)+' Режим: '+mode);}
+    }else if([...counts].filter(k=>abilityKinds.includes(k)).length<32)issue(errors,path+'.records','Нужно не менее тридцати двух уникальных активных эффектов для '+mode+' (или явно отключить спецкарты)');
+   }
+  }
   if(goal&&g.mode==='mixed')for(const [mode,counts] of Object.entries(enabled))if(!counts.size)issue(errors,path+'.records','В режиме целей нужна хотя бы одна цель для '+mode+' или goals.mode=off');
  }
  for(const g of ['abilities','goals'])if(!seen.has(g))issue(errors,'manifest.specialCards','Отсутствует список '+g);
@@ -140,7 +154,9 @@ export function compileSpecialCards(files,manifest,audience='family'){
  if(!['family','adult'].includes(audience))throw Error('Неверный режим');
  const map=asMap(files),[abilities,goals]=['abilities','goals'].map(k=>map.get('special-cards/'+k+'.json'));
  const select=g=>g.records.filter(r=>r.enabled&&modesFor(r.audience).includes(audience));
- return abilities.mode==='off'?{specialMode:'off',abilities:[],goals:[]}:{specialMode:goals.mode==='mixed'?'mixed':'abilities',abilities:structuredClone(select(abilities)),goals:goals.mode==='mixed'?structuredClone(select(goals)):[]};
+ const templates=map.get('special-cards/templates.json');
+ const eligible=abilities.mode==='off'?[]:templates?.mode==='generated'?Object.keys(generatedSpecialAbilities(templates,{audience,legacyRecords:abilities.records,storyMode:false})):abilityKinds;
+ return abilities.mode==='off'?{specialMode:'off',abilities:[],goals:[]}:{specialMode:goals.mode==='mixed'?'mixed':'abilities',abilities:structuredClone(select(abilities).filter(r=>eligible.includes(r.effectId))),goals:goals.mode==='mixed'?structuredClone(select(goals)):[]};
 }
 // Optional import validators: no external URLs or new media binaries accepted.
 function expectedProvenance(file){return audioBaseline.assets[file]??null;}

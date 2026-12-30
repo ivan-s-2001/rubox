@@ -1,7 +1,8 @@
 /** Original game-specific card design. Every title corresponds to a real rule. */
-export type PowerOp = 'reveal'|'reroll'|'swap'|'peek'|'reserve'|'voteBoost'|'voteShield'|'voteDeflect'|'voteCancelBoost'|'voteBanBoost'|'discover';
+export type PowerOp = 'reveal'|'reroll'|'swap'|'peek'|'reserve'|'voteBoost'|'voteShield'|'voteDeflect'|'voteCancelBoost'|'voteBanBoost'|'discover'|'heal'|'removePhobia'|'stealInventory'|'voteBan'|'grantSpecial'|'cancelSpecial'|'discoverSecret'|'supplies'|'roomRepair'|'roomBreak';
 export type PowerScope = 'selfExact'|'otherExact'|'selfRandom'|'otherRandom'|'selfPair'|'otherPair'|'selfAll'|'otherAll'|'mutualExact'|'mutualRandom'|'categoryOther'|'categoryAll'|'everyoneRandom'|'pairShared'|'allShared'|'rotateThree'|'rotateAll'|'chosenPlus'|'categoryReserve'|'categoryReservePair'|'selfVote'|'otherVote'|'none'|'next'|'all'|'last';
-type Meta = {title:string;description:string;text:string;op:PowerOp;scope:PowerScope};
+export type PowerParams={healthKind?:'condition'|'injury';resource?:'food'|'water'|'power'|'communications';delta?:1|-1};
+type Meta = {title:string;description:string;text:string;op:PowerOp;scope:PowerScope;params?:PowerParams};
 export const abilityMeta = {
  revealOwn:{title:'Козырь на стол',description:'Откройте ещё одну свою закрытую характеристику, кроме профессии.',text:'Дополнительную характеристику теперь видят все.',op:'reveal',scope:'selfExact'},
  revealOther:{title:'Без секретов',description:'Выберите участника и одну его закрытую характеристику, кроме профессии. Она станет видна всем.',text:'Теперь все видят дополнительную характеристику участника.',op:'reveal',scope:'otherExact'},
@@ -50,6 +51,36 @@ export const abilityMeta = {
  discoverNext:{title:'Внеочередная разведка',description:'Откройте для всей группы следующее ещё скрытое условие убежища.',text:'Следующее условие убежища открыто раньше срока.',op:'discover',scope:'next'},
  discoverAll:{title:'Полный технический отчёт',description:'Откройте все оставшиеся скрытые условия убежища (не менее двух).',text:'Все оставшиеся условия убежища открыты раньше срока.',op:'discover',scope:'all'},
  discoverLast:{title:'Запечатанный конверт',description:'Откройте последнее, ещё не раскрытое условие убежища, если оно не является следующим по очереди.',text:'Последнее условие убежища открыто раньше срока.',op:'discover',scope:'last'},
+ // New reviewed effect variants. Registry membership alone never enables dealing;
+ // the generated template profile and legal engine options both gate them.
+ healSelfIllness:{title:'Медпункт',description:'Излечите уже открытое заболевание своего персонажа.',text:'Открытая карта здоровья обновлена.',op:'heal',scope:'selfExact',params:{healthKind:'condition'}},
+ healOtherIllness:{title:'Врачебная помощь',description:'Выберите участника с открытым заболеванием. Его состояние будет улучшено.',text:'Открытая карта здоровья участника обновлена.',op:'heal',scope:'otherExact',params:{healthKind:'condition'}},
+ healSelfInjury:{title:'Перевязочная',description:'Вылечите открытую травму своего персонажа.',text:'Открытая травма вылечена.',op:'heal',scope:'selfExact',params:{healthKind:'injury'}},
+ healOtherInjury:{title:'Полевой медик',description:'Вылечите открытую травму выбранного участника.',text:'Открытая травма участника вылечена.',op:'heal',scope:'otherExact',params:{healthKind:'injury'}},
+ removePhobiaSelf:{title:'Второе дыхание',description:'Снимите свою уже открытую фобию.',text:'Открытая фобия снята.',op:'removePhobia',scope:'selfExact'},
+ removePhobiaOther:{title:'Без паники',description:'Выберите участника с открытой фобией. Помогите её преодолеть.',text:'Открытая фобия участника снята.',op:'removePhobia',scope:'otherExact'},
+ stealInventoryChosen:{title:'Перераспределение',description:'Получите открытый неизрасходованный предмет выбранного участника. Предмет не копируется.',text:'Открытый предмет передан другому владельцу.',op:'stealInventory',scope:'otherExact'},
+ stealInventoryRandom:{title:'Случайная находка',description:'Получите один случайный открытый неизрасходованный предмет другого участника.',text:'Открытый предмет передан другому владельцу.',op:'stealInventory',scope:'otherRandom'},
+ banVoteOther:{title:'Отведённый бюллетень',description:'Выбранный участник пропускает ближайшее обычное голосование, если сохраняется допустимый выбор.',text:'Участник пропустит ближайшее обычное голосование.',op:'voteBan',scope:'otherVote'},
+ discoverRoomChosen:{title:'Вторая дверь',description:'Выберите ещё закрытый сектор. Он откроется для группы; вместимость убежища не изменится.',text:'Открыт дополнительный сектор убежища.',op:'discoverSecret',scope:'selfExact'},
+ discoverRoomRandom:{title:'Секретный отсек',description:'Откройте случайный из оставшихся закрытых секторов убежища. Вместимость не изменится.',text:'Открыт дополнительный сектор убежища.',op:'discoverSecret',scope:'selfRandom'},
+ supplyReplenishFood:{title:'Продовольственный резерв',description:'Восстановите одну единицу существующего запаса еды, если в нём есть место.',text:'Доступный запас еды увеличен.',op:'supplies',scope:'none',params:{resource:'food',delta:1}},
+ supplyReplenishWater:{title:'Запас воды',description:'Восстановите одну единицу существующего запаса воды, если в нём есть место.',text:'Доступный запас воды увеличен.',op:'supplies',scope:'none',params:{resource:'water',delta:1}},
+ supplyReplenishPower:{title:'Запас питания',description:'Восстановите одну единицу существующего запаса питания, если в нём есть место.',text:'Доступный запас питания увеличен.',op:'supplies',scope:'none',params:{resource:'power',delta:1}},
+ supplyLoseFood:{title:'Недостача еды',description:'Убрать одну единицу существующего запаса еды.',text:'Доступный запас еды уменьшен.',op:'supplies',scope:'none',params:{resource:'food',delta:-1}},
+ supplyLoseWater:{title:'Утечка запаса',description:'Убрать одну единицу существующего запаса воды.',text:'Доступный запас воды уменьшен.',op:'supplies',scope:'none',params:{resource:'water',delta:-1}},
+ supplyLosePower:{title:'Разряд резерва',description:'Убрать одну единицу существующего запаса питания.',text:'Доступный запас питания уменьшен.',op:'supplies',scope:'none',params:{resource:'power',delta:-1}},
+ repairPower:{title:'Возврат питания',description:'Верните в работу подходящее отключённое оборудование питания.',text:'Оборудование питания восстановлено.',op:'roomRepair',scope:'selfExact',params:{resource:'power'}},
+ repairWater:{title:'Водоснабжение восстановлено',description:'Верните в работу подходящее отключённое оборудование водоснабжения.',text:'Оборудование водоснабжения восстановлено.',op:'roomRepair',scope:'selfExact',params:{resource:'water'}},
+ repairCommunications:{title:'Связь восстановлена',description:'Верните в работу подходящее отключённое оборудование связи.',text:'Оборудование связи восстановлено.',op:'roomRepair',scope:'selfExact',params:{resource:'communications'}},
+ breakPower:{title:'Отказ питания',description:'Отключите подходящее действующее оборудование питания.',text:'Оборудование питания отключено.',op:'roomBreak',scope:'selfExact',params:{resource:'power'}},
+ breakWater:{title:'Отказ водоснабжения',description:'Отключите подходящее действующее оборудование водоснабжения.',text:'Оборудование водоснабжения отключено.',op:'roomBreak',scope:'selfExact',params:{resource:'water'}},
+ breakCommunications:{title:'Потеря связи',description:'Отключите подходящее действующее оборудование связи.',text:'Оборудование связи отключено.',op:'roomBreak',scope:'selfExact',params:{resource:'communications'}},
+ grantSpecialSelf:{title:'Запасное распоряжение',description:'Получите ещё одну не выданную спецкарту из резерва.',text:'Из резерва выдана дополнительная спецкарта.',op:'grantSpecial',scope:'selfExact'},
+ grantSpecialOther:{title:'Поручение союзнику',description:'Выдайте выбранному участнику одну не выданную спецкарту из резерва.',text:'Из резерва выдана дополнительная спецкарта.',op:'grantSpecial',scope:'otherExact'},
+ cancelPendingSpecial:{title:'Отзыв распоряжения',description:'Отмените один подтверждённый ещё не применившийся специальный эффект. Уже сыгранное действие не отменяется.',text:'Ожидающий специальный эффект отменён.',op:'cancelSpecial',scope:'none'},
 } as const satisfies Record<string,Meta>;
 export type AbilityKind = keyof typeof abilityMeta;
-export const abilityKinds = Object.keys(abilityMeta) as AbilityKind[];
+export const allAbilityKinds = Object.keys(abilityMeta) as AbilityKind[];
+export const abilityKinds = allAbilityKinds.slice(0,47); // stable explicit legacy path
+export function powerParams(kind:AbilityKind):PowerParams {return (abilityMeta[kind] as Meta).params??{};}

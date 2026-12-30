@@ -1,4 +1,5 @@
-import {compileStory,createStory,publicStoryView,offerEvent,eligibleEvents,openSecret,resolveEvent,offerContribution,finishStory} from './engine.mjs';
+import {abilityMeta} from "../ability-catalog.ts";
+import {compileStory,createStory,publicStoryView,offerEvent,eligibleEvents,openSecret,storyResourceOptions,storyResourcePossible,applyStoryResource,resolveEvent,offerContribution,finishStory} from './engine.mjs';
 import s05 from './story-05.json' with {type:'json'};
 import s13 from './story-13.json' with {type:'json'};
 import s23 from './story-23.json' with {type:'json'};
@@ -22,8 +23,8 @@ export const supportsStory=id=>definitions.has(id);
 const def=story=>story.definition??definitions.get(story.state.storyId);
 function firstEventStage(story){
  if(!story.state.secretOpened)return 'early';
- const d=def(story),eligible=eligibleEvents(d,story.state,'mid'),secret=d.shelters.find(s=>s.id===story.state.shelterId)?.secretRooms.find(r=>r.id===story.state.secretRoomId);
- const relevant=eligible.some(e=>!e.universal&&e.requires.some(t=>secret?.tags.includes(t)));
+ const d=def(story),eligible=eligibleEvents(d,story.state,'mid'),secrets=d.shelters.find(s=>s.id===story.state.shelterId)?.secretRooms.filter(r=>(story.state.secretFindings??[{id:story.state.secretRoomId}]).some(x=>x.id===r.id))??[];
+ const relevant=eligible.some(e=>!e.universal&&e.requires.some(t=>secrets.some(r=>r.tags.includes(t))));
  // Most secret-dependent eligible paths reach the mid-stage branch, but not
  // every run: the original early incident is still possible.
  const draw=(Math.imul(story.state.seed^0x9e3779b9,2654435761)>>>0)%3;
@@ -33,7 +34,7 @@ function firstEventStage(story){
 export function createLiveStory(id,seed,{secret=true,definition:authored}={}){
  const definition=authored??definitions.get(id);if(!definition)return null;
  if(definition.id!==id)throw Error('Каталог сюжета не соответствует выбранной катастрофе.');
- return {state:createStory(definition,{seed,maxEvents:2}),...(authored?{definition:authored}:{}),secret,handledRounds:[],ballot:null,result:null};
+ return {state:createStory(definition,{seed,maxEvents:2,resources:true}),...(authored?{definition:authored}:{}),secret,handledRounds:[],ballot:null,result:null};
 }
 export function storyWorld(story){return publicStoryView(def(story),story.state);}
 export function setupStoryScenario(cat,population,story){
@@ -94,7 +95,7 @@ export function storyResolve(story,round,hash,publicView){
  if(b.kind==='secret'){
   const slot=storyWorld(story).rooms.find(r=>r.id===selected.id).slot;
   story.state=openSecret(def(story),story.state,slot);
-  const discovered=storyWorld(story).rooms.find(r=>r.secret);
+  const discovered=storyWorld(story).rooms.find(r=>r.secret&&r.slot===slot);
   consequence=discovered.title+'. '+discovered.description;
  }else{
   story.state=resolveEvent(def(story),story.state,b.id,b.options.findIndex(o=>o.id===selected.id),{publicView});
@@ -113,4 +114,26 @@ export function projectStory(story,eligibleIds){
  if(!story)return null;
  const w=storyWorld(story),b=story.ballot;
  return {...w,spentInventory:[...story.state.spentInventory],rooms:story.secret?w.rooms:w.rooms.filter(r=>r.status!=='locked'),ballot:b?{kind:b.kind,id:b.id,options:structuredClone(b.options),submitted:Object.keys(b.choices).length,eligible:eligibleIds.length,submittedIds:eligibleIds.filter(id=>Object.hasOwn(b.choices,id))}:null,result:story.result?structuredClone(story.result):null};
+}
+
+const STORY_OPERATIONS=new Set(['discoverSecret','supplies','roomRepair','roomBreak']);
+function storySpecialSpec(kind){
+ const spec=Object.hasOwn(abilityMeta,kind)?abilityMeta[kind]:null;
+ return spec&&STORY_OPERATIONS.has(spec.op)?{op:spec.op,...spec.params}:null;
+}
+export function storySpecialPossible(story,kind){
+ const spec=storySpecialSpec(kind);
+ return !!(story&&spec&&storyResourcePossible(def(story),story.state,spec.op,{...spec,includeSecrets:story.secret===true}));
+}
+export function storySpecialOptions(story,kind){
+ const spec=storySpecialSpec(kind);
+ if(!story||!spec||story.ballot||story.state.pending||story.state.finale||spec.op==='discoverSecret'&&!story.secret)return [];
+ return storyResourceOptions(def(story),story.state,spec.op,spec);
+}
+export function applyStorySpecial(story,kind,cardId){
+ const spec=storySpecialSpec(kind);
+ if(!spec||!storySpecialOptions(story,kind).some(option=>option.cardId===cardId))throw Error('Сектор или ресурс сейчас недоступен. Спецкарта не потрачена.');
+ const {state,event}=applyStoryResource(def(story),story.state,spec.op,spec,cardId);
+ story.state=state;
+ return event;
 }

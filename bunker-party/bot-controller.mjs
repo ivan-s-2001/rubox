@@ -3,7 +3,7 @@
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 const pick=(xs,key)=>xs.length?xs[hash(key)%xs.length]:null;
 const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","story-vote","story-contribute","advice","support-plan"]);
-const safeAbility=(opt)=>({...(typeof opt?.targetId==="string"?{targetId:opt.targetId}:{}),...(typeof opt?.categoryId==="string"?{categoryId:opt.categoryId}:{})});
+const safeAbility=(opt)=>({...(typeof opt?.targetId==="string"?{targetId:opt.targetId}:{}),...(typeof opt?.categoryId==="string"?{categoryId:opt.categoryId}:{}),...(typeof opt?.cardId==="string"?{cardId:opt.cardId}:{})});
 function chooseVote(v,me,choices,key){
   const protect=me.goal?.kind==="together"||me.goal?.kind==="sponsor"?me.goal.targetId:null;
   const oppose=me.goal?.kind==="outlast"?me.goal.targetId:null;

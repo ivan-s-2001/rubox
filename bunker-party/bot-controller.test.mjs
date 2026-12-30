@@ -53,9 +53,9 @@ test("new multiple-ability projection selects an available own abilityId and exc
  const id=Array.from({length:20},(_,i)=>"bot-"+i);
  const b=createBotController({fast:true,maxPerTick:16});let actions=[];
  const v={phase:"discussion",phaseId:"p",round:3,roster:id.map(x=>({id:x,bot:true})),players:id.map(x=>({id:x,alive:true,ready:false}))};
- const input=now=>({now,publicView:()=>v,viewFor:bot=>({...v,me:{id:bot,alive:true,canReady:true,abilities:[{id:"old",used:true,canUse:true,options:[{}]},{id:"queued",pending:true,canUse:true,options:[{}]},{id:"fresh",timing:"now",canUse:true,options:[{targetId:bot,categoryId:"health"}]}]}}),send:(bot,a)=>actions.push({bot,a})});
+ const input=now=>({now,publicView:()=>v,viewFor:bot=>({...v,me:{id:bot,alive:true,canReady:true,abilities:[{id:"old",used:true,canUse:true,options:[{}]},{id:"queued",pending:true,canUse:true,options:[{}]},{id:"fresh",timing:"now",canUse:true,options:[{targetId:bot,categoryId:"health",cardId:"legal-id",privateValue:"ignored"}]}]}}),send:(bot,a)=>actions.push({bot,a})});
  b.tick(input(0));b.tick(input(5000));const selected=actions.filter(x=>x.a.type==="ability");
- assert(selected.length>0);assert(selected.every(x=>x.a.abilityId==="fresh"&&x.a.targetId===x.bot&&x.a.confirm===true));b.close();
+ assert(selected.length>0);assert(selected.every(x=>x.a.abilityId==="fresh"&&x.a.targetId===x.bot&&x.a.cardId==="legal-id"&&x.a.privateValue===undefined&&x.a.confirm===true));b.close();
 });
 test("ability reset within same discussion phase re-readies bots",()=>{
  const b=createBotController({fast:true});let v={phase:"discussion",phaseId:"same",round:3,roster:[{id:"b",bot:true}],players:[{id:"b",alive:true,ready:false}]};let calls=0;

@@ -34,7 +34,7 @@ jobs:
           npm run docs:files
           git diff --exit-code -- docs/FILES.md
       - name: Rules, content and real HTTP
-        run: node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/content/studio/*.test.mjs bunker-party/story-design/*.test.mjs
+        run: node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/content/studio/*.test.mjs bunker-party/story-design/*.test.mjs bunker-party/runtime/*.test.mjs
   chromium:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -61,6 +61,10 @@ jobs:
         run: python bunker-party/content/editor.test.py
       - name: Complete catalog editor desktop and phone
         run: python bunker-party/content/studio/editor.test.py
+      - name: Expanded special targeting and generated live cards
+        run: |
+          python bunker-party/phone-special-target.test.py
+          python bunker-party/generated-special-phone-live.test.py
       - name: Actual story phone ballots
         run: python bunker-party/story-design/phone-browser.test.py
       - name: Actual story TV ballots

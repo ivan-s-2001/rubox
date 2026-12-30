@@ -89,7 +89,7 @@ function effectVariants(manifest,name){
   return manifest.effectProfile==='v3'&&Array.isArray(manifest.sfxVariantsV3?.[name])?manifest.sfxVariantsV3[name]:manifest.sfxVariants?.[name];
 }
 function effectDuration(manifest,name){return manifest.effectProfile==='v3'?(manifest.sfxDurationSecV3?.[name]??manifest.sfxDurationSec?.[name]):manifest.sfxDurationSec?.[name];}
-function abilitySound(event){return ({reveal:'ability-reveal',peek:'ability-private',reserve:'ability-private',reroll:'ability-change',swap:'ability-change',voteBoost:'ability-vote',voteShield:'ability-vote',voteDeflect:'ability-vote',voteCancelBoost:'ability-vote',voteBanBoost:'ability-vote',discover:'ability-reveal'})[event?.effectKind]||null;}
+function abilitySound(event){return ({reveal:'ability-reveal',peek:'ability-private',reserve:'ability-private',reroll:'ability-change',swap:'ability-change',voteBoost:'ability-vote',voteShield:'ability-vote',voteDeflect:'ability-vote',voteCancelBoost:'ability-vote',voteBanBoost:'ability-vote',discover:'ability-reveal',heal:'ability-change',removePhobia:'ability-change',stealInventory:'ability-change',voteBan:'ability-vote',grantSpecial:'ability-private',cancelSpecial:'ability-vote',discoverSecret:'ability-reveal',supplies:'ability-change',roomRepair:'ability-change',roomBreak:'ability-change',privateChange:'ability-private'})[event?.effectKind]||null;}
 // Ability overlays must remain visible long enough for their own authored
 // sound, including the 700ms cold-load budget already checked by Chromium.
 // This affects only TV presentation; never the server, voting or ability rules.

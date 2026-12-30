@@ -94,7 +94,8 @@
       "assets/rooms/cold.js",
       "assets/rooms/cable.js",
       "assets/rooms/room-drawing.js",
-      "scenes/story.js"
+      "scenes/story.js",
+      "scenes/special-result.js"
     ],
     [
       "assets/catastrophes/theme-registry.js",

@@ -8,19 +8,18 @@ const read = file => readFileSync(new URL('./public/'+file,import.meta.url),'utf
 const ui=read('ui.js');
 const section=(from,to)=>ui.slice(ui.indexOf(from),ui.indexOf(to,ui.indexOf(from)));
 function render(v, tv=false) {
-  const calls=[];
-  const main={querySelector:selector=>({
-    animate:(frames,options)=>calls.push({selector,frames,options})
-  })};
-  const ctx={main,v,ph:v.phase,ps:v.players,me:v.me,sc:v.scenario,draft:"",
+  const ctx={window:{},document:{},v,ph:v.phase,ps:v.players,me:v.me,sc:v.scenario,draft:"",
     art:()=>"",avatar:()=>"",miniAvatar:()=>"",honours:()=>"",btn:()=>"",join:list=>list.join(""),
-    person:id=>v.roster.find(p=>p.id===id),tvPreviousFrame:{gameId:v.gameId,phase:'threat'}};
+    person:id=>v.roster.find(p=>p.id===id)};
+  if(tv){
+    runInNewContext(read('approved-prototype.js'),ctx);
+    const api=ctx.window.ShlyuzApproved,view={...v,tv:true};
+    const screen={players:v.players,finalBeat:'',name:id=>v.roster.find(p=>p.id===id)?.name||''};
+    return {html:api.render(view,screen),plan:api.render(view,{...screen,finalBeat:'plan'}),transition:api.transition('seal'),repeat:()=>api.render(view,screen)};
+  }
   const code=section('esc = (x)','num = (n)').trim().slice(0,-1)+';\n'+
-    'const nameOf=id=>esc(person(id).name);\n'+read('phone.js')+
-    section('const tvLabel','function tvMetrics')+section('function tvGoal','function tvRules')+
-    section('function tvStage','function tvShotKey');
-  const html=runInNewContext(code+(tv?'tvStage()':'phoneStage()'),ctx);
-  return {html,calls,lock:phase=>{ctx.tvPreviousFrame.phase=phase;ctx.lockHatch()}};
+    'const nameOf=id=>esc(person(id).name);\n'+read('phone.js');
+  return {html:runInNewContext(code+'phoneStage()',ctx)};
 }
 
 for(const n of [5,16])test('Finale with '+n+' players, including a skipped answer',()=>{
@@ -34,19 +33,14 @@ for(const n of [5,16])test('Finale with '+n+' players, including a skipped answe
   assert.deepEqual(t.show().advice,{});
   t.send(null,'advance',{confirm:true});
   const tv=render(t.show(),true);
-  assert.match(tv.html,/ШЛЮЗ ЗАКРЫТ/);
-  assert.doesNotMatch(tv.html,/Запас/);
-  tv.lock('final');
-  assert.equal(tv.calls.length,0);
-  tv.lock('threat');
-  assert.equal(tv.calls.length,1);
-  assert.equal(tv.calls[0].selector,".hatch-seal");
-  const frames=tv.calls[0].frames;
-  assert.equal(new Set(frames.map(f=>f.backgroundPosition)).size,16);
-  assert.equal(frames[0].backgroundPosition,"0% 0%");
-  assert.equal(frames[15].backgroundPosition,"100% 100%");
-  assert.ok(frames.every(f=>f.easing==="steps(1,end)"));
-  for(const {frames,options} of tv.calls)assert.ok(frames.length>1&&(options.delay||0)+options.duration<=750);
+  assert.match(tv.html,/Шлюз закрыт/);
+  assert.doesNotMatch(tv.html,/Запас|hatch-seal|<img|<svg/);
+  assert.match(tv.html,/data-art="vault"/);
+  assert.match(tv.html,/В бункере • /);
+  assert.match(tv.html,/Снаружи • /);
+  assert.equal(tv.repeat(),tv.html,"same public state retains exact illustrated shot");
+  assert(tv.transition.overlay.length>0,"actual CSS seal transition exists");
+  assert.doesNotMatch(tv.transition.overlay,/<img|<svg|url\(/);
   for(const p of t.g.players){
     const {html}=render(t.show(p.id));
     assert.match(html,/Советы группы · 1/);
@@ -97,7 +91,11 @@ test("plans bind to a real open card, remain private until the end and never alt
   const after=t.show();
   assert.deepEqual(after.plans.leaders,[a.id,b.id]);
   assert.deepEqual(after.plans.counts,{[a.id]:1,[b.id]:1});
-  assert.match(render(after,true).html,/Ничья/);
+  const tv=render(after,true);
+  const names=[a,b].map(p=>after.roster.find(x=>x.id===p.id).name);
+  assert.match(tv.html,/Лучший план:/);
+  assert(tv.html.includes(names.join(' / ')),"both tied authors shown together");
+  assert(tv.plan.includes(names[0])&&tv.plan.includes(names[1]),"both tied authors shown in the approved plan subscene");
   assert.equal(t.show(c.id).me.canSupportPlan,false);
   assert.throws(()=>t.send(c.id,"support-plan",{targetId:b.id}));
   for(const field of ["goalResults","survivors","results","highlights"])assert.deepEqual(before[field],after[field]);
@@ -122,6 +120,6 @@ test("a full vote by both camps closes on the last tap and the opening shot neve
   assert.deepEqual(end.plans.leaders,[ids[0]]);
   assert.equal(end.plans.counts[ids[0]],15);
   const tv=render(end,true);
-  assert.match(tv.html,/План группы/);assert.doesNotMatch(tv.html,/Тестовый совет/);
-  tv.lock("final");assert.equal(tv.calls.length,0);
+  assert.match(tv.html,/Лучший план:/);assert.doesNotMatch(tv.html,/Тестовый совет/);
+  assert.match(tv.plan,/Лучший план/);assert.equal(tv.repeat(),tv.html);
 });

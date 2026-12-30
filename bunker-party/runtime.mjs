@@ -11,8 +11,8 @@ import sourceStudioRecord from "./content/studio/active.json" with {type:"json"}
 import defaultStudioCompiled from "./content/studio/compiled.json" with {type:"json"};
 import {ACTIVE_EXTENSION} from "./content/active-catalog.mjs";
 export {createActiveStudioRecord,validateActiveStudioRecord};
-import QR from "./qr/index.js";
-import { resolve } from "node:path";
+import {serveStaticHttp} from "./runtime/static-http.mjs";
+import {isLocalAddress,createLanAddresses} from "./runtime/network.mjs";
 import { createNarrator } from "./ai-host.mjs";
 import { createLocalTTS } from "./local-tts.mjs";
 import { createBankTTS, readPCM16 } from "./voice-bank.mjs";
@@ -21,15 +21,6 @@ import { createVoiceGate } from "./voice-gate.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
-// A mistyped LAN link is a navigation error, not an API failure. Never leak
-// filesystem paths or serve user-provided HTML in this response.
-const ROOM_NOT_FOUND_HTML=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Шлюз · Ссылка не найдена</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 15%,#2e5265,#12111c 68%);color:#f3eee1;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,36rem);padding:24px;border:1px solid #ad956b;background:#152027e8;box-shadow:0 12px 40px #0008}small{color:#ffdc8c;font-weight:800;letter-spacing:.14em}h1{font-size:clamp(24px,6vw,36px);line-height:1.15;margin:12px 0}p{margin:0 0 20px}a{display:block;padding:12px;text-align:center;background:#ffbf36;color:#1b1810;font-weight:800;text-decoration:none;border:1px solid #ffd370;border-radius:3px}a:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><main><small>ШЛЮЗ</small><h1>Ссылка не найдена</h1><p>Проверь ссылку или снова отсканируй QR-код на телевизоре.</p><a href="/">Открыть вход в игру</a></main></html>`;
-function routeNotFound(req,res){
-  const page=req.method==='GET' && /\btext\/html\b/i.test(req.headers.accept||'');
-  res.writeHead(404,{'Content-Type':page?'text/html; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
-  return res.end(page?ROOM_NOT_FOUND_HTML:'Ресурс не найден');
-}
 // The CLI, packaged desktop and transport tests all use this exact server.
 export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig=null, voiceBank=null, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces, studioCatalogPath=process.env.SHLYUZ_CATALOG_FILE, studioRecord } = {}) {
   if (!root) throw new Error("Укажите папку public");
@@ -52,44 +43,7 @@ export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP
 // Unjoined browser sessions are disposable. Preserve every joined participant
 // (including those outside the shelter) separately from this bounded guest set.
 const guestTokens = new Set(), MAX_GUEST_SESSIONS = 256;
-const local = (ip) =>
-  /^(127\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.|169\.254\.)/.test(ip);
-// Keep the room reachable when Windows connects another private network adapter.
-// An explicit administrator override remains authoritative. Failed enumeration is
-// not treated as an adapter removal, and a stable order prevents spurious updates.
-function detectedAddresses() {
-  if (ip) return [ip];
-  try {
-    const addresses=[...new Set(Object.values(networkInterfaces()??{}).flat()
-      .filter(i=>i&&!i.internal&&i.family==="IPv4"&&local(i.address))
-      .map(i=>i.address))];
-    addresses.sort((a,b)=>Number(b.startsWith("192.168."))-Number(a.startsWith("192.168.")) || a.localeCompare(b,"en",{numeric:true}));
-    return addresses.length?addresses:["127.0.0.1"];
-  } catch { return null; }
-}
-const urls=[];
-function refreshUrls(initial=false) {
-  const addresses=detectedAddresses();
-  if(!addresses&&!initial)return;
-  const next=(addresses??["127.0.0.1"]).map(address=>"http://"+address+":"+port);
-  if(next.length===urls.length&&next.every((url,i)=>url===urls[i]))return;
-  urls.splice(0,urls.length,...next);
-  if(!initial)s.revision++;
-}
-function qr(url) {
-  const q = new QR(4, 0);
-  q.addData(url);
-  q.make();
-  return (
-    '<svg viewBox="-4 -4 41 41" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="white"/><path d="' +
-    q.modules
-      .map((row, y) =>
-        row.map((v, x) => (v ? "M" + x + " " + y + "h1v1h-1z" : "")).join(""),
-      )
-      .join("") +
-    '"/></svg>'
-  );
-}
+const {urls,refresh:refreshUrls}=createLanAddresses({ip,networkInterfaces,getPort:()=>port});
 let s = lobby(undefined,undefined,studio),
   leader = null;
 let audioSettings={...DEFAULT_AUDIO};
@@ -189,7 +143,7 @@ const stampFor=(tv,isLeader,mine)=>s.id+"-viewer"+(tv?"tv":mine??"guest")+"-gate
 
 const leaderTimer = setInterval(() => {
   const now = Date.now();
-  if(!ip)refreshUrls();
+  if(!ip&&refreshUrls())s.revision++;
   let onlineChanged = false;
   s.roster = s.roster.map((p) => {
     const online = p.bot===true || now - (seen.get(p.id) ?? 0) < 10000;
@@ -219,7 +173,7 @@ const phaseTimer = setInterval(() => {
   }
 }, 150);
 const server = http.createServer(async (req, res) => {
-    if (!local(req.socket.remoteAddress)) {
+    if (!isLocalAddress(req.socket.remoteAddress)) {
       res.writeHead(403);
       return res.end();
     }
@@ -243,10 +197,6 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(403);
       return res.end();
     }
-    if (path === "/favicon.ico") {
-      res.writeHead(204);
-      return res.end();
-    }
     try {
       if(path==="/tts-playback"){
         // Passive TV may report only exact local audio playback, not command the game.
@@ -263,19 +213,6 @@ const server = http.createServer(async (req, res) => {
         if(!wav){res.writeHead(404);return res.end();}
         res.writeHead(200,{"Content-Type":"audio/wav","Content-Length":wav.length,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
         return res.end(wav);
-      }
-      if(/^\/audio\/(music|amb|sfx)-[a-z0-9-]+\.ogg$/.test(path)){
-        if(req.method!=="GET"||!tv){res.writeHead(404);return res.end();}
-        let bytes;
-        try{bytes=readFileSync(resolve(root,path.slice(1)));}
-        catch(error){
-          if(error?.code==='ENOENT'||error?.code==='ENOTDIR')return routeNotFound(req,res);
-          res.writeHead(500,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
-          return res.end('Не удалось открыть ресурс');
-        }
-        if(bytes.length>4*1024*1024)throw Error("Неверный размер звукового ресурса");
-        res.writeHead(200,{"Content-Type":"audio/ogg","Content-Length":bytes.length,"Cache-Control":"private, max-age=3600","X-Content-Type-Options":"nosniff"});
-        return res.end(bytes);
       }
       if (path === "/api") {
         res.setHeader("Cache-Control", "no-store");
@@ -460,42 +397,7 @@ const server = http.createServer(async (req, res) => {
           }),
         );
       }
-      if (/^\/qr\d+$/.test(path)) {
-        const current=urls[+path.slice(3)];
-        if(!current){res.writeHead(404);return res.end();}
-        res.setHeader("Content-Type", "image/svg+xml");
-        res.setHeader("Cache-Control", "no-store");
-        return res.end(qr(current));
-      }
-      // Same CSS bytes, but a seasonal URL gives all relative art references
-      // the new/ root. Only the two public stylesheets are aliases.
-      if(studio&&path==="/audio-manifest.js"&&req.method==="GET"){
-        res.writeHead(200,{"Content-Type":"text/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
-        return res.end("export const AUDIO_MANIFEST=Object.freeze("+JSON.stringify(audioManifest)+");");
-      }
-      const file = ["/", "/tv"].includes(path) ? "/index.html" : path;
-      if (!/^\/(?:a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)&&!/^\/new\/(?:a\/)?[\w-]+\.(png|webp)$/.test(file)&&!/^\/approved-(?:head|bold|body|hand)\.woff$/.test(file)) return routeNotFound(req,res);
-      let data;
-      try{data=readFileSync(resolve(root,file.slice(1)));}
-      catch(error){
-        if(error?.code==='ENOENT'||error?.code==='ENOTDIR')return routeNotFound(req,res);
-        res.writeHead(500,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
-        return res.end('Не удалось открыть ресурс');
-      }
-      if (/\.(webp|png|woff)$/.test(file))
-        res.setHeader("Cache-Control", "private, max-age=3600");
-      res.setHeader(
-        "Content-Type",
-        {
-          js: "text/javascript",
-          html: "text/html",
-          css: "text/css",
-          png: "image/png",
-          webp: "image/webp",
-          woff: "font/woff",
-        }[file.split(".").pop()],
-      );
-      res.end(data);
+      return serveStaticHttp(req,res,{path,root,tv,urls,studio,audioManifest});
     } catch (e) {
       res.writeHead(400);
       res.end(JSON.stringify({ error: e.message }));

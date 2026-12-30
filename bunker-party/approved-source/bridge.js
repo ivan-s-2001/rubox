@@ -37,4 +37,9 @@ function approvedPortrait(avatar,size=72){
   const old=avatars;avatars=[n-1];
   try{return '<span class="approved-portrait" style="width:'+size+'px;height:'+size+'px;--approved-portrait-scale:'+size/200+'" aria-hidden="true"><span class="approved-portrait-inner">'+face(0,'mini')+'</span></span>';}finally{avatars=old;}
 }
-window.ShlyuzApproved=Object.freeze({render:approvedRender,portrait:approvedPortrait,icon:approvedIcon,card:approvedCard,scenario:approvedScenario,setContentArt:approvedSetContentArt,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});
+function approvedSpecialIcon(effectKind,params={},size=62,cls="special atlas-illustration"){
+ const e={effectKind,storyEffect:{resourceId:params?.resourceId??params?.resource,delta:params?.delta}};
+ if(!approvedIsNewSpecial(e))return '';
+ return approvedGraphic('<span class="approved-icon-drawing" style="display:block;position:relative;width:200px;height:200px;isolation:isolate">'+approvedNewSpecialEmblem({},e,100,100,.66,true)+'</span>',size,cls);
+}
+window.ShlyuzApproved=Object.freeze({render:approvedRender,portrait:approvedPortrait,icon:approvedIcon,specialIcon:approvedSpecialIcon,card:approvedCard,scenario:approvedScenario,setContentArt:approvedSetContentArt,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});

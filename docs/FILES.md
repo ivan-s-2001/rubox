@@ -95,6 +95,7 @@ bunker-party/
 │   │       ├── skyline.js
 │   │       └── vault.js
 │   ├── scenes/
+│   │   ├── special-result.js
 │   │   └── story.js
 │   ├── styles/
 │   │   ├── animations/
@@ -418,6 +419,7 @@ bunker-party/
 │   │   ├── editor.js
 │   │   ├── EDITOR.md
 │   │   ├── editor.test.py
+│   │   ├── generated-specials.test.mjs
 │   │   ├── migrate-baseline.mjs
 │   │   ├── narrator-contract.json
 │   │   ├── NARRATOR-SPECIAL.md
@@ -492,6 +494,11 @@ bunker-party/
 │   ├── QRPolynomial.js
 │   ├── QRRSBlock.js
 │   └── QRUtil.js
+├── runtime/
+│   ├── network.mjs
+│   ├── network.test.mjs
+│   ├── static-http.mjs
+│   └── static-http.test.mjs
 ├── story-design/
 │   ├── adult-narrator-bank.json
 │   ├── card-capabilities.json
@@ -499,6 +506,7 @@ bunker-party/
 │   ├── climate-intro.html
 │   ├── engine.mjs
 │   ├── engine.test.mjs
+│   ├── live-special.test.mjs
 │   ├── live.mjs
 │   ├── live.test.mjs
 │   ├── phone-browser.test.py
@@ -547,6 +555,7 @@ bunker-party/
 ├── approved-package.test.mjs
 ├── approved-profile.test.mjs
 ├── approved-render.test.mjs
+├── approved-special-render.test.mjs
 ├── approved-story.test.mjs
 ├── ART-NEXT.md
 ├── asset-perf-fixtures.mjs
@@ -592,6 +601,8 @@ bunker-party/
 ├── finale.test.mjs
 ├── fixture-worker.mjs
 ├── focus-regression.test.py
+├── generated-special-live.test.mjs
+├── generated-special-phone-live.test.py
 ├── guest-session-cap.test.mjs
 ├── hybrid-tts.mjs
 ├── hybrid-tts.test.mjs
@@ -610,6 +621,7 @@ bunker-party/
 ├── package.json
 ├── phone-actions.test.py
 ├── phone-direction.test.py
+├── phone-special-target.test.py
 ├── README.md
 ├── rebrand-fixtures.mjs
 ├── reconnect-stamp.test.mjs

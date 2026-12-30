@@ -124,7 +124,7 @@ test('missing first two of composed ballot/ability sequence still plays valid la
 });
 
 test('ability overlay includes actual authored and fallback durations plus bounded cold-decode margin',()=>{
- const effects={reveal:['ability-reveal',1.68],discover:['ability-reveal',1.68],peek:['ability-private',1.09],reserve:['ability-private',1.09],reroll:['ability-change',1.47],swap:['ability-change',1.47],voteBoost:['ability-vote',1.28],voteShield:['ability-vote',1.28],voteDeflect:['ability-vote',1.28],voteCancelBoost:['ability-vote',1.28],voteBanBoost:['ability-vote',1.28]};
+ const effects={reveal:['ability-reveal',1.68],discover:['ability-reveal',1.68],peek:['ability-private',1.09],reserve:['ability-private',1.09],reroll:['ability-change',1.47],swap:['ability-change',1.47],voteBoost:['ability-vote',1.28],voteShield:['ability-vote',1.28],voteDeflect:['ability-vote',1.28],voteCancelBoost:['ability-vote',1.28],voteBanBoost:['ability-vote',1.28],heal:['ability-change',1.47],removePhobia:['ability-change',1.47],stealInventory:['ability-change',1.47],voteBan:['ability-vote',1.28],grantSpecial:['ability-private',1.09],cancelSpecial:['ability-vote',1.28],discoverSecret:['ability-reveal',1.68],supplies:['ability-change',1.47],roomRepair:['ability-change',1.47],roomBreak:['ability-change',1.47]};
  for(const [effectKind,[key,legacy]] of Object.entries(effects)){
   const v={effectKind},paths=AUDIO_MANIFEST.sfxVariants[key],maxMs=Math.ceil(1000*Math.max(legacy,...paths.map(p=>AUDIO_MANIFEST.sfxDurationSec[p])));
   {

@@ -624,3 +624,10 @@ body.phone.phone .phone-story-pledges{grid-column:1/-1;display:grid;gap:8px;min-
 body.phone.phone .phone-story-pledges>b{font:15px/1.2 approved-bold,Arial,sans-serif;color:var(--i)!important;margin:2px 0}
 body.phone.phone .phone-story-pledges>button{width:100%;font-size:19px!important;white-space:normal;overflow-wrap:anywhere;min-height:48px}
 body.phone.phone .phone-story-option-copy .phone-story-enabled{color:#2e544d!important;font-weight:700}
+/* Special target selection: native keyboard/touch controls, exact same approved palette. */
+body.phone.phone .phone-power-target{display:grid;gap:6px;min-width:0}
+body.phone.phone .phone-power-target label{font:700 15px/1.3 approved-bold,Manrope,sans-serif!important;overflow-wrap:anywhere}
+body.phone.phone .phone-power-target select{min-width:0;width:100%;max-width:100%;min-height:48px;color:var(--p)!important;background:#242433!important}
+body.phone.phone .phone-target-hint{margin:0;font:14px/1.3 approved-body,Manrope,sans-serif!important}
+body.phone.phone .phone-power-confirm-target{display:grid;gap:4px;padding:10px;border:2px solid var(--i);background:var(--y);color:var(--i)!important;overflow-wrap:anywhere}
+body.phone.phone .phone-power-confirm-target :is(b,span){color:var(--i)!important}

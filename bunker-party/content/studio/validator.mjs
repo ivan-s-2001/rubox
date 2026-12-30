@@ -1,7 +1,8 @@
 /** Pure validator and deterministic compiler, safe to bundle into the editor.
  * Files contain data only; no paths become executable code. */
 import {compileStory,CAPABILITY_SOURCES,createStory,eligibleEvents,finishStory} from '../../story-design/engine.mjs';
-import {validateSpecialTemplatesFiles} from './special-template-validator.mjs';
+import {validateSpecialTemplatesFiles,generatedSpecialAbilities} from './special-template-validator.mjs';
+import {abilityKinds} from '../../ability-catalog.ts';
 import {validateNarrationFiles,validateSpecialCardFiles,validateAudioFiles,validateRulesFiles} from './narrator-validator.mjs';
 import {validateArtCatalog,artReferences} from './art-validator.mjs';
 import {detailsByCategory} from '../catalog-validator.mjs';
@@ -77,9 +78,11 @@ function storyShapes(story,universal,path,add){
   for(const [j,r] of (Array.isArray(h.secretRooms)?h.secretRooms:[]).entries())onlyFields(r,['id','title','description','tags','illustration'],p+'.secretRooms['+j+']',add);
  }
 }
+const stockTags=new Set(['stock-food','stock-water','stock-power']);
 function graphTags(story,universal,add,path){
  const all=[...story.events,...story.finales,...universal.events,...universal.finales];
- const known=new Set([...Object.keys(CAPABILITY_SOURCES),...story.shelters.flatMap(s=>[...s.initialTags,...s.secretRooms.flatMap(r=>r.tags)]),...all.flatMap(e=>(e.options??[]).flatMap(o=>o.adds??[]))]);
+ const known=new Set([...stockTags,...Object.keys(CAPABILITY_SOURCES),...story.shelters.flatMap(s=>[...s.initialTags,...s.secretRooms.flatMap(r=>r.tags)]),...all.flatMap(e=>(e.options??[]).flatMap(o=>o.adds??[]))]);
+ for(const shelter of story.shelters){for(const tag of [...shelter.initialTags,...shelter.secretRooms.flatMap(r=>r.tags)])if(stockTags.has(tag))add(path+'.'+shelter.id,'тег запаса создаётся только реальным ресурсом: '+tag);}
  for(const e of [...story.events,...story.finales]){
   for(const t of [...(e.requires??[]),...(e.excludes??[]),...(e.options??[]).flatMap(o=>o.removes??[])])if(!known.has(t))add(path+'.'+e.id,'необъявленный тег '+t);
   for(const option of e.options??[])if(option.contribution){
@@ -162,9 +165,13 @@ export function validateStudioPack(pack){
  }
  if(!errors.length)for(const validate of [validateNarrationFiles,validateSpecialCardFiles,validateAudioFiles,validateRulesFiles,validateSpecialTemplatesFiles])for(const error of validate(files,m))add(error.path,error.message);
  const abilityFile=normalized.specialCards.find(x=>x.value?.kind==='abilities')?.value;
- if(abilityFile?.mode==='enabled'&&Array.isArray(abilityFile.records))for(const audience of ['family','adult']){
-  const reserveSizes=normalized.categories.filter(c=>c.categoryId!=='profession').map(c=>Math.max(0,choose(c.cards.filter(isObj),audience).length-16));
-  const enabled=abilityFile.records.filter(x=>x?.enabled===true&&(x.audience==='both'||x.audience===audience));
+ const templates=normalized.specialTemplates.find(x=>x.value?.format==='shlyuz-special-templates')?.value,generated=templates?.mode==='generated';
+ if(!errors.length&&abilityFile?.mode==='enabled'&&Array.isArray(abilityFile.records))for(const audience of ['family','adult']){
+  let eligible;
+  try{eligible=new Set(generated?Object.keys(generatedSpecialAbilities(templates,{audience,legacyRecords:abilityFile.records,storyMode:false})):abilityKinds);}
+  catch(err){add('special-cards/templates.json',err.message);continue;}
+  const reserveSizes=normalized.categories.filter(c=>c.categoryId!=='profession'&&(!generated||!['biology','health'].includes(c.categoryId))).map(c=>Math.max(0,choose(c.cards.filter(isObj),audience).length-16));
+  const enabled=abilityFile.records.filter(x=>eligible.has(x?.effectId)&&x?.enabled===true&&(x.audience==='both'||x.audience===audience));
   const hasBoost=enabled.some(x=>["doubleVote","boostOther"].includes(x.effectId));
   const usable=enabled.filter(x=>{
    if(!hasBoost&&["cancelBoost","banBoost"].includes(x.effectId))return false;

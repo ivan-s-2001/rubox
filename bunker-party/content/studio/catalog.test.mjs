@@ -56,3 +56,10 @@ test('full catalogue rejects unsafe narrator, immutable effect, unknown audio, s
   p=>{p.files['cards/profession.json'].cards[0].illustration='missing-art';},
  ]){const p=structuredClone(baseline);mutate(p);assert.equal(validateStudioPack(p).valid,false);}
 });
+test('story reserve tags are valid authored event conditions but never manually manufactured by shelter',()=>{
+ const p=structuredClone(baseline),events=p.files['catastrophes/05/events.json'];
+ events[0].requires.push('stock-water');
+ const r=validateStudioPack(p);assert(r.valid,JSON.stringify(r.errors));
+ p.files['catastrophes/05/shelters/climate-collector.json'].initialTags.push('stock-water');
+ const invalid=validateStudioPack(p);assert(!invalid.valid);assert(invalid.errors.some(e=>/тег запаса/.test(e.message)));
+});
