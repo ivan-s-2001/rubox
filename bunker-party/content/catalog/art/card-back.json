@@ -1,0 +1,17 @@
+{
+  "id": "card-back",
+  "source": "approved-static",
+  "componentId": "card-back",
+  "title": "Рубашка карты",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Жёлтая закрытая карта с предупреждающей разметкой.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/card-back.js",
+      "symbol": "cardBack"
+    }
+  ],
+  "animations": [],
+  "fallback": false
+}

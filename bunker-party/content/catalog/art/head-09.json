@@ -1,0 +1,51 @@
+{
+  "id": "head-09",
+  "source": "approved-static",
+  "componentId": "head-09",
+  "title": "Голубой с очками",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: очки на лбу, заострённые боковые уши, респиратор, наклонные брови, красная повязка с жёлтой звездой.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 9,
+      "dataArt": "head-09",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-09.js",
+      "symbol": "approvedAvatar09"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/goggles.js",
+      "symbol": "approvedAvatarHat1"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#89c7ff",
+  "accessories": [
+    "Очки на лбу",
+    "Заострённые боковые уши",
+    "Респиратор",
+    "Наклонные брови",
+    "Красная повязка с жёлтой звездой"
+  ]
+}

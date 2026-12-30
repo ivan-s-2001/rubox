@@ -1,0 +1,45 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.final.result",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-92d79789732dd3725bcb",
+      "text": "Протокол закрыт. Спасибо за службу.",
+      "spokenText": "Протокол закрыт. Спасибо за службу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-40d90004c0b5d96545e4",
+      "text": "Двери закрываются. Остальное — новая история.",
+      "spokenText": "Двери закрываются. Остальное — новая история.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-2b83deda4a566ae74db7",
+      "text": "Вот и всё. До следующего испытания.",
+      "spokenText": "Вот и всё. До следующего испытания.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-a659b1ebe6572bc795b2",
+      "text": "На этом протокол закрыт. Спасибо всем, кто участвовал.",
+      "spokenText": "На этом протокол закрыт. Спасибо всем, кто участвовал.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-68b18a6bbb8b7684106a",
+      "text": "Двери убежища закрываются. Остальное — следующая история.",
+      "spokenText": "Двери убежища закрываются. Остальное — следующая история.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-33bce53dafa334d9bb81",
+      "text": "Партия завершена. Спасибо за игру.",
+      "spokenText": "Партия завершена. Спасибо за игру.",
+      "placement": "comment"
+    }
+  ]
+}

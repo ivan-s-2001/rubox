@@ -1,0 +1,26 @@
+{
+  "id": "phobia",
+  "source": "approved-static",
+  "componentId": "phobia",
+  "title": "Страх",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Испуганные глаза, брови, рот, капля пота.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/fear-eyes.js",
+      "symbol": "fearEyes"
+    }
+  ],
+  "animations": [
+    "fear-glance",
+    "blink",
+    "bob"
+  ],
+  "fallback": false,
+  "mapping": {
+    "cardMatches": [
+      "Фобия: все значения кроме упоминания паука"
+    ]
+  }
+}

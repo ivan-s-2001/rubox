@@ -1,0 +1,2 @@
+.acx-aerial{position:absolute;left:var(--ax);top:-48px;width:7px;height:36px;background:var(--ink)}.acx-aerial::before{content:'';position:absolute;width:37px;height:6px;left:-15px;top:5px;background:var(--ink)}.acx-aerial::after{content:'';position:absolute;width:7px;height:7px;top:-5px;left:0;background:#ffc134;border-radius:50%}
+.acx-city.acx-front .acx-building .acx-roof-rim{position:absolute;left:9px;right:9px;top:9px;height:7px;background:#aeb0a4;opacity:.23}

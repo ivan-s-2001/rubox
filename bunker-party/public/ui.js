@@ -2170,7 +2170,7 @@ function patchTV(parent, incoming) {
 }
 /* The approved illustrated TV view follows server events, never the demo's timeline.
    The original phone controls, sessions, voice gates and server remain authoritative. */
-let approvedShotKey="",approvedFinalKey="",approvedFinalBeat="",approvedFinalPage=0,
+let approvedShotKey="",approvedShotMarkup="",approvedFinalKey="",approvedFinalBeat="",approvedFinalPage=0,
     approvedFinalTimer=0,approvedTransitionTimer=0;
 function approvedFit(){
   const stage=main.querySelector(".approved-stage");
@@ -2235,15 +2235,16 @@ function renderApprovedTV(){
     const prev=approvedShotKey;
     stage.innerHTML=content;
     tvShotOpened=performance.now();
-    approvedShotKey=key;
+    approvedShotKey=key;approvedShotMarkup=html;
     if(prev&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
       const f=api.transition(approvedTransitionKind(prev));
       const shot=stage.querySelector(".approved-shot");
       if(f.entrance)shot.style.animation=f.entrance+" both";
       if(f.overlay){const fx=document.createElement("div");fx.className="approved-transition";fx.innerHTML=f.overlay;stage.append(fx);approvedTransitionTimer=setTimeout(()=>fx.remove(),900);}
     }
-  }else{
+  }else if(approvedShotMarkup!==html){
     const temp=document.createElement("template");temp.innerHTML=content;
+    approvedShotMarkup=html;
     // Keep active motion, individually updating public text and status. Transition layer is outside this patch.
     const shot=stage.querySelector(".approved-shot");patchTV(shot,temp.content.firstElementChild);
     // Only sync the live caption via syncNarration; do not restart audio on every poll.

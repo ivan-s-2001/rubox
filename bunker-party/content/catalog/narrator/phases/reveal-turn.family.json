@@ -1,0 +1,279 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.reveal.turn",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-95f9b3a845e6e8c64ed4",
+      "text": "Любопытно, чем удивит новое досье.",
+      "spokenText": "Любопытно, чем удивит новое досье.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e376aceaaf8aa61bc63b",
+      "text": "Слушаем внимательно.",
+      "spokenText": "Слушаем внимательно.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-f466b6654617a0b659fb",
+      "text": "Время для хорошего аргумента.",
+      "spokenText": "Время для хорошего аргумента.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c5bf44558a220d9da1e6",
+      "text": "У следующего досье будет своё слово.",
+      "spokenText": "У следующего досье будет своё слово.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-a706efedccf8187dc941",
+      "text": "Слушаем очередной аргумент.",
+      "spokenText": "Слушаем очередной аргумент.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-deeb0cd2b4c9347ebffe",
+      "text": "Теперь пора открыть ещё одну запись.",
+      "spokenText": "Теперь пора открыть ещё одну запись.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-4319312850cb37c62134",
+      "text": "Следующая карточка на рассмотрении.",
+      "spokenText": "Следующая карточка на рассмотрении.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-ab5a35bf6f938e3f4d93",
+      "text": "Очередь движется дальше.",
+      "spokenText": "Очередь движется дальше.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-de4a9866bdcff2a05e93",
+      "text": "Приготовьтесь к новой характеристике.",
+      "spokenText": "Приготовьтесь к новой характеристике.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c456db85887c18377609",
+      "text": "Досье ждёт раскрытия.",
+      "spokenText": "Досье ждёт раскрытия.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d13caf5a4b6bb0fb74f0",
+      "text": "Следующий участник может выбрать карту.",
+      "spokenText": "Следующий участник может выбрать карту.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-8e4dc776079aad590f65",
+      "text": "Пора посмотреть на новый аргумент.",
+      "spokenText": "Пора посмотреть на новый аргумент.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-efaa6178885bf033d1ce",
+      "text": "Один шаг ближе к общей картине.",
+      "spokenText": "Один шаг ближе к общей картине.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-6819aad1d7af642fe497",
+      "text": "Новая характеристика уже на очереди.",
+      "spokenText": "Новая характеристика уже на очереди.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-8713cc562586a9ca6661",
+      "text": "Сведения открываются постепенно.",
+      "spokenText": "Сведения открываются постепенно.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e7b714cd02f9ce50908a",
+      "text": "Внимание на следующую карту.",
+      "spokenText": "Внимание на следующую карту.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-1c19d10f7c1259835731",
+      "text": "Дадим место другому голосу.",
+      "spokenText": "Дадим место другому голосу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-ab133f0ae29cf4940c03",
+      "text": "Очередная заявка на место.",
+      "spokenText": "Очередная заявка на место.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c6ed2af7da22329e91f5",
+      "text": "Следующий ход начинается.",
+      "spokenText": "Следующий ход начинается.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d38d247c60511cd0e930",
+      "text": "Пора раскрыть часть личного досье.",
+      "spokenText": "Пора раскрыть часть личного досье.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-5972b82cf51181133260",
+      "text": "Слушаем спокойно и внимательно.",
+      "spokenText": "Слушаем спокойно и внимательно.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e2d1fbbc2a3d9c7af870",
+      "text": "В следующем досье может быть неожиданность.",
+      "spokenText": "В следующем досье может быть неожиданность.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7d462fffb858849551b6",
+      "text": "Продолжаем знакомство с персонажами.",
+      "spokenText": "Продолжаем знакомство с персонажами.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7182bb8769eb3cd6f415",
+      "text": "Следующий выбор за своим владельцем.",
+      "spokenText": "Следующий выбор за своим владельцем.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-ccc7e722fcdc97eb6367",
+      "text": "Теперь очередь нового аргумента.",
+      "spokenText": "Теперь очередь нового аргумента.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-5171267046d5463b61fd",
+      "text": "Не спешите оценивать до раскрытия.",
+      "spokenText": "Не спешите оценивать до раскрытия.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7fda90b86d0dcda9cc84",
+      "text": "Продолжаем открывать сведения.",
+      "spokenText": "Продолжаем открывать сведения.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-07698bcb137c87df6117",
+      "text": "Сейчас узнаем ещё одну деталь.",
+      "spokenText": "Сейчас узнаем ещё одну деталь.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-9949b12db66b80328884",
+      "text": "Картинка постепенно складывается.",
+      "spokenText": "Картинка постепенно складывается.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-555d818c3276cf15a4be",
+      "text": "Дадим время выбрать характеристику.",
+      "spokenText": "Дадим время выбрать характеристику.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-3a8ca08ab87e796ef5fd",
+      "text": "Следующий ход может многое дополнить.",
+      "spokenText": "Следующий ход может многое дополнить.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7275d19ac4729db99e6a",
+      "text": "Досье не открываются сами собой.",
+      "spokenText": "Досье не открываются сами собой.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-f16596efce01dd3cd46d",
+      "text": "Переходим к очередному участнику.",
+      "spokenText": "Переходим к очередному участнику.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-44cb32544f59718dcfb4",
+      "text": "Следующий участник, выберите карту.",
+      "spokenText": "Следующий участник, выберите карту.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-5969cd6adb98b4d0203e",
+      "text": "Чья очередь сейчас — открывайте характеристику.",
+      "spokenText": "Чья очередь сейчас — открывайте характеристику.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-fe5d28c050a5662419c9",
+      "text": "Следующее досье. Откройте одну карту.",
+      "spokenText": "Следующее досье. Откройте одну карту.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-a5b0f8a38f1950946b9a",
+      "text": "Переходим к следующей характеристике.",
+      "spokenText": "Переходим к следующей характеристике.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-27131774ed3bb01fe1fd",
+      "text": "Время открыть ещё одну запись.",
+      "spokenText": "Время открыть ещё одну запись.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-4a86e92cb1a0c6ceaee1",
+      "text": "Открывайте новую карту.",
+      "spokenText": "Открывайте новую карту.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-1860593d3a7e6188802b",
+      "text": "Выберите, какую характеристику показать.",
+      "spokenText": "Выберите, какую характеристику показать.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-da1498b9349898a15ad5",
+      "text": "Слово следующему участнику.",
+      "spokenText": "Слово следующему участнику.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-33f1553c23ae8d2dedca",
+      "text": "Следующий ход. Выбор за вами.",
+      "spokenText": "Следующий ход. Выбор за вами.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-335f2fc7491289047b76",
+      "text": "Дадим место новому аргументу.",
+      "spokenText": "Дадим место новому аргументу.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-54243283b3ad4dc5a79c",
+      "text": "Продолжим раскрытие карт.",
+      "spokenText": "Продолжим раскрытие карт.",
+      "placement": "instruction"
+    },
+    {
+      "id": "line-ae1db2fd97cd49aed233",
+      "text": "Откройте часть своего досье.",
+      "spokenText": "Откройте часть своего досье.",
+      "placement": "instruction"
+    }
+  ]
+}

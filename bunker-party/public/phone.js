@@ -141,9 +141,16 @@ function animatePhoneAbility(){
   const right=strip?.querySelector(".ability-after");
   right?.animate(abilityOp(event)==="reveal"?[{opacity:.15,transform:"perspective(400px) rotateY(-70deg)"},{opacity:1,transform:"perspective(400px) rotateY(0)"}]:[{opacity:.3,transform:"scale(.85)"},{opacity:1,transform:"scale(1.09)",offset:.65},{opacity:1,transform:"scale(1)"}],{duration:360,delay:80,fill:"backwards"});
 }
+function phoneSummaryList() {
+  // Public disclosed cards only. Materialize when the native fold opens.
+  const cardsByPlayer=new Map();
+  for(const row of v.roundCards||[]){const cards=cardsByPlayer.get(row.playerId)||[];cards.push(row.card);cardsByPlayer.set(row.playerId,cards);}
+  return '<div class="phone-summary-list">'+join(ps.filter(p=>p.alive).map(p=>{const cs=cardsByPlayer.get(p.id)||[];return '<article class="phone-summary-entry">'+phoneRosterRow(p,'<span class="phone-roster-status">'+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Обсуждает')+'</span>')+(cs.length?join(cs.map(c=>'<div class="phone-summary-card">'+icon(c)+'<div><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b></div></div>')):'<p class="phone-muted">Нет новых карт в этом раунде.</p>')+'</article>';}))+'</div>';
+}
 function phoneSummary() {
-  const alive=ps.filter(p=>p.alive), camp=ps.filter(p=>!p.alive), campVote=v.campVotes&&v.hasVote;
-  return phonePanel('phone-summary-panel',phoneTag('В этом раунде · '+alive.length+' участников','prop04')+(campVote&&camp.length?'<p class="phone-camp-status">Лагерь на поверхности: готовы '+camp.filter(p=>p.ready).length+' / '+camp.length+'</p>':'')+btn('list',art('sys06')+'Все открытые карты','wide')+'<div class="phone-summary-list">'+join(alive.map(p=>{const cs=v.roundCards.filter(c=>c.playerId===p.id).map(c=>c.card);return '<article class="phone-summary-entry">'+phoneRosterRow(p,'<span class="phone-roster-status">'+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Обсуждает')+'</span>')+(cs.length?join(cs.map(c=>'<div class="phone-summary-card">'+icon(c)+'<div><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b></div></div>')):'<p class="phone-muted">Нет новых карт в этом раунде.</p>')+'</article>';}))+'</div>');
+  const camp=ps.filter(p=>!p.alive),campVote=v.campVotes&&v.hasVote;
+  const open=window.approvedPhoneFoldOpen?.(v,'discussion-cards',false)===true;
+  return phonePanel('phone-summary-panel',(campVote&&camp.length?'<p class="phone-camp-status">Лагерь на поверхности: готовы '+camp.filter(p=>p.ready).length+' / '+camp.length+'</p>':'')+btn('list',art('sys06')+'Все открытые карты','wide')+'<details class="approved-fold" data-phone-summary-fold'+(open?' open data-fold-mounted="true"':'')+'><summary>Карты участников</summary>'+(open?phoneSummaryList():'')+'</details>');
 }
 function phoneGoalOutcome(g) {
   const who=nameOf(g.playerId), target=nameOf(g.targetId);
@@ -222,8 +229,11 @@ function phoneStoryCapabilities(story){
   const names=(story?.capabilities||[]).map(k=>storyCapabilityNames[k]).filter(Boolean);
   return names.length?'<div class="phone-story-capabilities" aria-label="Доступные возможности">'+names.map(t=>'<span>'+esc(t)+'</span>').join("")+'</div>':"";
 }
+let phoneMapCache=null;
 function phoneStoryMap(story){
   if(!story)return "";
+  const key=JSON.stringify([v.gameId,v.mine,story.shelterId,story.shelterTitle,story.rooms,story.topology,story.capabilities]);
+  if(phoneMapCache?.key===key)return phoneMapCache.html;
   const base=(story.rooms||[]).filter(r=>Number.isInteger(r.x)&&Number.isInteger(r.y)&&r.x>=0&&r.y>=0&&r.x<=20&&r.y<=20);
   const known=new Map(base.map((r,i)=>[r.id,{...r,n:i+1}]));
   const cols=Math.max(1,...base.map(r=>r.x+1)),rows=Math.max(1,...base.map(r=>r.y+1));
@@ -243,7 +253,8 @@ function phoneStoryMap(story){
     const supports=(r.support||[]).map(l=>{const room=(story.rooms||[]).find(x=>x.id===l.roomId);return '<li><b>'+esc(room?.title||"Помещение")+'</b> · '+(l.available===false?'Недоступно':'Доступно')+(l.description?' — '+esc(l.description):'')+'</li>';}).join("");
     return '<li class="phone-story-room '+(r.available===true?"available":"unavailable")+'"><span class="phone-story-room-symbol">'+(number?'<b>'+number+'</b>':art(r.secret?"prop09":"sys10","glyph"))+'</span><div><h3>'+esc(r.title)+'</h3><span class="phone-story-room-status">'+art(status[1])+status[0]+(story.topology?.entry===r.id?" · Вход":"")+'</span>'+(r.description?'<p>'+esc(r.description)+'</p>':'')+(supports?'<ul class="phone-story-support">'+supports+'</ul>':'')+'</div></li>';
   }));
-  return '<div class="phone-story-map"><h3>'+esc(story.shelterTitle||"Убежище")+'</h3>'+diagram+phoneStoryCapabilities(story)+'<ul class="phone-story-rooms" aria-label="Помещения и их состояние">'+list+'</ul></div>';
+  const html='<div class="phone-story-map"><h3>'+esc(story.shelterTitle||"Убежище")+'</h3>'+diagram+phoneStoryCapabilities(story)+'<ul class="phone-story-rooms" aria-label="Помещения и их состояние">'+list+'</ul></div>';
+  phoneMapCache={key,html};return html;
 }
 function phoneStoryHistory(story){
   const rows=story?.decisions||[];
@@ -255,7 +266,8 @@ function phoneStoryInfo(){
   return '<section class="phone-story-info">'+phoneTag("СХЕМА УБЕЖИЩА") + phoneStoryMap(story)+phoneStoryHistory(story)+'</section>';
 }
 function phoneStoryFold(story,defaultOpen=false){
-  return '<details class="phone-story-fold" data-story-fold="map"'+(defaultOpen?' open':'')+'><summary>Схема убежища и помещения</summary>'+phoneStoryMap(story)+phoneStoryHistory(story)+'</details>';
+  const open=window.approvedPhoneFoldOpen?.(v,'story-map',defaultOpen)??defaultOpen;
+  return '<details class="phone-story-fold" data-story-fold="map"'+(open?' open data-fold-mounted="true"':'')+'><summary>Схема убежища и помещения</summary>'+(open?phoneStoryMap(story)+phoneStoryHistory(story):'')+'</details>';
 }
 function phoneStoryProgress(ballot) {
   const submitted=Math.max(0,Number(ballot?.submitted)||0),eligible=Math.max(0,Number(ballot?.eligible)||0);

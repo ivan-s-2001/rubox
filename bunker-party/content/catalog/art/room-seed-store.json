@@ -1,0 +1,28 @@
+{
+  "id": "room-seed-store",
+  "source": "approved-static",
+  "componentId": "room-seed-store",
+  "title": "Банк семян",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Стеллаж с банками семян.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/rooms/store.js",
+      "symbol": "approvedStoryStore"
+    },
+    {
+      "file": "approved-source/assets/rooms/room-drawing.js",
+      "symbol": "approvedStoryRoomArt"
+    }
+  ],
+  "animations": [],
+  "mapping": {
+    "roomMatches": [
+      "семен",
+      "семян",
+      "seedbank",
+      "seed-bank"
+    ]
+  }
+}

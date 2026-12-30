@@ -1,0 +1,45 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.intro.catastrophe",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-f860af1cd6fefab871a0",
+      "text": "Спокойствие. Пока ещё есть время.",
+      "spokenText": "Спокойствие. Пока ещё есть время.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-eb585ea3a73a879d4b18",
+      "text": "Приятного в сводке мало.",
+      "spokenText": "Приятного в сводке мало.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-9a351f5475479be7afcf",
+      "text": "План Б становится планом А.",
+      "spokenText": "План Б становится планом А.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0925f00cc25bf0e433e9",
+      "text": "Связь с внешним миром может оборваться. Не теряйте времени.",
+      "spokenText": "Связь с внешним миром может оборваться. Не теряйте времени.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-00e41d25333d5f6b0b79",
+      "text": "Теперь привычная жизнь осталась по ту сторону двери.",
+      "spokenText": "Теперь привычная жизнь осталась по ту сторону двери.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-869fb7505b3c603e85b5",
+      "text": "Возвращение к прежнему порядку придётся отложить.",
+      "spokenText": "Возвращение к прежнему порядку придётся отложить.",
+      "placement": "comment"
+    }
+  ]
+}

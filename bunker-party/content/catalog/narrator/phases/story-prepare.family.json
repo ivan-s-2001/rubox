@@ -1,0 +1,21 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.story.prepare",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-c57e3e691f6ae39a8091",
+      "text": "Обсудите варианты. Открытая карта может дать новый способ.",
+      "spokenText": "Обсудите варианты. Открытая карта может дать новый способ.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-1a92041dc84b4bee5af1",
+      "text": "Посмотрите, какие возможности есть у команды.",
+      "spokenText": "Посмотрите, какие возможности есть у команды.",
+      "placement": "comment"
+    }
+  ]
+}

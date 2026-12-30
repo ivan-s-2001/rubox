@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: npm ci
       - name: Verify approved renderer is reproducible
         run: |
           node bunker-party/approved-source/build.mjs
@@ -22,8 +23,18 @@ jobs:
         run: |
           node bunker-party/content/build-editor.mjs
           git diff --exit-code -- bunker-party/content/editor-data.js
+      - name: Verify complete catalog and editor are reproducible
+        run: |
+          node bunker-party/content/studio/catalog.mjs validate
+          node bunker-party/content/studio/catalog.mjs compile
+          node bunker-party/content/studio/build-editor.mjs
+          git diff --exit-code -- bunker-party/content/studio/compiled.json bunker-party/content/studio/editor-data.js
+      - name: Verify architecture file map
+        run: |
+          npm run docs:files
+          git diff --exit-code -- docs/FILES.md
       - name: Rules, content and real HTTP
-        run: node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/story-design/*.test.mjs
+        run: node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/content/studio/*.test.mjs bunker-party/story-design/*.test.mjs
   chromium:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -48,8 +59,12 @@ jobs:
           QA_REPORT: approved-css-only-report.json
       - name: Authoring editor desktop and phone
         run: python bunker-party/content/editor.test.py
+      - name: Complete catalog editor desktop and phone
+        run: python bunker-party/content/studio/editor.test.py
       - name: Actual story phone ballots
         run: python bunker-party/story-design/phone-browser.test.py
+      - name: Actual story TV ballots
+        run: python bunker-party/story-design/tv-browser.test.py
       - name: Actual server, browser phones and TV
         run: python bunker-party/approved-live.test.py 5 16
         env:

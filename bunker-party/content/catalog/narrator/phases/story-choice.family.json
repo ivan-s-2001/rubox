@@ -1,0 +1,21 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.story.choice",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-2118bc5faacbf24bfa9d",
+      "text": "У каждого решения свои последствия.",
+      "spokenText": "У каждого решения свои последствия.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-b994040bf26268e34d2d",
+      "text": "Речь об общем плане, а не об изгнании.",
+      "spokenText": "Речь об общем плане, а не об изгнании.",
+      "placement": "comment"
+    }
+  ]
+}

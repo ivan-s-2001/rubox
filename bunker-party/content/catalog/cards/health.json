@@ -1,0 +1,996 @@
+{
+  "categoryId": "health",
+  "title": "Здоровье",
+  "cards": [
+    {
+      "id": "health-classic-01",
+      "text": "Полностью здоров",
+      "spokenText": "Полностью здоров.",
+      "details": {
+        "condition": "Полностью здоров",
+        "healthKind": "healthy"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-02",
+      "text": "Близорукость, есть очки",
+      "spokenText": "Близорукость, есть очки.",
+      "details": {
+        "condition": "Близорукость, есть очки",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-03",
+      "text": "Бронхиальная астма, контролируется",
+      "spokenText": "Бронхиальная астма, контролируется.",
+      "details": {
+        "condition": "Бронхиальная астма, контролируется",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-04",
+      "text": "Сахарный диабет, требуется регулярный контроль",
+      "spokenText": "Сахарный диабет, требуется регулярный контроль.",
+      "details": {
+        "condition": "Сахарный диабет, требуется регулярный контроль",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-05",
+      "text": "Артериальная гипертензия, контролируется",
+      "spokenText": "Артериальная гипертензия, контролируется.",
+      "details": {
+        "condition": "Артериальная гипертензия, контролируется",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-06",
+      "text": "Аллергия на шерсть животных",
+      "spokenText": "Аллергия на шерсть животных.",
+      "details": {
+        "condition": "Аллергия на шерсть животных",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-07",
+      "text": "Аллергия на орехи",
+      "spokenText": "Аллергия на орехи.",
+      "details": {
+        "condition": "Аллергия на орехи",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-08",
+      "text": "Непереносимость лактозы",
+      "spokenText": "Непереносимость лактозы.",
+      "details": {
+        "condition": "Непереносимость лактозы",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-09",
+      "text": "Хроническая мигрень",
+      "spokenText": "Хроническая мигрень.",
+      "details": {
+        "condition": "Хроническая мигрень",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-10",
+      "text": "Старая травма колена",
+      "spokenText": "Старая травма колена.",
+      "details": {
+        "condition": "Старая травма колена",
+        "healthKind": "injury"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-11",
+      "text": "Хроническая боль в пояснице",
+      "spokenText": "Хроническая боль в пояснице.",
+      "details": {
+        "condition": "Хроническая боль в пояснице",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-12",
+      "text": "Снижен слух, есть слуховой аппарат",
+      "spokenText": "Снижен слух, есть слуховой аппарат.",
+      "details": {
+        "condition": "Снижен слух, есть слуховой аппарат",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-13",
+      "text": "Дальнозоркость, есть очки",
+      "spokenText": "Дальнозоркость, есть очки.",
+      "details": {
+        "condition": "Дальнозоркость, есть очки",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-14",
+      "text": "Нарушение цветового зрения",
+      "spokenText": "Нарушение цветового зрения.",
+      "details": {
+        "condition": "Нарушение цветового зрения",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-15",
+      "text": "Бессонница",
+      "spokenText": "Бессонница.",
+      "details": {
+        "condition": "Бессонница",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-16",
+      "text": "Эпилепсия, лечение поддерживает ремиссию",
+      "spokenText": "Эпилепсия, лечение поддерживает ремиссию.",
+      "details": {
+        "condition": "Эпилепсия, лечение поддерживает ремиссию",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-17",
+      "text": "Язва желудка, в ремиссии",
+      "spokenText": "Язва желудка, в ремиссии.",
+      "details": {
+        "condition": "Язва желудка, в ремиссии",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-18",
+      "text": "Гипотиреоз, требуется назначенная терапия",
+      "spokenText": "Гипотиреоз, требуется назначенная терапия.",
+      "details": {
+        "condition": "Гипотиреоз, требуется назначенная терапия",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-19",
+      "text": "Экзема",
+      "spokenText": "Экзема.",
+      "details": {
+        "condition": "Экзема",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-20",
+      "text": "Сезонный аллергический ринит",
+      "spokenText": "Сезонный аллергический ринит.",
+      "details": {
+        "condition": "Сезонный аллергический ринит",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-21",
+      "text": "Зубная боль, требует осмотра",
+      "spokenText": "Зубная боль, требует осмотра.",
+      "details": {
+        "condition": "Зубная боль, требует осмотра",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-22",
+      "text": "Хронический бронхит",
+      "spokenText": "Хронический бронхит.",
+      "details": {
+        "condition": "Хронический бронхит",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-23",
+      "text": "Восстановление после перелома руки",
+      "spokenText": "Восстановление после перелома руки.",
+      "details": {
+        "condition": "Восстановление после перелома руки",
+        "healthKind": "injury"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-24",
+      "text": "Варикозное расширение вен",
+      "spokenText": "Варикозное расширение вен.",
+      "details": {
+        "condition": "Варикозное расширение вен",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-25",
+      "text": "Частое укачивание в транспорте",
+      "spokenText": "Частое укачивание в транспорте.",
+      "details": {
+        "condition": "Частое укачивание в транспорте",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-26",
+      "text": "Хронический гастрит",
+      "spokenText": "Хронический гастрит.",
+      "details": {
+        "condition": "Хронический гастрит",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-27",
+      "text": "Панические атаки, освоил способы самопомощи",
+      "spokenText": "Панические атаки, освоил способы самопомощи.",
+      "details": {
+        "condition": "Панические атаки, освоил способы самопомощи",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-28",
+      "text": "Пониженное зрение, ориентируется с тростью",
+      "spokenText": "Пониженное зрение, ориентируется с тростью.",
+      "details": {
+        "condition": "Пониженное зрение, ориентируется с тростью",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-29",
+      "text": "Ампутация голени, пользуется протезом",
+      "spokenText": "Ампутация голени, пользуется протезом.",
+      "details": {
+        "condition": "Ампутация голени, пользуется протезом",
+        "healthKind": "injury"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-30",
+      "text": "После завершённого лечения онкологии, состояние стабильное",
+      "spokenText": "После завершённого лечения онкологии, состояние стабильное.",
+      "details": {
+        "condition": "После завершённого лечения онкологии, состояние стабильное",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-31",
+      "text": "Непереносимость глютена",
+      "spokenText": "Непереносимость глютена.",
+      "details": {
+        "condition": "Непереносимость глютена",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-32",
+      "text": "Нарушение обоняния",
+      "spokenText": "Нарушение обоняния.",
+      "details": {
+        "condition": "Нарушение обоняния",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-33",
+      "text": "Хроническая сердечная недостаточность, стабильное состояние",
+      "spokenText": "Хроническая сердечная недостаточность, стабильное состояние.",
+      "details": {
+        "condition": "Хроническая сердечная недостаточность, стабильное состояние",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-classic-34",
+      "text": "Травма плеча, временно нельзя поднимать тяжести",
+      "spokenText": "Травма плеча, временно нельзя поднимать тяжести.",
+      "details": {
+        "condition": "Травма плеча, временно нельзя поднимать тяжести",
+        "healthKind": "injury"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-01",
+      "text": "Сухость глаз, помогает увлажнение",
+      "spokenText": "Сухость глаз, помогает увлажнение.",
+      "details": {
+        "condition": "Сухость глаз, помогает увлажнение",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-02",
+      "text": "Аллергия на пыльцу злаков",
+      "spokenText": "Аллергия на пыльцу злаков.",
+      "details": {
+        "condition": "Аллергия на пыльцу злаков",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-03",
+      "text": "Чувствительные зубы",
+      "spokenText": "Чувствительные зубы.",
+      "details": {
+        "condition": "Чувствительные зубы",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-04",
+      "text": "Плоскостопие, носит ортопедические стельки",
+      "spokenText": "Плоскостопие, носит ортопедические стельки.",
+      "details": {
+        "condition": "Плоскостопие, носит ортопедические стельки",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-05",
+      "text": "Тендинит кистей, нагрузку чередует с отдыхом",
+      "spokenText": "Тендинит кистей, нагрузку чередует с отдыхом.",
+      "details": {
+        "condition": "Тендинит кистей, нагрузку чередует с отдыхом",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-06",
+      "text": "Хронический ринит, сухой воздух усиливает симптомы",
+      "spokenText": "Хронический ринит, сухой воздух усиливает симптомы.",
+      "details": {
+        "condition": "Хронический ринит, сухой воздух усиливает симптомы",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-07",
+      "text": "Нарушение функции слуховой трубы",
+      "spokenText": "Нарушение функции слуховой трубы.",
+      "details": {
+        "condition": "Нарушение функции слуховой трубы",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-08",
+      "text": "Мигрень, резкие запахи провоцируют приступы",
+      "spokenText": "Мигрень, резкие запахи провоцируют приступы.",
+      "details": {
+        "condition": "Мигрень, резкие запахи провоцируют приступы",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-09",
+      "text": "Остеоартроз пальцев, скованность по утрам",
+      "spokenText": "Остеоартроз пальцев, скованность по утрам.",
+      "details": {
+        "condition": "Остеоартроз пальцев, скованность по утрам",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-10",
+      "text": "Контактный дерматит кистей",
+      "spokenText": "Контактный дерматит кистей.",
+      "details": {
+        "condition": "Контактный дерматит кистей",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-11",
+      "text": "Хронический ларингит",
+      "spokenText": "Хронический ларингит.",
+      "details": {
+        "condition": "Хронический ларингит",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-12",
+      "text": "Шум в ушах при переутомлении",
+      "spokenText": "Шум в ушах при переутомлении.",
+      "details": {
+        "condition": "Шум в ушах при переутомлении",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-13",
+      "text": "Повторяющиеся носовые кровотечения",
+      "spokenText": "Повторяющиеся носовые кровотечения.",
+      "details": {
+        "condition": "Повторяющиеся носовые кровотечения",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-14",
+      "text": "Временное растяжение запястья",
+      "spokenText": "Временное растяжение запястья.",
+      "details": {
+        "condition": "Временное растяжение запястья",
+        "healthKind": "injury"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-15",
+      "text": "Старая травма лодыжки",
+      "spokenText": "Старая травма лодыжки.",
+      "details": {
+        "condition": "Старая травма лодыжки",
+        "healthKind": "injury"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-16",
+      "text": "Светобоязнь при мигрени",
+      "spokenText": "Светобоязнь при мигрени.",
+      "details": {
+        "condition": "Светобоязнь при мигрени",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-17",
+      "text": "Гиперакузия, повышенная чувствительность к звуку",
+      "spokenText": "Гиперакузия, повышенная чувствительность к звуку.",
+      "details": {
+        "condition": "Гиперакузия, повышенная чувствительность к звуку",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-18",
+      "text": "Аллергия на укусы насекомых",
+      "spokenText": "Аллергия на укусы насекомых.",
+      "details": {
+        "condition": "Аллергия на укусы насекомых",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-19",
+      "text": "Чувствительность зубов к холоду",
+      "spokenText": "Чувствительность зубов к холоду.",
+      "details": {
+        "condition": "Чувствительность зубов к холоду",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-20",
+      "text": "Непереносимость никеля",
+      "spokenText": "Непереносимость никеля.",
+      "details": {
+        "condition": "Непереносимость никеля",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-21",
+      "text": "Восстановление после операции на животе",
+      "spokenText": "Восстановление после операции на животе.",
+      "details": {
+        "condition": "Восстановление после операции на животе",
+        "healthKind": "injury"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-22",
+      "text": "Миопия, есть контактные линзы",
+      "spokenText": "Миопия, есть контактные линзы.",
+      "details": {
+        "condition": "Миопия, есть контактные линзы",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-23",
+      "text": "Хронический трахеит",
+      "spokenText": "Хронический трахеит.",
+      "details": {
+        "condition": "Хронический трахеит",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-24",
+      "text": "Пониженное давление",
+      "spokenText": "Пониженное давление.",
+      "details": {
+        "condition": "Пониженное давление",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-25",
+      "text": "Частые судороги икроножных мышц",
+      "spokenText": "Частые судороги икроножных мышц.",
+      "details": {
+        "condition": "Частые судороги икроножных мышц",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-26",
+      "text": "Мышечный спазм шеи при длительной нагрузке",
+      "spokenText": "Мышечный спазм шеи при длительной нагрузке.",
+      "details": {
+        "condition": "Мышечный спазм шеи при длительной нагрузке",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-27",
+      "text": "Амблиопия, снижено зрение одного глаза",
+      "spokenText": "Амблиопия, снижено зрение одного глаза.",
+      "details": {
+        "condition": "Амблиопия, снижено зрение одного глаза",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-family-v3-28",
+      "text": "Анемия, периодическая слабость",
+      "spokenText": "Анемия, периодическая слабость.",
+      "details": {
+        "condition": "Анемия, периодическая слабость",
+        "healthKind": "condition"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-01",
+      "text": "Тяжёлое похмелье в начале партии",
+      "spokenText": "Тяжёлое похмелье в начале партии.",
+      "details": {
+        "condition": "Тяжёлое похмелье в начале партии",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-02",
+      "text": "Выраженная морская болезнь",
+      "spokenText": "Выраженная морская болезнь.",
+      "details": {
+        "condition": "Выраженная морская болезнь",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-03",
+      "text": "Никотиновая зависимость",
+      "spokenText": "Никотиновая зависимость.",
+      "details": {
+        "condition": "Никотиновая зависимость",
+        "healthKind": "dependence"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-04",
+      "text": "Последствия травмы зубов, установлен протез",
+      "spokenText": "Последствия травмы зубов, установлен протез.",
+      "details": {
+        "condition": "Последствия травмы зубов, установлен протез",
+        "healthKind": "injury"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-05",
+      "text": "Приступы хронической икоты",
+      "spokenText": "Приступы хронической икоты.",
+      "details": {
+        "condition": "Приступы хронической икоты",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-06",
+      "text": "Старая травма плеча, ограничено движение руки",
+      "spokenText": "Старая травма плеча, ограничено движение руки.",
+      "details": {
+        "condition": "Старая травма плеча, ограничено движение руки",
+        "healthKind": "injury"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-07",
+      "text": "Апноэ сна",
+      "spokenText": "Апноэ сна.",
+      "details": {
+        "condition": "Апноэ сна",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-08",
+      "text": "Сильная аллергия на пыль и шерсть",
+      "spokenText": "Сильная аллергия на пыль и шерсть.",
+      "details": {
+        "condition": "Сильная аллергия на пыль и шерсть",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-09",
+      "text": "Хронический холецистит",
+      "spokenText": "Хронический холецистит.",
+      "details": {
+        "condition": "Хронический холецистит",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-10",
+      "text": "Тревожное расстройство, получает помощь",
+      "spokenText": "Тревожное расстройство, получает помощь.",
+      "details": {
+        "condition": "Тревожное расстройство, получает помощь",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-11",
+      "text": "Сниженный слух после травмы уха",
+      "spokenText": "Сниженный слух после травмы уха.",
+      "details": {
+        "condition": "Сниженный слух после травмы уха",
+        "healthKind": "injury"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-12",
+      "text": "Аллергия на сою",
+      "spokenText": "Аллергия на сою.",
+      "details": {
+        "condition": "Аллергия на сою",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-13",
+      "text": "Алкогольная зависимость, длительная ремиссия",
+      "spokenText": "Алкогольная зависимость, длительная ремиссия.",
+      "details": {
+        "condition": "Алкогольная зависимость, длительная ремиссия",
+        "healthKind": "dependence"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-14",
+      "text": "Высокая близорукость, есть запасные очки",
+      "spokenText": "Высокая близорукость, есть запасные очки.",
+      "details": {
+        "condition": "Высокая близорукость, есть запасные очки",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-15",
+      "text": "Нарушение режима сна после ночных смен",
+      "spokenText": "Нарушение режима сна после ночных смен.",
+      "details": {
+        "condition": "Нарушение режима сна после ночных смен",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-16",
+      "text": "Восстановление после перелома ноги",
+      "spokenText": "Восстановление после перелома ноги.",
+      "details": {
+        "condition": "Восстановление после перелома ноги",
+        "healthKind": "injury"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-17",
+      "text": "Непереносимость кофеина",
+      "spokenText": "Непереносимость кофеина.",
+      "details": {
+        "condition": "Непереносимость кофеина",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v2-18",
+      "text": "Геморрой, периодические обострения",
+      "spokenText": "Геморрой, периодические обострения.",
+      "details": {
+        "condition": "Геморрой, периодические обострения",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-01",
+      "text": "Алкогольная зависимость, проходит восстановление",
+      "spokenText": "Алкогольная зависимость, проходит восстановление.",
+      "details": {
+        "condition": "Алкогольная зависимость, проходит восстановление",
+        "healthKind": "dependence"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-02",
+      "text": "Синдром раздражённого кишечника",
+      "spokenText": "Синдром раздражённого кишечника.",
+      "details": {
+        "condition": "Синдром раздражённого кишечника",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-03",
+      "text": "Гастроэзофагеальный рефлюкс",
+      "spokenText": "Гастроэзофагеальный рефлюкс.",
+      "details": {
+        "condition": "Гастроэзофагеальный рефлюкс",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-04",
+      "text": "Дисфункция челюстного сустава",
+      "spokenText": "Дисфункция челюстного сустава.",
+      "details": {
+        "condition": "Дисфункция челюстного сустава",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-05",
+      "text": "Аллергия на латекс",
+      "spokenText": "Аллергия на латекс.",
+      "details": {
+        "condition": "Аллергия на латекс",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-06",
+      "text": "Временный ларингит, голос осип",
+      "spokenText": "Временный ларингит, голос осип.",
+      "details": {
+        "condition": "Временный ларингит, голос осип",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-07",
+      "text": "Игровая зависимость, проходит восстановление",
+      "spokenText": "Игровая зависимость, проходит восстановление.",
+      "details": {
+        "condition": "Игровая зависимость, проходит восстановление",
+        "healthKind": "dependence"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-08",
+      "text": "После травмы челюсти нужны мягкие блюда",
+      "spokenText": "После травмы челюсти нужны мягкие блюда.",
+      "details": {
+        "condition": "После травмы челюсти нужны мягкие блюда",
+        "healthKind": "injury"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-09",
+      "text": "Хронический конъюнктивит",
+      "spokenText": "Хронический конъюнктивит.",
+      "details": {
+        "condition": "Хронический конъюнктивит",
+        "healthKind": "condition"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "health-adult-v3-10",
+      "text": "Рубцы после ожога, ограничена чувствительность кожи",
+      "spokenText": "Рубцы после ожога, ограничена чувствительность кожи.",
+      "details": {
+        "condition": "Рубцы после ожога, ограничена чувствительность кожи",
+        "healthKind": "injury"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    }
+  ]
+}

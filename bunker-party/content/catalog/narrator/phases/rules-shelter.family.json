@@ -1,0 +1,27 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.rules.shelter",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-17390e3db29238d09b3b",
+      "text": "Каждое помещение имеет свои возможности.",
+      "spokenText": "Каждое помещение имеет свои возможности.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-a82bc5a51c188796863b",
+      "text": "План будет меняться по вашим решениям.",
+      "spokenText": "План будет меняться по вашим решениям.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-307108170d2056b810ad",
+      "text": "Закрытые комнаты пока остаются тайной.",
+      "spokenText": "Закрытые комнаты пока остаются тайной.",
+      "placement": "comment"
+    }
+  ]
+}

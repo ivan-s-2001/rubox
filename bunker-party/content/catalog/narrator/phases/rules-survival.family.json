@@ -1,0 +1,27 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.rules.survival",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-351f86ff0e7f553c3e44",
+      "text": "Начинаем с самого главного.",
+      "spokenText": "Начинаем с самого главного.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-ff4f90c1634d3859511a",
+      "text": "Главное — помнить, что это роль.",
+      "spokenText": "Главное — помнить, что это роль.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-b0c0d8cb36b162fca95b",
+      "text": "У каждого будет шанс.",
+      "spokenText": "У каждого будет шанс.",
+      "placement": "comment"
+    }
+  ]
+}

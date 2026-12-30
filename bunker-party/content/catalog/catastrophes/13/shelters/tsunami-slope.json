@@ -1,0 +1,63 @@
+{
+  "id": "tsunami-slope",
+  "title": "Сухой склон",
+  "initialTags": [
+    "c13-slope",
+    "c13-high-passage",
+    "c13-drainage",
+    "c13-pump",
+    "c13-power-reserve",
+    "access",
+    "water",
+    "energy",
+    "storage"
+  ],
+  "rooms": [
+    {
+      "id": "c13-living",
+      "title": "Жилой сектор выше уровня воды",
+      "description": "Сухая обитаемая зона в защищённом склоне."
+    },
+    {
+      "id": "c13-dry-store",
+      "title": "Сухой склад",
+      "description": "Доступный из жилого сектора запас."
+    },
+    {
+      "id": "c13-pump",
+      "title": "Насосная",
+      "description": "Оборудование контроля воды внутри укрытия."
+    },
+    {
+      "id": "c13-high-passage",
+      "title": "Защищённый верхний проход",
+      "description": "Предусмотренный сухой переход."
+    }
+  ],
+  "secretRooms": [
+    {
+      "id": "c13-seismograph",
+      "title": "Лаборатория сейсмографа и журнал предупреждений",
+      "description": "Старые и текущие наблюдения за сериями толчков.",
+      "tags": [
+        "c13-seismograph"
+      ]
+    },
+    {
+      "id": "c13-old-maps",
+      "title": "Архив карт возвышенностей",
+      "description": "Сведения о расположении сухих участков.",
+      "tags": [
+        "c13-old-maps"
+      ]
+    },
+    {
+      "id": "c13-spare-pump",
+      "title": "Резервная насосная",
+      "description": "Отдельный резерв оборудования.",
+      "tags": [
+        "c13-spare-pump"
+      ]
+    }
+  ]
+}

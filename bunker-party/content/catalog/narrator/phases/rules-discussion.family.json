@@ -1,0 +1,27 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.rules.discussion",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-c452583cea8ab5a50af1",
+      "text": "Услышьте аргументы друг друга.",
+      "spokenText": "Услышьте аргументы друг друга.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-6ba0ece61676a8fd2829",
+      "text": "Пусть каждый успеет высказаться.",
+      "spokenText": "Пусть каждый успеет высказаться.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-831a04ed00dc1415dffa",
+      "text": "Говорите по делу, а не наперегонки.",
+      "spokenText": "Говорите по делу, а не наперегонки.",
+      "placement": "comment"
+    }
+  ]
+}

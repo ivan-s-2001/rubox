@@ -2,9 +2,15 @@ import http from "node:http";
 import {createBotController} from "./bot-controller.mjs";
 import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, lstatSync } from "node:fs";
 import { lobby, view, dispatch, phaseIdFor } from "./session.mjs";
-import {allowedAvatarSlots} from "./content/active-catalog.mjs";
+import {studioAvatarSlots} from "./content/studio/runtime-art.mjs";
+import {studioAudioManifest} from "./content/studio/runtime-narrative.mjs";
+import {createActiveStudioRecord,validateActiveStudioRecord} from "./content/studio/active-record.mjs";
+import sourceStudioRecord from "./content/studio/active.json" with {type:"json"};
+import defaultStudioCompiled from "./content/studio/compiled.json" with {type:"json"};
+import {ACTIVE_EXTENSION} from "./content/active-catalog.mjs";
+export {createActiveStudioRecord,validateActiveStudioRecord};
 import QR from "./qr/index.js";
 import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
@@ -25,8 +31,22 @@ function routeNotFound(req,res){
   return res.end(page?ROOM_NOT_FOUND_HTML:'Ресурс не найден');
 }
 // The CLI, packaged desktop and transport tests all use this exact server.
-export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig=null, voiceBank=null, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces } = {}) {
+export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig=null, voiceBank=null, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces, studioCatalogPath=process.env.SHLYUZ_CATALOG_FILE, studioRecord } = {}) {
   if (!root) throw new Error("Укажите папку public");
+  // The active content pack is a local, reviewed startup input only. No LAN
+  // action can import, modify or select a filesystem path.
+  let record=studioRecord??sourceStudioRecord;
+  if(studioCatalogPath&&studioRecord===undefined){
+    try{
+      const meta=lstatSync(studioCatalogPath);
+      if(!meta.isFile()||meta.isSymbolicLink()||meta.size>16*1024*1024)throw Error("Некорректный файл каталога");
+      record=JSON.parse(readFileSync(studioCatalogPath,"utf8"));
+    }catch(error){if(error?.code!=="ENOENT")throw Error("Не удалось загрузить активный каталог: "+error.message);}
+  }
+  const reviewed=validateActiveStudioRecord(record);
+  const studio=reviewed.compiled??(ACTIVE_EXTENSION.pack?null:defaultStudioCompiled);
+  const audioManifest=studioAudioManifest(studio,AUDIO_MANIFEST);
+
   const host = { role: "host", id: "tv" },
     sessions = new Map();
 // Unjoined browser sessions are disposable. Preserve every joined participant
@@ -70,7 +90,7 @@ function qr(url) {
     '"/></svg>'
   );
 }
-let s = lobby(),
+let s = lobby(undefined,undefined,studio),
   leader = null;
 let audioSettings={...DEFAULT_AUDIO};
 let botFast=false, botController=createBotController();
@@ -86,7 +106,7 @@ try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank})
 const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice;
 if(autoVoice)tts.setEnabled(true,true);
 const voiceGate=createVoiceGate(voiceGateOptions);
-const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:true,selector,onCue:c=>{
+const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:true,selector,studioCatalog:studio,onCue:c=>{
   const v=view(s,null);
   const outdated=(c.cueKey==="bunker.ability.used"&&v.lastAbility?.id!==c.publicEventId)||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
   const naturalText=c.spokenText||c.text;
@@ -313,7 +333,7 @@ const server = http.createServer(async (req, res) => {
           if(Object.hasOwn(a,"bot"))throw Error("Тип участника назначает сервер");
           if (
             a.type === "join" &&
-            (!allowedAvatarSlots(s.extension).includes(a.avatar) ||
+            (!studioAvatarSlots(s.studio,s.extension).includes(a.avatar) ||
               s.roster.some((p) => p.avatar === a.avatar))
           )
             throw Error("Выберите свободный портрет");
@@ -338,7 +358,7 @@ const server = http.createServer(async (req, res) => {
               const count=a.count??1;
               if(!Number.isInteger(count)||count<1||count>15||s.roster.length+count>16)throw Error("Нельзя превысить 16 участников");
               for(let i=0;i<count;i++){
-                const avatar=allowedAvatarSlots(s.extension).find(n=>!s.roster.some(p=>p.avatar===n));
+                const avatar=studioAvatarSlots(s.studio,s.extension).find(n=>!s.roster.some(p=>p.avatar===n));
                 const botId="bot-"+randomUUID(),bot={role:"player",id:botId};
                 let index=1;while(s.roster.some(p=>p.name==="Бот "+index))index++;
                 s=dispatch(s,bot,{type:"join",phaseId:view(s).phaseId,value:"Бот "+index},Date.now());
@@ -434,7 +454,7 @@ const server = http.createServer(async (req, res) => {
             voiceGate:voiceProjection(),
             ...(tv ? tvVoiceProjection() : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
             ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
-            ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true,voice:tts.status().available,voiceSpace:tts.status().available}}:{}),
+            ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:audioManifest.enabled===true,ambience:audioManifest.ambienceEnabled===true,sfx:audioManifest.sfxEnabled===true,voice:tts.status().available,voiceSpace:tts.status().available}}:{}),
             clock: Date.now(),
             urls: tv ? urls : [],
           }),
@@ -449,6 +469,10 @@ const server = http.createServer(async (req, res) => {
       }
       // Same CSS bytes, but a seasonal URL gives all relative art references
       // the new/ root. Only the two public stylesheets are aliases.
+      if(studio&&path==="/audio-manifest.js"&&req.method==="GET"){
+        res.writeHead(200,{"Content-Type":"text/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
+        return res.end("export const AUDIO_MANIFEST=Object.freeze("+JSON.stringify(audioManifest)+");");
+      }
       const file = ["/", "/tv"].includes(path) ? "/index.html" : path;
       if (!/^\/(?:a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)&&!/^\/new\/(?:a\/)?[\w-]+\.(png|webp)$/.test(file)&&!/^\/approved-(?:head|bold|body|hand)\.woff$/.test(file)) return routeNotFound(req,res);
       let data;

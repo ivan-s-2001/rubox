@@ -1,0 +1,5 @@
+@keyframes blink{0%,46%,51%,100%{scale:1}48%,49%{scale:1 .06}}
+@keyframes gaze{0%,40%,100%{translate:-4px 0}43%,88%{translate:5px 1px}}
+@keyframes mouth{0%,100%,56%{scale:1 .37}30%,74%{scale:1 1}}
+@keyframes ding{0%,100%{rotate:0deg}15%{rotate:-23deg}35%{rotate:14deg}64%{rotate:-6deg}}
+@keyframes wave{0%,100%{rotate:-17deg}50%{rotate:25deg}}

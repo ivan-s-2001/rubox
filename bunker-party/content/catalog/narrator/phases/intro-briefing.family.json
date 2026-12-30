@@ -1,0 +1,27 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.intro.briefing",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-895aae550f27ae9ed226",
+      "text": "Убедительный аргумент пригодится каждому.",
+      "spokenText": "Убедительный аргумент пригодится каждому.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-6b6b9fdb7ed61ab50c05",
+      "text": "Досье иногда удивляет владельца.",
+      "spokenText": "Досье иногда удивляет владельца.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-484036953fd073ccbf6b",
+      "text": "Слова тоже могут спасать.",
+      "spokenText": "Слова тоже могут спасать.",
+      "placement": "comment"
+    }
+  ]
+}

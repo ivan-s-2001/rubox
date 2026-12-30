@@ -1,0 +1,909 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.discussion.ready",
+  "audience": "adult",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-34ccb7a4c9982df788cf",
+      "text": "Пора перестать гадать.",
+      "spokenText": "Пора перестать гадать.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e4751c9c767de6924b5a",
+      "text": "Делаем вдох и собираемся.",
+      "spokenText": "Делаем вдох и собираемся.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7897f24c4d368863ca43",
+      "text": "Решения требуют ответственности.",
+      "spokenText": "Решения требуют ответственности.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7029fd9cb9bef26c568f",
+      "text": "Сведения собраны, пора перейти дальше.",
+      "spokenText": "Сведения собраны, пора перейти дальше.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0f61df4d350cccedc875",
+      "text": "Группа закончила обсуждение.",
+      "spokenText": "Группа закончила обсуждение.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-5e831dc180abeba618e7",
+      "text": "Протокол дождался готовности.",
+      "spokenText": "Протокол дождался готовности.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-a855e420bc3d5918a02b",
+      "text": "Теперь можно продолжать.",
+      "spokenText": "Теперь можно продолжать.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-96c1e22c152bb75f7262",
+      "text": "Аргументы приняты к сведению.",
+      "spokenText": "Аргументы приняты к сведению.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c8628fc9c2a0a6c3d943",
+      "text": "Все подтвердили готовность.",
+      "spokenText": "Все подтвердили готовность.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-06cd6733978d12e7c568",
+      "text": "Пора сделать следующий шаг.",
+      "spokenText": "Пора сделать следующий шаг.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-53cdc78899cee63ad66c",
+      "text": "Сводка завершена.",
+      "spokenText": "Сводка завершена.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-b1cb6c2fabafbe5625a6",
+      "text": "Готовность позволяет двигаться дальше.",
+      "spokenText": "Готовность позволяет двигаться дальше.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-b384006868f3ca512885",
+      "text": "Оставляем время для следующего этапа.",
+      "spokenText": "Оставляем время для следующего этапа.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-5cbf83f716c48373dc7e",
+      "text": "Обсуждение подошло к концу.",
+      "spokenText": "Обсуждение подошло к концу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-65bd50f1d7e4eea775dc",
+      "text": "Каждый успел подтвердить решение.",
+      "spokenText": "Каждый успел подтвердить решение.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-4a7e7bab247f92473403",
+      "text": "Переходим от слов к действиям.",
+      "spokenText": "Переходим от слов к действиям.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d23fd266e61ff914d76d",
+      "text": "Подготовка на этом этапе закончена.",
+      "spokenText": "Подготовка на этом этапе закончена.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-679464beaf352465c6b1",
+      "text": "Ответы собраны.",
+      "spokenText": "Ответы собраны.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-670cb564b7c05f34bb4f",
+      "text": "Группа готова продолжать процедуру.",
+      "spokenText": "Группа готова продолжать процедуру.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-fb55d01798b8299c396e",
+      "text": "Новый этап уже близко.",
+      "spokenText": "Новый этап уже близко.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c933128678cd6d80a784",
+      "text": "Общая готовность зафиксирована.",
+      "spokenText": "Общая готовность зафиксирована.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d0a29695f7a529cf68e7",
+      "text": "Приготовьтесь к следующему действию.",
+      "spokenText": "Приготовьтесь к следующему действию.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-325b6155ceaa6773ce8c",
+      "text": "Пауза для обсуждения завершена.",
+      "spokenText": "Пауза для обсуждения завершена.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-65ab13be39e7c2971cb0",
+      "text": "Готовность должна стать решением.",
+      "spokenText": "Готовность должна стать решением.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-387fc051f64829a738ee",
+      "text": "Все отметились.",
+      "spokenText": "Все отметились.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-689d52901b1e3a595264",
+      "text": "Движемся по протоколу.",
+      "spokenText": "Движемся по протоколу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-3f991ab0be2b6ffe907d",
+      "text": "Можно закрыть текущую сводку.",
+      "spokenText": "Можно закрыть текущую сводку.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-65f0edaa11c99cf63f7e",
+      "text": "Следующий этап требует внимания.",
+      "spokenText": "Следующий этап требует внимания.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-893edcf1a31ca61a7689",
+      "text": "Пора отложить аргументы до следующего круга.",
+      "spokenText": "Пора отложить аргументы до следующего круга.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-a5a7ee9046e62ded0ecb",
+      "text": "Группа закончила подготовку.",
+      "spokenText": "Группа закончила подготовку.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-653572e37d71d9dea166",
+      "text": "Теперь очередь следующего события.",
+      "spokenText": "Теперь очередь следующего события.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-6c5f7c013e00ebc568dd",
+      "text": "Сохраняем собранные сведения.",
+      "spokenText": "Сохраняем собранные сведения.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-456f27485c4c65109909",
+      "text": "Переходим по общему сигналу.",
+      "spokenText": "Переходим по общему сигналу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-b9f08fdb5c4355b87365",
+      "text": "Репетиция закончена, переходим к делу.",
+      "spokenText": "Репетиция закончена, переходим к делу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-f91ef343cb5d4f80d28e",
+      "text": "Архив дождался единодушной готовности. Вот это сюрприз.",
+      "spokenText": "Архив дождался единодушной готовности. Вот это сюрприз.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-ed3df097bc8486cf6ab9",
+      "text": "Время отложить папки и перестать переливать слова.",
+      "spokenText": "Время отложить папки и перестать переливать слова.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d2a945a27579d4d2401e",
+      "text": "Протоколу наконец можно перевернуть страницу.",
+      "spokenText": "Протоколу наконец можно перевернуть страницу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-881ca37e692900611817",
+      "text": "Собрались. Осталось принять решение, за которое не захочется краснеть.",
+      "spokenText": "Собрались. Осталось принять решение, за которое не захочется краснеть.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-b15400c24d28fe74f286",
+      "text": "Протокол дождался согласия. Вот это, блин, сюрприз.",
+      "spokenText": "Протокол дождался согласия. Вот это, блин, сюрприз.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7a399adaa8dad5e8d6e2",
+      "text": "Репетиция закончена. Переходим к делу.",
+      "spokenText": "Репетиция закончена. Переходим к делу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-61dcb3b53c1214c5657f",
+      "text": "Готовность подтверждена. Наконец-то собрание действительно закончилось.",
+      "spokenText": "Готовность подтверждена. Наконец-то собрание действительно закончилось.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7d894db8ef15610e7c21",
+      "text": "Все отметились. Дальше по процедуре.",
+      "spokenText": "Все отметились. Дальше по процедуре.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-4d240995fbee6b2daf3b",
+      "text": "Последняя отметка получена.",
+      "spokenText": "Последняя отметка получена.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-994b1e8c1e251e224c1d",
+      "text": "Группа готова перейти дальше.",
+      "spokenText": "Группа готова перейти дальше.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-3f60175d8cd0c5d20e98",
+      "text": "На этом разговор, судя по телефонам, завершён.",
+      "spokenText": "На этом разговор, судя по телефонам, завершён.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0ab9097fe494dea3efe4",
+      "text": "Все подтверждения на месте. Продолжаем.",
+      "spokenText": "Все подтверждения на месте. Продолжаем.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c7c22e9740c244574620",
+      "text": "Дежурный получил сигнал готовности.",
+      "spokenText": "Дежурный получил сигнал готовности.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-583cb394e7c9e09a9f31",
+      "text": "Открыты все нужные отметки. Переходим к следующему шагу.",
+      "spokenText": "Открыты все нужные отметки. Переходим к следующему шагу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-002113c97d11f9321aaf",
+      "text": "Вот теперь можно закончить эту планёрку.",
+      "spokenText": "Вот теперь можно закончить эту планёрку.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e2816f02ad83291bd3a3",
+      "text": "Готовность есть. Не потеряйте важные аргументы между этапами.",
+      "spokenText": "Готовность есть. Не потеряйте важные аргументы между этапами.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c04def9c1df6eb65721c",
+      "text": "Участники подтвердили решение продолжать.",
+      "spokenText": "Участники подтвердили решение продолжать.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e1e0bee344c9b61aed94",
+      "text": "Все на связи. Следующая часть протокола.",
+      "spokenText": "Все на связи. Следующая часть протокола.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-ee6bd3da130f22ff90a7",
+      "text": "Со стороны игроков больше нет ожидания. Двигаемся дальше.",
+      "spokenText": "Со стороны игроков больше нет ожидания. Двигаемся дальше.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e7c4db6a2064fd246ee1",
+      "text": "Согласие продолжить получено.",
+      "spokenText": "Согласие продолжить получено.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0ab72d7608d06174c297",
+      "text": "Формальности соблюдены, очередь за новым этапом.",
+      "spokenText": "Формальности соблюдены, очередь за новым этапом.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-94270a7926cf73e816c5",
+      "text": "Словесная часть закончилась. Дальше по плану.",
+      "spokenText": "Словесная часть закончилась. Дальше по плану.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-905183782a8239c8519d",
+      "text": "Никого больше не ждём. Продолжим.",
+      "spokenText": "Никого больше не ждём. Продолжим.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-bf4cc64ee5cce12fbfab",
+      "text": "Вот и дошли до конца списка готовности, чёрт возьми.",
+      "spokenText": "Вот и дошли до конца списка готовности, чёрт возьми.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-59aacba4c899a63507d7",
+      "text": "Последнее подтверждение принято. Дежурный готов к следующему шагу.",
+      "spokenText": "Последнее подтверждение принято. Дежурный готов к следующему шагу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-4a5afac72a5dfdcfa9b2",
+      "text": "Хорошо. Все готовы продолжать.",
+      "spokenText": "Хорошо. Все готовы продолжать.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-2bd1088d9d8e3a23aeb9",
+      "text": "Все отметились. Переходим к голосованию.",
+      "spokenText": "Все отметились. Переходим к голосованию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-8e2ed40d19e8c864cc18",
+      "text": "Все отметились. Теперь можно голосовать.",
+      "spokenText": "Все отметились. Теперь можно голосовать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-839396dae87c495eaa0f",
+      "text": "Все отметились. Открываем голосование.",
+      "spokenText": "Все отметились. Открываем голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-dd5b0deb4a4969192cae",
+      "text": "Все отметились. Дальше — голосование.",
+      "spokenText": "Все отметились. Дальше — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-d8b11be11bb36fad9976",
+      "text": "Все отметились. Следующий этап — голосование.",
+      "spokenText": "Все отметились. Следующий этап — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-6686a3cafbe32f4ac277",
+      "text": "Все готовы. Переходим к голосованию.",
+      "spokenText": "Все готовы. Переходим к голосованию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-87eeb849f898b3d81303",
+      "text": "Все готовы. Теперь можно голосовать.",
+      "spokenText": "Все готовы. Теперь можно голосовать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-44c2d01e81f183c41346",
+      "text": "Все готовы. Открываем голосование.",
+      "spokenText": "Все готовы. Открываем голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-caa5aa98bd074112ae46",
+      "text": "Все готовы. Дальше — голосование.",
+      "spokenText": "Все готовы. Дальше — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-90c80ae6b446c89376dd",
+      "text": "Все готовы. Следующий этап — голосование.",
+      "spokenText": "Все готовы. Следующий этап — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-71d88dc58eac3427d9eb",
+      "text": "Группа закончила обсуждение. Переходим к голосованию.",
+      "spokenText": "Группа закончила обсуждение. Переходим к голосованию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-1827ac078319f7b2918e",
+      "text": "Группа закончила обсуждение. Теперь можно голосовать.",
+      "spokenText": "Группа закончила обсуждение. Теперь можно голосовать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-39e195986e82231798e3",
+      "text": "Группа закончила обсуждение. Открываем голосование.",
+      "spokenText": "Группа закончила обсуждение. Открываем голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-8126cb83b75bff73ae0b",
+      "text": "Группа закончила обсуждение. Дальше — голосование.",
+      "spokenText": "Группа закончила обсуждение. Дальше — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-4ac317095ee009627b57",
+      "text": "Группа закончила обсуждение. Следующий этап — голосование.",
+      "spokenText": "Группа закончила обсуждение. Следующий этап — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-7ee342eac10ac92b3172",
+      "text": "Последнее подтверждение получено. Переходим к голосованию.",
+      "spokenText": "Последнее подтверждение получено. Переходим к голосованию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-4a36afb0a1af441240c5",
+      "text": "Последнее подтверждение получено. Теперь можно голосовать.",
+      "spokenText": "Последнее подтверждение получено. Теперь можно голосовать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-dc70531b8d5f714c8763",
+      "text": "Последнее подтверждение получено. Открываем голосование.",
+      "spokenText": "Последнее подтверждение получено. Открываем голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-689c34e6fe44d2fb3fd6",
+      "text": "Последнее подтверждение получено. Дальше — голосование.",
+      "spokenText": "Последнее подтверждение получено. Дальше — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-fe6e13c48d43bdf9c114",
+      "text": "Последнее подтверждение получено. Следующий этап — голосование.",
+      "spokenText": "Последнее подтверждение получено. Следующий этап — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-347ea608382d7e50b1ff",
+      "text": "Готовность подтверждена. Переходим к голосованию.",
+      "spokenText": "Готовность подтверждена. Переходим к голосованию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-71ff486aa6d4447ae4c1",
+      "text": "Готовность подтверждена. Теперь можно голосовать.",
+      "spokenText": "Готовность подтверждена. Теперь можно голосовать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-cf34dbc3bfd57e185a00",
+      "text": "Готовность подтверждена. Открываем голосование.",
+      "spokenText": "Готовность подтверждена. Открываем голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-8973a1ac6b8a0d500b5f",
+      "text": "Готовность подтверждена. Дальше — голосование.",
+      "spokenText": "Готовность подтверждена. Дальше — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-51a8772c3c19cd8ab743",
+      "text": "Готовность подтверждена. Следующий этап — голосование.",
+      "spokenText": "Готовность подтверждена. Следующий этап — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-22d9bf349e2322870b44",
+      "text": "Обсуждение завершено. Переходим к голосованию.",
+      "spokenText": "Обсуждение завершено. Переходим к голосованию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-a5536ba8e046ffd6f0ad",
+      "text": "Обсуждение завершено. Теперь можно голосовать.",
+      "spokenText": "Обсуждение завершено. Теперь можно голосовать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-8837a279a738acb4c773",
+      "text": "Обсуждение завершено. Открываем голосование.",
+      "spokenText": "Обсуждение завершено. Открываем голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-14175b256d6bc525aecf",
+      "text": "Обсуждение завершено. Дальше — голосование.",
+      "spokenText": "Обсуждение завершено. Дальше — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-12bad5f15e9e8b7477e4",
+      "text": "Обсуждение завершено. Следующий этап — голосование.",
+      "spokenText": "Обсуждение завершено. Следующий этап — голосование.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": true
+      }
+    },
+    {
+      "id": "line-586d460cdbd929d66bc3",
+      "text": "Все отметились. Пора продолжать.",
+      "spokenText": "Все отметились. Пора продолжать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-264a0a6625123621a49b",
+      "text": "Все отметились. Переходим к следующему этапу.",
+      "spokenText": "Все отметились. Переходим к следующему этапу.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-511fc5b32428387fc6ec",
+      "text": "Все отметились. Дальше по плану.",
+      "spokenText": "Все отметились. Дальше по плану.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-721b2aa2aa81c368f65b",
+      "text": "Все отметились. Продолжаем партию.",
+      "spokenText": "Все отметились. Продолжаем партию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-1ad8732ec98aee84312e",
+      "text": "Все отметились. Можно двигаться дальше.",
+      "spokenText": "Все отметились. Можно двигаться дальше.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-42164819d5529bef277c",
+      "text": "Все готовы. Пора продолжать.",
+      "spokenText": "Все готовы. Пора продолжать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-0dde4fad522bb4e4f1c5",
+      "text": "Все готовы. Переходим к следующему этапу.",
+      "spokenText": "Все готовы. Переходим к следующему этапу.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-e2d0e0b77f164820c7a8",
+      "text": "Все готовы. Дальше по плану.",
+      "spokenText": "Все готовы. Дальше по плану.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-d807113656f30ada1177",
+      "text": "Все готовы. Продолжаем партию.",
+      "spokenText": "Все готовы. Продолжаем партию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-b3b575b3f9ecb4118775",
+      "text": "Все готовы. Можно двигаться дальше.",
+      "spokenText": "Все готовы. Можно двигаться дальше.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-7647d61827a9ee067763",
+      "text": "Группа закончила обсуждение. Пора продолжать.",
+      "spokenText": "Группа закончила обсуждение. Пора продолжать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-564f3f5ccb52fa05cc5e",
+      "text": "Группа закончила обсуждение. Переходим к следующему этапу.",
+      "spokenText": "Группа закончила обсуждение. Переходим к следующему этапу.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-66ae84fdc8e4f18556b4",
+      "text": "Группа закончила обсуждение. Дальше по плану.",
+      "spokenText": "Группа закончила обсуждение. Дальше по плану.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-c5afe898edcd19848258",
+      "text": "Группа закончила обсуждение. Продолжаем партию.",
+      "spokenText": "Группа закончила обсуждение. Продолжаем партию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-f8372844d5f3f885b858",
+      "text": "Группа закончила обсуждение. Можно двигаться дальше.",
+      "spokenText": "Группа закончила обсуждение. Можно двигаться дальше.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-fe0633e5551da24b05c2",
+      "text": "Последнее подтверждение получено. Пора продолжать.",
+      "spokenText": "Последнее подтверждение получено. Пора продолжать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-bb129765c64510567c56",
+      "text": "Последнее подтверждение получено. Переходим к следующему этапу.",
+      "spokenText": "Последнее подтверждение получено. Переходим к следующему этапу.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-fe987883ed762f9be5e6",
+      "text": "Последнее подтверждение получено. Дальше по плану.",
+      "spokenText": "Последнее подтверждение получено. Дальше по плану.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-1085725142eff738d8cf",
+      "text": "Последнее подтверждение получено. Продолжаем партию.",
+      "spokenText": "Последнее подтверждение получено. Продолжаем партию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-72735be8462cd29f85f4",
+      "text": "Последнее подтверждение получено. Можно двигаться дальше.",
+      "spokenText": "Последнее подтверждение получено. Можно двигаться дальше.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-f596301f0a7032c9ef41",
+      "text": "Готовность подтверждена. Пора продолжать.",
+      "spokenText": "Готовность подтверждена. Пора продолжать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-a8b9fa8490e7fc276af4",
+      "text": "Готовность подтверждена. Переходим к следующему этапу.",
+      "spokenText": "Готовность подтверждена. Переходим к следующему этапу.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-1045c4d2b7385d2d16e4",
+      "text": "Готовность подтверждена. Дальше по плану.",
+      "spokenText": "Готовность подтверждена. Дальше по плану.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-1ebc0d34754a48d78ff7",
+      "text": "Готовность подтверждена. Продолжаем партию.",
+      "spokenText": "Готовность подтверждена. Продолжаем партию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-013cb086c088884ed2f6",
+      "text": "Готовность подтверждена. Можно двигаться дальше.",
+      "spokenText": "Готовность подтверждена. Можно двигаться дальше.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-c03f16a7c3e6d5a85632",
+      "text": "Обсуждение завершено. Пора продолжать.",
+      "spokenText": "Обсуждение завершено. Пора продолжать.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-f390e1fb2cd6aefbc51c",
+      "text": "Обсуждение завершено. Переходим к следующему этапу.",
+      "spokenText": "Обсуждение завершено. Переходим к следующему этапу.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-3aac9c9874a9135502ae",
+      "text": "Обсуждение завершено. Дальше по плану.",
+      "spokenText": "Обсуждение завершено. Дальше по плану.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-7a2a54d454bd2133c5d6",
+      "text": "Обсуждение завершено. Продолжаем партию.",
+      "spokenText": "Обсуждение завершено. Продолжаем партию.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    },
+    {
+      "id": "line-8e74285597b88a4d052a",
+      "text": "Обсуждение завершено. Можно двигаться дальше.",
+      "spokenText": "Обсуждение завершено. Можно двигаться дальше.",
+      "placement": "instruction",
+      "conditions": {
+        "hasVote": false
+      }
+    }
+  ]
+}

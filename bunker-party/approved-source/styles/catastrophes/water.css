@@ -1,0 +1,13 @@
+.acx-water{position:absolute;left:-90px;right:-90px;bottom:-80px;height:390px;background:#298b9a;border-top:10px solid var(--ink);transform:rotate(-2deg);isolation:isolate;box-shadow:inset 0 34px #5ec5be,inset 0 -95px #155d77}
+.acx-wave-band{position:absolute;width:2200px;height:185px;left:-230px;top:var(--top);animation:acx-swell 5s var(--d) ease-in-out infinite alternate;transform:rotate(var(--r))}
+.acx-wave-band i{position:absolute;width:370px;height:148px;top:0;left:var(--x);background:var(--water);border:9px solid var(--ink);border-radius:48% 49% 35% 36%;box-shadow:inset 4px 13px #d4efce8c;transform:rotate(-7deg);clip-path:polygon(0 10%,100% 0,100% 88%,67% 77%,40% 94%,0 100%)}
+@keyframes acx-swell{from{translate:0 12px}to{translate:-130px -8px}}
+.acx-splash{position:absolute;left:1060px;top:566px;width:420px;height:250px;z-index:5;transform:rotate(-10deg);animation:acx-splash 3.4s ease infinite}
+.acx-splash i{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:var(--w);background:#9df0d2;border:7px solid var(--ink);border-radius:70% 30% 65% 35%;rotate:var(--r)}
+@keyframes acx-splash{0%,100%{scale:1;translate:0 14px}50%{scale:1.04 1.08;translate:0 -9px}}
+.acx-rain{position:absolute;inset:-170px -200px;z-index:6;pointer-events:none;transform:rotate(16deg);opacity:.62;animation:acx-rain-shift 4s ease-in-out infinite alternate}
+.acx-rain i{position:absolute;top:var(--y);left:var(--x);height:var(--h);width:5px;border-radius:4px;background:#cbeed48c;animation:acx-rainfall var(--dur) linear infinite;animation-delay:var(--d)}
+@keyframes acx-rainfall{from{translate:0 -150px;opacity:0}15%,85%{opacity:1}to{translate:-30px 1120px;opacity:0}}
+@keyframes acx-rain-shift{to{transform:rotate(23deg)}}
+.acx-foreground{position:absolute;inset:0;background:linear-gradient(90deg,#141524e8 0%,#17182bc4 34%,#14172725 62%,transparent 100%),linear-gradient(0deg,#141321a0,transparent 40%);z-index:7;pointer-events:none}
+.acx-titlebox{position:absolute;z-index:10;left:58px;top:41px;width:900px;transform-origin:0 0;animation:acx-title-trip 2.45s var(--e) both}

@@ -1,0 +1,126 @@
+{
+  "rules-survival": {
+    "cueKey": "bunker.rules.survival",
+    "quiet": false
+  },
+  "rules-cards": {
+    "cueKey": "bunker.rules.cards",
+    "quiet": false
+  },
+  "rules-shelter": {
+    "cueKey": "bunker.rules.shelter",
+    "quiet": false
+  },
+  "rules-discussion": {
+    "cueKey": "bunker.rules.discussion",
+    "quiet": false
+  },
+  "rules-vote": {
+    "cueKey": "bunker.rules.vote",
+    "quiet": false
+  },
+  "lobby": {
+    "cueKey": "bunker.lobby",
+    "quiet": true
+  },
+  "catastrophe": {
+    "cueKey": "bunker.intro.catastrophe",
+    "quiet": false
+  },
+  "shelter": {
+    "cueKey": "bunker.intro.shelter",
+    "quiet": false
+  },
+  "briefing": {
+    "cueKey": "bunker.intro.briefing",
+    "quiet": false
+  },
+  "round": {
+    "cueKey": "bunker.round.open",
+    "quiet": false
+  },
+  "turn": {
+    "cueKey": "bunker.reveal.turn",
+    "quiet": false
+  },
+  "card-open": {
+    "cueKey": "bunker.reveal.card-open",
+    "quiet": false
+  },
+  "reveal": {
+    "cueKey": "bunker.reveal.card",
+    "quiet": false
+  },
+  "reaction": {
+    "cueKey": "bunker.reveal.reaction",
+    "quiet": true
+  },
+  "speaking": {
+    "cueKey": "bunker.reveal.speaking",
+    "quiet": true
+  },
+  "discussion": {
+    "cueKey": "bunker.discussion.open",
+    "quiet": false
+  },
+  "ready": {
+    "cueKey": "bunker.discussion.ready",
+    "quiet": false
+  },
+  "ability": {
+    "cueKey": "bunker.ability.used",
+    "quiet": false
+  },
+  "vote": {
+    "cueKey": "bunker.vote.open",
+    "quiet": false
+  },
+  "voteClose": {
+    "cueKey": "bunker.vote.close",
+    "quiet": true
+  },
+  "defense": {
+    "cueKey": "bunker.vote.defense",
+    "quiet": true
+  },
+  "runoff": {
+    "cueKey": "bunker.vote.tie",
+    "quiet": false
+  },
+  "elimination": {
+    "cueKey": "bunker.vote.elimination",
+    "quiet": false
+  },
+  "story-secret": {
+    "cueKey": "bunker.story.secret",
+    "quiet": false
+  },
+  "story-prepare": {
+    "cueKey": "bunker.story.prepare",
+    "quiet": false
+  },
+  "story-choice": {
+    "cueKey": "bunker.story.choice",
+    "quiet": false
+  },
+  "story-discovery": {
+    "cueKey": "bunker.story.discovery",
+    "quiet": false
+  },
+  "story-consequence": {
+    "cueKey": "bunker.story.consequence",
+    "quiet": false
+  },
+  "threat": {
+    "cueKey": "bunker.final.threat",
+    "quiet": false
+  },
+  "final": {
+    "cueKey": "bunker.final.result",
+    "quiet": false
+  },
+  "paused": {
+    "cueKey": "bunker.paused",
+    "quiet": true
+  }
+}

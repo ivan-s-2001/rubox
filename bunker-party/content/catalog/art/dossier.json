@@ -1,0 +1,35 @@
+{
+  "id": "dossier",
+  "source": "approved-static",
+  "componentId": "dossier",
+  "title": "Нейтральное досье",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Без подходящей иллюстрации; нейтральная папка, не имитация предмета.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/dossier.js",
+      "symbol": "folder"
+    },
+    {
+      "file": "approved-source/assets/props/card-drawing.js",
+      "symbol": "approvedOriginalCardProp",
+      "case": "default"
+    }
+  ],
+  "animations": [],
+  "fallback": true,
+  "mapping": {
+    "cardFallback": [
+      "profession",
+      "biology",
+      "health",
+      "hobby",
+      "fact",
+      "inventory"
+    ],
+    "roomFallback": "неизвестное название комнаты",
+    "iconFallback": "неизвестный бывший atlas ID",
+    "note": "Специальные значения, перечисленные в других компонентах, обрабатываются до fallback; не подменять текст карты."
+  }
+}

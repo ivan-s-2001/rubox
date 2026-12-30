@@ -1,0 +1,63 @@
+{
+  "id": "tsunami-harbour",
+  "title": "Герметичная гавань",
+  "initialTags": [
+    "c13-harbour",
+    "c13-watertight-door",
+    "c13-sealed-store",
+    "c13-water-tanks",
+    "c13-dry-corridor",
+    "storage",
+    "food",
+    "water",
+    "access"
+  ],
+  "rooms": [
+    {
+      "id": "c13-living",
+      "title": "Сухой жилой сектор",
+      "description": "Защищённые помещения для быта."
+    },
+    {
+      "id": "c13-sealed-store",
+      "title": "Герметичный внутренний склад",
+      "description": "Изолированный запас продовольствия."
+    },
+    {
+      "id": "c13-water-tanks",
+      "title": "Цистерна пресной воды",
+      "description": "Защищённый питьевой резерв."
+    },
+    {
+      "id": "c13-dry-corridor",
+      "title": "Защищённый коридор",
+      "description": "Соединяет внутренние помещения."
+    }
+  ],
+  "secretRooms": [
+    {
+      "id": "c13-desalination",
+      "title": "Станция очистки солёной воды",
+      "description": "Независимый источник требует расходников и обслуживания.",
+      "tags": [
+        "c13-desalination"
+      ]
+    },
+    {
+      "id": "c13-filter-locker",
+      "title": "Склад резервных фильтров",
+      "description": "Комплект расходных материалов.",
+      "tags": [
+        "c13-filter-locker"
+      ]
+    },
+    {
+      "id": "c13-water-log",
+      "title": "Архив учёта запасов питьевой воды",
+      "description": "Старые ведомости для сверки количества воды.",
+      "tags": [
+        "c13-water-log"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.vote.elimination",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-00876e89c6cf89528bed",
+      "text": "Решение принято. Движемся дальше.",
+      "spokenText": "Решение принято. Движемся дальше.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-f016c761c534476923a5",
+      "text": "Трудный выбор, и он уже сделан.",
+      "spokenText": "Трудный выбор, и он уже сделан.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-7901f3214d22bd6e4dd2",
+      "text": "Да уж. Условия суровые.",
+      "spokenText": "Да уж. Условия суровые.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-69024ed77733315d2d9d",
+      "text": "Принятый итог остаётся частью игры.",
+      "spokenText": "Принятый итог остаётся частью игры.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-3b320d26d61ea664c260",
+      "text": "Группа переходит к следующей задаче.",
+      "spokenText": "Группа переходит к следующей задаче.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0472d77b07a98e3c5c16",
+      "text": "Решение относится только к персонажу.",
+      "spokenText": "Решение относится только к персонажу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-83f58000256300fe2b00",
+      "text": "Всё остаётся в рамках вымышленной истории.",
+      "spokenText": "Всё остаётся в рамках вымышленной истории.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0db5ac00dcd76400c27c",
+      "text": "Сохраняем уважение к каждому.",
+      "spokenText": "Сохраняем уважение к каждому.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-dd62f6fc8637a3a87bbc",
+      "text": "На поверхности история тоже продолжается.",
+      "spokenText": "На поверхности история тоже продолжается.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-34f892fcab9d22f373ae",
+      "text": "Теперь условия распределения изменились.",
+      "spokenText": "Теперь условия распределения изменились.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-97a43f82b747cd39ac17",
+      "text": "Протокол зафиксировал выбор.",
+      "spokenText": "Протокол зафиксировал выбор.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-1766b16bcf30b6a4a702",
+      "text": "Новый этап откроет другие сведения.",
+      "spokenText": "Новый этап откроет другие сведения.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-9e9d01e27d045f71b7aa",
+      "text": "Решение было непростым.",
+      "spokenText": "Решение было непростым.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-07a07496d6061df15b32",
+      "text": "Дальше нужны новые аргументы.",
+      "spokenText": "Дальше нужны новые аргументы.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-6e94f379046f9d7c3d27",
+      "text": "Итог голосования известен всем.",
+      "spokenText": "Итог голосования известен всем.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d3501e90cfbddc804af5",
+      "text": "Важна совместная игра, а не победа над человеком.",
+      "spokenText": "Важна совместная игра, а не победа над человеком.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-739cb38eb3f062ee754c",
+      "text": "Оставим спор в рамках процедуры.",
+      "spokenText": "Оставим спор в рамках процедуры.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-13c8729924385fbec885",
+      "text": "Продолжаем с открытыми сведениями.",
+      "spokenText": "Продолжаем с открытыми сведениями.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d75773bf7d08498d158e",
+      "text": "Ситуация в убежище меняется.",
+      "spokenText": "Ситуация в убежище меняется.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-41ffa7ed8e164e4b8202",
+      "text": "Следующий этап потребует внимания.",
+      "spokenText": "Следующий этап потребует внимания.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-cbe7ea611c44e3e31275",
+      "text": "В выживании есть разные обязанности.",
+      "spokenText": "В выживании есть разные обязанности.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0975cd9375a062b826f6",
+      "text": "Итог относится к сценарию.",
+      "spokenText": "Итог относится к сценарию.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-8142ea4540cd108313ec",
+      "text": "Партия ещё не обязательно завершена.",
+      "spokenText": "Партия ещё не обязательно завершена.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-19ede98a607c6df1d432",
+      "text": "Не переносите игровой результат в реальную жизнь.",
+      "spokenText": "Не переносите игровой результат в реальную жизнь.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-2730812c4353818e558a",
+      "text": "Дадим всем время увидеть итог.",
+      "spokenText": "Дадим всем время увидеть итог.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-f95e6cdc3a4b79f1e7ca",
+      "text": "Группа получила результат.",
+      "spokenText": "Группа получила результат.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-34fc564823a6e542e354",
+      "text": "Сведения сохраняются в общей истории.",
+      "spokenText": "Сведения сохраняются в общей истории.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-2130fd743f35466d8075",
+      "text": "Пусть игра продолжается спокойно.",
+      "spokenText": "Пусть игра продолжается спокойно.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-1e01f4d8fe8d91aead41",
+      "text": "Условия могут измениться на следующем этапе.",
+      "spokenText": "Условия могут измениться на следующем этапе.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-0e62d5dcf695299317bd",
+      "text": "Каждый персонаж внёс свой вклад.",
+      "spokenText": "Каждый персонаж внёс свой вклад.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e15cae339ddbc127d4b8",
+      "text": "Результат не требует лишних объяснений.",
+      "spokenText": "Результат не требует лишних объяснений.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-398000b9e80c979e18d3",
+      "text": "Вне убежища остаются свои задачи.",
+      "spokenText": "Вне убежища остаются свои задачи.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-53b341d63726205d3b4c",
+      "text": "Переходим к следующей части истории.",
+      "spokenText": "Переходим к следующей части истории.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-6d3c8ea235508dbacd29",
+      "text": "Решено.",
+      "spokenText": "Решено.",
+      "placement": "intro"
+    },
+    {
+      "id": "line-a372f68bce57594fb43b",
+      "text": "Итог известен.",
+      "spokenText": "Итог известен.",
+      "placement": "intro"
+    },
+    {
+      "id": "line-c73cad6bf6bff21d4568",
+      "text": "Голоса подсчитаны.",
+      "spokenText": "Голоса подсчитаны.",
+      "placement": "intro"
+    },
+    {
+      "id": "line-1b7d14bdda860661f04a",
+      "text": "Результат объявлен.",
+      "spokenText": "Результат объявлен.",
+      "placement": "intro"
+    },
+    {
+      "id": "line-3431bec27845ab3ed222",
+      "text": "Подсчёт завершён.",
+      "spokenText": "Подсчёт завершён.",
+      "placement": "intro"
+    },
+    {
+      "id": "line-a0e2fdb11c07a58eebe8",
+      "text": "Решение принято.",
+      "spokenText": "Решение принято.",
+      "placement": "intro"
+    }
+  ]
+}

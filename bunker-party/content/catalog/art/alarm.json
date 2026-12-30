@@ -1,0 +1,19 @@
+{
+  "id": "alarm",
+  "source": "approved-static",
+  "componentId": "alarm",
+  "title": "Сигнальная лампа",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Красный источник тревоги.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/alarm.js",
+      "symbol": "alarm"
+    }
+  ],
+  "animations": [
+    "lamp"
+  ],
+  "fallback": false
+}

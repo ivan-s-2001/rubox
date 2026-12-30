@@ -1,0 +1,59 @@
+{
+  "id": "weather-station",
+  "title": "Метеостанция под скалой",
+  "initialTags": [
+    "station",
+    "air-filter",
+    "food-stock",
+    "water-stock",
+    "manual-tools",
+    "access-hatch",
+    "field-notes",
+    "radio-mast",
+    "water-filter",
+    "lookout"
+  ],
+  "rooms": [
+    {
+      "id": "radio-mast",
+      "title": "Радиорубка",
+      "description": "Связь с уцелевшими наблюдательными постами."
+    },
+    {
+      "id": "water-filter",
+      "title": "Лаборатория воды",
+      "description": "Проверка и подготовка закрытых запасов."
+    },
+    {
+      "id": "lookout",
+      "title": "Наблюдательная площадка",
+      "description": "Пункт наблюдений над склоном."
+    }
+  ],
+  "secretRooms": [
+    {
+      "id": "herbarium",
+      "title": "Гербарий",
+      "description": "Старые сведения о распространении растений и карта местности.",
+      "tags": [
+        "herbarium-found"
+      ]
+    },
+    {
+      "id": "weather-reel",
+      "title": "Архив наблюдений",
+      "description": "Записи о ветре и погоде на ближайшие дни.",
+      "tags": [
+        "forecast-found"
+      ]
+    },
+    {
+      "id": "mast-gear",
+      "title": "Кладовая механиков",
+      "description": "Крепёж и инструменты для обслуживания площадки.",
+      "tags": [
+        "mast-spares-found"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "civil-radio",
+  "title": "Радиоузел гражданской обороны",
+  "initialTags": [
+    "radio-site",
+    "manual-tools",
+    "paper-maps",
+    "food-stock",
+    "water-stock",
+    "access-hatch",
+    "light-reserve",
+    "power-reserve",
+    "radio-room",
+    "hand-charger",
+    "ventilation"
+  ],
+  "rooms": [
+    {
+      "id": "radio-room",
+      "title": "Радиорубка",
+      "description": "Ограниченный аналоговый узел связи."
+    },
+    {
+      "id": "hand-charger",
+      "title": "Комната ручной зарядки",
+      "description": "Механический источник ограниченного питания."
+    },
+    {
+      "id": "ventilation",
+      "title": "Вентиляционный сектор",
+      "description": "Управление бытовыми условиями укрытия."
+    }
+  ],
+  "secretRooms": [
+    {
+      "id": "backup-receiver",
+      "title": "Запасной приёмник",
+      "description": "Устройство и адреса соседних укрытий.",
+      "tags": [
+        "receiver-found"
+      ]
+    },
+    {
+      "id": "directory",
+      "title": "Закрытый архив вызовов",
+      "description": "Бумажный список условных позывных и точек связи.",
+      "tags": [
+        "callbook-found"
+      ]
+    },
+    {
+      "id": "signal-sheets",
+      "title": "Печатные карточки сигналов",
+      "description": "Памятки и схемы организации связи.",
+      "tags": [
+        "signal-sheets-found"
+      ]
+    }
+  ]
+}

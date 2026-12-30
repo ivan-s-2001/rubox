@@ -9,8 +9,9 @@ import topology from './topology.json' with {type:'json'};
 import cardCapabilities from './card-capabilities.json' with {type:'json'};
 const permittedTags=new Set(['repair','cultivation','food','routes','communications','planning','medical','materials','power','water']);
 const contributionCategories=new Set(['profession','hobby','skill','inventory']);
-export function storyCardTags(card){
+export function storyCardTags(card,fromStudio=false){
  if(!contributionCategories.has(card.categoryId))return [];
+ if(fromStudio)return [...new Set((card.relatedTags??[]).filter(t=>permittedTags.has(t)))];
  const id=String(card.id).split(':').at(-1),reviewed=Object.hasOwn(cardCapabilities.cards,id)?cardCapabilities.cards[id]:null;
  if(reviewed)return reviewed.text===card.text?reviewed.tags.filter(t=>permittedTags.has(t)):[];
  return [...new Set((card.relatedTags??[]).filter(t=>permittedTags.has(t)))];
@@ -18,10 +19,10 @@ export function storyCardTags(card){
 
 const definitions=new Map([s05,s13,s23,s26,s28].map(s=>[s.id,compileStory(s,universal,topology)]));
 export const supportsStory=id=>definitions.has(id);
-const def=s=>definitions.get(s.storyId);
+const def=story=>story.definition??definitions.get(story.state.storyId);
 function firstEventStage(story){
  if(!story.state.secretOpened)return 'early';
- const d=def(story.state),eligible=eligibleEvents(d,story.state,'mid'),secret=d.shelters.find(s=>s.id===story.state.shelterId)?.secretRooms.find(r=>r.id===story.state.secretRoomId);
+ const d=def(story),eligible=eligibleEvents(d,story.state,'mid'),secret=d.shelters.find(s=>s.id===story.state.shelterId)?.secretRooms.find(r=>r.id===story.state.secretRoomId);
  const relevant=eligible.some(e=>!e.universal&&e.requires.some(t=>secret?.tags.includes(t)));
  // Most secret-dependent eligible paths reach the mid-stage branch, but not
  // every run: the original early incident is still possible.
@@ -29,11 +30,12 @@ function firstEventStage(story){
  return eligible.some(e=>!e.universal)&&(relevant?draw!==0:draw===0)?'mid':'early';
 }
 
-export function createLiveStory(id,seed,{secret=true}={}){
- const definition=definitions.get(id);if(!definition)return null;
- return {state:createStory(definition,{seed,maxEvents:2}),secret,handledRounds:[],ballot:null,result:null};
+export function createLiveStory(id,seed,{secret=true,definition:authored}={}){
+ const definition=authored??definitions.get(id);if(!definition)return null;
+ if(definition.id!==id)throw Error('Каталог сюжета не соответствует выбранной катастрофе.');
+ return {state:createStory(definition,{seed,maxEvents:2}),...(authored?{definition:authored}:{}),secret,handledRounds:[],ballot:null,result:null};
 }
-export function storyWorld(story){return publicStoryView(def(story.state),story.state);}
+export function storyWorld(story){return publicStoryView(def(story),story.state);}
 export function setupStoryScenario(cat,population,story){
  const w=storyWorld(story),rooms=w.rooms.filter(r=>r.status!=='locked');
  return {...cat,shelter:w.shelterTitle+' · '+Math.floor(population/2)+' '+(Math.floor(population/2)<5?'места':'мест'),
@@ -46,7 +48,7 @@ export function prepareStoryBallot(story,round){
  if(round===1&&story.secret&&!w.secretOpened&&w.rooms.some(r=>r.selectable)){
   kind='secret';id='secret';options=w.rooms.filter(r=>r.selectable).map(r=>({id:r.id,label:r.title,enabled:true}));
  }else if(round===2||round===4){
-  story.state=offerEvent(def(story.state),story.state,round===2?firstEventStage(story):'late');
+  story.state=offerEvent(def(story),story.state,round===2?firstEventStage(story):'late');
   const pending=storyWorld(story).pending;kind='event';id=pending.id;options=pending.options;
  }else return false;
  story.handledRounds.push(round);story.result=null;
@@ -57,14 +59,14 @@ export function prepareStoryBallot(story,round){
 // are eligible. No hidden hand or client-supplied descriptions enter the engine.
 export function storyContributionOptions(story,publicView,actorId){
  if(!story?.ballot||story.ballot.kind!=='event'||story.state.pending?.contribution)return [];
- const event=def(story.state).events.find(e=>e.id===story.ballot.id);
+ const event=def(story).events.find(e=>e.id===story.ballot.id);
  if(!event)return [];
  const p=publicView.players.find(p=>p.id===actorId&&p.alive===true);if(!p)return [];
  return event.options.flatMap((option,index)=>{
   if(!option.contribution||story.ballot.options[index]?.enabled)return [];
   return p.revealed.flatMap(card=>{
    try{
-    offerContribution(def(story.state),story.state,{eventId:event.id,optionIndex:index,actorId,cardRef:{playerId:actorId,cardId:card.id},publicView});
+    offerContribution(def(story),story.state,{eventId:event.id,optionIndex:index,actorId,cardRef:{playerId:actorId,cardId:card.id},publicView});
     return [{optionId:option.id,cardId:card.id,label:card.text}];
    }catch{return [];}
   });
@@ -73,7 +75,7 @@ export function storyContributionOptions(story,publicView,actorId){
 export function storyOffer(story,publicView,actorId,optionId,cardId){
  if(!storyContributionOptions(story,publicView,actorId).some(o=>o.optionId===optionId&&o.cardId===cardId))throw Error('Эта открытая карта сейчас не подходит для вклада.');
  const optionIndex=story.ballot.options.findIndex(o=>o.id===optionId);
- story.state=offerContribution(def(story.state),story.state,{eventId:story.ballot.id,optionIndex,actorId,cardRef:{playerId:actorId,cardId},publicView});
+ story.state=offerContribution(def(story),story.state,{eventId:story.ballot.id,optionIndex,actorId,cardRef:{playerId:actorId,cardId},publicView});
  story.ballot.options=storyWorld(story).pending.options;
 }
 export function storyCast(story,actorId,targetId){
@@ -91,11 +93,11 @@ export function storyResolve(story,round,hash,publicView){
  let consequence;
  if(b.kind==='secret'){
   const slot=storyWorld(story).rooms.find(r=>r.id===selected.id).slot;
-  story.state=openSecret(def(story.state),story.state,slot);
+  story.state=openSecret(def(story),story.state,slot);
   const discovered=storyWorld(story).rooms.find(r=>r.secret);
   consequence=discovered.title+'. '+discovered.description;
  }else{
-  story.state=resolveEvent(def(story.state),story.state,b.id,b.options.findIndex(o=>o.id===selected.id),{publicView});
+  story.state=resolveEvent(def(story),story.state,b.id,b.options.findIndex(o=>o.id===selected.id),{publicView});
   consequence=story.state.decisions.at(-1).consequence;
  }
  const method=!n?'abstained':tied.length>1?'tie':'majority';
@@ -104,7 +106,7 @@ export function storyResolve(story,round,hash,publicView){
  story.ballot=null;
 }
 export function finishLiveStory(story){
- if(!story.state.finale)story.state=finishStory(def(story.state),story.state);
+ if(!story.state.finale)story.state=finishStory(def(story),story.state);
  return storyWorld(story).finale;
 }
 export function projectStory(story,eligibleIds){

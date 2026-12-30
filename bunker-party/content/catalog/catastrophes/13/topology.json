@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "shelters": {
+    "tsunami-slope": {
+      "entry": "c13-living",
+      "rooms": [
+        {
+          "id": "c13-living",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "c13-dry-store",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "c13-pump",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "c13-high-passage",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "passages": [
+        {
+          "from": "c13-living",
+          "to": "c13-dry-store"
+        },
+        {
+          "from": "c13-dry-store",
+          "to": "c13-pump"
+        },
+        {
+          "from": "c13-dry-store",
+          "to": "c13-high-passage"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "c13-pump",
+          "to": "c13-dry-store",
+          "kind": "water",
+          "description": "Насосная помогает сохранять сухие запасы."
+        },
+        {
+          "from": "c13-high-passage",
+          "to": "c13-dry-store",
+          "kind": "access",
+          "description": "Внешние доставки возможны через сухой верхний проход."
+        }
+      ]
+    },
+    "tsunami-harbour": {
+      "entry": "c13-living",
+      "rooms": [
+        {
+          "id": "c13-living",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "id": "c13-dry-corridor",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "c13-sealed-store",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "c13-water-tanks",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "passages": [
+        {
+          "from": "c13-living",
+          "to": "c13-dry-corridor"
+        },
+        {
+          "from": "c13-dry-corridor",
+          "to": "c13-sealed-store"
+        },
+        {
+          "from": "c13-dry-corridor",
+          "to": "c13-water-tanks"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "c13-dry-corridor",
+          "to": "c13-sealed-store",
+          "kind": "access",
+          "description": "Склад доступен через сухой коридор."
+        },
+        {
+          "from": "c13-dry-corridor",
+          "to": "c13-water-tanks",
+          "kind": "access",
+          "description": "Цистерна доступна через сухой коридор."
+        }
+      ]
+    },
+    "tsunami-beacon": {
+      "entry": "c13-living",
+      "rooms": [
+        {
+          "id": "c13-living",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "id": "c13-stairwell",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "c13-signal-room",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "c13-high-store",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "c13-battery-bank",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "passages": [
+        {
+          "from": "c13-living",
+          "to": "c13-stairwell"
+        },
+        {
+          "from": "c13-stairwell",
+          "to": "c13-signal-room"
+        },
+        {
+          "from": "c13-signal-room",
+          "to": "c13-high-store"
+        },
+        {
+          "from": "c13-stairwell",
+          "to": "c13-battery-bank"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "c13-stairwell",
+          "to": "c13-high-store",
+          "kind": "access",
+          "description": "Высокий склад требует открытого лестничного перехода."
+        },
+        {
+          "from": "c13-battery-bank",
+          "to": "c13-signal-room",
+          "kind": "power",
+          "description": "Резерв даёт питание радиорубке."
+        }
+      ]
+    }
+  }
+}

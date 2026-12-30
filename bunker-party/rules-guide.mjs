@@ -1,6 +1,8 @@
+import {studioRulesPages} from './content/studio/runtime-narrative.mjs';
 // A short, server-owned guided introduction. The game clock never runs here.
 const page=(key,title,illustration,lead,items)=>({key,title,illustration,lead,items});
-export function rulesGuidePages(config,players){
+export function rulesGuidePages(config,players,studio){
+  const authored=studioRulesPages(studio,config,players);if(authored)return authored;
   const capacity=Math.floor(players/2),voteSeconds=config.pace==='fast'?20:30,mode=config.audience==='adult'?'18+':'Семейный';
   return [
     page('survival','Попади в убежище','badge11',`В компании ${players} участников, мест в бункере — ${capacity}.`,[

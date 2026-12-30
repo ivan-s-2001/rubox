@@ -1,0 +1,45 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.intro.shelter",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-1e73905fb6be70bf723c",
+      "text": "Здесь пригодится не только оптимизм.",
+      "spokenText": "Здесь пригодится не только оптимизм.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-e93e0e43559aa4a98046",
+      "text": "Места ценнее обещаний.",
+      "spokenText": "Места ценнее обещаний.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-382621f9f0d9a7256abb",
+      "text": "Придётся познакомиться поближе.",
+      "spokenText": "Придётся познакомиться поближе.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-16ec3309f00118d5d37b",
+      "text": "Главное — понять, кто и чем сможет помочь группе.",
+      "spokenText": "Главное — понять, кто и чем сможет помочь группе.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-4e6b90710c67d376865a",
+      "text": "Запасы конечны. Распределять обязанности придётся с умом.",
+      "spokenText": "Запасы конечны. Распределять обязанности придётся с умом.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c526a84b9b0e85cdd437",
+      "text": "Эта дверь открывается не для всех.",
+      "spokenText": "Эта дверь открывается не для всех.",
+      "placement": "comment"
+    }
+  ]
+}

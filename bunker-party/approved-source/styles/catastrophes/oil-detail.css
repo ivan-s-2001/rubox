@@ -1,0 +1,5 @@
+.acx-rig .acx-brace{position:absolute;left:173px;bottom:40px;width:18px;height:300px;background:#a8a29a;border:6px solid var(--ink);transform:rotate(21deg);transform-origin:bottom}
+.acx-rig .acx-brace.acx-right-brace{left:390px;transform:rotate(-21deg)}
+.acx-rig .acx-pivot{position:absolute;left:281px;top:204px;width:49px;height:49px;border:8px solid var(--ink);border-radius:50%;background:#6e7c7f;box-shadow:inset 6px 6px #b4b0a1}
+.approved-catastrophe-intro[data-scene="oil"] .acx-city.acx-front .acx-building::after{opacity:.13;animation:none}
+.acx-oil-puddle{position:absolute;right:120px;bottom:20px;width:520px;height:93px;background:#151921;border:9px solid var(--ink);border-radius:49%;opacity:.9;transform:rotate(-5deg);box-shadow:inset 14px 5px #313c42}

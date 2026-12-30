@@ -1,0 +1,21 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.story.discovery",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-dbc3ca2e4cb2159d2fd1",
+      "text": "На плане появилось новое помещение.",
+      "spokenText": "На плане появилось новое помещение.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-60ee39fa2b8ebe52eaef",
+      "text": "Проверьте, как находка меняет ваш план.",
+      "spokenText": "Проверьте, как находка меняет ваш план.",
+      "placement": "comment"
+    }
+  ]
+}

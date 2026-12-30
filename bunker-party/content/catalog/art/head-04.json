@@ -1,0 +1,49 @@
+{
+  "id": "head-04",
+  "source": "approved-static",
+  "componentId": "head-04",
+  "title": "Розовые уши",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: очень длинные уши, маленькая розовая полоска на лбу, открытый рот.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 4,
+      "dataArt": "head-04",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-04.js",
+      "symbol": "approvedAvatar04"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/band.js",
+      "symbol": "approvedAvatarHat4"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#fc8099",
+  "accessories": [
+    "Очень длинные уши",
+    "Маленькая розовая полоска на лбу",
+    "Открытый рот"
+  ]
+}

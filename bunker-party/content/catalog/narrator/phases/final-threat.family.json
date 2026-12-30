@@ -1,0 +1,45 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.final.threat",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-3c6507445b8274184659",
+      "text": "Последний совет может оказаться решающим.",
+      "spokenText": "Последний совет может оказаться решающим.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-aada8aa631304e0fdb7a",
+      "text": "Теперь пригодится хороший план.",
+      "spokenText": "Теперь пригодится хороший план.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-96ddb7bb92ed4496a3ab",
+      "text": "Здесь уже не до красивых обещаний.",
+      "spokenText": "Здесь уже не до красивых обещаний.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-83ad267c07130b38873c",
+      "text": "Нужен план, который поможет обеим группам.",
+      "spokenText": "Нужен план, который поможет обеим группам.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-c62bb629654d27d9a5a3",
+      "text": "На этот раз важнее всего конкретное предложение.",
+      "spokenText": "На этот раз важнее всего конкретное предложение.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-1d8972d03797ee22e8c2",
+      "text": "Сопоставьте оставшиеся ресурсы с условиями задачи.",
+      "spokenText": "Сопоставьте оставшиеся ресурсы с условиями задачи.",
+      "placement": "comment"
+    }
+  ]
+}

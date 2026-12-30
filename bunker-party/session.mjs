@@ -5,16 +5,17 @@ import {
   getPublicView,
   getPlayerView,
 } from "./rules.ts";
-import { scenario } from "./scenario.mjs";
-import classic from "./classic.json" with { type: "json" };
 import { randomUUID } from "node:crypto";
-import {familyPack,adultPack,familyTextAllowed,scenarioIdsFor} from "./audience.mjs";
-import {ACTIVE_EXTENSION,publicScenarioCatalog,publicContentArt,publicContentAvatars,allowedAvatarSlots} from "./content/active-catalog.mjs";
+import {familyTextAllowed} from "./audience.mjs";
+import {ACTIVE_EXTENSION} from "./content/active-catalog.mjs";
 import {rulesGuidePages} from "./rules-guide.mjs";
-export function lobby(id = randomUUID(), extension=ACTIVE_EXTENSION) {
+import {sessionCatalogView,prepareSessionContent,studioSpecialProfile} from "./content/studio/runtime-catalog.mjs";
+import {studioAvatarSlots} from "./content/studio/runtime-art.mjs";
+export function lobby(id = randomUUID(), extension=ACTIVE_EXTENSION,studio=null) {
   return {
     id,
     ...(extension!==ACTIVE_EXTENSION?{extension}:{}),
+    ...(studio?{studio}:{}),
     roster: [],
     game: null,
     tutorialPage: null,
@@ -23,7 +24,7 @@ export function lobby(id = randomUUID(), extension=ACTIVE_EXTENSION) {
     config: {
       audience: "family",
       rulesGuide: true,
-      specialMode: "mixed",
+      specialMode: studio?studioSpecialProfile(studio,"family","mixed").specialMode:"mixed",
       campVotes: true,
       anonymousVote: true,
       pace: "standard",
@@ -36,20 +37,16 @@ export function lobby(id = randomUUID(), extension=ACTIVE_EXTENSION) {
 }
 export const phaseIdFor=s=>Number.isInteger(s.tutorialPage)?s.id+":rules:"+s.serial+":"+s.tutorialPage:(s.game?.phaseId??s.id+":lobby:"+s.serial);
 export function view(s, viewer = null) {
-  const active=s.extension??ACTIVE_EXTENSION,contentArt=publicContentArt(s.config.audience,active),contentAvatars=publicContentAvatars(active);
   const shared = {
     revision: s.revision,
     config: { ...s.config },
-    scenarioOptions: scenarioIdsFor(s.config.audience,s.extension??ACTIVE_EXTENSION),
-    scenarioCatalog: publicScenarioCatalog(s.config.audience,active),
-    ...(contentArt?{contentArt}:{}),
-    ...(contentAvatars?{contentAvatars}:{}),
+    ...sessionCatalogView(s),
     roster: structuredClone(s.roster),
   };
   if (!s.game)
     return { ...shared, phase: "lobby", phaseId: s.id + ":lobby:" + s.serial };
   if(Number.isInteger(s.tutorialPage)) {
-    const pages=rulesGuidePages(s.config,s.roster.length),i=s.tutorialPage;
+    const pages=rulesGuidePages(s.config,s.roster.length,s.studio),i=s.tutorialPage;
     const players=s.roster.map(p=>({...p,alive:true,revealed:[]}));
     const self=viewer!==null&&players.find(p=>p.id===viewer);
     // The cards are dealt internally but no scenario or private hand is projected here.
@@ -89,7 +86,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     if (s.config.audience==="family"&&!familyTextAllowed(name))
       throw Error("Семейный режим: выберите выражение без ненормативной лексики и откровенных тем");
     const avatar=value.avatar;
-    if (!allowedAvatarSlots(s.extension??ACTIVE_EXTENSION).includes(avatar) ||
+    if (!studioAvatarSlots(s.studio,s.extension??ACTIVE_EXTENSION).includes(avatar) ||
           s.roster.some(x=>x.id!==p.id && x.avatar===avatar))
       throw Error("Выберите свободный портрет");
     if (p.name===name && p.avatar===avatar) return s;
@@ -106,14 +103,14 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   if(s.game&&Number.isInteger(s.tutorialPage)){
     if(!host||!["rule-next","rule-skip"].includes(a.type))throw Error("Правила переключает ведущий");
     const nextPage=s.tutorialPage+1;
-    return {...next,tutorialPage:a.type==="rule-skip"||nextPage>=rulesGuidePages(s.config,s.roster.length).length?null:nextPage};
+    return {...next,tutorialPage:a.type==="rule-skip"||nextPage>=rulesGuidePages(s.config,s.roster.length,s.studio).length?null:nextPage};
   }
   if (s.game) {
     const game = applyGameAction(s.game, actor, a, now);
     return game === s.game ? s : { ...next, game };
   }
   if (!host && a.type === "join" && !p) {
-    if(a.avatar!==undefined&&(!allowedAvatarSlots(s.extension??ACTIVE_EXTENSION).includes(a.avatar)||s.roster.some(x=>x.avatar===a.avatar)))throw Error("Выберите свободный портрет");
+    if(a.avatar!==undefined&&(!studioAvatarSlots(s.studio,s.extension??ACTIVE_EXTENSION).includes(a.avatar)||s.roster.some(x=>x.avatar===a.avatar)))throw Error("Выберите свободный портрет");
     const name = typeof a.value === "string" ? a.value.trim() : "";
     if (
       !name ||
@@ -149,6 +146,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
         throw Error("Неверная настройка");
       config[key] = value;
     }
+    if(s.studio)config.specialMode=studioSpecialProfile(s.studio,config.audience,config.specialMode).specialMode;
     if(config.audience==="family"&&s.roster.some(p=>!familyTextAllowed(p.name)))throw Error("Семейный режим: сначала удалите участника с неподходящим именем, он сможет войти снова");
     return {
       ...next,
@@ -162,25 +160,15 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   if (host && a.type === "start") {
     if (s.roster.length < 4 || s.roster.some((x) => !x.ready))
       throw Error("Ожидаем готовности всех участников");
-    const seed = a.seed ?? randomUUID(),
-      { scenario: cat, stages, stageDetails } = scenario(
-        s.roster.length,
-        seed,
-        a.scenarioId,
-        s.config,
-        s.extension??ACTIVE_EXTENSION,
-      );
-    const pack=s.config.audience==="family"?familyPack(classic,s.extension??ACTIVE_EXTENSION):adultPack(classic,s.extension??ACTIVE_EXTENSION);
+    const seed=a.seed??randomUUID();
+    const content=prepareSessionContent({studio:s.studio,extension:s.extension,config:s.config,players:s.roster.length,seed,scenarioId:a.scenarioId,randomSource});
     const game = createGame({
       ...s.config,
-      pack: { ...pack, scenarios: [cat] },
+      ...content,
       playerIds: s.roster.map((x) => x.id),
       gameId: s.id + "-" + s.serial,
       seed,
-      scenarioId: cat.id,
       now,
-      stages,
-      stageDetails,
       randomSource,
     });
     return { ...next, game, tutorialPage:s.config.rulesGuide?0:null };

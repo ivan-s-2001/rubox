@@ -1,0 +1,24 @@
+{
+  "id": "skill",
+  "source": "approved-static",
+  "componentId": "skill",
+  "title": "Навык",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Молоток и отвёртка.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/skill-tools.js",
+      "symbol": "skillTools"
+    }
+  ],
+  "animations": [
+    "tool-knock"
+  ],
+  "fallback": false,
+  "mapping": {
+    "cardMatches": [
+      "Дополнительный навык: все кроме сварки"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "head-05",
+  "source": "approved-static",
+  "componentId": "head-05",
+  "title": "Цилиндр",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: фиолетовый цилиндр, боковые уши, тёмная маска с глазами, улыбка с полосками зубов.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 5,
+      "dataArt": "head-05",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-05.js",
+      "symbol": "approvedAvatar05"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/top-hat.js",
+      "symbol": "approvedAvatarHat5"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#adb1ff",
+  "accessories": [
+    "Фиолетовый цилиндр",
+    "Боковые уши",
+    "Тёмная маска с глазами",
+    "Улыбка с полосками зубов"
+  ]
+}

@@ -161,6 +161,8 @@ type VoteResult = {
 };
 export type Game = {
   story?: ReturnType<typeof createLiveStory>;
+  studioCards?: boolean;
+  studioSpecial?: {specialMode:SpecialMode;abilities:Partial<Record<AbilityKind,{title:string;description:string;text:string}>>;goals:Partial<Record<GoalKind,{title:string;descriptionTemplate:string}>>};
   impressions: Record<string, string>;
   applause: Record<string, number>;
   schedule: number[];
@@ -403,6 +405,9 @@ export function createGame({
   randomSource,
   storyMode=false,
   secret=true,
+  studioCards=false,
+  storyDefinition,
+  studioSpecial,
 }: {
   pack: unknown;
   playerIds: readonly string[];
@@ -420,8 +425,12 @@ export function createGame({
   randomSource?: () => number;
   storyMode?: boolean;
   secret?: boolean;
+  studioCards?: boolean;
+  storyDefinition?: any;
+  studioSpecial?: Game["studioSpecial"];
 }): Game {
-  const bank = validatePack(normalizedCatalogue(validatePack(pack)));
+  const bank = studioCards?validatePack(pack):validatePack(normalizedCatalogue(validatePack(pack)));
+  if(studioSpecial)specialMode=studioSpecial.specialMode;
   if (!["abilities", "mixed", "off"].includes(specialMode))
     fail("Некорректный набор особых условий");
   if (pace !== "standard" && pace !== "fast") fail("Некорректный темп игры");
@@ -470,11 +479,12 @@ export function createGame({
   // Live transport supplies cryptographic entropy; offline simulations retain
   // deterministic seeds for reproducible tests without exposing live hands.
   const random = randomSource ?? rng(nseed);
-  const story=storyMode&&scenarioId!==undefined?createLiveStory(scenarioId,nseed,{secret}):null;
+  const story=storyMode&&scenarioId!==undefined?createLiveStory(scenarioId,nseed,{secret,definition:storyDefinition}):null;
   if(story){stages=[];stageDetails=undefined;}
   const reserveSizes = bank.categories.filter(c=>c.id!=="profession"&&!/^професси/iu.test(c.title))
     .map(c=>Math.max(0, c.cards.length-playerIds.length));
   const kinds = abilityKinds.filter(k => {
+    if(studioSpecial&&!Object.hasOwn(studioSpecial.abilities,k))return false;
     const {op,scope} = abilityMeta[k];
     if (op === "reroll" || op === "reserve") {
       const positive=reserveSizes.filter(n=>n>0).length;
@@ -486,7 +496,7 @@ export function createGame({
     }
     if(op==="discover"&&stages.length<(scope==="next"?2:3))return false;
     return true;
-  });
+  }).filter(k=>!studioSpecial||!["cancelBoost","banBoost"].includes(k)||["doubleVote","boostOther"].some(id=>Object.hasOwn(studioSpecial.abilities,id)));
   const assigned = specialMode === "off" ? [] : shuffle(kinds, random).slice(0,playerIds.length*2);
   if (specialMode !== "off" && assigned.length < playerIds.length * 2)
     fail("В наборе не хватает разных спецкарт");
@@ -495,7 +505,7 @@ export function createGame({
   for(const counter of counters){
     const opposingBoost=assigned.some((k,i)=>["doubleVote","boostOther"].includes(k)&&Math.floor(i/2)!==Math.floor(counter/2));
     if(!opposingBoost){
-      const available=["doubleVote","boostOther"].find(k=>!assigned.includes(k as AbilityKind)) as AbilityKind|undefined;
+      const available=["doubleVote","boostOther"].find(k=>kinds.includes(k as AbilityKind)&&!assigned.includes(k as AbilityKind)) as AbilityKind|undefined;
       const replace=assigned.findIndex((k,i)=>Math.floor(i/2)!==Math.floor(counter/2)&&
         !["doubleVote","boostOther","cancelBoost","banBoost"].includes(k));
       if(available&&replace>=0)assigned[replace]=available;
@@ -510,7 +520,8 @@ export function createGame({
       0,
       Math.ceil(playerIds.length / 3),
     );
-    const types = shuffle(Object.keys(goalMeta) as GoalKind[], random);
+    const types = shuffle((studioSpecial?Object.keys(studioSpecial.goals):Object.keys(goalMeta)) as GoalKind[], random);
+    if(!types.length)fail("В наборе нет доступных личных целей");
     holders.forEach((id, i) => {
       const p = players.find((x) => x.id === id)!;
       const targetIds = playerIds.filter((x) => x !== id);
@@ -570,6 +581,8 @@ export function createGame({
     rounds,
     capacity,
     ...(story?{story}:{}),
+    ...(studioCards?{studioCards:true}:{}),
+    ...(studioSpecial?{studioSpecial:structuredClone(studioSpecial)}:{}),
     scenario:story?setupStoryScenario(bank.scenarios.find(x=>x.id===scenarioId)!,playerIds.length,story):
       bank.scenarios.find((x) => x.id === scenarioId) ??
       bank.scenarios[Math.floor(random() * bank.scenarios.length)],
@@ -730,7 +743,7 @@ function afterDiscussion(g:Game,now:number) {
   return phase(g,"vote",now);
 }
 function storyPublicCards(g:Game){
- return {players:g.players.map(p=>({id:p.id,alive:p.alive,revealed:p.cards.filter(c=>c.revealed).map(c=>({...c,relatedTags:storyCardTags(c)}))}))};
+ return {players:g.players.map(p=>({id:p.id,alive:p.alive,revealed:p.cards.filter(c=>c.revealed).map(c=>({...c,relatedTags:storyCardTags(c,g.studioCards===true)}))}))};
 }
 function closeStoryVote(g:Game,now:number) {
   if(!g.story?.ballot) return fail("Голосование по истории закрыто");
@@ -966,7 +979,7 @@ function optionMatch(g:Game,p:Player,kind:AbilityKind,option:{targetId?:string;c
   return availablePowerOptions(g,p,kind).find(o=>o.targetId===option.targetId&&o.categoryId===option.categoryId);
 }
 function commitPower(g:Game,p:Player,power:AbilityState,option:AbilityOption) {
-  const kind=power.kind,{op,scope,title,text}=abilityMeta[kind];
+  const kind=power.kind,{op,scope}=abilityMeta[kind],{title,text}=g.studioSpecial?.abilities[kind]??abilityMeta[kind];
   const cells=chooseCells(g,p,kind,option);
   const revealed:{playerId:string;card:DealtCard}[]=[];
   const discovered:{round:number;text:string}[]=[];
@@ -1085,6 +1098,13 @@ function flushPowers(g:Game) {
     try{commitPower(g,p,power,option);}catch(error){if(!(error instanceof IncompatibleCardChange))throw error;delete power.pending;power.notice=error.message;}
   }
 }
+function cloneGame(state:Game):Game{
+ const definition=state.story?.definition;
+ if(!definition)return structuredClone(state);
+ const copy=structuredClone({...state,story:{...state.story,definition:undefined}});
+ copy.story!.definition=definition;
+ return copy;
+}
 function reduceAction(
   state: Game,
   actor: Actor,
@@ -1099,9 +1119,9 @@ function reduceAction(
     if (actor.role !== "host") fail("Нет прав");
     if (state.paused || state.deadline === null || now < state.deadline)
       return state;
-    return advance(structuredClone(state), now);
+    return advance(cloneGame(state), now);
   }
-  const g = structuredClone(state);
+  const g = cloneGame(state);
   if (actor.role === "host") {
     if (action.type === "pause") {
       if (g.phase !== "vote" && g.phase !== "runoff" && g.phase !== "story-vote") return fail("Пауза только во время голосования");
@@ -1418,7 +1438,7 @@ export function getPublicView(g: Game, roster: Roster) {
                   {
                     playerId: p.id,
                     kind: p.goal.kind,
-                    title: goalMeta[p.goal.kind].title,
+                    title: g.studioSpecial?.goals[p.goal.kind]?.title??goalMeta[p.goal.kind].title,
                     targetId: p.goal.targetId,
                     achieved: goalAchieved(g, p)!,
                   },
@@ -1437,8 +1457,9 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
   const ability = p!.ability, goal = p!.goal;
   const powerView = (power:AbilityState) => {
     const options = abilityOptions(g,p!,power);
-    return {id:power.kind,kind:power.kind,title:abilityMeta[power.kind].title,
-      description:abilityMeta[power.kind].description,used:power.used,pending:!!power.pending,
+    const copy=g.studioSpecial?.abilities[power.kind]??abilityMeta[power.kind];
+    return {id:power.kind,kind:power.kind,title:copy.title,
+      description:copy.description,used:power.used,pending:!!power.pending,
       notice:power.notice,canUse:options.length>0,options,
       inspected:power.inspected ? structuredClone(power.inspected) : undefined,
       inspectedCards:power.inspectedCards ? structuredClone(power.inspectedCards) : undefined,
@@ -1464,8 +1485,8 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
         visible && goal
           ? {
               kind: goal.kind,
-              title: goalMeta[goal.kind].title,
-              description: goalMeta[goal.kind].description(
+              title: g.studioSpecial?.goals[goal.kind]?.title??goalMeta[goal.kind].title,
+              description: g.studioSpecial?.goals[goal.kind]?.descriptionTemplate.replace("{targetName}",()=>roster.find(x=>x.id===goal.targetId)?.name??"назначенный участник")??goalMeta[goal.kind].description(
                 roster.find((x) => x.id === goal.targetId)?.name ??
                   "назначенный участник",
               ),

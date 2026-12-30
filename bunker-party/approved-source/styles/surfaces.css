@@ -1,0 +1,9 @@
+/* Shared CSS graphic surfaces; each drawing owns its original coordinate grid. */
+.approved-icon {display:inline-block;position:relative;flex:none;vertical-align:middle;overflow:hidden;background:transparent!important;object-fit:contain;isolation:isolate}
+.approved-icon-inner {position:absolute;left:0;top:0;width:200px;height:200px;transform:scale(var(--approved-icon-scale,.24));transform-origin:top left;pointer-events:none}
+.approved-icon .abs,.approved-icon .full,.approved-icon .pic,.approved-portrait .abs,.approved-scenario .abs,.approved-scenario .full,.approved-scenario .pic{max-width:none!important;max-height:none!important}
+.approved-scenario {display:block;position:relative;max-width:100%;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#14131c}
+.approved-scenario-inner{position:absolute;left:0;top:0;width:1600px;height:900px;transform:scale(var(--approved-scenario-scale,.1875));transform-origin:top left;pointer-events:none}
+.approved-stage #emoji .broadcast-reaction-group .approved-icon{width:48px!important;height:48px!important;--approved-icon-scale:.24}
+@media(prefers-reduced-motion:reduce){.approved-icon *,.approved-scenario *{animation-duration:0.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition:none!important}}
+

@@ -1,4 +1,4 @@
-import sc from "./sc.json" with { type: "json" };
+import baseSc from "./sc.json" with { type: "json" };
 import {adultScenarioVariants} from "./adult-content.mjs";
 import { rng, hash } from "./rules.ts";
 import {familyDescriptions,familyScenarioIds,familySecretRooms,familyRooms,familyRisks,scenarioIdsFor} from "./audience.mjs";
@@ -32,7 +32,8 @@ function authoredScenario(n,seed,story,options,extension){
   hidden?'Инженерный сектор — '+engineering:'Резерв продовольствия — '+span(food)
  ],stageDetails:[null,hidden?hidden.descriptions[audience]:null,risk?risk.descriptions[audience]:null,visibleRoomEntries[0]?.descriptions[audience]??null,null]};
 }
-export function scenario(n, seed, scenarioId, options = {}, extension=ACTIVE_EXTENSION) {
+export function scenario(n, seed, scenarioId, options = {}, extension=ACTIVE_EXTENSION, studioScenario=null) {
+  const sc=studioScenario?baseSc.map(x=>x.id===studioScenario.id?{...x,title:studioScenario.title,intro:studioScenario.descriptions.adult,duration:studioScenario.classic.duration,riskGroup:studioScenario.classic.riskGroup,secret_rooms:studioScenario.classic.secretRooms.adult,mood:studioScenario.mood}:x):baseSc;
   const random = rng(hash("shelter:" + seed));
   if (options.newYear===true) throw Error("Неверная настройка");
   const audience=options.audience==='family'?'family':'adult';
@@ -129,7 +130,7 @@ export function scenario(n, seed, scenarioId, options = {}, extension=ACTIVE_EXT
             : 1;
       return x + (qty > 1 ? " × " + qty : "");
     });
-    let special = family?(familySecretRooms[sc[i].id]||[]):opt.audience==='adult'?(adultScenarioVariants[sc[i].id]?.secret_rooms||sc[i].secret_rooms):sc[i].secret_rooms,
+    let special = studioScenario?studioScenario.classic.secretRooms[family?"family":"adult"]:family?(familySecretRooms[sc[i].id]||[]):opt.audience==='adult'?(adultScenarioVariants[sc[i].id]?.secret_rooms||sc[i].secret_rooms):sc[i].secret_rooms,
       gear = needs ? [pick(farms)] : [],
       slots = Math.ceil(cap / 3) + (needs ? 1 : 0);
     let hidden = opt.secret
@@ -229,7 +230,7 @@ export function scenario(n, seed, scenarioId, options = {}, extension=ACTIVE_EXT
     scenario: {
       id: c.id,
       title: c.title,
-      description: family?familyDescriptions[c.id]:options.audience==='adult'?(adultScenarioVariants[c.id]?.intro||c.intro):c.intro,
+      description: studioScenario?studioScenario.descriptions[audience]:family?familyDescriptions[c.id]:options.audience==='adult'?(adultScenarioVariants[c.id]?.intro||c.intro):c.intro,
       shelter:
         s.cap +
         (s.cap < 5 ? " места, " : " мест, ") +

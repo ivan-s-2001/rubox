@@ -1,0 +1,45 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.round.open",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-47cbb1775bb2170ce876",
+      "text": "Теперь ставки чуть выше.",
+      "spokenText": "Теперь ставки чуть выше.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-493e72ce0cd4e17b4e10",
+      "text": "Не торопитесь с выводами.",
+      "spokenText": "Не торопитесь с выводами.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-d4868e6e0c505137f543",
+      "text": "Иногда важна самая неожиданная деталь.",
+      "spokenText": "Иногда важна самая неожиданная деталь.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-45653fabd4c77c7b989a",
+      "text": "Проверьте, как новые условия меняют ваш план.",
+      "spokenText": "Проверьте, как новые условия меняют ваш план.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-8368ba88b310b23b5255",
+      "text": "Дальше оцениваем открытые факты, а не догадки.",
+      "spokenText": "Дальше оцениваем открытые факты, а не догадки.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-9440f88dcf97dcf861f7",
+      "text": "Теперь у вас ещё одна часть общей картины.",
+      "spokenText": "Теперь у вас ещё одна часть общей картины.",
+      "placement": "comment"
+    }
+  ]
+}

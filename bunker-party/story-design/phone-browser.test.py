@@ -52,7 +52,7 @@ def run(n,w,h,pw):
   assert pages[1].locator('.phone-story-rooms>li').count()>=5
   assert_timer(pages[1],False);shot(pages[1],'shelter')
   for _ in range(3):act(0,'advance')
-  stories=0;event_costs=0;clicks=0;last=0
+  stories=0;event_costs=0;clicks=0;checked_fold=False
   for tick in range(1000):
    state=st()
    if state['phase']=='final':break
@@ -63,6 +63,19 @@ def run(n,w,h,pw):
      card=next(x for x in own['me']['cards'] if not x['revealed'] and (state['round']!=1 or x['categoryId']=='profession'))
      act(i,'reveal',cardId=card['id'])
     else:act(i,'done')
+   elif ph=='discussion' and not checked_fold:
+    p=pages[1];sync(p,st(1));fold=p.locator('details[data-phone-summary-fold]')
+    assert fold.count()==1 and not fold.evaluate('e=>e.open')
+    assert not p.locator('.phone-summary-list').count(), 'Closed dossier should not allocate hidden DOM'
+    fold.locator('summary').click();p.locator('.phone-summary-list').wait_for()
+    expected=sum(x['alive'] for x in st(1)['players'])
+    assert p.locator('.phone-summary-entry').count()==expected
+    act(2,'ready',value=True)
+    p.wait_for_function("id=>v.players.some(p=>p.id===id&&p.ready)",arg=ids[2])
+    assert p.locator('details[data-phone-summary-fold]').evaluate('e=>e.open')
+    assert p.locator('.phone-summary-entry').count()==expected
+    assert p.locator('.phone-summary-entry').filter(has_text='Участник 3').first.get_by_text('Готов',exact=False).count()
+    checked_fold=True;act(0,'advance',confirm=True)
    elif ph=='story-prepare':
     prepared=st(1);sync(pages[1],prepared);assert_timer(pages[1],False)
     assert not pages[1].locator('[data-key^="story-vote:"]').count()
@@ -90,8 +103,11 @@ def run(n,w,h,pw):
      if not o['enabled']:assert receiver.locator('[data-key="story-vote:'+o['id']+'"]').is_disabled()
     for x in receiver.locator('.phone-story-options').all():
      assert x.evaluate('e=>e.scrollWidth<=e.clientWidth+3')
+    assert not receiver.locator('.phone-story-map-diagram').count(), 'Closed map should not allocate hidden DOM'
     receiver.locator('details[data-story-fold]').locator('summary').click()
+    receiver.locator('.phone-story-map-diagram').wait_for()
     assert receiver.locator('details[data-story-fold]').evaluate('e=>e.open')
+    assert receiver.locator('.phone-story-rooms>li').count()==len(st(clickable)['story']['rooms'])
     receiver.locator('details[data-story-fold]').locator('summary').click()
     # Actual keyboard selection and native in-page confirmation.
     chosen=choices[0];control=receiver.locator('[data-key="story-vote:'+chosen['id']+'"]')
@@ -133,7 +149,7 @@ def run(n,w,h,pw):
     if st()['phase']==ph:act(0,'advance',confirm=True)
    else:act(0,'advance',confirm=True)
   assert st()['phase']=='final'
-  assert stories==3 and clicks==3 and event_costs>=4
+  assert stories==3 and clicks==3 and event_costs>=4 and checked_fold
   assert len(st()['story']['decisions'])==2
   assert not errors,errors
   assert not blocked,blocked

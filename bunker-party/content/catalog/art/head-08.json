@@ -1,0 +1,48 @@
+{
+  "id": "head-08",
+  "source": "approved-static",
+  "componentId": "head-08",
+  "title": "Три хохолка",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: три круглых хохолка, респиратор.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 8,
+      "dataArt": "head-08",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-08.js",
+      "symbol": "approvedAvatar08"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/tuft.js",
+      "symbol": "approvedAvatarHat8"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#ffe6a5",
+  "accessories": [
+    "Три круглых хохолка",
+    "Респиратор"
+  ]
+}

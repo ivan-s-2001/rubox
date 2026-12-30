@@ -1,0 +1,27 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.rules.cards",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-cc5b9149a79e5adf16df",
+      "text": "Остальное узнаете по ходу партии.",
+      "spokenText": "Остальное узнаете по ходу партии.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-2584f816e5f5a2b72d42",
+      "text": "Не надо раскрывать всё сразу.",
+      "spokenText": "Не надо раскрывать всё сразу.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-637a7e4e425743c503a7",
+      "text": "Информация — тоже ресурс.",
+      "spokenText": "Информация — тоже ресурс.",
+      "placement": "comment"
+    }
+  ]
+}

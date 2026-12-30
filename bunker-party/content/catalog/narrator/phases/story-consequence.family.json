@@ -1,0 +1,21 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.story.consequence",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-1384987f2ac055bef45c",
+      "text": "Состояние убежища изменилось.",
+      "spokenText": "Состояние убежища изменилось.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-8ea6db482a82ac8cdfc0",
+      "text": "Учитывайте это в следующих раундах.",
+      "spokenText": "Учитывайте это в следующих раундах.",
+      "placement": "comment"
+    }
+  ]
+}

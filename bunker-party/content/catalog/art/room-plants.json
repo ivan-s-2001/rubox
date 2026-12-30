@@ -1,0 +1,31 @@
+{
+  "id": "room-plants",
+  "source": "approved-static",
+  "componentId": "room-plants",
+  "title": "Теплица",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Плантации и грядки внутри стеклянного корпуса.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/rooms/plants.js",
+      "symbol": "approvedStoryPlants"
+    },
+    {
+      "file": "approved-source/assets/rooms/room-drawing.js",
+      "symbol": "approvedStoryRoomArt"
+    }
+  ],
+  "animations": [
+    "bob"
+  ],
+  "mapping": {
+    "roomMatches": [
+      "теплиц",
+      "оранжере",
+      "гидропони",
+      "greenhouse",
+      "grow-room"
+    ]
+  }
+}

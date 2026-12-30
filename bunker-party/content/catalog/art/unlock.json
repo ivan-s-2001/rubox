@@ -1,0 +1,28 @@
+{
+  "id": "unlock",
+  "source": "approved-static",
+  "componentId": "unlock",
+  "title": "Открыто",
+  "kind": "symbol",
+  "style": "approved-ink-css",
+  "description": "Замок с отведённой дужкой.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/icons.js",
+      "symbol": "approvedIconDrawing"
+    }
+  ],
+  "animations": [],
+  "variants": [],
+  "mapping": {
+    "legacyIconAliases": [
+      "prop06",
+      "unlock"
+    ],
+    "legacyIconPatterns": [
+      "ability-reveal…",
+      "ability_reveal…",
+      "abilityreveal…"
+    ]
+  }
+}

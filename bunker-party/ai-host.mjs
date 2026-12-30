@@ -1,4 +1,5 @@
 import adultNew from "./story-design/adult-narrator-bank.json" with {type:"json"};
+import {studioNarratorCue} from './content/studio/runtime-narrative.mjs';
 import {naturalCue} from "./voice-natural.mjs";
 import {CATEGORY_INTROS} from "./voice-category-intros.mjs";
 import {paletteFor,ADULT_EXTRA,contextualPhrases} from "./voice-phrases.mjs";
@@ -171,7 +172,7 @@ function semanticFields(v,kind) {
     default:return {};
   }
 }
-function fullReadout(v,kind,fact,details={},editorial=true){
+function fullReadout(v,kind,fact,details={},editorial=true,studio=false){
   const mode=modeOf(v), read=(x,max)=>sentence(spokenPublic(x,mode,max));
   switch(kind){
     case "rules-survival":case "rules-cards":case "rules-shelter":case "rules-discussion":case "rules-vote": {
@@ -179,7 +180,7 @@ function fullReadout(v,kind,fact,details={},editorial=true){
       if(guide?.key!==kind.slice(6))return fact;
       // Open ballots have new visible rule copy. Reuse verified, mode-neutral
       // Duty recordings for the guide rather than announcing a false secret.
-      if(kind==="rules-vote"&&v.config?.anonymousVote===false&&!v.config?.storyMode)
+      if(!studio&&kind==="rules-vote"&&v.config?.anonymousVote===false&&!v.config?.storyMode)
         return [read(guide.title,120),"Голосование.","Выбор.","Откройте список кандидатов на телефоне. Выберите, против кого голосуете.",...(Array.isArray(guide.items)?guide.items.slice(1).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ");
       return [read(guide.title,120),read(guide.lead,300),...(Array.isArray(guide.items)?guide.items.slice(0,4).flatMap(x=>[read(x.title,120),read(x.text,320)]):[])].filter(Boolean).join(" ")||fact;
     }
@@ -199,11 +200,11 @@ function fullReadout(v,kind,fact,details={},editorial=true){
     default:return fact;
   }
 }
-function event(v,kind,details={}) {
+function event(v,kind,details={},studio=false) {
   const def=events[kind];
   if(!def)return null;
   const mode=modeOf(v);
-  const fact=def.fact(v,details),readout=fullReadout(v,kind,fact,details),legacyReadout=fullReadout(v,kind,fact,details,false);
+  const fact=def.fact(v,details),readout=fullReadout(v,kind,fact,details,true,studio),legacyReadout=fullReadout(v,kind,fact,details,false,studio);
   const newKey={"story-secret":"bunker.story.secret","story-prepare":"bunker.story.choice","story-choice":"bunker.story.choice","story-discovery":"bunker.story.discovery","story-consequence":"bunker.story.consequence"}[kind];
   const extra=mode==="adult"&&newKey?adultNew[newKey]||[]:[];
   return {kind,mode,fact,readout,...(readout!==legacyReadout?{legacyReadout}:{}),...(readout!==legacyReadout&&["shelter","round"].includes(kind)?{editorialDetail:true}:{}),quips:mode==="adult"?[...(adultQuips[kind]??def.quips),...extra]:def.quips,round:n(v.round),context:publicContext(v),fields:semanticFields(v,kind),...details};
@@ -355,7 +356,8 @@ export function narratorSelectorFromEnv(env=process.env,opts={}) {
   return undefined;
 }
 function hash(s) {let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
-export function createNarrator({enabled=false, nicknames=false, natural=false, completionDriven=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400} = {}) {
+export function createNarrator({enabled=false, nicknames=false, natural=false, completionDriven=false, selector, now=Date.now, cooldownMs=3200, onCue=()=>{}, onClear=()=>{}, timeoutMs=2400,studioCatalog=null} = {}) {
+  const authoredEvent=(v,kind,details)=>event(v,kind,details,!!studioCatalog);
   let revision=0, cue=null, pending=null, serial=0, prevStage="", prevShot="", prevGame="", lastAt=-Infinity, lastRevealKey="", heldReveal=null, lastAbility="", readyRound="", closed=false;
   const used=new Set(), phraseHistory=new Map(),naturalHistory=new Map();let lastPhrase="",lastNatural="",queued=[],captionOnly=false;
   function setNicknames(value,isHost){if(!isHost||typeof value!=="boolean")throw Error("Настройка доступна только ведущему");if(closed||value===nicknames)return;nicknames=value;revision++;}
@@ -429,11 +431,12 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
         let fresh=lines.filter(x=>!seen.has(x)&&x!==lastNatural);if(!fresh.length)fresh=lines;
         const chosen=fresh[hash(key+"|"+group)%fresh.length];seen.add(chosen);naturalHistory.set(k,seen);lastNatural=chosen;return chosen;
       };
-      const rendered=natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:(categorySpecific?[prefix,picked,e.cardVoice.spokenValue,e.cardVoice.detail]:[prefix,e.readout||e.fact,picked]).filter(Boolean).join(" ").slice(0,1600)};
-      cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text,spokenText:rendered.spokenText,...(natural?{fallbackText,...(baseFallbackText?{baseFallbackText}:{})}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
+      const authored=studioNarratorCue(studioCatalog,directorCue(e).cueKey,e,v,localName,chooseNatural);
+      const rendered=authored??(natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:(categorySpecific?[prefix,picked,e.cardVoice.spokenValue,e.cardVoice.detail]:[prefix,e.readout||e.fact,picked]).filter(Boolean).join(" ").slice(0,1600)});
+      cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text.slice(0,340),spokenText:rendered.spokenText.slice(0,1600),...(!authored&&natural?{fallbackText,...(baseFallbackText?{baseFallbackText}:{})}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
       try{Promise.resolve(onCue({...cue,...(e.cardVoice?{cardVoice:{...e.cardVoice}}:{})})).catch(()=>{});}catch{}
     };
-    if(!selector){finish(fallback,"script");return;}
+    if(studioCatalog||!selector){finish(fallback,"script");return;}
     let timer;const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{ctrl.abort();reject(Error("deadline"));},timeoutMs);});
     Promise.race([Promise.resolve().then(()=>selector.select(e,ctrl.signal)),deadline]).then(choice=>{
       if(!Number.isInteger(choice)||choice<0||choice>=e.quips.length)throw Error("Invalid selection"); finish(choice,["groq","cloudflare","ollama"].includes(selector.label)?selector.label:"script");
@@ -480,20 +483,20 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
     if(isTalking(v)||v.paused)return;
     if(major){
       const key=v.gameId+"|stage|"+stage;
-      if(v.phase==="rules"){const page=v.rulesGuide?.key;if(["survival","cards","shelter","discussion","vote"].includes(page))emit(event(v,"rules-"+page),v,key,true);return;}
-      if(v.phase==="intro"){emit(event(v,v.introBeat),v,key,true);return;}
+      if(v.phase==="rules"){const page=v.rulesGuide?.key;if(["survival","cards","shelter","discussion","vote"].includes(page))emit(authoredEvent(v,"rules-"+page),v,key,true);return;}
+      if(v.phase==="intro"){emit(authoredEvent(v,v.introBeat),v,key,true);return;}
       if(v.phase==="discussion"){
         const held=heldReveal;heldReveal=null;
         const shown=held&&v.roundCards?.find(x=>x.card?.id===held.cardId&&x.playerId===held.playerId&&x.card.revealed&&player(v,x.playerId)?.alive===true);
         const publicShown=shown&&player(v,shown.playerId)?.revealed?.find(c=>c.id===shown.card.id&&c.revealed===true);
         if(publicShown)emit({...revealEvent(v,publicShown),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true,shown.playerId);
-        else emit(event(v,"discussion"),v,key,true);return;
+        else emit(authoredEvent(v,"discussion"),v,key,true);return;
       }
       if(["story-prepare","story-vote","story-result"].includes(v.phase)){
         const kind=v.phase==="story-prepare"?"story-prepare":v.phase==="story-vote"?(v.story?.ballot?.kind==="secret"?"story-secret":"story-choice"):(v.story?.result?.kind==="secret"?"story-discovery":"story-consequence");
-        heldReveal=null;emit(event(v,kind),v,key,true);return;
+        heldReveal=null;emit(authoredEvent(v,kind),v,key,true);return;
       }
-      if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(event(v,v.phase),v,key,true,v.phase==="elimination"?v.result?.eliminatedId:null);return;}
+      if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(authoredEvent(v,v.phase),v,key,true,v.phase==="elimination"?v.result?.eliminatedId:null);return;}
     }
     if(v.phase==="reveal"&&v.speakerStage==="announcing"&&shotChanged&&card){
       heldReveal=null;
@@ -501,11 +504,11 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       return;
     }
     if(v.phase==="reveal"&&v.speakerStage==="choose"&&shotChanged){
-      if(!completionDriven)emit(event(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId,false,v.activeId);
+      if(!completionDriven)emit(authoredEvent(v,"turn"),v,v.gameId+"|turn|"+v.round+"|"+v.activeId,false,v.activeId);
       return;
     }
-    if(abilityChanged && a?.round===v.round){emit(event(v,"ability",{abilityKind:a.kind,publicEventId:a.id}),v,v.gameId+"|ability|"+a.id,true);return;}
-    if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(event(v,"ready"),v,v.gameId+"|ready|"+stage);}
+    if(abilityChanged && a?.round===v.round){emit(authoredEvent(v,"ability",{abilityKind:a.kind,publicEventId:a.id}),v,v.gameId+"|ability|"+a.id,true);return;}
+    if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(authoredEvent(v,"ready"),v,v.gameId+"|ready|"+stage);}
   }
   return {observe,setEnabled,setNicknames,completeCue,snapshot:()=>({revision,enabled,nicknames,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};
 }

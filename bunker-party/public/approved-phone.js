@@ -5,6 +5,7 @@
   let observedDialog;
   const disclosures=new Map();
   let sizes;
+  const observedGraphics=new Set();
   function fitGraphic(el){
     const isScene=el.classList.contains("approved-scenario");
     const isHead=el.classList.contains("approved-portrait");
@@ -17,9 +18,12 @@
   }
   function fitGraphics(root){
     if(!root || !window.ResizeObserver)return;
-    if(!sizes)sizes=new ResizeObserver(entries=>entries.forEach(e=>fitGraphic(e.target)));
+    if(!sizes)sizes=new ResizeObserver(entries=>entries.forEach(e=>{if(e.target.isConnected)fitGraphic(e.target);}));
+    // Native resize delivery runs after layout; do not force a synchronous
+    // resize read for each of the hundreds of CSS pieces on every poll.
+    for(const el of observedGraphics)if(!el.isConnected||el.closest("dialog:not([open])")){sizes.unobserve(el);observedGraphics.delete(el);}
     for(const el of root.querySelectorAll(".approved-icon,.approved-portrait,.approved-scenario")){
-      fitGraphic(el);sizes.observe(el);
+      if(!observedGraphics.has(el)){observedGraphics.add(el);sizes.observe(el);}
     }
   }
   // Composition changes only: the existing real button nodes keep their key,
@@ -39,16 +43,22 @@
     if(cls)node.className=cls;
     return node;
   }
-  function rememberFold(details,view,key,initial=false){
-    const id=[view.gameId,view.phaseId,view.phase,key].join(":");
-    details.open=disclosures.has(id)?disclosures.get(id)===true:initial;
-    details.addEventListener("toggle",()=>{disclosures.set(id,details.open);if(disclosures.size>64)disclosures.delete(disclosures.keys().next().value);});
+  const foldId=(view,key)=>[view.gameId,view.phaseId,view.phase,key].join(":");
+  window.approvedPhoneFoldOpen=(view,key,initial=false)=>disclosures.has(foldId(view,key))?disclosures.get(foldId(view,key))===true:initial;
+  function rememberFold(details,view,key,initial=false,materialize){
+    const id=foldId(view,key);
+    details.open=window.approvedPhoneFoldOpen(view,key,initial);
+    const mount=()=>{if(details.open&&details.isConnected&&materialize&&!details.dataset.foldMounted){
+      details.dataset.foldMounted="true";materialize(details);fitGraphics(details);
+    }};
+    details.addEventListener("toggle",()=>{if(!details.isConnected)return;disclosures.set(id,details.open);if(disclosures.size>64)disclosures.delete(disclosures.keys().next().value);mount();});
+    mount();
   }
   function compose(root,view) {
     if(!root || !view || !document.body.classList.contains("phone"))return;
     const people=view.roster||view.players||[], mine=people.find(p=>p.id===view.mine);
     const stage=view.phase;
-    for(const fold of root.querySelectorAll("details[data-story-fold]"))if(fold.dataset.storyRemembered!=="true"){fold.dataset.storyRemembered="true";rememberFold(fold,view,"story-"+fold.dataset.storyFold,fold.open);}
+    for(const fold of root.querySelectorAll("details[data-story-fold]"))if(fold.dataset.storyRemembered!=="true"){fold.dataset.storyRemembered="true";rememberFold(fold,view,"story-"+fold.dataset.storyFold,fold.open,d=>{if(v?.gameId===view.gameId&&v?.phaseId===view.phaseId&&v.story)d.insertAdjacentHTML("beforeend",phoneStoryMap(v.story)+phoneStoryHistory(v.story));});}
     if(mine && !root.querySelector(".approved-phone-footer")){
       const footer=document.createElement("div");
       footer.className="approved-phone-footer";
@@ -131,13 +141,10 @@
       if(ready&&tools&&section.querySelector(".phone-count")){
         section.querySelector(".phone-count").before(tools);
       }
-      const summary=root.querySelector(".phone-summary-panel");
-      if(summary && !summary.querySelector(".approved-fold")){
-        const details=document.createElement("details");details.className="approved-fold";
-        details.append(text("summary","Карты участников"));
-        const list=summary.querySelector(".phone-summary-list");if(list)details.append(list);
-        summary.append(details);rememberFold(details,view,"discussion-cards");
-        summary.querySelector(":scope > .phone-kicker")?.remove();
+      const summary=root.querySelector("details[data-phone-summary-fold]");
+      if(summary&&!summary.dataset.foldRemembered){
+        summary.dataset.foldRemembered="true";
+        rememberFold(summary,view,"discussion-cards",false,d=>{if(v?.gameId===view.gameId&&v?.phaseId===view.phaseId&&v.phase==="discussion")d.insertAdjacentHTML("beforeend",phoneSummaryList());});
       }
     }
     if(stage==="final"){
@@ -168,12 +175,11 @@
   }
   window.approvedPhoneEnhance=(root,view)=>{
     compose(root,view);
-    sizes?.disconnect();
     fitGraphics(root);
     const dialog=document.querySelector("dialog");
     if (dialog && observedDialog!==dialog) {
       observedDialog=dialog;
-      new MutationObserver(()=>{if(dialog.open)fitGraphics(dialog);}).observe(dialog,{childList:true,subtree:true,attributes:true,attributeFilter:["open"]});
+      new MutationObserver(()=>{fitGraphics(dialog.open?dialog:root);}).observe(dialog,{childList:true,subtree:true,attributes:true,attributeFilter:["open"]});
     }
     if(dialog?.open)fitGraphics(dialog);
   };

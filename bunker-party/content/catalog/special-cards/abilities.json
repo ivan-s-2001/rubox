@@ -1,0 +1,854 @@
+{
+  "format": "shlyuz-special-card-list",
+  "version": 1,
+  "kind": "abilities",
+  "mode": "enabled",
+  "records": [
+    {
+      "id": "revealOwn",
+      "effectId": "revealOwn",
+      "audience": "both",
+      "enabled": true,
+      "title": "Козырь на стол",
+      "description": "Откройте ещё одну свою закрытую характеристику, кроме профессии.",
+      "effectText": "Дополнительную характеристику теперь видят все.",
+      "spokenTitle": "Козырь на стол",
+      "spokenDescription": "Откройте ещё одну свою закрытую характеристику, кроме профессии.",
+      "spokenEffect": "Дополнительную характеристику теперь видят все.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "selfExact",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealOther",
+      "effectId": "revealOther",
+      "audience": "both",
+      "enabled": true,
+      "title": "Без секретов",
+      "description": "Выберите участника и одну его закрытую характеристику, кроме профессии. Она станет видна всем.",
+      "effectText": "Теперь все видят дополнительную характеристику участника.",
+      "spokenTitle": "Без секретов",
+      "spokenDescription": "Выберите участника и одну его закрытую характеристику, кроме профессии. Она станет видна всем.",
+      "spokenEffect": "Теперь все видят дополнительную характеристику участника.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "otherExact",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealOwnRandom",
+      "effectId": "revealOwnRandom",
+      "audience": "both",
+      "enabled": true,
+      "title": "Слепое признание",
+      "description": "Публично откройте случайную свою закрытую характеристику.",
+      "effectText": "Случайная личная характеристика открыта.",
+      "spokenTitle": "Слепое признание",
+      "spokenDescription": "Публично откройте случайную свою закрытую характеристику.",
+      "spokenEffect": "Случайная личная характеристика открыта.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "selfRandom",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealOtherRandom",
+      "effectId": "revealOtherRandom",
+      "audience": "both",
+      "enabled": true,
+      "title": "Случайная проверка",
+      "description": "Выберите участника. Случайная закрытая характеристика этого участника станет видна всем.",
+      "effectText": "Проведена случайная публичная проверка.",
+      "spokenTitle": "Случайная проверка",
+      "spokenDescription": "Выберите участника. Случайная закрытая характеристика этого участника станет видна всем.",
+      "spokenEffect": "Проведена случайная публичная проверка.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "otherRandom",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealOwnPair",
+      "effectId": "revealOwnPair",
+      "audience": "both",
+      "enabled": true,
+      "title": "Двойное признание",
+      "description": "Откройте всем две случайные свои закрытые характеристики.",
+      "effectText": "Две характеристики открыты одновременно.",
+      "spokenTitle": "Двойное признание",
+      "spokenDescription": "Откройте всем две случайные свои закрытые характеристики.",
+      "spokenEffect": "Две характеристики открыты одновременно.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "selfPair",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealOtherPair",
+      "effectId": "revealOtherPair",
+      "audience": "both",
+      "enabled": true,
+      "title": "Под лупой",
+      "description": "Откройте всем две случайные закрытые характеристики выбранного участника.",
+      "effectText": "Две характеристики участника открыты.",
+      "spokenTitle": "Под лупой",
+      "spokenDescription": "Откройте всем две случайные закрытые характеристики выбранного участника.",
+      "spokenEffect": "Две характеристики участника открыты.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "otherPair",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealOwnAll",
+      "effectId": "revealOwnAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Открытая книга",
+      "description": "Раскройте сразу все свои оставшиеся закрытые характеристики (не менее трёх).",
+      "effectText": "Участник полностью открыл оставшееся досье.",
+      "spokenTitle": "Открытая книга",
+      "spokenDescription": "Раскройте сразу все свои оставшиеся закрытые характеристики (не менее трёх).",
+      "spokenEffect": "Участник полностью открыл оставшееся досье.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "selfAll",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "mutualReveal",
+      "effectId": "mutualReveal",
+      "audience": "both",
+      "enabled": true,
+      "title": "Откровенность за откровенность",
+      "description": "Выберите участника и общую закрытую категорию. Ваши две карты этой категории открываются всем.",
+      "effectText": "Два участника открыли одну общую категорию.",
+      "spokenTitle": "Откровенность за откровенность",
+      "spokenDescription": "Выберите участника и общую закрытую категорию. Ваши две карты этой категории открываются всем.",
+      "spokenEffect": "Два участника открыли одну общую категорию.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "mutualExact",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "mutualRandomReveal",
+      "effectId": "mutualRandomReveal",
+      "audience": "both",
+      "enabled": true,
+      "title": "Вопрос с подвохом",
+      "description": "Выберите участника. У каждого из вас откроется по одной случайной закрытой характеристике.",
+      "effectText": "У двух участников открыты случайные характеристики.",
+      "spokenTitle": "Вопрос с подвохом",
+      "spokenDescription": "Выберите участника. У каждого из вас откроется по одной случайной закрытой характеристике.",
+      "spokenEffect": "У двух участников открыты случайные характеристики.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "mutualRandom",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealCategoryOthers",
+      "effectId": "revealCategoryOthers",
+      "audience": "both",
+      "enabled": true,
+      "title": "Опрос комиссии",
+      "description": "Выберите категорию, закрытую минимум у двух других живых участников. Их карты этой категории раскроются. Ваше досье не меняется.",
+      "effectText": "Комиссия открыла одну категорию у остальных.",
+      "spokenTitle": "Опрос комиссии",
+      "spokenDescription": "Выберите категорию, закрытую минимум у двух других живых участников. Их карты этой категории раскроются. Ваше досье не меняется.",
+      "spokenEffect": "Комиссия открыла одну категорию у остальных.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "categoryOther",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealCategoryAll",
+      "effectId": "revealCategoryAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Общая инвентаризация",
+      "description": "Выберите категорию, закрытую и у вас. Все живые участники открывают пока закрытые карты этой категории, включая вас.",
+      "effectText": "Комиссия раскрыла общую категорию.",
+      "spokenTitle": "Общая инвентаризация",
+      "spokenDescription": "Выберите категорию, закрытую и у вас. Все живые участники открывают пока закрытые карты этой категории, включая вас.",
+      "spokenEffect": "Комиссия раскрыла общую категорию.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "categoryAll",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "revealChosenPlus",
+      "effectId": "revealChosenPlus",
+      "audience": "both",
+      "enabled": true,
+      "title": "Неожиданное дополнение",
+      "description": "Выберите участника и закрытую характеристику. Её и ещё одну случайную характеристику этого участника увидят все.",
+      "effectText": "Выбранная характеристика и случайное дополнение открыты.",
+      "spokenTitle": "Неожиданное дополнение",
+      "spokenDescription": "Выберите участника и закрытую характеристику. Её и ещё одну случайную характеристику этого участника увидят все.",
+      "spokenEffect": "Выбранная характеристика и случайное дополнение открыты.",
+      "effect": {
+        "kind": "reveal",
+        "scope": "chosenPlus",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "rerollOwn",
+      "effectId": "rerollOwn",
+      "audience": "both",
+      "enabled": true,
+      "title": "Переписать досье",
+      "description": "Замените одну свою закрытую характеристику, кроме профессии, случайной картой той же категории.",
+      "effectText": "Одна закрытая характеристика заменена.",
+      "spokenTitle": "Переписать досье",
+      "spokenDescription": "Замените одну свою закрытую характеристику, кроме профессии, случайной картой той же категории.",
+      "spokenEffect": "Одна закрытая характеристика заменена.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "selfExact",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollOther",
+      "effectId": "rerollOther",
+      "audience": "both",
+      "enabled": true,
+      "title": "Неувязка в анкете",
+      "description": "Выберите участника и его закрытую категорию. Его карта заменится случайной из резерва той же категории.",
+      "effectText": "Закрытая характеристика участника изменена.",
+      "spokenTitle": "Неувязка в анкете",
+      "spokenDescription": "Выберите участника и его закрытую категорию. Его карта заменится случайной из резерва той же категории.",
+      "spokenEffect": "Закрытая характеристика участника изменена.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "otherExact",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollOwnRandom",
+      "effectId": "rerollOwnRandom",
+      "audience": "both",
+      "enabled": true,
+      "title": "Судьба перетасована",
+      "description": "Одна случайная ваша закрытая характеристика заменяется картой из резерва.",
+      "effectText": "Случайная закрытая характеристика заменена.",
+      "spokenTitle": "Судьба перетасована",
+      "spokenDescription": "Одна случайная ваша закрытая характеристика заменяется картой из резерва.",
+      "spokenEffect": "Случайная закрытая характеристика заменена.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "selfRandom",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollOtherRandom",
+      "effectId": "rerollOtherRandom",
+      "audience": "both",
+      "enabled": true,
+      "title": "Ошибочный документ",
+      "description": "Замените у выбранного участника одну случайную закрытую характеристику, для которой есть запасные карты.",
+      "effectText": "В досье обнаружена и исправлена ошибка.",
+      "spokenTitle": "Ошибочный документ",
+      "spokenDescription": "Замените у выбранного участника одну случайную закрытую характеристику, для которой есть запасные карты.",
+      "spokenEffect": "В досье обнаружена и исправлена ошибка.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "otherRandom",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollOwnPair",
+      "effectId": "rerollOwnPair",
+      "audience": "both",
+      "enabled": true,
+      "title": "Второй шанс",
+      "description": "Две случайные ваши закрытые характеристики заменяются картами из резерва.",
+      "effectText": "Обновлены две закрытые характеристики.",
+      "spokenTitle": "Второй шанс",
+      "spokenDescription": "Две случайные ваши закрытые характеристики заменяются картами из резерва.",
+      "spokenEffect": "Обновлены две закрытые характеристики.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "selfPair",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollOtherPair",
+      "effectId": "rerollOtherPair",
+      "audience": "both",
+      "enabled": true,
+      "title": "Внеплановая ревизия",
+      "description": "У выбранного участника заменятся две случайные закрытые характеристики.",
+      "effectText": "В досье участника обновлены две закрытые характеристики.",
+      "spokenTitle": "Внеплановая ревизия",
+      "spokenDescription": "У выбранного участника заменятся две случайные закрытые характеристики.",
+      "spokenEffect": "В досье участника обновлены две закрытые характеристики.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "otherPair",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollMutual",
+      "effectId": "rerollMutual",
+      "audience": "both",
+      "enabled": true,
+      "title": "Двойная правка",
+      "description": "Выберите участника и общую закрытую категорию с двумя запасными картами; обе характеристики заменятся.",
+      "effectText": "Два закрытых документа одной категории заменены.",
+      "spokenTitle": "Двойная правка",
+      "spokenDescription": "Выберите участника и общую закрытую категорию с двумя запасными картами; обе характеристики заменятся.",
+      "spokenEffect": "Два закрытых документа одной категории заменены.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "mutualExact",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollOwnAll",
+      "effectId": "rerollOwnAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Новая легенда",
+      "description": "Замените все свои оставшиеся закрытые характеристики. Нужно не менее трёх и запасные карты для каждой.",
+      "effectText": "Закрытая часть досье переписана.",
+      "spokenTitle": "Новая легенда",
+      "spokenDescription": "Замените все свои оставшиеся закрытые характеристики. Нужно не менее трёх и запасные карты для каждой.",
+      "spokenEffect": "Закрытая часть досье переписана.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "selfAll",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rerollCategoryAll",
+      "effectId": "rerollCategoryAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Массовое обновление",
+      "description": "Выберите общую закрытую категорию. У всех живых участников её закрытые карты заменятся, если резерва хватает на всех.",
+      "effectText": "Закрытые документы одной категории обновлены.",
+      "spokenTitle": "Массовое обновление",
+      "spokenDescription": "Выберите общую закрытую категорию. У всех живых участников её закрытые карты заменятся, если резерва хватает на всех.",
+      "spokenEffect": "Закрытые документы одной категории обновлены.",
+      "effect": {
+        "kind": "reroll",
+        "scope": "categoryAll",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "swapHidden",
+      "effectId": "swapHidden",
+      "audience": "both",
+      "enabled": true,
+      "title": "Секретный обмен",
+      "description": "Обменяйтесь закрытой характеристикой одной и той же категории с выбранным участником. Профессии не меняются.",
+      "effectText": "Две закрытые характеристики обменялись владельцами.",
+      "spokenTitle": "Секретный обмен",
+      "spokenDescription": "Обменяйтесь закрытой характеристикой одной и той же категории с выбранным участником. Профессии не меняются.",
+      "spokenEffect": "Две закрытые характеристики обменялись владельцами.",
+      "effect": {
+        "kind": "swap",
+        "scope": "mutualExact",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "swapRandom",
+      "effectId": "swapRandom",
+      "audience": "both",
+      "enabled": true,
+      "title": "Кот в мешке",
+      "description": "Выберите участника и обменяйтесь одной случайной общей закрытой категорией.",
+      "effectText": "Произошёл случайный закрытый обмен.",
+      "spokenTitle": "Кот в мешке",
+      "spokenDescription": "Выберите участника и обменяйтесь одной случайной общей закрытой категорией.",
+      "spokenEffect": "Произошёл случайный закрытый обмен.",
+      "effect": {
+        "kind": "swap",
+        "scope": "mutualRandom",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "swapPair",
+      "effectId": "swapPair",
+      "audience": "both",
+      "enabled": true,
+      "title": "Оптовый обмен",
+      "description": "Выберите участника. Обменяйтесь двумя случайными общими закрытыми категориями.",
+      "effectText": "Две категории обменялись владельцами.",
+      "spokenTitle": "Оптовый обмен",
+      "spokenDescription": "Выберите участника. Обменяйтесь двумя случайными общими закрытыми категориями.",
+      "spokenEffect": "Две категории обменялись владельцами.",
+      "effect": {
+        "kind": "swap",
+        "scope": "pairShared",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "swapAll",
+      "effectId": "swapAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Смена легенд",
+      "description": "Выберите участника. Обменяйтесь всеми общими закрытыми характеристиками, если таких не менее трёх.",
+      "effectText": "Закрытые части досье обменялись.",
+      "spokenTitle": "Смена легенд",
+      "spokenDescription": "Выберите участника. Обменяйтесь всеми общими закрытыми характеристиками, если таких не менее трёх.",
+      "spokenEffect": "Закрытые части досье обменялись.",
+      "effect": {
+        "kind": "swap",
+        "scope": "allShared",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rotateThree",
+      "effectId": "rotateThree",
+      "audience": "both",
+      "enabled": true,
+      "title": "Цепочка перепутанных документов",
+      "description": "Выберите другого участника и общую закрытую категорию. Случайный третий с закрытой картой этой категории образует цепочку из трёх, карты переходят по кругу.",
+      "effectText": "Три закрытых документа поменялись владельцами.",
+      "spokenTitle": "Цепочка перепутанных документов",
+      "spokenDescription": "Выберите другого участника и общую закрытую категорию. Случайный третий с закрытой картой этой категории образует цепочку из трёх, карты переходят по кругу.",
+      "spokenEffect": "Три закрытых документа поменялись владельцами.",
+      "effect": {
+        "kind": "swap",
+        "scope": "rotateThree",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "rotateAll",
+      "effectId": "rotateAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Большая перетасовка",
+      "description": "Выберите категорию, закрытую у вас и ещё как минимум трёх живых участников. Все такие карты переходят по кругу.",
+      "effectText": "Закрытые документы одной категории перетасованы.",
+      "spokenTitle": "Большая перетасовка",
+      "spokenDescription": "Выберите категорию, закрытую у вас и ещё как минимум трёх живых участников. Все такие карты переходят по кругу.",
+      "spokenEffect": "Закрытые документы одной категории перетасованы.",
+      "effect": {
+        "kind": "swap",
+        "scope": "rotateAll",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "peekOther",
+      "effectId": "peekOther",
+      "audience": "both",
+      "enabled": true,
+      "title": "Чужой секрет",
+      "description": "Посмотрите одну закрытую характеристику другого участника, кроме профессии. Остальные её не увидят.",
+      "effectText": "Участник получил конфиденциальную информацию.",
+      "spokenTitle": "Чужой секрет",
+      "spokenDescription": "Посмотрите одну закрытую характеристику другого участника, кроме профессии. Остальные её не увидят.",
+      "spokenEffect": "Участник получил конфиденциальную информацию.",
+      "effect": {
+        "kind": "peek",
+        "scope": "otherExact",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekOtherRandom",
+      "effectId": "peekOtherRandom",
+      "audience": "both",
+      "enabled": true,
+      "title": "Случайная утечка",
+      "description": "Посмотрите случайную закрытую характеристику выбранного другого участника. Информация видна только вам.",
+      "effectText": "Получена случайная конфиденциальная информация.",
+      "spokenTitle": "Случайная утечка",
+      "spokenDescription": "Посмотрите случайную закрытую характеристику выбранного другого участника. Информация видна только вам.",
+      "spokenEffect": "Получена случайная конфиденциальная информация.",
+      "effect": {
+        "kind": "peek",
+        "scope": "otherRandom",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekOtherPair",
+      "effectId": "peekOtherPair",
+      "audience": "both",
+      "enabled": true,
+      "title": "Двойной запрос",
+      "description": "Посмотрите две случайные закрытые характеристики выбранного участника. Информация только для вас.",
+      "effectText": "Получена конфиденциальная сводка.",
+      "spokenTitle": "Двойной запрос",
+      "spokenDescription": "Посмотрите две случайные закрытые характеристики выбранного участника. Информация только для вас.",
+      "spokenEffect": "Получена конфиденциальная сводка.",
+      "effect": {
+        "kind": "peek",
+        "scope": "otherPair",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekOtherAll",
+      "effectId": "peekOtherAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Полное досье",
+      "description": "Посмотрите все закрытые характеристики выбранного участника, если их не менее трёх. Остальные не узнают значения.",
+      "effectText": "Получено полное конфиденциальное досье.",
+      "spokenTitle": "Полное досье",
+      "spokenDescription": "Посмотрите все закрытые характеристики выбранного участника, если их не менее трёх. Остальные не узнают значения.",
+      "spokenEffect": "Получено полное конфиденциальное досье.",
+      "effect": {
+        "kind": "peek",
+        "scope": "otherAll",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekChosenPlus",
+      "effectId": "peekChosenPlus",
+      "audience": "both",
+      "enabled": true,
+      "title": "Расширенный запрос",
+      "description": "Посмотрите выбранную закрытую характеристику другого участника и ещё одну случайную. Информация только вам.",
+      "effectText": "Получен расширенный конфиденциальный запрос.",
+      "spokenTitle": "Расширенный запрос",
+      "spokenDescription": "Посмотрите выбранную закрытую характеристику другого участника и ещё одну случайную. Информация только вам.",
+      "spokenEffect": "Получен расширенный конфиденциальный запрос.",
+      "effect": {
+        "kind": "peek",
+        "scope": "chosenPlus",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekCategory",
+      "effectId": "peekCategory",
+      "audience": "both",
+      "enabled": true,
+      "title": "Сводка отдела",
+      "description": "Выберите категорию, закрытую минимум у двух других живых участников. Посмотрите их карты этой категории.",
+      "effectText": "Получена конфиденциальная сводка по категории.",
+      "spokenTitle": "Сводка отдела",
+      "spokenDescription": "Выберите категорию, закрытую минимум у двух других живых участников. Посмотрите их карты этой категории.",
+      "spokenEffect": "Получена конфиденциальная сводка по категории.",
+      "effect": {
+        "kind": "peek",
+        "scope": "categoryOther",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekEveryoneRandom",
+      "effectId": "peekEveryoneRandom",
+      "audience": "both",
+      "enabled": true,
+      "title": "Сеть информаторов",
+      "description": "Посмотрите по одной случайной закрытой характеристике других живых участников, у которых остались закрытые карты. Нужно не менее двух таких участников.",
+      "effectText": "Получены конфиденциальные сведения от сети информаторов.",
+      "spokenTitle": "Сеть информаторов",
+      "spokenDescription": "Посмотрите по одной случайной закрытой характеристике других живых участников, у которых остались закрытые карты. Нужно не менее двух таких участников.",
+      "spokenEffect": "Получены конфиденциальные сведения от сети информаторов.",
+      "effect": {
+        "kind": "peek",
+        "scope": "everyoneRandom",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekReserve",
+      "effectId": "peekReserve",
+      "audience": "both",
+      "enabled": true,
+      "title": "Заглянуть в резерв",
+      "description": "Выберите категорию своих закрытых характеристик и посмотрите следующую запасную карту этой категории. Другие её не узнают, раздача не меняется.",
+      "effectText": "Получена конфиденциальная информация о резерве.",
+      "spokenTitle": "Заглянуть в резерв",
+      "spokenDescription": "Выберите категорию своих закрытых характеристик и посмотрите следующую запасную карту этой категории. Другие её не узнают, раздача не меняется.",
+      "spokenEffect": "Получена конфиденциальная информация о резерве.",
+      "effect": {
+        "kind": "reserve",
+        "scope": "categoryReserve",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "peekReservePair",
+      "effectId": "peekReservePair",
+      "audience": "both",
+      "enabled": true,
+      "title": "Проверка запаса",
+      "description": "Выберите категорию своей закрытой характеристики и посмотрите следующие две запасные карты. Раздача не меняется.",
+      "effectText": "Получена конфиденциальная информация о двух запасных картах.",
+      "spokenTitle": "Проверка запаса",
+      "spokenDescription": "Выберите категорию своей закрытой характеристики и посмотрите следующие две запасные карты. Раздача не меняется.",
+      "spokenEffect": "Получена конфиденциальная информация о двух запасных картах.",
+      "effect": {
+        "kind": "reserve",
+        "scope": "categoryReservePair",
+        "timing": "active-stage-except-elimination",
+        "visibility": "private-owner-result-public-ack"
+      }
+    },
+    {
+      "id": "doubleVote",
+      "effectId": "doubleVote",
+      "audience": "both",
+      "enabled": true,
+      "title": "Весомый голос",
+      "description": "Активируйте двойной вес своего голоса в следующем обычном голосовании. Только один двойной вес за бюллетень. В переголосовании не действует.",
+      "effectText": "Один голос в предстоящем голосовании будет иметь двойной вес.",
+      "spokenTitle": "Весомый голос",
+      "spokenDescription": "Активируйте двойной вес своего голоса в следующем обычном голосовании. Только один двойной вес за бюллетень. В переголосовании не действует.",
+      "spokenEffect": "Один голос в предстоящем голосовании будет иметь двойной вес.",
+      "effect": {
+        "kind": "voteBoost",
+        "scope": "selfVote",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "boostOther",
+      "effectId": "boostOther",
+      "audience": "both",
+      "enabled": true,
+      "title": "Делегировать вес",
+      "description": "Выберите другого живого участника. Его следующий обычный голос имеет двойной вес, если никто не активировал такой эффект. В переголосовании не действует.",
+      "effectText": "Другой участник получит двойной вес голоса.",
+      "spokenTitle": "Делегировать вес",
+      "spokenDescription": "Выберите другого живого участника. Его следующий обычный голос имеет двойной вес, если никто не активировал такой эффект. В переголосовании не действует.",
+      "spokenEffect": "Другой участник получит двойной вес голоса.",
+      "effect": {
+        "kind": "voteBoost",
+        "scope": "otherVote",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "protectSelf",
+      "effectId": "protectSelf",
+      "audience": "both",
+      "enabled": true,
+      "title": "Пропуск комиссии",
+      "description": "В следующем обычном голосовании нельзя голосовать против вас. Возможен только один пропуск на бюллетень; не действует в переголосовании.",
+      "effectText": "Один участник защищён от выдвижения на ближайшее обычное голосование.",
+      "spokenTitle": "Пропуск комиссии",
+      "spokenDescription": "В следующем обычном голосовании нельзя голосовать против вас. Возможен только один пропуск на бюллетень; не действует в переголосовании.",
+      "spokenEffect": "Один участник защищён от выдвижения на ближайшее обычное голосование.",
+      "effect": {
+        "kind": "voteShield",
+        "scope": "selfVote",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "protectOther",
+      "effectId": "protectOther",
+      "audience": "both",
+      "enabled": true,
+      "title": "Поручительство",
+      "description": "Выберите другого живого участника. В следующем обычном голосовании нельзя голосовать против него. Только одна защита на бюллетень.",
+      "effectText": "Участник получил поручительство до ближайшего обычного голосования.",
+      "spokenTitle": "Поручительство",
+      "spokenDescription": "Выберите другого живого участника. В следующем обычном голосовании нельзя голосовать против него. Только одна защита на бюллетень.",
+      "spokenEffect": "Участник получил поручительство до ближайшего обычного голосования.",
+      "effect": {
+        "kind": "voteShield",
+        "scope": "otherVote",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "deflectSelf",
+      "effectId": "deflectSelf",
+      "audience": "both",
+      "enabled": true,
+      "title": "Возможность оправдаться",
+      "description": "При подсчёте следующего обычного голосования вычитается один голос против вас, если он есть. Только один такой эффект на бюллетень.",
+      "effectText": "Один голос против защищённого участника может быть снят при подсчёте.",
+      "spokenTitle": "Возможность оправдаться",
+      "spokenDescription": "При подсчёте следующего обычного голосования вычитается один голос против вас, если он есть. Только один такой эффект на бюллетень.",
+      "spokenEffect": "Один голос против защищённого участника может быть снят при подсчёте.",
+      "effect": {
+        "kind": "voteDeflect",
+        "scope": "selfVote",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "deflectOther",
+      "effectId": "deflectOther",
+      "audience": "both",
+      "enabled": true,
+      "title": "Показания в пользу другого",
+      "description": "Выберите другого живого участника. При подсчёте следующего обычного голосования вычитается один голос против него, если он есть.",
+      "effectText": "Один голос против выбранного участника может быть снят при подсчёте.",
+      "spokenTitle": "Показания в пользу другого",
+      "spokenDescription": "Выберите другого живого участника. При подсчёте следующего обычного голосования вычитается один голос против него, если он есть.",
+      "spokenEffect": "Один голос против выбранного участника может быть снят при подсчёте.",
+      "effect": {
+        "kind": "voteDeflect",
+        "scope": "otherVote",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "cancelBoost",
+      "effectId": "cancelBoost",
+      "audience": "both",
+      "enabled": true,
+      "title": "Отвод двойного голоса",
+      "description": "Отмените уже объявленный двойной вес голоса перед очередным обычным голосованием. В этом бюллетене его больше нельзя усилить.",
+      "effectText": "Двойной вес отменён и закрыт до следующего бюллетеня.",
+      "spokenTitle": "Отвод двойного голоса",
+      "spokenDescription": "Отмените уже объявленный двойной вес голоса перед очередным обычным голосованием. В этом бюллетене его больше нельзя усилить.",
+      "spokenEffect": "Двойной вес отменён и закрыт до следующего бюллетеня.",
+      "effect": {
+        "kind": "voteCancelBoost",
+        "scope": "none",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "banBoost",
+      "effectId": "banBoost",
+      "audience": "both",
+      "enabled": true,
+      "title": "По одному голосу",
+      "description": "В следующем обычном голосовании запрещён двойной вес любого голоса. Применяется до голосования, до объявления двойного веса.",
+      "effectText": "В ближайшем обычном голосовании усиление голосов запрещено.",
+      "spokenTitle": "По одному голосу",
+      "spokenDescription": "В следующем обычном голосовании запрещён двойной вес любого голоса. Применяется до голосования, до объявления двойного веса.",
+      "spokenEffect": "В ближайшем обычном голосовании усиление голосов запрещено.",
+      "effect": {
+        "kind": "voteBanBoost",
+        "scope": "none",
+        "timing": "discussion-before-ordinary-vote",
+        "visibility": "public-effect-no-hidden-values"
+      }
+    },
+    {
+      "id": "discoverNext",
+      "effectId": "discoverNext",
+      "audience": "both",
+      "enabled": true,
+      "title": "Внеочередная разведка",
+      "description": "Откройте для всей группы следующее ещё скрытое условие убежища.",
+      "effectText": "Следующее условие убежища открыто раньше срока.",
+      "spokenTitle": "Внеочередная разведка",
+      "spokenDescription": "Откройте для всей группы следующее ещё скрытое условие убежища.",
+      "spokenEffect": "Следующее условие убежища открыто раньше срока.",
+      "effect": {
+        "kind": "discover",
+        "scope": "next",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "discoverAll",
+      "effectId": "discoverAll",
+      "audience": "both",
+      "enabled": true,
+      "title": "Полный технический отчёт",
+      "description": "Откройте все оставшиеся скрытые условия убежища (не менее двух).",
+      "effectText": "Все оставшиеся условия убежища открыты раньше срока.",
+      "spokenTitle": "Полный технический отчёт",
+      "spokenDescription": "Откройте все оставшиеся скрытые условия убежища (не менее двух).",
+      "spokenEffect": "Все оставшиеся условия убежища открыты раньше срока.",
+      "effect": {
+        "kind": "discover",
+        "scope": "all",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    },
+    {
+      "id": "discoverLast",
+      "effectId": "discoverLast",
+      "audience": "both",
+      "enabled": true,
+      "title": "Запечатанный конверт",
+      "description": "Откройте последнее, ещё не раскрытое условие убежища, если оно не является следующим по очереди.",
+      "effectText": "Последнее условие убежища открыто раньше срока.",
+      "spokenTitle": "Запечатанный конверт",
+      "spokenDescription": "Откройте последнее, ещё не раскрытое условие убежища, если оно не является следующим по очереди.",
+      "spokenEffect": "Последнее условие убежища открыто раньше срока.",
+      "effect": {
+        "kind": "discover",
+        "scope": "last",
+        "timing": "discussion-or-round-after-first-before-turn",
+        "visibility": "public-result"
+      }
+    }
+  ]
+}

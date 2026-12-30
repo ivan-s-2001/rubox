@@ -24,6 +24,7 @@
       "launch-port.cjs",
       "server.cjs",
       "web/**/*",
+      "studio/**/*",
       "package.json"
     ],
     "directories": {

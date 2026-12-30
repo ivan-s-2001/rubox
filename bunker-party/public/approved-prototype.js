@@ -22,24 +22,39 @@ zig=(x,y,w,h,r=0,col=Y,cl='in',t=.1)=>center(x,y,w,h,rot(r)+bg(col)+dly(t)+'clip
 check=(x,y,s=1,on=true,t=.1,instant=false)=>place(fullArt(on?'ok':'wait',disc(30,30,60,60,on?M:Y,'border:5px solid var(--i);box-shadow:2px 3px 0 var(--i);',on?box(9,8,33,22,'border:solid var(--i);border-width:0 0 9px 9px;transform:rotate(-47deg)'):many(3,j=>disc(13+12*j,25,9,9,I)))),x,y,60,60,s,on?-5:6,instant?'':'in',t),
 pin=(x,y)=>disc(x,y,33,33,R,bk+'box-shadow:1px 6px var(--i),inset 3px 4px #ff956b;'),
 ring=(r,n,c)=>many(n,i=>center(0,0,0,0,rot(i*360/n),c(r,i)))
+const approvedAvatarHat1=t=>box(53,26,93,30,bg('#493c39')+bk+'border-radius:18px;',many(2,k=>disc(15+52*k,10,49,42,'linear-gradient(130deg,#99fff3 26%,#263138 27% 64%,#6e938c 65%)',bk+'box-shadow:inset 0 0 0 4px #efb339;')));
+const approvedAvatarHat2=t=>box(79,20,45,38,bg(P)+bk+'border-radius:12px;',box(12,2,9,22,bg(R))+box(5,9,23,9,bg(R)));
+const approvedAvatarHat3=t=>box(19,24,160,50,bg(t)+bk+'border-radius:80px 80px 7px 6px;box-shadow:inset 0 7px #ffec91;',box(50,-19,44,55,bg(t)+bk+'border-radius:10px;border-bottom:0')+box(-14,38,177,20,bg(t)+bk+'border-radius:17px;'));
+const approvedAvatarHat4=t=>box(75,35,59,15,bg('#b91e46')+bk+'border-radius:9px;');
+const approvedAvatarHat5=t=>box(39,7,118,53,bg('#47376f')+bk+rot(-6)+'border-radius:4px 4px 14px 14px;box-shadow:inset 0 -12px #fb846f;',box(-28,39,164,18,bg('#47376f')+bk+'border-radius:50%'));
+const approvedAvatarHat6=t=>star(101,33,145,60,t,8,.52);
+const approvedAvatarHat7=t=>center(103,46,149,49,bg('#263237')+bk+rot(7)+'border-radius:62% 40% 20% 20%',disc(74,17,28,28,P,bk));
+const approvedAvatarHat8=t=>disc(60,40,49,46,t,bk)+disc(98,25,61,49,t,bk)+disc(139,42,52,48,t,bk);
+const approvedAvatar01=Object.freeze({tone:'#ff8427',family:0,hat:approvedAvatarHat1,star:false});
+const approvedAvatar02=Object.freeze({tone:'#40d4bd',family:1,hat:approvedAvatarHat2,star:false});
+const approvedAvatar03=Object.freeze({tone:'#ffc43d',family:2,hat:approvedAvatarHat3,star:false});
+const approvedAvatar04=Object.freeze({tone:'#fc8099',family:3,hat:approvedAvatarHat4,star:false});
+const approvedAvatar05=Object.freeze({tone:'#adb1ff',family:4,hat:approvedAvatarHat5,star:false});
+const approvedAvatar06=Object.freeze({tone:'#adcd52',family:5,hat:approvedAvatarHat6,star:false});
+const approvedAvatar07=Object.freeze({tone:'#f75932',family:6,hat:approvedAvatarHat7,star:false});
+const approvedAvatar08=Object.freeze({tone:'#ffe6a5',family:7,hat:approvedAvatarHat8,star:false});
+const approvedAvatar09=Object.freeze({tone:'#89c7ff',family:0,hat:approvedAvatarHat1,star:true});
+const approvedAvatar10=Object.freeze({tone:'#ea622c',family:1,hat:approvedAvatarHat2,star:true});
+const approvedAvatar11=Object.freeze({tone:'#66ddb4',family:2,hat:approvedAvatarHat3,star:true});
+const approvedAvatar12=Object.freeze({tone:'#ca95d5',family:3,hat:approvedAvatarHat4,star:true});
+const approvedAvatar13=Object.freeze({tone:'#b6c761',family:4,hat:approvedAvatarHat5,star:true});
+const approvedAvatar14=Object.freeze({tone:'#e89d54',family:5,hat:approvedAvatarHat6,star:true});
+const approvedAvatar15=Object.freeze({tone:'#e2777d',family:6,hat:approvedAvatarHat7,star:true});
+const approvedAvatar16=Object.freeze({tone:'#6bc6e8',family:7,hat:approvedAvatarHat8,star:true});
 const ppl=[]
-const tones=['#ff8427','#40d4bd','#ffc43d','#fc8099','#adb1ff','#adcd52','#f75932','#ffe6a5','#89c7ff','#ea622c','#66ddb4','#ca95d5','#b6c761','#e89d54','#e2777d','#6bc6e8']
+const approvedAvatarSlots=[approvedAvatar01,approvedAvatar02,approvedAvatar03,approvedAvatar04,approvedAvatar05,approvedAvatar06,approvedAvatar07,approvedAvatar08,approvedAvatar09,approvedAvatar10,approvedAvatar11,approvedAvatar12,approvedAvatar13,approvedAvatar14,approvedAvatar15,approvedAvatar16]
 let avatars=[...ppl.keys()]
 function face(idx,view='main'){
 let i=avatars[idx];
 if(i>=16){const custom=approvedCustomAvatar(i+1,view);if(custom)return custom;i=i%16;}
-let t=tones[i],j=i%8,m=j%2==0?1:-1,simp=view=='mini',tall=j==3,glass=j==1||j==4,angry=j==2||j==6
+let variant=approvedAvatarSlots[i],t=variant.tone,j=variant.family,m=j%2==0?1:-1,simp=view=='mini',tall=j==3,glass=j==1||j==4,angry=j==2||j==6
 let ear=(x,r,h=54)=>center(x,57,51,h,bg(t)+bk+rot(r)+'border-radius:65% 35% 45% 28%;box-shadow:inset 0 0 0 9px '+t+',inset 0 0 0 30px #4c263a;')
-let hat=[
-box(53,26,93,30,bg('#493c39')+bk+'border-radius:18px;',many(2,k=>disc(15+52*k,10,49,42,'linear-gradient(130deg,#99fff3 26%,#263138 27% 64%,#6e938c 65%)',bk+'box-shadow:inset 0 0 0 4px #efb339;'))),
-box(79,20,45,38,bg(P)+bk+'border-radius:12px;',box(12,2,9,22,bg(R))+box(5,9,23,9,bg(R))),
-box(19,24,160,50,bg(t)+bk+'border-radius:80px 80px 7px 6px;box-shadow:inset 0 7px #ffec91;',box(50,-19,44,55,bg(t)+bk+'border-radius:10px;border-bottom:0')+box(-14,38,177,20,bg(t)+bk+'border-radius:17px;')),
-box(75,35,59,15,bg('#b91e46')+bk+'border-radius:9px;'),
-box(39,7,118,53,bg('#47376f')+bk+rot(-6)+'border-radius:4px 4px 14px 14px;box-shadow:inset 0 -12px #fb846f;',box(-28,39,164,18,bg('#47376f')+bk+'border-radius:50%')),
-star(101,33,145,60,t,8,.52),
-center(103,46,149,49,bg('#263237')+bk+rot(7)+'border-radius:62% 40% 20% 20%',disc(74,17,28,28,P,bk)),
-disc(60,40,49,46,t,bk)+disc(98,25,61,49,t,bk)+disc(139,42,52,48,t,bk)
-][j]
+let hat=variant.hat(t)
 let ears=j==0||j==1?ear(48,-23,76)+ear(149,24,76):j==3?ear(66,-17,105)+ear(130,24,105):j==2||j==5?disc(43,54,55,53,t,bk)+disc(155,54,55,53,t,bk):j==4?ear(37,-34)+ear(164,29):''
 let pupil=(x,k)=>disc(x,97,glass?65:60,glass?62:54,P,'border:7px solid '+I+';'+rot((k?-1:1)*(angry?13:-5))+(glass?'box-shadow:0 0 0 4px #f4a731;':''),disc(23+m*6,20,18,j==4?15:25,I,simp?'':'animation:gaze 5.2s ease-in-out '+(-i*.3)+'s infinite;',disc(6,7,6,6,'white')))
 let faceC=ears+box(18,33,164,140,bg(t)+'border:8px solid '+I+';border-radius:48% 49% 38% 40%;box-shadow:inset -12px -13px #3216284a,inset 8px 8px #fff4;',many(2,k=>disc(12+k*122,86,32,31,'#ffb07288')),'shade')+
@@ -48,7 +63,7 @@ many(2,k=>box(7+k*160,82,28,56,bg('#474669')+bk+'border-radius:11px;'))+
 all(pupil(67,0)+pupil(131,1),simp?'':`animation:blink ${3.4+i*.18}s ${-i*.45}s infinite;`)+
 (angry||j==0?many(2,k=>center(67+k*65,74,55,10,bg(I)+'border-radius:10px;'+rot((k?-1:1)*(angry?15:4)))):'')+
 hat+
-(i>=8?center(91,41,108,23,bg(R)+bk+rot(-6),'')+star(95,40,33,33,Y,5,.5):'')+
+(variant.star?center(91,41,108,23,bg(R)+bk+rot(-6),'')+star(95,40,33,33,Y,5,.5):'')+
 (j==3||j==1?
 disc(99,133,25,18,I)+box(95,136,7,16,bg(I))+disc(99,151,35,19,I,'overflow:hidden;',disc(17,18,24,18,'#ff6e64'))+many(2,k=>center(25+k*150,145,41,5,bg(I)+rot(k?13:-13)))
 :j==4?disc(100,131,39,24,I)+box(74,143,54,22,bk+bg('repeating-linear-gradient(90deg,ivory 0 9px,#37232e 9px 12px)')+'border-radius:0 0 19px 18px;'+rot(-4)):
@@ -358,9 +373,15 @@ function approvedIconDrawing(key){
  * An unillustrated card gets a neutral dossier, never a misleading unique prop.
  * Shared identifier means shared artwork; the actual text and card ID are untouched.
  */
+const approvedStaticCardKinds=new Set([
+ 'alarm','arrow','biology-f','biology-m','body','card-back','clock','cross','dispatcher','dossier','fan','height-tape','lock','microphone',
+ 'mute','personality','phobia','plunger','prop-bunk','prop-food','prop-med','reaction','ready','room-plants','room-power','room-radio',
+ 'room-seed-store','room-service','room-store','room-tank','room-terrarium','skill','sound','spider-fear','spray','star','unlock','valve','wait','welding'
+]);
 function approvedCardKind(card={}){
   const value=String(card.text||'').trim().toLowerCase().replace(/ё/g,'е');
   const category=String(card.categoryId||card.category||card.id?.split(':').at(-1)?.split('-')[0]||'');
+  if(category!=='biology'&&approvedStaticCardKinds.has(card.illustration)&&!['biology-m','biology-f'].includes(card.illustration))return card.illustration;
   if(category==='profession'){
     if(/^сантехник(?:\s|$|-)/.test(value))return 'plunger';
     if(/^(?:фельдшер|врач|медсестра|медбрат|медик)(?:\s|$|-)/.test(value))return 'prop-med';
@@ -387,6 +408,21 @@ function approvedSexSymbol(female,x=100,y=100,s=1){
 }
 function approvedOriginalCardProp(kind,x,y,s=1){
   switch(kind){
+    case 'alarm':return place(alarm(),x,y,84,66,2.1*s);
+    case 'dispatcher':return dj(x,y,.47*s,0,'',0,false);
+    case 'fan':return box(x,y,0,0,'',fan(.55*s));
+    case 'valve':return valve(x,y,.61*s);
+    case 'spray':return spray(x,y,.48*s);
+    case 'card-back':return place(cardBack(),x,y,360,480,.46*s);
+    case 'prop-bunk':return deco(x,y,.57*s,'bunk');
+    case 'room-plants':case 'room-power':case 'room-radio':case 'room-seed-store':
+    case 'room-service':case 'room-store':case 'room-tank':case 'room-terrarium':{
+      const names={'room-plants':'теплица','room-power':'электрощит','room-radio':'радиорубка','room-seed-store':'банк семян','room-service':'вентиляция','room-store':'склад','room-tank':'резервуар','room-terrarium':'террариум'};
+      return place(approvedStoryRoomArt({id:kind,title:names[kind],status:'available'}),x,y,250,156,.85*s);
+    }
+    case 'arrow':case 'clock':case 'cross':case 'lock':case 'microphone':case 'mute':
+    case 'reaction':case 'ready':case 'sound':case 'star':case 'unlock':case 'wait':
+      return place(approvedIconDrawing(kind==='reaction'?'rx01':kind==='star'?'host':kind),x,y,200,200,s);
     case 'plunger':return plunger(x,y,.64*s);
     case 'prop-med':return deco(x,y,.57*s,'med');
     case 'prop-food':return deco(x,y,.57*s,'food');
@@ -1137,12 +1173,12 @@ const approvedCataThemes=Object.freeze({
 });
 const approvedCataMany=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
 const approvedCataEscape=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const approvedCataExtra={
- climate:()=>approvedCataMany(10,i=>'<i class="acx-ripple" style="--x:'+(820+i*93%720)+'px;--y:'+(670+i*53%190)+'px;--w:'+(100+i%5*32)+'px;--r:'+(-5+i%4*4)+'deg;--d:-'+i*.4+'s"></i>'),tsunami:()=>'<div class="acx-wave-crash"><div class="acx-curl"></div><div class="acx-water-plane"></div><div class="acx-stream"></div><div class="acx-crest"></div>'+approvedCataMany(17,i=>'<div class="acx-foam" style="--x:'+(56+i*29%250)+'px;--y:'+(212+i*53%216)+'px;--w:'+(13+i%5*7)+'px;--h:'+(10+i%3*5)+'px;--r:'+(-20+i*9%65)+'deg;--d:-'+i*.19+'s"></div>')+'</div>'+approvedCataMany(11,i=>'<i class="acx-ripple" style="--x:'+(830+i*81%720)+'px;--y:'+(660+i*43%190)+'px;--w:'+(100+i%5*36)+'px;--r:'+(-6+i%4*4)+'deg;--d:-'+i*.3+'s"></i>'),
- ecosystem:()=>'<div class="acx-earth"></div><div class="acx-vines">'+approvedCataMany(7,i=>'<div class="acx-vine" style="--x:'+(30+i*140%680)+'px;--w:'+(70+i%3*40)+'px;--h:'+(350+i*97%440)+'px;--r:'+(-33+i*19%65)+'deg;--d:-'+i*.6+'s">'+approvedCataMany(4,j=>'<div class="acx-leaf" style="--x:'+(j%2?-125:30)+'px;--y:'+(60+j*90)+'px;--r:'+(j%2?-25:60)+'deg"></div>')+approvedCataMany(2,k=>'<i class="acx-tendril" style="--y:'+(115+k*147)+'px;--r:'+(k%2?34:-32)+'deg"></i>')+'</div>')+'</div><div class="acx-plant-flower">'+approvedCataMany(7,i=>'<div class="acx-petal" style="--r:'+i*51.43+'deg"></div>')+'<div class="acx-maw"></div></div>'+approvedCataMany(24,i=>'<i class="acx-spore" style="--x:'+(900+i*97%650)+'px;--y:'+(130+i*77%620)+'px;--s:'+(12+i%5*4)+'px;--d:-'+i*.29+'s"></i>'),
- solar:()=>'<div class="acx-aurora"></div><div class="acx-aurora acx-second"></div><div class="acx-flare"></div><div class="acx-sun-core">'+approvedCataMany(5,i=>'<i class="acx-sunspot" style="--x:'+(130+i*77%290)+'px;--y:'+(88+i*101%335)+'px;--w:'+(33+i%3*13)+'px;--r:'+(-45+i*25)+'deg"></i>')+'</div><div class="acx-powerwire"></div><div class="acx-powerline">'+approvedCataMany(3,i=>'<i style="--y:'+(30+i*70)+'px"></i>')+'</div>'+approvedCataMany(9,i=>'<i class="acx-spark" style="--x:'+(1050+i*51%460)+'px;--y:'+(340+i*89%400)+'px;--d:-'+i*.43+'s"></i>'),
- oil:()=>approvedCataMany(12,i=>'<div class="acx-smoke" style="--x:'+(900+i*83%580)+'px;--y:'+(150+i*53%320)+'px;--w:'+(110+i%5*35)+'px;--h:'+(75+i%3*25)+'px;--d:-'+i*.41+'s"></div>')+'<div class="acx-oilground"></div><div class="acx-oil-puddle"></div><div class="acx-rig"><div class="acx-support"></div><div class="acx-brace"></div><div class="acx-brace acx-right-brace"></div><div class="acx-beam"></div><div class="acx-pivot"></div><div class="acx-base"></div></div>'+approvedCataMany(4,i=>'<div class="acx-barrel" style="--x:'+(945+i*135)+'px;--y:'+(20+i%2*52)+'px;--r:'+(-9+i*8)+'deg"></div>')+'<div class="acx-oil-drop"></div>'
-};
+const approvedCataClimate=()=>approvedCataMany(10,i=>'<i class="acx-ripple" style="--x:'+(820+i*93%720)+'px;--y:'+(670+i*53%190)+'px;--w:'+(100+i%5*32)+'px;--r:'+(-5+i%4*4)+'deg;--d:-'+i*.4+'s"></i>');
+const approvedCataTsunami=()=>'<div class="acx-wave-crash"><div class="acx-curl"></div><div class="acx-water-plane"></div><div class="acx-stream"></div><div class="acx-crest"></div>'+approvedCataMany(17,i=>'<div class="acx-foam" style="--x:'+(56+i*29%250)+'px;--y:'+(212+i*53%216)+'px;--w:'+(13+i%5*7)+'px;--h:'+(10+i%3*5)+'px;--r:'+(-20+i*9%65)+'deg;--d:-'+i*.19+'s"></div>')+'</div>'+approvedCataMany(11,i=>'<i class="acx-ripple" style="--x:'+(830+i*81%720)+'px;--y:'+(660+i*43%190)+'px;--w:'+(100+i%5*36)+'px;--r:'+(-6+i%4*4)+'deg;--d:-'+i*.3+'s"></i>');
+const approvedCataEcosystem=()=>'<div class="acx-earth"></div><div class="acx-vines">'+approvedCataMany(7,i=>'<div class="acx-vine" style="--x:'+(30+i*140%680)+'px;--w:'+(70+i%3*40)+'px;--h:'+(350+i*97%440)+'px;--r:'+(-33+i*19%65)+'deg;--d:-'+i*.6+'s">'+approvedCataMany(4,j=>'<div class="acx-leaf" style="--x:'+(j%2?-125:30)+'px;--y:'+(60+j*90)+'px;--r:'+(j%2?-25:60)+'deg"></div>')+approvedCataMany(2,k=>'<i class="acx-tendril" style="--y:'+(115+k*147)+'px;--r:'+(k%2?34:-32)+'deg"></i>')+'</div>')+'</div><div class="acx-plant-flower">'+approvedCataMany(7,i=>'<div class="acx-petal" style="--r:'+i*51.43+'deg"></div>')+'<div class="acx-maw"></div></div>'+approvedCataMany(24,i=>'<i class="acx-spore" style="--x:'+(900+i*97%650)+'px;--y:'+(130+i*77%620)+'px;--s:'+(12+i%5*4)+'px;--d:-'+i*.29+'s"></i>');
+const approvedCataSolar=()=>'<div class="acx-aurora"></div><div class="acx-aurora acx-second"></div><div class="acx-flare"></div><div class="acx-sun-core">'+approvedCataMany(5,i=>'<i class="acx-sunspot" style="--x:'+(130+i*77%290)+'px;--y:'+(88+i*101%335)+'px;--w:'+(33+i%3*13)+'px;--r:'+(-45+i*25)+'deg"></i>')+'</div><div class="acx-powerwire"></div><div class="acx-powerline">'+approvedCataMany(3,i=>'<i style="--y:'+(30+i*70)+'px"></i>')+'</div>'+approvedCataMany(9,i=>'<i class="acx-spark" style="--x:'+(1050+i*51%460)+'px;--y:'+(340+i*89%400)+'px;--d:-'+i*.43+'s"></i>');
+const approvedCataOil=()=>approvedCataMany(12,i=>'<div class="acx-smoke" style="--x:'+(900+i*83%580)+'px;--y:'+(150+i*53%320)+'px;--w:'+(110+i%5*35)+'px;--h:'+(75+i%3*25)+'px;--d:-'+i*.41+'s"></div>')+'<div class="acx-oilground"></div><div class="acx-oil-puddle"></div><div class="acx-rig"><div class="acx-support"></div><div class="acx-brace"></div><div class="acx-brace acx-right-brace"></div><div class="acx-beam"></div><div class="acx-pivot"></div><div class="acx-base"></div></div>'+approvedCataMany(4,i=>'<div class="acx-barrel" style="--x:'+(945+i*135)+'px;--y:'+(20+i%2*52)+'px;--r:'+(-9+i*8)+'deg"></div>')+'<div class="acx-oil-drop"></div>';
+const approvedCataExtra={climate:approvedCataClimate,tsunami:approvedCataTsunami,ecosystem:approvedCataEcosystem,solar:approvedCataSolar,oil:approvedCataOil};
 function approvedCatastropheIntro(v,c={}){
  if(v?.phase!=="intro"||v?.introBeat!=="catastrophe")return null;
  const story=v.scenario||{},theme=approvedCataThemes[String(story.id||"")],title=String(story.title||"").trim(),description=String(story.description??story.intro??"").trim();

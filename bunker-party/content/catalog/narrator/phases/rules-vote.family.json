@@ -1,0 +1,27 @@
+{
+  "format": "shlyuz-narrator-bank",
+  "version": 1,
+  "cue": "bunker.rules.vote",
+  "audience": "family",
+  "activation": "active",
+  "records": [
+    {
+      "id": "line-d49ef338dceb9889e53d",
+      "text": "Думайте до того, как нажать кнопку.",
+      "spokenText": "Думайте до того, как нажать кнопку.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-5ec1d03dff0f105315f7",
+      "text": "Не торопитесь с выводами.",
+      "spokenText": "Не торопитесь с выводами.",
+      "placement": "comment"
+    },
+    {
+      "id": "line-dbe51b89789f33006159",
+      "text": "Теперь можно начинать.",
+      "spokenText": "Теперь можно начинать.",
+      "placement": "comment"
+    }
+  ]
+}

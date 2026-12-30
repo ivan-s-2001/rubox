@@ -1,0 +1,9 @@
+.approved-catastrophe-intro[data-scene="tsunami"] .acx-art{background:linear-gradient(180deg,#23364b,#729b9d 55%,#a4c4b8)}
+.approved-catastrophe-intro[data-scene="ecosystem"] .acx-art{background:linear-gradient(160deg,#1d2932,#3a6447 46%,#92b65e 100%)}
+.approved-catastrophe-intro[data-scene="solar"] .acx-art{background:linear-gradient(145deg,#19142b,#622b47 35%,#e65a35 76%,#ffb341 100%)}
+.approved-catastrophe-intro[data-scene="oil"] .acx-art{background:linear-gradient(170deg,#202331 10%,#a1734a 62%,#d89f57 100%)}
+.approved-catastrophe-intro:not([data-scene="climate"]) .acx-storm,.approved-catastrophe-intro:not([data-scene="climate"]) .acx-lightning,.approved-catastrophe-intro:not([data-scene="climate"]) .acx-wind,.approved-catastrophe-intro:not([data-scene="climate"]) .acx-tower,.approved-catastrophe-intro:not([data-scene="climate"]) .acx-splash,.approved-catastrophe-intro:not([data-scene="climate"]) .acx-rain{display:none}
+.approved-catastrophe-intro:is([data-scene="ecosystem"],[data-scene="solar"],[data-scene="oil"]) .acx-water{display:none}
+.approved-catastrophe-intro:not([data-scene="climate"]) .acx-city.acx-front{opacity:.82}
+.approved-catastrophe-intro[data-scene="tsunami"] .acx-city.acx-front{transform:translateY(40px)}
+.acx-extra{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}

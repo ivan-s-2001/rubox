@@ -1,0 +1,1103 @@
+[
+  {
+    "id": "c05-col-01",
+    "title": "Вода по списку",
+    "description": "Резервуары полны, но фильтрационная не успевает за расходом.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-collector"
+    ],
+    "requires": [
+      "c05-water-tanks",
+      "c05-filter"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Приоритет фильтру",
+        "cost": "меньше питания в жилых комнатах",
+        "consequence": "фильтр обслуживается без перерыва, вода стабильно доступна",
+        "adds": [
+          "c05-water-stable"
+        ],
+        "removes": [
+          "c05-water-rationed"
+        ]
+      },
+      {
+        "label": "Ввести график расхода",
+        "cost": "меньше бытовой воды",
+        "consequence": "резерв держится дольше, но потребление строго по списку",
+        "adds": [
+          "c05-water-rationed"
+        ],
+        "removes": [
+          "c05-water-stable"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-col-02",
+    "title": "На стеллаже пусто",
+    "description": "В ремонтной остались детали только для одного из двух узлов.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-collector"
+    ],
+    "requires": [
+      "c05-repair-bench"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Беречь запас деталей",
+        "cost": "не чинить второстепенный узел",
+        "consequence": "сохранили резерв на крупную поломку",
+        "adds": [
+          "c05-parts-reserve"
+        ],
+        "removes": [
+          "c05-comfort-repaired"
+        ]
+      },
+      {
+        "label": "Поддержать бытовой узел",
+        "cost": "часть запасных деталей",
+        "consequence": "жить удобнее, аварийного запаса меньше",
+        "adds": [
+          "c05-comfort-repaired"
+        ],
+        "removes": [
+          "c05-parts-reserve"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-col-03",
+    "title": "Карта воды",
+    "description": "В найденном архиве отмечены места для дальнейшего поиска воды.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-collector"
+    ],
+    "requires": [
+      "c05-water-archive"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Сводить наблюдения",
+        "cost": "время на обучение",
+        "consequence": "есть общий журнал и приоритеты поиска",
+        "adds": [
+          "c05-well-survey"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Передать копию лагерю",
+        "cost": "меньше времени на своё исследование",
+        "consequence": "внешняя группа получает карту",
+        "adds": [
+          "c05-outer-map"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-col-04",
+    "title": "Глубокая скважина",
+    "description": "Открылась резервная скважина, для неё нужно организовать отдельную смену.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-collector"
+    ],
+    "requires": [
+      "c05-deep-well"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Обслуживать сейчас",
+        "cost": "дополнительная нагрузка",
+        "consequence": "есть независимый источник воды",
+        "adds": [
+          "c05-well-active",
+          "c05-water-stable"
+        ],
+        "removes": [
+          "c05-well-reserved",
+          "c05-water-rationed"
+        ]
+      },
+      {
+        "label": "Оставить резервом",
+        "cost": "пока расходуем обычный запас",
+        "consequence": "скважина доступна при следующем сбое",
+        "adds": [
+          "c05-well-reserved"
+        ],
+        "removes": [
+          "c05-well-active"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-col-05",
+    "title": "Фильтр на подходе",
+    "description": "Режим обработки воды стал нестабильным, прежний график больше не подходит.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-collector"
+    ],
+    "requires": [
+      "c05-filter"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Усилить контроль качества",
+        "cost": "ограничить хозяйственный расход",
+        "consequence": "приоритет на питьевую воду",
+        "adds": [
+          "c05-water-stable"
+        ],
+        "removes": [
+          "c05-water-rationed"
+        ]
+      },
+      {
+        "label": "Сосредоточиться на запасах",
+        "cost": "сократить нагрузку на оборудование",
+        "consequence": "переходим к строгому водному графику",
+        "adds": [
+          "c05-water-rationed"
+        ],
+        "removes": [
+          "c05-water-stable"
+        ]
+      },
+      {
+        "label": "Организовать обслуживание фильтра по графику",
+        "cost": "Открытый специалист по воде или ремонту берёт смену обслуживания; бытовые задачи на это время передаются группе.",
+        "consequence": "Фильтрационная обслуживается по согласованному графику, режим питьевой воды стабилизирован. Финал учитывает обслуживаемое оборудование и запасной порядок на случай сбоя.",
+        "adds": [
+          "c05-water-stable",
+          "c05-filter-maintained"
+        ],
+        "removes": [
+          "c05-water-rationed"
+        ],
+        "contribution": {
+          "cardTags": [
+            "water",
+            "repair"
+          ],
+          "resourceTags": [],
+          "categories": [
+            "profession",
+            "hobby",
+            "skill"
+          ],
+          "consumeInventory": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "c05-col-06",
+    "title": "Пакет технических отчётов",
+    "description": "Лагерь попросил поделиться тем, что удалось узнать о водных запасах.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-collector"
+    ],
+    "requires": [
+      "c05-collector"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Поделиться отчётом",
+        "cost": "время на подготовку",
+        "consequence": "наружная группа получает проверенные сведения",
+        "adds": [
+          "c05-outer-water-report"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Сначала проверить данные",
+        "cost": "лагерь подождёт",
+        "consequence": "внутренний журнал уточнён",
+        "adds": [
+          "c05-water-report-verified"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-green-01",
+    "title": "Лампы и ложки",
+    "description": "Свет нужен и молодым растениям, и жилому сектору.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-grow-light"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Поддержать растения",
+        "cost": "меньше удобства в быту",
+        "consequence": "первый урожай в приоритете",
+        "adds": [
+          "c05-growth-priority"
+        ],
+        "removes": [
+          "c05-seed-reserve"
+        ]
+      },
+      {
+        "label": "Сохранить жилой свет",
+        "cost": "подсветка растений временно отключена",
+        "consequence": "жилой свет сохранён, подсветка растений временно недоступна, семенной фонд остаётся резервом",
+        "adds": [
+          "c05-seed-reserve"
+        ],
+        "removes": [
+          "c05-growth-priority",
+          "c05-grow-light"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-green-02",
+    "title": "Кто поливает",
+    "description": "На уход за растениями требуется постоянный график.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-grow-room"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Обучить несколько человек",
+        "cost": "время на обучение",
+        "consequence": "есть дублирующие смены",
+        "adds": [
+          "c05-grow-shifts"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Назначить добровольную основную смену",
+        "cost": "меньше гибкости",
+        "consequence": "сформирована единая ответственная группа",
+        "adds": [
+          "c05-grow-team"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-green-03",
+    "title": "Микроклимат",
+    "description": "Секретная система позволяет поддержать влажность в цехе, если за ней следить.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-microclimate"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Использовать систему",
+        "cost": "обслуживание и питание",
+        "consequence": "появляется контролируемый микроклимат",
+        "adds": [
+          "c05-microclimate-active"
+        ],
+        "removes": [
+          "c05-microclimate-reserved"
+        ]
+      },
+      {
+        "label": "Оставить до кризиса",
+        "cost": "сейчас растения в обычном режиме",
+        "consequence": "секретка остаётся резервом",
+        "adds": [
+          "c05-microclimate-reserved"
+        ],
+        "removes": [
+          "c05-microclimate-active"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-green-04",
+    "title": "Грибной этаж",
+    "description": "За дверью нашли резервную грибную ферму с отдельным графиком работ.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-mycelium"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Поддержать оба производства",
+        "cost": "требуются две смены",
+        "consequence": "рацион разнообразнее",
+        "adds": [
+          "c05-food-diverse"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Оставить грибы резервом",
+        "cost": "пока один тип урожая",
+        "consequence": "сохранена вторая линия питания",
+        "adds": [
+          "c05-food-reserve"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-green-05",
+    "title": "Последние семена",
+    "description": "Новая партия может дать урожай, но её нельзя одновременно посадить и сохранить.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-seed-bank"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Начать новый цикл",
+        "cost": "часть семенного фонда",
+        "consequence": "рост производства в приоритете",
+        "adds": [
+          "c05-growth-priority"
+        ],
+        "removes": [
+          "c05-seed-reserve"
+        ]
+      },
+      {
+        "label": "Уберечь фонд",
+        "cost": "меньше текущей еды",
+        "consequence": "сохранили запас на будущее",
+        "adds": [
+          "c05-seed-reserve"
+        ],
+        "removes": [
+          "c05-growth-priority"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-green-06",
+    "title": "Съедобное и несъедобное",
+    "description": "Названия растения и содержание склада не всегда совпадают.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-grow-room"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Составить понятную ведомость",
+        "cost": "время на сверку",
+        "consequence": "критические запасы известны",
+        "adds": [
+          "c05-food-inventory"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Обучить дежурных",
+        "cost": "позднее получение ведомости",
+        "consequence": "меньше ошибок ухода",
+        "adds": [
+          "c05-grow-trained"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Соединить учёт с практическим обучением",
+        "cost": "Открытый специалист по выращиванию берёт общую учебную смену; обычный уход временно распределяется между остальными.",
+        "consequence": "Появились и проверенная ведомость, и обученные дежурные. Укрытие не зависит от одного человека при следующем цикле ухода.",
+        "adds": [
+          "c05-food-inventory",
+          "c05-grow-trained",
+          "c05-grow-rotation"
+        ],
+        "removes": [],
+        "contribution": {
+          "cardTags": [
+            "cultivation"
+          ],
+          "resourceTags": [],
+          "categories": [
+            "profession",
+            "hobby",
+            "skill"
+          ],
+          "consumeInventory": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "c05-wind-01",
+    "title": "Штиль",
+    "description": "Аккумуляторный отсек питает связь и обитаемые комнаты.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-wind"
+    ],
+    "requires": [
+      "c05-battery-bank",
+      "c05-radio-room"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Сохранить резерв на связь",
+        "cost": "ограничить бытовой комфорт",
+        "consequence": "запас энергии приоритетен",
+        "adds": [
+          "c05-energy-reserve"
+        ],
+        "removes": [
+          "c05-comfort-priority"
+        ]
+      },
+      {
+        "label": "Поддержать обитаемые комнаты",
+        "cost": "уменьшить общий резерв",
+        "consequence": "команда отдыхает в привычном режиме",
+        "adds": [
+          "c05-comfort-priority"
+        ],
+        "removes": [
+          "c05-energy-reserve"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-wind-02",
+    "title": "Зерно на вес золота",
+    "description": "Мало кому знаком реальный порядок ротации запаса.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-wind"
+    ],
+    "requires": [
+      "c05-grain-store"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Проверить и учесть запас",
+        "cost": "время на ревизию",
+        "consequence": "команда знает остатки",
+        "adds": [
+          "c05-grain-inventory"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Беречь время смены",
+        "cost": "позже подробный учёт",
+        "consequence": "работа станции не отвлекается",
+        "adds": [
+          "c05-work-shifts"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-wind-03",
+    "title": "Погодная память",
+    "description": "В секретном архиве есть старые наблюдения и резервные датчики.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-wind"
+    ],
+    "requires": [
+      "c05-weather-archive"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Собирать местные наблюдения",
+        "cost": "время связистов",
+        "consequence": "можно сверять реальные изменения погоды",
+        "adds": [
+          "c05-weather-watch"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Поделиться архивом",
+        "cost": "часть времени на связь",
+        "consequence": "лагерь получает ориентиры",
+        "adds": [
+          "c05-outer-weather"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-wind-04",
+    "title": "Радио без сети",
+    "description": "В резервном отсеке обнаружилось автономное радио.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-wind"
+    ],
+    "requires": [
+      "c05-manual-radio"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Выделить постоянную смену связи",
+        "cost": "время и внимание",
+        "consequence": "наружный контакт устойчивее",
+        "adds": [
+          "c05-outer-link"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Сохранить устройство на аварии",
+        "cost": "сейчас связь по графику",
+        "consequence": "есть аварийный запас радиосвязи",
+        "adds": [
+          "c05-radio-reserve"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-wind-05",
+    "title": "Резервные батареи",
+    "description": "Питание стало стабильнее, но неизвестно, насколько надолго.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-wind"
+    ],
+    "requires": [
+      "c05-battery-bank"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Пополнить аварийный резерв",
+        "cost": "меньше энергии на комфорт",
+        "consequence": "получен запас на следующий сбой",
+        "adds": [
+          "c05-energy-reserve"
+        ],
+        "removes": [
+          "c05-comfort-priority"
+        ]
+      },
+      {
+        "label": "Поддержать жилой сектор",
+        "cost": "часть энергии",
+        "consequence": "быт и отдых в приоритете",
+        "adds": [
+          "c05-comfort-priority"
+        ],
+        "removes": [
+          "c05-energy-reserve"
+        ]
+      },
+      {
+        "label": "Разделить питание по расписанию",
+        "cost": "Открытый специалист по питанию оборудования готовит график; часть жилых потребителей работает только в выделённые часы.",
+        "consequence": "Аварийный запас сохраняется, а жилой сектор получает ограниченные часы питания. В финале нужно поддержать именно этот порядок, а не произвольное потребление.",
+        "adds": [
+          "c05-energy-reserve",
+          "c05-power-schedule"
+        ],
+        "removes": [
+          "c05-comfort-priority"
+        ],
+        "contribution": {
+          "cardTags": [
+            "power"
+          ],
+          "resourceTags": [],
+          "categories": [
+            "profession",
+            "hobby",
+            "skill"
+          ],
+          "consumeInventory": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "c05-wind-06",
+    "title": "Сигнал снаружи",
+    "description": "Лагерь сообщает о необычном изменении погоды.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-wind"
+    ],
+    "requires": [
+      "c05-radio-room"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Организовать обмен сводками",
+        "cost": "дополнительная смена",
+        "consequence": "обе группы делятся наблюдениями",
+        "adds": [
+          "c05-outer-weather"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Сначала проверить местный прогноз",
+        "cost": "внешняя сводка позже",
+        "consequence": "внутренние наблюдения надёжнее",
+        "adds": [
+          "c05-weather-watch"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-any-01",
+    "title": "Прогноз опять сменился",
+    "description": "Снаружи жара сменяется сильным дождём. План на ближайший сезон требует поправок.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-collector",
+      "climate-greenhouse",
+      "climate-wind"
+    ],
+    "requires": [],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Делать короткие планы",
+        "cost": "пересматривать чаще",
+        "consequence": "работа строится по коротким циклам",
+        "adds": [
+          "c05-short-plans"
+        ],
+        "removes": [
+          "c05-long-plans"
+        ]
+      },
+      {
+        "label": "Сохранить длинный график",
+        "cost": "меньше гибкости",
+        "consequence": "смены заранее знают задачи",
+        "adds": [
+          "c05-long-plans"
+        ],
+        "removes": [
+          "c05-short-plans"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-any-02",
+    "title": "Дежурный проспал",
+    "description": "Из-за непредсказуемой погоды кто-то должен регулярно обновлять общий журнал.",
+    "stage": "early",
+    "shelterIds": [
+      "climate-collector",
+      "climate-greenhouse",
+      "climate-wind"
+    ],
+    "requires": [],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Ввести смены",
+        "cost": "дополнительная нагрузка",
+        "consequence": "несколько человек обучены журналу",
+        "adds": [
+          "c05-weather-shifts"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Сделать сводку раз в цикл",
+        "cost": "реакция медленнее",
+        "consequence": "организована единая сводка",
+        "adds": [
+          "c05-weather-digest"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-any-03",
+    "title": "Неиспользованный угол",
+    "description": "Часть жилого пространства никто не использует постоянно.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-collector",
+      "climate-greenhouse",
+      "climate-wind"
+    ],
+    "requires": [],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Сделать общую мастерскую",
+        "cost": "часть места для отдыха",
+        "consequence": "свободная секция организована для ремонта",
+        "adds": [
+          "c05-shared-workspace"
+        ],
+        "removes": [
+          "c05-quiet-zone"
+        ]
+      },
+      {
+        "label": "Сделать тихую зону",
+        "cost": "нет нового рабочего места",
+        "consequence": "появился угол для отдыха и обучения",
+        "adds": [
+          "c05-quiet-zone"
+        ],
+        "removes": [
+          "c05-shared-workspace"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-any-04",
+    "title": "Открытые сведения",
+    "description": "Лагерь попросил кратко рассказать, как меняется обстановка внутри.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-collector",
+      "climate-greenhouse",
+      "climate-wind"
+    ],
+    "requires": [],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Передать сводку",
+        "cost": "время на координацию",
+        "consequence": "наружная группа знает состояние укрытия",
+        "adds": [
+          "c05-outer-report"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Сначала провести ревизию",
+        "cost": "ответ отложен",
+        "consequence": "команда уточнила внутренние сведения",
+        "adds": [
+          "c05-internal-audit"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-any-05",
+    "title": "Вторая зима",
+    "description": "Нужно выбрать, учить ли новых людей задачам, которые пока выполняют несколько специалистов.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-collector",
+      "climate-greenhouse",
+      "climate-wind"
+    ],
+    "requires": [],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Обучить сменщиков",
+        "cost": "больше времени сегодня",
+        "consequence": "обязанности можно распределять",
+        "adds": [
+          "c05-trained-backups"
+        ],
+        "removes": [
+          "c05-single-team"
+        ]
+      },
+      {
+        "label": "Сохранить узкую специализацию",
+        "cost": "меньше запасных исполнителей",
+        "consequence": "действующая команда работает без перерыва",
+        "adds": [
+          "c05-single-team"
+        ],
+        "removes": [
+          "c05-trained-backups"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-any-06",
+    "title": "Последний спор о комфорте",
+    "description": "Люди не согласны с тем, на что идти ради следующего сезона.",
+    "stage": "late",
+    "shelterIds": [
+      "climate-collector",
+      "climate-greenhouse",
+      "climate-wind"
+    ],
+    "requires": [],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Беречь резерв",
+        "cost": "ограничить удобства",
+        "consequence": "ресурсы сохранены на неизвестность",
+        "adds": [
+          "c05-energy-reserve"
+        ],
+        "removes": [
+          "c05-comfort-priority"
+        ]
+      },
+      {
+        "label": "Сохранить обычный быт",
+        "cost": "меньше запасов",
+        "consequence": "решили поддерживать комфорт",
+        "adds": [
+          "c05-comfort-priority"
+        ],
+        "removes": [
+          "c05-energy-reserve"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c05-secret-filter",
+    "title": "Сменные кассеты",
+    "description": "В секретном складе найден запас фильтров для действующей фильтрационной.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-collector"
+    ],
+    "requires": [
+      "c05-spare-filter",
+      "c05-filter",
+      "water"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Выделить кассеты на текущую работу",
+        "cost": "меньше аварийного резерва",
+        "consequence": "фильтрационная работает устойчивее",
+        "adds": [
+          "c05-water-stable"
+        ],
+        "removes": [
+          "c05-water-rationed"
+        ]
+      },
+      {
+        "label": "Сохранить запас на крупный сбой",
+        "cost": "текущий график расхода не улучшается",
+        "consequence": "появился резерв сменных фильтров",
+        "adds": [
+          "c05-filter-reserve"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-secret-library",
+    "title": "Инструкция для первого урожая",
+    "description": "В секретной библиотеке есть справочники, которые можно использовать для обучения работающих в гидропонике.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-botany-library",
+      "c05-grow-room",
+      "food"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Обучить запасную смену",
+        "cost": "время на обучение",
+        "consequence": "уход за культурами можно распределить",
+        "adds": [
+          "c05-grow-trained",
+          "c05-trained-backups"
+        ],
+        "removes": []
+      },
+      {
+        "label": "Сделать краткую памятку",
+        "cost": "обучение отложено",
+        "consequence": "есть общие сведения о циклах выращивания",
+        "adds": [
+          "c05-grow-guide"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-secret-batteries",
+    "title": "Вторая линия питания",
+    "description": "В резервном отсеке обнаружены дополнительные аккумуляторы для силового шкафа станции.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-wind"
+    ],
+    "requires": [
+      "c05-spare-batteries",
+      "c05-battery-bank",
+      "energy"
+    ],
+    "excludes": [],
+    "options": [
+      {
+        "label": "Открыть запас для связи",
+        "cost": "меньше резерва на будущий отказ",
+        "consequence": "связь получила дополнительную энергию",
+        "adds": [
+          "c05-outer-link",
+          "c05-energy-reserve"
+        ],
+        "removes": [
+          "c05-comfort-priority"
+        ]
+      },
+      {
+        "label": "Сохранить отдельно",
+        "cost": "прежний график остаётся",
+        "consequence": "есть второй аварийный запас",
+        "adds": [
+          "c05-battery-reserve"
+        ],
+        "removes": []
+      }
+    ]
+  },
+  {
+    "id": "c05-green-restart",
+    "title": "Лампы снова нужны",
+    "description": "После отключения подсветки пришло время выбрать, возвращать ли растениям часть питания.",
+    "stage": "mid",
+    "shelterIds": [
+      "climate-greenhouse"
+    ],
+    "requires": [
+      "c05-seed-reserve",
+      "c05-grow-room",
+      "energy"
+    ],
+    "excludes": [
+      "c05-grow-light"
+    ],
+    "options": [
+      {
+        "label": "Вернуть подсветку",
+        "cost": "жилому сектору меньше питания",
+        "consequence": "растения снова получили свет и производство еды в приоритете",
+        "adds": [
+          "c05-grow-light",
+          "c05-growth-priority"
+        ],
+        "removes": [
+          "c05-seed-reserve"
+        ]
+      },
+      {
+        "label": "Оставить подсветку выключенной",
+        "cost": "первый цикл выращивания откладывается",
+        "consequence": "семенной резерв сохранён, жилой свет остаётся приоритетом",
+        "adds": [
+          "c05-light-reserved",
+          "c05-seed-reserve"
+        ],
+        "removes": [
+          "c05-growth-priority"
+        ]
+      },
+      {
+        "label": "Возвратить свет короткими сменами",
+        "cost": "Открытый специалист по питанию берёт обслуживание режима подсветки; часть времени отводится на контроль растений.",
+        "consequence": "Подсветка возвращена в рабочую карту укрытия, но семенной резерв остаётся неприкосновенным. Финал строится на ограниченном восстановлении, а не полном расходовании резерва.",
+        "adds": [
+          "c05-grow-light",
+          "c05-seed-reserve",
+          "c05-light-scheduled"
+        ],
+        "removes": [
+          "c05-growth-priority",
+          "c05-light-reserved"
+        ],
+        "contribution": {
+          "cardTags": [
+            "power"
+          ],
+          "resourceTags": [],
+          "categories": [
+            "profession",
+            "hobby",
+            "skill"
+          ],
+          "consumeInventory": false
+        }
+      }
+    ]
+  }
+]
