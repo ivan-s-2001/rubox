@@ -15,7 +15,7 @@ test("full visible catastrophe/shelter/readout in actual 5 and 16 games, both mo
     if(v.phase==="intro"&&v.introBeat==="catastrophe"){assert(c.spokenText.includes(normalize(v.scenario.description)));assert(c.spokenText.includes(v.scenario.title));assert(c.text.length<220);}
     if(v.phase==="intro"&&v.introBeat==="shelter"){assert(c.spokenText.includes(normalize(v.scenario.shelter)));assert(c.spokenText.includes(String(v.capacity)));}
     if(v.phase==="reveal"&&v.speakerStage==="speaking"){assert.equal(c,null);card=v.lastRevealed?.card;}
-    if(v.phase==="discussion"&&c?.cueKey==="bunker.reveal.card"&&card)assert(c.spokenText.includes(normalize(card.text)));
+    if(v.phase==="discussion"&&c?.cueKey==="bunker.reveal.card"&&card)assert(c.spokenText.includes(normalize(card.spokenText||card.text)),card.id);
     if(c){max=Math.max(max,c.spokenText.length);assert(c.spokenText.length<=1600);}
     if(v.phase==="final")break;step(t);
   }

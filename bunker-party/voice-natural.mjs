@@ -1,4 +1,5 @@
 import { abilityMeta } from "./ability-catalog.ts";
+import { CATEGORY_INTROS } from "./voice-category-intros.mjs";
 // Natural Russian presenter: factual blocks first, rare concise contextual remark.
 // No real-player attributes, private cards, or fabricated outcomes.
 const clean=x=>String(x??"").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Cs}<>]/gu," ").replace(/\s+/gu," ").trim();
@@ -14,7 +15,7 @@ const speechUnits=s=>s.replace(/(\d+)\s*мес\./gu,(_,n)=>count(Number(n),"ме
  .replace(/Медсестра \/ медбрат/gu,"Медсестра или медбрат")
  .replace(/Швея \/ портной/gu,"Швея или портной")
  .replace(/\s*×\s*(\d+)/gu," — $1");
-const categoryNames={occupation:"Профессия",bio:"Биология",health:"Здоровье",hobby:"Увлечение",baggage:"Багаж",facts:"Личный факт"};
+const categoryNames={occupation:"Профессия",bio:"Биология",health:"Здоровье",hobby:"Хобби",baggage:"Багаж",facts:"Факт о себе",body:"Телосложение",phobia:"Фобия",personality:"Характер",skill:"Дополнительный навык"};
 const pools={
  catastrophe:["Связь с внешним миром может оборваться. Не теряйте времени.","Теперь привычная жизнь осталась по ту сторону двери.","Возвращение к прежнему порядку придётся отложить."],
  shelter:["Главное — понять, кто и чем сможет помочь группе.","Запасы конечны. Распределять обязанности придётся с умом.","Эта дверь открывается не для всех."],
@@ -132,7 +133,20 @@ export function naturalCue(e,v,name,choose){
  case "card-open":case "reveal":{
    const cat=categoryNames[e.category]||"Характеристика",raw=clean(e.readout||"");
    const prefix="Характеристика: "+cat+".",value=raw.startsWith(prefix)?raw.slice(prefix.length).trim():"";
-   spoken=subtitle=[name?'Досье игрока «'+name+'».':"",value?cat+" — "+end(value):end(cat)].filter(Boolean).join(" ");
+   const actorIntro=name?'Досье игрока «'+name+'».':"";
+   const specifics=Object.hasOwn(CATEGORY_INTROS,e.category)?CATEGORY_INTROS[e.category]:null;
+   if(specifics){
+     const bank=specifics[e.mode==="adult"?"adult":"family"];
+     const intro=choose("intro-"+e.category,bank)||bank[0];
+     const display=end(clean(e.cardVoice?.value)),spokenValue=end(clean(e.cardVoice?.spokenValue)||clean(e.cardVoice?.value));
+     const detail=end(clean(e.cardVoice?.detail));
+     spoken=[actorIntro,intro,spokenValue,detail].filter(Boolean).join(" ");
+     subtitle=[actorIntro,display?cat+" — "+display:end(cat),detail,intro].filter(Boolean).join(" ");
+     break;
+   }
+   const display=e.cardVoice?.value?[e.cardVoice.value,e.cardVoice.detail].filter(Boolean).join(" "):value;
+   subtitle=[actorIntro,display?cat+" — "+end(display):end(cat)].filter(Boolean).join(" ");
+   spoken=[actorIntro,value?cat+" — "+end(value):end(cat)].filter(Boolean).join(" ");
    // Only comments tied to visible item; sensitive/unknown categories stay factual.
    const contextualLines=e.editorialDetail?[]:contextual(e,v);
    if(contextualLines.length){

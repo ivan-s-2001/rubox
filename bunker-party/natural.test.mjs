@@ -1,3 +1,4 @@
+import {normalizedCatalogue} from './content/card-definitions.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createNarrator} from "./ai-host.mjs";
@@ -78,24 +79,24 @@ test("all 47 committed ability cues describe actual public rule, never hidden va
   narrator.close();
  }
 });
-test("all 900 audience cards preserve values and old cache readouts; human-sized unit pronunciation",async()=>{
+test("all active audience cards preserve values and readouts; human-sized unit pronunciation",async()=>{
  const {familyPack,adultPack}=await import("./audience.mjs");
  const {default:classic}=await import("./classic.json",{with:{type:"json"}});
  const {generatePlan,createSegmenter}=await import("./voice-bank-plan.mjs");
  const {fileURLToPath}=await import("node:url");const split=createSegmenter(generatePlan(fileURLToPath(new URL(".",import.meta.url))));
  let total=0;
- for(const [audience,pack] of [["family",familyPack(classic)],["adult",adultPack(classic)]])for(const cat of pack.categories)for(const card of cat.cards){
+ for(const [audience,pack] of [["family",normalizedCatalogue(familyPack(classic))],["adult",normalizedCatalogue(adultPack(classic))]])for(const cat of pack.categories)for(const card of cat.cards){
   const c={...card,categoryId:cat.id,title:cat.title,revealed:true};
   const narrator=createNarrator({enabled:true,natural:true,cooldownMs:0});
   narrator.observe(v({config:{audience},phase:"reveal",phaseId:"open",speakerStage:"announcing",activeId:"p1",players:[{id:"p1",name:"Тест",alive:true,revealed:[c]}],lastRevealed:{playerId:"p1",card:c}}));
   const cue=narrator.snapshot().cue;assert.equal(cue.cueKey,"bunker.reveal.card-open");
-  assert(cue.text.includes(c.text),c.id);assert(split(cue.fallbackText),c.id);
+  assert(cue.text.includes(c.text),c.id);assert(cue.spokenText.includes(c.spokenText),c.id);assert(split(cue.fallbackText),c.id);
   if(audience==="family")assert(familyTextAllowed(cue.spokenText),c.id);
-  if(c.text.includes("183 см"))assert(cue.spokenText.includes("183 сантиметра"));
-  if(c.text.includes("105 кг"))assert(cue.spokenText.includes("105 килограммов"));
+  if(c.text.includes("183 см"))assert(cue.spokenText.includes(c.spokenText||"183 сантиметра"));
+  if(c.text.includes("105 кг"))assert(cue.spokenText.includes(c.spokenText||"105 килограммов"));
   narrator.close();total++;
  }
- assert.equal(total,900);
+ assert.equal(total,[familyPack(classic),adultPack(classic)].reduce((sum,pack)=>sum+pack.categories.reduce((n,cat)=>n+cat.cards.length,0),0));
 });
 
 test("off-mode guide never announces disabled ability; all rules remain available",async()=>{
@@ -123,10 +124,11 @@ test("contextual live cards now cover practical hobbies, inventory and facts; he
  const {naturalCue}=await import("./voice-natural.mjs");
  const {familyPack,adultPack}=await import("./audience.mjs");
  const {default:classic}=await import("./classic.json",{with:{type:"json"}});
- const categories={profession:["occupation","Профессия"],biology:["bio","Биология"],health:["health","Здоровье"],hobby:["hobby","Увлечение"],inventory:["baggage","Багаж"],fact:["facts","Личный факт"]};
+ const categories={profession:["occupation","Профессия"],biology:["bio","Биология"],health:["health","Здоровье"],hobby:["hobby","Хобби"],inventory:["baggage","Багаж"],fact:["facts","Факт о себе"]};
  for(const [mode,pack] of [["family",familyPack(classic)],["adult",adultPack(classic)]]){
   const covered={};let total=0;
   for(const category of pack.categories){
+   if(!Object.hasOwn(categories,category.id))continue; // new categories have separate 600-case intro/metadata test
    let count=0;const [key,label]=categories[category.id];
    for(const c of category.cards){
     const readout="Характеристика: "+label+". "+c.text+(/[.!?…]$/u.test(c.text)?"":".");
@@ -139,7 +141,7 @@ test("contextual live cards now cover practical hobbies, inventory and facts; he
    }
    covered[category.id]=count;
   }
-  assert.equal(total,mode==="family"?360:540);
+  assert.equal(total,pack.categories.filter(cat=>Object.hasOwn(categories,cat.id)).reduce((n,cat)=>n+cat.cards.length,0));
   const thresholds=mode==="family"?{profession:50,hobby:35,inventory:45,fact:25}:{profession:65,hobby:45,inventory:65,fact:30};
   for(const [category,min] of Object.entries(thresholds))assert(covered[category]>=min,category+":"+covered[category]);
   console.log("context coverage",mode,covered);

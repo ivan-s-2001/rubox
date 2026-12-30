@@ -2,7 +2,7 @@
 // the active TV and phone renderer does not request bitmap assets.
 const artPath = k => "a/" + k + ".webp";
 function scenarioDisplayId(id){return id;}
-function scenarioTitle(id){return titles[id]??'';}
+function scenarioTitle(id){const catalogue=typeof v!=='undefined'?v?.scenarioCatalog:null;return catalogue?.[id]?.title??(Array.isArray(catalogue)?catalogue.find(x=>x.id===id)?.title:undefined)??titles[id]??String(id||'');}
 function scenarioPicture(id){return Number.isFinite(+id)?(+id-1)+'.webp':'a/bg_catastrophe_wasteland.webp';}
 function scenarioWordmark(id,cls,title=scenarioTitle(id)){
   return '<span class="'+cls+' approved-scenario-wordmark"><strong>'+esc(title)+'</strong></span>';
@@ -188,15 +188,8 @@ function sceneArt() {
   );
 }
 function incident(n) {
-  return art(
-    "cat" +
-      num(
-        [
-          10, 1, 15, 7, 5, 15, 15, 13, 8, 13, 9, 3, 4, 6, 5, 8, 11, 16, 8, 15,
-          14, 9, 16, 8, 2, 12, 6, 15, 3, 12,
-        ][+n - 1],
-      ),
-  );
+  const keys={"05":"cat05","13":"cat04","23":"cat16","26":"cat12","28":"cat15"};
+  return art(keys[n]??"prop04");
 }
 function chooseStory() {
   show(

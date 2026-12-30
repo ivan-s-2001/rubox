@@ -85,7 +85,7 @@ async function run(n, t) {
   const simulated=dispatch({...lobby("prediction"),roster}, {role:"host",id:"tv"},{type:"start",phaseId:"prediction:lobby:0",seed:knownSeed,scenarioId:"05"});
   const predicted=simulated.game.players.map(p=>p.cards.map(c=>c.id));
   assert.notDeepEqual(actual,predicted,"Клиентский seed не должен предсказывать закрытые карты");
-  assert(actual.every(c=>c.length===6));
+  assert(actual.every(c=>c.length===10));
   assert(state.players.every(p=>p.revealed.length===0));
   let reveals=0, announcements=0, speeches=0, ballots=0, rounds=0, outside=0, votes=0;
   for (let step=0;step<450 && state.phase!=="final";step++) {

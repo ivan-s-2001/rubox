@@ -24,7 +24,9 @@ const ppl=[]
 const tones=['#ff8427','#40d4bd','#ffc43d','#fc8099','#adb1ff','#adcd52','#f75932','#ffe6a5','#89c7ff','#ea622c','#66ddb4','#ca95d5','#b6c761','#e89d54','#e2777d','#6bc6e8']
 let avatars=[...ppl.keys()]
 function face(idx,view='main'){
-let i=avatars[idx],t=tones[i],j=i%8,m=j%2==0?1:-1,simp=view=='mini',tall=j==3,glass=j==1||j==4,angry=j==2||j==6
+let i=avatars[idx];
+if(i>=16){const custom=approvedCustomAvatar(i+1,view);if(custom)return custom;i=i%16;}
+let t=tones[i],j=i%8,m=j%2==0?1:-1,simp=view=='mini',tall=j==3,glass=j==1||j==4,angry=j==2||j==6
 let ear=(x,r,h=54)=>center(x,57,51,h,bg(t)+bk+rot(r)+'border-radius:65% 35% 45% 28%;box-shadow:inset 0 0 0 9px '+t+',inset 0 0 0 30px #4c263a;')
 let hat=[
 box(53,26,93,30,bg('#493c39')+bk+'border-radius:18px;',many(2,k=>disc(15+52*k,10,49,42,'linear-gradient(130deg,#99fff3 26%,#263138 27% 64%,#6e938c 65%)',bk+'box-shadow:inset 0 0 0 4px #efb339;'))),

@@ -7,11 +7,11 @@ import {validatePack,createGame} from './rules.ts';
 import {lobby,view,dispatch} from './session.mjs';
 import {table,step} from './demo.mjs';
 
-test('Curated family cards exact text only, 360 reviewed cards; adult-only content separate',()=>{
+test('Curated family cards exact text only, 600 reviewed cards; adult-only content separate',()=>{
  const family=familyPack(classic),adult=adultPack(classic);
- assert.equal(family.categories.reduce((n,c)=>n+c.cards.length,0),360);
- assert.deepEqual(family.categories.map(c=>c.cards.length),[60,60,60,60,60,60]);
- assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),540);
+ assert.equal(family.categories.reduce((n,c)=>n+c.cards.length,0),600);
+ assert.deepEqual(family.categories.map(c=>c.cards.length),Array(10).fill(60));
+ assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),900);
  for(const c of family.categories)for(const card of c.cards)assert(familyCardAllowed(c.id,card));
  assert(!familyCardAllowed('hobby',{id:'hobby-classic-18',text:'Домашнее пивоварение'}));
  assert(!familyCardAllowed('fact',{id:'fact-classic-01',text:'Подмена'}));

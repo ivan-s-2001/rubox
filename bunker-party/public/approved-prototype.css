@@ -123,3 +123,16 @@ body.tv.approved-ui main{display:block!important;position:absolute!important;ins
 .approved-scenario-inner{position:absolute;left:0;top:0;width:1600px;height:900px;transform:scale(var(--approved-scenario-scale,.1875));transform-origin:top left;pointer-events:none}
 .approved-stage #emoji .broadcast-reaction-group .approved-icon{width:48px!important;height:48px!important;--approved-icon-scale:.24}
 @media(prefers-reduced-motion:reduce){.approved-icon *,.approved-scenario *{animation-duration:0.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* Approved category props: individual object motion. */
+
+@keyframes needle-sway{0%,100%{rotate:-13deg}55%{rotate:12deg}}
+@keyframes tape-wig{0%,100%{rotate:5deg}50%{rotate:-4deg}}
+@keyframes fear-glance{0%,23%,100%{translate:0 0}42%,65%{translate:8px -2px}}
+@keyframes mask-sway{0%,100%{rotate:-4deg;translate:0 0}50%{rotate:4deg;translate:0 -6px}}
+@keyframes tool-knock{0%,100%{rotate:0deg}15%{rotate:-9deg}35%{rotate:6deg}60%{rotate:0deg}}
+@keyframes height-pointer{0%,100%{translate:0 28px}50%{translate:0 -20px}}
+@keyframes spider-leg{0%{scale:1 1}100%{scale:.83 1;translate:2px -3px}}
+@keyframes weld-flash{0%,30%,100%{scale:.8;opacity:.3}38%,60%{scale:1.04;opacity:1}46%{scale:.94;opacity:.6}}
+
+@media (prefers-reduced-motion:reduce){[data-art^="prop-"],[data-art="height-tape"]{animation:none!important}[data-art^="prop-"] *,[data-art="height-tape"] *{animation:none!important}}

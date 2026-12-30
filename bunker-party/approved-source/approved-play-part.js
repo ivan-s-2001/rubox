@@ -18,13 +18,13 @@ function approvedPlay(v,ctx){
   }
   function cardFace(card){
     const title=String(card?.title||'Карта'), value=String(card?.text||'');
-    const kind=approvedCardKind(card);
+    const custom=approvedCustomCard(card,260,220);const kind=custom?"authored":approvedCardKind(card);
     // Exact original card layout for short titles. Long values get a deliberate
     // lower text area, not clipped or shrunken to the point of illegibility.
     const short=value.length<=13;
     return fullArt('card-face',all('',bk+bg(P)+'border-radius:24px;box-shadow:8px 11px var(--i);','shade'))+
       star(180,short?198:172,short?311:285,short?280:238,Y,13,.72,5)+
-      div('full',approvedOriginalCardProp(kind,180,short?190:166,short?1:.79),'',
+      div('full',custom?center(180,short?190:166,260,220,'',custom):approvedOriginalCardProp(kind,180,short?190:166,short?1:.79),'',
         'data-css-drawing="'+kind+'" '+(kind==='dossier'?'data-art-fallback="true" ':''))+
       tag(label(title),180,51,size(title,28,17,300),I,1,0,Math.min(320,Math.max(216,title.length*18+28)),'')+
       box(5,short?350:284,350,45,'','','haz')+

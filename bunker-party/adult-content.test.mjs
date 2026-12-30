@@ -30,8 +30,8 @@ test('169 original adult-only cards, globally unique IDs, all six categories, no
     }
   }
   const family=validatePack(familyPack(classic)),adult=validatePack(adultPack(classic));
-  assert.equal(family.categories.reduce((n,c)=>n+c.cards.length,0),360);
-  assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),540);
+  assert.equal(family.categories.reduce((n,c)=>n+c.cards.length,0),600);
+  assert.equal(adult.categories.reduce((n,c)=>n+c.cards.length,0),900);
   assert.equal(adult.categories.flatMap(c=>c.cards).filter(adultId).length,169);
   for(const c of family.categories){
     assert(c.cards.length>=16);

@@ -4,6 +4,7 @@ import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { lobby, view, dispatch, phaseIdFor } from "./session.mjs";
+import {allowedAvatarSlots} from "./content/active-catalog.mjs";
 import QR from "./qr/index.js";
 import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
@@ -312,9 +313,7 @@ const server = http.createServer(async (req, res) => {
           if(Object.hasOwn(a,"bot"))throw Error("Тип участника назначает сервер");
           if (
             a.type === "join" &&
-            (!Number.isInteger(a.avatar) ||
-              a.avatar < 1 ||
-              a.avatar > 16 ||
+            (!allowedAvatarSlots(s.extension).includes(a.avatar) ||
               s.roster.some((p) => p.avatar === a.avatar))
           )
             throw Error("Выберите свободный портрет");
@@ -339,7 +338,7 @@ const server = http.createServer(async (req, res) => {
               const count=a.count??1;
               if(!Number.isInteger(count)||count<1||count>15||s.roster.length+count>16)throw Error("Нельзя превысить 16 участников");
               for(let i=0;i<count;i++){
-                const avatar=Array.from({length:16},(_,i)=>i+1).find(n=>!s.roster.some(p=>p.avatar===n));
+                const avatar=allowedAvatarSlots(s.extension).find(n=>!s.roster.some(p=>p.avatar===n));
                 const botId="bot-"+randomUUID(),bot={role:"player",id:botId};
                 let index=1;while(s.roster.some(p=>p.name==="Бот "+index))index++;
                 s=dispatch(s,bot,{type:"join",phaseId:view(s).phaseId,value:"Бот "+index},Date.now());

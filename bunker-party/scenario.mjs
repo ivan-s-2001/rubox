@@ -1,10 +1,45 @@
 import sc from "./sc.json" with { type: "json" };
 import {adultScenarioVariants} from "./adult-content.mjs";
 import { rng, hash } from "./rules.ts";
-import {familyDescriptions,familyScenarioIds,familySecretRooms,familyRooms,familyRisks} from "./audience.mjs";
-export function scenario(n, seed, scenarioId, options = {}) {
+import {familyDescriptions,familyScenarioIds,familySecretRooms,familyRooms,familyRisks,scenarioIdsFor} from "./audience.mjs";
+import {ACTIVE_EXTENSION,approvedPack,customScenario,compatibleShelters,availableCustomScenarios} from "./content/active-catalog.mjs";
+// Author-defined catastrophe is a separate generator so that fixed-seed base
+// scenarios retain their existing random streams and established room logic.
+function authoredScenario(n,seed,story,options,extension){
+ const audience=options.audience==='family'?'family':'adult';
+ const rngLocal=rng(hash('shelter:'+seed)), pick=a=>a[Math.floor(rngLocal()*a.length)], int=(a,b)=>a+Math.floor(rngLocal()*(b-a+1));
+ const candidates=compatibleShelters(approvedPack(extension),story,audience);
+ if(!candidates.length)throw Error('Для катастрофы не найдено совместимое убежище');
+ const {shelter,rooms,hazards}=pick(candidates),cap=Math.floor(n/2),area=5*int(6*cap,14*cap);
+ const months=int(story.isolationMonths.min,story.isolationMonths.max),food=Math.max(1,Math.round(months*int(55,125)/100));
+ const hidden=options.secret!==false?pick(rooms):null;
+ const risk=options.risk!==false?pick(hazards):null;
+ const damage=options.damage!==false&&rngLocal()<.35;
+ const span=m=>{const y=Math.floor(m/12),r=m%12;return [y?y+' '+(y%100>=11&&y%100<=14?'лет':y%10===1?'год':[2,3,4].includes(y%10)?'года':'лет'):'',r?r+' мес.':''].filter(Boolean).join(' ')};
+ const visibleRoomEntries=rooms.filter(r=>r.id!==hidden?.id).slice(0,3);
+ const visibleRooms=visibleRoomEntries.map(r=>r.title);
+ const engineering='Очистка воздуха, резервный источник энергии';
+ const equipment=(visibleRooms.length?visibleRooms:['Запас инструментов и расходных материалов']).join(', ');
+ // Descriptions are authored public readouts; actual private discovery names
+ // are introduced only by the generated round stages, never catalogue metadata.
+ const description=shelter.descriptions[audience];
+ const publicDescription=hidden&&description.includes(hidden.title)?'Убежище: '+shelter.title+'. Состав секторов уточняется по мере открытия.':description;
+ return {scenario:{id:story.id,title:story.title,description:story.descriptions[audience],shelter:cap+(cap<5?' места, ':' мест, ')+area+' м². Изоляция — '+span(months).replace(/\.$/,'')+'. Еда на всех — '+span(food),shelterDescription:publicDescription,threat:risk?.title||'Проверка автономности обеих групп',finalChallenge:story.finalQuestion[audience],mood:story.mood},stages:[
+  'Жилой сектор — Общая спальня, туалет, оборудование кухни',
+  hidden?'Секретная комната — '+hidden.title+(damage?' (требуется ремонт)':''):'Инженерный сектор — '+engineering,
+  'Угрозы — '+(risk?.title||'не обнаружены'),
+  'Оснащение — '+equipment,
+  hidden?'Инженерный сектор — '+engineering:'Резерв продовольствия — '+span(food)
+ ],stageDetails:[null,hidden?hidden.descriptions[audience]:null,risk?risk.descriptions[audience]:null,visibleRoomEntries[0]?.descriptions[audience]??null,null]};
+}
+export function scenario(n, seed, scenarioId, options = {}, extension=ACTIVE_EXTENSION) {
   const random = rng(hash("shelter:" + seed));
   if (options.newYear===true) throw Error("Неверная настройка");
+  const audience=options.audience==='family'?'family':'adult';
+  const custom=availableCustomScenarios(audience,extension);
+  if(scenarioId==null&&custom.length){const ids=scenarioIdsFor(audience,extension);scenarioId=ids[Math.floor(random()*ids.length)];}
+  const authored=customScenario(scenarioId,audience,extension);
+  if(authored)return authoredScenario(n,seed,authored,options,extension);
   let pool =
     "Арсенал|Герметичный изолятор|Запас медикаментов|Учебный центр|Инструментальная мастерская|Бар|Кинозал|Прачечная|Склад электроники|Тренажёрный зал|Гидропонная ферма|Химическая лаборатория|Четыре мотоцикла с топливом|Шахтёрское снаряжение|Операционная с роботом|Массажный кабинет|Зал медитации|Комната для интимных игр|Пост видеонаблюдения|Бассейн с имитацией солнца|Коллекция аниме|Компьютерный клуб|Архив сети с 2015 года|Выход в городские тоннели|Цех 3D-печати|Сервер с ИИ и ограниченным доступом|Разведывательные дроны|Подземная часовня|VR-зал на четверых|Кухня с роботами|Столярная мастерская|Кузница|Пивоварня|Синтезатор медикаментов|Искусственное звёздное небо|Зал единоборств|Студия звукозаписи|Ферма съедобных насекомых|Радиостанция|Пульт защитных турелей|Криокамера|Ремонтная станция|Спасательное снаряжение|Гараж с амфибией|Стоматологический робот|Пункт переливания крови".split(
       "|",
@@ -134,9 +169,7 @@ export function scenario(n, seed, scenarioId, options = {}) {
     ];
     // Stable story IDs, not array offsets: removing or reordering catalogue
     // entries must not change the risk group of a retained catastrophe.
-    const affinity = {
-      "05": 2, "13": 2, "23": 0, "26": 1, "28": 2,
-    }[sc[i].id];
+    const affinity = sc[i].riskGroup;
     if (!Number.isInteger(affinity) || !groups[affinity])
       throw Error("Неизвестная группа угроз для сценария " + sc[i].id);
     const relevant = groups[affinity]

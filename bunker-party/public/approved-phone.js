@@ -29,7 +29,7 @@
     span.className="approved-phone-avatar";
     span.style.setProperty("--portrait-size",size+"px");
     span.setAttribute("aria-hidden","true");
-    if (Number.isInteger(n) && n>=1 && n<=16) {
+    if (Number.isInteger(n) && n>=1 && n<=32) {
       try {span.innerHTML=window.ShlyuzApproved.portrait(n,size);} catch {}
     }
     return span;

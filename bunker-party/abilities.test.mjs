@@ -55,9 +55,11 @@ for(const kind of abilityKinds)test('Actual effect: '+kind,()=>{
  const beforePublic=publicView(g);
  const opts=power(g).options;
  assert.ok(opts.length,kind);
- const choice=opts[0],phaseId=g.phaseId;
+ let choice=opts[0];const phaseId=g.phaseId;
  assert.throws(()=>apply(g,'p1','ability',{abilityId:kind,...choice}),/Подтвердите/);
- g=play(g);
+ const initial=JSON.stringify(g.players.map(p=>p.cards)),reserve=JSON.stringify(g.unusedCards);let success=false;
+ for(const opt of opts){const next=play(g,'p1',kind,opt);if(next.abilityEvents.length===g.abilityEvents.length){assert.match(power(next).notice,/сочетание карт несовместимо/);assert.equal(JSON.stringify(next.players.map(p=>p.cards)),initial);assert.equal(JSON.stringify(next.unusedCards),reserve);assert(!power(next).used);continue;}g=next;choice=opt;success=true;break;}
+ assert(success,kind+' no compatible actual option');
  assert.equal(g.phaseId,phaseId);
  assert.equal(power(g).used,true);
  assert.equal(power(g).canUse,false);
@@ -211,7 +213,7 @@ test('Random complete honest matches 4,5,16 with played/queued powers and reserv
            const power=t.show(p.id).me.abilities.find(a=>a.kind===kind);
            if(!power.canUse||!power.options.length||(count+seed)%3===0)continue;
            const option=power.options[(seed+count)%power.options.length];
-           t.send(p.id,'ability',{abilityId:power.kind,confirm:true,...option});
+           const before=JSON.stringify(t.g.players.map(p=>p.cards));t.send(p.id,'ability',{abilityId:power.kind,confirm:true,...option});const updated=t.show(p.id).me.abilities.find(a=>a.kind===kind);if(updated?.notice?.includes('несовместимо')){assert(!updated.used);assert.equal(JSON.stringify(t.g.players.map(p=>p.cards)),before);}
          }
        }
      }

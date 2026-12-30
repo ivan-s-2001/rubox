@@ -1,4 +1,5 @@
 import {naturalCue} from "./voice-natural.mjs";
+import {CATEGORY_INTROS} from "./voice-category-intros.mjs";
 import {paletteFor,ADULT_EXTRA,contextualPhrases} from "./voice-phrases.mjs";
 import { abilityMeta } from "./ability-catalog.ts";
 import { familyTextAllowed } from "./audience.mjs";
@@ -14,7 +15,8 @@ const DEFAULT_URL = "http://127.0.0.1:11434";
 export const DEFAULT_HOST_MODEL = "qwen3:1.7b";
 const categories = {
   profession: "Профессия", occupation: "Профессия", biology: "Биология", bio: "Биология", health: "Здоровье",
-  hobby: "Увлечение", baggage: "Багаж", facts: "Личный факт", fact: "Личный факт",
+  hobby: "Хобби", baggage: "Багаж", facts: "Факт о себе", fact: "Факт о себе",
+  body:"Телосложение",phobia:"Фобия",personality:"Характер",skill:"Дополнительный навык",
 };
 const abilityTitles = Object.freeze(Object.fromEntries(Object.entries(abilityMeta).map(([id,a])=>[id,a.title])));
 const currentDiscovery=v=>Array.isArray(v.discoveryEntries)?v.discoveryEntries.find(x=>x.round===v.round)?.text:v.discoveries?.at(-1);
@@ -92,6 +94,7 @@ const events = {
   },
 };
 const revealQuips = {
+  ...Object.fromEntries(Object.entries(CATEGORY_INTROS).map(([id,modes])=>[id,modes.family])),
   occupation: ["Одной записи в трудовой мало.", "Профессия — хороший повод для разговора.", "Навыки важнее красивого диплома."],
   bio: ["Биология любит преподносить сюрпризы.", "В досье всё сложнее, чем кажется.", "Факты стоят внимания."],
   health: ["Медицина — аргумент серьёзный.", "Здесь важно не делать поспешных выводов.", "Досье требует аккуратного чтения."],
@@ -116,6 +119,7 @@ const adultQuips=Object.freeze({
   final:["Дверь закрыта, бюллетени в архиве. Спасибо всем.","План эвакуации выдержал проверку. Блин, даже не пришлось перепечатывать его в третий раз.","Протокол закрыт. В следующий раз начнём с запасного выхода."],
 });
 const adultRevealQuips=Object.freeze({
+  ...Object.fromEntries(Object.entries(CATEGORY_INTROS).map(([id,modes])=>[id,modes.adult])),
   occupation:["Проверим, пригодится ли опыт за пределами резюме.","Диплом в рамку не поставишь: стены ещё надо построить.","Трудовая книжка — не швейцарский нож. Но, чёрт, иногда помогает."],
   bio:["Досье не инструкция к человеку. Оценивать будем полезные возможности.","В условиях задачи хватает переменных. Ещё одна, блин.","У архива свои сюрпризы. Не торопимся с выводами."],
   health:["Медицинское досье требует аккуратности, не шуточек.","Пункт серьёзный. Чёрт с формальностями, важна взаимная помощь.","В уравнении появился ещё один фактор. Учтём его."],
@@ -126,9 +130,14 @@ const adultRevealQuips=Object.freeze({
 const categoryKey = (c) => ({profession:"occupation",biology:"bio",fact:"facts",inventory:"baggage"}[c?.categoryId] || (Object.hasOwn(categories,c?.categoryId) ? c.categoryId : "facts"));
 function revealEvent(v,card) {
   const key = categoryKey(card);
-  const mode=modeOf(v),value=sentence(spokenPublic(card?.text,mode,500)),baseReadout=[`Характеристика: ${categories[key]}.`,value].filter(Boolean).join(" ");
+  const mode=modeOf(v),value=card?.revealed===true?sentence(spokenPublic(card.text,mode,500)):"";
+  // A separately authored spoken form belongs only to the same revealed card.
+  // Never read a hidden card, private projection or display-unapproved text.
+  const spokenValue=value?(sentence(spokenPublic(card.spokenText,mode,500))||value):"";
+  const specific=Object.hasOwn(CATEGORY_INTROS,key);
+  const baseReadout=[specific?categories[key]+".":`Характеристика: ${categories[key]}.`,spokenValue].filter(Boolean).join(" ");
   const detail=card?.revealed===true?sentence(spokenPublic(card.description,mode,500)):"";
-  return { kind:"reveal", mode, category:key,cardVoice:{category:key,value,detail},context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[baseReadout,detail].filter(Boolean).join(" "),...(detail?{editorialDetail:true,legacyReadout:baseReadout}:{}), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
+  return { kind:"reveal", mode, category:key,cardVoice:{category:key,value,spokenValue,detail},context:publicContext(v), fields:{"revealed-category":categories[key],"revealed-card":tidy(card?.text,90)}, fact:`Открыта карта «${categories[key]}».`, readout:[baseReadout,detail].filter(Boolean).join(" "),...(detail?{editorialDetail:true,legacyReadout:baseReadout}:{}), quips:mode==="adult"?(adultRevealQuips[key]??adultRevealQuips.facts):(revealQuips[key]??revealQuips.facts),
     // Only the just-disclosed text, never the card object or full player projection.
     disclosed: tidy(card?.text,90) };
 }
@@ -188,8 +197,8 @@ function stageKey(v) {
 }
 function publicCard(v) {
   const r=v.lastRevealed;
-  if (!r?.card?.revealed || !player(v,r.playerId)?.revealed?.some((c)=>c.id===r.card.id&&c.revealed)) return null;
-  return r.card;
+  if (!r?.card?.revealed) return null;
+  return player(v,r.playerId)?.revealed?.find(c=>c.id===r.card.id&&c.revealed===true)??null;
 }
 export function isTalking(v) { return quietPhases.has(v.phase) || (v.phase==="reveal"&&v.speakerStage==="speaking"); }
 function makePublicPrompt(e,cloud=false) {
@@ -380,7 +389,8 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       const picked=e.quips[choice];remembered.add(picked);lastPhrase=picked;
       // Nickname is inserted only AFTER model selection. No name in provider payload.
       const prefix=localName?(["reveal","card-open"].includes(e.kind)?"Досье: "+localName+".":e.kind==="turn"?localName+", ваш ход.":e.kind==="elimination"?"Игровой персонаж: "+localName+".":""):"";
-      const fallbackSubtitle=[prefix,e.fact,picked].filter(Boolean).join(" ").slice(0,340);
+      const categorySpecific=Object.hasOwn(CATEGORY_INTROS,e.category);
+      const fallbackSubtitle=(categorySpecific?[prefix,categories[e.category]+" — "+e.cardVoice.value,e.cardVoice.detail,picked]:[prefix,e.fact,picked]).filter(Boolean).join(" ").slice(0,340);
       // The exact previous bank-compatible phrase stays as fallback; nicknames are
       // excluded from built-in voice because arbitrary names have no recorded clip.
       // Legacy audio bank lacks the off-mode-only special-card rule. Do not
@@ -389,7 +399,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       const cachedReadout=e.kind==="rules-discussion"&&v.config?.specialMode==="off"
         ? (e.readout||e.fact).replace("Спецкарта. В этой партии специальные карты отключены. ","")
         : e.readout||e.fact;
-      const fallbackText=[cachedReadout,e.editorialDetail?"":picked].filter(Boolean).join(" ").slice(0,1600);
+      const fallbackText=(categorySpecific?[picked,e.cardVoice.spokenValue,e.cardVoice.detail]:[cachedReadout,e.editorialDetail?"":picked]).filter(Boolean).join(" ").slice(0,1600);
       // All additional editorial text is truthful and separately recorded. An
       // older bank still reads the unchanged base description, not a wrong card.
       const baseFallbackText=e.legacyReadout?[e.legacyReadout,picked].filter(Boolean).join(" ").slice(0,1600):undefined;
@@ -400,7 +410,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
         let fresh=lines.filter(x=>!seen.has(x)&&x!==lastNatural);if(!fresh.length)fresh=lines;
         const chosen=fresh[hash(key+"|"+group)%fresh.length];seen.add(chosen);naturalHistory.set(k,seen);lastNatural=chosen;return chosen;
       };
-      const rendered=natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:[prefix,e.readout||e.fact,picked].filter(Boolean).join(" ").slice(0,1600)};
+      const rendered=natural?naturalCue(e,v,localName,chooseNatural):{text:fallbackSubtitle,spokenText:(categorySpecific?[prefix,picked,e.cardVoice.spokenValue,e.cardVoice.detail]:[prefix,e.readout||e.fact,picked]).filter(Boolean).join(" ").slice(0,1600)};
       cue={id,phaseId,cueKey:directorCue(e).cueKey,text:rendered.text,spokenText:rendered.spokenText,...(natural?{fallbackText,...(baseFallbackText?{baseFallbackText}:{})}:{}),source,...(e.kind==="ability"&&e.publicEventId?{publicEventId:e.publicEventId}:{})};revision++;
       try{Promise.resolve(onCue({...cue,...(e.cardVoice?{cardVoice:{...e.cardVoice}}:{})})).catch(()=>{});}catch{}
     };
@@ -456,7 +466,8 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       if(v.phase==="discussion"){
         const held=heldReveal;heldReveal=null;
         const shown=held&&v.roundCards?.find(x=>x.card?.id===held.cardId&&x.playerId===held.playerId&&x.card.revealed&&player(v,x.playerId)?.alive===true);
-        if(shown)emit({...revealEvent(v,shown.card),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true,shown.playerId);
+        const publicShown=shown&&player(v,shown.playerId)?.revealed?.find(c=>c.id===shown.card.id&&c.revealed===true);
+        if(publicShown)emit({...revealEvent(v,publicShown),round:n(v.round)},v,v.gameId+"|discuss|"+held.key,true,shown.playerId);
         else emit(event(v,"discussion"),v,key,true);return;
       }
       if(["round","vote","runoff","elimination","threat","final"].includes(v.phase)){heldReveal=null;emit(event(v,v.phase),v,key,true,v.phase==="elimination"?v.result?.eliminatedId:null);return;}

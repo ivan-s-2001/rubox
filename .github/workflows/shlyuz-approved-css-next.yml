@@ -18,8 +18,12 @@ jobs:
         run: |
           node bunker-party/approved-source/build.mjs
           git diff --exit-code -- bunker-party/public/approved-prototype.js bunker-party/public/approved-layout.css
-      - name: Rules and real HTTP
-        run: node --test bunker-party/*.test.mjs
+      - name: Verify authoring editor is reproducible
+        run: |
+          node bunker-party/content/build-editor.mjs
+          git diff --exit-code -- bunker-party/content/editor-data.js
+      - name: Rules, content and real HTTP
+        run: node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/story-design/engine.test.mjs
   chromium:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -42,6 +46,8 @@ jobs:
         run: python bunker-party/approved-css-only.test.py
         env:
           QA_REPORT: approved-css-only-report.json
+      - name: Authoring editor desktop and phone
+        run: python bunker-party/content/editor.test.py
       - name: Actual server, browser phones and TV
         run: python bunker-party/approved-live.test.py 5 16
         env:

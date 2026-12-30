@@ -9,10 +9,12 @@ import { scenario } from "./scenario.mjs";
 import classic from "./classic.json" with { type: "json" };
 import { randomUUID } from "node:crypto";
 import {familyPack,adultPack,familyTextAllowed,scenarioIdsFor} from "./audience.mjs";
+import {ACTIVE_EXTENSION,publicScenarioCatalog,publicContentArt,publicContentAvatars,allowedAvatarSlots} from "./content/active-catalog.mjs";
 import {rulesGuidePages} from "./rules-guide.mjs";
-export function lobby(id = randomUUID()) {
+export function lobby(id = randomUUID(), extension=ACTIVE_EXTENSION) {
   return {
     id,
+    ...(extension!==ACTIVE_EXTENSION?{extension}:{}),
     roster: [],
     game: null,
     tutorialPage: null,
@@ -33,10 +35,14 @@ export function lobby(id = randomUUID()) {
 }
 export const phaseIdFor=s=>Number.isInteger(s.tutorialPage)?s.id+":rules:"+s.serial+":"+s.tutorialPage:(s.game?.phaseId??s.id+":lobby:"+s.serial);
 export function view(s, viewer = null) {
+  const active=s.extension??ACTIVE_EXTENSION,contentArt=publicContentArt(s.config.audience,active),contentAvatars=publicContentAvatars(active);
   const shared = {
     revision: s.revision,
     config: { ...s.config },
-    scenarioOptions: scenarioIdsFor(s.config.audience),
+    scenarioOptions: scenarioIdsFor(s.config.audience,s.extension??ACTIVE_EXTENSION),
+    scenarioCatalog: publicScenarioCatalog(s.config.audience,active),
+    ...(contentArt?{contentArt}:{}),
+    ...(contentAvatars?{contentAvatars}:{}),
     roster: structuredClone(s.roster),
   };
   if (!s.game)
@@ -82,7 +88,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     if (s.config.audience==="family"&&!familyTextAllowed(name))
       throw Error("Семейный режим: выберите выражение без ненормативной лексики и откровенных тем");
     const avatar=value.avatar;
-    if (!Number.isInteger(avatar) || avatar<1 || avatar>16 ||
+    if (!allowedAvatarSlots(s.extension??ACTIVE_EXTENSION).includes(avatar) ||
           s.roster.some(x=>x.id!==p.id && x.avatar===avatar))
       throw Error("Выберите свободный портрет");
     if (p.name===name && p.avatar===avatar) return s;
@@ -106,6 +112,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     return game === s.game ? s : { ...next, game };
   }
   if (!host && a.type === "join" && !p) {
+    if(a.avatar!==undefined&&(!allowedAvatarSlots(s.extension??ACTIVE_EXTENSION).includes(a.avatar)||s.roster.some(x=>x.avatar===a.avatar)))throw Error("Выберите свободный портрет");
     const name = typeof a.value === "string" ? a.value.trim() : "";
     if (
       !name ||
@@ -117,7 +124,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
       throw Error("Недопустимое имя, ID или нет места");
     return {
       ...next,
-      roster: [...s.roster, { id: actor.id, name, ready: false }],
+      roster: [...s.roster, { id: actor.id, name, ready: false,...(a.avatar!==undefined?{avatar:a.avatar}:{}) }],
     };
   }
   if (!host && a.type === "ready" && p && typeof a.value === "boolean")
@@ -155,13 +162,14 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     if (s.roster.length < 4 || s.roster.some((x) => !x.ready))
       throw Error("Ожидаем готовности всех участников");
     const seed = a.seed ?? randomUUID(),
-      { scenario: cat, stages } = scenario(
+      { scenario: cat, stages, stageDetails } = scenario(
         s.roster.length,
         seed,
         a.scenarioId,
         s.config,
+        s.extension??ACTIVE_EXTENSION,
       );
-    const pack=s.config.audience==="family"?familyPack(classic):adultPack(classic);
+    const pack=s.config.audience==="family"?familyPack(classic,s.extension??ACTIVE_EXTENSION):adultPack(classic,s.extension??ACTIVE_EXTENSION);
     const game = createGame({
       ...s.config,
       pack: { ...pack, scenarios: [cat] },
@@ -170,6 +178,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
       seed,
       now,
       stages,
+      stageDetails,
       randomSource,
     });
     return { ...next, game, tutorialPage:s.config.rulesGuide?0:null };

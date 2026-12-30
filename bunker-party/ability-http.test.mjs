@@ -30,10 +30,25 @@ for(const n of [5,16])test(`HTTP simultaneous ${n} special cards, retry and priv
  const phase=v.phaseId;const results=await Promise.all(p.map((c,i)=>c(commands[i])));v=await tv();assert.equal(v.phaseId,phase,'concurrent actions must not invalidate unrelated commands');
  const success=results.filter(x=>x.status===200);assert(success.length>0);for(const r of results.filter(x=>x.status!==200))assert(!/этап завершён|неверный этап/i.test(r.error||''),r.error);
  const after=await Promise.all(p.map(c=>c()));const committed=v.abilityEvents.length-oldEvents;const consumed=after.reduce((s,h)=>s+h.me.abilities.filter(a=>a.used).length,0);assert.equal(committed,consumed);assert.equal(new Set(v.abilityEvents.map(e=>e.id)).size,v.abilityEvents.length);
- for(let i=0;i<n;i++){const a=after[i].me.abilities.find(x=>x.id===commands[i].abilityId);if(results[i].status===200)assert(a.used||a.pending);else assert(!a.used&&!a.pending);}
- const duplicate=success.length?results.findIndex(r=>r.status===200):-1;const again=await p[duplicate](commands[duplicate]);assert.equal(again.status,400);assert.equal((await tv()).abilityEvents.length,v.abilityEvents.length);
+ const accepted=[],incompatible=[];
+ for(let i=0;i<n;i++){
+  const a=after[i].me.abilities.find(x=>x.id===commands[i].abilityId);
+  if(results[i].status===200&&(a.used||a.pending)){accepted.push(i);continue;}
+  assert(!a.used&&!a.pending);
+  if(results[i].status===200){
+   assert.equal(a.notice,'Выбранное сочетание карт несовместимо. Спецкарта не потрачена.');
+   incompatible.push(i);
+  }
+ }
+ assert(accepted.length>0,'At least one concurrent action must be actually accepted');
+ assert.equal(committed,accepted.filter(i=>after[i].me.abilities.find(a=>a.id===commands[i].abilityId).used).length,'Rejected combinations must not emit public ability events');
+ assert(!JSON.stringify(v).includes('Выбранное сочетание карт несовместимо'),'A private rejection must not be visible on TV');
+ for(const i of incompatible){
+  for(const [j,h] of after.entries())if(i!==j)assert(!h.me.abilities.some(a=>a.id===commands[i].abilityId),'Other phones must not see the rejected ability');
+ }
+ const duplicate=accepted[0];const again=await p[duplicate](commands[duplicate]);assert.equal(again.status,400);assert.equal((await tv()).abilityEvents.length,v.abilityEvents.length);
  assert.equal(v.me,undefined);assert(v.players.every(x=>!x.abilities&&!x.ability&&!x.notice));assert(!JSON.stringify(v).includes('inspectedCards'));
  const privateKinds=/peek|reserve|reroll|swap/i;
  for(const e of v.abilityEvents)if(privateKinds.test(e.kind)){assert.equal(e.targetId,undefined);assert.equal(e.categoryId,undefined);assert.equal(e.affectedIds,undefined);}
- console.log(`${n} simultaneous: ${success.length} accepted, ${committed} applied, ${n-success.length} genuine conflicts or invalidated target`);
+ console.log(`${n} simultaneous: ${accepted.length} accepted, ${committed} applied, ${incompatible.length} private incompatibility notices, ${n-success.length} HTTP conflicts`);
 });

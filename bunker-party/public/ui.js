@@ -2243,6 +2243,7 @@ function renderApprovedTV(){
   return true;
 }
 function render(keep = false) {
+  window.ShlyuzApproved?.setContentArt?.(v.contentArt,v.scenarioCatalog,v.contentAvatars,v.players||v.roster);
   if(v.tv&&network>=v.urls.length)network=0;
   ph = v.phase;
   ps = v.players || v.roster;
@@ -2659,7 +2660,7 @@ document.onclick = (e) => {
       show(approvedProfileEditor());modal.dataset.menu="profile";return;
     case "profile-av": {
       if(ph!=="lobby"||!v.mine)return;
-      const n=Number(x);if(!Number.isInteger(n)||n<1||n>16||ps.some(p=>p.id!==v.mine&&p.avatar===n)){note("Этот аватар уже занят.");return;}
+      const n=Number(x);if(!avatarSlots().includes(n)||ps.some(p=>p.id!==v.mine&&p.avatar===n)){note("Этот аватар уже занят.");return;}
       profileAvatar=n;
       const value=modal.querySelector("#profile-name")?.value||"";
       show(approvedProfileEditor(value));modal.dataset.menu="profile";return;

@@ -3,6 +3,7 @@
 /* Reuse the illustrated city geometry, but direct its lighting and weather by
    the actual catastrophe, rather than replaying the sample solar event. */
 function approvedCatastropheSky(s,cfg){
+  const custom=approvedCustomScene(s);if(custom)return custom+all('','background:linear-gradient(90deg,#100f18a0,transparent 71%),linear-gradient(0deg,#100f18a8,transparent 43%);');
   const id=String(s?.id||''), cold=id==='05';
   const sea=id==='13', strange=id==='26', bio=id==='23', blackout=id==='28';
   const filter=cold?'hue-rotate(170deg) saturate(.76) brightness(.77)':sea?'hue-rotate(157deg) saturate(.77) brightness(.85)':strange?'hue-rotate(242deg) saturate(.78) brightness(.75)':bio?'hue-rotate(47deg) saturate(.65) brightness(.75)':blackout?'saturate(.6) brightness(.53)':'';

@@ -72,12 +72,13 @@ export function sceneAudio(v,manifest={}){
   const phaseKey=phase==='intro'?'shelter':phase;
   const phaseMusic=manifest.phaseProfile==='v2'?{...manifest.phaseMusic,...manifest.phaseMusicV2}:manifest.phaseMusic;
   const catastrophe=phase==='intro'&&intro==='catastrophe';
+  const authoredMood=v?.scenarioCatalog?.[sid]?.mood;const declared=typeof authoredMood==='string'&&Object.hasOwn(MUSIC_TRIM_DB,authoredMood)?authoredMood:null;
   const mood=manifest.musicProfile==='cinematic'?manifest.phaseMusicCinematic?.[catastrophe?'catastrophe':phaseKey]:null;
   const mix=validatedMusicMix(mood);
   const approvedTrack=typeof mood?.key==='string'&&Object.hasOwn(MUSIC_TRIM_DB,mood.key)?mood.key:null;
   const cinematicFallback=manifest.phaseMusicCinematic?.shelter?.key;
   const fallback=mix&&Object.hasOwn(MUSIC_TRIM_DB,cinematicFallback)?cinematicFallback:phaseMusic?.shelter;
-  const key=catastrophe?(manifest.scenarioMusic?.[sid]??fallback):((mix&&approvedTrack)||phaseMusic?.[phaseKey]);
+  const key=catastrophe?(manifest.scenarioMusic?.[sid]??declared??fallback):((mix&&approvedTrack)||phaseMusic?.[phaseKey]);
   return {music:manifest.enabled&&key?file('music',key):null,ambience:null,playerSpeaking:phase==='defense'||(phase==='reveal'&&v.speakerStage==='speaking'),conversation:phase==='discussion',paused:!!v?.paused,...(mix?{musicMix:mix,musicStartSec:Number.isFinite(mood.startSec)?Math.max(0,Math.min(149,mood.startSec)):0}:{})};
 }
 const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',health:'health',hobby:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact'});

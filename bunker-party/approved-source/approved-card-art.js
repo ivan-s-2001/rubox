@@ -12,6 +12,10 @@ function approvedCardKind(card={}){
   }
   if(category==='inventory'&&/^аптечк/.test(value))return 'prop-med';
   if(category==='inventory'&&/^(?:консерв|банки консерв)/.test(value))return 'prop-food';
+  if(category==='body')return /^рост 152 см, вес 48 кг/i.test(value)?'height-tape':'body';
+  if(category==='phobia')return /паук|пауков|пауки/.test(value)?'spider-fear':'phobia';
+  if(category==='personality')return 'personality';
+  if(category==='skill')return /сварк|сварив/.test(value)?'welding':'skill';
   if(category==='biology'){
     if(/^(?:женщина|ж)(?:\b|[ ,.]|$)/u.test(value))return 'biology-f';
     if(/^(?:мужчина|м)(?:\b|[ ,.]|$)/u.test(value))return 'biology-m';
@@ -33,10 +37,13 @@ function approvedOriginalCardProp(kind,x,y,s=1){
     case 'prop-food':return deco(x,y,.57*s,'food');
     case 'biology-f':return approvedSexSymbol(true,x,y,1.43*s);
     case 'biology-m':return approvedSexSymbol(false,x,y,1.43*s);
+    case 'height-tape':case 'body':case 'phobia':case 'spider-fear':case 'personality':case 'skill':case 'welding':return approvedCategoryProp(kind,x,y,s);
     default:return folder(x,y,.76*s,-7,'',0);
   }
 }
 function approvedCardDrawing(card={}){
+  const custom=approvedCustomCard(card);
+  if(custom)return div("approved-card-drawing",custom,"position:absolute;inset:0;width:200px;height:200px;","data-css-drawing=\"authored\" aria-hidden=\"true\"");
   const kind=approvedCardKind(card);
   return div('approved-card-drawing',approvedOriginalCardProp(kind,100,100,.66),
     'position:absolute;inset:0;width:200px;height:200px;',

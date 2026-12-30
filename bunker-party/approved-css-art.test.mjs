@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {adultPack} from './audience.mjs';
 const load=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const context=vm.createContext({window:{},document:{querySelector(){return null},querySelectorAll(){return []}},console});
 vm.runInContext(readFileSync(new URL('./public/approved-prototype.js',import.meta.url),'utf8'),context);
@@ -11,11 +12,10 @@ function cssOnly(html){
  assert(!/<(?:img|svg)\b|\burl\s*\(|(?:NaN|undefined)px/i.test(html),html.slice(0,200));
 }
 test('card values use original CSS props or explicitly marked neutral dossiers',()=>{
- const classic=load('./classic.json'),adult=load('./adult-content.json');
- const cards=[...classic.categories.flatMap(c=>c.cards.map(x=>({...x,categoryId:c.id}))),...Object.entries(adult.cards).flatMap(([categoryId,entries])=>entries.map(x=>({...x,categoryId})))];
+ const cards=adultPack(load('./classic.json')).categories.flatMap(c=>c.cards.map(x=>({...x,categoryId:c.id})));assert.equal(cards.length,900);
  let drawings=new Set(), fallback=0;
  for(const card of cards){const html=engine.card(card,112);cssOnly(html);const key=html.match(/data-css-drawing="([^"]+)"/)?.[1];assert(key,card.id);drawings.add(key);if(key==='dossier'){assert(html.includes('data-art-fallback="true"'),card.id);fallback++}else assert(!html.includes('data-art-fallback'),card.id)}
- assert(cards.length>0);assert(fallback>0);assert(drawings.has('dossier'));assert(drawings.size<=6);
+ assert(cards.length>0);assert(fallback>0);assert(drawings.has('dossier'));for(const key of ['body','phobia','personality','skill'])assert(drawings.has(key),key);assert(drawings.size<=13);
  console.log('CSS cards',cards.length,'explicit neutral dossiers',fallback,'original drawings including dossier',drawings.size);
 });
 test('all legacy keys render CSS; unillustrated keys are neutral dossiers',()=>{

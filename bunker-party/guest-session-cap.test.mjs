@@ -39,7 +39,7 @@ test('anonymous cookie churn is bounded, all 16 joined sessions retained, evicte
   } else {await p[0].send({type:"advance",phaseId:v.phaseId,confirm:true});v=await tv();}
  }
  assert.equal(v.phase,"elimination");
- const before=await Promise.all(p.map(c=>c.send()));assert(before.every(x=>x.me.cards.length===6));assert.equal(before.filter(h=>!h.me.alive).length,1);
+ const before=await Promise.all(p.map(c=>c.send()));assert(before.every(x=>x.me.cards.length===10));assert.equal(before.filter(h=>!h.me.alive).length,1);
  // Further 500 cookie-less clients during the game must not evict real participants,
  // including a phone which hasn't polled during the flood.
  for(let i=0;i<500;i+=20){const wave=await Promise.all(Array.from({length:20},()=>req()));assert(wave.every(x=>x.status===200&&x.cookie));}

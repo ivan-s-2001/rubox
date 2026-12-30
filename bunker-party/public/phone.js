@@ -15,11 +15,12 @@ function phoneOffline(id){return person(id).online===false ? '<span class="phone
 function phoneRosterRow(p, extra='') {
   return '<div class="row phone-person">'+miniAvatar(p.id)+'<div class="phone-person-name"><b>'+nameOf(p.id)+'</b>'+phoneOffline(p.id)+'</div>'+extra+'</div>';
 }
+function avatarSlots(){return [...Array.from({length:16},(_,i)=>i+1),...Object.keys(v?.contentAvatars||{}).map(Number).filter(n=>Number.isInteger(n)&&n>=17&&n<=32).sort((a,b)=>a-b)];}
 function phoneLobby() {
   if (!v.mine) {
     if (ps.length >= 16) return phonePanel('phone-join',phoneHeading('Все места заняты','16 из 16','sys06')+'<p>В комнате уже 16 игроков. Если ты уже участник, открой игру в прежнем браузере или старой вкладке. После удаления данных сайта прежнее место восстановить нельзя.</p>');
-    if (ps.some(p=>p.avatar===av)) { if (draft) note('Портрет заняли. Проверь новый выбор.'); av=Array.from({length:16},(_,i)=>i+1).find(n=>!ps.some(p=>p.avatar===n)); }
-    return phonePanel('phone-join',phoneHeading('Вход в бункер',v.config.audience==='adult'?'Режим 18+':'Семейный режим','sys03')+'<div class="phone-enrollment"><label for="phone-nickname">Имя участника</label><input id="phone-nickname" aria-label="Твоё имя" enterkeyhint="go" autocomplete="nickname" maxlength="20" placeholder="Как к тебе обращаться?" value="'+esc(draft)+'"><label id="portrait-label">Портрет</label><div class="pick" role="group" aria-labelledby="portrait-label">'+join(Array.from({length:16},(_,i)=>btn('av:'+(i+1),photo(i+1),av===i+1?'sel':'',ps.some(p=>p.avatar===i+1)).replace('<button','<button aria-label="Портрет '+(i+1)+'" aria-pressed="'+(av===i+1)+'"')))+'</div></div>'+btn('join','Войти в бункер →','gold wide phone-primary',!av));
+    if (ps.some(p=>p.avatar===av)) { if (draft) note('Портрет заняли. Проверь новый выбор.'); av=avatarSlots().find(n=>!ps.some(p=>p.avatar===n)); }
+    return phonePanel('phone-join',phoneHeading('Вход в бункер',v.config.audience==='adult'?'Режим 18+':'Семейный режим','sys03')+'<div class="phone-enrollment"><label for="phone-nickname">Имя участника</label><input id="phone-nickname" aria-label="Твоё имя" enterkeyhint="go" autocomplete="nickname" maxlength="20" placeholder="Как к тебе обращаться?" value="'+esc(draft)+'"><label id="portrait-label">Портрет</label><div class="pick" role="group" aria-labelledby="portrait-label">'+join(avatarSlots().map(n=>btn('av:'+n,photo(n),av===n?'sel':'',ps.some(p=>p.avatar===n)).replace('<button','<button aria-label="'+esc(v.contentAvatars?.[n]?.title||('Портрет '+n))+'" aria-pressed="'+(av===n)+'"')))+'</div></div>'+btn('join','Войти в бункер →','gold wide phone-primary',!av));
   }
   const count=ps.filter(p=>p.ready).length, all=ps.length>=4&&count===ps.length, mineReady=ready(v.mine);
   const hint=ps.length<4?'Для старта нужно минимум 4 игрока.':!mineReady?'Нажми «Я готов», когда можно начинать.':!all?'Ждём игроков: '+(ps.length-count):boss?'Все готовы. Можно начинать.':'Игру запускает '+nameOf(v.leader)+'.';
@@ -31,8 +32,8 @@ function phoneLobby() {
 function approvedProfileEditor(nameValue=person(v.mine).name||''){
   const own=person(v.mine), selected=typeof profileAvatar!=='undefined'&&Number.isInteger(profileAvatar)?profileAvatar:own.avatar;
   const taken=n=>ps.some(p=>p.id!==v.mine&&p.avatar===n);
-  const choices=join(Array.from({length:16},(_,i)=>{
-    const n=i+1, used=taken(n), current=selected===n;
+  const choices=join(avatarSlots().map(n=>{
+    const used=taken(n), current=selected===n;
     return btn('profile-av:'+n,photo(n),current?'sel':'',used)
       .replace('<button','<button aria-label="Аватар '+n+(used?' занят':'')+'" aria-pressed="'+current+'"'+(used?' title="Аватар занят"':''));
   }));

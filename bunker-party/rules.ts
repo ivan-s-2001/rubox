@@ -1,9 +1,11 @@
+import {normalizedCatalogue,careerStartAge} from "./content/card-definitions.mjs";
 import { abilityMeta, abilityKinds, type AbilityKind, type PowerOp } from "./ability-catalog.ts";
 export type { AbilityKind } from "./ability-catalog.ts";
 /** Original secure TypeScript adaptation of the gameplay flow documented by
  * H0-B0/Bunker @777bd180f65ffc18d2e1a5937d665c8bdb39f6bc (MIT).
  * No upstream code, card catalog, artwork or database is copied. */
-export type Card = { id: string; text: string; description?: string };
+export type CardDetails = Partial<{occupation:string;experienceYears:number;sex:"male"|"female";age:number;reproductiveStatus:"fertile"|"infertile"|"unknown";heightCm:number;weightKg:number;bodyType:string;condition:string;healthKind:"healthy"|"condition"|"injury"|"dependence";hobby:string;fear:string;trait:string;circumstance:string;item:string;skill:string}>;
+export type Card = { id: string; text: string; description?: string; spokenText?:string; illustration?:string; relatedTags?:string[]; details?:CardDetails };
 export type Category = { id: string; title: string; cards: Card[] };
 export type Scenario = {
   id: string;
@@ -13,6 +15,7 @@ export type Scenario = {
   shelterDescription?: string;
   threat: string;
   finalChallenge?: string;
+  mood?: "climate"|"conflict"|"mystery"|"cosmic"|"technology"|"anomaly"|"final";
 };
 export type Pack = {
   schema: "rubox-bunker-pack";
@@ -160,6 +163,7 @@ export type Game = {
   campVotes: boolean;
   anonymousVote: boolean;
   stages: string[];
+  stageDetails?: (string|null)[];
   roundCards: { playerId: string; card: DealtCard }[];
   results: (VoteResult & { round: number; ballot: number })[];
   reactions: { playerId: string; emoji: string; at: number }[];
@@ -247,6 +251,24 @@ function unique<T extends { id: string }>(xs: T[], name: string): T[] {
     return fail("Повторяются идентификаторы: " + name);
   return xs;
 }
+// Optional authoring metadata is strictly typed. Legacy packs omit it; the
+// owner-only hand/reveal projection already governs all fields of a card.
+function detailsFor(category:string,raw:unknown):CardDetails|undefined {
+  if(raw===undefined)return undefined;
+  const d=obj(raw);
+  const integer=(value:unknown,min:number,max:number,name:string)=>{
+    if(typeof value!=="number"||!Number.isSafeInteger(value)||value<min||value>max)return fail("Некорректное значение: "+name);return value;
+  };
+  const keys=Object.keys(d).sort().join(",");
+  if(category==="profession"&&keys==="experienceYears,occupation")return {occupation:str(d.occupation,"род деятельности",100),experienceYears:integer(d.experienceYears,0,80,"стаж")};
+  if(category==="biology"&&keys==="age,reproductiveStatus,sex"&&["male","female"].includes(String(d.sex))&&["fertile","infertile","unknown"].includes(String(d.reproductiveStatus)))return {sex:d.sex as "male"|"female",age:integer(d.age,18,110,"возраст"),reproductiveStatus:d.reproductiveStatus as "fertile"|"infertile"|"unknown"};
+  if(category==="body"&&keys==="bodyType,heightCm,weightKg")return {heightCm:integer(d.heightCm,100,250,"рост"),weightKg:integer(d.weightKg,25,300,"вес"),bodyType:str(d.bodyType,"телосложение",80)};
+  if(category==="health"&&keys==="condition,healthKind"&&["healthy","condition","injury","dependence"].includes(String(d.healthKind)))return {condition:str(d.condition,"состояние здоровья",200),healthKind:d.healthKind as "healthy"|"condition"|"injury"|"dependence"};
+  if(category==="hobby"&&keys==="experienceYears,hobby")return {hobby:str(d.hobby,"хобби",200),experienceYears:integer(d.experienceYears,0,100,"опыт")};
+  const simple:Record<string,"fear"|"trait"|"circumstance"|"item"|"skill">={phobia:"fear",personality:"trait",fact:"circumstance",inventory:"item",skill:"skill"};
+  const field=simple[category];if(field&&keys===field)return {[field]:str(d[field],"значение категории",200)};
+  return fail("Неизвестные или отсутствующие структурированные поля категории "+category);
+}
 export function validatePack(raw: unknown): Pack {
   const a = obj(raw);
   if (a.schema !== "rubox-bunker-pack" || a.version !== 1)
@@ -265,6 +287,10 @@ export function validatePack(raw: unknown): Pack {
                 id: safeId(d.id),
                 text: str(d.text, "карта", 200),
                 description: optional(d.description, "описание", 500),
+                ...(d.spokenText!==undefined?{spokenText:str(d.spokenText,"произносимый текст",500)}:{}),
+                ...(d.illustration!==undefined?{illustration:safeId(d.illustration)}:{}),
+                ...(d.relatedTags!==undefined?{relatedTags:[...new Set(array(d.relatedTags,0,24,"теги карты").map(safeId))]}:{}),
+                ...(d.details!==undefined?{details:detailsFor(String(c.id),d.details)}:{}),
               };
             }),
             "карты",
@@ -287,6 +313,7 @@ export function validatePack(raw: unknown): Pack {
         ...(s.shelterDescription!==undefined?{shelterDescription:str(s.shelterDescription,"описание убежища",600)}:{}),
         threat: str(s.threat, "угроза", 1500),
         finalChallenge: optional(s.finalChallenge, "финальная задача", 1000),
+        ...(["climate","conflict","mystery","cosmic","technology","anomaly","final"].includes(String(s.mood))?{mood:s.mood as Scenario["mood"]}:{}),
       };
     }),
     "сценарии",
@@ -341,6 +368,17 @@ function phase(g: Game, p: Phase, now: number) {
   }
   return g;
 }
+function requiredAge(cards:readonly DealtCard[]){
+ const profession=cards.find(c=>c.categoryId==="profession")?.details;
+ const prof=profession?.experienceYears;
+ const hobby=cards.find(c=>c.categoryId==="hobby")?.details?.experienceYears;
+ return Math.max(18,prof===undefined?18:careerStartAge(profession?.occupation??"")+prof,hobby===undefined?18:5+hobby);
+}
+function compatibleExperience(cards:readonly DealtCard[]){
+ const age=cards.find(c=>c.categoryId==="biology")?.details?.age;
+ return age===undefined||age>=requiredAge(cards);
+}
+class IncompatibleCardChange extends Error {}
 export function createGame({
   pack,
   playerIds,
@@ -353,6 +391,7 @@ export function createGame({
   campVotes = true,
   anonymousVote = true,
   stages = [],
+  stageDetails,
   scenarioId,
   randomSource,
 }: {
@@ -367,10 +406,11 @@ export function createGame({
   campVotes?: boolean;
   anonymousVote?: boolean;
   stages?: string[];
+  stageDetails?: (string|null)[];
   scenarioId?: string;
   randomSource?: () => number;
 }): Game {
-  const bank = validatePack(pack);
+  const bank = validatePack(normalizedCatalogue(validatePack(pack)));
   if (!["abilities", "mixed", "off"].includes(specialMode))
     fail("Некорректный набор особых условий");
   if (pace !== "standard" && pace !== "fast") fail("Некорректный темп игры");
@@ -468,6 +508,7 @@ export function createGame({
     });
   }
   const unusedCards: Record<string, DealtCard[]> = Object.create(null);
+  let biologyPool:DealtCard[]|null=null;
   for (const c of bank.categories) {
     const shuffled = shuffle(c.cards, random).map((x) => ({
       ...x,
@@ -478,6 +519,18 @@ export function createGame({
     }));
     players.forEach((p, i) => p.cards.push(shuffled[i]));
     unusedCards[c.id] = shuffled.slice(players.length, players.length * 2);
+    if(c.id==="biology")biologyPool=shuffled;
+  }
+  // Every dealt record remains a fixed fact: choose eligible biology cards
+  // rather than changing a profession's stated experience after revealing it.
+  if(biologyPool&&players.some(p=>!compatibleExperience(p.cards))){
+    const source=[...biologyPool],ordered=[...players].sort((a,b)=>requiredAge(b.cards)-requiredAge(a.cards));
+    for(const p of ordered){
+      const min=requiredAge(p.cards),ix=source.findIndex(c=>c.details?.age===undefined||c.details.age>=min);
+      if(ix<0)fail("Не хватает биологических карт, совместимых со стажем профессий и хобби");
+      p.cards[p.cards.findIndex(c=>c.categoryId==="biology")]=source.splice(ix,1)[0];
+    }
+    unusedCards.biology=source.slice(0,players.length);
   }
   return {
     impressions: {},
@@ -489,6 +542,7 @@ export function createGame({
     campVotes,
     anonymousVote: anonymousVote!==false,
     stages: stages.slice(),
+    ...(stageDetails?{stageDetails:stageDetails.map(x=>x===null?null:str(x,"описание находки",1500))}:{}),
     roundCards: [],
     results: [],
     reactions: [],
@@ -897,14 +951,29 @@ function commitPower(g:Game,p:Player,power:AbilityState,option:AbilityOption) {
     for(const {card} of cells) needs[card.categoryId]=(needs[card.categoryId]??0)+1;
     if(Object.entries(needs).some(([cat,count])=>(g.unusedCards[cat]?.length??0)<count))
       fail("В резерве недостаточно карт");
-    for(const {p:holder,card} of cells) holder.cards[holder.cards.indexOf(card)]=g.unusedCards[card.categoryId].shift()!;
+    const hands=new Map(g.players.map(p=>[p.id,[...p.cards]]));
+    const reserves:Record<string,DealtCard[]>={};
+    for(const cat of Object.keys(needs))reserves[cat]=[...g.unusedCards[cat]];
+    // Choose a compatible replacement from the declared random reserve, not
+    // by rewriting a revealed value. Staged mutation is all-or-nothing.
+    for(const {p:holder,card} of cells){
+      const hand=hands.get(holder.id)!,at=holder.cards.indexOf(card),pool=reserves[card.categoryId];
+      const idx=pool.findIndex(candidate=>{const test=[...hand];test[at]=candidate;return compatibleExperience(test);});
+      if(idx<0)throw new IncompatibleCardChange("Выбранное сочетание карт несовместимо. Спецкарта не потрачена.");
+      hand[at]=pool.splice(idx,1)[0];
+    }
+    for(const {p:holder} of cells)holder.cards=hands.get(holder.id)!;
+    for(const [cat,pool] of Object.entries(reserves))g.unusedCards[cat]=pool;
   } else if(op==="swap"){
     const categories=[...new Set(cells.map(x=>x.card.categoryId))];
+    const hands=new Map(g.players.map(p=>[p.id,[...p.cards]]));
     for(const c of categories){
       const group=cells.filter(x=>x.card.categoryId===c);
       const locations=group.map(x=>x.p.cards.indexOf(x.card));
-      group.forEach((x,i)=>x.p.cards[locations[i]]=group[(i+1)%group.length].card);
+      group.forEach((x,i)=>hands.get(x.p.id)![locations[i]]=group[(i+1)%group.length].card);
     }
+    if(cells.some(x=>!compatibleExperience(hands.get(x.p.id)!)))throw new IncompatibleCardChange("Выбранное сочетание карт несовместимо. Спецкарта не потрачена.");
+    for(const {p:holder} of cells)holder.cards=hands.get(holder.id)!;
   } else if(op==="peek"){
     power.inspectedCards=cells.map(({p:holder,card})=>({targetId:holder.id,card:{...card}}));
     power.inspected=power.inspectedCards[0];
@@ -953,8 +1022,9 @@ function playAbility(g:Game,p:Player,a:GameAction):Game {
   if(power.pending)return fail("Эта спецкарта уже ожидает следующего подходящего этапа");
   const option=optionMatch(g,p,power.kind,a);
   if(!option)return fail("Цель больше недоступна на этом этапе. Спецкарта не потрачена.");
-  if(canApplyNow(g,p,power.kind))commitPower(g,p,power,option);
-  else {
+  if(canApplyNow(g,p,power.kind)){
+    try{commitPower(g,p,power,option);}catch(error){if(!(error instanceof IncompatibleCardChange))throw error;power.notice=error.message;}
+  } else {
     power.pending={targetId:option.targetId,categoryId:option.categoryId,sequence:g.abilityQueueSerial++};
     power.notice="Действие ожидает подходящего этапа. Можно отменить.";
   }
@@ -979,7 +1049,7 @@ function flushPowers(g:Game) {
     if(!option){
       delete power.pending;power.notice="Цель изменилась или недоступна. Спецкарта не потрачена.";continue;
     }
-    commitPower(g,p,power,option);
+    try{commitPower(g,p,power,option);}catch(error){if(!(error instanceof IncompatibleCardChange))throw error;delete power.pending;power.notice=error.message;}
   }
 }
 function reduceAction(
@@ -1226,7 +1296,7 @@ export function getPublicView(g: Game, roster: Roster) {
     results: structuredClone(g.results),
     reactions: structuredClone(g.reactions),
     discoveries: g.phase === "intro" ? [] : g.stages.filter((_,i)=>i < g.round || g.extraDiscoveries.includes(i)),
-    discoveryEntries: g.phase === "intro" ? [] : g.stages.flatMap((text,i)=>i < g.round || g.extraDiscoveries.includes(i)?[{round:i+1,text}]:[]),
+    discoveryEntries: g.phase === "intro" ? [] : g.stages.flatMap((text,i)=>i < g.round || g.extraDiscoveries.includes(i)?[{round:i+1,text,...(g.stageDetails?.[i]?{description:g.stageDetails[i]}:{})}]:[]),
     order: g.order.slice(),
     gameId: g.gameId,
     pace: g.pace,
@@ -1248,6 +1318,7 @@ export function getPublicView(g: Game, roster: Roster) {
       id: g.scenario.id,
       title: g.scenario.title,
       description: g.scenario.description,
+      ...(g.scenario.mood?{mood:g.scenario.mood}:{}),
       ...(g.introBeat === "catastrophe" ? {} : { shelter: g.scenario.shelter,...(g.scenario.shelterDescription?{shelterDescription:g.scenario.shelterDescription}:{}) }),
       ...(threatVisible
         ? {

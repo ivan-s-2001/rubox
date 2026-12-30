@@ -11,7 +11,7 @@ const sha=x=>createHash('sha256').update(JSON.stringify(x),'utf8').digest('hex')
 const addedIds=new Set(additions.map(x=>x.id));
 const rows=pack=>pack.categories.flatMap(c=>c.cards.map(x=>[c.id,x.id,x.text])).sort((a,b)=>a[1].localeCompare(b[1],'en'));
 const f=validatePack(familyPack(p)),a=validatePack(adultPack(p));
-test('exact family 360/adult 540, all unique and reviewed',()=>{
+test('exact family 600/adult 900, all unique and reviewed',()=>{
   assert.equal(additions.length,178);
   assert.equal(new Set(additions.map(x=>x.id)).size,178);
   for(const [pack,count] of [[f,60],[a,90]])for(const c of pack.categories){
@@ -22,7 +22,7 @@ test('exact family 360/adult 540, all unique and reviewed',()=>{
     if(pack===f) assert(c.cards.every(x=>familyCardAllowed(c.id,x)));
   }
   for(const [mode,pack] of Object.entries({classic:p,family:f,adult:a})){
-    const prior=rows(pack).filter(r=>!addedIds.has(r[1]));
+    const prior=rows(pack).filter(r=>p.categories.some(c=>c.id===r[0])&&!addedIds.has(r[1]));
     assert.equal(prior.length,baseline.decks[mode].count);
     assert.equal(sha(prior),baseline.decks[mode].sha256,'Prior '+mode+' cards altered or removed');
   }

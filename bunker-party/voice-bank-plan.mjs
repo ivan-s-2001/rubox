@@ -8,6 +8,7 @@ import {abilityMeta} from "./ability-catalog.ts";
 import {familyPack,adultPack,familyDescriptions,familyScenarioIds,familySecretRooms} from "./audience.mjs";
 import {adultScenarioVariants} from "./adult-content.mjs";
 import {rulesGuidePages} from "./rules-guide.mjs";
+import {normalizedCatalogue} from "./content/card-definitions.mjs";
 import classic from "./classic.json" with {type:"json"};
 import sc from "./sc.json" with {type:"json"};
 export const normalize=t=>String(t??"").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Cs}<>]/gu," ").replace(/\s+/gu," ").trim().replace(/м²/gu,"квадратных метров").replace(/°C/gu,"градусов Цельсия");
@@ -42,9 +43,10 @@ export function generatePlan(sourceRoot){
  for(const abilityKind of ["reveal","vote","swap"])addList(contextualPhrases({kind:"ability",abilityKind}),"reaction");
  addList(contextualPhrases({kind:"elimination",fields:{"decision-method":"draw"}}),"reaction");
  const cards=new Map();
- for(const pack of [familyPack(classic),adultPack(classic)])for(const cat of pack.categories)for(const card of cat.cards)cards.set(card.id,card);
- for(const card of cards.values())add(card.text,"card",true);
- for(const c of ["Профессия","Биология","Здоровье","Увлечение","Багаж","Личный факт"]){add("Характеристика: "+c+".","category");add("Открыта карта «"+c+"».","category");}
+ for(const pack of [familyPack(classic),adultPack(classic),normalizedCatalogue(familyPack(classic)),normalizedCatalogue(adultPack(classic))])for(const cat of pack.categories)for(const card of cat.cards)cards.set(card.id+"|"+card.text,card);
+ for(const card of cards.values()){add(card.text,"card",true);if(card.spokenText)add(card.spokenText,"card",true);if(card.description)add(card.description,"card-detail",true);}
+ for(const c of ["Профессия","Биология","Здоровье","Хобби","Багаж","Факт о себе"]){add("Характеристика: "+c+".","category");add("Открыта карта «"+c+"».","category");}
+ for(const c of ["Телосложение","Фобия","Характер","Дополнительный навык"]){add(c+".","category");add("Открыта карта «"+c+"».","category");}
  for(const a of Object.values(abilityMeta))add("Особое условие: «"+a.title+"».","ability");
  add("Особое условие: «Спецкарта».","ability");
  for(const c of sc){

@@ -1,0 +1,1227 @@
+{
+  "id": "13",
+  "title": "Цунами",
+  "shelters": [
+    {
+      "id": "tsunami-slope",
+      "title": "Сухой склон",
+      "initialTags": [
+        "c13-slope",
+        "c13-high-passage",
+        "c13-drainage",
+        "c13-pump",
+        "c13-power-reserve",
+        "access",
+        "water",
+        "energy",
+        "storage"
+      ],
+      "rooms": [
+        {
+          "id": "c13-living",
+          "title": "Жилой сектор выше уровня воды",
+          "description": "Сухая обитаемая зона в защищённом склоне."
+        },
+        {
+          "id": "c13-dry-store",
+          "title": "Сухой склад",
+          "description": "Доступный из жилого сектора запас."
+        },
+        {
+          "id": "c13-pump",
+          "title": "Насосная",
+          "description": "Оборудование контроля воды внутри укрытия."
+        },
+        {
+          "id": "c13-high-passage",
+          "title": "Защищённый верхний проход",
+          "description": "Предусмотренный сухой переход."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "c13-seismograph",
+          "title": "Лаборатория сейсмографа и журнал предупреждений",
+          "description": "Старые и текущие наблюдения за сериями толчков.",
+          "tags": [
+            "c13-seismograph"
+          ]
+        },
+        {
+          "id": "c13-old-maps",
+          "title": "Архив карт возвышенностей",
+          "description": "Сведения о расположении сухих участков.",
+          "tags": [
+            "c13-old-maps"
+          ]
+        },
+        {
+          "id": "c13-spare-pump",
+          "title": "Резервная насосная",
+          "description": "Отдельный резерв оборудования.",
+          "tags": [
+            "c13-spare-pump"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tsunami-harbour",
+      "title": "Герметичная гавань",
+      "initialTags": [
+        "c13-harbour",
+        "c13-watertight-door",
+        "c13-sealed-store",
+        "c13-water-tanks",
+        "c13-dry-corridor",
+        "storage",
+        "food",
+        "water",
+        "access"
+      ],
+      "rooms": [
+        {
+          "id": "c13-living",
+          "title": "Сухой жилой сектор",
+          "description": "Защищённые помещения для быта."
+        },
+        {
+          "id": "c13-sealed-store",
+          "title": "Герметичный внутренний склад",
+          "description": "Изолированный запас продовольствия."
+        },
+        {
+          "id": "c13-water-tanks",
+          "title": "Цистерна пресной воды",
+          "description": "Защищённый питьевой резерв."
+        },
+        {
+          "id": "c13-dry-corridor",
+          "title": "Защищённый коридор",
+          "description": "Соединяет внутренние помещения."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "c13-desalination",
+          "title": "Станция очистки солёной воды",
+          "description": "Независимый источник требует расходников и обслуживания.",
+          "tags": [
+            "c13-desalination"
+          ]
+        },
+        {
+          "id": "c13-filter-locker",
+          "title": "Склад резервных фильтров",
+          "description": "Комплект расходных материалов.",
+          "tags": [
+            "c13-filter-locker"
+          ]
+        },
+        {
+          "id": "c13-water-log",
+          "title": "Архив учёта запасов питьевой воды",
+          "description": "Старые ведомости для сверки количества воды.",
+          "tags": [
+            "c13-water-log"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tsunami-beacon",
+      "title": "Вышка-маяк",
+      "initialTags": [
+        "c13-beacon",
+        "c13-signal-room",
+        "c13-high-store",
+        "c13-stairwell",
+        "c13-battery-bank",
+        "communications",
+        "energy",
+        "storage",
+        "access"
+      ],
+      "rooms": [
+        {
+          "id": "c13-living",
+          "title": "Защищённое основание маяка",
+          "description": "Жилой сектор внутри основания."
+        },
+        {
+          "id": "c13-signal-room",
+          "title": "Комната связи",
+          "description": "Оборудование для согласованных сигналов."
+        },
+        {
+          "id": "c13-high-store",
+          "title": "Высокий склад",
+          "description": "Запас в сухой защищённой зоне."
+        },
+        {
+          "id": "c13-stairwell",
+          "title": "Лестничный переход",
+          "description": "Связь с высокими помещениями."
+        },
+        {
+          "id": "c13-battery-bank",
+          "title": "Аккумуляторный резерв",
+          "description": "Питание связи во время перебоев."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "c13-signal-archive",
+          "title": "Архив карт и сигнального оборудования",
+          "description": "Карты и легенда условных обозначений.",
+          "tags": [
+            "c13-signal-archive"
+          ]
+        },
+        {
+          "id": "c13-radio-kit",
+          "title": "Шкаф резервных радиоприёмников",
+          "description": "Комплект аварийной связи.",
+          "tags": [
+            "c13-radio-kit"
+          ]
+        },
+        {
+          "id": "c13-beacon-observatory",
+          "title": "Закрытая обзорная комната с журналом уровня воды",
+          "description": "Защищённое место для наблюдений уровня воды.",
+          "tags": [
+            "c13-beacon-observatory"
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "c13-slope-01",
+      "title": "Вторая волна",
+      "description": "Защищённый верхний проход остаётся сухим, ниже вода снова прибывает.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "c13-high-passage"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Ограничить проход",
+          "cost": "нет доступа к внешним помещениям",
+          "consequence": "сухой сектор отделён, верхний проход временно недоступен",
+          "adds": [
+            "c13-dry-sector"
+          ],
+          "removes": [
+            "c13-outer-link",
+            "c13-high-passage"
+          ]
+        },
+        {
+          "label": "Держать сухой верхний проход доступным",
+          "cost": "требуется наблюдатель",
+          "consequence": "есть предусмотренный канал для связи с лагерем",
+          "adds": [
+            "c13-outer-link"
+          ],
+          "removes": [
+            "c13-dry-sector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-slope-02",
+      "title": "Насосная не тянет прежний график",
+      "description": "Оборудование работает, но резерв питания нужно распределить.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "c13-pump",
+        "c13-power-reserve"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Обеспечить работу насосной",
+          "cost": "меньше бытового питания",
+          "consequence": "сухой сектор в приоритете",
+          "adds": [
+            "c13-dry-sector"
+          ],
+          "removes": [
+            "c13-comfort-priority"
+          ]
+        },
+        {
+          "label": "Сохранить жилое питание",
+          "cost": "наблюдение за уровнем особенно важно",
+          "consequence": "комфорт поддержан при усиленном контроле",
+          "adds": [
+            "c13-comfort-priority"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-slope-03",
+      "title": "Запись сейсмографа",
+      "description": "Скрытый журнал показывает серии подземных толчков.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "c13-seismograph"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Вести журнал предупреждений",
+          "cost": "время смены",
+          "consequence": "действуют согласованные окна предупреждения",
+          "adds": [
+            "c13-seismic-watch"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Передать наблюдения лагерю",
+          "cost": "часть времени на связь",
+          "consequence": "наружная группа знает предупреждения",
+          "adds": [
+            "c13-outer-warning"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-slope-04",
+      "title": "Маршрут выше воды",
+      "description": "В секретной комнате сохранились карты возвышенностей.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "c13-old-maps"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сверить и отметить безопасные точки",
+          "cost": "работа с картами",
+          "consequence": "есть согласованная схема маршрута",
+          "adds": [
+            "c13-route-known"
+          ],
+          "removes": [
+            "c13-route-reserved"
+          ]
+        },
+        {
+          "label": "Сохранить карты для отступления воды",
+          "cost": "пока никаких новых маршрутных решений",
+          "consequence": "архив в резерве",
+          "adds": [
+            "c13-route-reserved"
+          ],
+          "removes": [
+            "c13-route-known"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-slope-05",
+      "title": "Верхняя дверь",
+      "description": "По мере отступления воды можно уточнить доступ к сухому запасу.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "c13-high-passage"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Организовать наблюдение",
+          "cost": "дополнительная смена",
+          "consequence": "команда узнаёт состояние прохода",
+          "adds": [
+            "c13-route-watch"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сначала учесть внутренний запас",
+          "cost": "проверка прохода позже",
+          "consequence": "остатки внутри известны",
+          "adds": [
+            "c13-stock-audit"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-slope-06",
+      "title": "Сухой склад",
+      "description": "На складе заметили нехватку доступного места для запаса.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "storage"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Разделить склад по группам",
+          "cost": "часть пространства на сортировку",
+          "consequence": "понятно, что кому принадлежит",
+          "adds": [
+            "c13-stock-sorted"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить общий резерв",
+          "cost": "сложнее искать нужные вещи",
+          "consequence": "запас остаётся единым",
+          "adds": [
+            "c13-stock-shared"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-harbour-01",
+      "title": "Цистерна на исходе",
+      "description": "Учёт показывает, что питьевой воды осталось меньше, чем ожидали.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-harbour"
+      ],
+      "requires": [
+        "c13-water-tanks"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Назначить нормы",
+          "cost": "меньше бытовой воды",
+          "consequence": "резерв распределяется по графику",
+          "adds": [
+            "c13-water-rationed"
+          ],
+          "removes": [
+            "c13-fresh-supply"
+          ]
+        },
+        {
+          "label": "Проверить и сверить остатки",
+          "cost": "время и усилия",
+          "consequence": "доступный запас подтверждён",
+          "adds": [
+            "c13-water-audit"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-harbour-02",
+      "title": "Герметичная дверь",
+      "description": "Уровень воды снаружи неизвестен, а связь между помещениями ограничена.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-harbour"
+      ],
+      "requires": [
+        "c13-watertight-door",
+        "c13-dry-corridor"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Закрыть внутренний доступ",
+          "cost": "часть пространства недоступна",
+          "consequence": "сухая жилая зона изолирована",
+          "adds": [
+            "c13-dry-sector"
+          ],
+          "removes": [
+            "c13-internal-link"
+          ]
+        },
+        {
+          "label": "Оставить сухой внутренний коридор",
+          "cost": "дополнительный наблюдатель",
+          "consequence": "внутренние помещения связаны",
+          "adds": [
+            "c13-internal-link"
+          ],
+          "removes": [
+            "c13-dry-sector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-harbour-03",
+      "title": "Вода есть, пить нечего",
+      "description": "Секретная станция очистки найдена, но ресурсов на неё ограниченно.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-harbour"
+      ],
+      "requires": [
+        "c13-desalination"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Поддержать производство воды",
+          "cost": "обслуживание забирает ресурсы",
+          "consequence": "появился источник пресной воды",
+          "adds": [
+            "c13-fresh-supply"
+          ],
+          "removes": [
+            "c13-water-rationed",
+            "c13-filter-reserve"
+          ]
+        },
+        {
+          "label": "Сохранить станцию для перебоя",
+          "cost": "сейчас строгий график расхода",
+          "consequence": "оборудование в резерве",
+          "adds": [
+            "c13-filter-reserve",
+            "c13-water-rationed"
+          ],
+          "removes": [
+            "c13-fresh-supply"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-harbour-04",
+      "title": "Шкаф расходников",
+      "description": "В скрытом шкафу обнаружили резервные фильтры с частично стёртыми маркировками.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-harbour"
+      ],
+      "requires": [
+        "c13-filter-locker"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Провести сортировку",
+          "cost": "требуется время",
+          "consequence": "расходники проверены и разделены",
+          "adds": [
+            "c13-filter-audit"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить запечатанный резерв",
+          "cost": "состав пока неизвестен",
+          "consequence": "есть запас для будущего ремонта",
+          "adds": [
+            "c13-filter-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-harbour-05",
+      "title": "Кому первую кружку",
+      "description": "Лагерь попросил поделиться пресной водой при следующей безопасной встрече.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-harbour"
+      ],
+      "requires": [
+        "c13-water-tanks"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Запланировать часть запаса лагерю",
+          "cost": "меньше резерва внутри",
+          "consequence": "будущая помощь предусмотрена",
+          "adds": [
+            "c13-mutual-aid"
+          ],
+          "removes": [
+            "c13-local-reserve"
+          ]
+        },
+        {
+          "label": "Оставить запас внутри",
+          "cost": "лагерю нужна своя вода",
+          "consequence": "внутренний резерв сохранён",
+          "adds": [
+            "c13-local-reserve"
+          ],
+          "removes": [
+            "c13-mutual-aid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-harbour-06",
+      "title": "Испорченная ведомость",
+      "description": "Сводка старого склада не совпадает с текущей.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-harbour"
+      ],
+      "requires": [
+        "c13-sealed-store"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Провести общую ревизию",
+          "cost": "время на разбор",
+          "consequence": "все знают фактический запас",
+          "adds": [
+            "c13-stock-audit"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Доверить список ответственной смене",
+          "cost": "зависимость от нескольких человек",
+          "consequence": "оформлена единая ведомость",
+          "adds": [
+            "c13-stock-team"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-beacon-01",
+      "title": "Ночной сигнал",
+      "description": "Запас питания связи ограничен, а снаружи ждут известий.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-beacon"
+      ],
+      "requires": [
+        "c13-signal-room",
+        "c13-battery-bank"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Выделить окна связи",
+          "cost": "ответы не мгновенны",
+          "consequence": "регулярный контакт по расписанию",
+          "adds": [
+            "c13-outer-link"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Беречь аварийный запас",
+          "cost": "меньше сеансов",
+          "consequence": "есть резерв питания на критические сообщения",
+          "adds": [
+            "c13-signal-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-beacon-02",
+      "title": "Лестничный коридор",
+      "description": "Вода не добралась до защищённой части, но склад выше приходится обслуживать отдельно.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-beacon"
+      ],
+      "requires": [
+        "c13-high-store",
+        "c13-stairwell"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Организовать смены склада",
+          "cost": "больше бытовых задач",
+          "consequence": "есть понятный порядок доступа",
+          "adds": [
+            "c13-stock-shifts"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Собрать запас в общей зоне",
+          "cost": "часть свободного пространства",
+          "consequence": "ресурс в одном контролируемом месте",
+          "adds": [
+            "c13-stock-shared"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-beacon-03",
+      "title": "Карта и условные знаки",
+      "description": "Из архива достали карты и легенду сигналов для связи.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-beacon"
+      ],
+      "requires": [
+        "c13-signal-archive"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Согласовать общий язык",
+          "cost": "время на инструктаж",
+          "consequence": "обе группы используют одинаковые обозначения",
+          "adds": [
+            "c13-route-known",
+            "c13-outer-link"
+          ],
+          "removes": [
+            "c13-route-reserved"
+          ]
+        },
+        {
+          "label": "Сохранить сведения для восстановления пути",
+          "cost": "пока только короткие сигналы",
+          "consequence": "есть проверенный архив",
+          "adds": [
+            "c13-route-reserved"
+          ],
+          "removes": [
+            "c13-route-known"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-beacon-04",
+      "title": "Приёмник из шкафа",
+      "description": "В найденном комплекте есть резервные радиоприёмники.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-beacon"
+      ],
+      "requires": [
+        "c13-radio-kit"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Организовать резервную связь",
+          "cost": "время на проверку",
+          "consequence": "есть дополнительный канал",
+          "adds": [
+            "c13-outer-link"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить комплект на отказ основной связи",
+          "cost": "сейчас меньше каналов",
+          "consequence": "у связи сохранён резерв",
+          "adds": [
+            "c13-signal-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-beacon-05",
+      "title": "Тихий уровень воды",
+      "description": "Наблюдения из защищённой зоны говорят, что вода постепенно отступает.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-beacon"
+      ],
+      "requires": [
+        "c13-beacon"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Вести журнал изменений",
+          "cost": "требуется постоянная смена",
+          "consequence": "готовы сводки уровня воды",
+          "adds": [
+            "c13-route-watch"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить общий сбор сведений",
+          "cost": "наблюдения менее частые",
+          "consequence": "команда сверяет данные лагеря и укрытия",
+          "adds": [
+            "c13-outer-report"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-beacon-06",
+      "title": "Следующий ответ снаружи",
+      "description": "Лагерь сообщил, что может помочь складскими ресурсами после безопасной встречи.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-beacon"
+      ],
+      "requires": [
+        "c13-signal-room"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Согласовать обмен ресурсами",
+          "cost": "часть собственного запаса предназначена лагерю",
+          "consequence": "совместная помощь запланирована",
+          "adds": [
+            "c13-mutual-aid"
+          ],
+          "removes": [
+            "c13-local-reserve"
+          ]
+        },
+        {
+          "label": "Обменяться только сведениями",
+          "cost": "ресурсного обмена пока нет",
+          "consequence": "внутренний резерв сохранён",
+          "adds": [
+            "c13-local-reserve"
+          ],
+          "removes": [
+            "c13-mutual-aid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-any-01",
+      "title": "Вода отступила не везде",
+      "description": "Внешние сообщения не совпадают, а от уровня воды зависит дальнейший план.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-slope",
+        "tsunami-harbour",
+        "tsunami-beacon"
+      ],
+      "requires": [],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сводить только проверенное",
+          "cost": "новости поступают медленнее",
+          "consequence": "действует согласованная сводка обстановки",
+          "adds": [
+            "c13-verified-report"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Собирать все сообщения",
+          "cost": "понадобится дополнительная проверка",
+          "consequence": "есть общий журнал гипотез",
+          "adds": [
+            "c13-rough-report"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-any-02",
+      "title": "Сухие места",
+      "description": "Укрытие должно принимать и хранить вещи так, чтобы сырость не испортила общий запас.",
+      "stage": "early",
+      "shelterIds": [
+        "tsunami-slope",
+        "tsunami-harbour",
+        "tsunami-beacon"
+      ],
+      "requires": [],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сделать отдельный сухой угол",
+          "cost": "меньше свободного пространства",
+          "consequence": "появился общий резерв сухих вещей",
+          "adds": [
+            "c13-dry-stock"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить жилое пространство",
+          "cost": "запас сложнее проверять",
+          "consequence": "жилые места удобнее",
+          "adds": [
+            "c13-comfort-priority"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-any-03",
+      "title": "Последняя сухая книжка",
+      "description": "Несколько важных знаний остались только в бумажных записях.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-slope",
+        "tsunami-harbour",
+        "tsunami-beacon"
+      ],
+      "requires": [],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сделать понятные копии",
+          "cost": "время на перепись",
+          "consequence": "критические сведения доступны нескольким людям",
+          "adds": [
+            "c13-shared-notes"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить оригиналы",
+          "cost": "пока доступ ограничен",
+          "consequence": "подготовлен резерв информации",
+          "adds": [
+            "c13-notes-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-any-04",
+      "title": "Сообщение для соседей",
+      "description": "Лагерь попросил поделиться коротким планом на случай нового подъёма воды.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-slope",
+        "tsunami-harbour",
+        "tsunami-beacon"
+      ],
+      "requires": [],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Составить общий план",
+          "cost": "время на согласование",
+          "consequence": "обе группы знают, как действовать по сигналу",
+          "adds": [
+            "c13-outer-warning"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сначала разобрать внутренние задачи",
+          "cost": "ответ лагерю отложен",
+          "consequence": "внутренний порядок уточнён",
+          "adds": [
+            "c13-internal-audit"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-any-05",
+      "title": "Восстановление после воды",
+      "description": "Сейчас важнее выбрать между быстрым распределением обязанностей и подготовкой людей к будущим сменам.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-slope",
+        "tsunami-harbour",
+        "tsunami-beacon"
+      ],
+      "requires": [],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Обучить сменщиков",
+          "cost": "больше времени сегодня",
+          "consequence": "обязанности можно распределять",
+          "adds": [
+            "c13-trained-backups"
+          ],
+          "removes": [
+            "c13-single-team"
+          ]
+        },
+        {
+          "label": "Сохранить опытную смену",
+          "cost": "меньше замен",
+          "consequence": "знакомый график действует без изменений",
+          "adds": [
+            "c13-single-team"
+          ],
+          "removes": [
+            "c13-trained-backups"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-any-06",
+      "title": "Общий список потерь и находок",
+      "description": "Обе группы обнаружили разные ресурсы и хотят согласовать дальнейшие планы.",
+      "stage": "late",
+      "shelterIds": [
+        "tsunami-slope",
+        "tsunami-harbour",
+        "tsunami-beacon"
+      ],
+      "requires": [],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Составить план взаимопомощи",
+          "cost": "часть времени на обмен",
+          "consequence": "внешний и внутренний лагеря действуют согласованно",
+          "adds": [
+            "c13-mutual-plan"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сначала подготовить отдельные планы",
+          "cost": "общая помощь обсуждается позже",
+          "consequence": "обе группы уточняют свои возможности",
+          "adds": [
+            "c13-separate-plans"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-secret-pump",
+      "title": "Резервная насосная",
+      "description": "В отдельной комнате найдено запасное оборудование для поддержания сухой части.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "c13-spare-pump",
+        "c13-pump",
+        "energy"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Включить резерв в план смены",
+          "cost": "меньше резерва и время на надзор",
+          "consequence": "поддержание сухой части получило второй ресурс",
+          "adds": [
+            "c13-pump-backup-active"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить оборудование отдельно",
+          "cost": "прежний порядок остаётся",
+          "consequence": "резерв насоса не затронут",
+          "adds": [
+            "c13-pump-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-secret-water-log",
+      "title": "Старые кубометры",
+      "description": "В скрытом журнале учёта есть отметки о запасе пресной воды до катастрофы.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-harbour"
+      ],
+      "requires": [
+        "c13-water-log",
+        "c13-water-tanks",
+        "water"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сверить записи с текущим запасом",
+          "cost": "время смены",
+          "consequence": "фактический водный резерв подтверждён",
+          "adds": [
+            "c13-water-audit"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить старые записи отдельно",
+          "cost": "точный учёт отложен",
+          "consequence": "команда ориентируется на прежний осторожный график",
+          "adds": [
+            "c13-water-rationed"
+          ],
+          "removes": [
+            "c13-fresh-supply"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c13-secret-observatory",
+      "title": "Верхняя обзорная",
+      "description": "Скрытая защищённая комната позволяет вести журнал уровня воды независимо от радиосвязи.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-beacon"
+      ],
+      "requires": [
+        "c13-beacon-observatory",
+        "c13-signal-room",
+        "communications"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Вести наблюдения и передавать сводки",
+          "cost": "дополнительная смена",
+          "consequence": "группы получают согласованные наблюдения",
+          "adds": [
+            "c13-route-watch",
+            "c13-outer-report"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить тихий резерв наблюдений",
+          "cost": "внешние сводки остаются по прежнему графику",
+          "consequence": "есть аварийное место наблюдения",
+          "adds": [
+            "c13-observatory-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c13-slope-reopen",
+      "title": "Верхний проход снова доступен",
+      "description": "Новые наблюдения в мире игры подтверждают, что закрытый ранее сухой верхний проход можно вернуть в план укрытия.",
+      "stage": "mid",
+      "shelterIds": [
+        "tsunami-slope"
+      ],
+      "requires": [
+        "c13-dry-sector",
+        "access"
+      ],
+      "excludes": [
+        "c13-high-passage"
+      ],
+      "options": [
+        {
+          "label": "Вернуть верхний проход в план",
+          "cost": "дополнительный наблюдатель",
+          "consequence": "верхний переход снова доступен для безопасной связи с лагерем",
+          "adds": [
+            "c13-high-passage",
+            "c13-outer-link"
+          ],
+          "removes": [
+            "c13-dry-sector"
+          ]
+        },
+        {
+          "label": "Сохранить отделение сухой части",
+          "cost": "переход останется недоступным",
+          "consequence": "сухой сектор остаётся отдельным, связь планируют иначе",
+          "adds": [
+            "c13-route-reserved"
+          ],
+          "removes": []
+        }
+      ]
+    }
+  ],
+  "finales": [
+    {
+      "id": "tsunami-f-dry",
+      "requires": [
+        "c13-dry-sector"
+      ],
+      "question": "Переход закрыт, сухая часть сохранена. Как обеим группам согласовать помощь, не нарушив безопасное разделение?"
+    },
+    {
+      "id": "tsunami-f-route",
+      "requires": [
+        "c13-route-known"
+      ],
+      "question": "Известен подходящий маршрут, но уровень воды меняется. Как договориться о проверке маршрута и обмене информацией без рискованных действий?"
+    },
+    {
+      "id": "tsunami-f-fresh",
+      "requires": [
+        "c13-fresh-supply"
+      ],
+      "question": "Пресная вода снова доступна. Как распределить её честно и сохранить запас на новый сбой?"
+    },
+    {
+      "id": "tsunami-f-ration",
+      "requires": [
+        "c13-water-rationed"
+      ],
+      "question": "Вода по строгой норме. Кто наладит учёт и справедливое распределение между укрытием и лагерем?"
+    },
+    {
+      "id": "tsunami-f-aid",
+      "requires": [
+        "c13-mutual-aid"
+      ],
+      "question": "Часть запаса передали лагерю или предусмотрели её для обмена. Как организовать новый совместный цикл помощи с имеющимися ресурсами?"
+    },
+    {
+      "id": "tsunami-f-default",
+      "requires": [],
+      "question": "Вода отступает неравномерно. Придумайте безопасный план для укрытия и лагеря, назначив задачи по открытым картам и учитывая найденное оборудование."
+    }
+  ]
+}

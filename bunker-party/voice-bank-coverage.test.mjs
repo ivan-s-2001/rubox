@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createNarrator} from "./ai-host.mjs";
+import {normalizedCatalogue} from "./content/card-definitions.mjs";
 import {generatePlan,createSegmenter,normalize} from "./voice-bank-plan.mjs";
 import {pathToFileURL,fileURLToPath} from "node:url";
 import {join} from "node:path";
@@ -39,7 +40,7 @@ test("every allowed actual card announcement, every ability title and all rule p
  const {rulesGuidePages}=await import(pathToFileURL(join(root,"rules-guide.mjs")));
  const {default:classic}=await import(pathToFileURL(join(root,"classic.json")),{with:{type:"json"}});
  for(const audience of ["family","adult"]){
-  const pack=audience==="family"?familyPack(classic):adultPack(classic);
+  const pack=normalizedCatalogue(audience==="family"?familyPack(classic):adultPack(classic));
   for(const category of pack.categories)for(const card of category.cards){
    const c={...card,categoryId:category.id,title:category.title,revealed:true};
    const v={gameId:"one",round:1,rounds:5,capacity:2,config:{audience},players:[{id:"p1",alive:true,revealed:[c]}],phase:"reveal",phaseId:"open",speakerStage:"announcing",activeId:"p1",lastRevealed:{playerId:"p1",card:c}};

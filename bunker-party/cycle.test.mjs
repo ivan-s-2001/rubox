@@ -60,7 +60,7 @@ for (let n = 4; n <= 16; n++)
         v.results.length,
       );
       assert.equal(
-        v.players.every((x) => x.revealed.length === 6),
+        v.players.every((x) => x.revealed.length === 10),
         true,
       );
       assert.equal(Object.keys(v.advice).length, n);
