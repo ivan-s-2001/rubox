@@ -154,6 +154,7 @@ window.addEventListener("pagehide",()=>{
   clearTimeout(tvAbilityTimer);tvAbilityTimer=0;clearTimeout(narrativeTimer);narrativeSerial++;
   if(!screenTV)return;
   tvAudioSuspended=true;
+  clearTVCinematic();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];
   const playback=narrationPlayback,mix=audioMixer; // capture old instances; never close the resumed mixer
   narrationPlayback=null;audioMixer=null;
   if(playback)void playback.then(p=>p?.close()).finally(()=>mix?.then(m=>m?.close()));
@@ -1187,24 +1188,85 @@ function tvReactions(box,now) {
    No slate is mounted on reconnect, ballots, defense or a speaker's turn.
    A special-card event takes precedence; pause/phase changes clear instantly. */
 let tvCinematic=null,tvCinematicTimer=0;
+let tvRoundReveals=[];
+function settleTVRound(){
+  tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];
+  const enter=(el,from,delay,duration=320)=>{const a=el?.animate([{opacity:0,transform:from},{opacity:1,transform:"translate(0,0)"}],{duration,delay,fill:"backwards",easing:"cubic-bezier(.16,1,.3,1)"});if(a)tvRoundReveals.push(a);};
+  enter(main.querySelector(".broadcast-roundno .broadcast-kicker"),"translateY(12px)",180);
+  enter(main.querySelector(".broadcast-roundno > span"),"translateY(12px)",230);
+  enter(main.querySelector(".broadcast-discovery"),"translateX(32px)",85,350);
+  const rows=[...main.querySelectorAll(".broadcast-discovery .unit")],step=Math.min(65,250/Math.max(1,rows.length-1));
+  rows.forEach((el,i)=>enter(el,"translateX(24px)",180+i*step,280));
+  enter(main.querySelector(".winter-room-note"),"translateY(12px)",Math.min(460,220+rows.length*step),270);
+  enter(main.querySelector(".round-directive"),"translateX(-12px)",Math.min(530,250+rows.length*step),330);
+}
 function clearTVCinematic(settle=false){
   clearTimeout(tvCinematicTimer);tvCinematicTimer=0;
   if(!tvCinematic)return;
-  tvCinematic.node.remove();tvCinematic=null;
-  if(settle&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    if(ph!=="round"){if(ph!=="final")tvCinematography();return;}
-    const enter=(el,from,delay,duration=320)=>el?.animate([{opacity:0,transform:from},{opacity:1,transform:"translate(0,0)"}],{duration,delay,fill:"backwards",easing:"cubic-bezier(.16,1,.3,1)"});
-    enter(main.querySelector(".broadcast-roundno"),"translateX(-30px)",0);
-    enter(main.querySelector(".broadcast-discovery"),"translateX(32px)",85,350);
-    const rows=[...main.querySelectorAll(".broadcast-discovery .unit")],step=Math.min(65,250/Math.max(1,rows.length-1));
-    rows.forEach((el,i)=>enter(el,"translateX(24px)",180+i*step,280));
-    enter(main.querySelector(".winter-room-note"),"translateY(12px)",Math.min(460,220+rows.length*step),270);
-    enter(main.querySelector(".round-directive"),"translateY(20px)",Math.min(530,250+rows.length*step),330);
+  const c=tvCinematic;tvCinematic=null;
+  c.node.remove();c.morphLayer?.remove();delete document.body.dataset.cinematicMorph;
+  if(settle&&!c.morphLayer&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    if(ph!=="round"){
+      // Late scene reveal never translates already tightly fitted content.
+      // Original choreography already ran under the slate; bring each
+      // information group into view without changing its measured geometry.
+      const selectors=({
+        rules:".broadcast-rules-symbol,.broadcast-rule-item",
+        catastrophe:".broadcast-wordmark,.broadcast-catastrophe p,.broadcast-seal",
+        shelter:".broadcast-shelter > div:first-child,.broadcast-metrics article",
+        briefing:".brief-mission,.broadcast-brief .broadcast-player",
+        discussion:".broadcast-discussion .broadcast-heading,.broadcast-discussion .broadcast-player",
+        elimination:".broadcast-poll,.broadcast-expelled",
+        threat:".broadcast-threat .alarm-label,.broadcast-threat .broadcast-title,.broadcast-threat > p,.broadcast-uplink",
+        final:".broadcast-survivors,.broadcast-goals"
+      })[v.introBeat||ph];
+      if(selectors)main.querySelectorAll(selectors).forEach((el,i)=>el.animate([{opacity:.55},{opacity:1}],{duration:280,delay:Math.min(i*35,220),fill:"backwards",easing:"ease-out"}));
+      return;
+    }
+    settleTVRound();
   }
+}
+/* Shared-element transition, not two copies fading through each other.
+   Actual title nodes leave the slate, follow their measured destination and
+   stay opaque. The authoritative destination is hidden only while in flight. */
+function beginTVMorph(c){
+  const kind=c.node.dataset.cinematicKind;
+  const pairs=kind==="round"?[
+    ["number",c.node.querySelector(".cinematic-round-number"),main.querySelector(".broadcast-roundno strong")],
+    ["badge",c.node.querySelector(".cinematic-mark img"),main.querySelector(".broadcast-roundno .broadcast-insignia")]
+  ]:kind==="card-open"?[
+    ["card",c.node.querySelector(".cinematic-mark img"),main.querySelector(".broadcast-card.unsealed .broadcast-art img")]
+  ]:[];
+  if(!pairs.length||pairs.some(([part,source,target])=>!source||!target||(part==="number"?source.textContent!==target.textContent:source.src!==target.src)))return false;
+  const measured=pairs.map(([part,source,target])=>({part,source,target,from:source.getBoundingClientRect(),to:target.getBoundingClientRect(),style:getComputedStyle(source)}));
+  if(measured.some(x=>![x.from,x.to].every(r=>r.width>0&&r.height>0&&Number.isFinite(r.left)&&r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)))return false;
+  const layer=document.createElement("div");layer.className="broadcast-morph-layer";layer.setAttribute("aria-hidden","true");document.body.appendChild(layer);c.morphLayer=layer;
+  document.body.dataset.cinematicMorph=kind;
+  const duration=kind==="round"?620:480;
+  for(const {part,source,from,to,style} of measured){
+    // CSSStyleDeclaration is live: freeze all inherited typography before
+    // reparenting. Placeholder is invisible but keeps the slate composition.
+    const visual={fontFamily:style.fontFamily,fontSize:style.fontSize,fontWeight:style.fontWeight,fontStyle:style.fontStyle,lineHeight:style.lineHeight,color:style.color,letterSpacing:style.letterSpacing,textTransform:style.textTransform,textShadow:style.textShadow,filter:style.filter,objectFit:style.objectFit,objectPosition:style.objectPosition};
+    const placeholder=source.cloneNode(true);placeholder.dataset.morphPlaceholder="";placeholder.setAttribute("aria-hidden","true");placeholder.style.setProperty("visibility","hidden","important");placeholder.style.setProperty("opacity","0","important");
+    source.replaceWith(placeholder);layer.appendChild(source);
+    source.getAnimations().forEach(x=>x.cancel());
+    source.dataset.morphPart=part;
+    Object.assign(source.style,visual,{position:"fixed",display:"block",margin:"0",padding:"0",boxSizing:"border-box",width:from.width+"px",height:from.height+"px",maxWidth:"none",maxHeight:"none",left:from.left+"px",top:from.top+"px",opacity:"1",transformOrigin:"0 0",animation:"none",pointerEvents:"none"});
+    // Uniform scaling protects glyphs and illustrated badge shapes. CSS
+    // keeps round numbers shrink-to-fit; centre residual subpixel rounding.
+    const scale=Math.min(to.width/from.width,to.height/from.height);
+    const dx=to.left+(to.width-from.width*scale)/2-from.left,dy=to.top+(to.height-from.height*scale)/2-from.top;
+    source.animate([{transform:"translate(0px,0px) scale(1)"},{transform:"translate("+dx+"px,"+dy+"px) scale("+scale+")"}],{duration,easing:"cubic-bezier(.22,.82,.22,1)",fill:"forwards"});
+  }
+  if(kind==="round")settleTVRound();
+  c.node.classList.add("cinematic-out","cinematic-morphing");
+  tvCinematicTimer=setTimeout(()=>{if(tvCinematic===c)clearTVCinematic(false);},duration);
+  return true;
 }
 function endTVCinematic(){
   const c=tvCinematic;if(!c||c.ending)return;c.ending=true;
   clearTimeout(tvCinematicTimer);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&beginTVMorph(c))return;
   c.node.classList.add("cinematic-out");
   tvCinematicTimer=setTimeout(()=>{if(tvCinematic===c)clearTVCinematic(true);},320);
 }
@@ -1238,6 +1300,7 @@ function tvCinematicSpec(){
 }
 function syncTVCinematic(shot,newShot){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(newShot||v.paused||tvAbilityActive||reduced){tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];}
   if(tvCinematic&&(tvCinematic.shot!==shot||v.paused||tvAbilityActive||reduced||(tvCinematic.node.dataset.cinematicKind==="card-open"&&v.speakerStage!=="announcing")))clearTVCinematic();
   if(!newShot||!tvPreviousFrame||(tvPreviousFrame.gameId!==v.gameId&&tvPreviousFrame.phase!=="lobby")||v.paused||tvAbilityActive||reduced)return;
   const c=tvCinematicSpec();if(!c)return;
@@ -1245,7 +1308,8 @@ function syncTVCinematic(shot,newShot){
   node.className="broadcast-cinematic";node.dataset.cinematicKind=c.kind;node.setAttribute("aria-hidden","true");
   node.style.setProperty("--cinematic-image",'url("'+new URL(sceneArt(),location.origin+"/").href+'")');
   const mark=c.card?icon(c.card):c.kind==="catastrophe"?incident(sc.id):c.kind==="final"?hatchSeal():art(c.artKey);
-  node.innerHTML='<div class="cinematic-panel"><div class="cinematic-kicker">'+esc(c.kicker)+'</div><div class="cinematic-mark">'+mark+'</div><div class="cinematic-heading">'+esc(c.heading)+'</div><div class="cinematic-detail">'+esc(c.detail)+'</div></div>';
+  const heading=c.kind==="round"?'<span class="cinematic-round-label">РАУНД</span> <strong class="cinematic-round-number">'+num(v.round)+'</strong>':esc(c.heading);
+  node.innerHTML='<div class="cinematic-panel"><div class="cinematic-kicker">'+esc(c.kicker)+'</div><div class="cinematic-mark">'+mark+'</div><div class="cinematic-heading">'+heading+'</div><div class="cinematic-detail">'+esc(c.detail)+'</div></div>';
   document.body.appendChild(node);
   const cue=v.narrator?.cue,expected=v.narrator?.enabled===true&&cue?.phaseId===v.phaseId&&tvCueKeys(v).includes(cue.cueKey);
   tvCinematic={node,shot,phaseId:v.phaseId,cueId:expected?cue.id:null,opened:performance.now(),ending:false};
@@ -2303,7 +2367,8 @@ function queueFit() {
       adjustTV();
     });
 }
-window.addEventListener("resize", queueFit);
+window.addEventListener("resize",()=>{if(tvCinematic)clearTVCinematic();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];queueFit();});
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",()=>{if(tvCinematic)clearTVCinematic();tvRoundReveals.forEach(a=>a.cancel());tvRoundReveals=[];});
 document.fonts.ready.then(adjustTV);
 main.addEventListener(
   "load",

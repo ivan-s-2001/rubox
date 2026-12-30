@@ -2570,3 +2570,26 @@ dialog button {
 .tv .broadcast-cinematic[data-cinematic-kind="catastrophe"],
 .tv .broadcast-cinematic[data-cinematic-kind="elimination"]{background-color:#211312}
 @keyframes cinematicPlateIn{from{opacity:1;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
+/* Presentation Morph: exactly one visible badge/number while it travels.
+   These target selectors remain stable across same-shot public DOM patches. */
+.tv .cinematic-round-number{
+  display:inline-block;font:inherit;line-height:.94;letter-spacing:normal;
+}
+.tv .broadcast-morph-layer{
+  position:fixed;inset:0;z-index:81;pointer-events:none;overflow:clip;
+}
+.tv[data-cinematic-morph="round"] .broadcast-roundno :is(strong,.broadcast-insignia),
+.tv[data-cinematic-morph="card-open"] .broadcast-card.unsealed .broadcast-art img{
+  visibility:hidden!important;
+}
+.tv .broadcast-roundno .broadcast-insignia{filter:drop-shadow(0 8px 10px #0008)}
+.tv .broadcast-roundno strong,.tv .cinematic-round-number{
+  width:max-content;font-variant-numeric:tabular-nums;letter-spacing:normal;
+}
+.tv [data-morph-placeholder]{
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+.tv .cinematic-morphing .cinematic-panel{
+  animation:cinematicLabelsOut .12s ease-out both;
+}
+@keyframes cinematicLabelsOut{from{opacity:1}to{opacity:0}}

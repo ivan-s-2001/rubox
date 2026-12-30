@@ -82,3 +82,5 @@ jobs:
         run: python bunker-party/tv-cinematic-live.test.py
         env:
           QA_PORT: '8944'
+      - name: Shared-element movement, exact identity and interruption safety
+        run: python bunker-party/tv-round-morph.test.py
