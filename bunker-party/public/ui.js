@@ -867,6 +867,25 @@ function tvDossierCards(p){
   picked.sort((a,b)=>Number(b.categoryId==="profession")-Number(a.categoryId==="profession"));
   return {cards:picked.map(card=>({card,current:currentIds.has(card.id)})),more:all.length-picked.length};
 }
+/* One editorial dossier for all categories and both visual sizes. Category,
+   content and seasonal note come only from the public card; the same atlas
+   image enters the same position in the full-screen and working compositions. */
+function tvDossierScale(c){
+  const n=Array.from(String(c?.text||"")).length, note=Array.from(String(winterCardDetail(c)||"")).length;
+  return n>90||n+note>220?"dense":n>49||n+note>145?"long":n>24?"medium":"short";
+}
+function tvDossierContent(c,playerId,cinematic=false){
+  const name=ps.find(p=>p.id===playerId)?.name||"",note=winterCardDetail(c);
+  const markClass=cinematic?"cinematic-mark dossier-art":"broadcast-art dossier-art";
+  const categoryClass=cinematic?"cinematic-kicker dossier-category":"broadcast-kicker dossier-category";
+  const headingClass=cinematic?"cinematic-heading dossier-value":"broadcast-title dossier-value";
+  const detailClass=cinematic?"cinematic-detail dossier-meta":"dossier-meta";
+  return '<div class="'+markClass+'">'+icon(c)+'</div><div class="dossier-copy">'+
+    '<div class="'+categoryClass+'">'+esc(c.title)+'</div>'+
+    '<h2 class="'+headingClass+'">'+esc(c.text)+'</h2>'+
+    (note?'<p class="winter-card-note">'+esc(note)+'</p>':'')+
+    '<div class="'+detailClass+'"><span>ДОСЬЕ</span><strong>'+esc(name)+'</strong>'+art('stamp05','dossier-open-stamp')+'</div></div>';
+}
 function tvStage() {
   const r=v.result, a=v.activeId;
   switch(ph) {
@@ -880,7 +899,7 @@ function tvStage() {
     }
     case "reveal":{
       const c=v.speakerStage!=="choose"&&v.lastRevealed?.card, order=v.order||[];
-      return '<div class="broadcast-reveal"><div class="broadcast-speaker" data-speaker-stage="'+esc(v.speakerStage||"")+'">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed":"sealed")+(c&&c.text.length>35?" extended-copy":"")+(winterCardDetail(c)?" has-winter-detail":"")+'">'+(c?tvLabel(esc(c.title))+'<div class="broadcast-art">'+icon(c)+'</div>'+tvTitle(esc(c.text))+(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+art("stamp05","broadcast-cardseal") : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
+      return '<div class="broadcast-reveal"><div class="broadcast-speaker" data-speaker-stage="'+esc(v.speakerStage||"")+'">'+tvLabel('СЛОВО УЧАСТНИКУ')+'<div class="broadcast-hero-face">'+avatar(a)+'</div>'+tvTitle(nameOf(a))+'<span>'+(v.speakerStage==="announcing"?"Карточка открыта":v.speakerStage==="speaking"?"Объясняет, чем пригодится":"Выбирает карту")+'</span><div id="emoji"></div></div><div class="broadcast-card '+(c?"unsealed dossier-sheet":"sealed")+(c&&c.text.length>35?" extended-copy":"")+(winterCardDetail(c)?" has-winter-detail":"")+'"'+(c?' data-card-category="'+esc(c.categoryId)+'" data-copy-scale="'+tvDossierScale(c)+'"':'')+'>'+(c?tvDossierContent(c,a) : tvLabel('ЗАКРЫТОЕ ДОСЬЕ')+art("prop05","broadcast-lock")+tvTitle(v.speakerStage==="speaking"?"Все карты открыты":v.round===1?"Профессия":"Выбор карты"))+'</div><div class="broadcast-order">'+tvLabel('ОЧЕРЕДЬ · '+(order.indexOf(a)+1)+' ИЗ '+order.length)+join(order.map((id,i)=>'<div class="'+(id===a?"on":ready(id)?"done":"")+'"><span>'+num(i+1)+'</span>'+avatar(id)+'<b>'+nameOf(id)+'</b></div>'))+'</div></div>';
     }
     case "discussion":{
       return '<div class="broadcast-discussion"><div class="broadcast-heading"><div>'+tvLabel('СВОДКА РАУНДА '+v.round)+tvTitle('Обсуждение')+(tvAlive().length>6?'<div class="broadcast-status-legend"><span>— обсуждает</span><span class="yes">✓ готов</span>'+(tvAlive().some(p=>p.online===false)?'<span class="offline">! нет связи</span>':'')+'<span>+число · остальные карты на телефоне</span></div>':'')+'</div></div>'+tvGroup(tvAlive(),p=>{let cs=tvDossierCards(p),dense=tvAlive().length>6,status=p.online===false?"Нет связи":p.ready?"Готов":"Обсуждает";return '<span class="broadcast-ready '+(p.online===false?"offline":p.ready?"yes":"")+(dense?" is-compact":"")+'" title="'+status+'" aria-label="'+status+'">'+(dense?(p.online===false?"!":p.ready?"✓":"—"):(p.online===false?"Нет связи":p.ready?"✓ Готов":"Обсуждает"))+'</span>'+join(cs.cards.map(x=>'<div class="broadcast-open'+(x.current?' is-current':'')+'" data-card="'+esc(x.card.id)+'">'+icon(x.card)+'<div><small>'+esc(x.card.title)+'</small><b>'+esc(x.card.text)+'</b></div></div>'))+(cs.more?'<small class="broadcast-more'+(dense?' is-compact':'')+'" title="Ещё '+cs.more+' · на телефоне" aria-label="Ещё '+cs.more+' карты на телефоне">'+(dense?'+'+cs.more:'Ещё '+cs.more+' · на телефоне')+'</small>':"");},"dossiers")+(v.campVotes&&v.hasVote&&ps.some(p=>!p.alive)?'<div class="broadcast-campwatch"><b>Лагерь на поверхности</b>'+ps.filter(p=>!p.alive).map(p=>'<span class="'+(p.ready?"yes":"")+'">'+nameOf(p.id)+" · "+(p.online===false?"нет связи":p.ready?"✓ готов":"ожидание")+'</span>').join("")+'</div>':"")+'</div>';
@@ -1204,7 +1223,7 @@ function clearTVCinematic(settle=false){
   clearTimeout(tvCinematicTimer);tvCinematicTimer=0;
   if(!tvCinematic)return;
   const c=tvCinematic;tvCinematic=null;
-  c.node.remove();c.morphLayer?.remove();delete document.body.dataset.cinematicMorph;
+  c.node.remove();c.morphLayer?.remove();delete document.body.dataset.cinematicMorph;delete document.body.dataset.cardMorphText;
   if(settle&&!c.morphLayer&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
     if(ph!=="round"){
       // Late scene reveal never translates already tightly fitted content.
@@ -1238,10 +1257,23 @@ function beginTVMorph(c){
     ["card",c.node.querySelector(".cinematic-mark img"),main.querySelector(".broadcast-card.unsealed .broadcast-art img")]
   ]:[];
   if(!pairs.length||pairs.some(([part,source,target])=>!source||!target||(part==="number"?source.textContent!==target.textContent:source.src!==target.src)))return false;
+  if(kind==="card-open"){
+    // Text is shared only if both layouts use one line and near-identical
+    // aspect. Long/wrapped values change composition, so fade that text
+    // rather than stretching or squeezing Cyrillic glyphs.
+    const oneLine=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1;};
+    for(const part of ["category","value"]){
+      const source=c.node.querySelector(".dossier-"+part),target=main.querySelector(".broadcast-card.unsealed .dossier-"+part);
+      if(!source||!target||source.textContent!==target.textContent||!oneLine(source)||!oneLine(target))continue;
+      const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
+      if(a.width>0&&a.height>0&&b.width>0&&b.height>0&&Math.abs((b.width/a.width)/(b.height/a.height)-1)<.075)pairs.push([part,source,target]);
+    }
+  }
   const measured=pairs.map(([part,source,target])=>({part,source,target,from:source.getBoundingClientRect(),to:target.getBoundingClientRect(),style:getComputedStyle(source)}));
   if(measured.some(x=>![x.from,x.to].every(r=>r.width>0&&r.height>0&&Number.isFinite(r.left)&&r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1)))return false;
   const layer=document.createElement("div");layer.className="broadcast-morph-layer";layer.setAttribute("aria-hidden","true");document.body.appendChild(layer);c.morphLayer=layer;
   document.body.dataset.cinematicMorph=kind;
+  if(kind==="card-open")document.body.dataset.cardMorphText=measured.filter(x=>x.part==="category"||x.part==="value").map(x=>x.part).join(" ");
   const duration=kind==="round"?620:480;
   for(const {part,source,from,to,style} of measured){
     // CSSStyleDeclaration is live: freeze all inherited typography before
@@ -1309,7 +1341,8 @@ function syncTVCinematic(shot,newShot){
   node.style.setProperty("--cinematic-image",'url("'+new URL(sceneArt(),location.origin+"/").href+'")');
   const mark=c.card?icon(c.card):c.kind==="catastrophe"?incident(sc.id):c.kind==="final"?hatchSeal():art(c.artKey);
   const heading=c.kind==="round"?'<span class="cinematic-round-label">РАУНД</span> <strong class="cinematic-round-number">'+num(v.round)+'</strong>':esc(c.heading);
-  node.innerHTML='<div class="cinematic-panel"><div class="cinematic-kicker">'+esc(c.kicker)+'</div><div class="cinematic-mark">'+mark+'</div><div class="cinematic-heading">'+heading+'</div><div class="cinematic-detail">'+esc(c.detail)+'</div></div>';
+  node.innerHTML=c.card?'<div class="cinematic-panel dossier-sheet" data-card-category="'+esc(c.card.categoryId)+'" data-copy-scale="'+tvDossierScale(c.card)+'">'+tvDossierContent(c.card,v.activeId,true)+'</div>':
+    '<div class="cinematic-panel"><div class="cinematic-kicker">'+esc(c.kicker)+'</div><div class="cinematic-mark">'+mark+'</div><div class="cinematic-heading">'+heading+'</div><div class="cinematic-detail">'+esc(c.detail)+'</div></div>';
   document.body.appendChild(node);
   const cue=v.narrator?.cue,expected=v.narrator?.enabled===true&&cue?.phaseId===v.phaseId&&tvCueKeys(v).includes(cue.cueKey);
   tvCinematic={node,shot,phaseId:v.phaseId,cueId:expected?cue.id:null,opened:performance.now(),ending:false};
