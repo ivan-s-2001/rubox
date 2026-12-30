@@ -33,9 +33,13 @@ const main = $("main"),
   join = (a) => a.join(""),
   logo = '<b class="brand">ШЛЮЗ</b>';
 let audioMixer=null,narrationPlayback=null,tvAudioSuspended=false;
+let tvAbilityDwellMs=()=>2450;
 function startTVAudio(){
   if(!screenTV||audioMixer)return;
-  const mix=audioMixer=Promise.all([import("/audio-mixer.js"),import("/audio-manifest.js")]).then(([m,a])=>m.createAudioMixer({manifest:a.AUDIO_MANIFEST})).catch(()=>null);
+  const mix=audioMixer=Promise.all([import("/audio-mixer.js"),import("/audio-manifest.js")]).then(([m,a])=>{
+    tvAbilityDwellMs=(event,winter)=>m.abilityPresentationMs(event,a.AUDIO_MANIFEST,winter);
+    return m.createAudioMixer({manifest:a.AUDIO_MANIFEST});
+  }).catch(()=>null);
   narrationPlayback=Promise.all([import("/local-tts-tv.js"),mix]).then(([m,instance])=>instance?m.createTVNarration({createAudio:()=>instance.createVoiceElement()}):null).catch(()=>null);
 }
 startTVAudio();
@@ -718,7 +722,7 @@ function syncTVAbilityQueue(){
     tvAbilityTimer=setTimeout(()=>{
       tvAbilityTimer=0;tvAbilityActive=null;
       if(v?.tv&&((ph==="intro"&&v.introBeat==="briefing")||["round","reveal","discussion","vote","runoff","defense","elimination","threat","final"].includes(ph))){render();syncNarration(v);}
-    },v.config?.newYear===true?1800:820);
+    },tvAbilityDwellMs(tvAbilityActive,v.config?.newYear===true));
   }
 }
 function tvCurrentAbility(){return tvAbilityActive||(ph==="discussion"&&v.lastAbility?.round===v.round?v.lastAbility:null);}

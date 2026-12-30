@@ -55,6 +55,21 @@ export function sceneAudio(v,manifest={}){
 const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',health:'health',hobby:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact'});
 const CARD_SOUNDS=new Set(Object.values(CARD_SOUND));
 function abilitySound(event){return ({reveal:'ability-reveal',peek:'ability-private',reserve:'ability-private',reroll:'ability-change',swap:'ability-change',voteBoost:'ability-vote',voteShield:'ability-vote',voteDeflect:'ability-vote',voteCancelBoost:'ability-vote',voteBanBoost:'ability-vote',discover:'ability-reveal'})[event?.effectKind]||null;}
+// Ability overlays must remain visible long enough for their own authored
+// sound, including the 700ms cold-load budget already checked by Chromium.
+// This affects only TV presentation; never the server, voting or ability rules.
+export function abilityPresentationMs(event,manifest={},winter=false){
+  const key=abilitySound(event),floor=winter?1800:1450;
+  if(!key)return floor;
+  const files=(Array.isArray(manifest.sfxVariants?.[key])?manifest.sfxVariants[key]:[]).filter(f=>typeof f==='string'&&f.startsWith('sfx-'+key+'-')&&/^sfx-[a-z0-9-]+\.ogg$/.test(f));
+  const spans=files.map(f=>manifest.sfxDurationSec?.[f]).filter(sec=>Number.isFinite(sec)&&sec>=.04&&sec<=2.3);
+  // Old installations / a failed variant request may play the original cue.
+  // Its measured maximum is included, so the real fallback also completes.
+  const legacy=({'ability-reveal':1.68,'ability-private':1.09,'ability-change':1.47,'ability-vote':1.28})[key];
+  const soundMs=Math.ceil(1000*Math.max(legacy,...spans));
+  return Math.max(floor,soundMs+750);
+}
+
 export function eventSfx(old,v,visibleAbility=null){
   if(!old||v?.paused||v?.phase==='defense')return null;
   if(v.phase==='reveal'&&['announcing','speaking'].includes(v.speakerStage)){
@@ -144,7 +159,7 @@ function ramp(param,value,time,duration){
 }
 export function createAudioMixer({Context=globalThis.AudioContext||globalThis.webkitAudioContext,fetchAudio=globalThis.fetch,makeAudio=()=>new Audio(),manifest={},wait=ms=>new Promise(r=>setTimeout(r,ms)),random=Math.random}={}){
   let ctx=null,master=null,compressor=null,closed=false,settings={...DEFAULT_AUDIO},scene=null,previous=null,voiceOwner=null,voiceSeq=0,sceneSeq=0,resumeTask=null,activeVoice=null;
-  let cacheBytes=0, sfxActive=null,sfxSeq=0,sfxQuietUntil=0,abilityGame="",playedAbilities=new Set(),voiceMix=null,roomIR=null;
+  let cacheBytes=0, sfxActive=null,sfxName=null,sfxSeq=0,sfxQuietUntil=0,abilityGame="",playedAbilities=new Set(),voiceMix=null,roomIR=null;
   const pickSfx=createSfxPicker(manifest,random);
   const sourceGains=new WeakMap();
   const nodes={},loops={music:{key:null,seq:0,current:null,tail:null},ambience:{key:null,seq:0,current:null,tail:null}},cache=new Map(),pending=new Map(),failed=new Map(),abort=new AbortController();
@@ -226,31 +241,36 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     }finally{l.loading=false;}
   }
   function stopSfx(){
-    sfxSeq++;
+    sfxSeq++;sfxName=null;
     if(sfxActive){sfxQuietUntil=Math.max(sfxQuietUntil,(ctx?.currentTime??0)+.04);fadeTrack(sfxActive,.018);sfxActive=null;}
   }
   // Card and ability cues describe actual visible events. They must not be
   // silently lost if a previous narrator line is still finishing; the SFX
-  // bus already applies an extra -22 dB while voice owns the foreground.
+  // bus already applies an extra −12.4 dB while voice owns the foreground.
   // These are actual visible public state changes, not chatter cues. Readiness
   // and a completed ballot/verdict must survive a prior optional line fading.
-  // The SFX bus remains ducked by 22 dB; no simultaneous foreground effects.
+  // The SFX bus remains ducked by 12.4 dB; no simultaneous foreground effects.
   const publicBeats=new Set(["ready","vote","tally","ballot-close","eliminated","dossier","door","finale","rules","round","discussion","shelter"]);
   const allowedDuringVoice=name=>publicBeats.has(name)||CARD_SOUNDS.has(name)||String(name).startsWith("ability-");
   const effectAllowed=name=>!!name&&!!ctx&&!closed&&!scene?.paused&&(!scene?.playerSpeaking||CARD_SOUNDS.has(name))&&(!voiceOwner||allowedDuringVoice(name))&&!settings.muted&&settings.sfx>0;
   async function playEffect(name,after=[]){
     if(!effectAllowed(name))return;
-    stopSfx();const ticket=sfxSeq,st=sceneSeq,path=pickSfx(name);
-    if(!path)return;
+    stopSfx();sfxName=name;const ticket=sfxSeq,st=sceneSeq,path=pickSfx(name);
+    const current=()=>!closed&&ticket===sfxSeq&&sceneSeq===st;
+    const next=()=>{if(!current())return;sfxName=null;if(after.length)void playEffect(after[0],after.slice(1));};
+    if(!path){next();return;}
     let buffer=await load(path);
-    if(!buffer&&path!=='/audio/sfx-'+name+'.ogg'&&ticket===sfxSeq&&sceneSeq===st)buffer=await load('/audio/sfx-'+name+'.ogg');
+    if(!buffer&&path!=='/audio/sfx-'+name+'.ogg'&&current())buffer=await load('/audio/sfx-'+name+'.ogg');
+    if(!current())return;
+    // Missing/corrupt audio is optional; do not suppress a valid later cue.
+    if(!buffer){next();return;}
     const hold=Math.max(0,(sfxQuietUntil-ctx.currentTime)*1000);
     if(hold>0)await wait(Math.min(40,hold)); // only wait for an actual retiring effect
-    if(!buffer||closed||ticket!==sfxSeq||sceneSeq!==st||!effectAllowed(name))return;
+    if(!current())return;
+    if(!effectAllowed(name)){sfxName=null;return;}
     sfxActive=startBuffer('sfx',buffer,sourceGains.get(buffer)??0,false,entry=>{
       if(sfxActive!==entry)return;
-      sfxActive=null;
-      if(after.length&&!closed&&ticket===sfxSeq&&sceneSeq===st)void playEffect(after[0],after.slice(1));
+      sfxActive=null;next();
     });
   }
   function setSettings(patch){const clean=validatedAudioPatch(patch);if(Object.entries(clean).every(([k,v])=>settings[k]===v))return;settings={...settings,...clean};applyLevels(.08);if(settings.muted||settings.sfx===0)stopSfx();}
@@ -263,7 +283,13 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     if(v.audioSettings)setSettings(v.audioSettings);
     const changed=!scene||scene.music!==next.music||scene.ambience!==next.ambience||scene.playerSpeaking!==next.playerSpeaking||scene.conversation!==next.conversation||scene.paused!==next.paused;
     const shotChanged=!previous||previous.phaseId!==v.phaseId||previous.gameId!==v.gameId;
-    if(shotChanged||changed){sceneSeq++;stopSfx();}
+    // A fast explicit narration skip starts the same player's speech while the
+    // just-revealed card's foley may still be decoding. Keep that one physical
+    // event across this roll-forward; dialogue attenuation still changes below.
+    // Other transitions, mute/pause/new cards and unrelated effects cancel.
+    const a=previous?.lastRevealed,b=v.lastRevealed;
+    const sameReveal=previous?.gameId===v.gameId&&previous?.phase==='reveal'&&v.phase==='reveal'&&previous.speakerStage==='announcing'&&v.speakerStage==='speaking'&&previous.activeId===v.activeId&&a?.playerId===v.activeId&&b?.playerId===v.activeId&&a?.card?.revealed&&b?.card?.revealed&&a.card.id===b.card.id&&a.card.categoryId===b.card.categoryId&&!next.paused&&CARD_SOUNDS.has(sfxName)&&effects.length===0;
+    if((shotChanged||changed)&&!sameReveal){sceneSeq++;stopSfx();}
     const gen=sceneSeq;scene=next;previous=v;
     if(!(await ensureRunning())||closed||gen!==sceneSeq)return;
     if(changed&&!voiceOwner)applyLevels(.10);
@@ -334,4 +360,3 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   }
   return {sync,setSettings,createVoiceElement,unlock,close,state:()=>({running:ctx?.state==='running',settings:{...settings},levels:audioLevels(settings,{speaking:!!voiceOwner,playerSpeaking:scene?.playerSpeaking,conversation:scene?.conversation,paused:scene?.paused}),scene:{...scene},cacheBytes})};
 }
-

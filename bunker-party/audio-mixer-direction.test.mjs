@@ -1,7 +1,8 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createAudioMixer,createSfxPicker,stagedSfx,smoothLoopSeam,assetGain,MUSIC_TRIM_DB,VOICE_CORE_GAIN,voiceRoomMix} from './public/audio-mixer.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {createAudioMixer,createSfxPicker,stagedSfx,smoothLoopSeam,assetGain,MUSIC_TRIM_DB,VOICE_CORE_GAIN,voiceRoomMix,abilityPresentationMs} from './public/audio-mixer.js';
+import {AUDIO_MANIFEST} from './public/audio-manifest.js';
 const settle=async()=>{for(let i=0;i<8;i++)await new Promise(r=>setImmediate(r));};
 const manifest={enabled:true,phaseMusic:{lobby:'climate',discussion:'anomaly',vote:'tension',elimination:'cosmic'},sfxEnabled:true,sfx:['ballot-close','eliminated','ability-change','rules','round','discussion','shelter','door','dossier','profession'],sfxVariants:{'ballot-close':['sfx-ballot-close-v1.ogg','sfx-ballot-close-v2.ogg','sfx-ballot-close-v3.ogg'],'eliminated':['sfx-eliminated-v1.ogg'],'ability-change':['sfx-ability-change-v1.ogg'],'rules':['sfx-rules-v1.ogg'],'discussion':['sfx-discussion-v1.ogg'],'profession':['sfx-profession-v1.ogg','../../x.ogg','sfx-eliminated-v1.ogg']}};
-function fixture({defer=false,m=manifest}={}){
+function fixture({defer=false,m=manifest,missing=()=>false}={}){
  const sources=[],medias=[],starts=[],fetched=[],pending=[],audios=[],active=new Set(),nodes=[];
  const param=()=>({value:0,cancelAndHoldAtTime(){},linearRampToValueAtTime(v){this.value=v}});
  const gain=()=>{const n={gain:param(),connect(){},disconnectCount:0,disconnect(){this.disconnectCount++},frequency:param(),Q:param(),delayTime:param(),normalize:true};nodes.push(n);return n};
@@ -11,7 +12,7 @@ function fixture({defer=false,m=manifest}={}){
  async close(){this.state='closed'}
  }
  function makeAudio(){const ev=new Map(),a={paused:true,ended:false,pauseCount:0,async play(){this.paused=false;this.ended=false},pause(){this.paused=true;this.pauseCount++},addEventListener(k,f){ev.set(k,f)},emit(k){if(k==='ended')this.ended=true;ev.get(k)?.()}};audios.push(a);return a}
- const response=path=>({ok:true,headers:{get:()=> 'audio/ogg'},arrayBuffer:async()=>({path,byteLength:32})});
+ const response=path=>({ok:!missing(path),headers:{get:()=> 'audio/ogg'},arrayBuffer:async()=>({path,byteLength:32})});
  const mixer=createAudioMixer({Context,makeAudio,wait:async()=>{},random:()=>.1,manifest:m,fetchAudio:path=>{fetched.push(path);return defer?new Promise(r=>pending.push(()=>r(response(path)))):Promise.resolve(response(path));}});
  return {mixer,sources,medias,starts,audios,fetched,pending,active,nodes};
 }
@@ -85,4 +86,52 @@ test('ballot tail finishes before eliminated cue; mute cancels pending composed 
  f.sources[0].finish();await settle();assert.equal(f.starts.length,2);assert(f.starts[1].path.includes('eliminated'));assert.equal(f.active.size,1);
  f.mixer.setSettings({muted:true});await settle();assert.equal(f.active.size,0);
  f.mixer.close();
+});
+
+
+test('regression: failed ballot asset should not suppress valid consequence cue',async()=>{
+ const f=fixture({m:{...manifest,enabled:false},missing:p=>p.includes('ballot-close')}),old={tv:true,gameId:'g',phase:'vote',phaseId:'v'},v={...old,phase:'elimination',phaseId:'e'};
+ await f.mixer.sync(old);await f.mixer.sync(v);await settle();
+ assert.deepEqual(f.fetched.slice(0,2),['/audio/sfx-ballot-close-v2.ogg','/audio/sfx-ballot-close.ogg']);
+ f.mixer.close();assert(f.starts.some(x=>x.path.includes('eliminated')),'valid eliminated cue must still play');
+});
+test('regression: card revealed immediately then explicit begin-speech while SFX is decoding',async()=>{
+ const f=fixture({m:{...manifest,enabled:false},defer:true}),base={tv:true,gameId:'g',phase:'reveal',phaseId:'r',activeId:'p'},old={...base,speakerStage:'choose'},v={...base,speakerStage:'announcing',lastRevealed:{playerId:'p',card:{id:'profession-1',categoryId:'profession',revealed:true}}};
+ await f.mixer.sync(old);await f.mixer.sync(v);await settle();assert.equal(f.pending.length,1);
+ await f.mixer.sync({...v,speakerStage:'speaking'});f.pending.shift()();await settle();
+ assert.equal(f.mixer.state().levels.sfx,.65*.25);f.mixer.close();assert(f.starts.some(x=>x.path.includes('profession')),'actual reveal sound must survive announcing-to-speaking transition');
+});
+
+test('new phase or different reveal cancels cold card effect; mute does not leak stale queued consequences',async()=>{
+ const m={...manifest,enabled:false};const base={tv:true,gameId:'g',phase:'reveal',phaseId:'r',activeId:'p'},old={...base,speakerStage:'choose'},v={...base,speakerStage:'announcing',lastRevealed:{playerId:'p',card:{id:'card-1',categoryId:'profession',revealed:true}}};
+ for (const next of [{...v,speakerStage:'speaking',lastRevealed:{...v.lastRevealed,card:{...v.lastRevealed.card,id:'other'}}},{...v,speakerStage:'speaking',paused:true},{...v,phase:'defense',phaseId:'d'}]){
+  const f=fixture({m,defer:true});await f.mixer.sync(old);await f.mixer.sync(v);await settle();await f.mixer.sync(next);f.pending.shift()();await settle();assert.equal(f.starts.length,0);f.mixer.close();
+ }
+ const f=fixture({m,defer:true,missing:p=>p.includes('ballot-close')}),vote={tv:true,gameId:'g',phase:'vote',phaseId:'v'};await f.mixer.sync(vote);await f.mixer.sync({...vote,phase:'elimination',phaseId:'e'});await settle();f.mixer.setSettings({muted:true});f.pending.shift()();await settle();assert.equal(f.starts.length,0);assert.equal(f.fetched.length,1);f.mixer.close();
+});
+test('already playing card cue survives same card begin-speech and voice remains on foreground',async()=>{
+ const f=fixture({m:{...manifest,enabled:false}}),base={tv:true,gameId:'g',phase:'reveal',phaseId:'r',activeId:'p'},old={...base,speakerStage:'choose'},v={...base,speakerStage:'announcing',lastRevealed:{playerId:'p',card:{id:'profession-1',categoryId:'profession',revealed:true}}};
+ await f.mixer.sync(old);await f.mixer.sync(v);await settle();assert.equal(f.active.size,1);
+ const a=f.mixer.createVoiceElement();await a.play();assert.equal(f.mixer.state().levels.voice,.95);assert.equal(f.mixer.state().levels.sfx,.65*.24);
+ await f.mixer.sync({...v,speakerStage:'speaking',phaseId:'speech'});await settle();assert.equal(f.active.size,1);assert.equal(f.starts.length,1);
+ f.sources[0].finish();await settle();assert.equal(f.active.size,0);a.pause();f.mixer.close();
+});
+test('missing first two of composed ballot/ability sequence still plays valid last ability',async()=>{
+ const f=fixture({m:{...manifest,enabled:false},missing:p=>p.includes('ballot-close')||p.includes('eliminated')}),old={tv:true,gameId:'g',phase:'vote',phaseId:'v'},event={id:'ability-1',effectKind:'swap'};
+ await f.mixer.sync(old);await f.mixer.sync({...old,phase:'elimination',phaseId:'e',abilityEvents:[event]},event.id);await settle();
+ assert.equal(f.starts.length,1);assert.equal(f.starts[0].path,'/audio/sfx-ability-change-v1.ogg');
+ assert.equal(f.fetched.length,5);f.mixer.close();
+});
+
+test('ability overlay includes actual authored and fallback durations plus bounded cold-decode margin',()=>{
+ const effects={reveal:['ability-reveal',1.68],discover:['ability-reveal',1.68],peek:['ability-private',1.09],reserve:['ability-private',1.09],reroll:['ability-change',1.47],swap:['ability-change',1.47],voteBoost:['ability-vote',1.28],voteShield:['ability-vote',1.28],voteDeflect:['ability-vote',1.28],voteCancelBoost:['ability-vote',1.28],voteBanBoost:['ability-vote',1.28]};
+ for(const [effectKind,[key,legacy]] of Object.entries(effects)){
+  const v={effectKind},paths=AUDIO_MANIFEST.sfxVariants[key],maxMs=Math.ceil(1000*Math.max(legacy,...paths.map(p=>AUDIO_MANIFEST.sfxDurationSec[p])));
+  for(const winter of [false,true]){
+   assert(abilityPresentationMs(v,AUDIO_MANIFEST,winter)>=maxMs+750);
+   assert(abilityPresentationMs(v,{},winter)>=Math.ceil(legacy*1000)+750);
+   assert(abilityPresentationMs(v,AUDIO_MANIFEST,winter)<=3100);
+  }
+ }
+ assert.equal(abilityPresentationMs({effectKind:'unknown'},AUDIO_MANIFEST,true),1800);
 });

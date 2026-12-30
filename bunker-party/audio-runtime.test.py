@@ -12,7 +12,7 @@ INIT="""(()=>{window.__audit=[];window.__contexts=[];window.__lastVoice=null;win
  createGain(){const n=super.createGain();this.__gains.push(n);return n}
  createDynamicsCompressor(){const n=super.createDynamicsCompressor();n.connect(this.__analyser);return n}
  async decodeAudioData(b){const path=paths.get(b);const v=await super.decodeAudioData(b);if(path)bufs.set(v,path);return v}
- createBufferSource(){const n=super.createBufferSource(),st=n.start.bind(n),id=window.__audit.length;n.start=(...a)=>{window.__audit.push({type:'start',id,path:bufs.get(n.buffer),loop:n.loop,at:Date.now(),duration:n.buffer.duration});n.addEventListener('ended',()=>window.__audit.push({type:'end',id,at:Date.now()}),{once:true});return st(...a)};return n}
+ createBufferSource(){const n=super.createBufferSource(),st=n.start.bind(n),stop=n.stop.bind(n),id=window.__audit.length;n.start=(...a)=>{window.__audit.push({type:'start',id,path:bufs.get(n.buffer),loop:n.loop,at:Date.now(),audioAt:this.currentTime,duration:n.buffer.duration});n.addEventListener('ended',()=>window.__audit.push({type:'end',id,at:Date.now(),audioAt:this.currentTime}),{once:true});return st(...a)};n.stop=(...a)=>{window.__audit.push({type:'stop',id,at:Date.now(),audioAt:this.currentTime,scheduledAudioAt:a[0]??this.currentTime});return stop(...a)};return n}
  };
  const OA=window.Audio;window.Audio=function(...args){const el=new OA(...args);window.__lastVoice=el;el.addEventListener('playing',()=>window.__audit.push({type:'playing',at:Date.now(),cue:v?.narrator?.cue?.id}));el.addEventListener('ended',()=>window.__audit.push({type:'voice-ended',at:Date.now()}));return el};window.Audio.prototype=OA.prototype;
  for(let type of ['pagehide','pageshow'])window.addEventListener(type,e=>window.__life.push([type,e.persisted,Date.now()]));
@@ -97,6 +97,13 @@ try:
   for played,event in zip(sfx,committed):
    logical=mapping[event['effectKind']];assert played['path'].split('/')[-1] in variants[logical]+['sfx-'+logical+'.ogg']
   for e,seen in zip(sfx,visual):assert -50<=e['at']-seen['at']<=700,(e,seen)
+  for a in sfx:
+   ended=next(e for e in events if e['type']=='end' and e['id']==a['id']);
+   # 'ended' after a forced source.stop is not a natural finish. The actual
+   # Web Audio clock must cover the decoded asset duration, allowing one
+   # short scheduling tolerance. This discussion test intentionally stays in phase.
+   elapsed=ended['audioAt']-a['audioAt'];assert elapsed>=a['duration']-.075,(a,ended,elapsed)
+   premature=[e for e in events if e['type']=='stop' and e['id']==a['id'] and e['scheduledAudioAt']<a['audioAt']+a['duration']-.075];assert not premature,(a,premature)
   for a,b in zip(sfx,sfx[1:]):
    ended=next(e for e in events if e['type']=='end' and e['id']==a['id']);assert ended['at']<=b['at']+35,(ended,b)
   peak=max(x['peak'] for x in samples);assert peak<=1.0001,peak
