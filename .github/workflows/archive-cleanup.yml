@@ -1,0 +1,24 @@
+name: Archive-verified branch cleanup
+on:
+  push:
+    branches: [archive-branches-2026-12-31]
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: archive-branch-cleanup-20261231
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Remove only unchanged archived branch refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARCHIVE_PARENT: c3d9639038444ea5ec66786dc271ad496185605c
+          EXPECTED_REPOSITORY: ivan-s-2001/rubox
+        run: python3 cleanup.py
