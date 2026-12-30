@@ -1,13 +1,17 @@
 // Passive TV only: local assets/voice, one shared Web Audio output. No OS/browser/cloud synthesis.
 export const DEFAULT_AUDIO=Object.freeze({muted:false,master:95,music:80,ambience:0,sfx:100,voice:100,voiceSpace:66});
 export const BUS_MAX=Object.freeze({music:.42,ambience:.18,sfx:.65,voice:.95});
-export const DUCK=Object.freeze({music:.10,ambience:.12,sfx:.08,voice:1});
+export const DUCK=Object.freeze({music:.20,ambience:.12,sfx:.24,voice:1});
+export const VOICE_CORE_GAIN=.88;
 export const ATTACK_MS=65, RELEASE_MS=450, FADE_MS=650;
+// Integrated LUFS measured on the shipped OGG (EBU R128). Apply exactly once,
+// rather than stacking RMS normalization on already calibrated music.
+export const MUSIC_TRIM_DB=Object.freeze({anomaly:-5.7,climate:-1,conflict:-2.2,cosmic:1.7,mystery:-.7,technology:-3.8,tension:-.1,'lobby-airlock':0,'shelter-roster':0,'discussion-watch':0,'vote-countdown':0});
 const buses=Object.keys(BUS_MAX);
 // A dry centered voice plus a parallel filtered announcement branch and dark
 // vault early reflections. Dense tail is an impulse response only, never played
 // as ambience. Per-cue graph is destroyed immediately on begin/skip.
-export function voiceRoomMix(percent){const f=Math.max(0,Math.min(100,Number(percent)||0))/100,band=Math.min(.55,.46*f/.66),wet=Math.min(.34,.255*f/.66);return {dry:1-band,band,wet,reflection:wet*.28};}
+export function voiceRoomMix(percent){const f=Math.max(0,Math.min(100,Number(percent)||0))/100,band=Math.min(.38,.25*f/.66),wet=Math.min(.24,.16*f/.66);return {dry:1-band,band,wet,reflection:wet*.22};}
 export function roomImpulse(rate,channel=0){
   const pre=.072,rt=1.18,ir=new Float32Array(Math.ceil(rate*(pre+rt)));let seed=(5912+channel*173)>>>0;
   const rnd=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return ((seed>>>0)/4294967296)*2-1;};
@@ -23,12 +27,12 @@ export function validatedAudioPatch(value){
 }
 export function audioLevels(settings=DEFAULT_AUDIO,{speaking=false,playerSpeaking=false,conversation=false,paused=false}={}){
   const level={master:settings.muted?0:settings.master/100};
-  for(const b of buses){let n=BUS_MAX[b]*settings[b]/100;
-    if(speaking)n*=DUCK[b];
-    if(conversation&&b==='music')n*=.62;
-    if(playerSpeaking&&b!=='voice')n*=b==='sfx'?.55:.55;
-    if(paused&&b!=='voice')n*=b==='sfx'?0:.35;
-    level[b]=n;
+  for(const b of buses){let n=BUS_MAX[b]*settings[b]/100,f=speaking?DUCK[b]:1;
+    // Take the strongest attenuation, do not multiply every overlapping
+    // context into near silence (discussion + active announcer is common).
+    if((conversation||playerSpeaking)&&b!=='voice')f=Math.min(f,b==='sfx'?.25:.35);
+    if(paused&&b!=='voice')f=Math.min(f,b==='sfx'?0:.35);
+    level[b]=n*f;
   }
   return level;
 }
@@ -36,9 +40,10 @@ const file=(kind,k)=>k?'/audio/'+kind+'-'+k+'.ogg':null;
 export function sceneAudio(v,manifest={}){
   const phase=v?.phase||'lobby', intro=v?.introBeat, sid=String(v?.scenario?.id??'');
   const phaseKey=phase==='intro'?'shelter':phase;
+  const phaseMusic=manifest.phaseProfile==='v2'?{...manifest.phaseMusic,...manifest.phaseMusicV2}:manifest.phaseMusic;
   const seasonal=v?.winterCatalog?.scenarios?.[sid]?.music;
   const approvedSeason=Object.values(manifest.scenarioMusic??{}).includes(seasonal)?seasonal:null;
-  const key=phase==='intro'&&intro==='catastrophe'?(approvedSeason??manifest.scenarioMusic?.[sid]):manifest.phaseMusic?.[phaseKey];
+  const key=phase==='intro'&&intro==='catastrophe'?(approvedSeason??manifest.scenarioMusic?.[sid]??phaseMusic?.shelter):phaseMusic?.[phaseKey];
   return {music:manifest.enabled&&key?file('music',key):null,ambience:null,playerSpeaking:phase==='defense'||(phase==='reveal'&&v.speakerStage==='speaking'),conversation:phase==='discussion',paused:!!v?.paused};
 }
 const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',health:'health',hobby:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact'});
@@ -63,7 +68,7 @@ export function eventSfx(old,v,visibleAbility=null){
 }
 // Source gain is measured from decoded originals. Limit peak first; raise quiet
 // beds/effects only within a conservative bound, never raise silence.
-export function assetGain(buffer,kind){
+export function assetGain(buffer,kind,path=''){
   let peak=0,sum=0,count=0;
   for(let c=0;c<buffer.numberOfChannels;c++){
     const data=buffer.getChannelData(c);
@@ -71,17 +76,70 @@ export function assetGain(buffer,kind){
   }
   const rms=Math.sqrt(sum/Math.max(1,count)), target=kind==='music'?Math.pow(10,-19/20):Math.pow(10,-18/20), limit=kind==='music'?.65:.78;
   if(!peak||rms<.001)return 0;
-  return Math.min(2.6,target/rms,limit/peak);
+  // New authored variants already carry scene-specific relative loudness.
+  // Preserve private/ready vs dramatic cues; only attenuate unexpected peaks.
+  if(kind==='sfx'&&/^\/audio\/sfx-[a-z0-9-]+-v[1-9][0-9]*\.ogg$/.test(path))return Math.min(1,.56/peak);
+  const key=/^\/audio\/music-([a-z0-9-]+)\.ogg$/.exec(path)?.[1];
+  const trim=kind==='music'&&Object.hasOwn(MUSIC_TRIM_DB,key)?Math.pow(10,MUSIC_TRIM_DB[key]/20):null;
+  return Math.min(2.6,trim??target/rms,limit/peak);
+}
+// Keep the exact musical period; only repair a discontinuous sample boundary
+// on already licensed local music. No added sound, no timer-driven re-trigger.
+export function smoothLoopSeam(buffer){
+  const n=buffer.length,rate=buffer.sampleRate,z=Math.round(rate*.008);
+  if(!Number.isFinite(rate)||!Number.isInteger(n)||z<2||n<rate*2||n<2*z+2)return false;
+  let changed=false;
+  for(let c=0;c<buffer.numberOfChannels;c++){
+    const d=buffer.getChannelData(c);
+    if(Math.abs(d[0]-d[n-1])<=.018)continue;
+    const a=d[n-z-1],b=d[z];
+    for(let i=0;i<2*z;i++){const w=.5-.5*Math.cos(Math.PI*(i+1)/(2*z+1)),v=a*(1-w)+b*w;d[i<z?n-z+i:i-z]=v;}
+    changed=true;
+  }
+  return changed;
 }
 const allowedPath=/^\/audio\/(music|amb|sfx)-[a-z0-9-]+\.ogg$/;
+// Resolve optional new scene cues only if the corresponding logical cue is
+// present in the shipped manifest. Legacy installations continue to work.
+export function stagedSfx(old,v,ability,manifest={}){
+  const first=eventSfx(old,v,ability),out=[];
+  if(!old||v?.paused||v?.phase==='defense')return out;
+  let cue=first;
+  const phaseChanged=old.phase!==v.phase||old.gameId!==v.gameId;
+  if(phaseChanged&&v.phase==='discussion'&&manifest.sfx?.includes('discussion'))cue='discussion';
+  if(first==='dossier'&&['rules','round'].includes(v.phase)&&manifest.sfx?.includes(v.phase))cue=v.phase;
+  if(first==='door'&&v.phase==='intro'&&v.introBeat==='shelter'&&manifest.sfx?.includes('shelter'))cue='shelter';
+  if(cue)out.push(cue);
+  // A composed ballot transition and displayed special-card cue must not
+  // silently discard the latter. Play sequentially, not layered.
+  if(cue==='ballot-close'&&v.phase==='elimination')out.push('eliminated');
+  const extra=abilitySound(ability);if(extra&&!out.includes(extra))out.push(extra);
+  return out.filter(x=>manifest.sfx?.includes(x));
+}
+const variationFile=/^sfx-[a-z0-9-]+\.ogg$/;
+export function createSfxPicker(manifest={},random=Math.random){
+  const history=new Map();
+  return name=>{
+    if(!manifest.sfx?.includes(name)||!(/^[a-z0-9-]+$/).test(name))return null;
+    const pool=[...new Set((Array.isArray(manifest.sfxVariants?.[name])?manifest.sfxVariants[name]:[]).filter(x=>typeof x==='string'&&variationFile.test(x)&&x.startsWith('sfx-'+name+'-')))];
+    if(!pool.length)return '/audio/sfx-'+name+'.ogg';
+    let h=history.get(name);if(!h||!h.bag.length){
+      const bag=pool.slice();for(let i=bag.length-1;i>0;i--){const j=Math.min(i,Math.max(0,Math.floor(random()*(i+1))));[bag[i],bag[j]]=[bag[j],bag[i]];}
+      if(bag.length>1&&bag[0]===h?.last)[bag[0],bag[1]]=[bag[1],bag[0]];
+      h={bag,last:h?.last};history.set(name,h);
+    }
+    h.last=h.bag.shift();return '/audio/'+h.last;
+  };
+}
 function ramp(param,value,time,duration){
   if(typeof param.cancelAndHoldAtTime==='function')param.cancelAndHoldAtTime(time);
   else{const current=param.value;param.cancelScheduledValues(time);param.setValueAtTime(current,time);}
   param.linearRampToValueAtTime(value,time+duration);
 }
-export function createAudioMixer({Context=globalThis.AudioContext||globalThis.webkitAudioContext,fetchAudio=globalThis.fetch,makeAudio=()=>new Audio(),manifest={},wait=ms=>new Promise(r=>setTimeout(r,ms))}={}){
-  let ctx=null,master=null,compressor=null,closed=false,settings={...DEFAULT_AUDIO},scene=null,previous=null,voiceOwner=null,voiceSeq=0,sceneSeq=0;
-  let cacheBytes=0, sfxActive=null,sfxSeq=0,abilityGame="",playedAbilities=new Set(),verdictTimer=0,voiceMix=null,roomIR=null;
+export function createAudioMixer({Context=globalThis.AudioContext||globalThis.webkitAudioContext,fetchAudio=globalThis.fetch,makeAudio=()=>new Audio(),manifest={},wait=ms=>new Promise(r=>setTimeout(r,ms)),random=Math.random}={}){
+  let ctx=null,master=null,compressor=null,closed=false,settings={...DEFAULT_AUDIO},scene=null,previous=null,voiceOwner=null,voiceSeq=0,sceneSeq=0,resumeTask=null,activeVoice=null;
+  let cacheBytes=0, sfxActive=null,sfxSeq=0,sfxQuietUntil=0,abilityGame="",playedAbilities=new Set(),voiceMix=null,roomIR=null;
+  const pickSfx=createSfxPicker(manifest,random);
   const sourceGains=new WeakMap();
   const nodes={},loops={music:{key:null,seq:0,current:null,tail:null},ambience:{key:null,seq:0,current:null,tail:null}},cache=new Map(),pending=new Map(),failed=new Map(),abort=new AbortController();
   function initialise(){
@@ -94,13 +152,13 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       for(const b of buses){const n=ctx.createGain();n.gain.value=0;n.connect(master);nodes[b]=n;}
       applyLevels(0);
       return true;
-    } catch {ctx=null;return false;}
+    } catch {try{void ctx?.close();}catch{}ctx=null;return false;}
   }
   async function ensureRunning(){
     if(!initialise()||closed)return false;
     if(ctx.state==='running')return true;
-    try {await Promise.race([ctx.resume(),wait(300)]);}catch{}
-    return ctx.state==='running'&&!closed;
+    if(!resumeTask)resumeTask=(async()=>{try{await Promise.race([ctx.resume(),wait(300)]);}catch{}})().finally(()=>{resumeTask=null;});
+    await resumeTask;return ctx.state==='running'&&!closed;
   }
   function applyLevels(duration=.08){
     if(!ctx||closed)return;
@@ -121,7 +179,8 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
         const bin=await res.arrayBuffer();if(bin.byteLength>4*1024*1024||closed)return null;
         const buffer=await ctx.decodeAudioData(bin);
         if(closed||buffer.duration<.04||buffer.duration>(path.includes('/sfx-')?8:150)||buffer.numberOfChannels>2)return null;
-        sourceGains.set(buffer,assetGain(buffer,path.includes('/sfx-')?'sfx':'music'));
+        if(path.includes('/music-'))smoothLoopSeam(buffer);
+        sourceGains.set(buffer,assetGain(buffer,path.includes('/sfx-')?'sfx':'music',path));
         const bytes=buffer.length*buffer.numberOfChannels*4;
         if(bytes>48*1024*1024)return null;
         while(cacheBytes+bytes>48*1024*1024||cache.size>=18){const [k,v]=cache.entries().next().value;cacheBytes-=v.bytes;cache.delete(k);}
@@ -136,28 +195,33 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const t=ctx.currentTime;ramp(entry.gain.gain,0,t,seconds);
     try{entry.source.stop(t+seconds+.02);}catch{}
   }
-  function startBuffer(b,buffer,volume=1,loop=false){
+  function startBuffer(b,buffer,volume=1,loop=false,onend=null){
     const source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=buffer;source.loop=loop;gain.gain.value=volume;source.connect(gain);gain.connect(nodes[b]);const entry={source,gain};
-    source.onended=()=>{try{source.disconnect();gain.disconnect();}catch{}};
+    source.onended=()=>{try{source.disconnect();gain.disconnect();}catch{}onend?.(entry);};
     source.start();return entry;
   }
   async function transition(b,path){
-    const l=loops[b];if(l.key===path&&(l.current||!path))return;
-    if(l.key===path&&l.loading)return;
-    l.key=path;const gen=++l.seq;l.loading=true;
-    if(!path){if(l.tail)disconnect(l.tail);l.tail=l.current;l.current=null;fadeTrack(l.tail);l.loading=false;return;}
-    const buffer=await load(path);
-    if(closed||gen!==l.seq)return;l.loading=false;
-    // Keep established ambience on decode failure only until the replacement request completes.
-    // Avoid re-running a stale scene indefinitely.
-    if(!buffer){if(l.tail)disconnect(l.tail);l.tail=l.current;l.current=null;fadeTrack(l.tail);return;}
-    if(l.tail)disconnect(l.tail);
-    l.tail=l.current;l.current=startBuffer(b,buffer,0,true);
-    ramp(l.current.gain.gain,sourceGains.get(buffer)??0,ctx.currentTime,FADE_MS/1000);fadeTrack(l.tail,FADE_MS/1000);
+    const l=loops[b];if(l.key===path&&(l.current||!path||l.loading))return;
+    l.key=path;++l.seq;
+    if(l.loading)return; // only one decode per music bus; coalesce rapid cuts
+    l.loading=true;
+    try{
+      while(!closed){
+        const desired=l.key,gen=l.seq;
+        if(!desired){if(l.tail)disconnect(l.tail);l.tail=l.current;l.current=null;fadeTrack(l.tail);return;}
+        const buffer=await load(desired);
+        if(closed)return;if(gen!==l.seq)continue;
+        if(!buffer){if(l.tail)disconnect(l.tail);l.tail=l.current;l.current=null;fadeTrack(l.tail);return;}
+        if(l.tail)disconnect(l.tail);
+        l.tail=l.current;l.current=startBuffer(b,buffer,0,true);
+        ramp(l.current.gain.gain,sourceGains.get(buffer)??0,ctx.currentTime,FADE_MS/1000);
+        fadeTrack(l.tail,FADE_MS/1000);return;
+      }
+    }finally{l.loading=false;}
   }
   function stopSfx(){
     sfxSeq++;
-    if(sfxActive){fadeTrack(sfxActive,.025);sfxActive=null;}
+    if(sfxActive){sfxQuietUntil=Math.max(sfxQuietUntil,(ctx?.currentTime??0)+.04);fadeTrack(sfxActive,.018);sfxActive=null;}
   }
   // Card and ability cues describe actual visible events. They must not be
   // silently lost if a previous narrator line is still finishing; the SFX
@@ -165,37 +229,41 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   // These are actual visible public state changes, not chatter cues. Readiness
   // and a completed ballot/verdict must survive a prior optional line fading.
   // The SFX bus remains ducked by 22 dB; no simultaneous foreground effects.
-  const publicBeats=new Set(["ready","vote","tally","ballot-close","eliminated","dossier","door","finale"]);
+  const publicBeats=new Set(["ready","vote","tally","ballot-close","eliminated","dossier","door","finale","rules","round","discussion","shelter"]);
   const allowedDuringVoice=name=>publicBeats.has(name)||CARD_SOUNDS.has(name)||String(name).startsWith("ability-");
-  async function playEffect(name){
-    if(!name||!ctx||closed||scene?.paused||(scene?.playerSpeaking&&!CARD_SOUNDS.has(name))||(voiceOwner&&!allowedDuringVoice(name))||settings.muted)return;
-    stopSfx();const ticket=sfxSeq,st=sceneSeq;
-    const buffer=await load(file('sfx',name));
-    await wait(50); // previous effect's short fade has ended; never stack effects
-    if(!buffer||closed||ticket!==sfxSeq||sceneSeq!==st||scene?.paused||(scene?.playerSpeaking&&!CARD_SOUNDS.has(name))||(voiceOwner&&!allowedDuringVoice(name))||settings.muted)return;
-    sfxActive=startBuffer('sfx',buffer,sourceGains.get(buffer)??0);
+  const effectAllowed=name=>!!name&&!!ctx&&!closed&&!scene?.paused&&(!scene?.playerSpeaking||CARD_SOUNDS.has(name))&&(!voiceOwner||allowedDuringVoice(name))&&!settings.muted&&settings.sfx>0;
+  async function playEffect(name,after=[]){
+    if(!effectAllowed(name))return;
+    stopSfx();const ticket=sfxSeq,st=sceneSeq,path=pickSfx(name);
+    if(!path)return;
+    let buffer=await load(path);
+    if(!buffer&&path!=='/audio/sfx-'+name+'.ogg'&&ticket===sfxSeq&&sceneSeq===st)buffer=await load('/audio/sfx-'+name+'.ogg');
+    const hold=Math.max(0,(sfxQuietUntil-ctx.currentTime)*1000);
+    if(hold>0)await wait(Math.min(40,hold)); // only wait for an actual retiring effect
+    if(!buffer||closed||ticket!==sfxSeq||sceneSeq!==st||!effectAllowed(name))return;
+    sfxActive=startBuffer('sfx',buffer,sourceGains.get(buffer)??0,false,entry=>{
+      if(sfxActive!==entry)return;
+      sfxActive=null;
+      if(after.length&&!closed&&ticket===sfxSeq&&sceneSeq===st)void playEffect(after[0],after.slice(1));
+    });
   }
-  function setSettings(patch){const clean=validatedAudioPatch(patch);if(Object.entries(clean).every(([k,v])=>settings[k]===v))return;settings={...settings,...clean};applyLevels(.08);if(settings.muted)stopSfx();}
+  function setSettings(patch){const clean=validatedAudioPatch(patch);if(Object.entries(clean).every(([k,v])=>settings[k]===v))return;settings={...settings,...clean};applyLevels(.08);if(settings.muted||settings.sfx===0)stopSfx();}
   async function sync(v,visibleAbilityId=null){
     if(closed||!v?.tv)return;
     if(abilityGame!==v.gameId){abilityGame=v.gameId;playedAbilities.clear();}
     const visibleAbility=visibleAbilityId&&!playedAbilities.has(visibleAbilityId)?v.abilityEvents?.find(e=>e.id===visibleAbilityId):null;
     if(visibleAbility)playedAbilities.add(visibleAbility.id);
-    const next=sceneAudio(v,manifest),effect=eventSfx(previous,v,visibleAbility);
+    const next=sceneAudio(v,manifest),effects=stagedSfx(previous,v,visibleAbility,manifest);
     if(v.audioSettings)setSettings(v.audioSettings);
     const changed=!scene||scene.music!==next.music||scene.ambience!==next.ambience||scene.playerSpeaking!==next.playerSpeaking||scene.conversation!==next.conversation||scene.paused!==next.paused;
     const shotChanged=!previous||previous.phaseId!==v.phaseId||previous.gameId!==v.gameId;
-    if(shotChanged||changed){sceneSeq++;clearTimeout(verdictTimer);verdictTimer=0;}
+    if(shotChanged||changed){sceneSeq++;stopSfx();}
     const gen=sceneSeq;scene=next;previous=v;
-    if((shotChanged||changed)&&(next.playerSpeaking||next.paused))stopSfx();
     if(!(await ensureRunning())||closed||gen!==sceneSeq)return;
     if(changed&&!voiceOwner)applyLevels(.10);
     else if(changed&&voiceOwner)applyLevels(ATTACK_MS/1000);
     void transition('music',next.music);void transition('ambience',next.ambience);
-    if(effect&&manifest.sfxEnabled&&manifest.sfx?.includes(effect)){
-      void playEffect(effect);
-      if(effect==='ballot-close'&&v.phase==='elimination')verdictTimer=setTimeout(()=>{if(!closed&&gen===sceneSeq&&manifest.sfx?.includes('eliminated'))void playEffect('eliminated');},530);
-    }
+    if(effects.length&&manifest.sfxEnabled)void playEffect(effects[0],effects.slice(1));
   }
   function releaseVoice(owner){
     if(voiceOwner!==owner)return;voiceOwner=null;applyLevels(RELEASE_MS/1000);
@@ -204,7 +272,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const a=makeAudio(),originalPlay=a.play.bind(a),originalPause=a.pause.bind(a);
     const owner=++voiceSeq;let source=null,active=false,serial=0,chain=[],tailTimer=0,fadeTimer=0;
     function wire(){
-      source=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null;
+      source??=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=VOICE_CORE_GAIN;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null;
       try{if(ctx.createConvolver&&ctx.createBuffer&&ctx.createBiquadFilter){
         const filter=(type,hz)=>{const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=hz;chain.push(f);return f;};
         const bh=filter('highpass',250),bl=filter('lowpass',3500),peak=filter('peaking',1600);peak.gain.value=2.4;peak.Q.value=1;band=ctx.createGain();chain.push(band);source.connect(bh);bh.connect(bl);bl.connect(peak);peak.connect(band);band.connect(sum);
@@ -214,7 +282,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       }}catch{for(const n of chain.slice(2))try{n.disconnect();}catch{}chain=chain.slice(0,2);wet=null;band=null;reflection=null;}
       voiceMix={owner,dry,band,wet,reflection};
     }
-    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];source=null;releaseVoice(owner);};
+    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}if(chain.length){try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];}if(activeVoice?.owner===owner)activeVoice=null;releaseVoice(owner);};
     // Natural speech ending leaves the room response time to decay. Any explicit
     // pause/cancel still disconnects every node immediately, including tail.
     a.addEventListener('ended',()=>{
@@ -225,14 +293,16 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
         for(const n of [voiceMix.wet,voiceMix.reflection])if(n)ramp(n.gain,0,t,.14);
       },900);
       tailTimer=setTimeout(cleanup,1040);
-    },{once:true});a.addEventListener('error',cleanup,{once:true});
+    });a.addEventListener('error',()=>{if(active||chain.length)cleanup();});
     a.play=async()=>{
       const generation=++serial;if(closed||!(await ensureRunning())||generation!==serial)throw Error('Локальный звук недоступен');
-      if(!source)wire();
-      voiceOwner=owner;active=true;applyLevels(ATTACK_MS/1000); // current event tail ducks; never start new SFX during speech
+      voiceOwner=owner; // claim before cleanup of older tail, never briefly release duck
+      if(activeVoice&&activeVoice.owner!==owner)activeVoice.retire();
+      try{if(!chain.length)wire();}catch(e){cleanup();throw e;}
+      activeVoice={owner,retire:()=>{cleanup();try{originalPause();}catch{}}};active=true;applyLevels(ATTACK_MS/1000); // current event tail ducks; never start new SFX during speech
       await wait(ATTACK_MS+15);
       if(closed||generation!==serial||!active||voiceOwner!==owner)throw Error('Реплика отменена');
-      try{return await originalPlay();}catch(e){cleanup();throw e;}
+      try{return await originalPlay();}catch(e){if(generation===serial)cleanup();throw e;}
     };
     a.pause=()=>{cleanup();return originalPause();};
     // A public vote may finish before its optional announcement. Fade that
@@ -252,7 +322,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     if(scene){void transition('music',scene.music);void transition('ambience',scene.ambience);}
   }
   function close(){
-    if(closed)return;closed=true;clearTimeout(verdictTimer);abort.abort();stopSfx();for(const l of Object.values(loops)){l.seq++;disconnect(l.current);disconnect(l.tail);}
+    if(closed)return;closed=true;activeVoice?.retire();abort.abort();stopSfx();for(const l of Object.values(loops)){l.seq++;disconnect(l.current);disconnect(l.tail);}
     cache.clear();pending.clear();cacheBytes=0;voiceOwner=null;
     try{void ctx?.close();}catch{}
   }

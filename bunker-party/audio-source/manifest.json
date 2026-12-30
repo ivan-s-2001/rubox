@@ -217,12 +217,17 @@
   },
   "phase_score": {
     "lobby": "sketchbook-2024-12-18.ogg",
+    "rules": "sketchbook-2024-12-18.ogg",
     "shelter": "sketchbook-2024-03-30_02.ogg",
+    "round": "sketchbook-2024-03-30_02.ogg",
     "reveal": "sketchbook-2024-03-30_02.ogg",
-    "discussion": "sketchbook-2024-12-18.ogg",
-    "voting": "dani-maccari-asset-pack---shadow-lurking.ogg",
-    "final": "sketchbook-2024-12-18.ogg",
-    "results": "sketchbook-2024-11-13.ogg"
+    "discussion": "vgma-challenge-30.ogg",
+    "defense": "vgma-challenge-30.ogg",
+    "vote": "dani-maccari-asset-pack---shadow-lurking.ogg",
+    "runoff": "dani-maccari-asset-pack---shadow-lurking.ogg",
+    "final": "week-2---ruined-lands-hope.ogg",
+    "elimination": "sketchbook-2024-11-13.ogg",
+    "threat": "sketchbook-2024-10-13.ogg"
   },
   "family_ids": [
     "03",
@@ -521,5 +526,6 @@
       "runtime_edit": "32kHz stereo Vorbis q5; no composition edit"
     }
   ],
-  "runtime_notes": "Only verified CC0 music. No continuous ambience. Source IDs preserved for attribution; local OGG copies converted for playback; no external streaming. Audition approval not inferred."
+  "runtime_notes": "Only verified CC0 music. No continuous ambience. Source IDs preserved for attribution; local OGG copies converted for playback; no external streaming. Audition approval not inferred.",
+  "phase_score_notes": "Legacy phase routing; current v2 alternative beds are documented in score-manifest.json and public/audio-manifest.js. All catastrophe themes remain in this CC0 registry."
 }

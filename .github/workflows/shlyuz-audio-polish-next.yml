@@ -1,0 +1,44 @@
+name: Shlyuz audio direction — candidate integration
+on:
+  push:
+    branches: [shlyuz-audio-polish-next]
+permissions:
+  contents: read
+jobs:
+  audio-node:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Mixer, route, assets, privacy, narrator and LAN tests
+        run: node --test bunker-party/audio-assets.test.mjs bunker-party/audio-http.test.mjs bunker-party/audio-mixer.test.mjs bunker-party/audio-mixer-tail.test.mjs bunker-party/audio-mixer-direction.test.mjs bunker-party/sfx-routing.test.mjs bunker-party/loudness.test.mjs bunker-party/voice-room.test.mjs bunker-party/duty-pools.test.mjs bunker-party/transport.test.mjs bunker-party/winter.test.mjs
+  audio-chromium:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install --with-deps chromium
+      - name: Actual TV audio graph and concurrent special-card events
+        run: python bunker-party/audio-runtime.test.py
+        env:
+          QA_PORT: '8897'
+      - name: Neutral browser party
+        run: python bunker-party/browser.test.py 5
+      - name: Winter browser party
+        run: python bunker-party/browser.test.py 5
+        env:
+          QA_WINTER: '1'

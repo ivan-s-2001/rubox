@@ -19,5 +19,10 @@ test('Actual LAN audio settings: TV and leader only; no phone mixing or arbitrar
  const audio=await fetch(url+'/audio/music-climate.ogg',{headers:{'X-Screen':'mobile'}});assert.equal(audio.status,404);
  const media=await fetch(url+'/audio/music-climate.ogg',{headers:{'X-Screen':'tv'}});assert.equal(media.status,200);assert.equal(media.headers.get('content-type'),'audio/ogg');assert.equal(Buffer.from(await media.arrayBuffer()).subarray(0,4).toString(),'OggS');
 
+ // Variant and alternate phase score remain TV-only, like legacy OGGs.
+ for(const name of ['sfx-profession-v1.ogg','music-lobby-airlock.ogg']){
+  assert.equal((await fetch(url+'/audio/'+name,{headers:{'X-Screen':'mobile'}})).status,404);
+  const r=await fetch(url+'/audio/'+name,{headers:{'X-Screen':'tv'}});assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'audio/ogg');assert.equal(Buffer.from(await r.arrayBuffer()).subarray(0,4).toString(),'OggS');
+ }
  const traversal=await fetch(url+'/audio/%2f..%2fclassic.json',{headers:{'X-Screen':'tv'}});assert.notEqual(traversal.status,200);
 });

@@ -47,7 +47,7 @@ try:
    a=br.new_context();d=a.request.get(URL+'/api',headers=H).json();res=a.request.post(URL+'/api',headers=H,data={'type':'join','phaseId':d['phaseId'],'avatar':i,'value':f'Тест {i}'});assert res.status==200;actors.append(a)
   for a in actors:
    d=a.request.get(URL+'/api',headers=H).json();assert a.request.post(URL+'/api',headers=H,data={'type':'ready','phaseId':d['phaseId'],'value':True}).status==200
-  send('start',scenarioId='03');wait(tv,"()=>window.__lastVoice&&!__lastVoice.paused&&!__lastVoice.ended");tv.wait_for_timeout(250);voiced=tv.evaluate('()=>__levels()');assert abs(voiced['music']-.0336)<.005 and abs(voiced['sfx']-.052)<.005 and voiced['voice']>.94;print('VOICE',voiced,flush=True);print('EVENTS',tv.evaluate('()=>__audit'),flush=True)
+  send('start',scenarioId='03');wait(tv,"()=>window.__lastVoice&&!__lastVoice.paused&&!__lastVoice.ended");tv.wait_for_timeout(250);voiced=tv.evaluate('()=>__levels()');assert abs(voiced['music']-.0672)<.005 and abs(voiced['sfx']-.156)<.005 and voiced['voice']>.94;print('VOICE',voiced,flush=True);print('EVENTS',tv.evaluate('()=>__audit'),flush=True)
   # Progress through real public engine; explicitly skip other narrated phases.
   def public():return ctx.request.get(URL+'/api',headers={'X-Screen':'tv'}).json()
   def action(a,t,**kw):
@@ -93,7 +93,9 @@ try:
   mapping={'reveal':'ability-reveal','discover':'ability-reveal','peek':'ability-private','reserve':'ability-private','reroll':'ability-change','swap':'ability-change','voteBoost':'ability-vote','voteShield':'ability-vote','voteDeflect':'ability-vote','voteCancelBoost':'ability-vote','voteBanBoost':'ability-vote'}
   sfx=[e for e in events if e['type']=='start' and '/sfx-ability-' in str(e.get('path'))]
   assert len(sfx)==len(committed),(len(sfx),len(committed),events)
-  assert [e['path'].split('/')[-1] for e in sfx]==['sfx-'+mapping[e['effectKind']]+'.ogg' for e in committed]
+  variants=json.loads((ROOT/'bunker-party/audio-source/foley-variants.json').read_text())['sfxVariants']
+  for played,event in zip(sfx,committed):
+   logical=mapping[event['effectKind']];assert played['path'].split('/')[-1] in variants[logical]+['sfx-'+logical+'.ogg']
   for e,seen in zip(sfx,visual):assert -50<=e['at']-seen['at']<=700,(e,seen)
   for a,b in zip(sfx,sfx[1:]):
    ended=next(e for e in events if e['type']=='end' and e['id']==a['id']);assert ended['at']<=b['at']+35,(ended,b)
