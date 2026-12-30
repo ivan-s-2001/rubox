@@ -1,0 +1,83 @@
+name: Shlyuz Duty — audition completed clips
+on:
+  push:
+    branches: [shlyuz-duty-gguf-actions]
+    paths: ['.github/workflows/shlyuz-duty-listen.yml']
+permissions:
+  contents: write
+jobs:
+  audition:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/duty
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/duty-shards/shard-13
+          key: duty-gguf-exact-v2-52742628823-part-13
+          fail-on-cache-miss: true
+      - name: Export a listening sampler from verified completed audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/duty-preview
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, unicodedata, wave
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])/'duty-shards/shard-13'
+          folder = root/'e64c3760ce2b7ea64da1'
+          entries = json.loads((folder/'inputs.json').read_text())['entries']
+          assert len(entries)==3346
+          cache = folder/'cache'
+          out = pathlib.Path('docs/duty-preview')
+          def norm(s): return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c) != 'Mn').strip()
+          labels = [
+              ('catastrophe', 'После необъяснимого атмосферного явления'),
+              ('rules', 'Открывайте профессию в первом раунде.'),
+              ('turn', 'Карты сами себя не откроют.'),
+              ('fact', 'Архив добавляет одну строку'),
+              ('hobby', 'Отдыха по расписанию не обещаю.'),
+              ('discussion', 'То, что вы сейчас услышали,'),
+              ('vote', 'Голосуем против одного доступного кандидата.'),
+              ('satire', 'Бюллетени открыты. Совесть,'),
+              ('adult', 'Пора нажать кнопку. Объяснять,'),
+              ('runoff', 'Равенство голосов. У бюллетеня'),
+              ('final', 'Партия завершена. В убежище: два участника.')
+          ]
+          tracks=[]
+          with wave.open(str(out/'sampler.wav'),'wb') as bundle:
+              bundle.setparams((1,2,24000,0,'NONE','not compressed'))
+              for i,(tag,prefix) in enumerate(labels,1):
+                  matches=[e for e in entries if norm(e['stressInput']).startswith(norm(prefix)) and (cache/(e['audioId']+'.wav')).is_file()]
+                  assert len(matches)==1,(tag,len(matches))
+                  e=matches[0]
+                  src=cache/(e['audioId']+'.wav')
+                  meta=json.loads((cache/(e['audioId']+'.json')).read_text())
+                  assert meta['entry']==e
+                  assert hashlib.sha256(src.read_bytes()).hexdigest()==meta['wavSha256']
+                  with wave.open(str(src),'rb') as w:
+                      assert (w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getnframes())==(1,2,24000,meta['frames'])
+                      pcm=w.readframes(w.getnframes())
+                      assert hashlib.sha256(pcm).hexdigest()==meta['pcmSha256']
+                  name=f'{i:02d}-{tag}.wav'
+                  shutil.copyfile(src,out/name)
+                  if i>1: bundle.writeframes(b'\0' * 48000)
+                  bundle.writeframes(pcm)
+                  tracks.append(dict(file=name,tag=tag,text=e['stressInput'],audioId=e['audioId'],seconds=meta['frames']/24000,sha256=meta['wavSha256']))
+          (out/'tracks.json').write_text(json.dumps(tracks,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          (out/'README.md').write_text('# Дежурный — образцы готовой части 13\n\nЭто подлинные записи из уже проверенного кэша, не отдельный синтез.\n\n'+'\n'.join(f"{i}. [{t['text']}]({t['file']})" for i,t in enumerate(tracks,1))+'\n',encoding='utf-8')
+          print('Verified actual clips:',len(tracks),'seconds:',sum(t['seconds'] for t in tracks))
+          PY
+          ffmpeg -hide_banner -loglevel error -y -i docs/duty-preview/sampler.wav -c:a libmp3lame -b:a 96k docs/duty-preview/sampler.mp3
+          rm docs/duty-preview/sampler.wav
+          ffprobe -v error -show_entries format=duration,size -of json docs/duty-preview/sampler.mp3
+      - name: Publish preview to separate listening branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/duty-preview
+          git commit -m "Publish 11 verified Duty audition clips"
+          git push origin HEAD:refs/heads/shlyuz-duty-listen
