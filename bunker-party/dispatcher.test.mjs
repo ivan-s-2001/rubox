@@ -87,9 +87,13 @@ test("offline Voicebox workflow submits only source lines, resumes clips and pac
   assert.deepEqual(sent.map(r=>r.input),text);
   api.close();
   const fallback={split:()=>[],render:async()=>Buffer.from("factory")};
+  const missing=withDispatcher(fallback,root,join(dir,"missing"));
+  assert.equal(missing.split(text[0]),null);
+  assert.equal(await missing.render(text[0]),null);
+  assert.ok(await missing.render(clips.sealed.text));
   const offline=withDispatcher(fallback,root,ready.bank);
   assert.deepEqual(readPCM16(await offline.render(text.join(" "))).pcm.length,readPCM16(wav).pcm.length*2+3840);
-  assert.equal(String(await offline.render("Нет в банке")),"factory");
+  assert.equal(await offline.render("Нет в банке"),null);
   writeFileSync(join(ready.bank,"voice-0000.bin"),"broken");
-  assert.equal(String(await offline.render(text[0])),"factory");
+  assert.equal(await offline.render(text[0]),null);
 });
