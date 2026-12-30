@@ -2424,3 +2424,21 @@ dialog button {
 .tv.defense .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-player-info>span{
   color:var(--amber);font:600 clamp(17px,1.45vw,27px)/1.12 Oswald,sans-serif;
 }
+
+/* Threat briefing: keep full question, action/readiness and footer in view.
+   The neutral question is much longer than the short winter scenarios. */
+.tv.threat .broadcast-threat{
+  padding:.4em 0;
+  gap:.65em;
+}
+.tv.threat .broadcast-threat>p{
+  width:fit-content;
+  max-width:min(100%,54ch);
+  padding:.68em .95em;
+  line-height:1.32;
+}
+.tv.threat .broadcast-threat>.broadcast-uplink{
+  max-width:min(100%,40em);
+  padding:.62em .8em;
+  margin-top:.08em;
+}
