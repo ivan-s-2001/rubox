@@ -48,6 +48,8 @@ export type GameAction = {
     | "reveal"
     | "vote"
     | "advice"
+    | "support-plan"
+    | "close-plans"
     | "done"
     | "begin-speech"
     | "ability"
@@ -184,6 +186,9 @@ export type Game = {
   result: VoteResult | null;
   seed: number;
   advice: Record<string, string>;
+  planCards: Record<string, {playerId:string; cardId:string}>;
+  endorsements: Record<string, string>;
+  plansClosed: boolean;
   abilityEvents: AbilityEvent[];
   unusedCards: Record<string, DealtCard[]>;
   weightBonus: string | null;
@@ -509,6 +514,9 @@ export function createGame({
     result: null,
     seed: nseed,
     advice: {},
+    planCards: {},
+    endorsements: {},
+    plansClosed: false,
     abilityEvents: [],
     unusedCards,
     weightBonus: null,
@@ -705,6 +713,8 @@ function advance(g: Game, now: number, confirm = false, announceCard = false): G
     case "threat":
       if (!confirm && !g.players.every((p) => Object.hasOwn(g.advice, p.id)))
         return fail("Досрочное завершение советов требует подтверждения ведущего");
+      // No ballot needed for fewer than two proposals.
+      g.plansClosed=Object.keys(g.advice).length<2;
       return phase(g, "final", now);
     case "final":
       return g;
@@ -995,6 +1005,12 @@ function reduceAction(
       g.remainingMs = null;
       return g;
     }
+    if (action.type === "close-plans") {
+      if(g.phase!=="final"||g.plansClosed||g.paused||action.confirm!==true)
+        fail("Подтвердите завершение выбора плана");
+      g.plansClosed=true;
+      return g;
+    }
     if (action.type === "advance") {
       if (g.paused) fail("Сначала снимите паузу");
       return advance(g, now, action.confirm, action.announceCard === true);
@@ -1004,7 +1020,7 @@ function reduceAction(
   const p = g.players.find((x) => x.id === actor.id);
   if (
     !p ||
-    (!p.alive && !["advice", "react", "vote", "ready"].includes(action.type))
+    (!p.alive && !["advice", "support-plan", "react", "vote", "ready"].includes(action.type))
   )
     return fail("Вы уже не участвуете в отборе");
   if (g.paused) fail("Игра на паузе");
@@ -1124,13 +1140,38 @@ function reduceAction(
     case "advice":
       if (g.phase !== "threat") fail("Сейчас нельзя отвечать");
       if (Object.hasOwn(g.advice, p.id)) fail("Ответ уже принят");
+      if(action.targetId!==undefined||action.cardId!==undefined){
+        const owner=g.players.find(x=>x.id===action.targetId);
+        const card=owner?.cards.find(c=>c.revealed&&c.id===action.cardId);
+        if(!owner||!card)return fail("Выберите открытую карту участника");
+        g.planCards[p.id]={playerId:owner.id,cardId:card.id};
+      }
       g.advice[p.id] = str(action.value, "совет", 240);
       return g.players.every((x) => Object.hasOwn(g.advice, x.id))
         ? advance(g, now)
         : g;
+    case "support-plan": {
+      const target=action.targetId;
+      if(g.phase!=="final"||g.plansClosed)return fail("Выбор плана недоступен");
+      if(!target||target===p.id||typeof target!=="string"||!Object.hasOwn(g.advice,target))
+        return fail("Выберите чужой план");
+      if(Object.hasOwn(g.endorsements,p.id))return fail("План уже выбран");
+      g.endorsements[p.id]=target;
+      g.plansClosed=g.players.every(x=>Object.hasOwn(g.endorsements,x.id));
+      return g;
+    }
     default:
       return fail("Команда недоступна");
   }
+}
+// The only public tally before closure is participation. A tie is shared.
+function planSummary(g:Game) {
+  const authors=g.players.filter(p=>Object.hasOwn(g.advice,p.id));
+  const picks=Object.values(g.endorsements);
+  const counts=g.plansClosed ? Object.fromEntries(authors.map(p=>[p.id,picks.filter(x=>x===p.id).length])) : {};
+  const best=Math.max(0,...Object.values(counts));
+  const leaders=best ? authors.filter(p=>counts[p.id]===best).map(p=>p.id) : [];
+  return {closed:g.plansClosed,total:authors.length,submitted:picks.length,counts,leaders};
 }
 export function getPublicView(g: Game, roster: Roster) {
   const threatVisible = g.phase === "threat" || g.phase === "final";
@@ -1253,6 +1294,7 @@ export function getPublicView(g: Game, roster: Roster) {
           )
         : [],
     advice: g.phase === "final" ? { ...g.advice } : {},
+    ...(g.phase==="final" ? {plans:planSummary(g),planCards:structuredClone(g.planCards)} : {}),
   };
 }
 export function getPlayerView(g: Game, id: string, roster: Roster) {
@@ -1322,6 +1364,9 @@ export function getPlayerView(g: Game, id: string, roster: Roster) {
       canAdvise:
         !g.paused && g.phase === "threat" && !Object.hasOwn(g.advice, id),
       advice: g.advice[id],
+      planCard: g.planCards[id] && {...g.planCards[id]},
+      supportedPlan: g.endorsements[id],
+      canSupportPlan: g.phase==="final" && !g.paused && !g.plansClosed && !Object.hasOwn(g.endorsements,id),
     },
   };
 }

@@ -97,7 +97,7 @@ def run(n, pw):
         vals['ballotTimerVerified']=has_seconds
         if WINTER:
             winter=bool(view['config'].get('newYear'))
-            theme=p.evaluate("""()=>({theme:document.body.dataset.theme,scene:document.querySelector('#scene').style.backgroundImage,style:document.querySelector('#theme-style').getAttribute('href'),phone:document.querySelector('#theme-phone').getAttribute('href'),icon:document.querySelector('#theme-icon').getAttribute('href'),visuals:[...document.querySelectorAll('img')].map(e=>new URL(e.src).pathname).filter(x=>/\.(?:png|webp)$/.test(x))})""")
+            theme=p.evaluate(r"""()=>({theme:document.body.dataset.theme,scene:document.querySelector('#scene').style.backgroundImage,style:document.querySelector('#theme-style').getAttribute('href'),phone:document.querySelector('#theme-phone').getAttribute('href'),icon:document.querySelector('#theme-icon').getAttribute('href'),visuals:[...document.querySelectorAll('img')].map(e=>new URL(e.src).pathname).filter(x=>/\.(?:png|webp)$/.test(x))})""")
             assert theme['theme']==('new-year' if winter else 'neutral'),(kind,id,theme)
             assert all(x.startswith('/new/')==winter for x in theme['visuals']),(kind,id,theme)
             assert ('new/' in theme['scene'])==winter,(kind,id,theme)
@@ -126,7 +126,7 @@ def run(n, pw):
             vals['dossiersVerified']=len(dossier)
         geometry.append(vals)
         f=OUT/f'{n}-{kind}-{id}.png'
-        if CAPTURE and (CAPTURE_MODE!='key' or kind in {'entry','lobby','rules1','catastrophe','shelter','briefing','round1','speaking','discussion3','vote','runoff','elimination','final'}):
+        if CAPTURE and (CAPTURE_MODE!='key' or kind in {'entry','lobby','rules1','catastrophe','shelter','briefing','round1','speaking','discussion3','vote','runoff','elimination','threat','final','plan'}):
             p.screenshot(path=str(f),full_page=False); screenshots.append(str(f))
         tags=f'{kind}/{id}'
         if vals['scrollW']>vals['width']+1: failures.append(tags+' document horizontal overflow')
@@ -334,10 +334,17 @@ def run(n, pw):
                 shot('threat',s)
                 # focus preservation with advice edit on host when other player submits
                 p=pgs[0];sync(p,s);p.locator('textarea').fill('Сохранить воду и проверить вентиляцию.')
+                assert p.evaluate("()=>document.querySelector('[data-key=advice]').getBoundingClientRect().bottom<=document.querySelector('nav').getBoundingClientRect().top")
+                p.locator('[data-key=resources]').click()
+                p.locator('dialog .plan-source summary').first.click()
+                p.locator('dialog [data-key^="resource-pick:"]').first.click()
+                assert p.locator('.plan-resource').count()==1
                 p.locator('textarea').focus(); act(1,'advice',value='Сохранить запасы')
                 sync(p,st());assert p.locator('textarea').input_value()=='Сохранить воду и проверить вентиляцию.'
                 assert p.evaluate("document.activeElement.tagName")=='TEXTAREA'
                 browser_click(0,'advice')
+                until(p,"()=>!!v.me?.planCard")
+                assert not st(1).get('planCards')
                 for i in range(2,n):
                     if st(i)['me'].get('canAdvise'):act(i,'advice',value='Проверить фильтры и воду')
             elif phase=='final':
@@ -345,6 +352,19 @@ def run(n, pw):
                 assert len(s['survivors'])==n//2
                 assert len(s['results'])==n-n//2
                 assert len(s['highlights'])==n
+                ids=[st(i)['mine'] for i in range(n)]
+                assert s['planCards'][ids[0]]['playerId']==s['players'][0]['id']
+                assert not tv.evaluate("()=>Object.keys(v.advice).length")
+                assert pgs[0].locator('[data-key^="support-plan:"]').count()==n-1
+                browser_click(0,'support-plan:'+ids[1])
+                until(pgs[0],"()=>!!v.me.supportedPlan")
+                assert not st()['plans']['counts']
+                for i in range(1,n):act(i,'support-plan',targetId=ids[0])
+                assert st()['plans']['leaders']==[ids[0]]
+                shot('plan',st())
+                assert tv.locator('.broadcast-plan.resolved').count()==1
+                assert not tv.evaluate("()=>document.body.textContent.includes('проверить вентиляцию')")
+                assert pgs[0].locator('.plan-winner').count()==1
                 if WINTER:
                     act(0,'lobby');sync(pgs[0],st());assert st()['config']['newYear'];pgs[0].locator('[data-key=settings]').click();pgs[0].locator('[data-key="set:newYear"]').click();until(pgs[0],"()=>v?.config?.newYear===false");pgs[0].locator('dialog[open] [data-key=close]').click();shot('neutral-return',st())
                 success=not errors and not failures

@@ -135,7 +135,21 @@ async function run(n, t) {
   assert.equal(state.survivors.length,Math.floor(n/2));
   assert.equal(outside,Math.ceil(n/2));
   assert.equal(state.results.length,outside);
-  assert.equal(Object.keys(state.advice).length,n);
+  assert.deepEqual(state.advice,{});
+  assert.equal(state.planCards,undefined);
+  assert.equal(state.plans.total,n);
+  const ids=[...byId.keys()];
+  for(const p of phones)assert.equal(Object.keys((await get(p)).advice).length,n);
+  for(let i=0;i<n;i++){
+    const chosen=ids[i?0:1];
+    const phone=await cmd(phones[i],"support-plan",{targetId:chosen});
+    assert.equal(phone.me.supportedPlan,chosen);
+    assert.equal(state.plans.submitted,i+1);
+    assert.equal(state.endorsements,undefined);
+    if(i<n-1)assert.deepEqual(state.plans.counts,{});
+  }
+  assert.deepEqual(state.plans.leaders,[ids[0]]);
+  assert.equal(state.plans.counts[ids[0]],n-1);
   assert.equal(state.goalResults.length,Math.ceil(n/3));
   assert.equal(state.deadline,null);
   for(const p of phones) assert.equal((await get(p)).goalResults.length,state.goalResults.length);

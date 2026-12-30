@@ -406,6 +406,7 @@ const server = http.createServer(async (req, res) => {
                   "pause",
                   "resume",
                   "lobby",
+                  "close-plans",
                   "kick",
                 ].includes(a.type)
                 ? host
@@ -429,9 +430,15 @@ const server = http.createServer(async (req, res) => {
           res.writeHead(204);
           return res.end();
         }
+        const projected=view(s,mine);
+        if(!mine&&projected.phase==="final"){
+          // Written advice stays on joined phones, even in network responses.
+          projected.advice={};
+          delete projected.planCards;
+        }
         return res.end(
           JSON.stringify({
-            ...view(s, mine),
+            ...projected,
             roomInstanceId: s.id,
             mine,
             tv,

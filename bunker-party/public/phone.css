@@ -208,3 +208,29 @@ html:has(body.phone){scroll-padding-block-start:calc(100px + env(safe-area-inset
 .phone .phone-verdict-personal{display:flex;align-items:center;gap:8px;padding:9px;background:#16221f;border-left:2px solid #adbd87;color:#e0e9ce!important;font-weight:600}
 .phone .phone-verdict-personal.expelled{background:#2c2523;border-color:#cc8b6d;color:#f4d0b1!important}
 .phone .phone-verdict-personal .glyph{width:24px;height:24px;flex:none;margin:0}
+
+/* A 320px handset needs the task and send button above the navigation. */
+.phone.threat main:has(nav){padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.phone.threat nav{position:static;transform:none;width:100%;margin:0;box-shadow:none}
+.phone.threat .phone-status{position:static}
+.phone.threat .phone-threat{gap:9px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.phone .phone-threat textarea{width:100%;min-width:0;min-height:4.2em;height:4.4em;font-size:16px;line-height:1.35;resize:vertical;scroll-margin:20px}
+.phone .plan-tools{display:flex;align-items:center;gap:8px;min-width:0}
+.phone .plan-tools button,.phone .plan-board button{min-height:44px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.phone .plan-tools output{white-space:nowrap;font-size:11px;color:var(--mobile-muted)}
+.phone .plan-attach{flex:1;min-width:0;padding:6px;color:var(--mobile-gold);border:1px dashed #caac71aa;background:#141e22}
+.phone .plan-detach{padding:5px;font-size:12px}
+.phone .plan-source{border-bottom:1px solid #71818855;padding:4px 0}
+.phone .plan-source summary{color:var(--mobile-ink);padding:12px 0;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+.phone .plan-source small{color:var(--mobile-gold);font-size:11px;margin-left:10px}
+.phone .plan-source button{padding:9px;text-align:left;overflow-wrap:anywhere;white-space:normal;margin:3px 0}
+.phone .plan-source button span{margin-bottom:4px}
+.phone .plan-board,.phone .plan-receipt{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.phone .plan-board h3{line-height:1.22;font-size:18px}
+.phone .plan-resource{display:block;color:#ffdc8c;font-size:13px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.phone .plan-board .phone-goal-result p{font-size:15px;white-space:pre-wrap}
+.phone .plan-board .plan-winner{border:1px solid #e8c178;background:#34352d}
+.phone .plan-board .crew-link{width:fit-content;color:var(--mobile-gold);padding:5px 0;background:none;border:none;text-align:left}
+.phone.final #crew{display:grid;gap:8px;scroll-margin-top:78px}
+.phone.final .plan-board [data-key="close-plans"]{font-size:12px;background:none;border:1px solid #788484}
+.phone.final .phone-final{grid-template-columns:minmax(0,1fr)}

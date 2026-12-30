@@ -52,6 +52,7 @@ export function eventSfx(old,v,visibleAbility=null){
     if(v.speakerStage==='speaking')return null;
   }
   if(old.phase!==v.phase&&["vote","runoff","elimination","final"].includes(v.phase))return {vote:"vote",runoff:"tally",elimination:"ballot-close",final:"finale"}[v.phase];
+  if(old.gameId===v.gameId&&old.phase==="final"&&v.phase==="final"&&old.plans?.closed===false&&v.plans?.closed&&v.plans.submitted)return "tally";
   if(visibleAbility){const k=abilitySound(visibleAbility);if(k)return k;}
   if(old.gameId!==v.gameId&&v.phase==='intro')return 'door';
   if(old.phase===v.phase&&v.phase==='discussion'&&v.eligible>0&&old.submitted!==v.submitted&&v.eligible===v.submitted)return 'ready';

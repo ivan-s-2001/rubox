@@ -2175,4 +2175,32 @@ dialog button {
   height:1.04em;
   color:var(--amber);
 }
-.tv .hatch-wheel {transform-origin:48px 48px}
+.tv .hatch-seal {
+  display:inline-block;
+  background: url("/hatch.png") 100% 100% / 400% 400% no-repeat;
+  filter:drop-shadow(0 .08em .06em #0c1114a6);
+}
+.tv.threat .hatch-seal{width:3.85em;height:3.85em;background-position:0 0}
+.tv.threat .broadcast-threat{max-width:min(65%,40em);gap:1em}
+.tv .alarm-label,.tv .broadcast-uplink{display:flex;align-items:center;gap:.8em}
+.tv .alarm-label .broadcast-siren{width:2em;height:2em}
+.tv .alarm-label .broadcast-kicker{margin:0;text-shadow:0 2px 6px #000}
+.tv .broadcast-threat > p{max-width:39ch;font-size:1.26em;line-height:1.35}
+.tv .broadcast-uplink{margin-top:.55em}
+.tv .broadcast-uplink > div{display:grid;gap:.32em;min-width:0}
+.tv .broadcast-uplink b{font:600 1.18em/1.16 Oswald,sans-serif;color:var(--paper)}
+.tv .broadcast-uplink span:not(.hatch-seal){font-size:.87em;text-shadow:0 2px 5px #000}
+.tv .uplink-lights{margin-top:.18em;display:flex;gap:.22em;max-width:19em}
+.tv .uplink-lights i{flex:1;height:.28em;background:#7d8c8f68;border:1px solid #fff3}
+.tv .uplink-lights i.received{background:var(--good);box-shadow:0 0 .45em #86e3bb6b}
+.tv .broadcast-plan{display:flex;gap:.85em;align-items:center;justify-content:space-between;margin-top:.36em;padding:.6em .8em;border-left:.16em solid var(--amber);background:#111b20e6;font-size:.95em;text-align:left;overflow-wrap:anywhere}
+.tv .broadcast-plan b{min-width:0;color:var(--paper)}
+.tv .broadcast-plan strong{color:var(--amber);white-space:nowrap;font:600 1.18em/1.2 Oswald,sans-serif}
+.tv .broadcast-plan .broadcast-count{font-size:1.2em}
+.tv .broadcast-plan.resolved{border-color:var(--good)}
+.tv .broadcast-plan.resolved strong{color:var(--good)}
+.tv.final .broadcast-goals:has(> p):has(.broadcast-plan){width:100%;max-width:100%;justify-self:stretch}
+.tv.final .broadcast-goals:has(.broadcast-plan) > p{display:none}
+.tv.final .broadcast-goals:has(> p) .broadcast-plan{margin:0 auto;width:fit-content;max-width:100%}
+.tv.final .broadcast-goals:has(.broadcast-goal:nth-of-type(5)) .broadcast-plan{font-size:.83em}
+

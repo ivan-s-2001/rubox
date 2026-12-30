@@ -20,6 +20,10 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dispatcher-wav
+          path: bunker-party/voicebank/dispatcher/*.wav
       - run: npm run test:lan
       - run: node desktop/prepare.mjs
       - run: node --test bunker-party/transport.test.mjs bunker-party/winter.test.mjs bunker-party/winter-assets-http.test.mjs
@@ -72,3 +76,56 @@ jobs:
         with:
           name: finale-proof
           path: qa/
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node desktop/prepare.mjs
+      - run: npm ci --prefix desktop --no-audit --no-fund
+      - run: npm run --prefix desktop dist:win -- --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Install and launch the recorded-only build on Windows
+        shell: pwsh
+        run: |
+          $setup=Get-Item desktop/out/Shlyuz-0.7.5-Setup.exe
+          $digest=(Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  $($setup.Name)" | Set-Content -Encoding ascii desktop/out/SHA256SUMS.txt
+          $run=Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($run.ExitCode -ne 0) {throw "Installer exit $($run.ExitCode)"}
+          $exe=Get-ChildItem "$env:LOCALAPPDATA/Programs" -Filter 'Шлюз.exe' -Recurse | Select-Object -First 1
+          if (!$exe -or $exe.VersionInfo.ProductVersion -notmatch '^0\.7\.5') {throw 'Expected version 0.7.5'}
+          $resources=Join-Path $exe.Directory.FullName 'resources'
+          if (Test-Path "$resources/voice-runtime") {throw 'Unexpected live engine'}
+          if (@(Get-ChildItem "$resources/app.asar.unpacked/voicebank/dispatcher" -Filter '*.wav').Count -ne 22) {throw 'Incomplete dispatcher'}
+          $game=Start-Process -FilePath $exe.FullName -PassThru
+          $base='http://127.0.0.1:8787'
+          $ok=$false
+          for ($i=0; $i -lt 60; $i++) {
+            try {
+              $v=Invoke-RestMethod "$base/api" -Headers @{'X-Screen'='tv'} -TimeoutSec 2
+              if($v.tv -and $v.narration.enabled -and $v.narration.source -eq 'built-in') {$ok=$true;break}
+            } catch {}
+            Start-Sleep -Milliseconds 500
+          }
+          if (!$ok) {throw 'Expected offline TV with recorded bank'}
+          $env:RUBOX_LIVE_BASE=$base
+          $env:RUBOX_REAL_LAN='1'
+          node --test bunker-party/transport.test.mjs bunker-party/winter-assets-http.test.mjs
+          if ($LASTEXITCODE -ne 0) {throw 'Installed game failed'}
+          if (!$game.CloseMainWindow() -or !$game.WaitForExit(20000)) {throw 'Game did not exit cleanly'}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shlyuz-0.7.5-Windows
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            desktop/out/Shlyuz-0.7.5-Setup.exe
+            desktop/out/SHA256SUMS.txt

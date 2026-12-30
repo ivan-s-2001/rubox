@@ -2,7 +2,7 @@
 // another player's private hand, writes state directly, or calls network/LLM.
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 const pick=(xs,key)=>xs.length?xs[hash(key)%xs.length]:null;
-const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","advice"]);
+const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","advice","support-plan"]);
 const safeAbility=(opt)=>({...(typeof opt?.targetId==="string"?{targetId:opt.targetId}:{}),...(typeof opt?.categoryId==="string"?{categoryId:opt.categoryId}:{})});
 function chooseVote(v,me,choices,key){
   const protect=me.goal?.kind==="together"||me.goal?.kind==="sponsor"?me.goal.targetId:null;
@@ -54,6 +54,12 @@ function policy(v,id,used){
         const text=pick(["Распределим обязанности по открытым навыкам и проверим запасы.","Составим план помощи обеим группам и проверим связь.","Сначала оценим ресурсы, затем договоримся о порядке действий.","Предлагаю восстановить связь и распределить запасы по потребности."],key);
         return {type:"advice",value:text};
       }return null;
+    case "final": {
+      if(!me.canSupportPlan)return null;
+      const options=Object.keys(v.advice).filter(author=>author!==id);
+      const targetId=pick(options,key+"plan");
+      return targetId?{type:"support-plan",targetId}:null;
+    }
     default:return null; // Only the human host can advance rules, defense, results.
   }
 }
@@ -67,7 +73,7 @@ export function createBotController({fast=false,seed="ru-box-test",clock=Date.no
   function tick({publicView,viewFor,send,now=clock()}){
     if(closed)return 0;
     let v=publicView();
-    if(v.phase==="rules"||v.phase==="final"||v.paused){reset();return 0;}
+    if(v.phase==="rules"||(v.phase==="final"&&!v.plans?.total)||v.plans?.closed||v.paused){reset();return 0;}
     if(v.phaseId!==phase){reset();phase=v.phaseId;}
     const botIds=(v.roster??[]).filter(p=>p.bot===true).map(p=>p.id);
     let count=0;
