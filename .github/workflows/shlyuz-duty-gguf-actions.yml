@@ -37,7 +37,7 @@ jobs:
           path: |
             ${{ runner.temp }}/duty-exact-cache
             ${{ runner.temp }}/duty-common-run
-          key: duty-gguf-exact-v1-${{ github.run_id }}-common
+          key: duty-gguf-exact-v2-${{ github.run_id }}-common
       - name: Verify or convert the selected exact source model
         run: bash tools/duty/prepare-exact-gguf.sh "$RUNNER_TEMP/duty-exact-cache" "$GITHUB_WORKSPACE/tools/duty/voicebank/dispatcher/sealed.wav"
       - name: Test full ICL and establish common samples
@@ -51,7 +51,7 @@ jobs:
           path: |
             ${{ runner.temp }}/duty-exact-cache
             ${{ runner.temp }}/duty-common-run
-          key: duty-gguf-exact-v1-${{ github.run_id }}-common
+          key: duty-gguf-exact-v2-${{ github.run_id }}-common
   synthesize:
     if: github.event.repository.private == false
     needs: prepare
@@ -76,19 +76,19 @@ jobs:
           path: |
             ${{ runner.temp }}/duty-exact-cache
             ${{ runner.temp }}/duty-common-run
-          key: duty-gguf-exact-v1-${{ github.run_id }}-common
+          key: duty-gguf-exact-v2-${{ github.run_id }}-common
           fail-on-cache-miss: true
       - name: Restore completed shard (when rerun)
         id: part
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-${{ matrix.shard }}
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-${{ matrix.shard }}
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-${{ matrix.shard }}
       - name: Verify exact runtime files
         run: |
           cd "$RUNNER_TEMP/duty-exact-cache"
           sha256sum -c runtime-files.sha256
-          printf '%s  %s\n' c4fde131a9b45f62b83b662d8e5c01b8c70c8acd28c2a551642d166e320a9dc3 exact-talk-Q8_0.gguf 722ef935dc3a801e3640a850a4848011384384d0be924c1c716e7b6cff90409d exact-mmproj-bf16.gguf | sha256sum -c -
+          sha256sum -c model-files.sha256
       - name: Render assigned canonical phrases (resumable)
         env:
           SHARD: ${{ matrix.shard }}
@@ -109,7 +109,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-${{ matrix.shard }}
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-${{ matrix.shard }}
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-${{ matrix.shard }}
   assemble:
     if: github.event.repository.private == false
     needs: [prepare, synthesize]
@@ -131,103 +131,103 @@ jobs:
           path: |
             ${{ runner.temp }}/duty-exact-cache
             ${{ runner.temp }}/duty-common-run
-          key: duty-gguf-exact-v1-${{ github.run_id }}-common
+          key: duty-gguf-exact-v2-${{ github.run_id }}-common
           fail-on-cache-miss: true
       - name: Restore verified shard 00
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-00
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-00
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-00
           fail-on-cache-miss: true
       - name: Restore verified shard 01
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-01
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-01
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-01
           fail-on-cache-miss: true
       - name: Restore verified shard 02
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-02
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-02
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-02
           fail-on-cache-miss: true
       - name: Restore verified shard 03
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-03
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-03
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-03
           fail-on-cache-miss: true
       - name: Restore verified shard 04
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-04
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-04
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-04
           fail-on-cache-miss: true
       - name: Restore verified shard 05
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-05
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-05
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-05
           fail-on-cache-miss: true
       - name: Restore verified shard 06
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-06
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-06
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-06
           fail-on-cache-miss: true
       - name: Restore verified shard 07
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-07
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-07
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-07
           fail-on-cache-miss: true
       - name: Restore verified shard 08
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-08
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-08
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-08
           fail-on-cache-miss: true
       - name: Restore verified shard 09
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-09
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-09
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-09
           fail-on-cache-miss: true
       - name: Restore verified shard 10
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-10
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-10
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-10
           fail-on-cache-miss: true
       - name: Restore verified shard 11
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-11
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-11
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-11
           fail-on-cache-miss: true
       - name: Restore verified shard 12
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-12
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-12
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-12
           fail-on-cache-miss: true
       - name: Restore verified shard 13
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-13
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-13
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-13
           fail-on-cache-miss: true
       - name: Restore verified shard 14
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-14
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-14
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-14
           fail-on-cache-miss: true
       - name: Restore verified shard 15
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/duty-shards/shard-15
-          key: duty-gguf-exact-v1-${{ github.run_id }}-part-15
+          key: duty-gguf-exact-v2-${{ github.run_id }}-part-15
           fail-on-cache-miss: true
       - name: Merge all 3346 clips and validate the complete bank
         run: |

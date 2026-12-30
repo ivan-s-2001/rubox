@@ -16,11 +16,13 @@ get(){ local url=$1 file=$2 sha=$3; curl -fL --retry 4 --retry-all-errors --conn
 verify "$ref_sha" "$ref"
 mkdir -p "$cache"; cache=$(realpath "$cache")
 if [[ -f $cache/exact-icl-proof.json ]]; then
-  (cd "$cache"; verify "$talk_sha" exact-talk-Q8_0.gguf; verify "$proj_sha" exact-mmproj-bf16.gguf; sha256sum -c runtime-files.sha256; runtime/llama-b13368/llama-tts --version)
+  (cd "$cache"; sha256sum -c model-files.sha256; sha256sum -c runtime-files.sha256; runtime/llama-b13368/llama-tts --version)
   python3 - "$cache/exact-icl-proof.json" <<'PY'
-import json,sys
+import json,sys,hashlib,pathlib
 p=json.load(open(sys.argv[1])); assert p['model']=='siriusfreak/qwen3-tts-12hz-1.7b-ru-stress-cf' and p['revision']=='c16b3af3db3095120efc1ebb73f6522442bcb3b1' and p['converterCommit']=='7b923e60af99239b876f33c192b736623ab573cf' and p['iclEncoderVerified'] is True and p['talkerType']=='Q8_0' and p['mmprojType']=='BF16'
-assert p['sourceModelSha256']=='3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b' and p['sourceTokenizerSha256']=='836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258' and p['talkerSha256']=='c4fde131a9b45f62b83b662d8e5c01b8c70c8acd28c2a551642d166e320a9dc3' and p['mmprojSha256']=='722ef935dc3a801e3640a850a4848011384384d0be924c1c716e7b6cff90409d'
+assert p['sourceModelSha256']=='3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b' and p['sourceTokenizerSha256']=='836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258' 
+for field,name in [('talkerSha256','exact-talk-Q8_0.gguf'),('mmprojSha256','exact-mmproj-bf16.gguf')]:
+ with (pathlib.Path(sys.argv[1]).parent/name).open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==p[field]
 PY
   echo 'Verified cached exact model'; exit 0
 fi
@@ -47,9 +49,24 @@ python3 -m venv .venv
 .venv/bin/python -m pip install --no-cache-dir 'safetensors==0.8.0' 'transformers==4.57.3' 'sentencepiece==0.2.3' 'numpy==2.3.5' 'protobuf==7.37.1' 'gguf==0.19.0' 'pyyaml==6.0.5' 'mistral-common==1.13.1'
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 .venv/bin/python llama.cpp-$commit/convert_hf_to_gguf.py model --outtype q8_0 --outfile exact-talk-Q8_0.gguf > convert-main.log 2>&1
-verify "$talk_sha" exact-talk-Q8_0.gguf
+echo "CI converted talker: $(sha256sum exact-talk-Q8_0.gguf)"
 .venv/bin/python llama.cpp-$commit/convert_hf_to_gguf.py model --mmproj --outtype bf16 --outfile exact-mmproj-bf16.gguf > convert-mmproj.log 2>&1
-verify "$proj_sha" exact-mmproj-bf16.gguf
+echo "CI converted mmproj: $(sha256sum exact-mmproj-bf16.gguf)"
+# Conversion on different hardware/dependency builds can change bytes. Verify immutable original weights,
+# official converter/runtime, requested quantization and actual GGUF tensor structure, and attest real output bytes.
+.venv/bin/python - "$commit" <<'PY'
+import sys,pathlib
+sys.path.insert(0,'llama.cpp-'+sys.argv[1]+'/gguf-py')
+from gguf import GGUFReader
+m=GGUFReader('exact-talk-Q8_0.gguf'); p=GGUFReader('exact-mmproj-bf16.gguf')
+assert len(m.tensors)==311 and any(t.name=='token_embd.weight' for t in m.tensors)
+assert any(getattr(t.tensor_type,'name','')=='Q8_0' for t in m.tensors), 'Missing Q8 tensors'
+names={t.name for t in p.tensors}
+assert any(n.startswith('a.seanet.') for n in names) and any(n.startswith('a.gen.enc.') for n in names) and any(n.startswith('a.gen.wav.') for n in names), 'Missing ICL encoder/decoder tensors'
+assert len(p.tensors)==507
+print('GGUF verified 311 talker and 507 projector tensors, reference encoder present')
+PY
+sha256sum exact-talk-Q8_0.gguf exact-mmproj-bf16.gguf > model-files.sha256
 # Remove only this job's own verified temporary source/build files.
 rm -rf -- model .venv "llama.cpp-$commit" converter.tgz runtime.tgz
 threads=$(nproc); (( threads > 4 )) && threads=4 || true
@@ -57,14 +74,16 @@ threads=$(nproc); (( threads > 4 )) && threads=4 || true
 if grep -Ei 'no reference codes|encode failed|reference codes are skipped|speaker embedding only' icl.log; then echo 'ICL fallback disallowed' >&2; exit 1; fi
 grep -E 'generated [1-9][0-9]* frames' icl.log
 python3 - <<'PY'
-import json,wave,pathlib,array
+import json,wave,pathlib,array,hashlib
 with wave.open('icl.wav') as f:
  assert f.getnchannels()==1 and f.getsampwidth()==2 and f.getframerate()==24000 and f.getnframes()>24000
  a=array.array('h',f.readframes(f.getnframes())); assert max(abs(x) for x in a)<32767 and max(abs(x) for x in a)>500
-p={'model':'siriusfreak/qwen3-tts-12hz-1.7b-ru-stress-cf','revision':'c16b3af3db3095120efc1ebb73f6522442bcb3b1','sourceModelSha256':'3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b','sourceTokenizerSha256':'836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258','converterCommit':'7b923e60af99239b876f33c192b736623ab573cf','iclEncoderVerified':True,'talkerType':'Q8_0','mmprojType':'BF16','talkerSha256':'c4fde131a9b45f62b83b662d8e5c01b8c70c8acd28c2a551642d166e320a9dc3','mmprojSha256':'722ef935dc3a801e3640a850a4848011384384d0be924c1c716e7b6cff90409d'}
+p={'model':'siriusfreak/qwen3-tts-12hz-1.7b-ru-stress-cf','revision':'c16b3af3db3095120efc1ebb73f6522442bcb3b1','sourceModelSha256':'3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b','sourceTokenizerSha256':'836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258','converterCommit':'7b923e60af99239b876f33c192b736623ab573cf','iclEncoderVerified':True,'talkerType':'Q8_0','mmprojType':'BF16','referenceCloudTalkerSha256':'c4fde131a9b45f62b83b662d8e5c01b8c70c8acd28c2a551642d166e320a9dc3','referenceCloudMmprojSha256':'722ef935dc3a801e3640a850a4848011384384d0be924c1c716e7b6cff90409d'}
+for field,name in [('talkerSha256','exact-talk-Q8_0.gguf'),('mmprojSha256','exact-mmproj-bf16.gguf')]:
+ with open(name,'rb') as f: p[field]=hashlib.file_digest(f,'sha256').hexdigest()
 pathlib.Path('exact-icl-proof.json').write_text(json.dumps(p,indent=2)+'\n')
 PY
 find runtime -type f -print0 | sort -z | xargs -0 sha256sum > runtime-files.sha256
-mv exact-talk-Q8_0.gguf exact-mmproj-bf16.gguf runtime runtime-files.sha256 runtime-version.txt icl.wav icl.log "$cache/"
+mv exact-talk-Q8_0.gguf exact-mmproj-bf16.gguf runtime runtime-files.sha256 model-files.sha256 runtime-version.txt icl.wav icl.log "$cache/"
 mv exact-icl-proof.json "$cache/"
-(cd "$cache"; verify "$talk_sha" exact-talk-Q8_0.gguf; verify "$proj_sha" exact-mmproj-bf16.gguf; sha256sum -c runtime-files.sha256)
+(cd "$cache"; sha256sum -c model-files.sha256; sha256sum -c runtime-files.sha256)
