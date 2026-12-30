@@ -74,6 +74,144 @@ export const AUDIO_MANIFEST=Object.freeze({
     "shelter"
   ],
   "phaseProfile": "v2",
+  "effectProfile": "v3",
+  "musicProfile": "cinematic",
+  "phaseMusicCinematic": {
+    "lobby": {
+      "key": "cosmic",
+      "startSec": 8,
+      "idleLufs": -27.5,
+      "duckDb": -11,
+      "playerDuckDb": -5
+    },
+    "rules": {
+      "key": "cosmic",
+      "startSec": 8,
+      "idleLufs": -27.5,
+      "duckDb": -11,
+      "playerDuckDb": -5
+    },
+    "catastrophe": {
+      "startSec": 0,
+      "idleLufs": -28.5,
+      "duckDb": -11.5,
+      "playerDuckDb": -5
+    },
+    "shelter": {
+      "key": "climate",
+      "startSec": 16,
+      "idleLufs": -29.3,
+      "duckDb": -10.3,
+      "playerDuckDb": -5
+    },
+    "round": {
+      "key": "climate",
+      "startSec": 16,
+      "idleLufs": -29.3,
+      "duckDb": -10.3,
+      "playerDuckDb": -5
+    },
+    "reveal": {
+      "key": "climate",
+      "startSec": 16,
+      "idleLufs": -29.3,
+      "duckDb": -10.3,
+      "playerDuckDb": -5
+    },
+    "discussion": {
+      "key": "mystery",
+      "startSec": 32,
+      "idleLufs": -33.3,
+      "duckDb": -7.6,
+      "playerDuckDb": -1.5
+    },
+    "defense": {
+      "key": "mystery",
+      "startSec": 32,
+      "idleLufs": -33.3,
+      "duckDb": -7.6,
+      "playerDuckDb": -1.5
+    },
+    "vote": {
+      "key": "tension",
+      "startSec": 0,
+      "idleLufs": -26.9,
+      "duckDb": -10.6,
+      "playerDuckDb": -3
+    },
+    "runoff": {
+      "key": "tension",
+      "startSec": 0,
+      "idleLufs": -26.9,
+      "duckDb": -10.6,
+      "playerDuckDb": -3
+    },
+    "elimination": {
+      "key": "cosmic",
+      "startSec": 68,
+      "idleLufs": -30.5,
+      "duckDb": -11,
+      "playerDuckDb": -5
+    },
+    "threat": {
+      "key": "conflict",
+      "startSec": 54,
+      "idleLufs": -26.6,
+      "duckDb": -11,
+      "playerDuckDb": -5
+    },
+    "final": {
+      "key": "technology",
+      "startSec": 12,
+      "idleLufs": -28.3,
+      "duckDb": -11,
+      "playerDuckDb": -5
+    }
+  },
+  "sfxVariantsV3": {
+    "profession": [
+      "sfx-profession-v4.ogg",
+      "sfx-profession-v5.ogg",
+      "sfx-profession-v6.ogg"
+    ],
+    "ability-reveal": [
+      "sfx-ability-reveal-v4.ogg",
+      "sfx-ability-reveal-v5.ogg",
+      "sfx-ability-reveal-v6.ogg"
+    ],
+    "ability-change": [
+      "sfx-ability-change-v4.ogg",
+      "sfx-ability-change-v5.ogg",
+      "sfx-ability-change-v6.ogg"
+    ],
+    "vote": [
+      "sfx-vote-v4.ogg",
+      "sfx-vote-v5.ogg",
+      "sfx-vote-v6.ogg"
+    ],
+    "eliminated": [
+      "sfx-eliminated-v4.ogg",
+      "sfx-eliminated-v5.ogg",
+      "sfx-eliminated-v6.ogg"
+    ]
+  },
+  "sfxDurationSecV3": {
+    "sfx-profession-v4.ogg": 0.9773,
+    "sfx-profession-v5.ogg": 1.05,
+    "sfx-profession-v6.ogg": 1.06,
+    "sfx-ability-reveal-v4.ogg": 1.42,
+    "sfx-ability-reveal-v5.ogg": 1.43,
+    "sfx-ability-reveal-v6.ogg": 1.7,
+    "sfx-ability-change-v4.ogg": 1.02,
+    "sfx-ability-change-v5.ogg": 0.9973,
+    "sfx-ability-change-v6.ogg": 1.06,
+    "sfx-vote-v4.ogg": 0.8893,
+    "sfx-vote-v5.ogg": 0.7873,
+    "sfx-vote-v6.ogg": 0.8373,
+    "sfx-eliminated-v4.ogg": 2.24,
+    "sfx-eliminated-v5.ogg": 2.15,
+    "sfx-eliminated-v6.ogg": 2.26
+  },
   "phaseMusicV2": {
     "lobby": "lobby-airlock",
     "rules": "lobby-airlock",

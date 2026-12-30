@@ -17,11 +17,22 @@ test('LAN audio settings whitelist, no unknown field/injection',()=>{
 });
 test('all 30 scenarios mapped to local CC0 score, distinct phases, no continuous noise',()=>{
  for(let i=1;i<=30;i++){const id=String(i).padStart(2,'0'),v={phase:'intro',introBeat:'catastrophe',scenario:{id}};const x=sceneAudio(v,AUDIO_MANIFEST);assert.equal(x.music,'/audio/music-'+AUDIO_MANIFEST.scenarioMusic[id]+'.ogg');assert.equal(x.ambience,null);}
- assert.equal(sceneAudio({phase:'vote'},AUDIO_MANIFEST).music,'/audio/music-vote-countdown.ogg');assert.equal(sceneAudio({phase:'vote'},{...AUDIO_MANIFEST,phaseProfile:'legacy'}).music,'/audio/music-tension.ogg');assert.equal(sceneAudio({phase:'reveal',speakerStage:'speaking'},AUDIO_MANIFEST).playerSpeaking,true);assert.equal(sceneAudio({phase:'reveal',speakerStage:'announcing'},AUDIO_MANIFEST).playerSpeaking,false);
- assert.equal(sceneAudio({phase:'lobby'},AUDIO_MANIFEST).music,'/audio/music-lobby-airlock.ogg');assert.equal(sceneAudio({phase:'lobby'},{...AUDIO_MANIFEST,phaseProfile:'legacy'}).music,'/audio/music-climate.ogg');assert.equal(sceneAudio({phase:'final'},AUDIO_MANIFEST).music,'/audio/music-technology.ogg');
+ assert.equal(sceneAudio({phase:'vote'},AUDIO_MANIFEST).music,'/audio/music-tension.ogg');assert.equal(sceneAudio({phase:'vote'},{...AUDIO_MANIFEST,phaseProfile:'legacy',musicProfile:'legacy'}).music,'/audio/music-tension.ogg');assert.equal(sceneAudio({phase:'reveal',speakerStage:'speaking'},AUDIO_MANIFEST).playerSpeaking,true);assert.equal(sceneAudio({phase:'reveal',speakerStage:'announcing'},AUDIO_MANIFEST).playerSpeaking,false);
+ assert.equal(sceneAudio({phase:'lobby'},AUDIO_MANIFEST).music,'/audio/music-cosmic.ogg');assert.equal(sceneAudio({phase:'lobby'},{...AUDIO_MANIFEST,phaseProfile:'legacy',musicProfile:'legacy'}).music,'/audio/music-climate.ogg');assert.equal(sceneAudio({phase:'final'},AUDIO_MANIFEST).music,'/audio/music-technology.ogg');
  assert.equal(new Set(["lobby","reveal","discussion","vote","final"].map(phase=>sceneAudio({phase},AUDIO_MANIFEST).music)).size,5);assert.equal(DEFAULT_AUDIO.ambience,0);assert(DEFAULT_AUDIO.music<100);
 });
 test('mobile projection never constructs AudioContext nor fetches',async()=>{
  let made=0;const m=createAudioMixer({Context:class{constructor(){made++}},fetchAudio:async()=>{throw Error('fetch prohibited')}});
  await m.sync({tv:false,phase:'vote',audioSettings:DEFAULT_AUDIO});assert.equal(made,0);m.close();
+});
+
+test('v3 per-effect headroom and voice/player/pause/mute invariants at maximum sliders',()=>{
+ const max={...DEFAULT_AUDIO,master:100,music:100,ambience:100,sfx:100,voice:100};
+ const base=audioLevels(max,{conversation:true}),up=audioLevels(max,{conversation:true,effectEmphasis:true});
+ assert.ok(Math.abs(up.sfx/base.sfx-10**(.2))<1e-8);assert.ok(up.sfx*.78+up.music*.65+up.ambience*.65<.4);
+ for(const scenario of [{speaking:true},{playerSpeaking:true},{paused:true},{}]){
+  const flags=Object.keys(scenario).length?{conversation:true,...scenario}:scenario;
+  assert.deepEqual(audioLevels(max,{...flags,effectEmphasis:true}),audioLevels(max,flags));
+ }
+ assert.deepEqual(audioLevels({...max,muted:true},{conversation:true,effectEmphasis:true}),audioLevels({...max,muted:true},{conversation:true}));
 });

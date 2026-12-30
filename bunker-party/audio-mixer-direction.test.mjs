@@ -135,3 +135,41 @@ test('ability overlay includes actual authored and fallback durations plus bound
  }
  assert.equal(abilityPresentationMs({effectKind:'unknown'},AUDIO_MANIFEST,true),1800);
 });
+
+test('opt-in v3: active discussion effect lifts only SFX, voice stays exact with natural tail and effect completion',async()=>{
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`),base={tv:true,gameId:'g',phase:'discussion',phaseId:'d'},event={id:'a',effectKind:'swap'};
+ const f=fixture({m:{...manifest,enabled:false,phaseProfile:'v2',effectProfile:'v3'}});
+ await f.mixer.sync(base);const idle=f.mixer.state().levels;near(idle.sfx,.65*.25);near(f.nodes[4].gain.value,idle.sfx);
+ await f.mixer.sync({...base,abilityEvents:[event]},event.id);await settle();const lifted=f.mixer.state().levels;
+ near(lifted.sfx,.65*.25*10**(.2));near(f.nodes[4].gain.value,lifted.sfx);
+ for(const k of ['master','music','ambience','voice'])near(lifted[k],idle[k]);
+ const a=f.mixer.createVoiceElement();await a.play();const speaking=f.mixer.state().levels;
+ near(speaking.sfx,.65*.24);near(f.nodes[4].gain.value,speaking.sfx);near(speaking.voice,.95);near(speaking.music,.42*.8*.20);
+ const i=f.nodes.indexOf(f.medias[0].n);near(f.nodes[i+2].gain.value,VOICE_CORE_GAIN);near(f.nodes[i+6].gain.value,.25);near(f.nodes[i+10].gain.value,.16);
+ a.emit('ended');near(f.mixer.state().levels.sfx,speaking.sfx);await new Promise(r=>setTimeout(r,1100));near(f.mixer.state().levels.sfx,lifted.sfx);near(f.nodes[4].gain.value,lifted.sfx);
+ f.sources[0].finish();near(f.mixer.state().levels.sfx,idle.sfx);near(f.nodes[4].gain.value,idle.sfx);f.mixer.close();
+});
+test('v3 pending/failed/stale cue never boosts; mute, phase change, private/ready and default profile restore baseline',async()=>{
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`),base={tv:true,gameId:'g',phase:'discussion',phaseId:'d'},event={id:'a',effectKind:'swap'},m={...manifest,enabled:false,phaseProfile:'v2',effectProfile:'v3'},idle=.65*.25;
+ const f=fixture({m,defer:true});await f.mixer.sync(base);await f.mixer.sync({...base,abilityEvents:[event]},event.id);await settle();near(f.mixer.state().levels.sfx,idle);
+ f.mixer.setSettings({muted:true});f.pending.shift()();await settle();assert.equal(f.starts.length,0);near(f.mixer.state().levels.sfx,idle);assert.equal(f.mixer.state().levels.master,0);
+ f.mixer.setSettings({muted:false});near(f.mixer.state().levels.sfx,idle);f.mixer.close();
+ for(const profile of [undefined,'v3']){
+  const z=fixture({m:{...m,effectProfile:profile,sfx:[...m.sfx,'ability-private','ready']}});await z.mixer.sync({...base,eligible:2,submitted:0});
+  const privateEvent={id:'p',effectKind:'peek'};await z.mixer.sync({...base,abilityEvents:[privateEvent],eligible:2,submitted:0},privateEvent.id);await settle();near(z.mixer.state().levels.sfx,idle);z.sources[0].finish();
+  await z.mixer.sync({...base,eligible:2,submitted:2});await settle();near(z.mixer.state().levels.sfx,idle);z.sources[1].finish();
+  await z.mixer.sync({...base,abilityEvents:[event],eligible:2,submitted:2},event.id);await settle();near(z.mixer.state().levels.sfx,idle*(profile==='v3'?10**(.2):1));
+  await z.mixer.sync({...base,phase:'defense',phaseId:'b'});near(z.mixer.state().levels.sfx,idle);assert.equal(z.active.size,0);z.mixer.close();
+ }
+});
+
+test('physical V3 chooses only new distinct material for covered cues, while previous profiles and other categories retain original pool',()=>{
+ const a=createSfxPicker(AUDIO_MANIFEST,()=>.9);
+ const physical=Array.from({length:6},()=>a('ability-reveal'));
+ assert.equal(new Set(physical.slice(0,3)).size,3);
+ assert(physical.every(x=>/v[456]\.ogg$/.test(x)));
+ for(let i=1;i<physical.length;i++)assert.notEqual(physical[i],physical[i-1]);
+ assert.match(a('health'),/v[123]\.ogg$/);
+ const old=createSfxPicker({...AUDIO_MANIFEST,effectProfile:'v2'},()=>.9);assert.match(old('ability-reveal'),/v[123]\.ogg$/);
+ assert(abilityPresentationMs({effectKind:'reveal'},AUDIO_MANIFEST,false)>=2450);
+});

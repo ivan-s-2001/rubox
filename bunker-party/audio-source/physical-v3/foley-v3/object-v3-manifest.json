@@ -1,0 +1,60 @@
+{
+  "method": "Original procedural virtual foley; no third-party recordings; follows repository license. Candidate audition only, not integrated.",
+  "files": {
+    "profession": {
+      "file": "sfx-profession-object-v3.ogg",
+      "duration_s": 1.12,
+      "peak_dBFS": -8.09,
+      "rms_dBFS": -25.34,
+      "tail10ms_rms_dBFS": -120.0,
+      "sha256": "27322ba0beb7950fee24b9685c949b9b5b0446b9462f6ee7d5467701f8269262",
+      "bytes": 18294,
+      "description": "Heavy dossier: cardboard pulled across table, folded sheets fan open, soft palm press; continuous motion before a single muted closure.",
+      "seed": 5169165414797267919
+    },
+    "ability-reveal": {
+      "file": "sfx-ability-reveal-object-v3.ogg",
+      "duration_s": 1.38,
+      "peak_dBFS": -9.79,
+      "rms_dBFS": -23.61,
+      "tail10ms_rms_dBFS": -116.66,
+      "sha256": "d730b26dd71931f03cc3fdfe453b45772aafefa2320531a714913a131a93b407",
+      "bytes": 21604,
+      "description": "Mechanical archive drawer: catch disengages, weight rolls across metal rails, sealed paper rubs, metal rests.",
+      "seed": 4098236909544056734
+    },
+    "ability-change": {
+      "file": "sfx-ability-change-object-v3.ogg",
+      "duration_s": 1.2,
+      "peak_dBFS": -8.37,
+      "rms_dBFS": -26.9,
+      "tail10ms_rms_dBFS": -120.0,
+      "sha256": "3a9a3187a27f06215872403fb5bfb2e40dc8af63aede06e1a821e385be9711cb",
+      "bytes": 19609,
+      "description": "Paper exchanged: two textured card slides cross, fold bends, replacement dossier settles; no recurring latch clacks.",
+      "seed": 8113247221765867628
+    },
+    "vote": {
+      "file": "sfx-vote-object-v3.ogg",
+      "duration_s": 0.8573333333333333,
+      "peak_dBFS": -10.08,
+      "rms_dBFS": -26.55,
+      "tail10ms_rms_dBFS": -100.07,
+      "sha256": "96b0a4c6a385b9dc4d625225e02c57713e547fc71754883eee1aa9722d0d597b",
+      "bytes": 15263,
+      "description": "Pencil stroke on folded ballot, paper drops into cloth-lined metal slot, soft settle.",
+      "seed": 1741427090706575743
+    },
+    "eliminated": {
+      "file": "sfx-eliminated-object-v3.ogg",
+      "duration_s": 2.3,
+      "peak_dBFS": -7.53,
+      "rms_dBFS": -22.23,
+      "tail10ms_rms_dBFS": -120.0,
+      "sha256": "1046f35dfa57dc2f33275af46f78af0662d6b76f4b2e91ad3fc7bbfaeed58695",
+      "bytes": 31604,
+      "description": "Heavy hatch: track release, hydraulic motion of metal mass, pressure release, closed steel resonates then decays.",
+      "seed": 9619472753742714171
+    }
+  }
+}
