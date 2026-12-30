@@ -337,6 +337,7 @@ const server = http.createServer(async (req, res) => {
             }
           }else if(a.type==="audio-preview"){
             if(id!==leader||a.phaseId!==view(s).phaseId||view(s).phase!=="lobby"||!audioPreviewAvailable)throw Error("Прослушивание Дежурного доступно ведущему в лобби после установки банка");
+            if(audioSettings.muted||!audioSettings.master||!audioSettings.voice)throw Error("Включите звук и громкость диктора");
             if(Date.now()<audioPreviewUntil)throw Error("Тестовая фраза уже воспроизводится");
             audioPreviewRevision++;audioPreviewUntil=Date.now()+8000;s.revision++;
           }else if(a.type==="audio-settings"){

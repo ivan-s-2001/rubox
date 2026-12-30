@@ -19,6 +19,7 @@ const collective=['','одного','двоих','троих','четверых'
 const numberUnit=(n,unit)=>{n=Number(n);return words(n)+' '+unit;};
 export function speechText(input){
  return normalize(input)
+ .replace(/\bVR-зал/gu,'Зал виртуальной реальности')
  .replace(/с 1000 литров/gu,'с тысячью литров')
  .replace(/с 2015 года/gu,'с две тысячи пятнадцатого года')
  .replace(/3D/giu,'трёхмерной')
@@ -121,6 +122,7 @@ export function planForStudio(compiled,{sourceRoot}={}){
    const legacy=generatePlan(sourceRoot);
    for(const row of legacy.segments){
      if(!['room','risk','duration','shelter','label'].includes(row.kind))continue;
+     if(/^family(?: \(требуется ремонт\))?[.,;]?$/iu.test(row.text))continue; // implementation key, not a generated room
      if(row.kind==='duration'&&/^\d+ (?:лет|год)/u.test(row.text)&&Number(row.text.match(/^\d+/u)[0])>49)continue;
      if(row.kind==='shelter'&&/^Убежище рассчитано/u.test(row.text))continue;
      add(row.text,'classic-'+row.kind,{},false,row.renderText);

@@ -559,7 +559,7 @@ export function createNarrator({enabled=false, nicknames=false, natural=false, c
       emitAbilities();return;
     }
     emitAbilities();
-    if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(authoredEvent(v,"ready"),v,v.gameId+"|ready|"+stage);}
+    if(v.phase==="discussion" && v.eligible>0 && v.submitted===v.eligible && readyRound!==stage){readyRound=stage;emit(authoredEvent(v,"ready"),v,v.gameId+"|ready|"+stage,true);}
   }
   return {observe,setEnabled,setNicknames,completeCue,snapshot:()=>({revision,enabled,nicknames,cue:cue?{...cue}:null}),close:()=>{closed=true;clear();}};
 }

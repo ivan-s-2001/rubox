@@ -15,6 +15,7 @@ const bankDir=join(desktop,'voicebank');
 await rm(bankDir,{recursive:true,force:true});await mkdir(bankDir,{recursive:true});
 if(process.env.SHLYUZ_DUTY_BANK_DIR){
  const input=process.env.SHLYUZ_DUTY_BANK_DIR,checked=inspectVerifiedDutyBank(input);
+ if(process.env.GITHUB_SHA&&checked.profile.sourceCommit!==process.env.GITHUB_SHA)throw Error('Bank source commit differs from installer source');
  for(const name of checked.files)await copyFile(join(input,name),join(bankDir,name));
  console.log('Verified new Duty bank:',checked.profile.count,'clips');
 }

@@ -648,6 +648,7 @@ bunker-party/
 ├── DIRECTOR-CONTRACT.md
 ├── dispatcher.json
 ├── dispatcher.mjs
+├── download-qwen-duty.py
 ├── duty-bank-loader.mjs
 ├── duty-bank-loader.test.mjs
 ├── duty-pools.mjs
@@ -682,10 +683,17 @@ bunker-party/
 ├── phone-actions.test.py
 ├── phone-direction.test.py
 ├── phone-special-target.test.py
+├── prepare-duty-stress.py
+├── prepare-duty-stress.test.py
 ├── presentation-hold.test.mjs
+├── qwen-duty-smoke-plan.py
+├── qwen-duty-worker.py
+├── qwen-duty-worker.test.py
 ├── README.md
 ├── rebrand-fixtures.mjs
 ├── reconnect-stamp.test.mjs
+├── render-duty-bank.py
+├── render-duty-bank.test.py
 ├── reveal-ui.test.mjs
 ├── room-icons.test.mjs
 ├── RU-STRESS-REVIEW.md
@@ -708,6 +716,9 @@ bunker-party/
 ├── transport.test.mjs
 ├── tv-ability-fixtures.mjs
 ├── UX.md
+├── verify-duty-bank.mjs
+├── verify-duty-desktop.mjs
+├── voice-ability-order-http.test.mjs
 ├── voice-accent.py
 ├── voice-accent.test.py
 ├── voice-bank-coverage.test.mjs

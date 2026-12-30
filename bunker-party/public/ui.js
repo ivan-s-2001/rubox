@@ -341,15 +341,15 @@ function narrationControl() {
     '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>'+(ph==="lobby"?btn("narration-nicknames",art(n.nicknames?"w02":"w03")+(n.nicknames?"Озвучивать игровые имена: да":"Озвучивать игровые имена: нет"),"wide",n.nicknamesSupported===false)+"<p class=\"hint\">"+(n.nicknamesSupported===false?"В готовых записях нет игровых имён. Имена видны на экране.":"Произносятся короткие русские игровые имена; никакой передачи во внешние сервисы.")+"</p>":"");
 }
 const voiceFxDefaults={voiceSpace:66,voiceMetal:45,voicePresence:40};
-const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Громкость диктора",voiceSpace:"Пространство",voiceMetal:"Радио и металл",voicePresence:"Плотность голоса"};
-const audioDescriptions={voiceSpace:"Гул и отражения бетонного убежища",voiceMetal:"Окрас старого громкоговорителя",voicePresence:"Акцент на низких и средних частотах"};
+const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Громкость диктора",voiceSpace:"Пространство",voiceMetal:"Радио и металл",voicePresence:"Чёткость голоса"};
+const audioDescriptions={voiceSpace:"Гул и отражения бетонного убежища",voiceMetal:"Окрас старого громкоговорителя",voicePresence:"Подчёркивает разборчивость речи"};
 let audioPending={},audioSendTimer=0;
 function audioValue(id){return audioPending[id]??v.audioSettings?.[id]??voiceFxDefaults[id]??100;}
 function audioSlider(id){const label=audioLabels[id],value=audioValue(id),fx=Object.hasOwn(voiceFxDefaults,id);
  return '<label class="audio-level"><span>'+label+'<output>'+value+'%</output></span>'+(fx?'<small>'+audioDescriptions[id]+'</small>':'')+'<input type="range" min="0" max="100" step="'+(fx?'1':'5')+'" data-audio-level="'+id+'" aria-label="'+label+'" value="'+value+'"></label>';
 }
 function previewState(){
- const available=v?.audioPreviewAvailable===true,wait=Number(v?.audioPreviewUntil)>Date.now()+offset,muted=v?.audioSettings?.muted===true;
+ const available=v?.audioPreviewAvailable===true,wait=Number(v?.audioPreviewUntil)>Date.now()+offset,muted=v?.audioSettings?.muted===true||v?.audioSettings?.voice===0||v?.audioSettings?.master===0;
  return {disabled:!available||wait||muted,label:wait?"Проба запрошена…":"Прослушать голос",hint:!available?"Проба пока недоступна: нет готовой записи.":muted?"Включите звук, чтобы услышать пример.":wait?"Запрос отправлен на телевизор. Ползунки можно менять.":"Короткий пример прозвучит на телевизоре. Можно менять обработку во время пробы."};
 }
 function refreshPreviewControl(){if(!boss||ph!=="lobby")return;const button=modal.querySelector('[data-key="audio-preview"]'),hint=modal.querySelector('.audio-preview-hint');if(!button)return;const p=previewState();button.disabled=p.disabled;if(button.textContent!==p.label)button.textContent=p.label;if(hint&&hint.textContent!==p.hint)hint.textContent=p.hint;}
@@ -845,9 +845,10 @@ function scheduleApprovedFinal(){
   if(approvedFinalTimer||v.phase!=="final")return;
   const game=v.gameId, goals=v.goalResults||[], hasPlan=!!v.plans?.closed, awards=(v.highlights||[]).some(x=>x.firstPicks>0||x.applause>0||x.votesAgainst>0);
   if(!goals.length&&!hasPlan&&!awards)return;
-  approvedFinalTimer=setTimeout(()=>{
+  const nextBeat=()=>{
     approvedFinalTimer=0;
     if(v.phase!=="final"||v.gameId!==game)return;
+    if(v.voiceGate?.active&&v.voiceGate.phaseId===v.phaseId){approvedFinalTimer=setTimeout(nextBeat,400);return;}
     if(!approvedFinalBeat) {
       approvedFinalBeat=goals.length?"goals":awards?"honours":"plan";approvedFinalPage=0;
     }else if(approvedFinalBeat==="goals"&&approvedFinalPage+1<Math.ceil(goals.length/8)){
@@ -858,7 +859,8 @@ function scheduleApprovedFinal(){
       approvedFinalBeat="plan";
     }else{approvedFinalBeat="";approvedFinalPage=0;}
     render(true);syncNarration(v);
-  },approvedFinalBeat?7800:8500);
+  };
+  approvedFinalTimer=setTimeout(nextBeat,approvedFinalBeat?7800:8500);
 }
 function renderApprovedTV(){
   const api=window.ShlyuzApproved;

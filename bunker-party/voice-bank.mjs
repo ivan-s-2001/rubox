@@ -5,7 +5,7 @@ import {join,dirname} from "node:path";
 import {gunzip} from "node:zlib";
 import {promisify} from "node:util";
 const unzip=promisify(gunzip);
-const MAX_TEXT=1600,MAX_WAV=8*1024*1024,MAX_PACK=1024*1024*1024,MAX_MANIFEST=8*1024*1024,MAX_SHARD=1536*1024;
+const MAX_TEXT=1600,MAX_WAV=8*1024*1024,MAX_MANIFEST=8*1024*1024,MAX_SHARD=1536*1024,MAX_SHARDS=1024,MAX_PACK=MAX_SHARD*MAX_SHARDS;
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 export const normalize=t=>String(t??"").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Cs}<>]/gu," ").replace(/\s+/gu," ").trim().replace(/м²/gu,"квадратных метров").replace(/°C/gu,"градусов Цельсия");
@@ -46,7 +46,7 @@ function loadIndex(manifestPath,packPath){
  const clips=new Map(),segments=new Map(),shards=new Map(),cursor=new Map();
  let total=0;
  if(sharded){
-  if(!Array.isArray(m.shards)||m.shards.length<1||m.shards.length>1024)throw Error("Неверный список частей банка");
+  if(!Array.isArray(m.shards)||m.shards.length<1||m.shards.length>MAX_SHARDS)throw Error("Неверный список частей банка");
   for(let i=0;i<m.shards.length;i++){
    const x=m.shards[i],file="voice-"+String(i).padStart(4,"0")+".bin";
    if(x.file!==file||!Number.isInteger(x.bytes)||x.bytes<1||x.bytes>MAX_SHARD||statSync(join(packPath||dirname(manifestPath),file)).size!==x.bytes)throw Error("Неверная часть банка");
