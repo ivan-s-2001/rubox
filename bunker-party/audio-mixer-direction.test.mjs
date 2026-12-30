@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createAudioMixer,createSfxPicker,stagedSfx,smoothLoopSeam,assetGain,MUSIC_TRIM_DB,voiceRoomMix} from './public/audio-mixer.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {createAudioMixer,createSfxPicker,stagedSfx,smoothLoopSeam,assetGain,MUSIC_TRIM_DB,VOICE_CORE_GAIN,voiceRoomMix} from './public/audio-mixer.js';
 const settle=async()=>{for(let i=0;i<8;i++)await new Promise(r=>setImmediate(r));};
 const manifest={enabled:true,phaseMusic:{lobby:'climate',discussion:'anomaly',vote:'tension',elimination:'cosmic'},sfxEnabled:true,sfx:['ballot-close','eliminated','ability-change','rules','round','discussion','shelter','door','dossier','profession'],sfxVariants:{'ballot-close':['sfx-ballot-close-v1.ogg','sfx-ballot-close-v2.ogg','sfx-ballot-close-v3.ogg'],'eliminated':['sfx-eliminated-v1.ogg'],'ability-change':['sfx-ability-change-v1.ogg'],'rules':['sfx-rules-v1.ogg'],'discussion':['sfx-discussion-v1.ogg'],'profession':['sfx-profession-v1.ogg','../../x.ogg','sfx-eliminated-v1.ogg']}};
 function fixture({defer=false,m=manifest}={}){
@@ -36,7 +36,23 @@ test('calibrated music trim replaces RMS normalization; authored variants retain
  assert.equal(assetGain(buf(.02),'sfx','/audio/sfx-profession-v1.ogg'),1);
  assert.ok(assetGain(buf(.8),'sfx','/audio/sfx-profession-v1.ogg')*.8<=.560001);
  assert.ok(assetGain(buf(.02),'sfx')>1);
- const dry=voiceRoomMix(66);assert.ok(dry.dry>=.74&&dry.wet<=.17&&dry.reflection<=.04);
+
+});
+test('approved Control 13 and v2 are distinct selectable room presets',async()=>{
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+ const legacy=voiceRoomMix(66),v2=voiceRoomMix(66,'v2');
+ assert.deepEqual(legacy,voiceRoomMix(66,'legacy'));
+ for(const [k,v] of Object.entries({dry:.54,band:.46,wet:.255,reflection:.0714}))near(legacy[k],v);
+ for(const [k,v] of Object.entries({dry:.75,band:.25,wet:.16,reflection:.0352}))near(v2[k],v);
+ for(const profile of ['legacy','v2']){
+  assert.deepEqual(voiceRoomMix(0,profile),{dry:1,band:0,wet:0,reflection:0});
+  assert.deepEqual(voiceRoomMix(200,profile),voiceRoomMix(100,profile));
+  const f=fixture({m:{...manifest,phaseProfile:profile}}),a=f.mixer.createVoiceElement();await a.play();
+  const i=f.nodes.indexOf(f.medias[0].n);const values=voiceRoomMix(66,profile);
+  near(f.nodes[i+1].gain.value,values.dry);near(f.nodes[i+2].gain.value,profile==='v2'?VOICE_CORE_GAIN:1);
+  near(f.nodes[i+6].gain.value,values.band);near(f.nodes[i+10].gain.value,values.wet);near(f.nodes[i+14].gain.value,values.reflection);
+  f.mixer.close();
+ }
 });
 test('circular seam bridge preserves loop length and removes discontinuity without touching interior',()=>{
  const d=new Float32Array(96000);d.fill(.1);d.fill(-.15,95000);const mid=d[48000],before=Math.abs(d[0]-d.at(-1)),buf={length:d.length,sampleRate:32000,numberOfChannels:1,getChannelData:()=>d};

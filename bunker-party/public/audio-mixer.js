@@ -11,7 +11,13 @@ const buses=Object.keys(BUS_MAX);
 // A dry centered voice plus a parallel filtered announcement branch and dark
 // vault early reflections. Dense tail is an impulse response only, never played
 // as ambience. Per-cue graph is destroyed immediately on begin/skip.
-export function voiceRoomMix(percent){const f=Math.max(0,Math.min(100,Number(percent)||0))/100,band=Math.min(.38,.25*f/.66),wet=Math.min(.24,.16*f/.66);return {dry:1-band,band,wet,reflection:wet*.22};}
+// Legacy is the approved Control 13 profile. V2 opens the direct voice for
+// the alternate score, without silently changing callers of this function.
+export function voiceRoomMix(percent,profile='legacy'){
+  const f=Math.max(0,Math.min(100,Number(percent)||0))/100;
+  if(profile==='v2'){const band=Math.min(.38,.25*f/.66),wet=Math.min(.24,.16*f/.66);return {dry:1-band,band,wet,reflection:wet*.22};}
+  const band=Math.min(.55,.46*f/.66),wet=Math.min(.34,.255*f/.66);return {dry:1-band,band,wet,reflection:wet*.28};
+}
 export function roomImpulse(rate,channel=0){
   const pre=.072,rt=1.18,ir=new Float32Array(Math.ceil(rate*(pre+rt)));let seed=(5912+channel*173)>>>0;
   const rnd=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return ((seed>>>0)/4294967296)*2-1;};
@@ -165,7 +171,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const values=audioLevels(settings,{speaking:!!voiceOwner,playerSpeaking:scene?.playerSpeaking,conversation:scene?.conversation,paused:scene?.paused}),t=ctx.currentTime;
     ramp(master.gain,values.master,t,duration);
     for(const b of buses)ramp(nodes[b].gain,values[b],t,duration);
-    if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);}
+    if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace,manifest.phaseProfile):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);}
   }
   async function load(path){
     if(!path||!allowedPath.test(path)||!ctx||closed)return null;
@@ -272,7 +278,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const a=makeAudio(),originalPlay=a.play.bind(a),originalPause=a.pause.bind(a);
     const owner=++voiceSeq;let source=null,active=false,serial=0,chain=[],tailTimer=0,fadeTimer=0;
     function wire(){
-      source??=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=VOICE_CORE_GAIN;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null;
+      source??=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=manifest.phaseProfile==='v2'?VOICE_CORE_GAIN:1;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null;
       try{if(ctx.createConvolver&&ctx.createBuffer&&ctx.createBiquadFilter){
         const filter=(type,hz)=>{const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=hz;chain.push(f);return f;};
         const bh=filter('highpass',250),bl=filter('lowpass',3500),peak=filter('peaking',1600);peak.gain.value=2.4;peak.Q.value=1;band=ctx.createGain();chain.push(band);source.connect(bh);bh.connect(bl);bl.connect(peak);peak.connect(band);band.connect(sum);
