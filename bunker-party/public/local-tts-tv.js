@@ -1,7 +1,7 @@
 // Passive TV only. Never invoke browser/cloud/system synthesis.
 export function createTVNarration({ fetchAudio=fetch,createAudio=()=>new Audio(),urls=URL,
   reportPlayback=event=>fetch('/tts-playback',{method:'POST',headers:{'X-Screen':'tv','Content-Type':'application/json'},body:JSON.stringify(event),cache:'no-store'}).catch(()=>{}),
-  setTimer=setTimeout,clearTimer=clearTimeout,tailMs=1050,
+  setTimer=setTimeout,clearTimer=clearTimeout,tailMs=1050,onPlayback=()=>{},
   newPlaybackId=()=>globalThis.crypto?.randomUUID?.()??("p"+Date.now().toString(36)+Math.random().toString(36).slice(2))
 }={}) {
   let key='', serial=0, controller=null, audio=null, url=null, tail=0, retiring=null;
@@ -28,6 +28,7 @@ export function createTVNarration({ fetchAudio=fetch,createAudio=()=>new Audio()
       if(event==='started'){if(started)return;started=true;}
       else terminal=true;
       if(typeof context.cueId!=='string'||typeof context.phaseId!=='string')return;
+      try{onPlayback({event,...context});}catch{}
       try{Promise.resolve(reportPlayback({event,...context})).catch(()=>{});}catch{}
     };
     const fail=()=>{if(token===serial&&!terminal){publish('error');stop();}};

@@ -40,7 +40,7 @@ function startTVAudio(){
     tvAbilityDwellMs=(event,winter)=>m.abilityPresentationMs(event,a.AUDIO_MANIFEST,winter);
     return m.createAudioMixer({manifest:a.AUDIO_MANIFEST});
   }).catch(()=>null);
-  narrationPlayback=Promise.all([import("/local-tts-tv.js"),mix]).then(([m,instance])=>instance?m.createTVNarration({createAudio:()=>instance.createVoiceElement()}):null).catch(()=>null);
+  narrationPlayback=Promise.all([import("/local-tts-tv.js"),mix]).then(([m,instance])=>instance?m.createTVNarration({createAudio:()=>instance.createVoiceElement(),onPlayback:tvCinematicPlayback}):null).catch(()=>null);
 }
 startTVAudio();
 if(screenTV){for(const event of ["pointerdown","keydown"])document.addEventListener(event,()=>{void audioMixer?.then(m=>m?.unlock());});}
@@ -106,6 +106,11 @@ function syncNarration(data) {
   markTVPublicFields(data);
   const seq=++narrativeSerial;clearTimeout(narrativeTimer);
   const c=data.narrator?.cue;
+  if(tvCinematic&&!tvCinematic.ending&&!tvCinematic.cueId&&data.narrator?.enabled===true&&c?.phaseId===tvCinematic.phaseId&&tvCueKeys(data).includes(c.cueKey)){
+    const slate=tvCinematic;slate.cueId=c.id;
+    const hold=slate.node.dataset.cinematicKind==="card-open"?1400:2000;
+    clearTimeout(tvCinematicTimer);tvCinematicTimer=setTimeout(endTVCinematic,Math.max(0,slate.opened+hold-performance.now()));
+  }
   const visibleAbilityCue=x=>x?.cueKey!=="bunker.ability.used"||(!!x.publicEventId&&main.querySelector(".broadcast-ability[data-ability-id]")?.dataset.abilityId===x.publicEventId);
   const cue=data.narrator?.enabled===true&&c?.phaseId===data.phaseId&&tvCueKeys(data).includes(c.cueKey)&&visibleAbilityCue(c)?c:null;
   const instruction=main.querySelector(".broadcast-instruction");
@@ -1177,10 +1182,80 @@ function tvReactions(box,now) {
     }
   }
 }
+/* A film-style title slate is a cosmetic layer, never a game phase.
+   It is mounted outside main so same-shot patching never restarts it.
+   No slate is mounted on reconnect, ballots, defense or a speaker's turn.
+   A special-card event takes precedence; pause/phase changes clear instantly. */
+let tvCinematic=null,tvCinematicTimer=0;
+function clearTVCinematic(settle=false){
+  clearTimeout(tvCinematicTimer);tvCinematicTimer=0;
+  if(!tvCinematic)return;
+  tvCinematic.node.remove();tvCinematic=null;
+  if(settle&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    if(ph!=="round"){if(ph!=="final")tvCinematography();return;}
+    const enter=(el,from,delay,duration=320)=>el?.animate([{opacity:0,transform:from},{opacity:1,transform:"translate(0,0)"}],{duration,delay,fill:"backwards",easing:"cubic-bezier(.16,1,.3,1)"});
+    enter(main.querySelector(".broadcast-roundno"),"translateX(-30px)",0);
+    enter(main.querySelector(".broadcast-discovery"),"translateX(32px)",85,350);
+    const rows=[...main.querySelectorAll(".broadcast-discovery .unit")],step=Math.min(65,250/Math.max(1,rows.length-1));
+    rows.forEach((el,i)=>enter(el,"translateX(24px)",180+i*step,280));
+    enter(main.querySelector(".winter-room-note"),"translateY(12px)",Math.min(460,220+rows.length*step),270);
+    enter(main.querySelector(".round-directive"),"translateY(20px)",Math.min(530,250+rows.length*step),330);
+  }
+}
+function endTVCinematic(){
+  const c=tvCinematic;if(!c||c.ending)return;c.ending=true;
+  clearTimeout(tvCinematicTimer);
+  c.node.classList.add("cinematic-out");
+  tvCinematicTimer=setTimeout(()=>{if(tvCinematic===c)clearTVCinematic(true);},320);
+}
+function tvCinematicPlayback(ev){
+  const c=tvCinematic;
+  if(!c||c.ending||ev.event!=="started"||ev.phaseId!==c.phaseId||ev.cueId!==c.cueId)return;
+  // Actual audio onset: retain title at least 700 ms after it begins, never
+  // wait indefinitely for audio or delay the next authoritative phase.
+  const card=c.node.dataset.cinematicKind==="card-open";
+  const due=Math.min(c.opened+(card?1700:2300),Math.max(c.opened+(card?900:1250),performance.now()+(card?500:700)));
+  clearTimeout(tvCinematicTimer);tvCinematicTimer=setTimeout(endTVCinematic,Math.max(0,due-performance.now()));
+}
+function tvCinematicSpec(){
+  const beat=ph==="intro"?v.introBeat:ph;
+  if(beat==="reveal"&&v.speakerStage==="announcing"&&tvRevealOpening()){
+    const card=v.lastRevealed?.card;
+    if(card?.revealed===true&&typeof card.text==="string")return {kind:"card-open",kicker:card.title,heading:card.text,detail:ps.find(p=>p.id===v.activeId)?.name||"",card};
+  }
+  const specs={
+    catastrophe:["ЭКСТРЕННОЕ СООБЩЕНИЕ","Катастрофа","Сведения о происшествии","badge09"],
+    shelter:["ОБЪЕКТ ЗАСЕКРЕЧЕН","Убежище","Доступ ограничен","prop04"],
+    briefing:["ПРОТОКОЛ ОТБОРА","Места ограничены",v.capacity+" из "+ps.length+" попадут внутрь","badge05"],
+    discussion:["ОТКРЫТЫЕ ДОСЬЕ","Обсуждение","Слово за вами","prop04"],
+    elimination:["ГОЛОСА ПОДСЧИТАНЫ","Решение принято","Итоги голосования","stamp01"],
+    threat:["ПРОТОКОЛ СПАСЕНИЯ","Последний совет","Решается судьба убежища","badge09"],
+    final:["ОТБОР ЗАВЕРШЁН","Шлюз закрыт","Выжившие и результаты","badge06"]
+  };
+  if(beat==="round")return {kind:beat,kicker:"ПРОТОКОЛ ВЫЖИВАНИЯ",heading:"Раунд "+v.round,detail:"ИЗ "+v.rounds,artKey:"badge05"};
+  if(beat==="rules"&&v.rulesGuide?.page===1)return {kind:beat,kicker:"ПЕРЕД НАЧАЛОМ",heading:"Правила",detail:"Как выжить и попасть внутрь",artKey:v.rulesGuide.illustration};
+  const spec=specs[beat];return spec?{kind:beat,kicker:spec[0],heading:spec[1],detail:spec[2],artKey:spec[3]}:null;
+}
+function syncTVCinematic(shot,newShot){
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(tvCinematic&&(tvCinematic.shot!==shot||v.paused||tvAbilityActive||reduced||(tvCinematic.node.dataset.cinematicKind==="card-open"&&v.speakerStage!=="announcing")))clearTVCinematic();
+  if(!newShot||!tvPreviousFrame||(tvPreviousFrame.gameId!==v.gameId&&tvPreviousFrame.phase!=="lobby")||v.paused||tvAbilityActive||reduced)return;
+  const c=tvCinematicSpec();if(!c)return;
+  const node=document.createElement("div");
+  node.className="broadcast-cinematic";node.dataset.cinematicKind=c.kind;node.setAttribute("aria-hidden","true");
+  node.style.setProperty("--cinematic-image",'url("'+new URL(sceneArt(),location.origin+"/").href+'")');
+  const mark=c.card?icon(c.card):c.kind==="catastrophe"?incident(sc.id):c.kind==="final"?hatchSeal():art(c.artKey);
+  node.innerHTML='<div class="cinematic-panel"><div class="cinematic-kicker">'+esc(c.kicker)+'</div><div class="cinematic-mark">'+mark+'</div><div class="cinematic-heading">'+esc(c.heading)+'</div><div class="cinematic-detail">'+esc(c.detail)+'</div></div>';
+  document.body.appendChild(node);
+  const cue=v.narrator?.cue,expected=v.narrator?.enabled===true&&cue?.phaseId===v.phaseId&&tvCueKeys(v).includes(cue.cueKey);
+  tvCinematic={node,shot,phaseId:v.phaseId,cueId:expected?cue.id:null,opened:performance.now(),ending:false};
+  tvCinematicTimer=setTimeout(endTVCinematic,c.kind==="card-open"?(expected?1400:850):expected?2000:1250);
+}
 function animateTV() {
   const k=tvShotKey(),a=tvCurrentAbility()?.id||"",newShot=k!==tvBeat,opening=tvRevealOpening();
   const speakingNow=tvSameSpeaker()&&tvPreviousFrame.speakerStage==="announcing"&&v.speakerStage==="speaking";
   if(newShot)tvShotOpened=performance.now();
+  syncTVCinematic(k,newShot);
   // Prewarm assets in either motion mode, without touching authoritative game timing.
   warmTVBackdrops();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
