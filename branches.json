@@ -1,0 +1,799 @@
+{
+  "repository": "ivan-s-2001/rubox",
+  "capturedAt": "2026-12-30T22:21:07.368Z",
+  "keep": [
+    "refs/heads/main",
+    "refs/heads/shlyuz-approved-css-next",
+    "refs/heads/shlyuz-duty-bank-check"
+  ],
+  "refs": [
+    {
+      "sha": "3b4750f36a21fff32d8608ff26fcfeeba0b763b8",
+      "ref": "refs/heads/archive-oss-3d-world-2026-12-28"
+    },
+    {
+      "sha": "f2cfaf0e7d55f3a25aa361888a14b3d59e8ea4a9",
+      "ref": "refs/heads/archive-quizboard-world-20261228"
+    },
+    {
+      "sha": "0212cc8ab0764304fa885a6444d0dd9082d8d033",
+      "ref": "refs/heads/archive-rubox-0.2.0-2026-12-28"
+    },
+    {
+      "sha": "b13b3be8c98e7143d8e1ec5a70a0baaeb711b785",
+      "ref": "refs/heads/board-motion-v1-expert"
+    },
+    {
+      "sha": "9ab374f2b04ceda762d2852c9a6365dcf4a4ff02",
+      "ref": "refs/heads/board-portrait-medallions"
+    },
+    {
+      "sha": "19406afc85859318f4016fc25166a4f87d8dbfac",
+      "ref": "refs/heads/board-procedural-independent-qa"
+    },
+    {
+      "sha": "19b1661aa5e207aa071288c03b4b33f2f0bebeb7",
+      "ref": "refs/heads/board-procedural-p1-retest"
+    },
+    {
+      "sha": "d6362130ed989dc4deb0936d1d893fbc3be96734",
+      "ref": "refs/heads/board-scene-direction"
+    },
+    {
+      "sha": "6cf42b21b73e09208d53c9935ae198d657f12d50",
+      "ref": "refs/heads/board-show-next"
+    },
+    {
+      "sha": "5bf00714b4544d07a63c74c0c8cc72fdefcf2dfc",
+      "ref": "refs/heads/board-title-art"
+    },
+    {
+      "sha": "ec27224afa89fcb62379732daca52bf992d899fb",
+      "ref": "refs/heads/board-ux-qa"
+    },
+    {
+      "sha": "78ae68a997b83a029ac9823d2a3ac269de5a4d72",
+      "ref": "refs/heads/bunker-0.5.0-verified"
+    },
+    {
+      "sha": "257f9c2a10436db547c23ff7449a2a4844f45cc2",
+      "ref": "refs/heads/bunker-0.5.1-timed-checkpoint"
+    },
+    {
+      "sha": "11f81da2c12225308ce53671ddadac9a388c5e68",
+      "ref": "refs/heads/bunker-0.5.1-untimed-verified"
+    },
+    {
+      "sha": "710b5855c326d7fa1b519c3c24a699bc7474d874",
+      "ref": "refs/heads/bunker-0.5.1-verified"
+    },
+    {
+      "sha": "4b1de97655d6e528c0a9c84059e5be49ba843662",
+      "ref": "refs/heads/bunker-0.5.2-verified"
+    },
+    {
+      "sha": "e5c40608fd9a25824cd917bbe2596a19b277e125",
+      "ref": "refs/heads/bunker-0.5.3-verified"
+    },
+    {
+      "sha": "4b1de97655d6e528c0a9c84059e5be49ba843662",
+      "ref": "refs/heads/bunker-abilities-next"
+    },
+    {
+      "sha": "710b5855c326d7fa1b519c3c24a699bc7474d874",
+      "ref": "refs/heads/bunker-classic-next"
+    },
+    {
+      "sha": "4d09e8674d4b5fe6a9c35e62b9128a4cf082f820",
+      "ref": "refs/heads/bunker-duty-next"
+    },
+    {
+      "sha": "e5c40608fd9a25824cd917bbe2596a19b277e125",
+      "ref": "refs/heads/bunker-goals-next"
+    },
+    {
+      "sha": "e37ef3a5bf0110367f8cb97ced32b6b6eb97464f",
+      "ref": "refs/heads/bunker-lab-checkpoint"
+    },
+    {
+      "sha": "a08d9c2de250a2aed0a0b2338e08fe9ea06ee4a3",
+      "ref": "refs/heads/bunker-lan-illustrated"
+    },
+    {
+      "sha": "db7391fa320405c56cb3990af0c4e9754765ed48",
+      "ref": "refs/heads/bunker-lan-narration-next"
+    },
+    {
+      "sha": "642f0d5f6b6d172a73bed89ed5497c6556540eba",
+      "ref": "refs/heads/bunker-lan-review-next"
+    },
+    {
+      "sha": "4fb1a3ea719c25f5c282207a4a5cfdc2bf558751",
+      "ref": "refs/heads/bunker-lan-shlyuz-art-next"
+    },
+    {
+      "sha": "3ecba3f911b0c5f287f60ed3f8598efd54bc59b5",
+      "ref": "refs/heads/bunker-lan-shlyuz-finale-next"
+    },
+    {
+      "sha": "a74f622223f54dde17eb387646aa0cb6b0428feb",
+      "ref": "refs/heads/bunker-lan-shlyuz-full-next"
+    },
+    {
+      "sha": "87d1e02ae79f44c503ab1cdedd8893c81ecba8e5",
+      "ref": "refs/heads/bunker-lan-shlyuz-newyear-next"
+    },
+    {
+      "sha": "4621d5839fbf83cdd7219bfe9f4d923b2e0828ad",
+      "ref": "refs/heads/bunker-lan-shlyuz-newyear-v071-next"
+    },
+    {
+      "sha": "e63b497740aecfd25a28bc9b62d0d6129306c65a",
+      "ref": "refs/heads/bunker-lan-shlyuz-newyear-v072-next"
+    },
+    {
+      "sha": "36fdecc218a4031bdd4686cdf78696ea97c520ce",
+      "ref": "refs/heads/bunker-lan-shlyuz-newyear-v073-next"
+    },
+    {
+      "sha": "4af723cc989966322ca5125243f035995c347d9d",
+      "ref": "refs/heads/bunker-lan-shlyuz-newyear-v074-next"
+    },
+    {
+      "sha": "abff30ed525123a40b359dae437f0d31e2185023",
+      "ref": "refs/heads/bunker-lan-shlyuz-next"
+    },
+    {
+      "sha": "980b7f8f7f31caf8d5e5c2cd13f426f315af5899",
+      "ref": "refs/heads/bunker-lan-shlyuz-polish-next"
+    },
+    {
+      "sha": "005ff1e12997b60ab1f386bed27ff2f4cfc3fc17",
+      "ref": "refs/heads/bunker-lan-shlyuz-polish-v068-next"
+    },
+    {
+      "sha": "5945bbcd9c130cd9d4085fb719cb042553a7f82f",
+      "ref": "refs/heads/bunker-lan-shlyuz-polish-v069-next"
+    },
+    {
+      "sha": "1459682ebff84ab36b96e20faf23198a2ec275d4",
+      "ref": "refs/heads/bunker-lan-shlyuz-release-next"
+    },
+    {
+      "sha": "ce1d69733c97657ef0e4072777707f7c27b3da1f",
+      "ref": "refs/heads/bunker-lan-shlyuz-voice-next"
+    },
+    {
+      "sha": "fcf379bb6d2ee832b118c9df3d0d432dc6748b2f",
+      "ref": "refs/heads/bunker-lan-shlyuz-winter-art-next"
+    },
+    {
+      "sha": "e5c40608fd9a25824cd917bbe2596a19b277e125",
+      "ref": "refs/heads/bunker-party-next"
+    },
+    {
+      "sha": "6da8e07c2a3470d1875baa93a768c675cf5cdcc9",
+      "ref": "refs/heads/bunker-shlyuz-v071-crossbrowser-qa"
+    },
+    {
+      "sha": "f53bf82da76d33801f9741d6fe68cfba06caf4f8",
+      "ref": "refs/heads/bunker-shlyuz-v072-crossbrowser-qa"
+    },
+    {
+      "sha": "aa9e9be38a5058f9c1f00329aae4c0a4a5c21da2",
+      "ref": "refs/heads/bunker-shlyuz-v072-webkit-shards-qa"
+    },
+    {
+      "sha": "706fbd2a988503956a565a23cc5b0ad5f21e846c",
+      "ref": "refs/heads/bunker-shlyuz-v073-crossbrowser-shards-qa"
+    },
+    {
+      "sha": "c6cac4ab5df8c48b9c46448b47e7ebb0caaa19b3",
+      "ref": "refs/heads/bunker-shlyuz-v074-crossbrowser-shards-qa"
+    },
+    {
+      "sha": "b7b23d5ab4c1cd8a782773129d520b6e0f0937ec",
+      "ref": "refs/heads/bunker-shlyuz-winter-crossbrowser-qa"
+    },
+    {
+      "sha": "9ef889d8661e92ef827760656c7847219e49bc6f",
+      "ref": "refs/heads/bunker-tv-ability-cards"
+    },
+    {
+      "sha": "d46689014de72fafa074463b8e7e2115d4f2a21a",
+      "ref": "refs/heads/bunker-tv-compact-paging"
+    },
+    {
+      "sha": "ab09667d47127a6d17f4655e04f67dda84edb18f",
+      "ref": "refs/heads/bunker-tv-goal-finale"
+    },
+    {
+      "sha": "cd35bcf6d922100e77499044317b09984370d41f",
+      "ref": "refs/heads/bunker-tv-printed-cards"
+    },
+    {
+      "sha": "c7a18e82aa08b764a0597e6f3268bc9f45ee14c1",
+      "ref": "refs/heads/bunker-winter-editorial-voice-qa"
+    },
+    {
+      "sha": "dca39a6d4433bfef86f6600f2ba5286b743f20cc",
+      "ref": "refs/heads/bunker-winter-voice-qa"
+    },
+    {
+      "sha": "f1b3613348ee4e838cce9b1a282c499e630f2565",
+      "ref": "refs/heads/classic-art-stage-expert"
+    },
+    {
+      "sha": "5108f268055d283676485f205c82dfa4fc01a5e4",
+      "ref": "refs/heads/classic-avatar-reactions-art-a"
+    },
+    {
+      "sha": "f8db10df9dd859a81d48b02c3405851e3b21ceba",
+      "ref": "refs/heads/classic-avatar-reactions-art-b"
+    },
+    {
+      "sha": "dea002d8c61e699e7e268fc8c607c64330741427",
+      "ref": "refs/heads/classic-board-art-v2"
+    },
+    {
+      "sha": "44de1be995ef754b9aaed59fa450ef9eb59bb610",
+      "ref": "refs/heads/classic-board-auction-arm"
+    },
+    {
+      "sha": "f4df4de7ab746f446c7c5e704b5efbdbb4390ea8",
+      "ref": "refs/heads/classic-board-auction-art-v2"
+    },
+    {
+      "sha": "a1c7c37449a2b964b431b1eda11c91468b58129c",
+      "ref": "refs/heads/classic-board-human-actor"
+    },
+    {
+      "sha": "715b370114c5db85cbbea87cf600132dc3df6e91",
+      "ref": "refs/heads/classic-board-human-reactions"
+    },
+    {
+      "sha": "b6aa97c50f822acf3aea0dacca82cd1e721e05d9",
+      "ref": "refs/heads/classic-board-owl-archive"
+    },
+    {
+      "sha": "737f372804be30207612f031f505f22f4a0cfd8b",
+      "ref": "refs/heads/classic-board-procedural-art"
+    },
+    {
+      "sha": "70050aace8d60e5d1c59ca7ec5260e85af0d530a",
+      "ref": "refs/heads/classic-board-procedural-layout"
+    },
+    {
+      "sha": "89e49a9f78e637e0b0970a9618410fad0a48905f",
+      "ref": "refs/heads/classic-board-show-art"
+    },
+    {
+      "sha": "e52233fb72f80bc201553dd78875fff5726d3da1",
+      "ref": "refs/heads/classic-board-status-art"
+    },
+    {
+      "sha": "9f3083099b90a7b94ef41d01bca873db098cbb09",
+      "ref": "refs/heads/classic-character-expert"
+    },
+    {
+      "sha": "b92fff1f8b0708bb7d35eeb3062339d9a3e49f46",
+      "ref": "refs/heads/classic-content-expert"
+    },
+    {
+      "sha": "6c2baa158ba7b51838cc63f922d6784e4d4a66ee",
+      "ref": "refs/heads/classic-host-blocking-expert"
+    },
+    {
+      "sha": "4e70258ead372d7fc8b2e5931b4d907f200f2f55",
+      "ref": "refs/heads/classic-motion-expert"
+    },
+    {
+      "sha": "ff67c499eaf4d21b9aadcdb3b0cd1f0ded7df0e1",
+      "ref": "refs/heads/classic-phone-art-expert"
+    },
+    {
+      "sha": "becf0c02eca17b7abd1ac75e791b065e0516b240",
+      "ref": "refs/heads/classic-phone-expert"
+    },
+    {
+      "sha": "02d9fd19d9841f7b9c7030e8d5430edc88c46a36",
+      "ref": "refs/heads/classic-phone-qa"
+    },
+    {
+      "sha": "2e192553f67e90de94dd865259fb616a2d83dbd3",
+      "ref": "refs/heads/classic-qa-expert"
+    },
+    {
+      "sha": "551c393b56613949d96c61b3fda747ea471d25f7",
+      "ref": "refs/heads/classic-quality"
+    },
+    {
+      "sha": "0b8750a713fc047b716f2c2ecd4c03dd3309045c",
+      "ref": "refs/heads/classic-scene-expert"
+    },
+    {
+      "sha": "05091ed30e8c4b8f09f98b571d20022200d9fc57",
+      "ref": "refs/heads/classic-stage-next"
+    },
+    {
+      "sha": "228d94ce1c658f55a723e5d3e7bd14538305bdae",
+      "ref": "refs/heads/classic-ux-expert"
+    },
+    {
+      "sha": "551c393b56613949d96c61b3fda747ea471d25f7",
+      "ref": "refs/heads/classic-visual-checkpoint"
+    },
+    {
+      "sha": "a6781c1b885a004cec39cce00e0dc7e68f9c52f0",
+      "ref": "refs/heads/classic-voice-assets-v013"
+    },
+    {
+      "sha": "6c69c7f932118d630f184e181d7653c6963984df",
+      "ref": "refs/heads/classic-voice-board-stage"
+    },
+    {
+      "sha": "d4baaadf3d1e3c50e603498be953d3fcd0c61dd3",
+      "ref": "refs/heads/classic-voice-phone-retakes"
+    },
+    {
+      "sha": "b42818e74ebfb947c4219fcd4a210bba5a8fe38b",
+      "ref": "refs/heads/classic-voice-phone-rules"
+    },
+    {
+      "sha": "5aaaffca0931c03775ee3b930c67ef923e9a1b1a",
+      "ref": "refs/heads/classic-voices-content-fixes-v013"
+    },
+    {
+      "sha": "2d45b258e5c9ae537724b13a600fd2b0bbe33d6c",
+      "ref": "refs/heads/classic-voices-full-v013"
+    },
+    {
+      "sha": "de7f520db68b8c8b4022ca745c99c619f9317738",
+      "ref": "refs/heads/classic-voices-prosody-board-v013"
+    },
+    {
+      "sha": "cbba3d24f3755938a25e01142c9f069c9370115e",
+      "ref": "refs/heads/classic-voices-prosody-extra-v013"
+    },
+    {
+      "sha": "5c852c600293d89ba36ac0b691029cd859c15441",
+      "ref": "refs/heads/classic-voices-prosody-v013"
+    },
+    {
+      "sha": "423613a984aab8eae197d25233de32e5243f7f88",
+      "ref": "refs/heads/classic-voices-v013"
+    },
+    {
+      "sha": "07c6dc3a712127cc0c21228a9a627ad1d3ab2cb9",
+      "ref": "refs/heads/content-newyear-creative-packs"
+    },
+    {
+      "sha": "5bb2955319d8d9aeb8d35bc1617e64fb3e566d58",
+      "ref": "refs/heads/docs-reusable-game-qa-gate"
+    },
+    {
+      "sha": "7d69c6aa8d19dedbd13f30d16129ec9513ef29d2",
+      "ref": "refs/heads/factory-mascot-portraits-lab"
+    },
+    {
+      "sha": "c2b57c06954e96987ec2826a0b3232103d7bfebb",
+      "ref": "refs/heads/factory-mascots-approved-lab"
+    },
+    {
+      "sha": "5f18c32173467147f495e7ae4e1e1c47a492c5f1",
+      "ref": "refs/heads/fresh-asset-lab-cohesive-mascots"
+    },
+    {
+      "sha": "fb5780cda84ab3958379d9b930bfc19d8c2c1d18",
+      "ref": "refs/heads/fresh-asset-lab-mascots"
+    },
+    {
+      "sha": "053001f7a93cd07043ad14974a40a53f420e1d64",
+      "ref": "refs/heads/fresh-asset-lab-sculta"
+    },
+    {
+      "sha": "ebfcb8d1fd1d4d4e23f9e9f8c947e89b52e46059",
+      "ref": "refs/heads/fresh-foundation"
+    },
+    {
+      "sha": "df19e8fc91a964965064be00b0cf62af3396ba6e",
+      "ref": "refs/heads/fresh-lab-props"
+    },
+    {
+      "sha": "fc88fc94584703edbb552ac64825b36683346c30",
+      "ref": "refs/heads/fresh-lan-discovery-qa"
+    },
+    {
+      "sha": "52abed0c7759b6fd465ce8b32516a81147d35b5f",
+      "ref": "refs/heads/fresh-na-glaz"
+    },
+    {
+      "sha": "d560653800eb054a813a3db8ec9e8dae536315de",
+      "ref": "refs/heads/fresh-na-glaz-bots"
+    },
+    {
+      "sha": "587754b17fc5790a29b236c297ef6019a4aaebe8",
+      "ref": "refs/heads/fresh-na-glaz-editor"
+    },
+    {
+      "sha": "f0b23db2b625190ccfa64486a2c6de217125c0f3",
+      "ref": "refs/heads/fresh-na-glaz-factory-scene"
+    },
+    {
+      "sha": "e52d58537e24b71838f6e35da1c2d76bde91ff7a",
+      "ref": "refs/heads/fresh-na-glaz-performance-v2"
+    },
+    {
+      "sha": "8eeaddb8a79d6a78acfc4e9ee5197eea984b6ed6",
+      "ref": "refs/heads/fresh-na-glaz-rigid-gpu"
+    },
+    {
+      "sha": "0696630fb9f9901de290875dae7ea10907918a91",
+      "ref": "refs/heads/fresh-na-glaz-rules"
+    },
+    {
+      "sha": "20e188bd0be030314ee8786bdcb2ea80a8ab1470",
+      "ref": "refs/heads/fresh-na-glaz-status-module"
+    },
+    {
+      "sha": "e7292e699545a9a0d084db1862ddb66cbb0acd72",
+      "ref": "refs/heads/fresh-na-glaz-test-bots"
+    },
+    {
+      "sha": "a113c8b0f4a1dacea6d6a898c3d545cc37b27aaf",
+      "ref": "refs/heads/fresh-na-glaz-variety"
+    },
+    {
+      "sha": "4cf1ca565dfec5eb4c2573cbfb6d51e1de78ec8f",
+      "ref": "refs/heads/fresh-na-glaz-variety-rules"
+    },
+    {
+      "sha": "bc02cbe1b7f630e5574c4031da9b0aca0242ad9e",
+      "ref": "refs/heads/fresh-na-glaz-white-tv-rail"
+    },
+    {
+      "sha": "c267b88f59c4618332330c10323475b95d31d4b9",
+      "ref": "refs/heads/fresh-typography-plex"
+    },
+    {
+      "sha": "fb4ed4cf0cf241a5b8a610453ec55381accd3fad",
+      "ref": "refs/heads/fresh-windows-lan-evidence"
+    },
+    {
+      "sha": "8cbc3fa6c4815b198ae5c70e7af884003d56a5b1",
+      "ref": "refs/heads/fresh-windows-packaging"
+    },
+    {
+      "sha": "6b34cd67c2345e01fec930edd353bff085758be0",
+      "ref": "refs/heads/jackbox-study-index"
+    },
+    {
+      "sha": "e851802dc901ce6f8e51e3bed353f81d801859f1",
+      "ref": "refs/heads/jackbox-study-packs1-3"
+    },
+    {
+      "sha": "990241d12b46b8029019cea76743eaaa424398a5",
+      "ref": "refs/heads/jackbox-study-packs10-12"
+    },
+    {
+      "sha": "e7fa668a3c478bea08687921cf7b6b03c5d9b370",
+      "ref": "refs/heads/jackbox-study-packs4-6"
+    },
+    {
+      "sha": "a8262fe6e195e6a807ef855e6c7c8fc994f4769e",
+      "ref": "refs/heads/jackbox-study-packs7-9"
+    },
+    {
+      "sha": "4798720a97c4f3ba815b2d2355f97702cc81cdc7",
+      "ref": "refs/heads/jackbox-study-standalone-art"
+    },
+    {
+      "sha": "908a845743bc65a8169e98ecc2254aee4ceb980c",
+      "ref": "refs/heads/lab-cipher"
+    },
+    {
+      "sha": "be82c7d97c0a7ec40d5d4d3bbea0ee74916fa90d",
+      "ref": "refs/heads/lab-closest-3d-ruler"
+    },
+    {
+      "sha": "3c2b35e5f97bff4f85dc392264035b641c364b20",
+      "ref": "refs/heads/lab-evidence"
+    },
+    {
+      "sha": "21a1a459cdf4c035d6919bd5c56b72d80f0fe8e0",
+      "ref": "refs/heads/lab-mafia-v2"
+    },
+    {
+      "sha": "5d6cd13635540238671a5cc1e2d7ee043f5dd5fa",
+      "ref": "refs/heads/lab-shelter"
+    },
+    {
+      "sha": "aa8e8582ac38a148267a85b7d2c89dccb4762000",
+      "ref": "refs/heads/lab-show-five"
+    },
+    {
+      "sha": "777aa8e77c06c9616b78dbed2d6f2ac6a4462ee3",
+      "ref": "refs/heads/lab-show-survey"
+    },
+    {
+      "sha": "788ca24b3e7d4a1f5d5492ce3e75e9f482ed55de",
+      "ref": "refs/heads/lab-show-visual"
+    },
+    {
+      "sha": "52e33eeacab1aae3956e85d33b09a7cd2ad1483d",
+      "ref": "refs/heads/lab-show-wheel"
+    },
+    {
+      "sha": "21052af2efa09b09290a443645d9177db5a71524",
+      "ref": "refs/heads/lab-telephone"
+    },
+    {
+      "sha": "adafe5550d67f6dfdd47969804cb1c37f5062a9b",
+      "ref": "refs/heads/lab-word-remix"
+    },
+    {
+      "sha": "165828b689e516ea53238e7d11ee3e4f2a3cefaf",
+      "ref": "refs/heads/lab-word-remix-cartoon"
+    },
+    {
+      "sha": "80ab80b05b3712952e69fcca410330d53dee9a1a",
+      "ref": "refs/heads/na-glaz-layered-sound-next"
+    },
+    {
+      "sha": "5eadbf03f2122f60c8653df0b790e7ead85ed953",
+      "ref": "refs/heads/na-glaz-sfx-next"
+    },
+    {
+      "sha": "22d2c8a6529ebf22d274c48e78a2b647d38a9ea8",
+      "ref": "refs/heads/oss-3d-avatar-kit"
+    },
+    {
+      "sha": "2c8559504c22c176fc80059bb7270c138c70e91c",
+      "ref": "refs/heads/oss-3d-next"
+    },
+    {
+      "sha": "1b5dbcf8add61d0718b39ee63282435364bdcd58",
+      "ref": "refs/heads/oss-art-direction-2026"
+    },
+    {
+      "sha": "1d0d73600372e653415ac1b7764425dd9c418f6c",
+      "ref": "refs/heads/oss-baloney-3d-next"
+    },
+    {
+      "sha": "8a0c17676602241fffb12643f6cc4f7020876224",
+      "ref": "refs/heads/oss-baloney-editorial-world"
+    },
+    {
+      "sha": "83be601831e08553112454bc130665c6b3889452",
+      "ref": "refs/heads/oss-baloney-import"
+    },
+    {
+      "sha": "e2414a39a2b9f5142b3a316b74843a3b809fc14d",
+      "ref": "refs/heads/oss-baloney-winter-next"
+    },
+    {
+      "sha": "b797e67c5bff4ca0c2d64d17b4736eb7fe410ef1",
+      "ref": "refs/heads/oss-closest"
+    },
+    {
+      "sha": "1cd97b78bb11946f6104ba16901f57190eb54beb",
+      "ref": "refs/heads/oss-closest-3d"
+    },
+    {
+      "sha": "1c43c79d55b8781745a0cf173267a610589c8abd",
+      "ref": "refs/heads/oss-closest-world"
+    },
+    {
+      "sha": "ed926ee1d85ad1844c50ceba68c45051faf34282",
+      "ref": "refs/heads/oss-doodle-3d"
+    },
+    {
+      "sha": "25336a9bc969ee9747a02533b04dfcb175ed2226",
+      "ref": "refs/heads/oss-doodle-actors"
+    },
+    {
+      "sha": "0ba4b0d947834e642c4f957329242db31a93e6e0",
+      "ref": "refs/heads/oss-doodle-vendor"
+    },
+    {
+      "sha": "f1c0fe0c9162bd56bfc43aaf1597a111389bd598",
+      "ref": "refs/heads/oss-doodle-workbench-2026"
+    },
+    {
+      "sha": "d2cc7a619194635677a68a478e3829fc4346e9aa",
+      "ref": "refs/heads/oss-doodle-world"
+    },
+    {
+      "sha": "9d466615dec86be928f5f835d8f4406d5b0c722e",
+      "ref": "refs/heads/oss-game-skills-3d-workflow"
+    },
+    {
+      "sha": "549ed603f54a8e92a6bc871b8f40f8c6c78849ae",
+      "ref": "refs/heads/oss-new-year-five-player-guide"
+    },
+    {
+      "sha": "0212cc8ab0764304fa885a6444d0dd9082d8d033",
+      "ref": "refs/heads/oss-pack-next"
+    },
+    {
+      "sha": "32f90f912cbe07ed501ab20b223bf0112f642dd4",
+      "ref": "refs/heads/oss-quizboard-browser-test"
+    },
+    {
+      "sha": "969f7cdb5685db96422d875f340fe406c40e7b64",
+      "ref": "refs/heads/oss-quizboard-new-year-content"
+    },
+    {
+      "sha": "41821be9f21683a2b34cb2133101a9100be087bd",
+      "ref": "refs/heads/oss-quizboard-ready"
+    },
+    {
+      "sha": "62bd62ec5d09966d654f44d0e509bd23b6053440",
+      "ref": "refs/heads/oss-quizboard-studio"
+    },
+    {
+      "sha": "55c77d7ed3938b71b00a51c187b763c07bc8db50",
+      "ref": "refs/heads/oss-quizboard-v1"
+    },
+    {
+      "sha": "d3d23e9b4ef115133302038a6584cd54534f7c47",
+      "ref": "refs/heads/oss-quizboard-vendor"
+    },
+    {
+      "sha": "475ccd3e56eb7b7c3726a952229cf8c61df49afc",
+      "ref": "refs/heads/oss-typography-2026"
+    },
+    {
+      "sha": "4d003df972a584321d6edb892362139ce32a8586",
+      "ref": "refs/heads/oss-whoami-3d-stage"
+    },
+    {
+      "sha": "30c81be00dacf6503f5d095ace758a70bfdf92f9",
+      "ref": "refs/heads/oss-whoami-note-edition"
+    },
+    {
+      "sha": "273da4f248b2f92e76af1a90e4453147ba1f37ed",
+      "ref": "refs/heads/oss-whoami-upstream"
+    },
+    {
+      "sha": "2d29ac3aef48c58f179f68bd39af55150290b33d",
+      "ref": "refs/heads/oss-whoami-world"
+    },
+    {
+      "sha": "fce2fd4a6415af726a296a2c3f26f40e9ff637b1",
+      "ref": "refs/heads/oss-winter-content-packs"
+    },
+    {
+      "sha": "01b4f7869d84c225675214d6ffc4acbb93f9b74e",
+      "ref": "refs/heads/publish-verified-rubox-011"
+    },
+    {
+      "sha": "3856a08bfd15f9d7f92ec0147acea7b63dc4affe",
+      "ref": "refs/heads/qa-oss-integration"
+    },
+    {
+      "sha": "d807e6851b476ac81b20c0cf9f9ad726e8e0b17f",
+      "ref": "refs/heads/qa-rubox-011"
+    },
+    {
+      "sha": "f8c6dad4c603908eb555666d93960f53e5040bb4",
+      "ref": "refs/heads/qa-rubox-vector-011"
+    },
+    {
+      "sha": "7a1019969cd3c616ffb4baca227aa57a4d1b2829",
+      "ref": "refs/heads/quizboard-3d-stage"
+    },
+    {
+      "sha": "83daa8cf7bdb3c0c55419f493bcaebcb7acce3da",
+      "ref": "refs/heads/record-v012"
+    },
+    {
+      "sha": "31c698468c6f9875de5e5fccbb7d283bc835672f",
+      "ref": "refs/heads/release-oss-v020"
+    },
+    {
+      "sha": "48857862db27b49be279a8d30a2ae0f7e0ae9163",
+      "ref": "refs/heads/research-ai-production"
+    },
+    {
+      "sha": "3cb1c495bf2b0db3580f7db3d79c50f948950790",
+      "ref": "refs/heads/research-game-ai-pipeline"
+    },
+    {
+      "sha": "d97100942c2701d741ea1458fbb915bdbd453fd0",
+      "ref": "refs/heads/shared-3d-props-cc0"
+    },
+    {
+      "sha": "2ef4c49694e26bb96ecab81e65923ae77174fd49",
+      "ref": "refs/heads/shlyuz-actor-directing-next"
+    },
+    {
+      "sha": "f758f44d22e1e2f1304b1c8dc8bfbce0533010bd",
+      "ref": "refs/heads/shlyuz-audio-polish-next"
+    },
+    {
+      "sha": "2c63795e1c32dd416441ce72a723dbaa48129fbc",
+      "ref": "refs/heads/shlyuz-cinematic-stages-next"
+    },
+    {
+      "sha": "2ef4c49694e26bb96ecab81e65923ae77174fd49",
+      "ref": "refs/heads/shlyuz-dossier-layout-next"
+    },
+    {
+      "sha": "245811c3f10e24fe87504224c1aba33b6561c371",
+      "ref": "refs/heads/shlyuz-duty-gguf-actions"
+    },
+    {
+      "sha": "a448f5971484b7c3af75ec847978bd63b80f1703",
+      "ref": "refs/heads/shlyuz-duty-listen"
+    },
+    {
+      "sha": "2c63795e1c32dd416441ce72a723dbaa48129fbc",
+      "ref": "refs/heads/shlyuz-editorial-broadcast-next"
+    },
+    {
+      "sha": "1db211971eceee79561bb3bf920fe555ddaa9f8e",
+      "ref": "refs/heads/shlyuz-full-artifact-audit"
+    },
+    {
+      "sha": "5a83fbb933bf1e97b33026a7c790b409966e4fe7",
+      "ref": "refs/heads/shlyuz-installer-skin-probe"
+    },
+    {
+      "sha": "d2db4311446d7c41e5ae074cd2ef0b62cd114540",
+      "ref": "refs/heads/shlyuz-live-voice-win-ci"
+    },
+    {
+      "sha": "caceb949db8282c74b7c2266644271ac6ad611cb",
+      "ref": "refs/heads/shlyuz-neutral-browser-compat-proof"
+    },
+    {
+      "sha": "ed53d0a9a8911910c81354fa41239c7d22e2182e",
+      "ref": "refs/heads/shlyuz-neutral-voice-ab-proof"
+    },
+    {
+      "sha": "423df35357e5d6b4594b88b1dc1f077221a8cf7f",
+      "ref": "refs/heads/shlyuz-scene-direction-next"
+    },
+    {
+      "sha": "fd292bf28b50fa9d177b4d130d9c9391a9036d3c",
+      "ref": "refs/heads/shlyuz-scene-installer-next"
+    },
+    {
+      "sha": "f895edd9fabbe8202395e3ab1f0faebd13bf7435",
+      "ref": "refs/heads/studio-v001"
+    },
+    {
+      "sha": "fe55aca2c7f76261e7d731663e139153deb0170d",
+      "ref": "refs/heads/studio-v002"
+    },
+    {
+      "sha": "3414fc02a3c2bf76848d8c70477c9a6b39942a0b",
+      "ref": "refs/heads/studio-workflow-fresh"
+    },
+    {
+      "sha": "60e5f022878ec90bbf5092eeb5d06d5cd47dd41a",
+      "ref": "refs/heads/voice-bayun-v1"
+    },
+    {
+      "sha": "154f682af5221780b9ca730de561d11dffce2ff8",
+      "ref": "refs/heads/voice-pack-verified"
+    },
+    {
+      "sha": "8c17c70b10c38fdcd910f52528a01f55ef9ec65a",
+      "ref": "refs/heads/voice-rubox-01"
+    },
+    {
+      "sha": "6927ad044628bbb1494a5856de58d007b1e1bd64",
+      "ref": "refs/heads/winter-party-lab-checkpoint"
+    },
+    {
+      "sha": "69ce7e6362aa92ec35c94b0eff784d5a7806e655",
+      "ref": "refs/heads/winter-party-lab-next"
+    },
+    {
+      "sha": "8e6cdf5e276911d4f8688094430aec7b5b4f8599",
+      "ref": "refs/heads/word-remix-quality"
+    }
+  ]
+}
