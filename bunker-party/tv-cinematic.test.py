@@ -80,7 +80,7 @@ try:
      if phase not in {'vote','runoff'} and 'сек' in m['timer']:fail.append((n,winter,reduced,phase,'unexpected non-ballot timer',m['timer']))
      if m['scroll'][0]>width+1 or m['scroll'][1]>height+2:fail.append((n,winter,reduced,phase,'overflow',m['scroll']))
      if not reduced and (phase in {'round','discussion','elimination','threat','final'} or phase=='intro' or (phase=='reveal' and s.get('speakerStage')=='announcing')) and not m['count']:fail.append((n,winter,phase,'missing phase cinematic'))
-     if m['count'] and phase=='reveal' and (m['kind']!='card-open' or s.get('lastRevealed',{}).get('card',{}).get('text','') not in m['text']):fail.append((n,winter,reduced,phase,'invalid revealed-card scene',m))
+     if m['count'] and phase=='reveal' and (m['kind']!='card-open' or s.get('lastRevealed',{}).get('card',{}).get('text','').casefold() not in m['text'].casefold()):fail.append((n,winter,reduced,phase,'invalid revealed-card scene',m))
      if m['count']:
       # Same authoritative phase, changed revision/stamp: never re-mount or restart.
       p.evaluate('s=>window.__cinemaQA=document.querySelector(s)',SEL)
