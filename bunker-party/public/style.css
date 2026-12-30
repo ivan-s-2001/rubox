@@ -2204,3 +2204,223 @@ dialog button {
 .tv.final .broadcast-goals:has(> p) .broadcast-plan{margin:0 auto;width:fit-content;max-width:100%}
 .tv.final .broadcast-goals:has(.broadcast-goal:nth-of-type(5)) .broadcast-plan{font-size:.83em}
 
+
+/* TV lounge reading scale — preserve the existing illustrated stage and card
+   compositions. Big public facts first, quieter secondary labels, 4x4 density
+   remains a distinct layout rather than scaling the entire screen. */
+.tv .broadcast-head {gap:clamp(.65em,1.2vw,1.15em)}
+.tv .broadcast-phase {font-size:clamp(18px,1.52vw,28px);line-height:1.12}
+.tv .broadcast-phase span {font-size:clamp(14px,1.1vw,21px);line-height:1.2}
+.tv .broadcast-scene b {font-size:clamp(16px,1.4vw,25px);line-height:1.18;overflow-wrap:anywhere;min-width:0}
+.tv .broadcast-headmetrics {gap:clamp(.65em,1.2vw,1.15em);flex-shrink:0}
+.tv .broadcast-headmetric b {font-size:clamp(21px,1.75vw,32px);line-height:1.12;font-variant-numeric:tabular-nums}
+.tv .broadcast-headmetric span {font-size:clamp(14px,1.1vw,21px);line-height:1.2;letter-spacing:.03em}
+.tv .broadcast-kicker {font-size:clamp(14px,1.16vw,21px);line-height:1.15;letter-spacing:.09em}
+.tv .broadcast-footer {gap:clamp(.6em,1vw,.9em);padding-top:.48em;min-height:2.55em}
+.tv .broadcast-footer > div:first-child {font-size:clamp(16px,1.24vw,22px);gap:.5em;flex-shrink:0}
+.tv .broadcast-meter {flex:0 1 7.5em;height:.46em;min-width:2.2em}
+.tv .broadcast-instruction {font-size:clamp(16px,1.27vw,24px);line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.tv .broadcast-instruction.broadcast-narration,.tv.intro .broadcast-instruction.broadcast-narration,.tv.rules .broadcast-instruction.broadcast-narration {font-size:clamp(19px,1.49vw,28px);font-weight:550;line-height:1.23;color:#f0e9d8}
+.tv .broadcast-narration-remark {color:#f5e8ca;line-height:1.23}
+.tv .broadcast-narration-compact {gap:.12em}
+.tv .broadcast-narration-hint {font-size:clamp(14px,1.1vw,20px);line-height:1.2;color:#d0d5d3}
+.tv .broadcast-footer #timer:empty {display:none}
+.tv .broadcast-footer #timer:not(:empty) {font-size:clamp(16px,1.35vw,25px);flex-shrink:0;line-height:1.15}
+.tv .broadcast-order .broadcast-kicker {font-size:clamp(14px,1.1vw,21px);letter-spacing:.07em;margin-bottom:.3em}
+.tv .broadcast-order:not(:has(> :nth-child(8))) > div:not(.broadcast-kicker) {font-size:clamp(17px,1.36vw,26px);min-height:2.4em;gap:.45em;padding:.2em .25em}
+.tv .broadcast-order:has(> :nth-child(8)) > div:not(.broadcast-kicker) {font-size:clamp(15px,1.18vw,22px);line-height:1.13}
+.tv .broadcast-order:has(> :nth-child(13)) > div:not(.broadcast-kicker) {font-size:clamp(14px,1.12vw,21px);gap:.35em;padding:.06em .2em}
+.tv .broadcast-order > div.done {opacity:.94}
+.tv .broadcast-order > div.on b {color:#fff3dc}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-player-info > strong {font-size:clamp(20px,1.62vw,31px);line-height:1.15}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-player-info > span {font-size:clamp(14px,1.12vw,21px);line-height:1.15}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-open b {font-size:clamp(19px,1.48vw,28px);line-height:1.22}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-open small {font-size:clamp(14px,1.1vw,21px);line-height:1.2}
+.tv .broadcast-grid.dossiers.grid5 .broadcast-more {font-size:clamp(14px,1.11vw,21px)}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player-info > strong {font-size:clamp(18px,1.42vw,27px);line-height:1.12}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player-info > span {font-size:clamp(14px,1.1vw,21px);line-height:1.12}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open b {font-size:clamp(18px,1.42vw,27px);line-height:1.17}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-open small {font-size:clamp(14px,1.1vw,21px);line-height:1.13}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-more {font-size:clamp(14px,1.1vw,21px);line-height:1.15}
+/* Distinct hero shot for a couch-sized ballot; every candidate remains visible. */
+.tv .broadcast-ballot-head {display:flex;align-items:center;justify-content:flex-end;gap:clamp(.6em,1.7vw,1.4em);min-width:0;flex:0 1 auto}
+.tv .broadcast-ballot-timer {display:flex;align-items:center;gap:.26em;flex-shrink:0;color:var(--amber);font:600 clamp(46px,4vw,72px)/1 Oswald,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em;text-shadow:0 3px 4px #000b}
+.tv .broadcast-ballot-timer .dial {width:.92em;height:.92em;margin:0;vertical-align:middle;flex-shrink:0}
+.tv .broadcast-ballot-timer > img {width:.85em;height:.85em;margin:0;object-fit:contain}
+.tv .broadcast-ballot-timer.broadcast-urgent {color:#ffd2a2;animation:bunkerVoteUrgency .72s ease-in-out infinite alternate}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally {max-width:unset;display:grid;grid-template-columns:1fr auto;gap:.12em .45em;justify-items:end;align-items:center}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally > span:not(.broadcast-count) {font-size:clamp(15px,1.2vw,22px);color:var(--paper)}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-count {font-size:clamp(27px,2.1vw,40px)}
+.tv .broadcast-vote .broadcast-vote-constraints {grid-column:1/-1;font-size:clamp(14px,1.1vw,21px);line-height:1.2;max-width:28ch}
+.tv:is(.vote,.runoff) .broadcast-grid.grid5.candidates .broadcast-player {gap:.4em;padding:.54em .62em}
+.tv:is(.vote,.runoff) .broadcast-grid.grid5.candidates .broadcast-face {width:clamp(112px,9.4vw,180px);max-width:65%}
+.tv:is(.vote,.runoff) .broadcast-grid.grid5.candidates .broadcast-player-info strong {font-size:clamp(30px,2.4vw,46px);line-height:1.1;text-wrap:balance}
+.tv:is(.vote,.runoff) .broadcast-grid.candidates:is(.grid16,.grid10) .broadcast-player-info strong {font-size:clamp(20px,1.55vw,30px);line-height:1.14}
+.tv:is(.vote,.runoff) .broadcast-grid.candidates:is(.grid16,.grid10) .broadcast-face {width:3.3em;max-width:38%}
+/* Result board should read as a count, not a row of tiny meter ticks. */
+.tv .broadcast-poll:not(:has(.broadcast-bar:nth-of-type(12))) .broadcast-bar {grid-template-columns:1.3em minmax(0,8.5em) minmax(0,1fr) 2ch;font-size:clamp(21px,1.68vw,32px);min-height:1.33em;gap:.4em}
+.tv .broadcast-poll:not(:has(.broadcast-bar:nth-of-type(12))) .broadcast-bar > b {font:600 1.24em/1 Oswald,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.tv .broadcast-poll:not(:has(.broadcast-bar:nth-of-type(12))) .broadcast-bar > div {height:.47em}
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar {font-size:clamp(15px,1.18vw,22px);line-height:1.12;min-height:1.26em}
+.tv .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar > div {height:.48em}
+.tv .broadcast-bar strong {overflow-wrap:anywhere;min-width:0}
+.tv .broadcast-bar.dangerbar strong,.tv .broadcast-bar.dangerbar > b {color:#ffc0a8}
+.tv .broadcast-survivors .broadcast-grid .broadcast-player-info strong {font-size:clamp(20px,1.67vw,32px);line-height:1.13}
+.tv .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-survivors .broadcast-player-info strong {font-size:clamp(16px,1.28vw,24px);line-height:1.16}
+.tv .broadcast-survivors .broadcast-grid .broadcast-player-info > span {font-size:clamp(14px,1.08vw,20px)}
+.tv .broadcast-final .broadcast-plan {font-size:clamp(16px,1.26vw,24px)}
+@media (prefers-reduced-motion:reduce){.tv .broadcast-ballot-timer.broadcast-urgent{animation:none}}
+/* Dense roster compresses repeated status words to explicit, labelled signs. */
+.tv .broadcast-status-legend{display:flex;flex-wrap:wrap;gap:.2em 1em;color:var(--paper);font-size:clamp(14px,1.1vw,21px);line-height:1.2;margin-top:.16em}
+.tv .broadcast-status-legend .yes{color:var(--good)}
+.tv .broadcast-status-legend .offline{color:#ffc0a8}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player .broadcast-ready.is-compact{font-size:clamp(18px,1.42vw,27px);line-height:1;min-width:1.2em;text-align:center;white-space:nowrap;align-self:center}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player .broadcast-open small{font-size:clamp(14px,1.1vw,21px);line-height:1.13}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player .broadcast-open b{font-size:clamp(18px,1.42vw,27px);line-height:1.13}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player .broadcast-player-info > strong{font-size:clamp(18px,1.42vw,27px);line-height:1.12}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player .broadcast-more{font-size:clamp(14px,1.1vw,21px);line-height:1.12}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)) .broadcast-player-info > .broadcast-ready.is-compact{font-size:clamp(18px,1.42vw,27px);grid-row:1;grid-column:3}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)) .broadcast-player-info > strong{grid-column:2}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more):not(:has(.broadcast-open + .broadcast-open)) .broadcast-more{grid-column:1/-1;font-size:clamp(14px,1.1vw,21px)}
+.tv .broadcast-lobby .broadcast-player-info > span,.tv .broadcast-brief .broadcast-player-info > span{font-size:clamp(14px,1.1vw,21px);line-height:1.16}
+.tv .broadcast-lobby .grid16 .broadcast-player-info strong,.tv .broadcast-brief .grid16 .broadcast-player-info strong{font-size:clamp(18px,1.42vw,27px);line-height:1.12}
+.tv .broadcast-lobby .grid16 .broadcast-player{padding:.25em .34em;gap:.12em}
+.tv .broadcast-brief .grid16 .broadcast-face{width:2.1em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-player-info > .broadcast-ready.is-compact{font-size:clamp(18px,1.42vw,27px);line-height:1}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-open small{font-size:clamp(14px,1.1vw,21px);line-height:1.13}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-open b,.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:not(:has(.broadcast-more)):not(:has(.broadcast-open:nth-of-type(2))) .broadcast-player-info > strong{font-size:clamp(18px,1.42vw,27px);line-height:1.12}
+.tv .broadcast-vote #timer.broadcast-ballot-timer{font:600 clamp(46px,4vw,72px)/1 Oswald,sans-serif;letter-spacing:-.02em;color:var(--amber);font-variant-numeric:tabular-nums}
+.tv .broadcast-vote #timer.broadcast-ballot-timer.broadcast-urgent{color:#ffd2a2}
+.tv .broadcast-lobby .grid16 .broadcast-player-info > span{font-size:clamp(14px,1.1vw,21px);line-height:1.13}
+.tv .broadcast-discussion:has(.dossiers.grid16){gap:.18em}
+.tv .broadcast-discussion:has(.dossiers.grid16) .broadcast-status-legend{margin-top:0;line-height:1.1}
+/* One shared legend makes the recap count a header badge, freeing 4 full rows
+   of vertical space for 16 complete revealed values, even in later rounds. */
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-more.is-compact){grid-template-columns:1.55em minmax(0,1fr) auto auto;grid-template-rows:auto;grid-auto-rows:auto;align-content:start;gap:.08em .25em;padding:.16em .37em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-more.is-compact) .broadcast-face{width:1.55em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-more.is-compact) .broadcast-player-info > strong{grid-row:1;grid-column:2;min-width:0}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-more.is-compact) .broadcast-player-info > .broadcast-ready.is-compact{grid-row:1;grid-column:4;min-width:.85em}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-more.is-compact) .broadcast-player-info > .broadcast-more.is-compact{grid-row:1;grid-column:3;margin:0;font:650 clamp(14px,1.1vw,21px)/1.1 Manrope,Arial,sans-serif;white-space:nowrap;align-self:center;color:#e8d2a0}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-more.is-compact) .broadcast-open{grid-row:auto;grid-column:1/-1;padding:.09em 0;align-self:start;grid-template-columns:1.48em minmax(0,1fr)}
+.tv .broadcast-grid.dossiers:is(.grid16,.grid10) .broadcast-player:has(.broadcast-more.is-compact) .broadcast-open img{width:1.4em;height:1.4em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more.is-compact):not(:has(.broadcast-open + .broadcast-open)){grid-template-columns:1.55em minmax(0,1fr) auto auto;grid-template-rows:auto;grid-auto-rows:auto;gap:.08em .25em}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more.is-compact):not(:has(.broadcast-open + .broadcast-open)) .broadcast-player-info > .broadcast-ready.is-compact{grid-row:1;grid-column:4}
+.tv[data-theme="new-year"] .broadcast-grid.dossiers.grid16 .broadcast-player:has(.broadcast-more.is-compact):not(:has(.broadcast-open + .broadcast-open)) .broadcast-player-info > .broadcast-more.is-compact{grid-row:1;grid-column:3;white-space:nowrap}
+
+/* Special card is a temporary stage-only dossier, never a modal over the
+   authoritative clock/progress/footer. Voting keeps the compact rail. */
+.tv .broadcast-stage {position:relative;isolation:isolate}
+.tv .broadcast-stage > .broadcast-ability-takeover {
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  width:100%;max-width:none;min-width:0;min-height:0;
+  display:grid;place-items:center;padding:clamp(7px,1.3vh,16px);
+  background:linear-gradient(90deg,#091014e8,#182124eb,#091014ed);
+  border:0;border-left:0;font-size:inherit;
+}
+.tv .ability-takeover-plate {
+  position:relative;display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.35fr);
+  grid-template-rows:auto minmax(0,1fr);align-content:center;align-items:center;
+  gap:clamp(12px,1.5vw,25px);width:min(100%,1500px);height:100%;
+  padding:clamp(14px,2.4vh,30px);box-sizing:border-box;
+  background:linear-gradient(135deg,#253032,#162024 75%);
+  border:2px solid #a68d5e;box-shadow:inset 0 0 0 5px #8e754a25,inset 0 0 34px #06090a80,0 12px 28px #0008;
+}
+.tv .ability-takeover-mast{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b89a5c70;padding-bottom:.45em;gap:.7em}
+.tv .ability-takeover-mast .broadcast-kicker{font-size:clamp(17px,1.6vw,27px);margin:0;color:#fac45b}
+.tv .ability-takeover-mast > span{font-size:clamp(14px,1.15vw,22px);color:var(--soft);font-weight:700;white-space:nowrap}
+.tv .ability-takeover-art{display:grid;place-items:center;min-height:0;min-width:0;height:100%;padding:.4em}
+.tv .broadcast-ability-takeover .ability-takeover-art img {width:min(100%,48vh);height:auto;max-height:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 12px #0007)}
+.tv .ability-takeover-info{display:grid;min-width:0;min-height:0;align-content:center;gap:clamp(8px,1.25vh,16px)}
+.tv .ability-takeover-info h2{font:650 clamp(32px,3.8vw,64px)/1.22 Oswald,sans-serif;color:var(--paper);text-transform:uppercase;overflow-wrap:anywhere;margin:0;padding-block:.03em .18em;max-width:none;text-shadow:0 3px 4px #0008}
+.tv .ability-takeover-author{display:flex;align-items:center;gap:.5em;color:var(--soft);font:500 clamp(17px,1.5vw,25px)/1.2 Manrope,Arial,sans-serif;min-width:0}
+.tv .ability-takeover-author img{width:2em;height:2em;object-fit:contain}
+.tv .ability-takeover-author b{color:var(--paper);overflow-wrap:anywhere}
+.tv .broadcast-ability-takeover .ability-effect-figures{min-width:0;gap:clamp(16px,2vw,32px);justify-content:start;padding:.45em 0;border-block:1px solid #c6ae763d}
+.tv .broadcast-ability-takeover .ability-before img,.tv .broadcast-ability-takeover .ability-after img{width:clamp(72px,9vh,128px);height:clamp(72px,9vh,128px)}
+.tv .broadcast-ability-takeover .ability-effect-arrow{width:clamp(32px,4vh,55px)!important;height:clamp(32px,4vh,55px)!important}
+.tv .broadcast-ability-takeover :is(.ability-before,.ability-after) span{font-size:clamp(16px,1.55vw,27px);line-height:1.2;font-weight:800;white-space:normal;text-align:center}
+.tv .ability-takeover-caption{color:var(--paper);font:650 clamp(20px,1.9vw,34px)/1.3 Manrope,Arial,sans-serif;overflow-wrap:anywhere;max-width:39ch}
+@media (max-height:620px){.tv .ability-takeover-info h2{font-size:clamp(28px,3.3vw,49px)}.tv .ability-takeover-caption{font-size:clamp(17px,1.65vw,26px)}.tv .broadcast-ability-takeover .ability-before img,.tv .broadcast-ability-takeover .ability-after img{width:58px;height:58px}}
+.tv[data-theme="new-year"] .ability-takeover-plate{border-color:#b9c9cc;box-shadow:inset 0 0 0 5px #b4cacf20,inset 0 0 34px #07141a90,0 12px 28px #0008;background:linear-gradient(135deg,#29363c,#142025 75%)}
+.tv .broadcast-ability-takeover .ability-takeover-arrow{display:grid;place-items:center;color:#fac45b;font:bold clamp(28px,3.8vh,52px)/1 Arial,sans-serif}
+.tv .ability-takeover-caption:has(.ability-takeover-example){display:grid;gap:.22em;max-width:none;line-height:1.26}
+.tv .ability-takeover-caption > strong{color:#fac45b;font-size:1.03em}
+.tv .ability-takeover-example{font-size:.89em}
+.tv .ability-takeover-example > b{color:#fac45b}
+.tv .ability-takeover-more{font-size:.76em;color:var(--soft)}
+
+/* Phase compositions: show the stakes, discovery, and the final task on the shared display. */
+.tv .broadcast-brief{
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:clamp(.65em,1.3vh,1.25em);
+  align-content:stretch;
+}
+.tv .brief-mission{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-content:center;align-items:center;gap:clamp(1.2em,3.8vw,4em);min-height:0;}
+.tv .brief-capacity{border-left:.21em solid var(--amber);padding-left:1.15em;text-shadow:0 .12em .22em #000b;}
+.tv .brief-capacity .broadcast-kicker{font-size:.92em;letter-spacing:.11em}
+.tv .brief-numbers{display:flex;align-items:baseline;gap:.45em;line-height:1;white-space:nowrap;}
+.tv .brief-numbers>strong{font:700 clamp(5em,11vw,9em)/.94 Oswald,sans-serif;color:var(--paper)}
+.tv .brief-numbers>span{font:600 clamp(1.4em,3vw,2.4em)/1 Oswald,sans-serif;color:var(--amber)}
+.tv .brief-task{padding:1.1em 1.4em;background:#10171ce8;border:5px solid var(--edge);border-image:url(a/frame_hollow_olive_steel.webp) 34/5px/0 stretch}
+.tv .brief-task .broadcast-title{font-size:clamp(2.15em,4vw,3.3em);line-height:1.01;margin-bottom:.3em;text-wrap:balance;}
+.tv .brief-task p{font-size:clamp(1.02em,1.45vw,1.15em);max-width:45ch;line-height:1.4;margin:0;}
+.tv .broadcast-brief>.broadcast-grid{margin-top:0;}
+.tv .broadcast-brief>.grid5{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.65em}
+.tv .broadcast-brief>.grid5>.broadcast-player{padding:.75em .55em;flex-direction:column;text-align:center;gap:.36em}
+.tv .broadcast-brief>.grid5 .broadcast-face{width:5.25em;max-width:75%;}
+.tv .broadcast-brief>.grid5 .broadcast-player-info{width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.3em}
+.tv .broadcast-brief>.grid5 .broadcast-player-info strong{font:600 clamp(20px,1.95vw,35px)/1.12 Oswald,sans-serif}
+.tv .broadcast-brief>.grid5 .broadcast-player-info .yes{font:700 1.24em/1 Manrope,sans-serif}
+.tv .broadcast-brief:has(.grid10,.grid16) .brief-mission{gap:1.5em}
+.tv .broadcast-brief:has(.grid10,.grid16) .brief-numbers>strong{font-size:4.7em}
+.tv .broadcast-brief:has(.grid10,.grid16) .brief-task{padding:.7em 1.1em}
+.tv .broadcast-brief:has(.grid10,.grid16) .brief-task .broadcast-title{font-size:2.55em}
+.tv .broadcast-brief:has(.grid16) .brief-capacity{padding-left:.7em}
+.tv .broadcast-brief:has(.grid16) .brief-task p{font-size:1.02em}
+.tv .broadcast-discovery .plans>small{font-size:clamp(1.8em,3.3vw,2.55em);line-height:1.08;}
+.tv .broadcast-discovery .plans .unit{background:linear-gradient(90deg,#f3e7d31a,#f3e7d308);font-size:clamp(1.1em,1.65vw,1.25em);padding:.62em .7em;}
+.tv .round-directive{display:flex;justify-content:space-between;align-items:center;margin-top:.7em;gap:.5em;padding:.6em .7em;background:#131c20;border-left:3px solid var(--good);}
+.tv .round-directive.has-vote{border-left-color:var(--bad)}
+.tv .round-directive .broadcast-kicker{margin:0;color:var(--soft);font-size:.78em;}
+.tv .round-directive strong{font:600 1.14em/1.05 Oswald,sans-serif;color:var(--paper);text-align:right}
+.tv.threat .broadcast-threat{max-width:min(76%,54em);gap:.8em;}
+.tv .broadcast-threat .broadcast-title{font-size:clamp(2.65em,5.75vw,4.4em);text-wrap:balance;}
+.tv .broadcast-threat>p{font-size:clamp(1.23em,2.2vw,1.65em);max-width:39ch;line-height:1.34;}
+.tv .broadcast-threat>.broadcast-uplink{align-self:start;max-width:min(100%,36em);padding:.72em .85em;background:#111b20e9;border:5px solid var(--edge);border-image:url(a/frame_hollow_olive_steel.webp) 34/5px/0 stretch;gap:.85em;margin-top:.25em}
+.tv .broadcast-threat .broadcast-uplink b{font-size:1.42em;line-height:1.18}
+.tv .broadcast-uplink .uplink-progress{display:flex;gap:.45em;align-items:baseline}
+.tv .broadcast-uplink .uplink-progress>.broadcast-count{white-space:nowrap}
+.tv .broadcast-uplink .uplink-progress>span{color:var(--soft);font-size:1em;}
+.tv .broadcast-uplink .uplink-lights{margin-top:.1em;max-width:100%}
+.tv .broadcast-uplink .uplink-lights i{min-width:0;flex:1}
+.tv .broadcast-survivors .final-seat-count{font:700 .88em/1 Oswald,sans-serif;color:var(--good);padding-left:.18em;}
+.tv.final .broadcast-final .broadcast-plan{border-left-width:.23em;font-size:clamp(17px,1.4vw,29px);padding:.72em .9em;max-width:100%;}
+.tv.final .broadcast-final:has(.broadcast-goal:nth-of-type(5)) .broadcast-plan{font-size:clamp(15px,1.2vw,23px)}
+@media(max-height:780px){
+  .tv .broadcast-brief>.grid5 .broadcast-face{width:4.65em}
+  .tv .broadcast-brief:has(.grid16) .brief-task .broadcast-title{font-size:2.15em}
+  .tv .broadcast-brief:has(.grid16) .brief-numbers>strong{font-size:4.25em}
+}
+.tv .broadcast-threat .broadcast-uplink .uplink-progress .broadcast-count{font:600 1.65em/1 Oswald,sans-serif;color:var(--paper)}
+.tv .broadcast-threat .broadcast-uplink .uplink-progress .broadcast-count em{font-size:.64em}
+
+/* A tie is a public verdict, not another pending ballot. Keep the two
+   candidates prominent while still supporting larger equal-score groups. */
+.tv.defense .broadcast-vote .candidates.grid5 .broadcast-player-info strong{
+  font-size:clamp(24px,2.1vw,39px);line-height:1.13;
+}
+.tv.defense .broadcast-vote .candidates.grid5 .broadcast-player-info>span{
+  font:700 clamp(25px,2.35vw,44px)/1.08 Oswald,sans-serif;color:var(--amber);
+}
+.tv.defense .broadcast-vote:has(.candidates > :nth-child(2):last-child) .candidates{
+  max-width:min(91%,58em);gap:clamp(.65em,2vw,1.35em);
+}
+.tv.defense .broadcast-vote:has(.candidates > :nth-child(2):last-child) .broadcast-player{
+  padding:clamp(.8em,2.6vh,1.5em) .75em;gap:.55em;
+}
+.tv.defense .broadcast-vote:has(.candidates > :nth-child(2):last-child) .broadcast-face{
+  width:clamp(105px,11vw,200px);max-width:48%;
+}
+.tv.defense .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-player-info>span{
+  color:var(--amber);font:600 clamp(17px,1.45vw,27px)/1.12 Oswald,sans-serif;
+}

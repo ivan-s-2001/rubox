@@ -1,4 +1,5 @@
 /* Mobile direction: one clear task per phase, independent of TV composition. */
+const phoneVoiceNotice = (message='Диктор читает. Дождись окончания озвучки.') => '<p class="phone-cue phone-voice-wait" role="status">'+art('sys15')+message+'</p>';
 const phoneTag = (text, iconKey) => '<span class="phone-kicker">' + (iconKey ? art(iconKey) : '') + text + '</span>';
 const phonePanel = (className, body) => '<section class="phone-panel '+className+'">'+body+'</section>';
 const phoneHeading = (titleText, eyebrow, iconKey) => '<div class="phone-heading">'+(eyebrow ? phoneTag(eyebrow,iconKey) : '')+'<h2>'+esc(titleText)+'</h2></div>';
@@ -30,8 +31,8 @@ function phoneLobby() {
   const count=ps.filter(p=>p.ready).length, all=ps.length>=4&&count===ps.length, mineReady=ready(v.mine);
   const hint=ps.length<4?'Для старта нужно минимум 4 игрока.':!mineReady?'Нажми «Я готов», когда можно начинать.':!all?'Ждём игроков: '+(ps.length-count):boss?'Все готовы. Можно начинать.':'Игру запускает '+nameOf(v.leader)+'.';
   const start=boss?btn('start','Начать игру →','wide '+(all?'gold phone-primary':''),!all):'', bots=boss?botControl():'';
-  return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-progress"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div><p class="phone-hint">'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?(seasonalArt?start:'')+'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(scenarioTitle(chosen)):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>'+(seasonalArt?'':bots+start):''))+
-  phonePanel('phone-roster',phoneTag('Готовы '+count+' / '+ps.length,'bulb_green')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,'<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт')+'</span>')))+'</div>'+btn('help',art('sys05')+'Как играть','wide'))+(seasonalArt&&bots?phonePanel('phone-testing-tools',bots):'');
+  return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-progress"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div><p class="phone-hint">'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?start+'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(scenarioTitle(chosen)):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>':''))+
+  phonePanel('phone-roster',phoneTag('Готовы '+count+' / '+ps.length,'bulb_green')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,'<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт')+'</span>')))+'</div>'+btn('help',art('sys05')+'Как играть','wide'))+(bots?phonePanel('phone-testing-tools',bots):'');
 }
 function winterCardDetail(c){return v.config?.newYear===true&&typeof c?.description==='string'&&String(c.id||'').split(':').at(-1).startsWith('ny-')?c.description:'';}
 function phoneCard(c, canReveal=false, detail=false) {
@@ -47,12 +48,12 @@ function phoneAbilityOptionLabel(o){
 }
 function phoneSpecialCard(a){
   const id=phoneAbilityId(a), queued=a.pending||a.timing==="queued", can=a.canUse&&!queued&&!a.used;
-  let status=a.used?"Использовано":queued?"В очереди":can?a.timing==="later"?"Можно запланировать":"Можно применить":"Спецкарта";
+  let status=a.used?"Использовано":queued?"В очереди":can?a.timing==="later"?"Можно запланировать":"Можно применить":"Пока недоступно";
   const inspected=a.inspectedCards?.length?a.inspectedCards:(a.inspected?[a.inspected]:[]);
-  return phonePanel('phone-special',art(abilityCardArt(a.kind),'special atlas-illustration')+phoneTag(status)+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+
+  return phonePanel('phone-special'+(a.used?' phone-special-used':queued?' phone-special-queued':can?' phone-special-ready':''),art(abilityCardArt(a.kind),'special atlas-illustration')+phoneTag(status,a.used?'bulb_green':queued?'bulb_amber':can?'w06':'sys10')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+
     (a.notice?'<p class="phone-notice">'+esc(a.notice)+'</p>':'')+
     (queued?'<p class="phone-hint">Спецкарта применится в безопасный момент. До этого можно отменить.</p>'+btn('cancel-ability:'+id,'Отменить запланированное','wide'):"")+
-    (can?'<label for="'+(a.id?'power-'+esc(id):'power')+'">Выберите действие</label><select id="'+(a.id?'power-'+esc(id):'power')+'" aria-label="Цель · '+esc(a.title)+'">'+join(a.options.map(o=>'<option value="'+esc(phoneOptionKey(o))+'">'+phoneAbilityOptionLabel(o)+'</option>'))+'</select>'+btn(a.id?'ability:'+id:'ability',trait(7)+(a.timing==="later"?'Запланировать':'Применить'),'gold wide phone-primary'):"")+
+    (can?'<label for="'+(a.id?'power-'+esc(id):'power')+'">Выбери цель или действие</label><select id="'+(a.id?'power-'+esc(id):'power')+'" aria-label="Цель · '+esc(a.title)+'">'+join(a.options.map(o=>'<option value="'+esc(phoneOptionKey(o))+'">'+phoneAbilityOptionLabel(o)+'</option>'))+'</select>'+btn(a.id?'ability:'+id:'ability',trait(7)+(a.timing==="later"?'Запланировать':'Применить'),'gold wide phone-primary'):"")+
     join(inspected.filter(x=>x?.card&&!(phoneAbilityReceipt?.inspected?.some(y=>y.card.id===x.card.id)&&phoneAbilityReceipt.gameId===v.gameId&&phoneAbilityReceipt.round===v.round)).map(x=>'<div class="phone-inspected">'+phoneTag('Только для тебя'+(x.targetId?' · '+nameOf(x.targetId):''))+phoneCard(x.card,false,true)+'</div>')));
 }
 function phoneHand(){
@@ -61,9 +62,26 @@ function phoneHand(){
     special=abilities.length?phonePanel('phone-special-list',phoneTag('СПЕЦКАРТЫ · '+abilities.filter(a=>!a.used).length+' / '+abilities.length,'badge07')+join(abilities.map(phoneSpecialCard))):"",
     goal=me.goal?phonePanel('phone-special',art('prop09','special')+phoneTag('Личная цель')+'<h3>'+esc(me.goal.title)+'</h3><p>'+esc(me.goal.description)+'</p>'):"";
   const reason=me.canReveal?(v.round===1?'Сейчас можно раскрыть профессию.':'Сейчас можно раскрыть одну закрытую характеристику.'):
-    !me.alive?'Ты в лагере на поверхности. Досье доступно для просмотра.':v.phase==='reveal'&&v.activeId===v.mine&&v.speakerStage==='announcing'?'Карта уже открыта. Дождись окончания озвучки или пропусти её.':v.phase==='reveal'&&v.activeId===v.mine?'Карта уже открыта. Сейчас твоё выступление.':v.phase==='reveal'?'Дождись своего хода, чтобы раскрыть характеристику.':'Раскрывать характеристики можно только в свой ход.';
+    !me.alive?'Ты в лагере на поверхности. Досье доступно для просмотра.':v.phase==='reveal'&&v.activeId===v.mine&&v.speakerStage==='announcing'?'Карта уже открыта. Диктор читает карту. После озвучки начнётся твоя речь.':v.phase==='reveal'&&v.activeId===v.mine?'Карта уже открыта. Сейчас твоё выступление.':v.phase==='reveal'?'Дождись своего хода, чтобы раскрыть характеристику.':'Раскрывать характеристики можно только в свой ход.';
   const status='<p class="phone-card-help" role="status">'+reason+'</p>';
   return status+(me.canReveal?list+special:special+list)+goal+phonePrivateAbility();
+}
+function openPhoneHand(snapshot=null){
+  show(title(art("prop05")+"Мои карты")+phoneHand());modal.dataset.menu="hand";
+  if(snapshot){
+    for(const [id,value] of snapshot.values){
+      const select=document.getElementById(id);
+      if(!select)continue;
+      if([...select.options].some(o=>o.value===value))select.value=value;
+      else select.selectedIndex=-1; // do not silently substitute a different target
+    }
+    modal.scrollTop=snapshot.scroll;
+    if(snapshot.focusId)document.getElementById(snapshot.focusId)?.focus({preventScroll:true});
+  }
+}
+function phoneHandSnapshot(){
+  if(!modal.open||modal.dataset.menu!=="hand")return null;
+  return {values:[...modal.querySelectorAll("select[id]")].map(s=>[s.id,s.value]),scroll:modal.scrollTop,focusId:document.activeElement?.id};
 }
 function phoneSpecialShortcut(){
   const a=phoneAbilities(), available=a.filter(x=>x.canUse&&!x.used&&!x.pending).length,pending=a.filter(x=>x.pending||x.timing==="queued").length;
@@ -116,7 +134,7 @@ function animatePhoneAbility(){
 }
 function phoneSummary() {
   const alive=ps.filter(p=>p.alive), camp=ps.filter(p=>!p.alive), campVote=v.campVotes&&v.hasVote;
-  return phonePanel('phone-summary-panel',phoneTag('В этом раунде · '+alive.length+' участников','prop04')+(campVote&&camp.length?'<p class="phone-camp-status">Лагерь на поверхности: готовы '+camp.filter(p=>p.ready).length+' / '+camp.length+'</p>':'')+'<div class="phone-summary-list">'+join(alive.map(p=>{const cs=v.roundCards.filter(c=>c.playerId===p.id).map(c=>c.card);return '<article class="phone-summary-entry">'+phoneRosterRow(p,'<span class="phone-roster-status">'+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Обсуждает')+'</span>')+(cs.length?join(cs.map(c=>'<div class="phone-summary-card">'+icon(c)+'<div><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b></div></div>')):'<p class="phone-muted">Нет новых карт в этом раунде.</p>')+'</article>';}))+'</div>'+btn('list',art('sys06')+'Все открытые характеристики','wide'));
+  return phonePanel('phone-summary-panel',phoneTag('В этом раунде · '+alive.length+' участников','prop04')+(campVote&&camp.length?'<p class="phone-camp-status">Лагерь на поверхности: готовы '+camp.filter(p=>p.ready).length+' / '+camp.length+'</p>':'')+btn('list',art('sys06')+'Все открытые карты','wide')+'<div class="phone-summary-list">'+join(alive.map(p=>{const cs=v.roundCards.filter(c=>c.playerId===p.id).map(c=>c.card);return '<article class="phone-summary-entry">'+phoneRosterRow(p,'<span class="phone-roster-status">'+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Обсуждает')+'</span>')+(cs.length?join(cs.map(c=>'<div class="phone-summary-card">'+icon(c)+'<div><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b></div></div>')):'<p class="phone-muted">Нет новых карт в этом раунде.</p>')+'</article>';}))+'</div>');
 }
 function phoneGoalOutcome(g) {
   const who=nameOf(g.playerId), target=nameOf(g.targetId);
@@ -126,7 +144,7 @@ function phoneGoalOutcome(g) {
 function phoneRules(){
   const g=v.rulesGuide;
   return phonePanel('phone-rules',phoneHeading(g.title,'Правила · '+g.page+' / '+g.total,'badge05')+
-    (boss?btn('rule-next',currentVoiceGate()?'Пропустить озвучку и продолжить':g.page===g.total?'Начать катастрофу →':'Дальше →','gold wide phone-primary',Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip))+btn('rule-skip','Пропустить правила','wide',Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip))+btn('host',art('sys11')+'Ведущий','wide hostMenu'):'<p class="phone-hint">Смотрите общий экран. Продолжает ведущий.</p>')+
+    (boss?(currentVoiceGate()?phoneVoiceNotice()+btn('rule-next','Пропустить озвучку','wide phone-secondary',!currentVoiceGate().canSkip):btn('rule-next',g.page===g.total?'Начать катастрофу →':'Дальше →','gold wide phone-primary'))+btn('rule-skip','Пропустить правила','wide phone-secondary',Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip))+btn('host',art('sys11')+'Ведущий','wide hostMenu'):'<p class="phone-hint">Смотри общий экран. Продолжает ведущий.</p>')+
     '<p>'+esc(g.lead)+'</p><div class="phone-rule-list">'+g.items.map(x=>'<div class="phone-rule-item">'+art(x.icon)+'<div><b>'+esc(x.title)+'</b><p>'+esc(x.text)+'</p></div></div>').join('')+'</div>');
 }
 let planDraft=null;
@@ -180,28 +198,28 @@ function phoneStage() {
       else body+='<p>'+ (me?.canReveal?(v.round===1?'Открой профессию группе.':'Выбери одну закрытую карту для группы.'):'Ждём, пока участник выберет карту.')+'</p>';
       if(announcing){const gate=v.voiceGate?.phaseId===v.phaseId?v.voiceGate:null;body+='<p class="phone-cue" role="status">'+art('sys15')+(gate?.state==='playing'?(mine?'Диктор читает карту. Затем твоя речь.':'Диктор читает карту. Затем выступит игрок.'):gate?.state==='waiting'?'Подготовка реплики.':gate?.state==='done'?(mine?'Озвучка завершена. Можно выступать.':'Озвучка завершена. Ждём выступления.'):(mine?'Можно начать выступление.':'Ждём начала выступления.'))+'</p>';}
       body+='<div id="emoji" aria-hidden="true"></div>';
-      if(me?.canBeginSpeech)body+=btn('begin-speech',art('sys15')+(v.voiceGate?.active?'Пропустить озвучку и начать речь':'Начать выступление'),'wide gold phone-primary',v.voiceGate?.active&&!v.voiceGate.canSkip);
+      if(me?.canBeginSpeech){const gate=currentVoiceGate();body+=btn('begin-speech',art('sys15')+(gate?'Пропустить озвучку':'Начать выступление'),gate?'wide phone-secondary':'wide gold phone-primary',Boolean(gate&&!gate.canSkip));}
       else if(me?.canDone) body+=btn('done',art('sys15')+'Завершить речь','wide gold phone-primary');
       else if(me&&speaking)body+='<div class="phone-reaction-label">Послушай аргументы и поделись реакцией</div><div class="emotes">'+join(rx.map(x=>btn('react:'+x,reaction(x))))+'</div>';
       if(me?.canReveal){const legal=me.cards.filter(c=>!c.revealed&&(v.round!==1||c.categoryId==='profession'));body+='<div class="phone-card-list">'+join(legal.map(c=>phoneCard(c,true)))+'</div>';}
-      return phonePanel('phone-turn',body);
+      return phonePanel('phone-turn'+(mine?' phone-turn-own':'')+(announcing||speaking?' phone-turn-open':' phone-turn-choose'),body);
     }
     case 'discussion': {
       const readyMe=ready(v.mine); const count=v.submitted; const n=v.eligible;
-      return phonePanel('phone-discuss-actions',phoneHeading('Обсуждение',v.hasVote?'Голосование '+v.ballot+' из '+v.schedule[v.round-1]:'Без голосования','prop04')+'<p>'+ (readyMe?'Ты готов. Можно отменить готовность, пока группа обсуждает.':'Обсудите открытые карты. Времени на разговор не ограничено.')+'</p><div class="phone-progress" role="progressbar" aria-label="Готовность к продолжению" aria-valuenow="'+count+'" aria-valuemin="0" aria-valuemax="'+n+'"><span style="width:'+100*count/Math.max(1,n)+'%"></span></div>'+(me?.canReady?btn('ready',readyMe?'Отменить готовность':v.hasVote?'Готов голосовать':'Готов продолжать','wide '+(!readyMe?'gold phone-primary':'')):'')+phoneAbilityNotice(v.lastAbility)+phoneSpecialShortcut()+(me&&v.round===1?btn('impression',me.firstPick?'Доверяю • '+nameOf(me.firstPick):'Кому доверяешь?','wide'):''))+phoneSummary();
+      return phonePanel('phone-discuss-actions',phoneHeading('Обсуждение',v.hasVote?'Голосование '+v.ballot+' из '+v.schedule[v.round-1]:'Без голосования','prop04')+'<p>'+ (readyMe?'Ты готов. Можно отменить готовность, пока группа обсуждает.':'Обсудите открытые карты. Времени на разговор не ограничено.')+'</p><b class="phone-count">Готовы '+count+' из '+n+'</b><div class="phone-progress" role="progressbar" aria-label="Готовность к продолжению" aria-valuenow="'+count+'" aria-valuemin="0" aria-valuemax="'+n+'"><span style="width:'+100*count/Math.max(1,n)+'%"></span></div>'+(me?.canReady?btn('ready',readyMe?'Отменить готовность':v.hasVote?'Готов голосовать':'Готов продолжать','wide '+(!readyMe?'gold phone-primary':'')):'')+phoneAbilityNotice(v.lastAbility)+'<div class="phone-discussion-tools">'+phoneSpecialShortcut()+(me&&v.round===1?btn('impression',me.firstPick?'Доверяю • '+nameOf(me.firstPick):'Кому доверяешь?','wide'):'')+'</div>')+phoneSummary();
     }
     case 'defense':
     case 'vote':
     case 'runoff': {
       const defense=ph==='defense', voted=!defense&&Boolean(me?.voteTargetId), observing=!defense&&!voted&&!me?.canVote&&!v.paused;
       const titleText=defense?'Ничья':voted?'Голос учтён':observing?'Голосует группа':ph==='runoff'?'Повторный выбор':'Кого изгнать?';
-      const hint=defense?'У кандидатов есть последнее слово.':voted?'Твой выбор сохранён и скрыт до общего результата.':v.paused?'Голосование на паузе.':me?.canVote?'Выбери одного участника. Остальные не узнают твой выбор до общего результата.':'Ты наблюдаешь. Результат появится на общем экране.';
+      const hint=defense?'У кандидатов есть последнее слово.':voted?'Твой выбор сохранён и скрыт до общего результата.':v.paused?'Голосование на паузе.':me?.canVote?'Выбери участника. Голос тайный.':'Ты наблюдаешь. Результат появится на общем экране.';
       if(voted)return phonePanel('phone-vote phone-vote-submitted',phoneHeading(titleText,'Тайный бюллетень','prop01')+
         '<div class="phone-ballot-receipt" role="status">'+art('w07')+'<div><b>'+hint+'</b><p>'+(v.paused?'Голосование на паузе.':'Ждём остальных игроков.')+'</p></div></div>'+
-        '<div class="phone-progress" role="progressbar" aria-label="Учтено голосов" aria-valuenow="'+v.submitted+'" aria-valuemin="0" aria-valuemax="'+v.eligible+'"><span style="width:'+100*v.submitted/Math.max(1,v.eligible)+'%"></span></div>'+
-        btn('list',art('sys06')+'Сравнить открытые характеристики','wide'));
+        '<b class="phone-count">Голоса '+v.submitted+' из '+v.eligible+'</b><div class="phone-progress" role="progressbar" aria-label="Учтено голосов" aria-valuenow="'+v.submitted+'" aria-valuemin="0" aria-valuemax="'+v.eligible+'"><span style="width:'+100*v.submitted/Math.max(1,v.eligible)+'%"></span></div>'+
+        btn('list',art('sys06')+'Сравнить открытые карты','wide'));
       const list=me?.canVote?ids.filter(id=>id!==v.mine).map(id=>phoneRosterRow({id},btn('vote:'+id,art('w01')+'Изгнать','danger'))):ids.map(id=>phoneRosterRow({id},defense?'<span class="phone-roster-status">'+(r.counts[id]??0)+' гол.</span>':''));
-      return phonePanel('phone-vote',phoneHeading(titleText,defense?'Последнее слово':'Тайный бюллетень',defense?'badge10':'prop01')+'<p class="phone-hint">'+hint+'</p>'+(voteConstraintText()?'<p class="phone-notice">'+voteConstraintText()+'</p>':'')+'<div class="phone-person-list">'+join(list)+'</div>'+(me?.canVote?btn('list',art('sys06')+'Сравнить открытые характеристики','wide'):''));
+      return phonePanel('phone-vote',phoneHeading(titleText,defense?'Последнее слово':me?.canVote?'Тайный выбор · '+list.length+' кандидатов':'Тайный бюллетень',defense?'badge10':'prop01')+'<p class="phone-hint">'+hint+'</p>'+(voteConstraintText()?'<p class="phone-notice">'+voteConstraintText()+'</p>':'')+(me?.canVote?btn('list',art('sys06')+'Сравнить открытые карты','wide'):'')+'<div class="phone-person-list">'+join(list)+'</div>');
     }
     case 'elimination': {
       const mine=e===v.mine;
@@ -237,24 +255,40 @@ function phoneStage() {
 }
 
 // The scene cue is not retriggered by presence polls or other players' taps.
-let phoneMotionKey;
+let phoneMotionKey, phoneProgressKey, phoneProgressValue;
 function phoneSceneMotion() {
   if(v.tv)return;
   const key=[v.gameId,ph,v.rulesGuide?.page,v.introBeat,v.round,v.activeId,v.speakerStage,v.result?.eliminatedId,ph==='vote'||ph==='runoff'?v.ballot:null,Boolean(me?.voteTargetId),!!v.plans?.closed].join('|');
+  const progress=main.querySelector(".phone-progress span");
+  const progressScope=ph==='lobby'?[ph,v.gameId].join('|'):[v.gameId,ph,v.round,v.ballot].join('|');
+  const progressValue=ph==='lobby'?ps.filter(p=>p.ready).length/Math.max(1,ps.length):v.submitted/Math.max(1,v.eligible);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(progress&&phoneProgressKey===progressScope&&!reduce&&Number.isFinite(progressValue)&&Number.isFinite(phoneProgressValue)&&progressValue!==phoneProgressValue){
+    const from=Math.max(0,Math.min(1,phoneProgressValue)),to=Math.max(0,Math.min(1,progressValue));
+    // The width property is already authoritative; transform simulates the
+    // change without changing layout or replaying on unchanged polls.
+    if(to>0)progress.animate([{transform:'scaleX('+from/to+')'},{transform:'scaleX(1)'}],{duration:280,easing:'ease-out'});
+  }
+  phoneProgressKey=progressScope;phoneProgressValue=progressValue;
   if(key===phoneMotionKey)return;
   const old=phoneMotionKey;phoneMotionKey=key;
-  if(!old||matchMedia('(prefers-reduced-motion: reduce)').matches||document.activeElement?.matches('input,textarea,select'))return;
+  if(!old||reduce||document.activeElement?.matches('input,textarea,select'))return;
   const panel=document.querySelector('.phone-lobby-actions,.phone-rules,.phone-turn,.phone-elimination,.phone-catastrophe,.phone-shelter,.phone-briefing,.phone-round-intro,.phone-discuss-actions,.phone-vote,.phone-threat,.phone-final');
   let el=panel,frames=[{opacity:.68,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],duration=230;
   if(ph==='reveal'&&v.speakerStage==='announcing'){
     el=panel?.querySelector('.phone-revealed-card')||panel;
-    frames=[{opacity:.35,transform:'perspective(550px) rotateY(-12deg) translateY(3px)'},{opacity:1,transform:'perspective(550px) rotateY(0) translateY(0)'}];duration=260;
+    frames=[{opacity:.45,transform:'perspective(660px) rotateY(-25deg) translateY(7px)'},{opacity:1,transform:'perspective(660px) rotateY(0) translateY(0) scale(1.015)',offset:.75},{opacity:1,transform:'perspective(660px) rotateY(0) scale(1)'}];duration=380;
+  }else if(ph==='reveal'&&v.speakerStage==='choose'&&v.mine===v.activeId){
+    el=panel?.querySelector('.phone-card-list')||panel;
+    frames=[{opacity:.6,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}];duration=280;
+    panel?.querySelector('.phone-turn-mine')?.animate([{opacity:.55,transform:'translateX(-7px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'});
   }else if(ph==='reveal'&&v.speakerStage==='speaking'){
     el=panel?.querySelector('[data-key=done], .emotes')||panel;
     frames=[{opacity:.65,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}];duration=180;
   }else if((ph==='vote'||ph==='runoff')&&me?.voteTargetId){
     el=panel?.querySelector('.phone-ballot-receipt')||panel;
-    frames=[{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}];duration=200;
+    frames=[{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}];duration=280;
+    el?.querySelector('.glyph')?.animate([{transform:'scale(.72)',opacity:.1},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:370,easing:'ease-out'});
   }
   el?.animate(frames,{duration,easing:'ease-out'});
 }

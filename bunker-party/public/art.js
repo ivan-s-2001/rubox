@@ -100,7 +100,7 @@ const lookup = {
   ],
   room: [
     "туалет",
-    "душ|ванная",
+    "(?:^|[^а-яё])душ|(?:^|[^а-яё])ванная(?:$|[^а-яё])",
     "кухн|плит[аы]|посуда",
     "спальн|кроват|матрас",
     "вентиляц|очистка воздуха",
@@ -118,7 +118,10 @@ const lookup = {
   ],
 };
 function matchArt(key, text) {
-  const i = lookup[key].findIndex((x) => new RegExp(x, "i").test(text));
+  // Damage is a separate stamp, not the identity of the broken room. The
+  // bath rule also uses Cyrillic boundaries: «оборудованная» is not «ванная».
+  const subject = key === "room" ? text.replace(/\s*\(требуется ремонт\)\s*$/iu, "") : text;
+  const i = lookup[key].findIndex((x) => new RegExp(x, "iu").test(subject));
   if (i >= 0)
     return (
       { room: "r", health: "h", inventory: "b", profession: "p" }[key] +

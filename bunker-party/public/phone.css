@@ -234,3 +234,155 @@ html:has(body.phone){scroll-padding-block-start:calc(100px + env(safe-area-inset
 .phone.final #crew{display:grid;gap:8px;scroll-margin-top:78px}
 .phone.final .plan-board [data-key="close-plans"]{font-size:12px;background:none;border:1px solid #788484}
 .phone.final .phone-final{grid-template-columns:minmax(0,1fr)}
+
+/* Player controller: generous reading size, one primary action, and visible
+   touch targets. Long dossiers/rosters intentionally scroll vertically. */
+.phone main{gap:12px}
+.phone header{font-size:14px;min-height:48px}
+.phone header .brand{font-size:1.55em}
+.phone header > small:nth-child(2){font-size:12px;max-width:34%;letter-spacing:0}
+.phone header>b:not(.brand){font-size:13px;max-width:32%}
+.phone header .sound{width:44px;min-width:44px;height:44px;flex-shrink:0}
+.phone .phone-panel{gap:12px}
+.phone .phone-heading h2{font-size:clamp(28px,8vw,36px);line-height:1.12}
+.phone .phone-kicker{font-size:13px;letter-spacing:.025em;line-height:1.3}
+.phone .phone-panel p,.phone .phone-join p,.phone .phone-hint,.phone .phone-notice,.phone .phone-camp-status{font-size:16px!important;line-height:1.45}
+.phone .phone-panel .phone-muted{font-size:14px!important;line-height:1.4}
+.phone .phone-brief{min-height:60px;padding:8px 10px}
+.phone .phone-brief b{font-size:16px;line-height:1.25}
+.phone .phone-brief small{font-size:13px;line-height:1.35}
+.phone .phone-status{gap:6px 8px;padding:7px 8px}
+.phone .phone-status small,.phone .phone-round{font-size:13px;letter-spacing:0}
+.phone .phone-round b{font-size:22px}
+.phone .phone-status .hostMenu{font-size:13px;min-width:44px;min-height:44px;padding:5px 8px}
+.phone .phone-status #timer:not(:empty){font-size:18px;line-height:1.25}
+.phone button:is(.wide,.danger):not(.row),.phone[data-theme="new-year"] button:is(.wide,.danger):not(.row){min-height:48px;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.phone button.wide.gold,.phone button.phone-primary,.phone[data-theme="new-year"] button.phone-primary{min-height:54px;font-size:17px}
+.phone button.wide.phone-secondary,.phone[data-theme="new-year"] button.wide.phone-secondary{min-height:44px;background:#1a2228;color:#ded6c4;border:1px solid #7d8f9288;border-image:none;box-shadow:none;font-weight:600;text-shadow:none}
+.phone .phone-voice-wait{font-size:15px;line-height:1.4;margin:0}
+.phone .phone-person-list{gap:8px}
+.phone .phone-person.row,.phone .phone-vote .phone-person{min-height:60px;padding:7px 8px}
+.phone .phone-person-name b,.phone .phone-vote .phone-person-name b{font-size:16px;line-height:1.3}
+.phone .phone-roster-status,.phone .phone-offline{font-size:13px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;flex-shrink:0;max-width:40%}
+.phone .phone-roster-status .glyph{width:18px;height:18px}
+.phone .phone-vote .phone-person .danger{min-width:90px;min-height:48px;font-size:15px;padding:7px}
+.phone .phone-vote .phone-person .danger .glyph{width:16px;height:16px}
+.phone .phone-card.row{min-height:64px}
+.phone .phone-card.row.open,.phone[data-theme="new-year"] .phone-card.row.open{min-height:76px}
+.phone .phone-card small,.phone .phone-summary-card small{font-size:13px;letter-spacing:0;line-height:1.3}
+.phone .phone-card b,.phone .phone-summary-card b,.phone[data-theme="new-year"] .phone-card.row.open .phone-card-copy b{font-size:16px;line-height:1.35}
+.phone .phone-card-state,.phone[data-theme="new-year"] .phone-card.row.open .phone-card-state{font-size:13px;line-height:1.3}
+.phone .phone-card-list,.phone .phone-summary-list{gap:8px}
+.phone .phone-summary-card{padding:7px 8px 9px}
+.phone .phone-summary-card .ico{width:36px;height:36px}
+.phone .phone-count{font:800 17px/1.3 Manrope,Arial,sans-serif;color:var(--mobile-ink)}
+.phone .phone-progress{height:13px}
+.phone .phone-turn-person b{font-size:22px}
+.phone .phone-reaction-label{font-size:14px;line-height:1.4}
+.phone .phone-turn .emotes{grid-template-columns:repeat(4,minmax(44px,1fr));gap:8px}
+.phone .phone-turn .emotes button{min-width:44px;min-height:48px}
+.phone .phone-revealed-card h2{font-size:clamp(20px,5.5vw,26px)}
+.phone .phone-verdict-personal{font-size:16px}
+.phone .phone-ballot-receipt b{font-size:16px}
+.phone .phone-ballot-receipt p{font-size:14px!important}
+.phone .phone-schedule small{font-size:12px;line-height:1.3}
+.phone .phone-schedule b{font-size:25px}
+.phone .phone-join .pick{width:100%;gap:8px}
+.phone .phone-join .pick button img{max-height:64px}
+.phone .phone-join .pick button{min-width:44px;min-height:44px}
+.phone .phone-host-options{grid-template-columns:1fr;gap:8px}
+.phone .phone-testing-tools .bot-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phone .phone-testing-tools .bot-controls>h3,.phone .phone-testing-tools .bot-controls>.hint{grid-column:1/-1}
+.phone .phone-testing-tools .bot-controls>button{margin:0;min-width:0;font-size:15px}
+.phone nav{gap:5px;padding:6px 4px;align-items:stretch}
+.phone nav button{min-height:58px;font-size:13px;line-height:1.2;padding:4px 2px;white-space:normal;overflow-wrap:anywhere}
+.phone nav .glyph{width:26px;height:26px}
+.phone main:has(nav){padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.phone dialog{font-size:16px}
+.phone dialog button:not(.row){min-height:44px;min-width:44px}
+.phone dialog .phone-card-help,.phone dialog .phone-action-confirm p,.phone dialog .reveal-confirm p{font-size:16px;line-height:1.45}
+.phone dialog .row b{font-size:16px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.phone dialog .row small,.phone dialog .phone-effect-delta .phone-card-copy small,.phone dialog .phone-effect-delta .phone-card-state{font-size:13px;line-height:1.3}
+.phone .phone-effect-delta .phone-card-copy b{font-size:16px}
+.phone .plan-tools button,.phone .plan-board button{font-size:16px}
+.phone .plan-tools output,.phone .plan-source small{font-size:13px}
+.phone .plan-resource,.phone[data-theme="new-year"] .winter-card-note{font-size:15px}
+.phone #toast:not(:empty){font-size:16px;bottom:calc(90px + env(safe-area-inset-bottom))}
+html:has(body.phone){scroll-padding-block-start:calc(126px + env(safe-area-inset-top));scroll-padding-block-end:calc(100px + env(safe-area-inset-bottom))}
+.phone.threat main:has(nav){padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(max-width:370px){
+ .phone main{width:calc(100% - 18px);gap:10px}
+ .phone .phone-panel{padding:11px 9px}
+ .phone .phone-catastrophe{padding:0 9px 11px}
+ .phone .phone-join .pick{gap:7px}
+ .phone .phone-vote .phone-person .danger{min-width:82px;padding:6px;font-size:15px}
+ .phone .phone-person>.pic,.phone .phone-vote .phone-person .pic{width:36px;height:36px}
+ .phone .phone-roster-status{max-width:40%}
+ .phone .phone-schedule{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .phone nav button{min-height:44px}
+ .phone nav .glyph{display:inline-block;width:19px;height:19px;margin:0 4px 0 0}
+ .phone main:has(nav){padding-bottom:68px}
+ html:has(body.phone){scroll-padding-block-start:calc(12px + env(safe-area-inset-top));scroll-padding-block-end:calc(68px + env(safe-area-inset-bottom))}
+}
+.phone .phone-discussion-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phone .phone-discussion-tools:empty{display:none}
+.phone .phone-discussion-tools>button:only-child{grid-column:1/-1}
+.phone .phone-discussion-tools button.wide:not(.row){min-height:44px;font-size:14px;padding:8px 6px}
+.phone .phone-vote{gap:9px}
+.phone .phone-vote .phone-heading{gap:3px}
+.phone .phone-vote .phone-hint{margin:0;padding:5px 8px;line-height:1.35}
+.phone .phone-vote .phone-person-list{gap:6px}
+.phone .phone-status:has(.hostMenu)>small{font-size:13px;letter-spacing:0}
+
+/* Material/direction hierarchy: a private active dossier, paper when the
+   player has revealed it, and an unequivocal green ballot receipt. */
+.phone .phone-turn-own.phone-turn-choose{
+  background:linear-gradient(155deg,#202a2de5,#111b20f7),url(a/tile_blueprint_grid.webp) center/220px;
+  border-color:#bd9857;
+}
+.phone .phone-turn-own.phone-turn-choose .phone-card.open{
+  background:url(a/tile_aged_manila_paper.webp) center/240px;
+  border:3px solid transparent;border-image:url(a/frame_hollow_brass.webp) 34/3px/0 stretch;
+  min-height:84px;color:#232b28;box-shadow:none;
+}
+.phone .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-copy b{font-size:18px;color:#232b28}
+.phone .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-copy small{color:#604827}
+.phone .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-state{
+  color:#493312;background:#d8b46c55;width:fit-content;padding:3px 6px;font-weight:800;
+}
+.phone .phone-turn-open .phone-revealed-card{
+  background:url(a/tile_aged_manila_paper.webp) center/240px;
+  border:3px solid transparent;border-image:url(a/frame_hollow_brass.webp) 34/3px/0 stretch;
+  color:#232b28;box-shadow:none;min-height:110px;
+}
+.phone .phone-turn-open .phone-revealed-card h2{color:#232b28;font-size:clamp(23px,6vw,29px)}
+.phone .phone-turn-open .phone-revealed-card .phone-kicker{color:#604827}
+.phone .phone-turn-open .phone-revealed-card .winter-card-note{color:#35423f}
+.phone .phone-turn-open .phone-revealed-card .ico{width:64px;height:64px}
+.phone .phone-ballot-receipt{
+  background:linear-gradient(145deg,#202e28ed,#131e21f5),url(a/tile_riveted_olive_steel.webp) center/180px;
+  border:3px solid transparent;border-image:url(a/frame_hollow_olive_steel.webp) 34/3px/0 stretch;
+}
+.phone .phone-progress span{transform-origin:left center}
+
+/* Special card flow: the title, unmistakable private status, and target are
+   the information. Public effects stay below the current task; no takeover
+   or modal is triggered by someone else's card on a player's phone. */
+.phone .phone-special{gap:10px}
+.phone .phone-special h3{font-size:21px;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.phone .phone-special> .special{position:static;width:66px;height:66px;object-fit:contain;justify-self:start}
+.phone .phone-special label{font-size:15px;line-height:1.3}
+.phone .phone-special select{min-height:48px;font-size:16px}
+.phone .phone-special-used .phone-kicker{color:#c7dcaa}
+.phone .phone-special-queued .phone-kicker{color:#ffd78a}
+.phone .phone-special-ready .phone-kicker{color:#f5dc9e}
+.phone .phone-ability-effect h3,.phone .phone-ability-private h3{font-size:20px;line-height:1.25}
+.phone .phone-ability-effect p,.phone .phone-ability-private p{font-size:16px;line-height:1.4}
+.phone .phone-ability-effect .ability-effect-figures{min-width:0;flex-wrap:wrap}
+.phone .phone-ability-effect .ability-effect-figures span{font-size:13px;word-break:normal;overflow-wrap:anywhere}
+.phone .phone-action-power h3{font-size:21px;line-height:1.25;max-width:100%}
+.phone .phone-action-power{grid-template-columns:56px minmax(0,1fr);align-items:center}
+.phone .phone-action-power> .special{width:56px;height:56px}
+.phone .phone-action-power>p{grid-column:1/-1}
