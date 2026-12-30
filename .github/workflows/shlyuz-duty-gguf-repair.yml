@@ -9,7 +9,7 @@ permissions:
 env:
   DUTY_CACHE_RUN: '52742628823'
 concurrency:
-  group: shlyuz-duty-gguf-repair
+  group: shlyuz-duty-gguf-repair-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   synthesize:
@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        shard: ["09"]
+        shard: ["03"]
     steps:
       - uses: actions/checkout@v4
         with:
