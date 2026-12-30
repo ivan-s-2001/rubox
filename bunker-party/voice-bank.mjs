@@ -76,34 +76,6 @@ function loadIndex(manifestPath,packPath){
  }
  return {m,clips,shards,segments:[...segments.values()]};
 }
-// New Year cards/scenes can use the installed live narrator before a delta
-// speech bank is available. If live speech cannot run, use only a truthful,
-// exact recorded announcement; never substitute a neutral card/catastrophe.
-// This helper is called only for the separate seasonal mode.
-export function winterFallbackText(cue,bank){
- const full=cue?.fallbackText;
- if(!bank||typeof full!=="string"||bank.split(full))return full;
- if(bank.exclusive)return full; // selected Duty cannot silently drop visible seasonal facts
- if(typeof cue?.baseFallbackText==="string"&&bank.split(cue.baseFallbackText))return cue.baseFallbackText;
- let options=[];
- switch(cue?.cueKey){
-  case "bunker.intro.catastrophe":options=["Катастрофа объявлена."];break;
-  case "bunker.intro.shelter":{
-   const first=/^Убежище рассчитано на \d+ из \d+ участников\./u.exec(full)?.[0];
-   if(first)options=[first];break;
-  }
-  case "bunker.round.open":{
-   const first=/^Раунд [1-5] из 5\./u.exec(full)?.[0],votes=/(?:Изгнаний в этом раунде: \d+\.|В этом раунде никого не изгоняют\.)/u.exec(full)?.[0];
-   if(first)options=[votes?first+" "+votes:first,first];break;
-  }
-  case "bunker.reveal.card-open":case "bunker.reveal.card":{
-   const category=/^Характеристика: (Профессия|Биология|Здоровье|Увлечение|Багаж|Личный факт)\./u.exec(full)?.[1];
-   if(category)options=["Открыта карта «"+category+"»."];break;
-  }
-  case "bunker.final.threat":options=["Последнее испытание. Отправьте свой совет с телефона."];break;
- }
- return options.find(text=>bank.split(text))??full;
-}
 export function createVoiceBank({manifestPath,packPath}={}){
  const idx=loadIndex(manifestPath,packPath),split=splitFactory(idx.segments),rate=idx.m.sampleRate;
  return {available:true,split,async render(text,{signal}={}){

@@ -3,11 +3,11 @@
 /* Reuse the illustrated city geometry, but direct its lighting and weather by
    the actual catastrophe, rather than replaying the sample solar event. */
 function approvedCatastropheSky(s,cfg){
-  const id=String(s?.id||''), winter=cfg?.newYear===true||id==='15'||id.startsWith('ny');
-  const sea=['03','13','ny06'].includes(id), strange=['08','10','11','22','25','27','29','30','ny04','ny08'].includes(id), bio=['01','04','23','21'].includes(id);
-  const filter=winter?'hue-rotate(170deg) saturate(.76) brightness(.77)':sea?'hue-rotate(157deg) saturate(.77) brightness(.85)':strange?'hue-rotate(242deg) saturate(.78) brightness(.75)':bio?'hue-rotate(47deg) saturate(.65) brightness(.75)':'';
+  const id=String(s?.id||''), cold=id==='05';
+  const sea=id==='13', strange=id==='26', bio=id==='23', blackout=id==='28';
+  const filter=cold?'hue-rotate(170deg) saturate(.76) brightness(.77)':sea?'hue-rotate(157deg) saturate(.77) brightness(.85)':strange?'hue-rotate(242deg) saturate(.78) brightness(.75)':bio?'hue-rotate(47deg) saturate(.65) brightness(.75)':blackout?'saturate(.6) brightness(.53)':'';
   let sky=all(skyline(),filter?'filter:'+filter+';':'','approved-catastrophe-backdrop');
-  if(winter)sky+=all(many(10,i=>disc(1020+i*55,126+i*53,7+i%4*3,7+i%4*3,'#ecfbff',anim('drift '+(4+i%4)+'s linear -'+i*.3+'s infinite'))),'opacity:.67;');
+  if(cold)sky+=all(many(10,i=>disc(1020+i*55,126+i*53,7+i%4*3,7+i%4*3,'#ecfbff',anim('drift '+(4+i%4)+'s linear -'+i*.3+'s infinite'))),'opacity:.67;');
   else if(sea)sky+=all(many(4,i=>box(940,500+i*41,720,5,bg('#87e7ed')+'border-radius:50%;opacity:.23;'+anim('bob '+(2+i*.3)+'s ease-in-out infinite'))),'opacity:.72');
   else if(strange)sky+=center(1260,350,490,490,'border:10px dashed #e2c6ff55;border-radius:50%;'+rot(-18)+anim('fan 136s linear infinite'),disc(245,245,325,325,'transparent','border:5px solid #e8dcff42;'));
   else if(bio)sky+=all(many(12,i=>disc(1000+i*54%550,155+i*83%580,9+i%3*3,9+i%3*3,'#d7f0a744',anim('drift '+(3+i%5)+'s linear -'+i*.43+'s infinite'))),'opacity:.8');

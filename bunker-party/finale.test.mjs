@@ -24,7 +24,7 @@ function render(v, tv=false) {
 }
 
 for(const n of [5,16])test('Finale with '+n+' players, including a skipped answer',()=>{
-  const t=table(n,{newYear:n===5,specialMode:n===5?'abilities':'mixed'},42,n===5?'ny01':undefined);
+  const t=table(n,{specialMode:n===5?'abilities':'mixed'},42,n===5?'05':'28');
   for(let i=0;i<350&&t.g.phase!=='threat';i++)step(t);
   assert.equal(t.g.phase,'threat');
   const sender=t.g.players.find(p=>!p.alive).id;
@@ -57,7 +57,7 @@ for(const n of [5,16])test('Finale with '+n+' players, including a skipped answe
 });
 
 function makePlans(n=5) {
-  const t=table(n,{newYear:true,audience:"family",specialMode:"mixed"},412,"ny02");
+  const t=table(n,{audience:"family",specialMode:"mixed"},412,"28");
   for(let i=0;i<350&&t.g.phase!=="threat";i++)step(t);
   assert.equal(t.g.phase,"threat");return t;
 }

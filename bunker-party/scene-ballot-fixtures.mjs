@@ -1,5 +1,5 @@
 // Real engine transitions. Public snapshot and two player projections.
-// The fixture varies secrecy, camp voter eligibility, winter and 5/16-player sizes.
+// The fixture varies secrecy, camp voter eligibility and 5/16-player sizes.
 import assert from 'node:assert/strict';
 import { step } from './demo.mjs';
 import { lobby,view,dispatch,phaseIdFor } from './session.mjs';
@@ -14,8 +14,8 @@ function solveTie(t){
  function dfs(i){if(i===ids.length)return true;for(let j=0;j<c.length;j++)if(goal[j]&&ids[i]!==c[j]){goal[j]--;out.push([ids[i],c[j]]);if(dfs(i+1))return true;out.pop();goal[j]++}return false}
  assert(dfs(0),'tie assignments');return out;
 }
-for(const n of [5,16])for(const winter of [false,true])for(const anonymousVote of [true,false])for(const campVotes of [true,false]){
- const t=table(n,{anonymousVote,campVotes,newYear:winter,audience:'family',specialMode:'off'},42),states=[];
+for(const n of [5,16])for(const anonymousVote of [true,false])for(const campVotes of [true,false]){
+ const t=table(n,{anonymousVote,campVotes,audience:'family',specialMode:'off'},42),states=[];
  const sentinel='QA_HIDDEN_BALLOT_'+(++serial),host=t.g.players[0].id;
  for(const [i,p] of t.s.roster.entries())p.avatar=i+1;
  function add(tag){
@@ -44,6 +44,6 @@ for(const n of [5,16])for(const winter of [false,true])for(const anonymousVote o
  assert.equal(outsideState,campVotes?'pending':'ineligible');
  const voter=campVotes?outside.id:eligible(t)[0],next=t.show().candidates.find(id=>id!==voter);
  t.send(voter,'vote',{targetId:next});add('vote-outsider-partial');
- cases.push({n,winter,audience:'family',anonymousVote,campVotes,sentinel,owner:host,states});
+ cases.push({n,winter:false,audience:'family',anonymousVote,campVotes,sentinel,owner:host,states});
 }
 console.log(JSON.stringify(cases));

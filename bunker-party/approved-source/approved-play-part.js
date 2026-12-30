@@ -18,13 +18,18 @@ function approvedPlay(v,ctx){
   }
   function cardFace(card){
     const title=String(card?.title||'Карта'), value=String(card?.text||'');
-    const cat=String(card?.categoryId||'');
-    const artwork=cat==='health'?deco(180,170,.55,'med'):cat==='baggage'?folder(180,165,.65):cat==='profession'?(/сантех|водопровод/i.test(value)?plunger(180,173,.76):/медик|врач|фельдшер|медсестр/i.test(value)?deco(180,165,.52,'med'):/повар|пекарь|кондитер/i.test(value)?deco(180,165,.48,'food'):/электр|инженер|механик/i.test(value)?center(180,166,0,0,'',fan(.55)):folder(180,165,.65)):cat==='biology'?star(180,165,155,128,M,9,.64,3):cat==='hobby'?star(180,165,167,136,Y,5,.58,5):folder(180,165,.6);
+    const kind=approvedCardKind(card);
+    // Exact original card layout for short titles. Long values get a deliberate
+    // lower text area, not clipped or shrunken to the point of illegibility.
+    const short=value.length<=13;
     return fullArt('card-face',all('',bk+bg(P)+'border-radius:24px;box-shadow:8px 11px var(--i);','shade'))+
-      star(180,172,285,238,Y,13,.72,5)+artwork+
-      tag(label(title),180,51,size(title,28,17,300),I,1,0,320,'')+
-      box(14,290,332,184,'border-top:5px solid var(--i);background:#fff1ca;')+
-      copy(label(value),180,381,316,166,size(value,47,19,1000),'font-family:head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;line-height:1.03;','');
+      star(180,short?198:172,short?311:285,short?280:238,Y,13,.72,5)+
+      div('full',approvedOriginalCardProp(kind,180,short?190:166,short?1:.79),'',
+        'data-css-drawing="'+kind+'" '+(kind==='dossier'?'data-art-fallback="true" ':''))+
+      tag(label(title),180,51,size(title,28,17,300),I,1,0,Math.min(320,Math.max(216,title.length*18+28)),'')+
+      box(5,short?350:284,350,45,'','','haz')+
+      (short?txt(label(value),180,391,size(value,54,30,385),P,-5,'',0,385):
+        copy(label(value),180,401,316,140,size(value,40,19,1000),'font-family:head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;line-height:1.03;',''));
   }
   function footer(text,order=[],active=null){
     const ids=order.filter(valid), shown=ids.slice(0,16), cells=Math.max(1,shown.length), step=Math.min(125,790/cells);

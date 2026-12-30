@@ -2,15 +2,14 @@ import {createHash} from "node:crypto";
 import {existsSync,readFileSync} from "node:fs";
 import {loadDutySelector,composeCardReadout} from "./duty-pools.mjs";
 import {join} from "node:path";
-import {createVoiceBank, readPCM16, normalize} from "./voice-bank.mjs";
+import {createVoiceBank, readPCM16} from "./voice-bank.mjs";
 import clips from "./dispatcher.json" with {type:"json"};
-import challenges from "./winter-challenges.json" with {type:"json"};
 
 // Only public scene identifiers enter this selector. Players' words never do.
 export function dispatchLine(key,v){
   const turn = Math.max(0,(v.round||1)-1)+Math.max(0,(v.ballot||1)-1);
   switch(key){
-    case "bunker.intro.briefing": return v.config?.newYear ? "new-year" : "brief";
+    case "bunker.intro.briefing": return "brief";
     case "bunker.discussion.open": {
       const lines=["talk-1","talk-2","talk-3","talk-4","talk-5"];
       const id=lines[turn%lines.length];
@@ -19,11 +18,7 @@ export function dispatchLine(key,v){
     }
     case "bunker.vote.open": return v.config?.anonymousVote===false?"vote-2":"vote-"+(1+((v.results?.length??turn)%3));
     case "bunker.vote.tie": return "tie";
-    case "bunker.final.threat": {
-      const id=v.scenario?.id;
-      if(v.config?.newYear && Object.hasOwn(challenges,id) && v.scenario.finalChallenge===challenges[id])return id;
-      return v.players?.length>8?"last-2":"last";
-    }
+    case "bunker.final.threat": return v.players?.length>8?"last-2":"last";
     case "bunker.final.result": return "sealed";
     default: return null;
   }
@@ -59,16 +54,6 @@ export function withDispatcher(factory,dir,customDir){
       if(cardLine)return cardLine;
       const picked=choose(key,v);
       if(picked)return picked;
-      // For a winter challenge, the question is required, not optional color.
-      // Do not accept a generic short fallback even when its clip exists.
-      if(exclusive&&key==="bunker.final.threat"&&v.config?.newYear&&typeof v.scenario?.finalChallenge==="string"){
-        const question=normalize(v.scenario.finalChallenge),required="Последнее испытание. Отправьте свой совет с телефона. "+question;
-        for(const candidate of [naturalText,fallbackText,required]){
-          if(typeof candidate==="string"&&normalize(candidate).includes(question)&&custom?.split(candidate))return candidate;
-        }
-        // Force a complete caption if the actual question is not recorded.
-        return typeof naturalText==="string"&&normalize(naturalText).includes(question)?naturalText:required;
-      }
       // Use the full recorded factual readout when the replacement has it.
       if(custom&&((typeof naturalText==="string"&&custom.split(naturalText))||
                  (typeof fallbackText==="string"&&custom.split(fallbackText))))return undefined;

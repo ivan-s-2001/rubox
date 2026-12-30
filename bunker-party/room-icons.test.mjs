@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const root=new URL('./public/',import.meta.url);
 const cand=fs.readFileSync(new URL('art.js',root),'utf8');
 const env={num:n=>String(n).padStart(2,'0'),esc:String,tag:x=>'<small>'+x+'</small>'};
-const after=vm.createContext({...env});vm.runInContext(cand,after);
+const after=vm.createContext({...env,window:{}});vm.runInContext(fs.readFileSync(new URL("approved-prototype.js",root),"utf8"),after); const actual=after.window.ShlyuzApproved,seen=[];after.window.ShlyuzApproved={...actual,icon:(k,...args)=>{seen.push(k);return actual.icon(k,...args)}};vm.runInContext(cand,after);
 const examples={
  'Туалет':'r01','Компостный туалет × 2 (требуется ремонт)':'r01',
  'Душ с холодной водой':'r02','Душ с горячей водой × 2':'r02','Общая ванная':'r02',
@@ -17,17 +17,13 @@ const examples={
 };
 for(const [text,expected] of Object.entries(examples)) {
  assert.equal(after.matchArt('room',text),expected,text);
- if(expected) for(const tree of ['a','new/a'])assert(fs.existsSync(new URL(tree+'/'+expected+'.webp',root)),expected);
+
 }
-for(const seasonal of [false,true]){
- vm.runInContext('seasonalArt = '+seasonal,after);
- const html=after.sheet('Жилой сектор — Оборудованная кухня (требуется ремонт), Душ с холодной водой');
- const prefix=seasonal?'new/':'';
- assert(html.includes('src="'+prefix+'a/r03.webp"'));
- assert(html.includes('src="'+prefix+'a/r02.webp"'));
- assert(html.includes('src="'+prefix+'a/stamp06.webp"'));
+{
+ seen.length=0; const html=after.sheet('Жилой сектор — Оборудованная кухня (требуется ремонт), Душ с холодной водой');
+ assert.deepEqual(seen,['r03','stamp06','r02']);assert(!/<(?:img|svg)\b|\burl\(/i.test(html));
  assert(html.includes('Оборудованная кухня (требуется ремонт)'));
- const secret=after.sheet('Секретная комната — Прачечная (требуется ремонт)');
- assert(secret.includes('src="'+prefix+'a/c14.png"'));assert(secret.includes('src="'+prefix+'a/stamp06.webp"'));
+ seen.length=0; const secret=after.sheet('Секретная комната — Прачечная (требуется ремонт)');
+ assert.deepEqual(seen,['c14','stamp06']);assert(!/<(?:img|svg)\b|\burl\(/i.test(secret));
 }
-console.log('PASS',Object.keys(examples).length,'registries, both neutral/New Year sheet HTML and repair separate stamp');
+console.log('PASS',Object.keys(examples).length,'registries, sheet HTML + repair stamp and repair separate stamp');

@@ -27,147 +27,6 @@ const tones=['#ff8427','#40d4bd','#ffc43d','#fc8099','#adb1ff','#adcd52','#f7593
 let avatars=[...ppl.keys()]
 function face(idx,view='main'){
 let i=avatars[idx],t=tones[i],j=i%8,m=j%2==0?1:-1,simp=view=='mini',tall=j==3,glass=j==1||j==4,angry=j==2||j==6
-// The first five approved portraits are intentionally preserved verbatim.
-// Remaining portraits use their own CSS silhouettes, not recoloured earlier heads.
-// These are mascots: accessories never depend on the assigned profession/biology.
-if(i>=5 && i<=15){
-  const k=i-5, light='#fff1ca', outline='border:7px solid '+I+';',
-    bevel=(depth=8,shadow='#40243b48')=>'box-shadow:inset '+depth+'px '+Math.max(3,depth-2)+'px #fff5,inset -'+(depth+3)+'px -'+depth+'px '+shadow+',0 4px #0e0e1866;',
-    tone=(base)=>'linear-gradient(145deg,#fff4 0%,transparent 34%,#30152c0e 58%,#30152c36 100%),'+base,
-    form=(x,y,w,h,fill,border,st='',inner='',texture=false)=>box(x,y,w,h,bg(tone(fill))+outline+'border-radius:'+border+';'+bevel(6)+st,inner,texture?'shade':''),
-    lob=(x,y,w,h,fill,angle=0)=>disc(x,y,w,h,tone(fill),outline+rot(angle)+bevel(5),'','shade'),
-    peak=(x,y,w,h,fill,angle=0)=>center(x,y,w,h,rot(angle)+bg(I)+'clip-path:polygon(44% 0,100% 100%,0 100%);',
-      box(w*.12,h*.18,w*.76,h*.74,bg(tone(fill))+'clip-path:polygon(44% 0,100% 100%,0 100%);',box(w*.12,h*.12,w*.17,h*.48,bg('#fff5')+rot(-13)))),
-    bar=(x,y,w,h,fill,angle=0)=>center(x,y,w,h,bg(tone(fill))+outline+rot(angle)+'border-radius:23px;'+bevel(5)),
-    shell=(x,y,w,h,rad,more='')=>form(x,y,w,h,t,rad,bevel(10,'#32162855')+more,
-      box(w*.2,13,w*.47,10,'background:#fff4;border-radius:100%;transform:rotate(-9deg)')+
-      disc(w*.24,h*.78,26,17,'#ffb07288')+disc(w*.74,h*.79,26,17,'#ffb07288'),true),
-    earPad=(x,y,w,h,fill,angle=0)=>disc(x,y,w,h,tone(fill),outline+rot(angle)+bevel(6,'#251a34aa'),
-      disc(w*.37,h*.37,w*.48,h*.53,'#432f4d','border:4px solid '+I+';box-shadow:inset 4px 4px #ffffff36;'),'shade'),
-    brow=(x,y,w=49,r=0,h=13)=>center(x,y,w,h,bg(I)+rot(r)+'border-radius:60% 51% 20% 27%;',box(w*.17,1,w*.52,3,bg('#4b4450')+'border-radius:100%;')),
-    eye=(x,y,w,h,slant=0,pupilW=19,pupilH=27,ir='#59463f',dx=0)=>disc(x,y,w,h,'radial-gradient(ellipse at 37% 30%,#fffced 0 38%,#ffedcb 60%,#d1ab83 100%)',
-      'border:6px solid '+I+';'+rot(slant)+'box-shadow:0 3px #241b2f77,inset 2px 3px #fff7,inset -3px -4px #b58b662a;',
-      center((w-12)/2+1+dx,(h-12)/2+1,pupilW+5,pupilH+5,'border-radius:50%;background:'+ir+';'+(simp?'':anim('gaze 5.2s ease-in-out '+(-i*.3)+'s infinite')),
-        disc((pupilW+5)/2,(pupilH+5)/2,pupilW*.89,pupilH*.93,'#13121b','',disc(6,7,8,8,'white')+disc(pupilW-6,pupilH-6,4,4,'#e4d1ac')))),
-    ringEye=(x,y,w,h,col,slant=0,dx=0)=>disc(x,y,w+15,h+15,tone(col),'border:4px solid '+I+';'+rot(slant)+'box-shadow:inset 0 0 0 3px #e6bf7d88,0 3px #1e1724;','')+eye(x,y,w,h,slant,19,27,'#655047',dx),
-    wink=(x,y,w=42)=>center(x,y,w,21,'border:7px solid '+I+';border-bottom:0;border-left:0;border-right:0;border-radius:65% 65% 0 0;'+rot(-5)),
-    mouth=(x,y,w=46,h=31)=>disc(x,y,w,h,'#201521','overflow:hidden;border:4px solid '+I+';box-shadow:inset 0 4px #070510;',
-      disc(w*.49,h*.88,w*.7,h*.46,'linear-gradient(135deg,#ffc4a0,#f16f76 45%,#ad4456)')+box(w*.24,1,w*.42,4,bg('#fff0c8')+'border-radius:0 0 6px 6px;')),
-    grin=(x,y,w=72,h=34)=>form(x-w/2,y-h/2,w,h,'#23141e','12px 12px 35px 35px','overflow:hidden;box-shadow:inset 0 6px #05040a;',box(4,1,w-22,12,bg('repeating-linear-gradient(90deg,#ffefd1 0 10px,#bea58e 10px 12px)')+'border-bottom:4px solid '+I)+disc(w*.47,h*.8,w*.5,12,'#e76a61')),
-    blush=(x,y)=>disc(x,y,24,17,'#ffb07288','',many(3,a=>box(3+a*5,4,2,7,bg('#bc696b')+rot(20)))),
-    curl=(x,y,w,h,fill,angle)=>center(x,y,w,h,'border:8px solid '+I+';background:'+tone(fill)+';border-radius:80% 34% 64% 30%;'+rot(angle)+bevel(6)+'overflow:hidden;',
-      box(w*.15,h*.13,w*.17,h*.48,bg('#fff5')+'border-radius:70%;'+rot(7)),'shade'),
-    eyeSet=html=>all(html,simp?'':anim('blink '+(3.4+i*.18)+'s '+(-i*.45)+'s infinite')),
-    collar=(x,y,fill)=>disc(x,y,31,31,tone(fill),outline+bevel(3),disc(9,8,7,7,light)),
-    mark=(x,y,fill=Y)=>disc(x,y,34,34,'#473643','border:5px solid '+I+';'+bevel(4),star(12,12,24,24,fill,5,.42)),
-    bolt=(x,y,diam=12)=>disc(x,y,diam,diam,'#827c87','border:3px solid '+I+';box-shadow:0 2px #151320;',box(2,2,diam-7,2,bg(I)+rot(-32))),
-    strip=(x,y,w,h,col,r=0)=>center(x,y,w,h,bg(tone(col))+outline+rot(r)+'border-radius:13px;'+bevel(4)),
-    dash=(x,y,w,h,col,r=0)=>center(x,y,w,h,bg(col)+rot(r)+'border-radius:100%;');
-  let body='';
-  switch(k){
-    case 0: // Speckled lime cyclops, single pointed crown and industrial ring.
-      body=peak(100,31,83,56,t)+earPad(39,70,53,64,'#94b134',-24)+earPad(161,70,53,64,'#94b134',24)+
-        shell(20,40,160,132,'44% 44% 42% 42%')+
-        disc(100,98,112,100,tone('#4c5960'),outline+bevel(7,'#20202daa'),'','shade')+
-        disc(100,98,93,85,'#d7a93b','border:5px solid '+I+';box-shadow:inset 0 0 0 3px #ffef85;')+
-        eyeSet(eye(100,99,81,73,0,27,36,'#869147',2))+
-        bolt(52,68,13)+bolt(148,68,13)+bolt(49,121,13)+bolt(151,121,13)+brow(102,57,38,-9,10)+
-        blush(51,135)+blush(149,135)+grin(100,148,62,28)+mark(100,35,'#ffe294');
-      break;
-    case 1: // Coral horns, wide mask, snaggled smile and side plate.
-      body=curl(46,45,54,76,'#ffc43d',-37)+curl(154,45,54,76,'#ffc43d',37)+shell(18,38,164,132,'39% 39% 46% 46%')+
-        form(29,66,142,51,'#493747','16px 16px 30px 30px',bevel(3,'#211926ab'),box(17,0,96,7,bg('#927e7b')+'border-radius:7px;'),true)+
-        eyeSet(eye(65,91,58,50,12,18,25,'#9b6447',4)+eye(135,91,58,50,-12,18,25,'#9b6447',1))+
-        brow(64,67,50,15,12)+brow(137,66,49,-12,11)+mouth(100,140,68,35)+
-        box(91,124,14,18,bg(light)+'border:3px solid '+I+';border-radius:4px;'+rot(-12))+
-        many(3,a=>disc(49+a*9,126+a%2*4,5,5,I))+many(3,a=>disc(134+a*9,126+a%2*4,5,5,I))+
-        strip(29,111,27,44,'#4c485c',-4)+bolt(29,101,12)+bolt(29,123,12)+
-        dash(83,48,25,5,'#ffb18b',-5)+dash(112,48,13,5,'#ffb18b',4);
-      break;
-    case 2: // Cream cloud with sculpted tufts, bronze spectacles and warm beak.
-      body=lob(55,43,69,66,t,-13)+lob(100,33,76,71,t)+lob(145,43,69,66,t,13)+
-        shell(24,36,152,134,'45% 45% 49% 49%')+earPad(22,108,38,50,'#ffd978',11)+earPad(178,108,38,50,'#ffd978',-11)+
-        strip(100,95,34,16,'#a1763f',0)+eyeSet(ringEye(67,94,53,62,'#b67e3e',-5)+ringEye(133,94,53,62,'#b67e3e',5))+
-        brow(66,57,35,-8,11)+brow(135,57,35,5,9)+
-        form(73,121,54,30,'#ffb444','48% 48% 46% 46%',bevel(3),box(8,7,24,3,bg(I))+dash(15,1,16,5,'#fff0b0'))+
-        blush(51,137)+blush(149,137)+dash(79,20,23,5,'#fff8dd',-15)+dash(130,20,19,5,'#fff8dd',8);
-      break;
-    case 3: // Blue floppy ears and tucked fabric bands; blue muzzle with asymmetric grin.
-      body=curl(32,74,46,116,'#507aa9',20)+curl(168,72,46,111,'#507aa9',-20)+shell(30,33,140,138,'43% 46% 42% 42%')+
-        curl(67,32,31,40,t,-34)+strip(25,82,27,46,'#55536d',18)+strip(175,82,27,46,'#55536d',-18)+
-        bolt(25,81,13)+bolt(175,81,13)+eyeSet(eye(70,92,55,57,-4,18,27,'#466e9a',-3)+eye(130,92,55,57,4,18,27,'#466e9a',-3))+
-        brow(70,63,38,8,11)+brow(130,62,34,-8,10)+
-        disc(100,138,84,48,tone('#d7efff'),outline+bevel(4),many(3,a=>disc(20+19*a,14,6,6,'#5279a4')),'shade')+
-        disc(100,126,25,20,'linear-gradient(145deg,#626683,#151726 58%)','border:4px solid '+I+';',dash(8,3,7,4,'#b2c3d6'))+grin(100,151,35,19);
-      break;
-    case 4: // Copper fox-like outline, cream cheeks, slanted eyes and little neck cloth.
-      body=peak(42,44,74,80,t,-21)+peak(158,44,74,80,t,21)+peak(45,48,38,48,'#ffedb9',-22)+peak(155,48,38,48,'#ffedb9',22)+
-        shell(21,46,158,124,'46% 46% 65% 65%')+
-        lob(58,126,69,61,'#ffe5b6',18)+lob(142,126,69,61,'#ffe5b6',-18)+
-        eyeSet(eye(68,96,55,51,13,18,28,'#a26434',3)+eye(132,96,55,51,-13,18,28,'#a26434',1))+
-        brow(65,66,49,15,12)+brow(136,66,48,-15,12)+disc(100,128,24,15,I)+dash(96,125,9,3,'#f1bd9b')+
-        mouth(100,148,38,23)+many(2,a=>dash(50,127+a*8,23,4,'#ad7452',-13+a*12))+many(2,a=>dash(150,127+a*8,23,4,'#ad7452',13-a*12))+
-        strip(102,164,81,27,'#4a4659',-4)+bolt(100,164,13);
-      break;
-    case 5: // Angular mint capsule, inset dark faceplate, ribbed ear hardware.
-      body=bar(144,26,10,40,I,16)+disc(150,11,26,26,tone(Y),outline+bevel(2),disc(6,5,8,7,'#fff9c6'))+
-        form(21,34,158,131,t,'26px 26px 35px 35px',bevel(9,'#297c6f99'),box(12,4,104,4,bg('#b5f6de')+'border-radius:10px;'),true)+
-        strip(19,100,28,66,'#4b536b',0)+strip(181,100,28,66,'#4b536b',0)+
-        many(3,a=>dash(19,84+a*15,12,6,'#a5a3ad'))+many(3,a=>dash(181,84+a*15,12,6,'#a5a3ad'))+
-        form(33,50,134,91,'#343747','24px 24px 40px 40px','box-shadow:inset 6px 7px #13131c,inset -4px -7px #555168;',box(3,5,112,14,'background:#6e77864a;border-radius:100%;'),true)+
-        eyeSet(eye(66,88,50,49,0,15,23,'#607c83')+eye(134,88,50,49,0,15,23,'#607c83'))+
-        brow(65,62,37,8,9)+brow(133,62,37,-8,9)+form(75,117,50,22,'#20222a','8px 8px 12px 12px','',box(2,1,32,8,bg('repeating-linear-gradient(90deg,#ffd274 0 5px,#584b3f 6px 8px)')))+
-        collar(44,150,Y)+collar(156,150,'#f64a28')+many(3,a=>bolt(85+a*15,150,10));
-      break;
-    case 6: // Plum jelly mascot with crown, stitched flower and split eyelid wink.
-      body=lob(64,39,53,57,t)+lob(104,24,59,48,t)+lob(145,37,48,49,t)+
-        shell(26,41,148,121,'48% 49% 29% 27%')+
-        many(4,a=>lob(43+a*38,151,36,35,t,0))+eyeSet(ringEye(69,91,53,59,'#5d536a',-9)+wink(133,91,49))+
-        brow(67,57,45,-8,12)+brow(133,62,48,-10,11)+
-        mouth(102,127,42,37)+blush(139,118)+
-        many(3,a=>dash(137+a*8,109+(a%2)*7,4,5,'#583d70'))+
-        disc(148,40,48,48,'#56405b','border:4px solid '+I+';')+
-        many(5,a=>disc(148+Math.cos(a*1.257)*16,40+Math.sin(a*1.257)*16,20,20,tone('#ffc43d'),'border:4px solid '+I+';box-shadow:inset 2px 3px #ffeb99;'))+disc(148,40,18,18,R,'border:4px solid '+I+';box-shadow:inset 2px 2px #ffb26a;');
-      break;
-    case 7: // Olive mushroom-like dome with riveted visor and heavy lens rims.
-      body=shell(36,46,128,126,'40% 40% 42% 42%')+
-        form(10,18,180,69,'#7d9446','95px 95px 18px 18px','box-shadow:inset 4px 8px #c9da79,inset -5px -5px #374c36,0 6px #242031;',many(3,a=>disc(39+a*43,29+a%2*9,27,19,tone('#ffdf84'),'border:4px solid '+I+';box-shadow:inset 2px 3px #fff3;')),true)+
-        strip(100,79,159,18,'#3f4054',0)+bolt(36,79,11)+bolt(164,79,11)+
-        eyeSet(ringEye(66,107,48,46,'#5c6473',-6)+ringEye(134,107,48,46,'#5c6473',6))+grin(100,147,69,33)+
-        strip(100,167,78,24,'#935f38',-3)+dash(94,163,36,4,'#e1bd7b',-3);
-      break;
-    case 8: // Amber pear, curled leaves, small asymmetrical eyebrow and cheek seams.
-      body=curl(103,28,44,43,'#5a9e70',-41)+curl(139,25,43,38,'#9bca66',42)+
-        shell(24,34,152,138,'62% 62% 34% 34%')+
-        strip(99,60,117,20,'#6f546b',-7)+bolt(47,66,13)+bolt(151,54,13)+
-        eyeSet(eye(69,91,54,56,-8,18,27,'#805a36',2)+ringEye(132,91,47,50,'#ae713e',6,1))+brow(69,65,41,-10,11)+
-        earPad(46,128,32,24,'#c7703a')+earPad(154,128,32,24,'#c7703a')+
-        mouth(100,145,38,30)+disc(100,123,14,10,I)+dash(96,120,7,3,'#ffd582')+
-        many(3,a=>dash(62+a*7,113,4,5,'#b96b48'));
-      break;
-    case 9: // Rose butterfly-like side fins, inner shell lines and double tooth grin.
-      body=curl(37,64,59,78,'#ae5676',-28)+curl(163,64,59,78,'#ae5676',28)+
-        curl(28,124,48,51,'#f2b7c9',19)+curl(172,124,48,51,'#f2b7c9',-19)+
-        disc(37,65,25,44,'#8f4267','border:4px solid '+I+';'+rot(-28)+bevel(3))+disc(163,65,25,44,'#8f4267','border:4px solid '+I+';'+rot(28)+bevel(3))+
-        shell(40,38,120,128,'50% 50% 44% 44%')+
-        disc(69,92,63,64,tone('#844363'),'border:4px solid '+I+';'+bevel(4))+disc(131,92,63,64,tone('#844363'),'border:4px solid '+I+';'+bevel(4))+
-        eyeSet(eye(69,91,49,56,-8,17,29,'#7d4a66')+eye(131,91,49,56,8,17,29,'#7d4a66'))+
-        brow(68,59,40,-9,10)+brow(132,60,40,12,10)+mouth(100,139,52,41)+
-        many(2,a=>box(84+a*16,121,13,16,bg(light)+'border:3px solid '+I+';border-radius:4px;'))+
-        blush(56,126)+blush(144,126)+collar(30,130,Y)+collar(170,130,Y);
-      break;
-    case 10: // Aqua sawtooth crest and striped ear hardware with slanted visor.
-      body=many(5,a=>peak(35+a*32,36+(a===2?-8:0),51,52,'#348cbb',a*8-16))+
-        shell(15,46,170,119,'46% 46% 38% 38%')+
-        form(6,83,32,52,'#3e5e8a','18px 5px 5px 18px','',many(3,a=>box(3,6+a*11,15,4,bg(light))))+
-        form(162,83,32,52,'#3e5e8a','5px 18px 18px 5px','',many(3,a=>box(3,6+a*11,15,4,bg(light))))+
-        strip(100,69,138,24,'#455475',-3)+bolt(41,68,11)+bolt(159,68,11)+
-        eyeSet(eye(66,91,59,56,0,20,28,'#476b91',-1)+eye(134,91,59,56,0,20,28,'#476b91',-1))+
-        brow(64,66,45,10,12)+brow(135,64,48,-9,11)+grin(100,140,86,36)+mark(100,43,'#ffdc6b')+bolt(39,132)+bolt(161,132);
-      break;
-  }
-  return all(fullArt('head-'+String(i+1).padStart(2,'0')+(simp?'-mini':''),body),simp?'':anim('headbob '+(.81+i*.039)+'s ease-in-out '+(-i*.29)+'s alternate infinite'));
-}
 let ear=(x,r,h=54)=>center(x,57,51,h,bg(t)+bk+rot(r)+'border-radius:65% 35% 45% 28%;box-shadow:inset 0 0 0 9px '+t+',inset 0 0 0 30px #4c263a;')
 let hat=[
 box(53,26,93,30,bg('#493c39')+bk+'border-radius:18px;',many(2,k=>disc(15+52*k,10,49,42,'linear-gradient(130deg,#99fff3 26%,#263138 27% 64%,#6e938c 65%)',bk+'box-shadow:inset 0 0 0 4px #efb339;'))),
@@ -299,16 +158,107 @@ return fullArt('card-back',all('','border-radius:25px;border:9px solid var(--i);
 'shade')+box(14,32,332,38,'','','haz')+box(14,423,332,38,'','','haz')+disc(180,244,238,238,I,'',disc(119,119,189,189,Y,'',zig(96,102,130,148,5,I)))+many(4,i=>rivet(36+i%2*287,93+Math.floor(i/2)*306,20)))}
 
 
+/* Small marks are composed from the approved prototype, not a synthetic atlas.
+   Unknown old atlas IDs are neutral dossiers; labels remain in the calling UI.
+   Only status/interaction marks are represented by new simple ink strokes. */
+function approvedIconDrawing(key){
+  const k=String(key??'').replace(/^.*\//,'').replace(/\.(?:png|webp|svg|jpe?g)$/i,'');
+  const ready=()=>check(100,100,2.38,true,0,true), wait=()=>check(100,100,2.38,false,0,true);
+  const mark=(s,col=Y)=>star(100,100,186,165,I,13,.70)+star(100,100,166,146,col,13,.68)+txt(s,100,101,64,col===R?P:I,-3,'',0,160,'-webkit-text-stroke:0;text-shadow:none;');
+  const cross=()=>disc(100,100,145,145,R,'border:10px solid var(--i);box-shadow:4px 6px var(--i);',
+      center(62,62,90,18,bg(I)+rot(45)+'border-radius:8px;')+center(62,62,90,18,bg(I)+rot(-45)+'border-radius:8px;'));
+  const lock=(open=false)=>box(58,30,83,81,'border:15px solid var(--i);border-bottom:0;border-radius:48px 48px 0 0;'+(open?'transform-origin:20% 100%;transform:rotate(-30deg);':''))+
+      box(42,91,117,86,bk+bg(Y)+'border-radius:13px;box-shadow:inset -12px -8px #db8627;',disc(52,30,24,24,I)+box(47,29,10,26,bg(I)));
+  const clock=()=>disc(100,100,151,151,P,'border:9px solid var(--i);box-shadow:4px 6px var(--i);',
+      many(4,i=>center(66,66,0,0,rot(i*90),box(-5,-52,10,14,bg(I))))+
+      center(66,43,9,47,bg(I)+rot(-16)+'border-radius:5px;')+center(83,69,40,8,bg(I)+rot(15)+'border-radius:5px;')+disc(66,66,15,15,R));
+  const dossier=()=>folder(100,100,.51,-7,'',0);
+  const rx=['Браво!','Против','?','!','Ого!','Ха-ха!','Огонь!','Мрак','Люблю','Идея!','Хм…','Слово!'];
+  let draw,kind;
+  const rxMatch=/^rx(\d{2})$/.exec(k);
+  if(rxMatch&&rx[+rxMatch[1]-1]){
+    let i=+rxMatch[1]-1, color=[Y,M,R,P][i%4];
+    draw=star(100,100,194,163,I,13,.70)+star(100,100,177,147,color,13,.68)+txt(rx[i],99,100,i===2||i===3?81:33,i%4===2?P:I,-3,'',0,180,'-webkit-text-stroke:0;text-shadow:none;');kind='reaction';
+  } else if(/^(?:ok|ready|check|w02|sys15)$/.test(k)){draw=ready();kind='ready'}
+  else if(/^(?:wait|pending)$/.test(k)){draw=wait();kind='wait'}
+  else if(/^(?:cross|w03|sys16)$/.test(k)){draw=cross();kind='cross'}
+  else if(/^(?:prop05|lock)$/.test(k)){draw=lock();kind='lock'}
+  else if(/^(?:prop06|unlock|ability[-_]?reveal.*)$/.test(k)){draw=lock(true);kind='unlock'}
+  else if(/^(?:r04|prop-bunk)$/.test(k)){draw=deco(100,100,.43,'bunk');kind='prop-bunk'}
+  else if(/^(?:stamp02|stamp05)$/.test(k)){draw=ready();kind='ready'}
+  else if(/^stamp01$/.test(k)){draw=cross();kind='cross'}
+  else if(/^stamp04$/.test(k)){draw=lock();kind='lock'}
+  else if(/^(?:w06|w07|w08|sys12|sys13)$/.test(k)){draw=mark(k==='sys12'?'↔':k==='w07'||k==='sys13'?'←':'→');kind='arrow'}
+  else if(/^(?:clock|timer|sys07|w05)$/.test(k)){draw=clock();kind='clock'}
+  else if(/^(?:sys03|microphone|mic)$/.test(k)){draw=mic(100,100,.66,13,false,0);kind='microphone'}
+  else if(/^(?:health|prop-med|medkit|badge03|r09|p01)$/.test(k)){draw=deco(100,100,.43,'med');kind='prop-med'}
+  else if(/^(?:prop-food|food|b09)$/.test(k)){draw=deco(100,100,.43,'food');kind='prop-food'}
+  else if(/^(?:plunger)$/.test(k)){draw=plunger(100,100,.4);kind='plunger'}
+  else if(/^(?:biology-f|female|gender[-_]?f)$/.test(k)){draw=approvedSexSymbol(true);kind='biology-f'}
+  else if(/^(?:biology-m|male|gender[-_]?m)$/.test(k)){draw=approvedSexSymbol(false);kind='biology-m'}
+  else if(/^sys01$|^audio$|^sound$/.test(k)){draw=mark('♪',M);kind='sound'}
+  else if(/^sys02$|^mute$/.test(k)){draw=mark('×',R);kind='mute'}
+  else if(/^host$|^badge01$|^sys11$/.test(k)){draw=star(100,100,182,182,I,5,.44)+star(100,100,154,154,Y,5,.44);kind='star'}
+  else if(/^arrow$|^w08$|^w07$/.test(k)){draw=mark(k==='w07'?'←':'→');kind='arrow'}
+  else {draw=dossier();kind='dossier'}
+  return '<span class="approved-icon-drawing" aria-hidden="true" data-css-icon="'+kind+'" '+(kind==='dossier'?'data-art-fallback="true" ':'')+'style="display:block;position:relative;width:200px;height:200px;isolation:isolate;">'+draw+'</span>';
+}
+
+/*
+ * Only drawings from the approved original CSS prototype.
+ * An unillustrated card gets a neutral dossier, never a misleading unique prop.
+ * Shared identifier means shared artwork; the actual text and card ID are untouched.
+ */
+function approvedCardKind(card={}){
+  const value=String(card.text||'').trim().toLowerCase().replace(/ё/g,'е');
+  const category=String(card.categoryId||card.category||card.id?.split(':').at(-1)?.split('-')[0]||'');
+  if(category==='profession'){
+    if(/^сантехник(?:\s|$|-)/.test(value))return 'plunger';
+    if(/^(?:фельдшер|врач|медсестра|медбрат|медик)(?:\s|$|-)/.test(value))return 'prop-med';
+  }
+  if(category==='inventory'&&/^аптечк/.test(value))return 'prop-med';
+  if(category==='inventory'&&/^(?:консерв|банки консерв)/.test(value))return 'prop-food';
+  if(category==='biology'){
+    if(/^(?:женщина|ж)(?:\b|[ ,.]|$)/u.test(value))return 'biology-f';
+    if(/^(?:мужчина|м)(?:\b|[ ,.]|$)/u.test(value))return 'biology-m';
+  }
+  return 'dossier';
+}
+function approvedSexSymbol(female,x=100,y=100,s=1){
+  const c=female?R:M;
+  // Only the two sex symbols; the original card text contains the other attributes.
+  return place(disc(female?80:60,female?60:92,81,81,I,'',disc(40,40,47,47,c,'',disc(23.5,23.5,31,31,'var(--p)'))) +
+    (female?box(72,93,16,67,bg(I))+box(47,113,66,16,bg(I)):
+      box(94,23,17,67,bg(I)+rot(46))+box(103,21,49,17,bg(I))+box(135,21,17,49,bg(I))) ,
+    x,y,160,160,s);
+}
+function approvedOriginalCardProp(kind,x,y,s=1){
+  switch(kind){
+    case 'plunger':return plunger(x,y,.64*s);
+    case 'prop-med':return deco(x,y,.57*s,'med');
+    case 'prop-food':return deco(x,y,.57*s,'food');
+    case 'biology-f':return approvedSexSymbol(true,x,y,1.43*s);
+    case 'biology-m':return approvedSexSymbol(false,x,y,1.43*s);
+    default:return folder(x,y,.76*s,-7,'',0);
+  }
+}
+function approvedCardDrawing(card={}){
+  const kind=approvedCardKind(card);
+  return div('approved-card-drawing',approvedOriginalCardProp(kind,100,100,.66),
+    'position:absolute;inset:0;width:200px;height:200px;',
+    'data-css-drawing="'+kind+'" '+(kind==='dossier'?'data-art-fallback="true" ':'')+'aria-hidden="true"');
+}
+
 /* Opening direction, adapted from the approved CSS storyboard.
    Called inside the art/world closure. The server owns every game fact. */
 /* Reuse the illustrated city geometry, but direct its lighting and weather by
    the actual catastrophe, rather than replaying the sample solar event. */
 function approvedCatastropheSky(s,cfg){
-  const id=String(s?.id||''), winter=cfg?.newYear===true||id==='15'||id.startsWith('ny');
-  const sea=['03','13','ny06'].includes(id), strange=['08','10','11','22','25','27','29','30','ny04','ny08'].includes(id), bio=['01','04','23','21'].includes(id);
-  const filter=winter?'hue-rotate(170deg) saturate(.76) brightness(.77)':sea?'hue-rotate(157deg) saturate(.77) brightness(.85)':strange?'hue-rotate(242deg) saturate(.78) brightness(.75)':bio?'hue-rotate(47deg) saturate(.65) brightness(.75)':'';
+  const id=String(s?.id||''), cold=id==='05';
+  const sea=id==='13', strange=id==='26', bio=id==='23', blackout=id==='28';
+  const filter=cold?'hue-rotate(170deg) saturate(.76) brightness(.77)':sea?'hue-rotate(157deg) saturate(.77) brightness(.85)':strange?'hue-rotate(242deg) saturate(.78) brightness(.75)':bio?'hue-rotate(47deg) saturate(.65) brightness(.75)':blackout?'saturate(.6) brightness(.53)':'';
   let sky=all(skyline(),filter?'filter:'+filter+';':'','approved-catastrophe-backdrop');
-  if(winter)sky+=all(many(10,i=>disc(1020+i*55,126+i*53,7+i%4*3,7+i%4*3,'#ecfbff',anim('drift '+(4+i%4)+'s linear -'+i*.3+'s infinite'))),'opacity:.67;');
+  if(cold)sky+=all(many(10,i=>disc(1020+i*55,126+i*53,7+i%4*3,7+i%4*3,'#ecfbff',anim('drift '+(4+i%4)+'s linear -'+i*.3+'s infinite'))),'opacity:.67;');
   else if(sea)sky+=all(many(4,i=>box(940,500+i*41,720,5,bg('#87e7ed')+'border-radius:50%;opacity:.23;'+anim('bob '+(2+i*.3)+'s ease-in-out infinite'))),'opacity:.72');
   else if(strange)sky+=center(1260,350,490,490,'border:10px dashed #e2c6ff55;border-radius:50%;'+rot(-18)+anim('fan 136s linear infinite'),disc(245,245,325,325,'transparent','border:5px solid #e8dcff42;'));
   else if(bio)sky+=all(many(12,i=>disc(1000+i*54%550,155+i*83%580,9+i%3*3,9+i%3*3,'#d7f0a744',anim('drift '+(3+i%5)+'s linear -'+i*.43+'s infinite'))),'opacity:.8');
@@ -441,13 +391,18 @@ function approvedPlay(v,ctx){
   }
   function cardFace(card){
     const title=String(card?.title||'Карта'), value=String(card?.text||'');
-    const cat=String(card?.categoryId||'');
-    const artwork=cat==='health'?deco(180,170,.55,'med'):cat==='baggage'?folder(180,165,.65):cat==='profession'?(/сантех|водопровод/i.test(value)?plunger(180,173,.76):/медик|врач|фельдшер|медсестр/i.test(value)?deco(180,165,.52,'med'):/повар|пекарь|кондитер/i.test(value)?deco(180,165,.48,'food'):/электр|инженер|механик/i.test(value)?center(180,166,0,0,'',fan(.55)):folder(180,165,.65)):cat==='biology'?star(180,165,155,128,M,9,.64,3):cat==='hobby'?star(180,165,167,136,Y,5,.58,5):folder(180,165,.6);
+    const kind=approvedCardKind(card);
+    // Exact original card layout for short titles. Long values get a deliberate
+    // lower text area, not clipped or shrunken to the point of illegibility.
+    const short=value.length<=13;
     return fullArt('card-face',all('',bk+bg(P)+'border-radius:24px;box-shadow:8px 11px var(--i);','shade'))+
-      star(180,172,285,238,Y,13,.72,5)+artwork+
-      tag(label(title),180,51,size(title,28,17,300),I,1,0,320,'')+
-      box(14,290,332,184,'border-top:5px solid var(--i);background:#fff1ca;')+
-      copy(label(value),180,381,316,166,size(value,47,19,1000),'font-family:approved-head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;line-height:1.03;','');
+      star(180,short?198:172,short?311:285,short?280:238,Y,13,.72,5)+
+      div('full',approvedOriginalCardProp(kind,180,short?190:166,short?1:.79),'',
+        'data-css-drawing="'+kind+'" '+(kind==='dossier'?'data-art-fallback="true" ':''))+
+      tag(label(title),180,51,size(title,28,17,300),I,1,0,Math.min(320,Math.max(216,title.length*18+28)),'')+
+      box(5,short?350:284,350,45,'','','haz')+
+      (short?txt(label(value),180,391,size(value,54,30,385),P,-5,'',0,385):
+        copy(label(value),180,401,316,140,size(value,40,19,1000),'font-family:approved-head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;line-height:1.03;',''));
   }
   function footer(text,order=[],active=null){
     const ids=order.filter(valid), shown=ids.slice(0,16), cells=Math.max(1,shown.length), step=Math.min(125,790/cells);
@@ -678,17 +633,30 @@ function approvedRender(v,ctx={}){
   if(html==null)html=approvedOpening(v,c);
   if(html==null)html=approvedPlay(v,c);
   if(html==null)return null;
-  if(v.config?.newYear===true)html+=div('full approved-snow',many(22,i=>disc(21+i*81,-20,8+i%6,8+i%6,P,anim(`fall ${4+i%5*.57}s linear -${i*.67}s infinite`))));
   // Match the exact public cue to the visible effect. The global audio mixer remains the sole owner of audio.
   if(c.ability&&html.includes('Спецкарта'))html+='<span class="broadcast-ability approved-effect-marker" aria-hidden="true" data-ability-id="'+esc(c.ability.id)+'"></span>';
   return html;
+}
+function approvedGraphic(raw,size=48,cls="glyph",alt=""){
+  const n=Math.max(16,Math.min(256,Number(size)||48));
+  return '<span class="approved-icon '+esc(cls)+'" style="--approved-icon-scale:'+n/200+';width:'+n+'px;height:'+n+'px" '+(alt?'role="img" aria-label="'+esc(alt)+'"':'aria-hidden="true"')+'><span class="approved-icon-inner">'+raw+'</span></span>';
+}
+function approvedIcon(key,size=48,cls="glyph",alt=""){
+  return approvedGraphic(approvedIconDrawing(String(key??"")),size,cls,alt);
+}
+function approvedCard(card,size=112,cls="ico atlas-illustration"){
+  return approvedGraphic(approvedCardDrawing(card||{}),size,cls,"");
+}
+function approvedScenario(s,size=300,cls=""){
+  const w=Math.min(520,Math.max(180,Number(size)||300));
+  return '<span class="approved-scenario '+esc(cls)+'" style="width:'+w+'px;--approved-scenario-scale:'+w/1600+'" aria-hidden="true"><span class="approved-scenario-inner">'+approvedCatastropheSky(s||{}, {})+'</span></span>';
 }
 function approvedPortrait(avatar,size=72){
   const n=Number(avatar);if(!Number.isInteger(n)||n<1||n>16)return '';
   size=Math.min(300,Math.max(20,Number(size)||72));
   const old=avatars;avatars=[n-1];
-  try{return '<span class="approved-portrait" style="width:'+size+'px;height:'+size+'px" aria-hidden="true"><span class="approved-portrait-inner" style="transform:scale('+size/200+')">'+face(0,'mini')+'</span></span>';}finally{avatars=old;}
+  try{return '<span class="approved-portrait" style="width:'+size+'px;height:'+size+'px;--approved-portrait-scale:'+size/200+'" aria-hidden="true"><span class="approved-portrait-inner">'+face(0,'mini')+'</span></span>';}finally{avatars=old;}
 }
-window.ShlyuzApproved=Object.freeze({render:approvedRender,portrait:approvedPortrait,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});
+window.ShlyuzApproved=Object.freeze({render:approvedRender,portrait:approvedPortrait,icon:approvedIcon,card:approvedCard,scenario:approvedScenario,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});
 
 })();

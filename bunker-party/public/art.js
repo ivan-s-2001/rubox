@@ -1,29 +1,15 @@
-// Every existing visual retains its exact relative filename. Only the root
-// changes between the neutral and seasonal sets, including CSS-relative art.
-let seasonalArt=false,seasonCatalog=null;
-const themeAsset=path=>seasonalArt&&/^(?:a\/)?[\w-]+\.(?:webp|png)$/.test(path)?'new/'+path:path;
-function setSeasonTheme(enabled,catalog=null){
-  seasonalArt=enabled===true;seasonCatalog=seasonalArt?catalog:null;
-  const prefix=seasonalArt?'/new/':'/';
-  for(const name of ['style','phone']){const link=document.getElementById('theme-'+name);if(link&&link.getAttribute('href')!==prefix+name+'.css')link.setAttribute('href',prefix+name+'.css');}
-  const favicon=document.getElementById('theme-icon');if(favicon&&favicon.getAttribute('href')!==prefix+'a/c08.png')favicon.setAttribute('href',prefix+'a/c08.png');
-  document.body.dataset.theme=seasonalArt?'new-year':'neutral';
-}
-const artPath = (k) => themeAsset("a/" + k + ".webp");
-const winterStory=id=>seasonCatalog?.scenarios?.[id];
-function scenarioDisplayId(id){return /^ny\d{2}$/.test(id)?id.slice(2):id;}
-function scenarioTitle(id){return winterStory(id)?.title??titles[+id-1]??'';}
-function scenarioPicture(id){return themeAsset(winterStory(id)?.art??(Number.isFinite(+id)?(+id-1)+'.webp':'a/bg_catastrophe_wasteland.webp'));}
+// Local CSS art. The legacy broadcast helpers below are retained for compatibility;
+// the active TV and phone renderer does not request bitmap assets.
+const artPath = k => "a/" + k + ".webp";
+function scenarioDisplayId(id){return id;}
+function scenarioTitle(id){return titles[id]??'';}
+function scenarioPicture(id){return Number.isFinite(+id)?(+id-1)+'.webp':'a/bg_catastrophe_wasteland.webp';}
 function scenarioWordmark(id,cls,title=scenarioTitle(id)){
-  const story=winterStory(id);
-  if(story?.logoBakedTitle&&story.logo)return art(story.logo,cls,title);
-  if(story)return '<span class="'+cls+' winter-text-wordmark'+(story.logo?' winter-sign-wordmark':'')+'">'+(story.logo?art(story.logo,'winter-sign-art',''):'')+'<strong>'+esc(title)+'</strong></span>';
-  return art('logo'+id,cls,title);
+  return '<span class="'+cls+' approved-scenario-wordmark"><strong>'+esc(title)+'</strong></span>';
 }
-function art(k, cls = "glyph", alt = "") {
-  return (
-    '<img class="' + cls + '" src="' + artPath(k) + '" alt="' + esc(alt) + '">'
-  );
+function art(k,cls="glyph",alt=""){
+  const size=cls.includes("reaction")?48:cls.includes("ico")?104:cls.includes("seal")?46:38;
+  return window.ShlyuzApproved.icon(k,size,cls,alt);
 }
 const rx = [
   "👏",
@@ -128,21 +114,8 @@ function matchArt(key, text) {
       num(i + 1)
     );
 }
-const categoryImages = Object.freeze({ profession: "prop04.webp", biology: "c02.png", health: "c03.png", hobby: "c04.png", baggage: "c05.png", inventory: "c05.png", fact: "c06.png", phobia: "c03.png" });
-function cardImage(c) {
-  const id = typeof c.id === "string" ? c.id.split(":").at(-1) : "";
-  const seasonal=seasonCatalog?.cards?.[id];
-  if(seasonal&&seasonal.category===c.categoryId)return seasonal.image;
-  const exact = Object.hasOwn(cardIllustrations, id) ? cardIllustrations[id] : null;
-  if (exact && typeof c.text === "string" && exact.fingerprint === cardFingerprint(c.text) && exact.category === c.categoryId) return exact.image;
-  return Object.hasOwn(categoryImages, c.categoryId) ? categoryImages[c.categoryId] : "c06.png";
-}
-function cardArt(c) {
-  return '<img alt="" class="ico atlas-illustration" src="' + themeAsset('a/'+cardImage(c)) + '">';
-}
-function trait(n, cls = "glyph") {
-  return '<img class="' + cls + '" src="' + themeAsset('a/c'+num(n)+'.png') + '">';
-}
+function cardArt(c){return window.ShlyuzApproved.card(c,112,"ico atlas-illustration");}
+function trait(n,cls="glyph"){return art("c"+num(n),cls);}
 function sheet(t) {
   let [head, ...rest] = t.split(" — ");
   return (
@@ -215,7 +188,6 @@ function sceneArt() {
   );
 }
 function incident(n) {
-  const story=winterStory(n);if(story)return art(story.incident||"cat05");
   return art(
     "cat" +
       num(
@@ -232,7 +204,7 @@ function chooseStory() {
       btn("choose:", "Случайная", "wide gold") +
       '<div class="posters">' +
       join(
-        (v.scenarioOptions??[]).map(id=>btn("choose:"+id,winterStory(id)?scenarioWordmark(id,"wordmark"):scenarioWordmark(id,"wordmark")+esc(scenarioTitle(id)))),
+        (v.scenarioOptions??[]).map(id=>btn("choose:"+id,incident(id)+scenarioWordmark(id,"wordmark"))),
       ) +
       "</div>",
   );
@@ -369,11 +341,6 @@ function threatIcon(id) {
   return incident(id);
 }
 function patch(c) {
-  if (c.categoryId !== "profession") return "";
-  let k = cardImage(c).replace(/\.webp$/, "");
-  return ["p01", "p07"].includes(k)
-    ? art("badge03")
-    : ["p02", "p03", "p06", "p10"].includes(k)
-      ? art("badge04")
-      : "";
+  if(c?.categoryId!=="profession")return "";
+  return /врач|фельдшер|медсестр/i.test(c.text||"")?art("badge03"):/инженер|электрик|механик|сантех/i.test(c.text||"")?art("badge04"):"";
 }

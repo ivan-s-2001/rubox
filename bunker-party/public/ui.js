@@ -8,12 +8,7 @@ const $ = (q) => document.querySelector(q),
   num = (n) => String(n).padStart(2, "0"),
   assets = window.files || {},
   img = (k) => assets[k] || k,
-  photo = (n, c = "") =>
-    '<img alt="" class="pic ' +
-    c +
-    '" src="' +
-    img(themeAsset("a/" + num(n) + ".png")) +
-    '">',
+  photo = (n,c="") => window.ShlyuzApproved.portrait(Number(n),c.includes("mini")?48:66).replace('class="approved-portrait"', 'class="approved-portrait pic '+esc(c)+'"'),
   icon = cardArt;
 const main = $("main"),
   modal = $("dialog"),
@@ -37,7 +32,7 @@ let tvAbilityDwellMs=()=>2450;
 function startTVAudio(){
   if(!screenTV||audioMixer)return;
   const mix=audioMixer=Promise.all([import("/audio-mixer.js"),import("/audio-manifest.js")]).then(([m,a])=>{
-    tvAbilityDwellMs=(event,winter)=>m.abilityPresentationMs(event,a.AUDIO_MANIFEST,winter);
+    tvAbilityDwellMs=event=>m.abilityPresentationMs(event,a.AUDIO_MANIFEST);
     return m.createAudioMixer({manifest:a.AUDIO_MANIFEST});
   }).catch(()=>null);
   narrationPlayback=Promise.all([import("/local-tts-tv.js"),mix]).then(([m,instance])=>instance?m.createTVNarration({createAudio:()=>instance.createVoiceElement(),onPlayback:tvCinematicPlayback}):null).catch(()=>null);
@@ -321,10 +316,10 @@ function info() {
     esc(sc.description) +
     "</p><h3>" +
     esc(sc.shelter) +
-    "</h3>" +(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':'') +
+    "</h3>" +(sc.shelterDescription?'<p class="room-detail-note">'+esc(sc.shelterDescription)+'</p>':'') +
     join(
       discoveryEntries().map(
-        (d) => "<p>" + tag("Раунд " + d.round) + sheet(d.text) + "</p>" +(d.description?'<p class="winter-room-note">'+esc(d.description)+'</p>':''),
+        (d) => "<p>" + tag("Раунд " + d.round) + sheet(d.text) + "</p>" +(d.description?'<p class="room-detail-note">'+esc(d.description)+'</p>':''),
       ),
     )
   );
@@ -341,6 +336,7 @@ function row(p, x = "") {
   );
 }
 function narrationStatusText(n) {
+  if(!n.voiceAvailable)return n.enabled?"Голос не выбран · комментарии на экране":"Голос не выбран · комментарии отключены";
   const mode={script:"Автоматический ведущий · офлайн",ollama:"Локальный ИИ",cloudflare:"ИИ · внешний сервис",groq:"ИИ · внешний сервис"}[n.mode]||"Автоматический ведущий · офлайн";
   const voice=!n.voiceAvailable?"Пока только титры":({off:"Локальный голос установлен",loading:"Подготовка голоса",synthesizing:"Готовится реплика",ready:"Голос готов",error:"Голос недоступен, останутся титры",caption:"Для этой фразы доступны титры"}[n.voiceState]||"Пока только титры");
   const backend=n.voiceSource==='hybrid'?(n.dynamicReady?' · Синтез на лету':' · Кеш до запуска синтеза'):n.voiceSource==='built-in'?' · Готовые записи':n.voiceSource==='local'?' · Локальный синтез':'';
@@ -349,6 +345,7 @@ function narrationStatusText(n) {
 function narrationControl() {
   const n=v.narratorSettings;
   if(!boss||!n)return "";
+  if(!n.voiceAvailable)return btn("narration",art(n.enabled?"w02":"w03")+(n.enabled?"Скрыть комментарии":"Показывать комментарии"),"wide")+'<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>';
   return btn("narration",art(n.enabled?"w02":"w03")+(n.enabled?"Выключить диктора":"Включить диктора"),"wide")+
     '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>'+(ph==="lobby"?btn("narration-nicknames",art(n.nicknames?"w02":"w03")+(n.nicknames?"Озвучивать игровые имена: да":"Озвучивать игровые имена: нет"),"wide",n.nicknamesSupported===false)+"<p class=\"hint\">"+(n.nicknamesSupported===false?"В готовых записях нет игровых имён. Имена видны на экране.":"Произносятся короткие русские игровые имена; никакой передачи во внешние сервисы.")+"</p>":"");
 }
@@ -356,8 +353,8 @@ const audioLabels={master:"Общая громкость",music:"Музыка",a
 function audioControl(){
   const a=v.audioSettings;if(!boss||!a)return "";
   return '<section class="audio-controls"><h3>Звук телевизора</h3>'+btn("audio-mute",art(a.muted?"sys02":"sys01")+(a.muted?"Включить звук":"Выключить звук"),"wide")+
-    Object.entries(audioLabels).filter(([id])=>["master","voice"].includes(id)||v.audioChannels?.[id]).map(([id,label])=>'<label class="audio-level"><span>'+label+'<output>'+a[id]+'%</output></span><input type="range" min="0" max="100" step="5" data-audio-level="'+id+'" aria-label="'+label+'" value="'+a[id]+'"></label>').join("")+
-    '<p class="hint">Звук звучит только на общем экране. Музыка и эффекты затихают во время речи диктора. Если браузер не запустил звук автоматически, один раз нажмите на общий экран.</p></section>';
+    Object.entries(audioLabels).filter(([id])=>id==="master"||v.audioChannels?.[id]).map(([id,label])=>'<label class="audio-level"><span>'+label+'<output>'+a[id]+'%</output></span><input type="range" min="0" max="100" step="5" data-audio-level="'+id+'" aria-label="'+label+'" value="'+a[id]+'"></label>').join("")+
+    '<p class="hint">Звук звучит только на общем экране. '+(v.audioChannels?.voice?'Музыка и эффекты затихают во время речи диктора. ':'')+'Если браузер не запустил звук автоматически, один раз нажмите на общий экран.</p></section>';
 }
 function settings() {
   return (
@@ -367,7 +364,6 @@ function settings() {
     btn("set:anonymousVote","Голосование: "+(v.config.anonymousVote===false?"Открытое":"Тайное")+"　"+art(v.config.anonymousVote===false?"w03":"w02"),"wide")+
     '<p class="hint phone-vote-mode-hint">'+(v.config.anonymousVote===false?"На общем экране сразу видно, кто за кого проголосовал.":"На общем экране видно, кто уже проголосовал, но не за кого.")+'</p>'+join(
       Object.entries({
-        newYear: "Новый год: оформление и карточки",
         rulesGuide: "Показывать правила перед партией",
         campVotes: "Голос изгнанных",
         secret: "Секретные комнаты",
@@ -566,7 +562,7 @@ function cards(cs, play = false) {
         ) +
         "<b>" +
         esc(c.text) +
-        "</b>" +(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+"</div>";
+        "</b>" +(cardDescription(c)?'<p class="card-detail-note">'+esc(cardDescription(c))+'</p>':'')+"</div>";
       return ok
         ? btn("reveal:" + c.id, text, "row open")
         : '<div class="row">' + text + "</div>";
@@ -779,7 +775,7 @@ function syncTVAbilityQueue(){
   if(v.paused)return;
   if(!tvAbilityActive&&tvAbilityQueue.length){
     tvAbilityActive=tvAbilityQueue.shift();
-    const dwell=tvAbilityDwellMs(tvAbilityActive,v.config?.newYear===true);
+    const dwell=tvAbilityDwellMs(tvAbilityActive);
     tvAbilityUntil=performance.now()+dwell;
     tvAbilityTimer=setTimeout(()=>{
       tvAbilityTimer=0;tvAbilityActive=null;
@@ -791,7 +787,6 @@ function tvCurrentAbility(){return tvAbilityActive;}
 const abilityVisualOps=Object.freeze({"revealOwn":"reveal","revealOther":"reveal","revealOwnRandom":"reveal","revealOtherRandom":"reveal","revealOwnPair":"reveal","revealOtherPair":"reveal","revealOwnAll":"reveal","mutualReveal":"reveal","mutualRandomReveal":"reveal","revealCategoryOthers":"reveal","revealCategoryAll":"reveal","revealChosenPlus":"reveal","rerollOwn":"reroll","rerollOther":"reroll","rerollOwnRandom":"reroll","rerollOtherRandom":"reroll","rerollOwnPair":"reroll","rerollOtherPair":"reroll","rerollMutual":"reroll","rerollOwnAll":"reroll","rerollCategoryAll":"reroll","swapHidden":"swap","swapRandom":"swap","swapPair":"swap","swapAll":"swap","rotateThree":"swap","rotateAll":"swap","peekOther":"peek","peekOtherRandom":"peek","peekOtherPair":"peek","peekOtherAll":"peek","peekChosenPlus":"peek","peekCategory":"peek","peekEveryoneRandom":"peek","peekReserve":"reserve","peekReservePair":"reserve","doubleVote":"voteBoost","boostOther":"voteBoost","protectSelf":"voteShield","protectOther":"voteShield","deflectSelf":"voteDeflect","deflectOther":"voteDeflect","cancelBoost":"voteCancelBoost","banBoost":"voteBanBoost","discoverNext":"discover","discoverAll":"discover","discoverLast":"discover"});
 function abilityOp(event){return event?.effectKind||abilityVisualOps[event?.kind]||"";}
 function abilityCardArt(kind){
-  if(typeof kind==="string"&&Object.hasOwn(abilityIllustrations,kind))return abilityIllustrations[kind].replace(/\.webp$/,"");
   return ({reveal:"prop06",reroll:"prop04",swap:"sys12",peek:"sys09",reserve:"prop01",voteBoost:"badge05",voteShield:"badge06",voteDeflect:"stamp03",voteCancelBoost:"sys16",voteBanBoost:"prop07",discover:"prop10"})[abilityVisualOps[kind]]||"badge07";
 }
 function publicAbilityCards(event){
@@ -1057,7 +1052,7 @@ function tvDossierCards(p){
   return {cards:picked.map(card=>({card,current:currentIds.has(card.id)})),more:all.length-picked.length};
 }
 /* Editorial reveal: the same current participant and card on one continuous stage. */
-function tvRevealDetail(c){return v.config?.newYear===true&&typeof c?.description==="string"&&String(c.id||"").split(":").at(-1).startsWith("ny-")?c.description:"";}
+function tvRevealDetail(c){return cardDescription(c);}
 function tvRevealScale(c){const n=Array.from(String(c?.text||"")).length,detail=Array.from(tvRevealDetail(c)).length;return n>90||n+detail>220?"dense":n>49||n+detail>145?"long":n>24?"medium":"short";}
 function tvRebrandActor(id,cinematic=false){
   const order=v.order||[],turn=order.indexOf(id)+1,n=Array.from(ps.find(p=>p.id===id)?.name||"").length;
@@ -1073,7 +1068,7 @@ function tvRebrandCard(c){
     '<div class="broadcast-art dossier-art">'+(c?icon(c):art("prop05","broadcast-lock"))+'</div>'+
     '<div class="dossier-copy"><div class="broadcast-kicker dossier-category">'+esc(c?c.title:"ЛИЧНОЕ ДОСЬЕ")+'</div>'+
     '<h2 class="broadcast-title dossier-value">'+esc(title)+'</h2>'+
-    (detail?'<p class="winter-card-note">'+esc(detail)+'</p>':!c?'<p class="rebrand-closed-note">'+(exhausted?"Участник объясняет, чем пригодится.":"Откройте карту на телефоне")+'</p>':'')+
+    (detail?'<p class="card-detail-note">'+esc(detail)+'</p>':!c?'<p class="rebrand-closed-note">'+(exhausted?"Участник объясняет, чем пригодится.":"Откройте карту на телефоне")+'</p>':'')+
     '<div class="rebrand-card-status"><span>РАУНД '+num(v.round)+'</span><b>'+(c?"РАСКРЫТО":"ЗАКРЫТО")+'</b></div></div></div>';
 }
 function tvRebrandFrame(c,id,cinematic=false){
@@ -1088,12 +1083,12 @@ function tvStage() {
   const r=v.result, a=v.activeId;
   switch(ph) {
     case "intro":
-      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe'+(String(sc.description??"").length>(v.config?.newYear===true?420:500)?" long-copy":"")+'"><div class="scene-catastrophe-logo-target">'+scenarioWordmark(sc.id,'scene-catastrophe-logo broadcast-wordmark',sc.title)+'</div><div class="opening-report"><p>'+esc(sc.description)+'</p></div></div>';
-      if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div class="opening-report">'+tvLabel('ВАШЕ УБЕЖИЩЕ')+tvTitle('Бункер № '+scenarioDisplayId(sc.id))+(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p>')+'</div><div class="opening-image-box"><img class="opening-scene-art" alt="" src="'+esc(sceneArt())+'"></div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
+      if(v.introBeat==="catastrophe") return '<div class="broadcast-catastrophe'+(String(sc.description??"").length>500?" long-copy":"")+'"><div class="scene-catastrophe-logo-target">'+scenarioWordmark(sc.id,'scene-catastrophe-logo broadcast-wordmark',sc.title)+'</div><div class="opening-report"><p>'+esc(sc.description)+'</p></div></div>';
+      if(v.introBeat==="shelter") return '<div class="broadcast-shelter"><div class="opening-report">'+tvLabel('ВАШЕ УБЕЖИЩЕ')+tvTitle('Бункер № '+scenarioDisplayId(sc.id))+(sc.shelterDescription?'<p class="room-detail-note">'+esc(sc.shelterDescription)+'</p>':'<p>Ограниченный ресурс. Не все смогут попасть внутрь.</p>')+'</div><div class="opening-image-box"><img class="opening-scene-art" alt="" src="'+esc(sceneArt())+'"></div><div class="broadcast-metrics">'+join(tvMetrics().map(x=>'<article>'+x[0]+'<div><span>'+x[2]+'</span><strong>'+esc(x[1])+'</strong></div></article>'))+'</div></div>';
       return '<div class="broadcast-brief"><div class="brief-mission"><div class="brief-capacity">'+tvLabel('МЕСТА В УБЕЖИЩЕ')+'<div class="brief-numbers"><strong>'+v.capacity+'</strong><span>из '+ps.length+'</span></div></div><div class="brief-task">'+tvLabel('ВАША ЦЕЛЬ')+tvTitle('Убедите остальных')+'<p>Сначала откройте профессию. Затем — по одной закрытой карте за раунд.</p></div></div>'+tvGroup(ps,()=>'<span class="yes" aria-label="Досье получено" title="Досье получено">✓</span>')+'</div>';
     case "round":{
       const d=currentDiscovery(), secret=d.startsWith("Секрет");
-      return '<div class="broadcast-round"><div class="broadcast-roundno">'+art("badge05","broadcast-insignia")+tvLabel('РАУНД')+'<strong>'+num(v.round)+'</strong><span>ИЗ '+v.rounds+'</span>'+'<div class="opening-round-visual"><img alt="" src="'+esc(secret?sceneArt():artPath('bg_finale_safe_room'))+'"></div></div><div class="broadcast-discovery">'+tvLabel(secret?"СЕКРЕТНАЯ КОМНАТА":"ЧТО НАШЛИ")+sheet(d)+(currentDiscoveryEntry()?.description?'<p class="winter-room-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+'<p class="round-next-action">'+(v.round===1?'Дальше — откройте профессию на телефоне':'Дальше — откройте одну закрытую карту')+'</p><div class="round-directive'+(v.hasVote?' has-vote':'')+'">'+tvLabel('В ЭТОМ РАУНДЕ')+'<strong>'+(v.hasVote?'На поверхность: '+v.schedule[v.round-1]:'Никого не изгоняют')+'</strong></div></div></div>';
+      return '<div class="broadcast-round"><div class="broadcast-roundno">'+art("badge05","broadcast-insignia")+tvLabel('РАУНД')+'<strong>'+num(v.round)+'</strong><span>ИЗ '+v.rounds+'</span>'+'<div class="opening-round-visual"><img alt="" src="'+esc(secret?sceneArt():artPath('bg_finale_safe_room'))+'"></div></div><div class="broadcast-discovery">'+tvLabel(secret?"СЕКРЕТНАЯ КОМНАТА":"ЧТО НАШЛИ")+sheet(d)+(currentDiscoveryEntry()?.description?'<p class="room-detail-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+'<p class="round-next-action">'+(v.round===1?'Дальше — откройте профессию на телефоне':'Дальше — откройте одну закрытую карту')+'</p><div class="round-directive'+(v.hasVote?' has-vote':'')+'">'+tvLabel('В ЭТОМ РАУНДЕ')+'<strong>'+(v.hasVote?'На поверхность: '+v.schedule[v.round-1]:'Никого не изгоняют')+'</strong></div></div></div>';
     }
     case "reveal":{
       const c=v.speakerStage!=="choose"&&v.lastRevealed?.card, order=v.order||[];
@@ -1170,11 +1165,9 @@ function tvRevealOpening() {
   return tvSameSpeaker()&&tvPreviousFrame.speakerStage==="choose"&&v.speakerStage!=="choose";
 }
 // Only fixed, publicly known next-scene backgrounds. Warming is asynchronous,
-// bounded by one theme and does not delay a server update or voice cue.
-let tvWarmTheme="",tvWarmedBackdrops=new Map();
+// does not delay a server update or voice cue.
+let tvWarmedBackdrops=new Map();
 function warmTVBackdrops() {
-  const theme=document.body.dataset.theme||"neutral";
-  if(theme!==tvWarmTheme){tvWarmTheme=theme;tvWarmedBackdrops.clear();}
   const next=({lobby:["bg_secret_vault","bg_bunker_wall"],catastrophe:["bg_secret_vault","bg_bunker_wall"],shelter:["bg_bunker_wall"],briefing:["bg_corkboard"],reveal:["bg_corkboard","bg_catastrophe_wasteland"],discussion:["bg_catastrophe_wasteland","bg_finale_safe_room"],vote:["bg_catastrophe_wasteland"],threat:["bg_finale_safe_room"]})[v.introBeat||ph]||[];
   for(const key of next){const path=artPath(key);if(tvWarmedBackdrops.has(path))continue;const image=new Image();image.decoding="async";image.src=path;tvWarmedBackdrops.set(path,image);if(typeof image.decode==="function")void image.decode().catch(()=>{if(tvWarmedBackdrops.get(path)===image)tvWarmedBackdrops.delete(path);});}
 }
@@ -1220,7 +1213,7 @@ function setTVBackdrop(path) {
     tvPendingBackdrop=null;
     if(tvWarmedBackdrops.get(path)===image)tvWarmedBackdrops.delete(path);
     // Keep the last actual decoded background on a failed transfer. A short,
-    // bounded retry is presentation-only; changing phase/theme cancels it.
+    // bounded retry is presentation-only; changing phase cancels it.
     if(++tvBackdropRetry<3)tvBackdropRetryTimer=setTimeout(()=>{tvBackdropRetryTimer=0;if(v?.tv&&tvDesiredBackdrop===path&&sceneArt()===path)setTVBackdrop(path);},tvBackdropRetry*500);
   };
   if(typeof image.decode!=="function"){if(image.complete&&image.naturalWidth)commit();else{image.addEventListener("load",commit,{once:true});image.addEventListener("error",failed,{once:true});}return;}
@@ -1424,7 +1417,7 @@ function settleTVRound(){
   enter(main.querySelector(".broadcast-discovery"),"translateX(32px)",85,350);
   const rows=[...main.querySelectorAll(".broadcast-discovery .unit")],step=Math.min(65,250/Math.max(1,rows.length-1));
   rows.forEach((el,i)=>enter(el,"translateX(24px)",180+i*step,280));
-  enter(main.querySelector(".winter-room-note"),"translateY(12px)",Math.min(460,220+rows.length*step),270);
+  enter(main.querySelector(".room-detail-note"),"translateY(12px)",Math.min(460,220+rows.length*step),270);
   enter(main.querySelector(".round-directive"),"translateX(-12px)",Math.min(530,250+rows.length*step),330);
 }
 function clearTVCinematic(settle=false){
@@ -2258,19 +2251,15 @@ function render(keep = false) {
   sc = v.scenario;
   if(v.tv)syncTVAbilityQueue();
   document.body.className = (v.tv ? "tv" : "phone") + " " + ph;
-  setSeasonTheme(v.config?.newYear===true,v.winterCatalog);
-  if(v.tv&&renderApprovedTV())return;
-  const bg = v.tv ? sceneArt() : phoneSceneArt();
-  if(v.tv)setTVBackdrop(bg);
-  else if ($("#scene").dataset.id !== bg) {
-    $("#scene").style.backgroundImage = 'url("' + bg + '")';
-    $("#scene").dataset.id = bg;
-  }
+  if(v.tv){if(renderApprovedTV())return;main.innerHTML="<h1>Шлюз</h1><p>Ожидание обновления игрового состояния.</p>";return;}
+  // The CSS scene owns its backdrop; no raster preload or background image.
+  $("#scene").style.backgroundImage = "";
+  $("#scene").dataset.id="approved-css";
   document.body.dataset.beat = v.introBeat || "";
   let header =
     "<header>" +
     logo +
-    tag(ph === "lobby" ? (v.config?.newYear?"Зона сбора · Новый год":"Зона сбора") : labels[v.introBeat || ph]) +
+    tag(ph === "lobby" ? "Зона сбора" : labels[v.introBeat || ph]) +
     (v.tv
       ? tag(
           ph === "lobby"
@@ -2421,17 +2410,7 @@ function clock() {
       : v.deadline && ph === "discussion" && v.eligible>0 && v.submitted===v.eligible
         ? "Все готовы · переход…"
         : v.deadline && ["vote","runoff"].includes(ph)
-        ? v.tv ? String(Math.max(0,Math.ceil((v.deadline-now)/1000))) : '<span class="dial"><img src="'+artPath('timer_hand_red')+'" style="transform:rotate(' +
-          (360 -
-            (360 * Math.max(0, v.deadline - now)) /
-              (ph === "discussion"
-                ? 3000
-                : v.config.pace === "fast"
-                  ? 20000
-                  : 30000)) +
-          'deg)"></span>' +
-          Math.max(0, Math.ceil((v.deadline - now) / 1000)) +
-          " сек"
+        ? v.tv ? String(Math.max(0,Math.ceil((v.deadline-now)/1000))) : Math.max(0,Math.ceil((v.deadline-now)/1000))+" сек"
         : "";
   if(v.tv&&$("#timer"))$("#timer").classList.toggle("broadcast-urgent",!v.paused&&["vote","runoff"].includes(ph)&&!!v.deadline&&v.deadline-now<=5000&&v.deadline>now);
   if ($("#emoji")) {
@@ -2523,7 +2502,7 @@ async function request(action) {
         action?.type === "vote" ||
         ["advice","support-plan","close-plans"].includes(action?.type)
       )
-        window.scrollTo(0, 0);
+        window.scrollTo(0,0);main.scrollTop=0;
     }
     const keep =
       !action &&
@@ -2568,7 +2547,7 @@ async function request(action) {
       else if(ph!=="lobby"){show(title("Ведущий")+controls());modal.dataset.menu="host";}
       modal.scrollTop=menuSnapshot.scroll;
       if(menuSnapshot.focus)modal.querySelector('[data-audio-level="'+menuSnapshot.focus+'"]')?.focus({preventScroll:true});
-      note(action.type==="audio-settings"?"Настройки звука сохранены":v.narratorSettings?.enabled?"Диктор включён":"Диктор отключён");
+      note(action.type==="audio-settings"?"Настройки звука сохранены":v.narratorSettings?.voiceAvailable?(v.narratorSettings.enabled?"Диктор включён":"Диктор отключён"):(v.narratorSettings?.enabled?"Комментарии включены":"Комментарии скрыты"));
     }
     if (action?.type === "settings" && boss && ph === "lobby") {
       show(settings());

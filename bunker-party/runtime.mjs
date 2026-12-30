@@ -2,15 +2,14 @@ import http from "node:http";
 import {createBotController} from "./bot-controller.mjs";
 import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { lobby, view, dispatch, phaseIdFor } from "./session.mjs";
 import QR from "./qr/index.js";
 import { resolve } from "node:path";
 import { createNarrator } from "./ai-host.mjs";
-import { createLocalTTS, readTTSConfig } from "./local-tts.mjs";
-import { createVoiceBank, createBankTTS, readPCM16, winterFallbackText } from "./voice-bank.mjs";
+import { createLocalTTS } from "./local-tts.mjs";
+import { createBankTTS, readPCM16 } from "./voice-bank.mjs";
 import { createHybridTTS } from "./hybrid-tts.mjs";
-import { withDispatcher } from "./dispatcher.mjs";
 import { createVoiceGate } from "./voice-gate.mjs";
 import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
@@ -18,14 +17,14 @@ import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 // A mistyped LAN link is a navigation error, not an API failure. Never leak
 // filesystem paths or serve user-provided HTML in this response.
 const ROOM_NOT_FOUND_HTML=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Шлюз · Ссылка не найдена</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:linear-gradient(#0b1217b5,#0b1217ec),url('/a/bg_lobby_entrance.webp') center/cover;color:#f3eee1;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,36rem);padding:24px;border:1px solid #ad956b;background:#152027e8;box-shadow:0 12px 40px #0008}small{color:#ffdc8c;font-weight:800;letter-spacing:.14em}h1{font-size:clamp(24px,6vw,36px);line-height:1.15;margin:12px 0}p{margin:0 0 20px}a{display:block;padding:12px;text-align:center;background:#ffbf36;color:#1b1810;font-weight:800;text-decoration:none;border:1px solid #ffd370;border-radius:3px}a:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><main><small>ШЛЮЗ</small><h1>Ссылка не найдена</h1><p>Проверь ссылку или снова отсканируй QR-код на телевизоре.</p><a href="/">Открыть вход в игру</a></main></html>`;
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 15%,#2e5265,#12111c 68%);color:#f3eee1;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,36rem);padding:24px;border:1px solid #ad956b;background:#152027e8;box-shadow:0 12px 40px #0008}small{color:#ffdc8c;font-weight:800;letter-spacing:.14em}h1{font-size:clamp(24px,6vw,36px);line-height:1.15;margin:12px 0}p{margin:0 0 20px}a{display:block;padding:12px;text-align:center;background:#ffbf36;color:#1b1810;font-weight:800;text-decoration:none;border:1px solid #ffd370;border-radius:3px}a:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><main><small>ШЛЮЗ</small><h1>Ссылка не найдена</h1><p>Проверь ссылку или снова отсканируй QR-код на телевизоре.</p><a href="/">Открыть вход в игру</a></main></html>`;
 function routeNotFound(req,res){
   const page=req.method==='GET' && /\btext\/html\b/i.test(req.headers.accept||'');
   res.writeHead(404,{'Content-Type':page?'text/html; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
   return res.end(page?ROOM_NOT_FOUND_HTML:'Ресурс не найден');
 }
 // The CLI, packaged desktop and transport tests all use this exact server.
-export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, recordedOnly=false, voiceConfig, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces } = {}) {
+export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP, voiceConfig=null, voiceBank=null, narratorSelector, voiceGateOptions, networkInterfaces = os.networkInterfaces } = {}) {
   if (!root) throw new Error("Укажите папку public");
   const host = { role: "host", id: "tv" },
     sessions = new Map();
@@ -76,23 +75,12 @@ let audioSettings={...DEFAULT_AUDIO};
 let botFast=false, botController=createBotController();
 const seen = new Map();
 const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
-// Optional operator-provided local voice and explicitly configured selector.
-// Neither starts nor contacts a provider before the leader explicitly enables it.
+// The CSS edition ships without a selected narrator. Voice is an explicit
+// server-side injection only; old files, environment variables and installed
+// synthesizers cannot activate it. Keep the interface for a future approved
+// bank/worker and the transport tests; LAN clients never send a voice config.
 let selector = narratorSelector, config = voiceConfig;
-// Production uses the instant local procedural director. A selector may only be explicitly injected by an operator/test.
-// No discovery of an old installed voice runtime. Only an explicit operator
-// config (or an injected test fixture) can opt into the legacy worker.
-let bank=null,tts;
-if(voiceConfig===undefined){
-  const dir=resolve(root,"../voicebank");
-  const requestedDuty=Boolean(process.env.SHLYUZ_VOICE_BANK)||process.env.SHLYUZ_DUTY_ONLY==="1"||existsSync(resolve(dir,"duty/voice-bank.json"));
-  // A published complete Duty bank is the default even when an old TTS
-  // config remains on the machine. Explicit injected voiceConfig is separate.
-  if(!requestedDuty&&!recordedOnly) config=await readTTSConfig(process.env.RUBOX_TTS_CONFIG);
-  let factory=null;
-  if(!requestedDuty)try{factory=createVoiceBank({manifestPath:resolve(dir,"voice-bank.json"),packPath:dir});}catch{/* legacy bank optional */}
-  try{const selected=config?factory:withDispatcher(factory,dir,process.env.SHLYUZ_VOICE_BANK);bank=selected?.available?selected:null;}catch{/* captions only */}
-}
+let bank=voiceBank?.available?voiceBank:null,tts;
 try { tts=bank&&config?createHybridTTS({bank,config}):bank?createBankTTS({bank}):createLocalTTS({config}); } catch { bank=null;config=null;tts=createLocalTTS(); }
 const builtInVoice=!!bank, liveVoice=!!config, autoVoice=builtInVoice;
 if(autoVoice)tts.setEnabled(true,true);
@@ -101,7 +89,7 @@ const narrator=createNarrator({enabled:autoVoice,natural:true,completionDriven:t
   const v=view(s,null);
   const outdated=(c.cueKey==="bunker.ability.used"&&v.lastAbility?.id!==c.publicEventId)||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
   const naturalText=c.spokenText||c.text;
-  const fallbackText=v.config?.newYear===true?winterFallbackText(c,bank):c.fallbackText;
+  const fallbackText=c.fallbackText;
   const text=bank?.line?.(c.cueKey,v,naturalText,fallbackText,c.cardVoice,c.fallbackText) ??
     (bank&&!liveVoice&&!bank.split(naturalText)?fallbackText||naturalText:naturalText);
   const offered=!outdated&&tts.offer({...c,text,fallbackText});voiceGate.begin(c,offered);
@@ -169,14 +157,7 @@ const withCardAnnouncement=a=>{
     if(bank&&s.game?.phase==="reveal"&&s.game.speakerStage==="choose"){
       const p=s.game.players.find(p=>p.id===s.game.activeId),c=clean.type==="reveal"?p?.cards.find(c=>clean.cardId?c.id===clean.cardId:c.categoryId===clean.categoryId):p?.cards.find(c=>!c.revealed&&(s.game.round!==1||c.categoryId==="profession"));
       const text=c?.text||"";const spoken=/[.!?…]$/u.test(text)?text:text+".";supported=Boolean(text&&(tts.supportsText?tts.supportsText(spoken):bank.split(spoken)));
-      // Seasonal additions may temporarily lack a full reserve recording.
-      // If the already-vetted generic category announcement is available,
-      // let it play through the same completion-driven beat (never skip it).
-      if(!supported&&s.config.newYear===true&&text&&c){
-        const category=({profession:"Профессия",biology:"Биология",health:"Здоровье",hobby:"Увлечение",inventory:"Багаж",fact:"Личный факт"})[c.categoryId];
-        const fallback=category&&winterFallbackText({cueKey:"bunker.reveal.card-open",fallbackText:`Характеристика: ${category}. ${spoken}`},bank);
-        supported=Boolean(fallback&&bank.split(fallback));
-      }
+
     }
     if(supported)clean.announceCard=true;
   }
@@ -381,7 +362,7 @@ const server = http.createServer(async (req, res) => {
             audioSettings={...audioSettings,...validatedAudioPatch(a.value)};s.revision++;
           } else if (a.type === "narration-nicknames") {
             if(id!==leader||view(s).phase!=="lobby"||a.phaseId!==view(s).phaseId||typeof a.value!=="boolean")throw Error("Озвучка имён настраивается только ведущим в лобби");
-            if(a.value&&builtInVoice&&!liveVoice)throw Error("Для игровых имён нужен отдельный локальный синтез");
+            if(a.value&&!liveVoice)throw Error("Для игровых имён нужен отдельный локальный синтез");
             narrator.setNicknames(a.value,true);s.revision++;
           } else if (a.type === "narration") {
             if(id!==leader || a.phaseId!==view(s).phaseId || typeof a.value!=="boolean")throw Error("Настройка доступна только ведущему текущего этапа");
@@ -452,9 +433,9 @@ const server = http.createServer(async (req, res) => {
             leader,
             stamp,
             voiceGate:voiceProjection(),
-            ...(tv ? tvVoiceProjection() : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice||!builtInVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
+            ...(tv ? tvVoiceProjection() : mine===leader&&mine ? {narratorSettings:{enabled:narrator.snapshot().enabled,nicknames:narrator.snapshot().nicknames,nicknamesSupported:liveVoice,voiceSource:liveVoice&&builtInVoice?"hybrid":liveVoice?"local":builtInVoice?"built-in":"none",dynamicReady:tts.status().dynamicReady??(liveVoice&&tts.readyForSpeech()),currentVoiceSource:tts.status().source??(liveVoice?"local":"none"),mode:narratorMode,voiceAvailable:tts.status().available,voiceState:tts.status().state,source:narrator.snapshot().cue?.source??null}} : {}),
             ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
-            ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true,voiceSpace:tts.status().available}}:{}),
+            ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioChannels:{music:AUDIO_MANIFEST.enabled===true,ambience:AUDIO_MANIFEST.ambienceEnabled===true,sfx:AUDIO_MANIFEST.sfxEnabled===true,voice:tts.status().available,voiceSpace:tts.status().available}}:{}),
             clock: Date.now(),
             urls: tv ? urls : [],
           }),
@@ -469,7 +450,7 @@ const server = http.createServer(async (req, res) => {
       }
       // Same CSS bytes, but a seasonal URL gives all relative art references
       // the new/ root. Only the two public stylesheets are aliases.
-      const file = ["/", "/tv"].includes(path) ? "/index.html" : ["/new/style.css","/new/phone.css"].includes(path)?path.slice(4):path;
+      const file = ["/", "/tv"].includes(path) ? "/index.html" : path;
       if (!/^\/(?:a\/)?[\w-]+\.(css|js|html|png|webp)$/.test(file)&&!/^\/new\/(?:a\/)?[\w-]+\.(png|webp)$/.test(file)&&!/^\/approved-(?:head|bold|body|hand)\.woff$/.test(file)) return routeNotFound(req,res);
       let data;
       try{data=readFileSync(resolve(root,file.slice(1)));}

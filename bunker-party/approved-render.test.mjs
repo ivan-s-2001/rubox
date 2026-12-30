@@ -67,7 +67,7 @@ function tie(t,onPartial){
 }
 for(let n=4;n<=16;n++)test('Approved stage: '+n+' players, complete live engine phases',()=>{
  for(const anonymousVote of [false,true]){
-  const t=makeParty(n,{anonymousVote,campVotes:n%2===0,newYear:anonymousVote,audience:anonymousVote?'family':'adult'}),seen=new Set();
+  const t=makeParty(n,{anonymousVote,campVotes:n%2===0,audience:anonymousVote?'family':'adult'}),seen=new Set();
   function snap(tag){
    const v=publicSnap(t);
    assert(!Object.hasOwn(v,'votes'));

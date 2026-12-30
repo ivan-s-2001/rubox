@@ -85,12 +85,11 @@ test("Лобби, настройки и границы", () => {
   assert.throws(() => table(5, { bad: true }));
   assert.throws(() => plan(17));
 });
-test("Сценарии, запасы, 30 × 13 комбинаций", () => {
-  for (let i = 1; i <= 30; i++)
+test("Сценарии, запасы, 5 × 13 комбинаций", () => {
+  for (const id of ["05","13","23","26","28"])
     for (let n = 4; n <= 16; n++) {
-      const id = String(i).padStart(2, "0"),
-        v = scenario(n, n * i, id);
-      assert.deepEqual(v, scenario(n, n * i, id));
+      const seed=n*Number(id), v = scenario(n, seed, id);
+      assert.deepEqual(v, scenario(n, seed, id));
       assert.equal(v.scenario.id, id);
       assert.equal(v.stages.length, 5);
       assert(!JSON.stringify(v).includes("undefined"));

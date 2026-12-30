@@ -17,7 +17,7 @@ jobs:
       - name: Verify approved renderer is reproducible
         run: |
           node bunker-party/approved-source/build.mjs
-          git diff --exit-code -- bunker-party/public/approved-prototype.js
+          git diff --exit-code -- bunker-party/public/approved-prototype.js bunker-party/public/approved-layout.css
       - name: Rules and real HTTP
         run: node --test bunker-party/*.test.mjs
   chromium:
@@ -38,16 +38,14 @@ jobs:
         env:
           QA_REPORT: approved-browser-report.json
           QA_SHOTS: approved-browser-shots
+      - name: CSS-only graphics, all states and dialogs
+        run: python bunker-party/approved-css-only.test.py
+        env:
+          QA_REPORT: approved-css-only-report.json
       - name: Actual server, browser phones and TV
         run: python bunker-party/approved-live.test.py 5 16
         env:
           OUT: approved-live
-          QA_CAPTURE: key
-      - name: Winter live game
-        run: python bunker-party/approved-live.test.py 5
-        env:
-          OUT: approved-winter
-          QA_WINTER: '1'
           QA_CAPTURE: key
       - uses: actions/upload-artifact@v4
         if: always()
@@ -55,6 +53,6 @@ jobs:
           name: approved-css-browser-proof
           path: |
             approved-browser-report.json
+            approved-css-only-report.json
             approved-browser-shots
             approved-live
-            approved-winter

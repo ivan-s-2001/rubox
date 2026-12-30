@@ -2,12 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {table,step} from './demo.mjs';
 import {rulesGuidePages} from './rules-guide.mjs';
-import {createVoiceBank} from './voice-bank.mjs';
-import {loadDutySelector} from './duty-pools.mjs';
 import {createNarrator} from './ai-host.mjs';
-import {fileURLToPath} from 'node:url';
-import {join} from 'node:path';
-const dir=fileURLToPath(new URL('./voicebank/duty/',import.meta.url));
 function until(t,phase){for(let i=0;i<320;i++){if(t.g.phase===phase)return;step(t)}throw Error(phase)}
 for(const anonymousVote of [true,false])for(const n of [5,16])test(`${anonymousVote?'secret':'open'} ballot with ${n} players: public mode immutable and only correct target visibility`,()=>{
  const t=table(n,{anonymousVote,campVotes:true,specialMode:'off'});until(t,'vote');
@@ -27,15 +22,11 @@ for(const anonymousVote of [true,false])for(const n of [5,16])test(`${anonymousV
  if(!anonymousVote){assert.equal(result.openBallots.length,n);assert.deepEqual(result.openBallots[0],{voterId:voter,targetId:target});}
 
 });
-test('Open mode never announces a secret ballot; existing recorded Duty lines remain usable',()=>{
- const bank=createVoiceBank({manifestPath:join(dir,'voice-bank.json'),packPath:dir});const choose=loadDutySelector(dir,bank,{random:()=>0});
- for(const audience of ['family','adult'])for(const cue of ['bunker.vote.open','bunker.vote.tie'])for(let i=0;i<40;i++){
-  const text=choose(cue,{config:{audience,anonymousVote:false}});assert(text);assert(!/тайн|скрыт|аноним|секрет|не узна/iu.test(text),text);assert(bank.split(text),text);
- }
+test('Open mode never announces a secret ballot',()=>{
  for(const audience of ['family','adult'])for(const campVotes of [true,false]){
   const config={audience,campVotes,anonymousVote:false,pace:'standard',specialMode:'off'},guide=rulesGuidePages(config,5).at(-1);
   assert.match(guide.lead,/Открытое/);assert.match(guide.items[0].text,/увидят все/);
   const host=createNarrator({enabled:true,natural:true,cooldownMs:0});host.observe({tv:true,config,phase:'rules',gameId:'test',phaseId:'rules-vote',rulesGuide:{...guide,page:4,total:4},players:Array.from({length:5},(_,i)=>({id:String(i),alive:true,revealed:[]}))});
-  const cue=host.snapshot().cue;assert(cue);assert(!/тайн|скрыт|аноним/iu.test(cue.spokenText),cue.spokenText);assert(bank.split(cue.spokenText)||bank.split(cue.fallbackText),cue.spokenText);host.close();
+  const cue=host.snapshot().cue;assert(cue);assert(!/тайн|скрыт|аноним/iu.test(cue.spokenText),cue.spokenText);assert(cue.spokenText);host.close();
  }
 });

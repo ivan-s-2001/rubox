@@ -9,7 +9,6 @@ import { scenario } from "./scenario.mjs";
 import classic from "./classic.json" with { type: "json" };
 import { randomUUID } from "node:crypto";
 import {familyPack,adultPack,familyTextAllowed,scenarioIdsFor} from "./audience.mjs";
-import {winterPack,winterCatalog,winterScenarioIds,winterReplacedScenarioIds,winterDiscoveryNotes} from "./winter.mjs";
 import {rulesGuidePages} from "./rules-guide.mjs";
 export function lobby(id = randomUUID()) {
   return {
@@ -21,7 +20,6 @@ export function lobby(id = randomUUID()) {
     serial: 0,
     config: {
       audience: "family",
-      newYear: false,
       rulesGuide: true,
       specialMode: "mixed",
       campVotes: true,
@@ -38,8 +36,7 @@ export function view(s, viewer = null) {
   const shared = {
     revision: s.revision,
     config: { ...s.config },
-    scenarioOptions: [...scenarioIdsFor(s.config.audience).filter(id=>!s.config.newYear||!winterReplacedScenarioIds(s.config.audience).includes(id)),...(s.config.newYear?winterScenarioIds(s.config.audience):[])],
-    ...(s.config.newYear?{winterCatalog:winterCatalog(s.config.audience)}:{}),
+    scenarioOptions: scenarioIdsFor(s.config.audience),
     roster: structuredClone(s.roster),
   };
   if (!s.game)
@@ -58,7 +55,7 @@ export function view(s, viewer = null) {
     viewer === null
       ? getPublicView(s.game, s.roster)
       : getPlayerView(s.game, viewer, s.roster);
-  return { ...(s.config.newYear?winterDiscoveryNotes(game):game), ...shared };
+  return { ...game, ...shared };
 }
 export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   const host = actor.role === "host",
@@ -164,8 +161,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
         a.scenarioId,
         s.config,
       );
-    const basePack=s.config.audience==="family"?familyPack(classic):adultPack(classic);
-    const pack=s.config.newYear?winterPack(basePack,s.config.audience):basePack;
+    const pack=s.config.audience==="family"?familyPack(classic):adultPack(classic);
     const game = createGame({
       ...s.config,
       pack: { ...pack, scenarios: [cat] },

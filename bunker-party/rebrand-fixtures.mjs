@@ -1,6 +1,6 @@
 // Actual engine lobby/tutorial/game projections, deterministic for presentation QA.
 import assert from 'node:assert/strict';
-import {lobby,view,dispatch,phaseIdFor} from './session.mjs';import {step} from './demo.mjs';import {scenarioIdsFor} from './audience.mjs';import {winterScenarioIds} from './winter.mjs';import {scenario} from './scenario.mjs';
+import {lobby,view,dispatch,phaseIdFor} from './session.mjs';import {step} from './demo.mjs';import {scenarioIdsFor} from './audience.mjs';import {scenario} from './scenario.mjs';
 const names=['Александр Константинопольский','КонстантинопольскийАлександрXX','Надежда','Елизавета','Владимир','Валентина','Семён','Анастасия','Дмитрий','Полина','Наталья','Екатерина','Михаил','Сергей','Варвара','Геннадий'];
 function table(n,config,seed){let s=lobby('rebrandqa'),clock=1000;function send(id,type,a={}){const who=id===null?{role:'host',id:'tv'}:{role:'player',id};s=dispatch(s,who,{phaseId:phaseIdFor(s),type,...a},++clock);return s.game;}
  send(null,'settings',{value:{rulesGuide:true,...config}});for(let i=1;i<=n;i++){send('p'+i,'join',{value:names[i-1]});Object.assign(s.roster.at(-1),{avatar:i,online:true});send('p'+i,'ready',{value:i!==n});}return {send,get g(){return s.game;},get s(){return s;},show:id=>view(s,id)};}
@@ -15,11 +15,11 @@ function voteTie(t){let g=t.g;const eligible=g.players.filter(p=>t.show(p.id).me
  function solve(i){if(i===eligible.length)return true;for(let j=0;j<c.length;j++)if(goal[j]&&eligible[i]!==c[j]){goal[j]--;assignments.push([eligible[i],c[j]]);if(solve(i+1))return true;assignments.pop();goal[j]++;}return false;}
  if(!solve(0))return false;for(const [id,targetId] of assignments)t.send(id,'vote',{targetId});return true;
 }
-for(const n of [5,16])for(const winter of [false,true])for(const audience of ['family','adult']){
- const t=table(n,{newYear:winter,audience,specialMode:'mixed'},42),states=[],seen=new Set();serial++;const sentinel='QA_СКРЫТАЯ_КАРТОЧКА_'+serial;
+for(const n of [5,16])for(const audience of ['family','adult']){
+ const t=table(n,{audience,specialMode:'mixed'},42),states=[],seen=new Set();serial++;const sentinel='QA_СКРЫТАЯ_КАРТОЧКА_'+serial;
  let sentinelOriginal=null,sentinelCardId=null,sentinelOwnerId=null;const add=(tag,force=false)=>{if(!seen.has(tag)||force){const marker=t.g?.players.find(p=>p.id===sentinelOwnerId)?.cards.find(c=>c.id===sentinelCardId);if(marker?.revealed&&marker.text===sentinel)marker.text=sentinelOriginal;seen.add(tag);states.push(makeSnap(t,tag,sentinel));}};
  add('lobby-wait');t.send('p'+n,'ready',{value:true});add('lobby-ready');
- const available=winter?winterScenarioIds(audience):scenarioIdsFor(audience);const candidates=available.flatMap(id=>{try{return[scenario(n,42,id,{newYear:winter,audience}).scenario]}catch{return[]}});const selected=[...candidates].sort((a,b)=>(b.description?.length??0)-(a.description?.length??0))[0];assert(selected);
+ const available=scenarioIdsFor(audience);const candidates=available.flatMap(id=>{try{return[scenario(n,42,id,{audience}).scenario]}catch{return[]}});const selected=[...candidates].sort((a,b)=>(b.description?.length??0)-(a.description?.length??0))[0];assert(selected);
  t.send(null,'start',{seed:42,scenarioId:selected.id});
  const sentinelOwner=t.g.players.at(-1);const hidden=sentinelOwner.cards.find(c=>c.categoryId==='fact');assert(hidden&&!hidden.revealed);sentinelOriginal=hidden.text;sentinelCardId=hidden.id;sentinelOwnerId=sentinelOwner.id;hidden.text=sentinel;
  while(t.show().phase==='rules'){add('rules-'+t.show().rulesGuide.page);t.send(null,'rule-next');}
@@ -51,6 +51,6 @@ for(const n of [5,16])for(const winter of [false,true])for(const audience of ['f
   throw Error('Unhandled phase '+p);
  }
  assert(states.some(s=>s.tag==='final'));assert(ability,'missing actual special card');assert(states.some(s=>s.tag==='defense')&&states.some(s=>s.tag==='runoff'),'missing tie path');
- parties.push({n,winter,audience,sentinel,owner:sentinelOwner.id,selected:selected.id,states});
+ parties.push({n,winter:false,audience,sentinel,owner:sentinelOwner.id,selected:selected.id,states});
 }
 console.log(JSON.stringify(parties));

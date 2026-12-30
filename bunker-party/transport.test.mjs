@@ -35,8 +35,8 @@ async function run(n, t) {
   assert.equal(state.phase, "lobby");
   assert.equal(state.roster.length, 0, "Нужна новая партия");const builtInVoice=state.narrator?.enabled===true&&(state.narration?.source==="built-in"||state.narration?.configuredSource==="hybrid");
   const html = await fetch(base + "/tv").then(r => r.text());
-  assert.match(html, /card-art\.js/);
-  for (const path of ["/api", "/art.js", "/card-art.js", "/a/p01.webp", "/qr0"]) {
+  assert.match(html, /approved-prototype\.js/);assert.doesNotMatch(html,/card-art\.js/);
+  for (const path of ["/api", "/art.js", "/approved-layout.css", "/approved-prototype.js", "/approved-head.woff", "/qr0"]) {
     const res = await fetch(base + path, {headers: {"X-Screen":"tv"}});
     assert.equal(res.status, 200, path);
     if (path === "/qr0") assert.match(await res.text(), /<svg/);

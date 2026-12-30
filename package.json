@@ -1,28 +1,19 @@
 {
-  "name": "rubox-bunker",
-  "version": "0.5.3",
+  "name": "shlyuz",
+  "version": "0.7.5",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
-    "start": "node bunker-party/server.mjs",
-    "start:classic": "node --import tsx server/index.ts",
-    "test:lan": "node --test bunker-party/*.test.mjs",
-    "test": "node --import tsx --test tests/*.test.ts src/games/bunker/*.test.ts"
+  "engines": {
+    "node": ">=24"
   },
-  "dependencies": {
-    "qrcode": "1.5.4",
-    "socket.io": "4.8.1",
-    "socket.io-client": "4.8.1",
-    "three": "0.180.0"
+  "scripts": {
+    "start": "node bunker-party/server.mjs",
+    "dev": "node bunker-party/server.mjs",
+    "build": "node bunker-party/approved-source/build.mjs",
+    "test": "node --test bunker-party/*.test.mjs",
+    "test:lan": "node --test bunker-party/*.test.mjs"
   },
   "devDependencies": {
-    "@types/node": "22.18.11",
-    "@types/qrcode": "1.5.5",
-    "@types/three": "0.180.0",
-    "tsx": "4.20.6",
-    "typescript": "5.9.3",
-    "vite": "7.1.12"
+    "esbuild": "0.25.12"
   }
 }

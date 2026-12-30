@@ -5,7 +5,7 @@ import {AUDIO_MANIFEST} from './public/audio-manifest.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const expected={lobby:['cosmic',8],rules:['cosmic',8],shelter:['climate',16],round:['climate',16],reveal:['climate',16],discussion:['mystery',32],defense:['mystery',32],vote:['tension',0],runoff:['tension',0],elimination:['cosmic',68],threat:['conflict',54],final:['technology',12]};
 function view(phase){return {tv:true,gameId:'test',phase:phase==='shelter'?'intro':phase,phaseId:phase,...(phase==='shelter'?{introBeat:'shelter'}:{})};}
-test('cinematic routes all phases to licensed full-loop files and preserves every seasonal disaster route',()=>{
+test('cinematic routes all phases to licensed full-loop files and preserves all active disaster routes',()=>{
  assert.equal(AUDIO_MANIFEST.phaseProfile,'v2');assert.equal(AUDIO_MANIFEST.musicProfile,'cinematic');
  for(const [phase,[key,offset]] of Object.entries(expected)){
   const s=sceneAudio(view(phase),AUDIO_MANIFEST);assert.equal(s.music,'/audio/music-'+key+'.ogg',phase);assert.equal(s.musicStartSec,offset,phase);assert.equal(s.ambience,null);assert(s.musicMix);
@@ -13,7 +13,7 @@ test('cinematic routes all phases to licensed full-loop files and preserves ever
  for(const [id,key] of Object.entries(AUDIO_MANIFEST.scenarioMusic)){
   const v={phase:'intro',introBeat:'catastrophe',scenario:{id}};
   assert.equal(sceneAudio(v,AUDIO_MANIFEST).music,'/audio/music-'+key+'.ogg');assert.equal(sceneAudio(v,AUDIO_MANIFEST).musicStartSec,0);
-  assert.equal(sceneAudio({...v,winterCatalog:{scenarios:{[id]:{music:'climate'}}}},AUDIO_MANIFEST).music,'/audio/music-climate.ogg');
+  assert.equal(sceneAudio({...v,winterCatalog:{scenarios:{[id]:{music:'conflict'}}}},AUDIO_MANIFEST).music,'/audio/music-'+key+'.ogg');
  }
  const unknown={phase:'intro',introBeat:'catastrophe',scenario:{id:'unknown'}};assert.equal(sceneAudio(unknown,AUDIO_MANIFEST).music,'/audio/music-climate.ogg');
  const prev={...AUDIO_MANIFEST,musicProfile:'authored'};assert.equal(sceneAudio({phase:'lobby'},prev).music,'/audio/music-lobby-airlock.ogg');

@@ -15,8 +15,8 @@ test('LAN audio settings whitelist, no unknown field/injection',()=>{
  assert.deepEqual(validatedAudioPatch({master:0,muted:true}),{master:0,muted:true});
  for(const x of [{voice:101},{music:-1},{music:50.5},{music:'100'},{muted:0},{track:'https://example.invalid'},{constructor:1},{},[],null])assert.throws(()=>validatedAudioPatch(x));
 });
-test('all 30 scenarios mapped to local CC0 score, distinct phases, no continuous noise',()=>{
- for(let i=1;i<=30;i++){const id=String(i).padStart(2,'0'),v={phase:'intro',introBeat:'catastrophe',scenario:{id}};const x=sceneAudio(v,AUDIO_MANIFEST);assert.equal(x.music,'/audio/music-'+AUDIO_MANIFEST.scenarioMusic[id]+'.ogg');assert.equal(x.ambience,null);}
+test('all five scenarios mapped to local CC0 score, distinct phases, no continuous noise',()=>{
+ for(const id of ['05','13','23','26','28']){const v={phase:'intro',introBeat:'catastrophe',scenario:{id}};const x=sceneAudio(v,AUDIO_MANIFEST);assert.equal(x.music,'/audio/music-'+AUDIO_MANIFEST.scenarioMusic[id]+'.ogg');assert.equal(x.ambience,null);}
  assert.equal(sceneAudio({phase:'vote'},AUDIO_MANIFEST).music,'/audio/music-tension.ogg');assert.equal(sceneAudio({phase:'vote'},{...AUDIO_MANIFEST,phaseProfile:'legacy',musicProfile:'legacy'}).music,'/audio/music-tension.ogg');assert.equal(sceneAudio({phase:'reveal',speakerStage:'speaking'},AUDIO_MANIFEST).playerSpeaking,true);assert.equal(sceneAudio({phase:'reveal',speakerStage:'announcing'},AUDIO_MANIFEST).playerSpeaking,false);
  assert.equal(sceneAudio({phase:'lobby'},AUDIO_MANIFEST).music,'/audio/music-cosmic.ogg');assert.equal(sceneAudio({phase:'lobby'},{...AUDIO_MANIFEST,phaseProfile:'legacy',musicProfile:'legacy'}).music,'/audio/music-climate.ogg');assert.equal(sceneAudio({phase:'final'},AUDIO_MANIFEST).music,'/audio/music-technology.ogg');
  assert.equal(new Set(["lobby","reveal","discussion","vote","final"].map(phase=>sceneAudio({phase},AUDIO_MANIFEST).music)).size,5);assert.equal(DEFAULT_AUDIO.ambience,0);assert(DEFAULT_AUDIO.music<100);

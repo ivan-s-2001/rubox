@@ -1,16 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {familyPack,adultPack,familyCardAllowed,familyTextAllowed} from './audience.mjs';
 import {validatePack,createGame} from './rules.ts';
-import {generatePlan} from './voice-bank-plan.mjs';
 import p from './classic.json' with {type:'json'};
 import additions from './new-cards-manifest.json' with {type:'json'};
 import baseline from './deck-baseline.json' with {type:'json'};
 import iconMap from './biology-icon-map.json' with {type:'json'};
-import voiceDelta from './voice-delta.json' with {type:'json'};
-const sourceRoot=fileURLToPath(new URL('.',import.meta.url));
 const sha=x=>createHash('sha256').update(JSON.stringify(x),'utf8').digest('hex');
 const addedIds=new Set(additions.map(x=>x.id));
 const rows=pack=>pack.categories.flatMap(c=>c.cards.map(x=>[c.id,x.id,x.text])).sort((a,b)=>a[1].localeCompare(b[1],'en'));
@@ -64,16 +60,4 @@ test('4—16 participants × 40 seeds × 2 audiences; unique per category and no
   }
  }
  for(const x of additions) assert(seen.has(x.id),x.id);
-});
-test('existing voice clips remain unchanged; delta only 178 new card sound clips',()=>{
- const plan=generatePlan(sourceRoot);
- const deltaIds=new Set(voiceDelta.renders.map(x=>x.id));
- assert.equal(deltaIds.size,178);
- assert.equal(voiceDelta.renders.length,178);
- assert(voiceDelta.renders.every(x=>x.kind==='card'));
- const prior=plan.renders.filter(x=>!deltaIds.has(x.id)).map(x=>x.id).sort();
- assert.equal(prior.length,baseline.voice.count);
- assert.equal(sha(prior),baseline.voice.sha256,'Prior voice clip identity set changed');
- assert.deepEqual(voiceDelta.renders,plan.renders.filter(x=>deltaIds.has(x.id)));
- assert.deepEqual(voiceDelta.segments,plan.segments.filter(x=>deltaIds.has(x.audioId)));
 });

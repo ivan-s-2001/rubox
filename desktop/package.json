@@ -24,8 +24,7 @@
       "launch-port.cjs",
       "server.cjs",
       "web/**/*",
-      "package.json",
-      "voicebank/**/*"
+      "package.json"
     ],
     "directories": {
       "output": "out"
@@ -63,9 +62,6 @@
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     },
-    "asarUnpack": [
-      "voicebank/**/*"
-    ],
     "extraResources": [
       {
         "from": "build/icon.ico",

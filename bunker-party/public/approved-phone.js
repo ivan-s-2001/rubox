@@ -1,49 +1,25 @@
-/* Replace only identity images with deterministic CSS faces from the approved
- * art system. Existing data-key buttons, accessible labels, state, cards and
- * server actions stay untouched. Invalid/unmapped avatars retain the source. */
+/* Composition and sizing for the CSS-only handset. Identity artwork is
+ * supplied by ShlyuzApproved, and actions remain in the existing UI. */
 (() => {
   "use strict";
   let observedDialog;
-  let latestView;
   const disclosures=new Map();
-  function numberFor(img, view) {
-    // Use real avatar choice identifier, not the player's current roster index.
-    const choice = img.closest('button[data-key^="av:"],button[data-key^="profile-av:"]');
-    if (choice) return Number(choice.dataset.key.split(":").at(-1));
-    const value = img.dataset.miniPath || img.getAttribute("src") || "";
-    const match = /(?:^|\/)a\/(?:head)?(0[1-9]|1[0-6])\.(?:png|webp)(?:[?#].*)?$/i.exec(value);
-    if (match) return Number(match[1]);
-    // Runtime packages may embed the original image as a data URI. For the
-    // signed-in identity we can safely use the actual projected roster.
-    if (img.closest(".phone-identity")) {
-      return Number((view?.roster || view?.players || []).find(p=>p.id===view.mine)?.avatar);
+  let sizes;
+  function fitGraphic(el){
+    const isScene=el.classList.contains("approved-scenario");
+    const isHead=el.classList.contains("approved-portrait");
+    const prop=isScene?"--approved-scenario-scale":isHead?"--approved-portrait-scale":"--approved-icon-scale";
+    const scale=isScene?Math.min(el.clientWidth/1600,el.clientHeight/900):Math.min(el.clientWidth,el.clientHeight)/200;
+    if(scale>0 && Number.isFinite(scale)){
+      const n=String(Math.round(scale*10000)/10000);
+      if(el.style.getPropertyValue(prop)!==n)el.style.setProperty(prop,n);
     }
-    return NaN;
   }
-  function decorate(root, view) {
-    if (!document.body.classList.contains("phone") || !root ||
-        typeof window.ShlyuzApproved?.portrait !== "function") return;
-    for (const img of root.querySelectorAll("img.pic")) {
-      if (img.closest(".approved-phone-avatar")) continue;
-      const n = numberFor(img, view);
-      if (!Number.isInteger(n) || n<1 || n>16) continue;
-      const fallback = img.closest(".phone-join .pick,.approved-profile-pick") ? 50 :
-        img.closest(".phone-turn-person") ? 64 :
-        img.closest(".phone-identity") ? 35 : 40;
-      const r = img.getBoundingClientRect();
-      let size = Math.round(Math.min(r.width || fallback, r.height || fallback));
-      if (!Number.isFinite(size) || size<22 || size>120) size = fallback;
-      let markup;
-      try { markup=window.ShlyuzApproved.portrait(n,size); }
-      catch { continue; }
-      if (typeof markup !== "string" || !markup.trim()) continue;
-      const replacement = document.createElement("span");
-      replacement.className="approved-phone-avatar";
-      replacement.style.setProperty("--portrait-size",size+"px");
-      replacement.setAttribute("aria-hidden","true"); // existing named buttons/rows carry accessible text
-      replacement.dataset.avatar=String(n);
-      replacement.innerHTML=markup;
-      img.replaceWith(replacement);
+  function fitGraphics(root){
+    if(!root || !window.ResizeObserver)return;
+    if(!sizes)sizes=new ResizeObserver(entries=>entries.forEach(e=>fitGraphic(e.target)));
+    for(const el of root.querySelectorAll(".approved-icon,.approved-portrait,.approved-scenario")){
+      fitGraphic(el);sizes.observe(el);
     }
   }
   // Composition changes only: the existing real button nodes keep their key,
@@ -122,9 +98,9 @@
           const face=document.createElement("article");
           face.className="approved-focus-card";
           const cat=copy.querySelector("small")?.textContent||"Карта", value=copy.querySelector("b")?.textContent||"";
-          const icon=action.querySelector("img.ico");
+          const icon=action.querySelector(".ico");
           face.append(text("small",cat),...(icon?[icon.cloneNode(true)]:[]),text("b",value));
-          const detail=copy.querySelector(".winter-card-note");if(detail)face.append(detail.cloneNode(true));
+          const detail=copy.querySelector(".card-detail-note");if(detail)face.append(detail.cloneNode(true));
           action.className="gold wide phone-primary approved-reveal-button";
           action.textContent=view.round===1?"Раскрыть профессию":"Раскрыть карту";
           choose.prepend(face);
@@ -190,14 +166,14 @@
     }
   }
   window.approvedPhoneEnhance=(root,view)=>{
-    latestView=view;
     compose(root,view);
-    decorate(root,view);
+    sizes?.disconnect();
+    fitGraphics(root);
     const dialog=document.querySelector("dialog");
     if (dialog && observedDialog!==dialog) {
       observedDialog=dialog;
-      new MutationObserver(()=>{if(dialog.open)decorate(dialog,latestView);}).observe(dialog,{childList:true,subtree:true,attributes:true,attributeFilter:["open"]});
+      new MutationObserver(()=>{if(dialog.open)fitGraphics(dialog);}).observe(dialog,{childList:true,subtree:true,attributes:true,attributeFilter:["open"]});
     }
-    if(dialog?.open)decorate(dialog,view);
+    if(dialog?.open)fitGraphics(dialog);
   };
 })();

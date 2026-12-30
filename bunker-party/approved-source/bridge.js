@@ -10,15 +10,28 @@ function approvedRender(v,ctx={}){
   if(html==null)html=approvedOpening(v,c);
   if(html==null)html=approvedPlay(v,c);
   if(html==null)return null;
-  if(v.config?.newYear===true)html+=div('full approved-snow',many(22,i=>disc(21+i*81,-20,8+i%6,8+i%6,P,anim(`fall ${4+i%5*.57}s linear -${i*.67}s infinite`))));
   // Match the exact public cue to the visible effect. The global audio mixer remains the sole owner of audio.
   if(c.ability&&html.includes('Спецкарта'))html+='<span class="broadcast-ability approved-effect-marker" aria-hidden="true" data-ability-id="'+esc(c.ability.id)+'"></span>';
   return html;
+}
+function approvedGraphic(raw,size=48,cls="glyph",alt=""){
+  const n=Math.max(16,Math.min(256,Number(size)||48));
+  return '<span class="approved-icon '+esc(cls)+'" style="--approved-icon-scale:'+n/200+';width:'+n+'px;height:'+n+'px" '+(alt?'role="img" aria-label="'+esc(alt)+'"':'aria-hidden="true"')+'><span class="approved-icon-inner">'+raw+'</span></span>';
+}
+function approvedIcon(key,size=48,cls="glyph",alt=""){
+  return approvedGraphic(approvedIconDrawing(String(key??"")),size,cls,alt);
+}
+function approvedCard(card,size=112,cls="ico atlas-illustration"){
+  return approvedGraphic(approvedCardDrawing(card||{}),size,cls,"");
+}
+function approvedScenario(s,size=300,cls=""){
+  const w=Math.min(520,Math.max(180,Number(size)||300));
+  return '<span class="approved-scenario '+esc(cls)+'" style="width:'+w+'px;--approved-scenario-scale:'+w/1600+'" aria-hidden="true"><span class="approved-scenario-inner">'+approvedCatastropheSky(s||{}, {})+'</span></span>';
 }
 function approvedPortrait(avatar,size=72){
   const n=Number(avatar);if(!Number.isInteger(n)||n<1||n>16)return '';
   size=Math.min(300,Math.max(20,Number(size)||72));
   const old=avatars;avatars=[n-1];
-  try{return '<span class="approved-portrait" style="width:'+size+'px;height:'+size+'px" aria-hidden="true"><span class="approved-portrait-inner" style="transform:scale('+size/200+')">'+face(0,'mini')+'</span></span>';}finally{avatars=old;}
+  try{return '<span class="approved-portrait" style="width:'+size+'px;height:'+size+'px;--approved-portrait-scale:'+size/200+'" aria-hidden="true"><span class="approved-portrait-inner">'+face(0,'mini')+'</span></span>';}finally{avatars=old;}
 }
-window.ShlyuzApproved=Object.freeze({render:approvedRender,portrait:approvedPortrait,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});
+window.ShlyuzApproved=Object.freeze({render:approvedRender,portrait:approvedPortrait,icon:approvedIcon,card:approvedCard,scenario:approvedScenario,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});

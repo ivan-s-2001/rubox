@@ -7,7 +7,7 @@ function make(n,audience='family',rulesGuide=true){
  const send=(actor,type,x={})=>s=dispatch(s,actor,{phaseId:view(s).phaseId,type,...x});
  send(host,'settings',{value:{audience,rulesGuide}});
  for(let i=1;i<=n;i++){send(player(i),'join',{value:'Игрок '+i});send(player(i),'ready',{value:true});}
- send(host,'start',{seed:32,scenarioId:audience==='family'?'05':'01'});
+ send(host,'start',{seed:32,scenarioId:audience==='family'?'05':'13'});
  return {get s(){return s;},send,player};
 }
 function sealed(t,page){
@@ -22,7 +22,7 @@ test('Normal illustrated rules flow 4/5/16; passive private cards and guide lock
    t.send(host,'rule-next');assert.notEqual(view(t.s).phaseId,prev);
    assert.throws(()=>t.send(host,'rule-next',{phaseId:prev}));
   }
-  assert.equal(phases.size,4);assert.equal(view(t.s).phase,'intro');assert.equal(view(t.s).introBeat,'catastrophe');assert.equal(view(t.s).scenario.id,audience==='family'?'05':'01');
+  assert.equal(phases.size,4);assert.equal(view(t.s).phase,'intro');assert.equal(view(t.s).introBeat,'catastrophe');assert.equal(view(t.s).scenario.id,audience==='family'?'05':'13');
  }
 });
 test('Skip rules from every page, preserves exact underlying initial game; disable optional',()=>{

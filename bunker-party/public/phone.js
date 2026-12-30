@@ -3,13 +3,6 @@ const phoneVoiceNotice = (message='Диктор читает. Дождись о�
 const phoneTag = (text, iconKey) => '<span class="phone-kicker">' + (iconKey ? art(iconKey) : '') + text + '</span>';
 const phonePanel = (className, body) => '<section class="phone-panel '+className+'">'+body+'</section>';
 const phoneHeading = (titleText, eyebrow, iconKey) => '<div class="phone-heading">'+(eyebrow ? phoneTag(eyebrow,iconKey) : '')+'<h2>'+esc(titleText)+'</h2></div>';
-function phoneSceneArt() {
-  if (seasonalArt&&!((ph==='intro'&&v.introBeat==='catastrophe')||ph==='threat'))return artPath('bg_phone_clipboard_9x16');
-  if (ph === 'lobby') return artPath('bg_lobby_entrance');
-  if ((ph === 'intro' && v.introBeat === 'catastrophe') || ph === 'threat') return scenarioPicture(sc.id);
-  if (ph === 'round' && currentDiscovery().startsWith('Секрет')) return artPath('bg_secret_vault');
-  return artPath('bg_'+({discussion:'corkboard',elimination:'catastrophe_wasteland',final:'finale_safe_room',intro:'secret_vault'}[ph] || 'bunker_wall'));
-}
 function phoneBrief() {
   const seats=v.capacity===1?' место':v.capacity>=2&&v.capacity<=4?' места':' мест';
   return btn('info',incident(sc.id)+'<span><b>'+esc(sc.title)+'</b><small>Убежище · '+v.capacity+seats+'</small></span><i aria-hidden="true">›</i>','phone-brief brief');
@@ -49,10 +42,10 @@ function approvedProfileEditor(nameValue=person(v.mine).name||''){
     '<label id="profile-avatar-label">Аватар</label><div class="pick approved-profile-pick" role="group" aria-labelledby="profile-avatar-label">'+choices+'</div></div>'+
     btn('profile-save','Сохранить пропуск','gold wide phone-primary',!selected||taken(selected))+'</section>';
 }
-function winterCardDetail(c){return v.config?.newYear===true&&typeof c?.description==='string'&&String(c.id||'').split(':').at(-1).startsWith('ny-')?c.description:'';}
+function cardDescription(c){return typeof c?.description==='string'?c.description:'';}
 function phoneCard(c, canReveal=false, detail=false) {
-  const description=detail?winterCardDetail(c):'';
-  const content=icon(c)+'<span class="phone-card-copy"><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b>'+(description?'<span class="winter-card-note">'+esc(description)+'</span>':'')+'<span class="phone-card-state">'+(canReveal?'Раскрыть →':c.revealed?'✓ Уже открыто':'Не раскрыто')+'</span></span>';
+  const description=detail?cardDescription(c):'';
+  const content=icon(c)+'<span class="phone-card-copy"><small>'+esc(c.title)+'</small><b>'+esc(c.text)+'</b>'+(description?'<span class="card-detail-note">'+esc(description)+'</span>':'')+'<span class="phone-card-state">'+(canReveal?'Раскрыть →':c.revealed?'✓ Уже открыто':'Не раскрыто')+'</span></span>';
   return canReveal?btn('reveal:'+c.id,content,'row phone-card open'):'<div class="row phone-card'+(c.revealed?' shown':'')+'">'+content+'</div>';
 }
 const phoneOptionKey = o => JSON.stringify([o.targetId??null,o.categoryId??null]);
@@ -135,7 +128,7 @@ function phonePrivateAbility(r=phoneAbilityReceipt){
 }
 function phoneAbilityNotice(event){
   if(!event||event.round!==v.round)return "";
-  return '<div class="phone-ability-effect" data-phone-effect="'+esc(event.id)+'">'+phoneTag("СПЕЦКАРТА · "+nameOf(event.playerId))+abilityEffectArt(event)+'<h3>'+esc(event.title)+'</h3><p>'+abilityPublicCaption(event)+'</p>'+join((event.discovered||[]).map(item=>{const d=discoveryEntries().find(e=>e.round===item.round&&e.text===item.text);return d?.description?'<p class="winter-room-note">'+esc(d.description)+'</p>':'';}))+phonePrivateAbility()+'</div>';
+  return '<div class="phone-ability-effect" data-phone-effect="'+esc(event.id)+'">'+phoneTag("СПЕЦКАРТА · "+nameOf(event.playerId))+abilityEffectArt(event)+'<h3>'+esc(event.title)+'</h3><p>'+abilityPublicCaption(event)+'</p>'+join((event.discovered||[]).map(item=>{const d=discoveryEntries().find(e=>e.round===item.round&&e.text===item.text);return d?.description?'<p class="room-detail-note">'+esc(d.description)+'</p>':'';}))+phonePrivateAbility()+'</div>';
 }
 function animatePhoneAbility(){
   const event=v.lastAbility;
@@ -199,15 +192,15 @@ function phoneStage() {
   const a=v.activeId,r=v.result,e=r?.eliminatedId,ids=ph==='defense'?r.tiedIds:v.candidates;
   switch(ph){
     case 'intro':
-      if(v.introBeat==='catastrophe') return phonePanel('phone-catastrophe', '<img class="phone-cat-image" src="'+scenarioPicture(sc.id)+'" alt="">'+phoneHeading(sc.title,'Экстренное сообщение','sys03')+'<p>'+esc(sc.description)+'</p>');
-      if(v.introBeat==='shelter') return phonePanel('phone-shelter',phoneHeading('Бункер № '+scenarioDisplayId(sc.id),'Укрытие обнаружено','badge11')+shelter()+(sc.shelterDescription?'<p class="winter-room-note">'+esc(sc.shelterDescription)+'</p>':''));
+      if(v.introBeat==='catastrophe') return phonePanel('phone-catastrophe', (window.ShlyuzApproved?.scenario?.(sc,320,'phone-cat-image')||'')+phoneHeading(sc.title,'Экстренное сообщение','sys03')+'<p>'+esc(sc.description)+'</p>');
+      if(v.introBeat==='shelter') return phonePanel('phone-shelter',phoneHeading('Бункер № '+scenarioDisplayId(sc.id),'Укрытие обнаружено','badge11')+shelter()+(sc.shelterDescription?'<p class="room-detail-note">'+esc(sc.shelterDescription)+'</p>':''));
       return phonePanel('phone-briefing',phoneHeading('Мест всего '+v.capacity,'Задача группы','prop07')+'<p>В первом раунде раскрой профессию. Затем каждый круг выбирай по одной карте и убеждай группу оставить тебя в бункере.</p><div class="phone-schedule">'+v.schedule.map((n,i)=>'<div><small>Раунд '+(i+1)+'</small><b>'+n+'</b></div>').join('')+'</div><p class="phone-muted">Число изгнаний в каждом раунде.</p>'+btn('hand',art('prop04')+'Изучить свои карты','wide'));
-    case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+(currentDiscoveryEntry()?.description?'<p class="winter-room-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));
+    case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+(currentDiscoveryEntry()?.description?'<p class="room-detail-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));
     case 'reveal': {
       const mine=v.mine===a, speaking=v.speakerStage==='speaking', announcing=v.speakerStage==='announcing', c=v.lastRevealed?.card;
       const turnTitle=announcing?'Карточка открыта':speaking?(mine?'Убеди группу':'Выступает'):mine?'Выбери карту':'Выбирает карту';
       let body='<div class="phone-turn-person'+(mine?' phone-turn-mine':'')+'">'+avatar(a)+'<div>'+phoneTag(mine?'Твой ход':nameOf(a),'sys03')+'<b>'+turnTitle+'</b>'+phoneOffline(a)+'</div></div>';
-      if((speaking||announcing) && c) body+='<div class="phone-revealed-card" data-category="'+esc(c.categoryId||'')+'">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2>'+(winterCardDetail(c)?'<p class="winter-card-note">'+esc(winterCardDetail(c))+'</p>':'')+'</div></div>';
+      if((speaking||announcing) && c) body+='<div class="phone-revealed-card" data-category="'+esc(c.categoryId||'')+'">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2>'+(cardDescription(c)?'<p class="card-detail-note">'+esc(cardDescription(c))+'</p>':'')+'</div></div>';
       else if(speaking)body+='<p>'+(mine?'Все карты открыты. Объясни, почему тебя стоит оставить.':'Все карты участника открыты. Послушай его аргументы.')+'</p>';
       else body+='<p>'+ (me?.canReveal?(v.round===1?'Открой профессию группе.':'Выбери одну закрытую карту для группы.'):'Ждём, пока участник выберет карту.')+'</p>';
       if(announcing){const gate=v.voiceGate?.phaseId===v.phaseId?v.voiceGate:null;body+='<p class="phone-cue" role="status">'+art('sys15')+(gate?.state==='playing'?(mine?'Диктор читает карту. Затем твоя речь.':'Диктор читает карту. Затем выступит игрок.'):gate?.state==='waiting'?'Подготовка реплики.':gate?.state==='done'?(mine?'Озвучка завершена. Можно выступать.':'Озвучка завершена. Ждём выступления.'):(mine?'Можно начать выступление.':'Ждём начала выступления.'))+'</p>';}

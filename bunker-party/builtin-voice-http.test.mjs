@@ -1,13 +1,23 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import {startServer} from './runtime.mjs';import {scenario} from './scenario.mjs';import {voiceBankStaticLines} from './ai-host.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import {startServer} from './runtime.mjs';import {scenario} from './scenario.mjs';import {voiceBankStaticLines} from './ai-host.mjs';import {createVoiceBank} from './voice-bank.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex');
-test('built-in bank starts automatic offline host by default; local name option locked and unknown media stays private',async()=>{
+test('Old voice files ignored by default; explicitly injected future voice preserves privacy and playback',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'shlyuz-bank-http-'));const root=join(dir,'public'),bankDir=join(dir,'voicebank');mkdirSync(root);mkdirSync(bankDir);
  const story=scenario(4,1,'05',{audience:'family'}).scenario,sentence=x=>/[.!?…]$/u.test(x)?x:x+'.', text=[sentence(story.title),sentence(story.description),...voiceBankStaticLines()].map(s=>s.normalize('NFC').replace(/\s+/gu,' ').trim());
  const pcm=Buffer.alloc(8000);for(let n=0;n<pcm.length/2;n++)pcm.writeInt16LE((n%20-10)*150,n*2);const zipped=gzipSync(pcm),audioId=sha('fixture-only');writeFileSync(join(bankDir,'voice-0000.bin'),zipped);
  // The fixture uses identical artificial PCM only to verify transport wiring,
  // never presented as a narrator recording or shipped in the application.
  const index={version:1,codec:'gzip-pcm16le-mono-shards',sampleRate:16000,shards:[{file:'voice-0000.bin',bytes:zipped.length}],segments:[...new Set(text)].map(text=>({id:sha(text),text,audioId,renderText:'fixture-only',pauseMs:80})),clips:[{id:audioId,parts:[{file:'voice-0000.bin',offset:0,length:zipped.length}],length:zipped.length,pcmBytes:pcm.length,sha256:sha(pcm)}]};writeFileSync(join(bankDir,'voice-bank.json'),JSON.stringify(index));
- let srv;try{srv=await startServer({port:0,root,narratorSelector:null});const base=`http://127.0.0.1:${srv.port}`;
+ let disabled;const keys=['SHLYUZ_VOICE_BANK','SHLYUZ_DUTY_ONLY','RUBOX_TTS_CONFIG'],before=keys.map(k=>process.env[k]);
+ try{
+  process.env.SHLYUZ_VOICE_BANK=bankDir;process.env.SHLYUZ_DUTY_ONLY='1';process.env.RUBOX_TTS_CONFIG=join(dir,'old-tts.json');
+  writeFileSync(process.env.RUBOX_TTS_CONFIG,JSON.stringify({executable:process.execPath,args:[],modelId:'old'}));
+  disabled=await startServer({port:0,root,narratorSelector:null});
+  const base='http://127.0.0.1:'+disabled.port;
+  const tv=()=>fetch(base+'/api',{headers:{'X-Screen':'tv'}}).then(r=>r.json());
+  const q=await tv();assert.equal(q.narrator.enabled,false);assert.equal(q.narration.available,false);assert.equal(q.narration.enabled,false);assert(!q.voiceGate.active);
+  assert.equal((await fetch(base+'/tts-audio/00000000-0000-0000-0000-000000000000',{headers:{'X-Screen':'tv'}})).status,404);
+ }finally{await disabled?.close();keys.forEach((k,i)=>{if(before[i]===undefined)delete process.env[k];else process.env[k]=before[i]});}
+ let srv;try{srv=await startServer({port:0,root,narratorSelector:null,voiceBank:createVoiceBank({manifestPath:join(bankDir,'voice-bank.json'),packPath:bankDir})});const base=`http://127.0.0.1:${srv.port}`;
   const client=screen=>{let cookie='';return async(a,status=200)=>{const r=await fetch(base+'/api',{method:a?'POST':'GET',headers:{'X-Screen':screen,Origin:base,Cookie:cookie},body:a?JSON.stringify(a):undefined});cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie;assert.equal(r.status,status);return r.json();};};
   const tv=client('tv'),p=Array.from({length:4},()=>client('mobile'));const send=async(i,type,x={},status=200)=>p[i]({type,phaseId:(await p[i]()).phaseId,...(["advance","rule-next"].includes(type)?{skipNarration:true}:{}),...x},status);
   assert.equal((await tv()).narrator.enabled,true);assert.equal((await tv()).narration.source,'built-in');

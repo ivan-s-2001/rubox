@@ -127,13 +127,13 @@ test('ability overlay includes actual authored and fallback durations plus bound
  const effects={reveal:['ability-reveal',1.68],discover:['ability-reveal',1.68],peek:['ability-private',1.09],reserve:['ability-private',1.09],reroll:['ability-change',1.47],swap:['ability-change',1.47],voteBoost:['ability-vote',1.28],voteShield:['ability-vote',1.28],voteDeflect:['ability-vote',1.28],voteCancelBoost:['ability-vote',1.28],voteBanBoost:['ability-vote',1.28]};
  for(const [effectKind,[key,legacy]] of Object.entries(effects)){
   const v={effectKind},paths=AUDIO_MANIFEST.sfxVariants[key],maxMs=Math.ceil(1000*Math.max(legacy,...paths.map(p=>AUDIO_MANIFEST.sfxDurationSec[p])));
-  for(const winter of [false,true]){
-   assert(abilityPresentationMs(v,AUDIO_MANIFEST,winter)>=maxMs+750);
-   assert(abilityPresentationMs(v,{},winter)>=Math.ceil(legacy*1000)+750);
-   assert(abilityPresentationMs(v,AUDIO_MANIFEST,winter)<=3100);
+  {
+   assert(abilityPresentationMs(v,AUDIO_MANIFEST)>=maxMs+750);
+   assert(abilityPresentationMs(v,{})>=Math.ceil(legacy*1000)+750);
+   assert(abilityPresentationMs(v,AUDIO_MANIFEST)<=3100);
   }
  }
- assert.equal(abilityPresentationMs({effectKind:'unknown'},AUDIO_MANIFEST,true),1800);
+ assert.equal(abilityPresentationMs({effectKind:'unknown'},AUDIO_MANIFEST),1450);
 });
 
 test('opt-in v3: active discussion effect lifts only SFX, voice stays exact with natural tail and effect completion',async()=>{

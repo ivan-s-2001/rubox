@@ -1,7 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
-import {createContext,runInContext} from 'node:vm';
 import content from './adult-content.json' with {type:'json'};
 import classic from './classic.json' with {type:'json'};
 import oldScenarios from './sc.json' with {type:'json'};
@@ -42,10 +40,10 @@ test('169 original adult-only cards, globally unique IDs, all six categories, no
   assert(adult.categories.every(c=>c.cards.length>=16));
 });
 
-test('same IDs, art and duration; 10 adult descriptions, 14 family scenes pristine, all 4–16 sizes',()=>{
-  assert.equal(Object.keys(adultScenarioVariants).length,10);
-  assert.equal(scenarioIdsFor('adult').length,30);
-  assert.equal(scenarioIdsFor('family').length,14);
+test('same IDs, art and duration; 1 retained adult variant, 5 family scenes pristine, all 4–16 sizes',()=>{
+  assert.equal(Object.keys(adultScenarioVariants).length,1);
+  assert.equal(scenarioIdsFor('adult').length,5);
+  assert.equal(scenarioIdsFor('family').length,5);
   let count=0;
   for(const original of oldScenarios)for(let n=4;n<=16;n++)for(const seed of [0,42,1009]){
     const v=scenario(n,seed,original.id,{audience:'adult'});
@@ -59,7 +57,7 @@ test('same IDs, art and duration; 10 adult descriptions, 14 family scenes pristi
     if(variant){assert(variant.intro.length<=680);assert(variant.secret_rooms.every(s=>s.length<=46));}
     count++;
   }
-  assert.equal(count,1170);
+  assert.equal(count,195);
   for(const original of familyScenarios)for(let n=4;n<=16;n++)for(const seed of [0,42,1009]){
     const v=scenario(n,seed,original.id,{audience:'family'});
     assert.equal(v.scenario.description,original.intro);
@@ -96,25 +94,14 @@ test('real deterministic dealing 4–16 x 48 seeds, coverage and family separati
   assert(Math.min(...counts)>12);
   console.log('16 players: min/max/mean fresh adult cards:',Math.min(...counts),Math.max(...counts),(counts.reduce((a,b)=>a+b)/counts.length).toFixed(1));
   for(const count of [5,16])for(const audience of ['family','adult']){
-    const t=table(count,{audience},42,audience==='adult'?'04':'03');
+    const t=table(count,{audience},42,audience==='adult'?'23':'05');
     const result=run(t);
     assert.equal(result.phase,'final');
     assert.equal(result.survivors.length,Math.floor(count/2));
   }
 });
 
-test('all adult cards use exact reviewed art or safe category art, imported collisions do not duplicate IDs/texts',()=>{
-  const base=new URL('./public/',import.meta.url),ctx=createContext({});
-  for(const file of ['card-art.js','art.js'])runInContext(readFileSync(new URL(file,base),'utf8'),ctx);
-  const generic={profession:'prop04.webp',biology:'c02.png',health:'c03.png',hobby:'c04.png',inventory:'c05.png',fact:'c06.png'};
-  for(const [category,cards] of Object.entries(adultContentCards))for(const card of cards){
-    const c={...card,id:category+':'+card.id,categoryId:category};
-    const image=runInContext('cardImage('+JSON.stringify(c)+')',ctx);
-    const exact=runInContext('Object.hasOwn(cardIllustrations,'+JSON.stringify(card.id)+') ? cardIllustrations['+JSON.stringify(card.id)+'].image : null',ctx);
-    assert.equal(image,exact||generic[category]);
-    assert.equal(runInContext('cardImage('+JSON.stringify({...c,text:c.text+'!'})+')',ctx),generic[category]);
-    assert(existsSync(new URL('a/'+image,base)));
-  }
+test('adult card content survives validated serialization and imported collisions do not duplicate IDs/texts',()=>{
   const example=adultContentCards.fact[0];
   const idConflict={id:example.id,text:'Импортированная карточка'};
   const textConflict={id:'imported-card',text:example.text};

@@ -71,15 +71,13 @@ export function sceneAudio(v,manifest={}){
   const phase=v?.phase||'lobby', intro=v?.introBeat, sid=String(v?.scenario?.id??'');
   const phaseKey=phase==='intro'?'shelter':phase;
   const phaseMusic=manifest.phaseProfile==='v2'?{...manifest.phaseMusic,...manifest.phaseMusicV2}:manifest.phaseMusic;
-  const seasonal=v?.winterCatalog?.scenarios?.[sid]?.music;
-  const approvedSeason=Object.values(manifest.scenarioMusic??{}).includes(seasonal)?seasonal:null;
   const catastrophe=phase==='intro'&&intro==='catastrophe';
   const mood=manifest.musicProfile==='cinematic'?manifest.phaseMusicCinematic?.[catastrophe?'catastrophe':phaseKey]:null;
   const mix=validatedMusicMix(mood);
   const approvedTrack=typeof mood?.key==='string'&&Object.hasOwn(MUSIC_TRIM_DB,mood.key)?mood.key:null;
   const cinematicFallback=manifest.phaseMusicCinematic?.shelter?.key;
   const fallback=mix&&Object.hasOwn(MUSIC_TRIM_DB,cinematicFallback)?cinematicFallback:phaseMusic?.shelter;
-  const key=catastrophe?(approvedSeason??manifest.scenarioMusic?.[sid]??fallback):((mix&&approvedTrack)||phaseMusic?.[phaseKey]);
+  const key=catastrophe?(manifest.scenarioMusic?.[sid]??fallback):((mix&&approvedTrack)||phaseMusic?.[phaseKey]);
   return {music:manifest.enabled&&key?file('music',key):null,ambience:null,playerSpeaking:phase==='defense'||(phase==='reveal'&&v.speakerStage==='speaking'),conversation:phase==='discussion',paused:!!v?.paused,...(mix?{musicMix:mix,musicStartSec:Number.isFinite(mood.startSec)?Math.max(0,Math.min(149,mood.startSec)):0}:{})};
 }
 const CARD_SOUND=Object.freeze({profession:'profession',occupation:'profession',biology:'biology',bio:'biology',health:'health',hobby:'hobby',inventory:'inventory',baggage:'inventory',fact:'fact',facts:'fact'});
@@ -94,8 +92,8 @@ function abilitySound(event){return ({reveal:'ability-reveal',peek:'ability-priv
 // Ability overlays must remain visible long enough for their own authored
 // sound, including the 700ms cold-load budget already checked by Chromium.
 // This affects only TV presentation; never the server, voting or ability rules.
-export function abilityPresentationMs(event,manifest={},winter=false){
-  const key=abilitySound(event),floor=winter?1800:1450;
+export function abilityPresentationMs(event,manifest={}){
+  const key=abilitySound(event),floor=1450;
   if(!key)return floor;
   const pool=effectVariants(manifest,key);
   const files=(Array.isArray(pool)?pool:[]).filter(f=>typeof f==='string'&&f.startsWith('sfx-'+key+'-')&&/^sfx-[a-z0-9-]+\.ogg$/.test(f));

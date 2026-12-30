@@ -68,7 +68,7 @@ async function httpCase(mode,enable){
  const act=async(i,type,x={},status=200)=>clients[i]({type,phaseId:(await clients[i]()).phaseId,...(["advance","rule-next"].includes(type)?{skipNarration:true}:{}),...x},status);
  try{
    const nicknames=['Север','Ветер','Маяк','Кедр'];for(let i=0;i<4;i++)await act(i,'join',{avatar:i+1,value:nicknames[i]});
-   assert.equal((await clients[0]()).narratorSettings.nicknames,false);await act(1,'narration-nicknames',{value:true},400);await act(0,'narration-nicknames',{value:true});assert.equal((await clients[0]()).narratorSettings.nicknames,true);assert.equal((await clients[1]()).narratorSettings,undefined);
+   assert.equal((await clients[0]()).narratorSettings.nicknames,false);await act(1,'narration-nicknames',{value:true},400);await act(0,'narration-nicknames',{value:true},cfg?200:400);assert.equal((await clients[0]()).narratorSettings.nicknames,!!cfg);assert.equal((await clients[1]()).narratorSettings,undefined);
    if(enable)await act(0,'narration',{value:true});
    for(let i=0;i<4;i++)await act(i,'ready',{value:true});await act(0,'start',{scenarioId:'05'});await act(0,'rule-skip');await act(0,'narration-nicknames',{value:false},400);
    if(enable&&cfg){let state;for(let i=0;i<200;i++){state=(await clients[0]()).narratorSettings.voiceState;if(state==='ready'||state==='error')break;await wait(30);}if(mode==='ok')assert.equal(state,'ready','fixture voice must be ready before authoritative speech policy check');}
