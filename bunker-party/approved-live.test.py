@@ -353,8 +353,14 @@ def run(n, pw):
                 assert not st()['plans']['counts']
                 for i in range(1,n):act(i,'support-plan',targetId=ids[0])
                 assert st()['plans']['leaders']==[ids[0]]
+                # Final TV deliberately rotates the shelter, goals, honours and
+                # dedicated plan scenes. A slow screenshot/poll can legitimately
+                # land on one of the intervening scenes instead of the winner.
+                winner={'id':ids[0],'name':next(x['name'] for x in s['players'] if x['id']==ids[0])}
+                plan_visible="(w)=>v.phase==='final'&&v.plans?.closed&&v.plans.leaders.length===1&&v.plans.leaders[0]===w.id&&approvedFinalBeat==='plan'&&document.querySelector('.approved-stage')?.textContent.includes('Лучший план')&&document.querySelector('.approved-stage')?.textContent.includes(w.name)"
+                until(tv,plan_visible,winner,timeout=60000)
                 shot('plan',st())
-                assert tv.evaluate("()=>v.plans?.closed && document.querySelector('.approved-stage').textContent.includes('Лучший план')")
+                until(tv,plan_visible,winner,timeout=60000)
                 assert not tv.evaluate("()=>document.body.textContent.includes('проверить вентиляцию')")
                 assert pgs[0].locator('.plan-winner').count()==1
                 success=not errors and not failures
