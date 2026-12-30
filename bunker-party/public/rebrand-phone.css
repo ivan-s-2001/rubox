@@ -1,0 +1,405 @@
+/* SHLYUZ / relay handset: a separate graphic language from previous archive
+   panels. Phone is the remote to the emergency broadcast: warm signal paper,
+   ink, vermilion and small teal confirmations. No faux steel or UI furniture.
+   Existing art stays as portrait/cutout illustration, not button material. */
+body.phone{
+ --mobile-bg:#f4f0e7;--mobile-surface:#f4f0e7;--mobile-ink:#172129;
+ --mobile-muted:#525b5b;--mobile-line:#17212940;--mobile-gold:#c8322d;
+ --signal:#c8322d;--signal-ok:#246c67;--signal-ink:#172129;--signal-white:#f4f0e7;
+ background:var(--signal-white);color:var(--signal-ink);
+ font:500 16px/1.45 Manrope,Arial,sans-serif;
+}
+body.phone #scene{background:#f4f0e7!important;background-image:none!important;opacity:1}
+body.phone #scene::before,body.phone #scene::after{display:none!important}
+body.phone main{width:min(calc(100% - 32px),560px);gap:18px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:22px;display:grid;align-content:start}
+body.phone main:has(nav){padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+body.phone header{
+ min-height:46px;padding:0 0 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;
+ border:0;border-bottom:3px solid var(--signal-ink);color:var(--signal-ink);
+ background:none;box-shadow:none;align-items:center;font-size:14px
+}
+body.phone header::before,body.phone header::after{display:none}
+body.phone header .brand{
+ background:var(--signal);color:var(--signal-white);font:700 29px/.95 Oswald,Arial,sans-serif;
+ padding:6px 11px 8px;letter-spacing:-.05em;transform:rotate(-2deg);width:max-content;text-shadow:none
+}
+body.phone header>small:nth-child(2){
+ max-width:none;color:var(--signal-ink);font:700 12px/1.25 Manrope,Arial,sans-serif;
+ text-transform:uppercase;letter-spacing:.04em;text-align:left;overflow-wrap:anywhere;
+}
+body.phone header>b:not(.brand){color:var(--signal-ink);font:800 13px/1.25 Manrope,Arial,sans-serif;max-width:118px}
+body.phone header .phone-identity{display:flex;align-items:center;gap:5px;text-align:right;max-width:144px!important;}
+body.phone header .phone-identity .pic{width:37px;height:37px;object-fit:cover;flex:none;border:none;background:#d7d4ca}
+body.phone header .phone-identity span{min-width:0;overflow-wrap:anywhere}
+body.phone header .phone-identity>.glyph{width:15px;height:15px;flex:none}
+body.phone header .sound{background:none;border:1px solid #172129;box-shadow:none;border-radius:0;color:#172129}
+body.phone :is(h1,h2,h3,b,strong,p,small,label){text-shadow:none}
+body.phone .phone-panel,body.phone[data-theme="new-year"] .phone-panel{
+ border:0;border-image:none;border-radius:0;box-shadow:none;background:none;padding:0;color:var(--signal-ink);gap:15px;
+}
+body.phone .phone-panel::before,body.phone .phone-panel::after{display:none}
+body.phone .phone-heading{min-width:0;gap:5px;max-width:100%}
+body.phone .phone-heading>h2,body.phone .phone-join .phone-heading>h2{
+ font:700 clamp(38px,11vw,56px)/1.01 Oswald,Arial,sans-serif;letter-spacing:-.035em;text-transform:none;
+ color:var(--signal-ink);max-width:100%;text-wrap:balance;overflow-wrap:anywhere;margin:0;
+}
+body.phone .phone-kicker{display:flex;align-items:center;gap:6px;font:800 12px/1.25 Manrope,Arial,sans-serif;color:var(--signal-ink);text-transform:uppercase;letter-spacing:.06em}
+body.phone .phone-kicker .glyph{width:21px;height:21px;object-fit:contain;flex:none;filter:none}
+body.phone .phone-heading .phone-kicker{color:var(--signal);font-size:13px}
+body.phone .phone-heading .phone-kicker .glyph{display:none}
+body.phone .phone-panel p,body.phone .phone-join p,body.phone .phone-hint,body.phone .phone-notice{
+ color:var(--signal-ink);font:500 16px/1.47 Manrope,Arial,sans-serif!important;overflow-wrap:anywhere;text-wrap:pretty
+}
+body.phone .phone-panel .phone-muted{color:#4b5757!important;font-size:14px!important}
+body.phone .phone-hint{border:0;background:transparent;padding:0}
+body.phone .phone-join .phone-heading{gap:4px;padding-top:5px}
+body.phone .phone-join .phone-heading>h2{font-size:clamp(39px,12vw,57px)}
+body.phone .phone-enrollment{display:grid;gap:8px}
+body.phone .phone-enrollment label{font:800 15px/1.3 Manrope,Arial,sans-serif;color:#172129}
+body.phone .phone-enrollment input,body.phone[data-theme="new-year"] .phone-enrollment input{
+ appearance:none;border:0;border-bottom:3px solid #172129;border-radius:0;background:#e6e1d7;color:#172129;padding:12px;
+ min-height:50px;width:100%;font:600 16px/1.3 Manrope,Arial,sans-serif;box-shadow:none;
+}
+body.phone .phone-enrollment input::placeholder{color:#566062}
+body.phone .phone-join .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;margin:0}
+body.phone .phone-join .pick button,body.phone[data-theme="new-year"] .phone-join .pick button{
+ border:1px solid #1721292d;border-image:none;border-radius:0;background:#e1ddd2;min-height:44px;min-width:44px;padding:0;box-shadow:none;
+ position:relative;overflow:hidden;
+}
+body.phone .phone-join .pick button img{width:100%;max-height:75px;aspect-ratio:1/1;object-fit:contain}
+body.phone .phone-join .pick button.sel{border:3px solid #c8322d;background:#e8c7bd}
+body.phone .phone-join .pick button.sel:after{content:"✓";position:absolute;bottom:0;right:0;background:#c8322d;color:white;font:900 15px/23px Manrope;width:23px;height:23px;text-align:center;border-radius:0;box-shadow:none}
+body.phone .phone-join .pick button:disabled{opacity:.42;filter:grayscale(.85)}
+/* one signal-red command; neutral outline secondary; no inherited 9-slice */
+body.phone button:is(.wide,.danger):not(.row),body.phone[data-theme="new-year"] button:is(.wide,.danger):not(.row),
+body.phone button.phone-primary,body.phone[data-theme="new-year"] button.phone-primary{
+ min-height:48px;min-width:44px;border:2px solid #172129;border-image:none;background:none;color:#172129;
+ box-shadow:none;border-radius:0;font:800 16px/1.25 Manrope,Arial,sans-serif;letter-spacing:-.015em;
+ text-transform:none;padding:10px 12px;text-shadow:none;overflow-wrap:anywhere;
+}
+body.phone button:is(.wide.gold,.phone-primary),body.phone[data-theme="new-year"] button:is(.wide.gold,.phone-primary){
+ background:#c8322d;border:2px solid #c8322d;color:#fff;text-shadow:none;box-shadow:none;min-height:54px;font-size:17px
+}
+body.phone button:is(.wide.gold,.phone-primary) .glyph{filter:grayscale(.85) brightness(0) invert(1)}
+body.phone button.wide.phone-secondary,body.phone[data-theme="new-year"] button.wide.phone-secondary{
+ border:1px solid #17212966;border-image:none;color:#172129;background:none;text-shadow:none;box-shadow:none;font-weight:700;min-height:44px
+}
+body.phone button.danger:not(.row),body.phone[data-theme="new-year"] button.danger:not(.row){
+ background:transparent;border:2px solid #c8322d;color:#a42320;text-shadow:none;
+}
+body.phone button:is(.wide,.danger,.phone-primary):disabled,body.phone[data-theme="new-year"] button:is(.wide,.danger,.phone-primary):disabled{
+ background:#e2ddd3;color:#697070;border-color:#a7a5a0;opacity:1;
+}
+body.phone button[data-key=join][aria-busy=true]{background:#246c67;color:white;border:2px solid #246c67}
+body.phone .phone-status,body.phone .phone-status:not(:has(.hostMenu)){
+ border:0;border-radius:0;border-top:1px solid #172129;border-bottom:1px solid #172129;
+ background:#f4f0e7;color:#172129;box-shadow:none;padding:6px 0;gap:6px 8px;min-height:46px;
+}
+body.phone .phone-status:has(.hostMenu){box-shadow:0 4px 0 #f4f0e7}
+body.phone .phone-round{font:700 19px/1 Oswald,Arial,sans-serif;color:#172129;text-transform:uppercase;letter-spacing:-.02em}
+body.phone .phone-round b{font-size:27px;color:#c8322d;line-height:1;font-variant-numeric:tabular-nums;}
+body.phone .phone-status small{color:#172129;font-size:13px;font-weight:800;letter-spacing:0;}
+body.phone .phone-status .hostMenu{background:#172129;border:0;border-radius:0;color:#fff;font-size:12px;min-width:44px;min-height:44px;text-transform:none;padding:5px 8px}
+body.phone .phone-status .hostMenu .glyph{width:19px;height:19px}
+body.phone .phone-status #timer:not(:empty){font:700 22px/1 Oswald;color:#c8322d;font-variant-numeric:tabular-nums}
+body.phone .phone-brief{background:transparent;color:#172129;border:0;border-left:3px solid #c8322d;padding:4px 8px;border-radius:0;min-height:52px;box-shadow:none;}
+body.phone .phone-brief small,body.phone .phone-brief b{color:#172129}
+body.phone .phone-brief i{color:#c8322d}
+body.phone .phone-readiness{display:grid;gap:8px}
+body.phone .phone-count{color:#172129;font:800 17px/1.25 Manrope,Arial,sans-serif}
+body.phone .phone-progress{height:8px;overflow:hidden;background:#d2cec4;border:0;border-radius:0;box-shadow:none}
+body.phone .phone-progress span{background:#246c67;transform-origin:left center;height:8px;border:0;box-shadow:none}
+body.phone .phone-roster,body.phone .phone-summary-panel,body.phone .phone-testing-tools{
+ border-top:3px solid #172129!important;padding-top:11px!important;
+}
+body.phone .phone-roster>.phone-kicker,body.phone .phone-summary-panel>.phone-kicker{font:700 22px/1.15 Oswald,Arial,sans-serif;letter-spacing:0;text-transform:none}
+body.phone .phone-roster>.phone-kicker .glyph,body.phone .phone-summary-panel>.phone-kicker .glyph{display:none}
+body.phone .phone-person-list{gap:0}
+body.phone .phone-person.row,body.phone dialog .phone-person.row{
+ border:0;border-image:none;border-radius:0;border-bottom:1px solid #17212930;background:none;color:#172129;padding:8px 0;
+ min-height:60px;box-shadow:none;gap:9px;min-width:0;
+}
+body.phone .phone-person>.pic,body.phone .phone-vote .phone-person .pic{width:46px;height:46px;object-fit:cover;background:#d4d0c6;border:none;flex:none}
+body.phone .phone-person-name b,body.phone .phone-vote .phone-person-name b{font:800 16px/1.25 Manrope,Arial,sans-serif;color:#172129;overflow-wrap:anywhere}
+body.phone .phone-roster-status,body.phone .phone-offline{font:700 13px/1.35 Manrope,Arial,sans-serif;color:#325753}
+body.phone .phone-offline{color:#9e2622}
+body.phone .phone-catastrophe,body.phone[data-theme="new-year"] .phone-catastrophe{padding:0;gap:14px;overflow:visible}
+body.phone .phone-catastrophe .phone-cat-image{width:100%;margin:0;height:clamp(160px,30svh,260px);object-fit:cover;border:0;border-bottom:6px solid #c8322d}
+body.phone .phone-catastrophe .phone-heading{margin-top:-3px}
+body.phone .phone-catastrophe .phone-heading h2{font-size:clamp(34px,10vw,50px)}
+body.phone .phone-shelter .phone-heading,body.phone .phone-briefing .phone-heading,body.phone .phone-round-intro .phone-heading{
+ border-bottom:3px solid #172129;padding-bottom:10px
+}
+body.phone :is(.phone-shelter,.phone-round-intro) .sheet{background:none;border:0;color:#172129;box-shadow:none;}
+body.phone .phone-schedule{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.phone .phone-schedule>div{border:0;border-top:2px solid #172129;background:#e7e2d9;color:#172129;text-align:left;padding:9px;min-width:0;box-shadow:none;border-radius:0;}
+body.phone .phone-schedule small{font-size:12px;color:#172129}
+body.phone .phone-schedule b{font:700 39px/1 Oswald,Arial,sans-serif;color:#c8322d;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+body.phone .phone-rule-list{gap:0}
+body.phone .phone-rule-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:13px;align-items:start;background:none;border:0;border-bottom:1px solid #17212940;padding:12px 0}
+body.phone .phone-rule-item .glyph{width:48px;height:48px;object-fit:contain}
+body.phone .phone-rule-item b{font:800 17px/1.2 Manrope,Arial,sans-serif;color:#172129}
+body.phone .phone-rules-lead{font-weight:700!important}
+body.phone .phone-rules-actions{display:grid;gap:8px}
+body.phone .phone-turn-person{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:14px;padding-block:8px 13px;border-bottom:3px solid #172129}
+body.phone .phone-turn-person>.pic,body.phone .phone-elimination .phone-turn-person>.pic{width:74px;height:74px;object-fit:cover;border:none;filter:none;background:#d9d4c9}
+body.phone .phone-turn-person>div{display:grid;gap:5px;min-width:0}
+body.phone .phone-turn-person b{font:700 clamp(30px,8.5vw,43px)/1.02 Oswald,Arial,sans-serif;color:#172129;text-transform:none;letter-spacing:-.025em}
+body.phone .phone-turn-mine b{color:#c8322d}
+body.phone .phone-turn-mine>div{border:0;padding:0}
+body.phone .phone-turn-person .phone-kicker{color:#172129;font:800 13px/1.25 Manrope,Arial,sans-serif;text-transform:uppercase}
+body.phone .phone-turn-person .phone-kicker .glyph{display:none}
+/* A reveal is a typographic printed poster, not a row floated in a metal frame.
+   The same layout vocabulary applies to every profession, hobby, biology,
+   health, item, fact and special card. */
+body.phone .phone-turn-open .phone-revealed-card,
+body.phone[data-theme="new-year"] .phone-revealed-card{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:12px;
+ background:#e7e2d8;color:#172129;min-height:158px;padding:14px;border:0;border-left:6px solid #c8322d;border-image:none;
+ border-radius:0;box-shadow:none;
+}
+body.phone .phone-turn-open .phone-revealed-card .ico{width:100%;height:auto;max-height:154px;aspect-ratio:1;object-fit:contain}
+body.phone .phone-turn-open .phone-revealed-card h2{font:700 clamp(25px,7vw,38px)/1.02 Oswald,Arial,sans-serif;letter-spacing:-.02em;color:#172129;text-transform:none;overflow-wrap:anywhere}
+body.phone .phone-revealed-card .phone-kicker{color:#a72420;font-size:13px}
+body.phone .phone-card-list{gap:0}
+body.phone .phone-card.row,body.phone[data-theme="new-year"] .phone-card.row,
+body.phone .phone-card.row.open,body.phone[data-theme="new-year"] .phone-card.row.open{
+ display:flex;gap:11px;min-width:0;min-height:77px;align-items:center;padding:11px 0;color:#172129;
+ background:none;border:0;border-bottom:1px solid #17212940;border-image:none;border-radius:0;box-shadow:none;
+ text-align:left;
+}
+body.phone .phone-turn-own.phone-turn-choose{background:none;border:none}
+body.phone .phone-turn-own.phone-turn-choose .phone-card.open,
+body.phone[data-theme="new-year"] .phone-turn-own.phone-turn-choose .phone-card.open{
+ min-height:88px;padding:12px;background:#e9dfd4;border:0;border-left:5px solid #c8322d;border-image:none;margin-bottom:8px
+}
+body.phone .phone-card.row .ico{width:57px;height:57px;object-fit:contain;flex:none}
+body.phone .phone-card.row .phone-card-copy b,body.phone[data-theme="new-year"] .phone-card.row.open .phone-card-copy b{
+ color:#172129;font:800 18px/1.25 Manrope,Arial,sans-serif;letter-spacing:-.02em;text-shadow:none;overflow-wrap:anywhere;
+}
+body.phone .phone-card.row .phone-card-copy small,body.phone .phone-summary-card small,body.phone .phone-card.row.open small{
+ color:#4e5758;font:800 12px/1.25 Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;
+}
+body.phone .phone-card.row .phone-card-state,body.phone[data-theme="new-year"] .phone-card.row.open .phone-card-state{
+ background:none;color:#4b585b;padding:0;font:700 13px/1.3 Manrope,Arial,sans-serif;text-transform:none
+}
+body.phone .phone-card.row.open .phone-card-state{color:#a2241e;font-size:14px;font-weight:800}
+body.phone .phone-card.row.shown .phone-card-state{color:#246c67}
+body.phone .phone-card .winter-card-note,body.phone[data-theme="new-year"] .phone-card .winter-card-note,
+body.phone .phone-revealed-card .winter-card-note,body.phone .winter-room-note{color:#384b4d!important;font-size:15px}
+body.phone .phone-cue{border:0;border-left:4px solid #c8322d;background:#e7e2d8;color:#172129!important;padding:9px 10px}
+body.phone .phone-voice-wait{color:#172129!important}
+body.phone .phone-turn .emotes button{background:#e5e0d5;color:#172129;border:1px solid #17212933;border-radius:0;min-height:48px}
+body.phone .phone-reaction-label{color:#475557;font-size:14px}
+body.phone .phone-discuss-actions{gap:13px}
+body.phone .phone-summary-list{gap:10px}
+body.phone .phone-summary-entry{padding:0 0 9px;border:0;border-bottom:2px solid #1721293d;color:#172129;background:none;border-radius:0;box-shadow:none;}
+body.phone .phone-summary-entry .phone-person{border:0}
+body.phone .phone-summary-card{background:#e5e0d6;padding:10px;border:0;border-left:3px solid #172129;gap:10px}
+body.phone .phone-summary-card .ico{width:43px;height:43px}
+body.phone .phone-summary-card b{color:#172129;font:800 16px/1.35 Manrope,Arial,sans-serif}
+body.phone .phone-camp-status{background:none;color:#172129;border:1px solid #17212950}
+body.phone .phone-vote{border:0!important;gap:10px}
+body.phone .phone-vote .phone-heading h2{font-size:clamp(39px,11vw,53px)}
+body.phone .phone-vote .phone-heading .phone-kicker{color:#a8231f}
+body.phone .phone-vote .phone-hint{padding:0;background:none;color:#172129;}
+body.phone .phone-vote .phone-person-list{gap:0;border-top:2px solid #172129}
+body.phone .phone-vote .phone-person .danger{min-height:48px;min-width:90px;box-shadow:none;padding:7px 8px;font-size:15px}
+body.phone .phone-vote .phone-person .danger .glyph{display:none}
+body.phone .phone-ballot-receipt{padding:15px;gap:12px;background:#246c67;border:0;color:white;border-image:none;box-shadow:none}
+body.phone .phone-ballot-receipt>.glyph{width:53px;height:53px;filter:none}
+body.phone .phone-ballot-receipt b,body.phone .phone-ballot-receipt p{color:white!important}
+body.phone .phone-vote-submitted .phone-heading .phone-kicker{color:#246c67}
+body.phone .phone-vote-submitted .phone-heading h2{color:#246c67}
+body.phone .phone-verdict-personal{border:0;border-left:5px solid #246c67;background:#e1e9e3;color:#172129!important;padding:11px;font-size:16px}
+body.phone .phone-verdict-personal.expelled{background:#f0d7cf;border-color:#c8322d;color:#172129!important}
+body.phone .phone-elimination .phone-turn-person h2{font:700 clamp(33px,10vw,48px)/1 Oswald,Arial,sans-serif;letter-spacing:-.03em;color:#c8322d}
+body.phone .phone-elimination .phone-verdict{display:none}
+body.phone .phone-result-list{border-top:2px solid #172129;gap:0}
+body.phone .phone-result-list strong{font:700 28px/1 Oswald,Arial,sans-serif;color:#172129;min-width:1em;text-align:right;font-variant-numeric:tabular-nums}
+body.phone .phone-final #crew{padding-top:10px;border-top:3px solid #172129;gap:8px}
+body.phone .phone-final .phone-goal-result,body.phone .plan-board .phone-goal-result{background:none;border:0;border-bottom:1px solid #17212945;padding:10px 0;color:#172129}
+body.phone .plan-board{border-top:3px solid #172129;padding-top:11px}
+body.phone .plan-board .plan-winner{border-left:4px solid #246c67;padding-left:9px;background:#dee7e1}
+body.phone .plan-board .crew-link,body.phone .plan-resource,body.phone .plan-source summary{color:#172129}
+body.phone .plan-source small{color:#246c67}
+body.phone .plan-tools button{border:1px solid #172129;background:transparent;color:#172129;border-radius:0}
+body.phone .plan-tools output{color:#475657}
+body.phone .phone-threat textarea,body.phone input,body.phone select,body.phone textarea{
+ color:#172129;background:#e7e2d8;border:1px solid #172129;border-radius:0;box-shadow:none;padding:12px;
+}
+body.phone .phone-threat textarea::placeholder{color:#566062}
+body.phone .plan-receipt{border-left:4px solid #246c67;background:#dfe9e1;padding:13px}
+body.phone .phone-special-list,body.phone[data-theme="new-year"] .phone-special-list{padding:0;background:none;border:0;border-image:none}
+body.phone .phone-special-list .phone-special,body.phone[data-theme="new-year"] .phone-special-list .phone-special{
+ display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;background:#e5e0d5;color:#172129;
+ border:0;border-left:5px solid #172129;border-image:none;padding:13px;min-width:0;
+}
+body.phone .phone-special-list .phone-special:before{display:none}
+body.phone .phone-special-list .phone-special.phone-special-ready{border-color:#c8322d}
+body.phone .phone-special-list .phone-special.phone-special-used{border-color:#246c67}
+body.phone .phone-special-list .phone-special>.special{grid-row:1/span 2;grid-column:1;width:76px;height:76px;object-fit:contain;position:static}
+body.phone .phone-special-list .phone-special>.phone-kicker{grid-column:2;color:#172129}
+body.phone .phone-special-list .phone-special>h3{grid-column:2;font:700 24px/1.02 Oswald,Arial,sans-serif;color:#172129;max-width:100%;overflow-wrap:anywhere}
+body.phone .phone-special-list .phone-special>:not(.special,.phone-kicker,h3){grid-column:1/-1}
+body.phone .phone-special-list .phone-special>p,body.phone .phone-special-list .phone-special label{color:#172129;font-size:16px}
+body.phone .phone-special-list .phone-special select{min-height:48px;color:#172129;background:#f4f0e7}
+body.phone .phone-special-list .phone-special .phone-inspected,body.phone .phone-ability-private{
+ border:1px dashed #246c67;border-image:none;padding:8px;color:#172129;background:#e1e9e3;
+}
+body.phone .phone-ability-effect{border:0;border-left:5px solid #c8322d;background:#e7e2d8;color:#172129;border-image:none;border-radius:0;padding:14px}
+body.phone .phone-ability-effect h3,body.phone .phone-ability-private h3{color:#172129;font:700 24px/1.1 Oswald,Arial,sans-serif}
+body.phone .phone-ability-effect p,body.phone .phone-ability-private p{color:#172129}
+body.phone .phone-notice{background:#f0d6cc;border-left:4px solid #c8322d;padding:9px!important;color:#172129!important}
+body.phone .phone-card-help{color:#172129!important;background:#e5e0d5;border-left:4px solid #c8322d;padding:10px}
+body.phone .phone-testing-tools .bot-controls{padding:0;margin:0;background:none;border:0;color:#172129}
+body.phone .phone-testing-tools .bot-controls h3{font:700 24px/1.1 Oswald,Arial,sans-serif;color:#172129}
+body.phone .phone-host-options{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+body.phone .phone-host-options button{font-size:14px!important}
+body.phone :is(.host,.receipt){color:#172129;background:#e5e0d5;border:0;border-left:3px solid #172129;border-radius:0;box-shadow:none}
+body.phone .host:before,body.phone .host:after{display:none}
+body.phone .host button{min-height:44px}
+body.phone nav{
+ width:min(100%,560px);bottom:env(safe-area-inset-bottom);background:#172129;color:#f4f0e7;box-shadow:none;border:0;border-radius:0;gap:0;padding:6px 4px;
+}
+body.phone nav button{border:0;box-shadow:none;border-radius:0;background:transparent;color:#f4f0e7;font:700 12px/1.15 Manrope,Arial,sans-serif;min-height:56px;padding:4px 2px;text-shadow:none}
+body.phone nav button+button{border-left:1px solid #f4f0e737}
+body.phone nav .glyph{width:27px;height:27px;object-fit:contain}
+body.phone nav button:active{background:#c8322d}
+body.phone.threat nav{position:static;background:#172129;width:100%}
+body.phone dialog{
+ width:min(calc(100% - 24px),534px);max-height:calc(94dvh - env(safe-area-inset-top));border:0;border-top:7px solid #c8322d;
+ border-radius:0;background:#f4f0e7;color:#172129;box-shadow:0 12px 28px #17212930;padding:14px;overflow-y:auto
+}
+body.phone dialog::backdrop{background:#172129b8}
+body.phone dialog .close{color:#fff;background:#172129;border:none;border-radius:0;min-width:44px;min-height:44px;text-shadow:none}
+body.phone dialog h2{font:700 clamp(32px,8.6vw,42px)/1.02 Oswald,Arial,sans-serif;letter-spacing:-.025em;color:#172129}
+body.phone dialog h3{color:#172129}
+body.phone dialog p{color:#172129}
+body.phone dialog .row:not(.phone-card){background:none;border:0;border-bottom:1px solid #17212945;color:#172129;border-image:none;border-radius:0;padding:9px 0}
+body.phone dialog .row b,body.phone dialog .row small{color:#172129}
+body.phone dialog .row button{min-width:44px;min-height:44px;background:transparent;border:1px solid #172129;border-radius:0;color:#172129;text-shadow:none}
+body.phone dialog[data-menu="settings"] button[data-key^="set:"],
+body.phone[data-theme="new-year"] dialog[data-menu="settings"] button[data-key^="set:"]{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;margin-block:0;padding:11px 0;
+ border:0;border-bottom:1px solid #17212944;border-image:none;background:none;color:#172129;box-shadow:none;
+ text-align:left;text-transform:none;font:800 16px/1.35 Manrope,Arial,sans-serif;letter-spacing:0;
+}
+body.phone[data-theme="new-year"] dialog[data-menu="settings"] button[data-key^="set:"]:before{display:none}
+body.phone dialog[data-menu="settings"] button[data-key^="set:"]>.glyph{width:30px;height:30px;flex:none;margin:0}
+body.phone dialog[data-menu="settings"]>p.hint{background:#e5e0d5;border-left:3px solid #c8322d;margin:6px 0 10px;padding:10px}
+body.phone dialog[data-menu="settings"] h3{font:700 24px/1.1 Oswald,Arial,sans-serif;color:#172129;border-top:2px solid #172129;padding-top:10px;margin-top:18px}
+body.phone .audio-controls{background:none;color:#172129;border:0;border-top:2px solid #172129;border-radius:0;padding:10px 0;}
+body.phone .audio-controls output{color:#246c67}
+body.phone .audio-controls input[type=range]{accent-color:#246c67}
+body.phone dialog .phone-action-confirm h2{font-size:clamp(29px,8vw,39px);color:#172129}
+body.phone dialog .phone-action-confirm p,body.phone dialog .reveal-confirm p{font-size:16px;color:#172129}
+body.phone .phone-action-power h3{color:#172129}
+body.phone #toast:not(:empty){background:#a92622;color:white;border:none;border-radius:0;box-shadow:none;font-size:16px}
+body.phone button:focus-visible,body.phone input:focus-visible,body.phone select:focus-visible,body.phone textarea:focus-visible{outline:3px solid #246c67;outline-offset:3px}
+body.phone button:enabled:active{transform:translateY(1px)}
+body.phone .phone-panel p:empty{display:none}
+@media(max-width:370px){
+ body.phone main{width:calc(100% - 22px);gap:13px}
+ body.phone .phone-panel,body.phone[data-theme="new-year"] .phone-panel{gap:12px}
+ body.phone header .brand{font-size:25px;padding:7px 9px}
+ body.phone header .phone-identity{max-width:122px!important}
+ body.phone header .phone-identity .pic{width:30px;height:30px}
+ body.phone .phone-turn-person{grid-template-columns:60px minmax(0,1fr);gap:10px}
+ body.phone .phone-turn-person>.pic,body.phone .phone-elimination .phone-turn-person>.pic{width:60px;height:60px}
+ body.phone .phone-vote .phone-person .pic{width:38px;height:38px}
+ body.phone .phone-vote .phone-person .danger{min-width:78px}
+ body.phone .phone-turn-open .phone-revealed-card{padding:11px;min-height:130px;gap:9px}
+ body.phone dialog{padding:11px}
+}
+@media(max-width:370px) and (max-height:640px) and (orientation:portrait){
+ body.phone .phone-join{gap:10px}
+ body.phone header{min-height:40px;padding-bottom:5px}
+ body.phone .phone-join .phone-heading>h2{font-size:37px}
+ body.phone .phone-enrollment{gap:6px}
+ body.phone .phone-enrollment input{min-height:44px;padding:9px 10px}
+ body.phone .phone-join .pick{gap:6px}
+ body.phone .phone-join .pick button img{max-height:46px}
+ body.phone .phone-join button[data-key=join]{min-height:50px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.phone main{width:min(calc(100% - 32px),680px)}
+ body.phone .phone-join .pick{grid-template-columns:repeat(8,minmax(0,1fr))}
+ body.phone .phone-join .pick button img{max-height:47px}
+ body.phone nav{width:min(100%,680px)}
+ body.phone nav button{min-height:44px}
+ body.phone main:has(nav){padding-bottom:66px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.phone *{scroll-behavior:auto!important;transition-duration:0s!important}
+}
+/* Avoid historic TV callouts being printed twice on the pocket controller.
+   The short scenario remains available in the pinned "Бункер" action. */
+body.phone.elimination .phone-brief{display:none}
+body.phone main>small:has(.seal){color:#a72420;font:800 13px/1.35 Manrope,Arial,sans-serif;letter-spacing:.02em;text-transform:none;padding:0}
+body.phone main>small:has(.seal) .seal{display:none}
+body.phone.elimination main>small:has(.seal){display:none}
+body.phone .phone-status:has(.hostMenu){
+ display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:6px
+}
+body.phone .phone-status>.phone-round{grid-column:1;grid-row:1}
+body.phone .phone-status>small{grid-column:2;grid-row:1;white-space:normal;overflow-wrap:anywhere}
+body.phone .phone-status>.hostMenu{grid-column:3;grid-row:1;min-width:44px;margin-left:0}
+body.phone .phone-status>#timer:not(:empty){grid-row:2;grid-column:1/-1;min-height:0;padding:0 0 2px}
+body.phone .phone-status>#timer:empty{display:none}
+@media(max-width:370px){
+ body.phone .phone-status .hostMenu{font-size:12px;padding:4px 6px}
+ body.phone .phone-round{font-size:17px}
+ body.phone .phone-round b{font-size:25px}
+}
+/* Replace the two remaining inherited blueprint panels with editorial
+   equipment readouts. Keep the actual inventory illustrations. */
+body.phone .phone-shelter .spec,body.phone .phone-round-intro .plans,
+body.phone dialog .spec,body.phone dialog .plans{
+ display:grid;gap:0;min-width:0;width:100%;padding:0;background:none;color:#172129;
+ border:0;border-image:none;border-radius:0;box-shadow:none
+}
+body.phone .phone-shelter .spec,body.phone dialog .spec{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body.phone .phone-shelter .spec>div,body.phone dialog .spec>div{
+ background:#e6e1d7;color:#172129;border:0;border-top:3px solid #172129;
+ padding:12px 8px;display:grid;grid-template-columns:1fr;gap:7px;align-content:start;
+ min-width:0;font:800 16px/1.35 Manrope,Arial,sans-serif;overflow-wrap:anywhere;box-shadow:none;
+}
+body.phone .phone-shelter .spec>div .glyph,body.phone dialog .spec>div .glyph{width:37px;height:37px;margin:0;object-fit:contain}
+body.phone .phone-round-intro .plans>small,body.phone dialog .plans>small{
+ color:#a72420;font:800 13px/1.25 Manrope,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:7px 0;margin:0
+}
+body.phone .phone-round-intro .plans>.unit,body.phone dialog .plans>.unit{
+ display:flex;gap:11px;align-items:center;padding:11px 0;margin:0;min-height:53px;color:#172129;
+ border:0;border-bottom:1px solid #1721293d;background:none;box-shadow:none;font:700 16px/1.33 Manrope,Arial,sans-serif
+}
+body.phone .phone-round-intro .plans>.unit .glyph,body.phone dialog .plans>.unit .glyph{width:38px;height:38px;object-fit:contain;flex:none;margin:0}
+body.phone dialog p.hint,body.phone .hint,body.phone .receipt,
+body.phone dialog .phone-card-help,body.phone dialog[data-menu="settings"]>p.hint{
+ color:#172129!important;background:#e6e1d7;border-left-color:#c8322d
+}
+body.phone .phone-turn-open .phone-revealed-card .phone-kicker,
+body.phone[data-theme="new-year"] .phone-turn-open .phone-revealed-card .phone-kicker{color:#a72420}
+body.phone .phone-card.row.open .phone-card-copy small,
+body.phone[data-theme="new-year"] .phone-card.row.open .phone-card-copy small{color:#4b5757}
+body.phone .phone-card.row.open .phone-card-state,
+body.phone[data-theme="new-year"] .phone-card.row.open .phone-card-state{color:#a72420}
+body.phone button:is(.wide.gold,.phone-primary)>.glyph{display:none}
+body.phone header .phone-identity>.glyph{display:none}
+body.phone header .phone-identity span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal;min-width:0}
+body.phone .phone-card.row.open .phone-card-copy small,
+body.phone .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-copy small,
+body.phone[data-theme="new-year"] .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-copy small{color:#4b5757}
+body.phone .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-state,
+body.phone[data-theme="new-year"] .phone-turn-own.phone-turn-choose .phone-card.open .phone-card-state{color:#a72420;background:none;padding:0}
+/* WCAG contrast check on the effect receipt: inherited labels were ivory
+   against the new ivory panel. Dark ink remains distinguishable from the
+   decorative art; teal on the resulting state communicates completion. */
+body.phone .phone-ability-effect :is(.ability-before,.ability-after) span,
+body.phone .phone-ability-private :is(.ability-before,.ability-after) span{
+ color:#172129;font-weight:800;text-shadow:none;white-space:normal;
+}
+body.phone .phone-ability-effect .ability-after span,
+body.phone .phone-ability-private .ability-after span{color:#246c67}
+body.phone .phone-shelter .spec>div,body.phone .phone-round-intro .plans>.unit,
+body.phone dialog .spec>div,body.phone dialog .plans>.unit{text-shadow:none}

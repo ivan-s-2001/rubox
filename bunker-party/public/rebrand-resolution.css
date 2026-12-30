@@ -1,0 +1,485 @@
+/* SHLYUZ : emergency broadcast / resolution reel.
+   Each stage is an editorial layout, living inside the same television frame.
+   The engine's public classes, state and media queue remain authoritative. */
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final){
+ --resolution-paper:#f4f0e7;--resolution-ink:#172129;
+ --resolution-red:#c8322d;--resolution-teal:#246c67;--resolution-rule:#a9aaa3;
+}
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) :is(.broadcast-discussion,.broadcast-vote,.broadcast-verdict,.broadcast-threat,.broadcast-final){
+ color:var(--resolution-ink);text-shadow:none;
+}
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) .broadcast-stage{
+ background:var(--resolution-paper)!important;
+}
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) .broadcast-stage :is(.broadcast-title,.broadcast-kicker){color:var(--resolution-ink);text-shadow:none}
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) .broadcast-stage .broadcast-kicker{color:var(--resolution-red);letter-spacing:.075em;font-weight:700}
+.tv:is(.discussion,.vote,.runoff,.defense) .broadcast-heading {
+ align-items:end;gap:1em;border-bottom:3px solid var(--resolution-ink);padding:0 0 .28em;
+}
+.tv:is(.discussion,.vote,.runoff,.defense) .broadcast-heading .broadcast-title {
+ font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(2.2em,4.2vw,4.1em);line-height:1;letter-spacing:-.03em;
+}
+.tv .broadcast-discussion,.tv .broadcast-vote {
+ grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:.45em;
+ padding:.35em .6em .55em;
+}
+.tv .broadcast-discussion .broadcast-heading>div {display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:1.6em}
+.tv .broadcast-discussion .broadcast-heading .broadcast-kicker{grid-column:1/-1;margin:0 0 .1em}
+.tv .broadcast-discussion .broadcast-status-legend{grid-column:2;align-self:end;margin:0 0 .1em;justify-content:start;line-height:1.24;color:var(--resolution-ink)}
+.tv .broadcast-discussion .broadcast-status-legend span{color:var(--resolution-ink)}
+.tv .broadcast-discussion .broadcast-status-legend .yes{color:var(--resolution-teal)!important}
+.tv .broadcast-discussion .broadcast-grid.dossiers{
+ gap:0 .7em;padding:0;align-content:stretch;background:transparent;
+ border:0;border-bottom:2px solid var(--resolution-ink);
+}
+.tv .broadcast-discussion .broadcast-player {
+ background:none!important;border:0;border-bottom:1px solid var(--resolution-rule);
+ box-shadow:none!important;border-radius:0;color:var(--resolution-ink);padding:.38em .3em;
+}
+.tv .broadcast-discussion .broadcast-player[data-status="ready"]{background:linear-gradient(90deg,#246c6712,transparent)!important}
+.tv .broadcast-discussion .broadcast-player[data-status="offline"]{background:linear-gradient(90deg,#c8322d12,transparent)!important}
+.tv .broadcast-discussion .broadcast-player-info strong,
+.tv .broadcast-discussion .broadcast-player .broadcast-open b {color:var(--resolution-ink);text-shadow:none}
+.tv .broadcast-discussion .broadcast-player .broadcast-open small {color:#535e60;text-transform:uppercase;letter-spacing:.015em}
+.tv .broadcast-discussion .broadcast-player .broadcast-open{border:0;border-top:1px solid #aeb0a9}
+.tv .broadcast-discussion .broadcast-player .broadcast-open.is-current {border-top:1px solid var(--resolution-red)}
+.tv .broadcast-discussion .broadcast-player :is(.broadcast-more,.broadcast-ready){color:#535e60!important}
+.tv .broadcast-discussion .broadcast-player .broadcast-ready.yes{color:var(--resolution-teal)!important}
+.tv .broadcast-discussion .broadcast-player .broadcast-ready.offline{color:var(--resolution-red)!important}
+.tv .broadcast-discussion .broadcast-player .broadcast-face{border:0;border-radius:0;background:#e7e2d6;box-shadow:none}
+.tv .broadcast-discussion .broadcast-open img{border:0;box-shadow:none;background:transparent}
+.tv .broadcast-discussion .broadcast-campwatch{background:none;color:var(--resolution-ink);border:0;border-top:1px solid var(--resolution-rule);padding:.3em 0;line-height:1.25}
+.tv .broadcast-discussion .broadcast-campwatch :is(b,span){color:var(--resolution-ink)}
+
+/* Small parties: editorial horizontal index, aligned to typography, not five
+   repeating panels. With 7–16 each cell reflows into a two-line index column. */
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5{
+ grid-template-columns:minmax(0,1fr)!important;gap:0!important;
+ align-content:stretch;max-width:none;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player{
+ grid-column:1!important;display:grid;grid-template-columns:clamp(2em,6.1vh,3em) minmax(8em,19%) minmax(0,1fr) minmax(0,1fr) auto auto;
+ grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;align-content:center;align-items:center;
+ gap:.35em .65em;padding:.35em .35em;min-height:0;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player-info{display:contents}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-face{grid-column:1;grid-row:1;width:clamp(2em,6.1vh,3em)}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player-info > strong{grid-column:2;grid-row:1;font-size:clamp(22px,1.9vw,36px);line-height:1.04}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-open{
+ grid-row:1;grid-column:3/5;min-height:0;align-self:stretch;justify-self:stretch;justify-content:start;padding:0 .45em;
+ border-top:0;border-left:1px solid var(--resolution-rule);
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open + .broadcast-open) .broadcast-open{grid-column:3}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player .broadcast-open+.broadcast-open{grid-column:4!important}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-open img{width:clamp(2em,5.8vh,3em);height:auto;max-height:100%}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-open b{font-size:clamp(21px,1.65vw,31px);line-height:1.12}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player-info > .broadcast-ready{grid-column:6;grid-row:1;white-space:nowrap;align-self:center;max-width:100%;font-size:clamp(14px,1.1vw,21px)}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player-info > .broadcast-more{grid-column:5;grid-row:1;font-size:clamp(14px,1.1vw,21px);margin:0;max-width:15ch}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)){
+ grid-template-columns:clamp(2em,6.1vh,3em) minmax(8em,19%) minmax(0,1fr) minmax(0,1fr) auto auto;
+ gap:.35em .65em;padding:.35em .35em;
+}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-face{width:clamp(2em,6.1vh,3em)}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-open{grid-column:3/5;justify-self:stretch;padding:0 .45em;gap:.5em}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-open img{width:clamp(2em,5.8vh,3em);height:auto}
+
+/* Ballot: identity strip flows left-to-right, countdown lives in the one red
+   rectangle (no special effects cover it or displace names during the vote). */
+.tv .broadcast-vote .candidates{
+ background:none!important;border:0!important;border-bottom:2px solid var(--resolution-ink)!important;
+ padding:.18em 0;gap:0 .7em;max-width:none;margin:0;width:100%;
+}
+.tv .broadcast-vote .candidates .broadcast-player{
+ background:none!important;border:0;border-bottom:1px solid var(--resolution-rule);border-radius:0;
+ box-shadow:none;text-align:left;justify-content:start;align-items:center;
+}
+.tv .broadcast-vote .candidates .broadcast-face {
+ border-radius:0;border:0;background:#e7e2d6;box-shadow:none;
+}
+.tv .broadcast-vote .candidates .broadcast-player-info>strong{color:var(--resolution-ink);text-shadow:none}
+.tv .broadcast-vote .candidates .broadcast-player-info>span {color:#535e60}
+.tv .broadcast-vote .broadcast-ballot-head {
+ display:flex;align-items:center;gap:.8em;padding:0;border:0;
+}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally{gap:.15em .42em;color:var(--resolution-ink)}
+.tv .broadcast-vote .broadcast-ballot-head #timer.broadcast-ballot-timer {
+ min-width:2ch;text-align:center;background:var(--resolution-red);color:var(--resolution-paper)!important;
+ font:700 clamp(38px,3.8vw,72px)/1 Oswald,sans-serif;padding:.09em .2em;
+}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally>span:not(.broadcast-count),
+.tv .broadcast-vote .broadcast-tally .broadcast-count,.tv .broadcast-vote .broadcast-tally .broadcast-count em {color:var(--resolution-ink)}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally small{color:#535e60}
+.tv .broadcast-vote .broadcast-ballot-head #timer .dial{filter:grayscale(1);height:.78em;width:.78em}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates.grid5 {
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;align-content:center;grid-auto-rows:auto;
+}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates.grid5 > .broadcast-player{grid-column:auto!important;flex-direction:column;justify-content:center;text-align:center;gap:.45em;padding:.35em .15em;align-self:center}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates.grid5 .broadcast-face{width:100%;max-width:100%;height:auto;aspect-ratio:1/1.05;border-bottom:5px solid var(--resolution-red)}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates.grid5 .broadcast-player-info{width:100%;display:grid;min-width:0}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates.grid5 .broadcast-player-info strong{font:700 clamp(22px,2.1vw,39px)/1.08 Oswald,sans-serif}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates.grid5:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* Defense: full-sized opposing portrait columns, far larger than the ballot.
+   If a many-way tie, all candidates remain in the compact same index. */
+.tv.defense .broadcast-vote .broadcast-heading>span{font:600 clamp(20px,1.9vw,35px)/1 Oswald,sans-serif;color:var(--resolution-ink)}
+.tv.defense .broadcast-vote .candidates {gap:0 .4em}
+.tv.defense .broadcast-vote .candidates .broadcast-player{justify-content:center;text-align:center}
+.tv.defense .broadcast-vote .candidates .broadcast-player-info > span{
+ font-family:Oswald,sans-serif;letter-spacing:.02em;color:var(--resolution-red);font-weight:700;
+}
+.tv.defense .broadcast-vote .candidates:has(> :nth-child(2):last-child){grid-template-columns:1fr 1fr!important;gap:1em}
+.tv.defense .broadcast-vote .candidates:has(> :nth-child(2):last-child) .broadcast-player {
+ display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.6em;text-align:left;border-left:2px solid var(--resolution-ink);border-bottom:0;padding:0 .65em;
+}
+.tv.defense .broadcast-vote .candidates:has(> :nth-child(2):last-child) .broadcast-face{width:100%;max-width:100%;height:auto;max-height:48vh;aspect-ratio:1/1.15;border-bottom:5px solid var(--resolution-red)}
+.tv.defense .broadcast-vote .candidates:has(> :nth-child(2):last-child) .broadcast-player-info strong{font:700 clamp(28px,3.1vw,55px)/1.08 Oswald,sans-serif}
+
+/* Verdict: portrait becomes a broadcast still, names and expulsion label are
+   part of a red identity rail. The vote chart is on the uninterrupted canvas. */
+.tv .broadcast-verdict{
+ padding:.4em .65em .55em;gap:1.55em;grid-template-columns:minmax(0,.39fr) minmax(0,.61fr);align-items:stretch;
+}
+.tv .broadcast-verdict .broadcast-expelled{
+ background:var(--resolution-red)!important;color:var(--resolution-paper);border:0!important;
+ box-shadow:none;padding:.75em 1em;position:relative;align-self:stretch;
+ justify-items:start;text-align:left;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;
+ align-content:stretch;gap:.45em;overflow:hidden;
+}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-title {
+ color:var(--resolution-paper)!important;text-shadow:none;font:700 clamp(2em,3.8vw,3.6em)/1.02 Oswald,sans-serif;letter-spacing:-.025em;
+}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-kicker {color:var(--resolution-paper)!important;margin:0}
+.tv .broadcast-verdict .broadcast-expelled>span:not(.broadcast-hero-face) {
+ color:var(--resolution-paper);border-top:1px solid #f4f0e79c;padding-top:.45em;font-weight:800;
+}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-hero-face{
+ width:100%;height:100%;max-height:35vh;min-height:0;max-width:min(100%,32vh);aspect-ratio:1/1;box-sizing:border-box;
+ border:0;background:#f4f0e7;box-shadow:none;border-radius:0;justify-self:start;align-self:center;
+}
+.tv .broadcast-verdict .broadcast-verdictstamp{position:absolute;width:3.2em;right:.8em;bottom:1.15em;transform:rotate(-9deg);opacity:.85;filter:grayscale(1) invert(1)}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-title{max-width:100%}
+.tv .broadcast-verdict .broadcast-poll{
+ background:none!important;border:0!important;border-radius:0;box-shadow:none;padding:.25em 0;align-self:center;gap:.36em;
+}
+.tv .broadcast-verdict .broadcast-poll .broadcast-kicker{color:#535e60}
+.tv .broadcast-verdict .broadcast-poll .broadcast-title{
+ color:var(--resolution-ink);text-shadow:none;font:700 clamp(2em,3.2vw,3.4em)/1 Oswald,sans-serif;border-bottom:3px solid var(--resolution-ink);padding-bottom:.3em;margin:0 0 .1em;
+}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar{border:0;border-bottom:1px solid var(--resolution-rule);color:var(--resolution-ink);gap:.45em}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar .pic{border:0;background:none}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar>div{background:#d4d1c9;border:0;border-radius:0;height:.42em}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar>div>i{background:var(--resolution-ink);border-radius:0}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar.dangerbar>div>i{background:var(--resolution-red)}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar.dangerbar :is(strong,b){color:var(--resolution-red)}
+.tv .broadcast-verdict .broadcast-poll:has(.broadcast-bar:nth-of-type(12)){gap:.1em}
+.tv .broadcast-verdict .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-title{font-size:clamp(29px,2.8vw,50px)}
+.tv .broadcast-verdict .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar{grid-template-columns:1.3em minmax(0,8.5em) minmax(0,1fr) 2ch}
+
+/* Last council: an editorial question shot with massive red serial mark. */
+.tv.threat .broadcast-threat{
+ width:100%;max-width:none;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(12em,.42fr);
+ grid-template-rows:auto auto minmax(0,1fr);align-content:center;align-self:stretch;
+ gap:.75em 1.8em;padding:1.2em 1.2em .8em;position:relative;
+}
+.tv .broadcast-threat .alarm-label{grid-column:1/-1;border-top:4px solid var(--resolution-red);padding-top:.4em;align-self:start;gap:.6em}
+.tv .broadcast-threat .alarm-label .broadcast-kicker{color:var(--resolution-red);letter-spacing:.07em;margin:0}
+.tv .broadcast-threat .broadcast-siren{width:3.4em;height:3.4em;filter:none;background:none;object-fit:contain}
+.tv .broadcast-threat > .broadcast-title{
+ grid-row:2;grid-column:1;color:var(--resolution-ink);font:700 clamp(2.7em,5.25vw,4.6em)/.99 Oswald,sans-serif;
+ text-wrap:balance;letter-spacing:-.035em;margin:0;
+}
+.tv .broadcast-threat>p{grid-row:3;grid-column:1;text-shadow:none;color:var(--resolution-ink);font-weight:650;font-size:clamp(1.15em,2vw,1.55em);line-height:1.36;max-width:50ch;margin:0;align-self:start}
+.tv .broadcast-threat>.broadcast-uplink {
+ grid-column:2;grid-row:2/4;display:grid;align-content:center;gap:.48em;padding:.6em 0 .6em .8em;
+ border:0!important;border-left:3px solid var(--resolution-red)!important;background:none!important;
+ width:100%;max-width:none;align-self:stretch;box-shadow:none;margin:0;
+}
+.tv .broadcast-threat .broadcast-uplink>.hatch-seal{width:5em;height:5em;margin:0}
+.tv .broadcast-threat .broadcast-uplink b{font:700 clamp(24px,2.4vw,42px)/1.1 Oswald,sans-serif;text-transform:uppercase;color:var(--resolution-ink)}
+.tv .broadcast-threat .broadcast-uplink span:not(.hatch-seal){color:var(--resolution-ink);text-shadow:none;font-size:clamp(16px,1.4vw,25px);line-height:1.25}
+.tv .broadcast-threat .broadcast-uplink .uplink-progress .broadcast-count{color:var(--resolution-red);font:700 2em/1 Oswald,sans-serif}
+.tv .broadcast-threat .broadcast-uplink .uplink-progress .broadcast-count em{color:var(--resolution-ink)}
+.tv .broadcast-threat .uplink-lights i{background:#ccc9bd;border:0;border-radius:0}
+.tv .broadcast-threat .uplink-lights i.received{background:var(--resolution-teal)!important}
+
+/* Closing shot: a two-part census, no sheet behind the survivors. */
+.tv.final .broadcast-final{padding:.75em .65em .5em;gap:1.1em;background:none}
+.tv.final .broadcast-final .broadcast-survivors .broadcast-grid {
+ background:none!important;border:0!important;padding:.15em 0;gap:.12em .7em;border-radius:0;
+}
+.tv.final .broadcast-survivors .broadcast-grid .broadcast-player{
+ background:none!important;border:0;border-bottom:1px solid var(--resolution-rule);border-radius:0;box-shadow:none;
+}
+.tv.final .broadcast-survivors .broadcast-grid .broadcast-player .broadcast-face{border:0;background:#e7e2d6;box-shadow:none;border-radius:0}
+.tv.final .broadcast-survivors .broadcast-player-info strong{color:var(--resolution-ink);text-shadow:none}
+.tv.final .broadcast-survivors .broadcast-player-info .yes{color:var(--resolution-teal)!important}
+.tv.final .broadcast-survivors .broadcast-title{color:var(--resolution-ink);border-bottom:3px solid var(--resolution-teal);padding-bottom:.15em;font-weight:700}
+.tv.final .broadcast-survivors .broadcast-title .final-seat-count{color:var(--resolution-teal)}
+.tv.final .broadcast-final .broadcast-camp,
+.tv.final .broadcast-final:has(.broadcast-goals>p) .broadcast-camp{
+ background:none!important;border:0!important;border-top:3px solid var(--resolution-red)!important;padding:.4em 0;border-radius:0;align-self:center;box-shadow:none;
+}
+.tv.final .broadcast-final .broadcast-camp .broadcast-camp-title{color:var(--resolution-red);font:700 clamp(1.25em,2.8vw,2.2em)/1 Oswald,sans-serif;margin:0 0 .2em;text-transform:uppercase}
+.tv.final .broadcast-final .broadcast-camp li{color:var(--resolution-ink);border-bottom:1px solid var(--resolution-rule);padding:0 0 .22em;display:flex;align-items:center;gap:.3em;min-width:0}
+.tv.final .broadcast-final .broadcast-camp li .pic{width:1.8em;height:1.8em;flex:none;object-fit:cover;filter:grayscale(1);border:0}
+.tv.final .broadcast-final .broadcast-camp li span{overflow-wrap:anywhere;min-width:0}
+.tv.final .broadcast-final .broadcast-goals{
+ border:0!important;border-left:2px solid var(--resolution-ink)!important;background:none!important;box-shadow:none;border-radius:0;padding:.3em .65em;
+}
+.tv.final .broadcast-final:has(.broadcast-goals >p) .broadcast-goals{border:none!important}
+.tv.final .broadcast-final .broadcast-goals p{color:var(--resolution-ink);text-shadow:none}
+.tv.final .broadcast-final .broadcast-goal{border:0;border-bottom:1px solid var(--resolution-rule);background:none;color:var(--resolution-ink);box-shadow:none}
+.tv.final .broadcast-final .broadcast-goal div span{color:var(--resolution-ink)}
+.tv.final .broadcast-final .broadcast-plan{border-radius:0;background:var(--resolution-ink);color:var(--resolution-paper);border:0;padding:.55em .75em}
+.tv.final .broadcast-final .broadcast-plan :is(b,strong,.broadcast-count){color:var(--resolution-paper)}
+.tv.final .broadcast-final .broadcast-plan .broadcast-count em{color:#dcded4}
+
+/* Public special effect: full-frame emergency insert. Red stripe, one large
+   illustration, actual before-after sequence and author anchored in the shot. */
+.tv .broadcast-stage>.broadcast-ability-takeover {
+ background:var(--resolution-paper,#f4f0e7)!important;padding:0;
+}
+.tv .broadcast-stage>.broadcast-ability-takeover .ability-takeover-plate{
+ background:var(--resolution-paper,#f4f0e7)!important;
+ border:0!important;border-left:clamp(12px,1.45vw,26px) solid #c8322d!important;
+ color:#172129;box-shadow:none;border-radius:0;height:100%;width:100%;gap:1.1em;
+}
+.tv .broadcast-ability-takeover .ability-takeover-mast{border-bottom:2px solid #172129}
+.tv .broadcast-ability-takeover .ability-takeover-mast :is(.broadcast-kicker,span){color:#c8322d!important;letter-spacing:.07em;font-weight:700}
+.tv .broadcast-ability-takeover .ability-takeover-author{color:#535e60}
+.tv .broadcast-ability-takeover .ability-takeover-author b{color:#172129}
+.tv .broadcast-ability-takeover .ability-takeover-info h2 {
+ color:#172129;text-shadow:none;font-weight:700;letter-spacing:-.025em;
+}
+.tv .broadcast-ability-takeover .ability-takeover-art img {filter:none;border:0;box-shadow:none;background:transparent}
+.tv .broadcast-ability-takeover .ability-effect-figures{border-block:1px solid #a9aaa3;color:#172129}
+.tv .broadcast-ability-takeover :is(.ability-before,.ability-after) span{color:#172129}
+.tv .broadcast-ability-takeover .ability-takeover-caption{color:#172129}
+.tv .broadcast-ability-takeover .ability-takeover-caption :is(strong,b,span){color:inherit}
+.tv .broadcast-ability-takeover .ability-takeover-arrow{color:#c8322d;font-weight:700}
+.tv .broadcast-footer .broadcast-ability-footer{background:#f4f0e7;color:#172129;border-color:#c8322d;box-shadow:none}
+.tv .broadcast-footer .broadcast-ability-footer :is(b,.broadcast-kicker,span){color:#172129}
+@media (prefers-reduced-motion:reduce){
+ .tv :is(.broadcast-discussion,.broadcast-vote,.broadcast-verdict,.broadcast-final) .broadcast-player{transition:none!important}
+}
+/* Remove legacy dark callout and double palette around the live question. */
+.tv.threat .broadcast-threat > p{
+ background:none!important;border:0!important;border-image:none!important;
+ padding:0!important;color:var(--resolution-ink)!important;text-shadow:none!important;
+}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-verdictstamp{
+ inset:auto .6em .6em auto!important;position:absolute!important;width:3.2em;max-width:22%;
+ filter:grayscale(1) brightness(0) invert(1);opacity:.85;
+}
+.tv .broadcast-vote .broadcast-ballot-head #timer.broadcast-ballot-timer,
+.tv .broadcast-vote .broadcast-ballot-head #timer.broadcast-ballot-timer *{text-shadow:none!important}
+/* The first pass has only a profession; spend the available height on it
+   rather than leave the 16-person index reading like thumbnail labels. */
+.tv .broadcast-discussion .broadcast-grid.dossiers:is(.grid10,.grid16)
+ .broadcast-player:has(.broadcast-open):not(:has(.broadcast-open+.broadcast-open,.broadcast-more))
+ .broadcast-face{width:2.1em}
+.tv .broadcast-discussion .broadcast-grid.dossiers:is(.grid10,.grid16)
+ .broadcast-player:has(.broadcast-open):not(:has(.broadcast-open+.broadcast-open,.broadcast-more))
+ .broadcast-player-info>strong{font:700 clamp(20px,1.7vw,32px)/1.07 Oswald,sans-serif}
+.tv .broadcast-discussion .broadcast-grid.dossiers:is(.grid10,.grid16)
+ .broadcast-player:has(.broadcast-open):not(:has(.broadcast-open+.broadcast-open,.broadcast-more))
+ .broadcast-open b{font-size:clamp(20px,1.52vw,28px);line-height:1.13}
+.tv .broadcast-discussion .broadcast-grid.dossiers:is(.grid10,.grid16)
+ .broadcast-player:has(.broadcast-open):not(:has(.broadcast-open+.broadcast-open,.broadcast-more))
+ .broadcast-open img{width:1.8em;height:1.8em}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-face{
+ width:clamp(3.1em,8.5vh,4em);max-width:38%;aspect-ratio:1/1.05;border-bottom:3px solid var(--resolution-red);
+}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-player-info strong{
+ font:700 clamp(22px,1.8vw,33px)/1.07 Oswald,sans-serif;
+}
+.tv .broadcast-verdict .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar{
+ font-size:clamp(17px,1.28vw,23px);line-height:1.04;min-height:1.22em;
+}
+/* Two-way/three-way runoff: same people, only fewer and larger portraits.
+   Grid is selected by actual candidate count, not the original player count. */
+.tv:is(.vote,.runoff) .broadcast-vote .candidates:has(> :nth-child(2):last-child){
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:65%!important;align-content:center;
+}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates:has(> :nth-child(3):last-child){
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:90%!important;align-content:center;
+}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates:has(> :nth-child(2):last-child) .broadcast-face{
+ width:min(90%,31vh);max-width:90%;
+}
+.tv.defense .broadcast-vote .candidates:is(.grid10,.grid16){grid-auto-rows:minmax(0,1fr);align-content:stretch;min-height:0}
+.tv.defense .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-player{padding:.2em .25em;gap:.45em;min-height:0}
+.tv.defense .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-face{width:3.3em;max-width:32%}
+.tv.defense .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-player-info strong{font:700 clamp(20px,1.58vw,29px)/1.07 Oswald,sans-serif}
+/* The resolution reel is explicitly sized in its own grid. Disable obsolete
+   JS fit/zoom for these phases: repeated fit after portrait load can retain a
+   13% inline zoom when a new game changes density. Geometry is checked at 1×. */
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) main{
+ zoom:1!important;min-height:0!important;height:calc(100svh - 1px);
+}
+.tv.defense .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-player-info{text-align:left}
+
+/* Asset-led direction: the emergency footage is an actual authored scenario
+   illustration, not a decorative shape or new semantic state. End-of-game
+   footage reuses the actual shelter finale artwork and seasonal asset root. */
+.tv.threat .broadcast-threat:has(.resolution-threat-scene){
+  grid-template-rows:auto auto auto minmax(0,1fr);align-content:stretch;
+  gap:.52em 1.4em;padding:.6em .7em .5em;
+}
+.tv.threat .broadcast-threat .resolution-threat-scene{
+  grid-column:1;grid-row:4;align-self:stretch;min-height:0;min-width:0;overflow:hidden;
+  border-top:4px solid var(--resolution-red);position:relative;
+}
+.tv.threat .broadcast-threat .resolution-threat-scene img{
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 55%;border:0;
+}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) > .broadcast-uplink{grid-row:2/5}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) .alarm-label .broadcast-siren{
+ width:2.55em;height:2.55em;
+}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) > .broadcast-title{font-size:clamp(2.5em,4.7vw,4.2em)}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) >p{
+ font-size:clamp(1.05em,1.8vw,1.42em);line-height:1.28;max-width:60ch;
+}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) .broadcast-uplink{
+ align-content:center;justify-items:start;
+}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) .broadcast-uplink>.hatch-seal{
+ width:6.5em;height:6.5em;max-width:100%;
+}
+.tv.final .broadcast-final:has(.resolution-final-scene){
+  grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:.45em 1.1em;padding:.18em .65em .3em;
+}
+.tv.final .broadcast-final .resolution-final-scene{
+ grid-column:1/-1;align-self:stretch;height:clamp(86px,16vh,180px);overflow:hidden;
+ border-bottom:4px solid var(--resolution-teal);position:relative;
+}
+.tv.final .broadcast-final .resolution-final-scene img{
+ display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;
+}
+.tv.final .broadcast-final:has(.resolution-final-scene):has(.broadcast-goals >p){
+ grid-template-rows:auto minmax(0,1fr) auto;gap:.38em;
+}
+.tv.final .broadcast-final:has(.resolution-final-scene):has(.broadcast-goals >p) .broadcast-survivors{
+ align-self:center;
+}
+.tv.final .broadcast-final:has(.resolution-final-scene) .broadcast-survivors .broadcast-grid .broadcast-player{
+ padding:.18em .4em;
+}
+.tv.final .broadcast-final:has(.resolution-final-scene) .broadcast-survivors .broadcast-title{
+ font-size:clamp(2.15em,3.8vw,3.3em);
+}
+.tv.final .broadcast-final:has(.resolution-final-scene) .broadcast-survivors .broadcast-grid.grid10 .broadcast-face{width:3.05em}
+.tv.final .broadcast-final:has(.resolution-final-scene) .broadcast-camp li .pic{width:2em;height:2em;object-fit:cover}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-hero-face{
+ width:min(100%,43vh);max-width:100%;max-height:43vh;justify-self:start;align-self:center;
+}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-hero-face img{object-fit:cover}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player{
+ grid-template-columns:clamp(2.5em,8.5vh,3.7em) minmax(7.5em,18%) minmax(0,1fr) minmax(0,1fr) auto auto;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-face{width:clamp(2.5em,8.5vh,3.7em)}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-open img{width:clamp(2.3em,8vh,3.5em);height:auto}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)){
+ grid-template-columns:clamp(2.5em,8.5vh,3.7em) minmax(7.5em,18%) minmax(0,1fr) minmax(0,1fr) auto auto;
+}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-face{width:clamp(2.5em,8.5vh,3.7em)}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5 .broadcast-player:has(.broadcast-open):not(:has(.broadcast-more,.broadcast-open + .broadcast-open)) .broadcast-open img{width:clamp(2.3em,8vh,3.5em);height:auto}
+
+/* Recap after round one: assign the current trait more width than a short
+   occupation, cap illustration size by row height and let long content grow
+   its track naturally. The third open card in a <=3-survivor game has its
+   own track; it must never share the second card's cell. */
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5{
+ grid-auto-rows:minmax(min-content,1fr);
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open){
+ grid-template-columns:clamp(2em,5.4vh,2.7em) minmax(6em,15%) minmax(0,.68fr) minmax(0,1.32fr) minmax(0,5em) minmax(0,5em);
+ grid-template-rows:minmax(min-content,1fr);gap:.22em .4em;padding:.22em .25em;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-face{width:clamp(2em,5.4vh,2.7em)}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-open{
+ align-items:center;min-height:min-content;gap:.32em;padding:0 .25em;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-open img{
+ width:clamp(1.7em,4.7vh,2.35em);height:auto;max-height:100%;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-open>div{
+ min-width:0;max-width:100%;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-open b{
+ font-size:clamp(19px,1.42vw,27px);line-height:1.13;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-open small{
+ font-size:clamp(14px,1.05vw,20px);line-height:1.13;margin-bottom:.13em;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-more{
+ max-width:9ch;overflow-wrap:normal;line-height:1.16;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open) .broadcast-ready{
+ white-space:normal;overflow-wrap:normal;font-size:clamp(14px,1.08vw,20px);line-height:1.12;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open+.broadcast-open){
+ grid-template-columns:clamp(2em,5.4vh,2.7em) minmax(5.5em,14%) repeat(3,minmax(0,1fr)) minmax(0,4.3em) minmax(0,4.7em);
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open+.broadcast-open) .broadcast-open+.broadcast-open+.broadcast-open{grid-column:5!important}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open+.broadcast-open) .broadcast-more{grid-column:6}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player:has(.broadcast-open+.broadcast-open+.broadcast-open) .broadcast-ready{grid-column:7}
+
+/* Actual finale may include the applause/trust award in addition to the census
+   and final plan. Reserve its own row, and spend less height on the panoramic
+   insert only in large rooms; never hide any player, vote or earned award. */
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .resolution-final-scene{
+ height:clamp(68px,10.5vh,116px);
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-survivors{
+ min-height:0;align-content:stretch;gap:.22em;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10):has(.broadcast-goals >p) .broadcast-survivors{
+ grid-template-rows:auto auto minmax(0,1fr) auto;align-self:stretch;gap:.25em 1.15em;align-items:start;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-survivors .broadcast-grid{
+ grid-auto-rows:minmax(0,1fr);align-content:stretch;min-height:0;gap:0 .45em;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-survivors .broadcast-grid .broadcast-player{
+ padding:.08em .24em;gap:.3em;min-height:0;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-survivors .broadcast-grid .broadcast-face{width:clamp(1.9em,4.7vh,2.4em)}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-survivors .broadcast-grid .broadcast-player-info strong{
+ font:700 clamp(16px,1.22vw,23px)/1.07 Oswald,sans-serif;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-survivors .broadcast-title{
+ font-size:clamp(2em,3.35vw,2.9em);margin:0;padding-bottom:.12em;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-camp{
+ align-self:start;gap:.2em;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-camp ul{gap:.15em .45em}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-camp li{
+ padding:0 0 .11em;font-size:clamp(14px,1.13vw,21px);line-height:1.13;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-camp li .pic{width:1.75em;height:1.75em}
+.tv.final .broadcast-final .broadcast-survivors > small{
+ display:flex;align-items:center;gap:.35em;color:var(--resolution-ink);font:650 clamp(14px,1.1vw,20px)/1.18 Manrope,sans-serif;letter-spacing:0;
+ margin:0;padding:.15em 0;align-self:end;min-height:0;
+}
+.tv.final .broadcast-final .broadcast-survivors > small .glyph{
+ width:1.45em;height:1.45em;object-fit:contain;flex:none;
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-goals{min-height:0;align-self:end}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10) .broadcast-plan{padding:.32em .64em;font-size:clamp(16px,1.36vw,25px);line-height:1.15}
+/* Mixed mode includes the additional personal-goals column. Even five
+   players can earn an award and a plan, so reserve that extra strip. */
+.tv.final .broadcast-final:has(.broadcast-goal) .resolution-final-scene{
+ height:clamp(72px,12.5vh,132px);
+}
+.tv.final .broadcast-final:has(.broadcast-survivors .grid10):has(.broadcast-goal) .resolution-final-scene{
+ height:clamp(68px,10.5vh,116px);
+}
+.tv.final .broadcast-final:has(.broadcast-goal) .broadcast-survivors{
+ min-height:0;gap:.22em;
+}
+.tv.final .broadcast-final:has(.broadcast-goal) .broadcast-survivors .broadcast-grid.grid5 .broadcast-face{
+ width:clamp(3.2em,12vh,5em);max-width:62%;
+}

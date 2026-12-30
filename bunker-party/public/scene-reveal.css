@@ -1,0 +1,194 @@
+/* One illustrated scene, not a document grid: portrait of the current
+   participant and the public object's illustration illuminated by the bunker. */
+.tv.reveal{
+  --tx-paper:#191f1c;--tx-ink:#f3e7cf;--tx-signal:#d8b274;--tx-ready:#c9dba7;--tx-muted:#d1c5ad;
+}
+.tv.reveal #scene{opacity:1!important;display:block!important;background-color:#20231c!important}
+.tv.reveal .rebrand-frame,
+.tv.reveal .broadcast-cinematic[data-cinematic-kind="card-open"].rebrand-focus .rebrand-frame-focus{
+  width:min(84vw,1580px);height:min(58vh,655px);
+  grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);
+  gap:clamp(35px,5vw,110px);background:transparent!important;
+  text-shadow:0 2px 6px #000b;text-align:center;align-items:stretch;
+}
+.tv.reveal .rebrand-frame .rebrand-actor{
+  grid-template-rows:auto minmax(0,1fr) auto auto auto;
+  justify-items:center;align-items:start;gap:clamp(5px,.8vh,10px);padding:0;
+}
+.tv.reveal .rebrand-frame .actor-turn{
+  font-size:clamp(17px,1.75vw,32px);align-items:baseline;color:#d8b274;justify-content:center;
+}
+.tv.reveal .rebrand-frame .actor-turn strong{font-size:1.55em}
+.tv.reveal .rebrand-frame .actor-turn span{color:#e1d5bc}
+.tv.reveal .rebrand-frame .actor-portrait{
+  max-height:37vh;height:100%;width:auto;max-width:100%;aspect-ratio:1;
+  overflow:visible;justify-self:center;align-self:center;filter:drop-shadow(0 18px 22px #0009);
+}
+.tv.reveal .rebrand-frame .actor-portrait img,
+.tv.reveal .rebrand-focus .actor-portrait img{transform:none!important;object-fit:contain}
+.tv.reveal .rebrand-frame .actor-name{color:#f3e7cf;text-shadow:0 3px 8px #000c;text-align:center;line-height:1.04;font-size:clamp(30px,3.4vw,60px)}
+.tv.reveal .rebrand-frame .actor-status{color:#d8b274;text-align:center;min-height:1.28em}
+.tv.reveal .rebrand-frame .rebrand-actor[data-speaker-stage="speaking"] .actor-status{color:#e2d5b9}
+.tv.reveal .rebrand-frame .rebrand-actor[data-speaker-stage="announcing"] .actor-status{color:#e6d3aa}
+.tv.reveal .rebrand-frame .broadcast-card.rebrand-feature,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .broadcast-card.rebrand-feature{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  align-items:stretch;justify-items:stretch;gap:clamp(4px,.9vh,12px);text-align:center;
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art{
+  height:100%;width:100%;aspect-ratio:auto;align-self:stretch;justify-self:stretch;
+  background:radial-gradient(ellipse at 50% 63%,#efc37822 0%,transparent 65%)!important;
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.unsealed .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.sealed .dossier-art img{
+  width:auto;height:100%;max-height:min(37vh,405px);max-width:100%;aspect-ratio:1;object-fit:contain;
+  filter:drop-shadow(0 15px 19px #0009)!important;
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-copy{
+  align-content:center;justify-items:center;gap:clamp(5px,.8vh,10px);
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-category{
+  color:#d8b274;text-align:center;font-size:clamp(19px,1.65vw,31px);
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-category::before,
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-category::after{
+  content:"";height:clamp(8px,1.2vh,14px);width:clamp(30px,4vw,70px);
+  background:var(--scene-trim,url("/a/trim_brass_divider.webp")) center/100% 100% no-repeat;
+  flex:none;animation:none!important;
+}
+.tv.reveal[data-theme="new-year"]{--scene-trim:url("/new/a/trim_brass_divider.webp")}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-value,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-value{
+  color:#f3e7cf;text-align:center;text-shadow:0 3px 9px #000d;font-size:clamp(43px,5.6vw,102px);line-height:1.02;max-width:100%;
+}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="medium"] .dossier-value{font-size:clamp(35px,4.4vw,82px)}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="long"] .dossier-value{font-size:clamp(30px,3.45vw,63px)}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="dense"] .dossier-value{font-size:clamp(26px,2.85vw,51px)}
+.tv.reveal .rebrand-frame .rebrand-feature :is(.winter-card-note,.rebrand-closed-note),
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .winter-card-note{
+  text-align:center;color:#e5d7bd;text-shadow:0 2px 5px #000c;font-size:clamp(16px,1.4vw,26px);
+}
+.tv.reveal .rebrand-frame .rebrand-card-status{
+  width:auto;gap:1.5em;border:0;padding:0;color:#d1c5ad;font-size:clamp(14px,1.05vw,20px);justify-content:center;
+}
+.tv.reveal .rebrand-frame .rebrand-card-status b,
+.tv.reveal .rebrand-frame .rebrand-feature.unsealed .rebrand-card-status b{color:#d8b274}
+.tv.reveal .rebrand-reveal .broadcast-order.rebrand-queue{
+  width:min(84vw,1580px);background:#161b16c7;border:0;padding:.35em .6em;border-radius:0;
+}
+.tv.reveal .rebrand-queue>.broadcast-kicker{color:#d8b274}
+.tv.reveal .rebrand-reveal .rebrand-queue>div:not(.broadcast-kicker){color:#e8dfcb;border-bottom:1px solid #d8b27445}
+.tv.reveal .rebrand-reveal .rebrand-queue>div b{color:#e8dfcb!important}
+.tv.reveal .rebrand-reveal .rebrand-queue>div.on b,.tv.reveal .rebrand-reveal .rebrand-queue>div.on>span{color:#f2c97f!important}
+.tv.reveal .rebrand-reveal .rebrand-queue>div.on{border-bottom-color:#d8b274}
+.tv.reveal .rebrand-reveal .rebrand-queue>div>span{color:#d1c5ad}
+.tv.reveal .rebrand-reveal .rebrand-queue>div.done>span{color:#c9dba7}
+.tv.reveal .broadcast-cinematic.rebrand-focus{
+  background:none!important;
+}
+.tv.reveal .broadcast-cinematic.rebrand-focus::before{
+  background:linear-gradient(0deg,#10151074,#10151060),var(--cinematic-image) center/cover no-repeat;
+}
+.tv.reveal #scene::after{display:block!important;background:radial-gradient(ellipse at 50% 42%,#0b100b15 10%,#060a0666 85%),linear-gradient(0deg,#070d0bd0,transparent 30%,transparent 80%,#070d0b38)!important}
+/* The image must fit its allocated track even on long winter descriptions. */
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art{position:relative;overflow:visible}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.unsealed .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.sealed .dossier-art img{
+  position:absolute;inset:0;margin:auto!important;width:100%;height:100%;max-width:100%;max-height:calc(100% - 8px);aspect-ratio:auto;object-fit:contain;
+}
+/* Original atlas ground for cut-outs, sized to the object rather than its
+   broad stage lane. The transparent silhouette is never stretched/cropped. */
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.unsealed .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.sealed .dossier-art img{
+  box-sizing:border-box;width:auto;height:calc(100% - 12px);max-width:100%;
+  max-height:37vh;aspect-ratio:1;object-fit:contain;
+  padding:clamp(7px,1.1vh,13px)!important;
+  background:#e9e1ce!important;border:2px solid #8e7752!important;
+  box-shadow:inset 0 0 0 1px #fff4d8,0 12px 28px #0008!important;
+  filter:none!important;border-radius:1px;
+}
+.tv.reveal .rebrand-frame .rebrand-card-status{line-height:1.35;padding-bottom:.18em}
+/* Framed object arrives as a large hero, then settles left of its explanatory
+   copy. Both authoritative work scene and cinematic use this exact layout. */
+.tv.reveal .rebrand-frame,
+.tv.reveal .broadcast-cinematic[data-cinematic-kind="card-open"].rebrand-focus .rebrand-frame-focus{
+  grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr);
+  gap:clamp(28px,3.8vw,72px);
+}
+.tv.reveal .rebrand-frame .broadcast-card.rebrand-feature,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .broadcast-card.rebrand-feature{
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);
+  align-items:center;gap:clamp(18px,2.4vw,48px);
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art{height:100%;isolation:isolate;z-index:2;background:none!important}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.unsealed .dossier-art img,
+.tv.reveal .rebrand-frame .rebrand-feature.sealed .dossier-art img{
+  width:100%;height:auto;max-height:37vh;max-width:100%;aspect-ratio:1;transform-origin:center;
+}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-copy{justify-items:start;text-align:left;gap:clamp(9px,1.3vh,17px)}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-category{justify-content:flex-start;text-align:left}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-category::after{display:none}
+.tv.reveal .rebrand-frame .rebrand-feature .dossier-value,
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .dossier-value{
+  text-align:left;font-size:clamp(39px,4.7vw,87px);
+}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="medium"] .dossier-value{font-size:clamp(31px,3.8vw,70px)}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="long"] .dossier-value{font-size:clamp(28px,3.0vw,55px)}
+.tv.reveal .rebrand-frame .rebrand-feature[data-copy-scale="dense"] .dossier-value{font-size:clamp(25px,2.55vw,47px)}
+.tv.reveal .rebrand-frame .rebrand-feature :is(.winter-card-note,.rebrand-closed-note),
+.tv.reveal[data-theme="new-year"] .rebrand-frame .rebrand-feature .winter-card-note{text-align:left}
+.tv.reveal .rebrand-frame .rebrand-card-status{justify-content:flex-start;font-size:clamp(16px,1.15vw,22px)}
+/* A current participant occupies exactly one visual position. The queue
+   reserves the portrait slot to let the same image travel back into it. */
+.tv.reveal .rebrand-queue>div.on .pic{visibility:hidden!important}
+.tv.reveal .rebrand-feature.sealed .dossier-copy .dossier-category,
+.tv.reveal .rebrand-feature.sealed .dossier-copy .dossier-value,
+.tv.reveal .rebrand-feature.sealed .rebrand-card-status{display:none!important}
+.tv.reveal .rebrand-feature.sealed .dossier-copy .rebrand-closed-note{
+  font-size:clamp(23px,2.1vw,38px);font-weight:700;color:#e5d7bd;
+}
+.scene-actor-flight{position:fixed;inset:0;z-index:79;pointer-events:none;overflow:hidden}
+.tv.reveal .scene-actor-flight .scene-departing-frame .rebrand-actor{visibility:hidden!important}
+.tv.reveal .scene-actor-flight .scene-flying-portrait{
+  display:block!important;visibility:visible!important;transform-origin:0 0;object-fit:contain;filter:drop-shadow(0 3px 9px #000b);z-index:2;
+}
+.tv.reveal[data-actor-handoff] .rebrand-reveal>.rebrand-frame :is(.actor-portrait img,.actor-turn,.actor-name,.actor-status,.rebrand-feature){visibility:hidden!important}
+/* Reactions have their own stage lane, not the name/portrait space.
+   Six illustrated reactions + overflow remain inside one row. */
+.tv.reveal .broadcast-reveal.rebrand-reveal{
+  grid-template-rows:minmax(0,1fr) auto auto;gap:clamp(4px,.7vh,10px);
+}
+.tv.reveal .rebrand-reveal>.rebrand-frame{
+  height:min(55vh,594px);max-height:100%;
+}
+.tv.reveal .rebrand-reveal:has(.dense-queue)>.rebrand-frame{height:min(51vh,550px)}
+.tv.reveal .rebrand-frame .rebrand-actor{grid-template-rows:auto minmax(0,1fr) auto auto}
+.tv.reveal .broadcast-reveal #emoji.scene-reactions{
+  position:relative;inset:auto;z-index:82;display:flex;align-items:center;justify-content:center;
+  gap:clamp(10px,1.8vw,26px);height:clamp(54px,8.2vh,88px);min-height:54px;max-height:none;
+  width:min(84vw,1580px);max-width:84vw;pointer-events:none;overflow:visible;
+}
+.tv.reveal .broadcast-reveal #emoji.scene-reactions .broadcast-reaction-group{gap:5px;flex-shrink:0}
+.tv.reveal .broadcast-reveal #emoji.scene-reactions .reaction{
+  box-sizing:border-box;width:clamp(48px,6.1vh,64px);height:clamp(48px,6.1vh,64px);
+  background:#e9e1ce!important;border:1px solid #8e7752!important;border-radius:1px;
+  padding:4px;box-shadow:0 3px 8px #0008;object-fit:contain;flex-shrink:0;
+}
+.tv.reveal .broadcast-reveal #emoji.scene-reactions .broadcast-reaction-count,
+.tv.reveal .broadcast-reveal #emoji.scene-reactions .broadcast-reaction-more{
+  font:700 clamp(19px,1.8vw,32px)/1.15 Oswald,sans-serif;color:#f1ddaf;text-shadow:0 2px 6px #000c;
+}
+.tv.reveal[data-rebrand-focus="active"] .broadcast-reveal #emoji.scene-reactions{
+  position:fixed;left:8vw;bottom:2.1vh;right:8vw;top:auto;
+}
+/* The next lock and name appear as the rising portrait nears its destination,
+   while the actual destination portrait remains hidden until flight ends. */
+.tv.reveal[data-actor-handoff="arriving"] .rebrand-reveal>.rebrand-frame :is(.actor-turn,.actor-name,.actor-status,.rebrand-feature){visibility:visible!important}

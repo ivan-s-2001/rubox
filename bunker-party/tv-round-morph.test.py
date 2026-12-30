@@ -73,17 +73,36 @@ try:
       # Both geometry movement and resizing are visual, not fade substitutions.
       assertm(dist(center(a[part]),center(z[part]))>20,('static shared object',part,a,z))
      p.wait_for_function("()=>!document.querySelector('.broadcast-morph-layer')&&!document.querySelector('.broadcast-cinematic')",timeout=3500);settled=clean();assertm(settled['numberTargetVisible'] and settled['badgeTargetVisible'] and not settled['marker'],('shared elements do not settle',settled))
-     # A revealed profession image follows the same original-node geometry contract.
-     apply(party['choose']);apply(party['announce']);p.wait_for_function("()=>document.querySelector('.broadcast-cinematic[data-cinematic-kind=card-open] .cinematic-mark img')");p.wait_for_timeout(500)
-     card_source=p.evaluate('''()=>{let e=window.__morphCard=document.querySelector('.broadcast-cinematic .cinematic-mark img'),b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]}''')
-     p.wait_for_function("()=>document.querySelector('[data-morph-part=card]')",timeout=3500)
+     # One editorial stage: retain actual original frame, portrait, name and art;
+     # all must converge to their authoritative speaking geometry, without a
+     # duplicate visible target, independent axis scaling, or false asset change.
+     apply(party['choose']);apply(party['announce']);p.wait_for_function("()=>document.querySelector('.broadcast-cinematic[data-cinematic-kind=card-open] .rebrand-frame-focus')");p.wait_for_timeout(500)
+     p.evaluate("""()=>{const f=document.querySelector('.rebrand-frame-focus');window.__cardStageNodes={stage:f,card:f.querySelector('.dossier-art img'),portrait:f.querySelector('.actor-portrait'),name:f.querySelector('.actor-name')}}""")
+     sample_card="""()=>{let stage=document.querySelector('.rebrand-frame-focus'),t=document.querySelector('.rebrand-reveal>.rebrand-frame');const r=e=>{if(!e)return null;let b=e.getBoundingClientRect();return[b.x,b.y,b.width,b.height]},vis=e=>!!e&&e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});let q={};for(const [part,sel] of [['stage',null],['card','.dossier-art img'],['portrait','.actor-portrait'],['name','.actor-name']]){let a=sel?stage?.querySelector(sel):stage,b=sel?t?.querySelector(sel):t;q[part]={rect:r(a),target:r(b),identity:a===window.__cardStageNodes?.[part],visible:vis(a),targetVisible:vis(b),sameContent:part==='card'?a?.src===b?.src:part==='portrait'?a?.querySelector('img')?.src===b?.querySelector('img')?.src:part==='name'?a?.textContent===b?.textContent:a?.dataset.frameActor===b?.dataset.frameActor}}return q}"""
+     hero=p.evaluate(sample_card)
+     early_clip=p.locator('.rebrand-frame-focus .dossier-copy').evaluate("e=>getComputedStyle(e).clipPath")
+     p.wait_for_timeout(1000)
+     card_source=p.evaluate(sample_card)
+     late_clip=p.locator('.rebrand-frame-focus .dossier-copy').evaluate("e=>getComputedStyle(e).clipPath")
+     assertm(hero['card']['identity'] and card_source['card']['identity'],('hero replaced instead of moving',hero,card_source))
+     assertm(hero['card']['rect'][2]>card_source['card']['rect'][2]*1.12 and center(hero['card']['rect'])[0]>center(card_source['card']['rect'])[0]+20,('hero did not shrink/move left',hero,card_source))
+     assertm('100%' in early_clip and '100%' not in late_clip,('copy was not wiped left to right',early_clip,late_clip))
+     p.wait_for_function("()=>document.querySelector('[data-morph-part=stage]')",timeout=3500)
      card_samples=[]
-     for _ in range(8):
-      q=p.evaluate('''()=>{const r=e=>{if(!e)return null;let b=e.getBoundingClientRect();return[b.x,b.y,b.width,b.height]},vis=e=>!!e&&getComputedStyle(e).visibility!=='hidden'&&Number(getComputedStyle(e).opacity)>0,a=document.querySelector('[data-morph-part=card]'),b=document.querySelector('.broadcast-card.unsealed .broadcast-art img');return {card:r(a),target:r(b),identity:a===window.__morphCard,visible:vis(a),targetVisible:vis(b),sameAsset:a?.src===b?.src}}''')
-      if not q['card']:break
-      card_samples.append(q);p.wait_for_timeout(35)
-     assertm(len(card_samples)>=2 and all(q['identity'] and q['visible'] and not q['targetVisible'] and q['sameAsset'] for q in card_samples),('card morph identity/visibility',card_samples));assertm(dist(center(card_samples[0]['card']),center(card_source))<60,('card jumps',card_source,card_samples[0]));assertm(dist(center(card_samples[-1]['card']),center(card_samples[-1]['target']))<dist(center(card_samples[0]['card']),center(card_samples[0]['target']))*.75,('card does not approach target',card_samples));
-     apply(party['speak'],direct=True);p.wait_for_timeout(80);assertm(not clean()['layer'] and not clean()['overlay'],('card morph blocks speech',clean()))
+     for _ in range(13):
+      q=p.evaluate(sample_card)
+      if not q['stage']['rect']:break
+      card_samples.append(q);p.wait_for_timeout(32)
+     assertm(len(card_samples)>=3,('insufficient whole-stage morph measurements',card_samples))
+     for part in ('stage','card','portrait','name'):
+      a=card_samples[0][part];z=card_samples[-1][part];origin=card_source[part]['rect'];target=z['target']
+      assertm(all(q[part]['identity'] and q[part]['visible'] and not q[part]['targetVisible'] and q[part]['sameContent'] for q in card_samples),('card morph original identity/visibility/content',part,card_samples))
+      assertm(dist(center(a['rect']),center(origin))<65,('card stage jumps',part,origin,a))
+      initial_error=dist(center(origin),center(target))+abs(origin[2]-target[2])+abs(origin[3]-target[3])
+      final_error=dist(center(z['rect']),center(target))+abs(z['rect'][2]-target[2])+abs(z['rect'][3]-target[3])
+      assertm(initial_error>6 and final_error<max(8,initial_error*.35),('card stage does not geometrically converge',part,initial_error,final_error))
+      assertm(abs(a['rect'][2]/a['rect'][3]-z['rect'][2]/z['rect'][3])<.05,('non-uniform morph',part,a,z))
+     apply(party['speak'],direct=True);p.wait_for_timeout(80);assertm(not clean()['layer'] and not clean()['overlay'] and p.locator('.rebrand-reveal>.rebrand-frame').is_visible(),('card morph blocks speech',clean()))
      # Rapid transition while morph nodes are active: the authoritative vote is visible immediately.
      for event in ('vote','pause'):
       f=fresh(event);apply(f,direct=True);p.wait_for_function("()=>document.querySelector('.broadcast-morph-layer')",timeout=3500)

@@ -1,0 +1,337 @@
+/* SHLYUZ — the resolution scenes are lived broadcasts inside the bunker.
+   The scenario illustration stays visible behind physical player dossiers,
+   actual faces, the ballot and the final census. No flat red editorial sheet. */
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final){
+ --resolution-paper:#f0e2c6;--resolution-ink:#eadcc0;--resolution-red:#e4b45c;
+ --resolution-teal:#b5d3ab;--resolution-rule:#cfb17670;
+}
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) .broadcast-stage{
+ background:none!important;
+}
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) .broadcast-stage .broadcast-title {
+ color:#f1dfbd;text-shadow:0 3px 8px #000b;letter-spacing:-.02em;
+}
+.tv:is(.discussion,.vote,.runoff,.defense,.elimination,.threat,.final) .broadcast-stage .broadcast-kicker{color:#e4b45c;text-shadow:0 2px 6px #000b}
+.tv:is(.discussion,.vote,.runoff,.defense) .broadcast-heading {
+ border:0;border-bottom:1px solid #d6b87990;background:linear-gradient(90deg,#121a1eb0,transparent 90%);padding:.25em .6em .38em;
+}
+.tv .broadcast-discussion,.tv .broadcast-vote{padding:.1em .2em .3em;gap:.45em}
+.tv .broadcast-discussion .broadcast-heading .broadcast-title{font-size:clamp(2.4em,4.7vw,4.5em)}
+.tv .broadcast-discussion .broadcast-status-legend span{color:#f0e2c6;text-shadow:0 2px 4px #000c}
+.tv .broadcast-discussion .broadcast-grid.dossiers{
+ background:#12191770!important;border:0;border-image:none;padding:.25em .45em;gap:.25em .48em;
+}
+/* Real paper slips pinned to the board. Portrait, name and current public
+   art remain the same identity anchors from the preceding reveal. */
+.tv .broadcast-discussion .broadcast-player {
+ background:#d8c6a1 url(a/tile_aged_manila_paper.webp) center/220px 220px repeat!important;
+ border:1px solid #785f38!important;border-radius:0;box-shadow:0 2px 7px #0008!important;
+ color:#202520;position:relative;
+}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-player{
+ background:#dfd9c8 url(/new/a/tile_aged_manila_paper.webp) center/220px 220px repeat!important;
+}
+.tv .broadcast-discussion .broadcast-player[data-status="ready"]{box-shadow:inset 4px 0 #547b4d,0 2px 7px #0008!important}
+.tv .broadcast-discussion .broadcast-player[data-status="offline"]{box-shadow:inset 4px 0 #a96c3a,0 2px 7px #0008!important}
+.tv .broadcast-discussion .broadcast-player-info strong,
+.tv .broadcast-discussion .broadcast-player .broadcast-open b {color:#25241e!important;text-shadow:none}
+.tv .broadcast-discussion .broadcast-player .broadcast-open small {color:#604d30!important;text-transform:uppercase;letter-spacing:.02em}
+.tv .broadcast-discussion .broadcast-player .broadcast-open{border-color:#8f795965}
+.tv .broadcast-discussion .broadcast-player .broadcast-open.is-current{border-color:#9c732e}
+.tv .broadcast-discussion .broadcast-player :is(.broadcast-more,.broadcast-ready){color:#5d583f!important}
+.tv .broadcast-discussion .broadcast-player .broadcast-ready.yes{color:#365d3a!important}
+.tv .broadcast-discussion .broadcast-player .broadcast-ready.offline{color:#92572b!important}
+.tv .broadcast-discussion .broadcast-player .broadcast-face{background:none;border:0;box-shadow:none}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5{gap:4px!important;border:0}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5 > .broadcast-player{padding:.21em .45em;column-gap:.6em}
+.tv .broadcast-discussion .broadcast-campwatch{
+ color:#eadfc4!important;background:#111a1dda!important;border:0;padding:.3em .55em;
+}
+.tv .broadcast-discussion .broadcast-campwatch :is(b,span){color:#eadfc4}
+
+/* The ballot is actually a sequence of mounted portrait plates before a
+   physical terminal. Keep five faces large, preserve all sixteen names. */
+.tv .broadcast-vote .candidates{
+ background:#10191ec2!important;border:5px solid #94835e!important;
+ border-image:url(a/frame_hollow_brass.webp) 34/5px/0 stretch!important;padding:.5em;gap:.1em .6em;
+}
+.tv[data-theme="new-year"] .broadcast-vote .candidates{
+ border-image:url(/new/a/frame_hollow_brass.webp) 34/5px/0 stretch!important
+}
+.tv .broadcast-vote .candidates .broadcast-player{
+ background:none!important;border-bottom:1px solid #c6ad7070;box-shadow:none;
+}
+.tv .broadcast-vote .candidates .broadcast-face{
+ background:#d2c19a;border:1px solid #b39257;box-shadow:0 4px 10px #000a;
+}
+.tv .broadcast-vote .candidates .broadcast-player-info>strong{color:#f1dfbd;text-shadow:0 2px 5px #000b}
+.tv .broadcast-vote .candidates .broadcast-player-info>span {color:#dfb46b}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally{color:#efdfc0}
+.tv .broadcast-vote .broadcast-ballot-head #timer.broadcast-ballot-timer {
+ background:none;color:#f6cb79!important;border:1px solid #d9b36b70;border-bottom:3px solid #e8bd6d;
+ text-shadow:0 3px 7px #000c!important;padding:.07em .2em;
+}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally>span:not(.broadcast-count),
+.tv .broadcast-vote .broadcast-tally .broadcast-count,.tv .broadcast-vote .broadcast-tally .broadcast-count em{color:#f1dfbd}
+.tv .broadcast-vote .broadcast-ballot-head .broadcast-tally small{color:#d7c8a9}
+.tv .broadcast-vote .broadcast-ballot-head #timer .dial{filter:none}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates.grid5 .broadcast-face{
+ border-bottom:3px solid #c9ad6a;box-shadow:0 4px 15px #000a;
+}
+.tv:is(.vote,.runoff) .broadcast-vote .candidates:is(.grid10,.grid16) .broadcast-face{border-bottom:2px solid #c9ad6a}
+.tv.defense .broadcast-vote .broadcast-heading>span{color:#e9dfc5}
+.tv.defense .broadcast-vote .candidates .broadcast-player-info>span{color:#f2c877}
+.tv.defense .broadcast-vote .candidates:has(> :nth-child(2):last-child) .broadcast-face{border-bottom:3px solid #c9ad6a}
+.tv.defense .broadcast-vote .candidates:has(> :nth-child(2):last-child) .broadcast-player{border-left-color:#b1976266}
+
+/* Verdict: the real scene changes to devastated streets, with one oversized
+   expelled identity and the tally readable on a glass-like broadcast plate. */
+.tv .broadcast-verdict{padding:.15em .4em .3em;gap:1.6em}
+.tv .broadcast-verdict .broadcast-expelled{
+ background:linear-gradient(115deg,#12191bdc,#10181e70)!important;color:#f1dfbd;
+ border:0!important;border-left:3px solid #d4ae63!important;padding:.5em .8em;
+}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-title{color:#f2dfb9!important;text-shadow:0 2px 7px #000}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-kicker{color:#e4b45c!important}
+.tv .broadcast-verdict .broadcast-expelled>span:not(.broadcast-hero-face){color:#e3c18c;border-color:#d6b06b75}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-hero-face{background:#d7c39f;border:2px solid #ac925a;box-shadow:0 5px 15px #000c}
+.tv .broadcast-verdict .broadcast-expelled .broadcast-verdictstamp{
+ filter:none;opacity:1;transform:rotate(-9deg);width:4em;max-width:23%;
+}
+.tv .broadcast-verdict .broadcast-poll{
+ background:#10191dd8!important;border:5px solid #a48f68!important;border-image:url(a/frame_hollow_brass.webp) 34/5px/0 stretch!important;
+ padding:.55em .72em;box-shadow:0 10px 24px #0007;
+}
+.tv[data-theme="new-year"] .broadcast-verdict .broadcast-poll{border-image:url(/new/a/frame_hollow_brass.webp) 34/5px/0 stretch!important}
+.tv .broadcast-verdict .broadcast-poll .broadcast-kicker{color:#e4b45c}
+.tv .broadcast-verdict .broadcast-poll .broadcast-title{color:#f1dfbd;border-bottom:1px solid #d4b57899;text-shadow:0 2px 6px #0009}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar{border-bottom:1px solid #c0aa7344;color:#efdfc0}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar>div{background:#eddfbb23}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar>div>i{background:#b4a58c}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar.dangerbar>div>i{background:#dba653}
+.tv .broadcast-verdict .broadcast-poll .broadcast-bar.dangerbar :is(strong,b){color:#f0c47c}
+
+/* Threat: the actual disaster illustration is the full scene. The question
+   and transmission become illuminated type over its negative-space side. */
+.tv.threat .broadcast-threat:has(.resolution-threat-scene){
+ grid-template-columns:minmax(0,1.3fr) minmax(0,.66fr);
+ grid-template-rows:auto auto minmax(0,1fr);align-content:center;
+ gap:.75em 1.65em;padding:1.35em .65em .8em;position:relative;
+}
+.tv.threat .broadcast-threat .resolution-threat-scene{display:none}
+.tv.threat .broadcast-threat .alarm-label{border-top:0;padding:0;align-items:center}
+.tv.threat .broadcast-threat .alarm-label .broadcast-kicker{color:#f3c776;text-shadow:0 2px 6px #000}
+.tv.threat .broadcast-threat .alarm-label .broadcast-siren{filter:drop-shadow(0 3px 8px #000b);width:3.3em;height:3.3em}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) > .broadcast-title{
+ color:#f2dfb6;font-size:clamp(2.9em,5.9vw,5.5em);text-shadow:0 4px 12px #000c;
+}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) >p{
+ color:#f2e8d1!important;font-size:clamp(1.25em,2.1vw,1.65em);line-height:1.36;max-width:49ch;
+ text-shadow:0 3px 9px #000!important;background:none!important;
+}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) > .broadcast-uplink{
+ grid-row:2/4;border:0!important;border-left:2px solid #e1b665aa!important;
+ padding:1em .75em;background:linear-gradient(90deg,#11191edc,#11191d48)!important;align-self:stretch;
+}
+.tv.threat .broadcast-threat:has(.resolution-threat-scene) .broadcast-uplink>.hatch-seal{width:7.25em;height:7.25em;filter:drop-shadow(0 3px 7px #000b)}
+.tv .broadcast-threat .broadcast-uplink b,.tv .broadcast-threat .broadcast-uplink span:not(.hatch-seal){color:#f2e6cb;text-shadow:0 2px 5px #000}
+.tv .broadcast-threat .broadcast-uplink .uplink-progress .broadcast-count,.tv .broadcast-threat .broadcast-uplink .uplink-progress .broadcast-count em{color:#f3c776}
+.tv .broadcast-threat .uplink-lights i{background:#e2d3ab50}
+.tv .broadcast-threat .uplink-lights i.received{background:#b4d2a4!important}
+/* The final room fills the frame: no duplicate tiny panorama or UI window.
+   Survivors receive the largest real faces, opposite outside identities. */
+.tv.final .broadcast-final:has(.resolution-final-scene){
+ grid-template-rows:minmax(0,1fr);gap:.65em 1.2em;align-content:stretch;
+ padding:.35em .55em .25em;
+}
+.tv.final .broadcast-final .resolution-final-scene{display:none}
+.tv.final .broadcast-final:has(.resolution-final-scene):has(.broadcast-goals >p){grid-template-rows:minmax(0,1fr) auto;gap:.45em}
+.tv.final .broadcast-final .broadcast-survivors{
+ background:linear-gradient(100deg,#111a1edb,#111b1da0);padding:.5em .7em;min-height:0;
+}
+.tv.final .broadcast-final .broadcast-survivors .broadcast-grid{
+ border:0!important;gap:.08em .55em;background:none!important
+}
+.tv.final .broadcast-survivors .broadcast-grid .broadcast-player{
+ border-bottom:1px solid #cdad7466;background:none!important;
+}
+.tv.final .broadcast-survivors .broadcast-grid .broadcast-player .broadcast-face{background:#d9c6a2;border:1px solid #b6a170;box-shadow:0 2px 5px #0009}
+.tv.final .broadcast-survivors .broadcast-player-info strong{color:#f3e5c7;text-shadow:0 2px 5px #000b}
+.tv.final .broadcast-survivors .broadcast-player-info .yes{color:#b1d3ac!important}
+.tv.final .broadcast-survivors .broadcast-title{color:#eddfbb;border-color:#caa665;text-shadow:0 3px 7px #000b}
+.tv.final .broadcast-survivors .broadcast-title .final-seat-count{color:#f5c780}
+.tv.final .broadcast-final .broadcast-camp,.tv.final .broadcast-final:has(.broadcast-goals>p) .broadcast-camp{
+ background:none!important;border:0!important;border-top:1px solid #c6a15f!important;padding:.3em 0;align-self:center
+}
+.tv.final .broadcast-final .broadcast-camp .broadcast-camp-title{color:#e1b472;text-shadow:0 2px 5px #000b}
+.tv.final .broadcast-final .broadcast-camp li{color:#e8ddc0;border-color:#ac966155}
+.tv.final .broadcast-final .broadcast-survivors > small{color:#eddfbb;text-shadow:0 2px 4px #000}
+.tv.final .broadcast-final .broadcast-goals{
+ background:#10191ecb!important;border:0!important;border-left:2px solid #d5b477aa!important;padding:.4em .65em;box-shadow:none;
+}
+.tv.final .broadcast-final:has(.broadcast-goals>p) .broadcast-goals{background:none!important;border:0!important}
+.tv.final .broadcast-final .broadcast-goals p{color:#e8dbbd}
+.tv.final .broadcast-final .broadcast-goal{color:#e9dfc5;border-color:#ac966155}
+.tv.final .broadcast-final .broadcast-goal div span{color:#d8cab0}
+.tv.final .broadcast-final .broadcast-plan{background:#121c20e0;color:#eadcc0;border-bottom:1px solid #caa568}
+.tv.final .broadcast-final .broadcast-plan :is(b,strong,.broadcast-count){color:#eadcc0}
+.tv.final .broadcast-final .broadcast-plan .broadcast-count em{color:#d6c6a3}
+
+/* A special-card event becomes a visual table interruption: actual large art,
+   physical before/after props, and no flat red slab. */
+.tv .broadcast-stage>.broadcast-ability-takeover {
+ background:radial-gradient(ellipse at 42% 45%,#202c2ee8,#10191ef0 80%)!important;
+}
+.tv .broadcast-stage>.broadcast-ability-takeover .ability-takeover-plate{
+ background:none!important;border:3px solid #b1a073!important;
+ border-image:url(a/frame_hollow_brass.webp) 34/3px/0 stretch!important;
+ color:#f0e2c6;box-shadow:0 8px 26px #0009;gap:1.35em;
+}
+.tv[data-theme="new-year"] .broadcast-stage>.broadcast-ability-takeover .ability-takeover-plate{border-image:url(/new/a/frame_hollow_brass.webp) 34/3px/0 stretch!important}
+.tv .broadcast-ability-takeover .ability-takeover-mast {border-color:#d0b77b80}
+.tv .broadcast-ability-takeover .ability-takeover-mast :is(.broadcast-kicker,span){color:#e8be70!important}
+.tv .broadcast-ability-takeover .ability-takeover-author{color:#ded0b2}
+.tv .broadcast-ability-takeover .ability-takeover-author b{color:#f2e2bd}
+.tv .broadcast-ability-takeover .ability-takeover-info h2{color:#f2e2bd;text-shadow:0 3px 7px #0009}
+.tv .broadcast-ability-takeover .ability-takeover-art img {filter:drop-shadow(0 7px 12px #0008)}
+.tv .broadcast-ability-takeover .ability-effect-figures{border-color:#d2b77855;color:#f2e2bd}
+.tv .broadcast-ability-takeover :is(.ability-before,.ability-after) span,.tv .broadcast-ability-takeover .ability-takeover-caption{color:#f2e2bd}
+.tv .broadcast-ability-takeover .ability-takeover-arrow{color:#dec07a}
+.tv .broadcast-footer .broadcast-ability-footer{background:#111b20e0;color:#f2e2bd;border-color:#b89a5c}
+.tv .broadcast-footer .broadcast-ability-footer :is(b,.broadcast-kicker,span){color:#f2e2bd}
+
+/* Approved physical atlas mounts: every small card/effect cutout sits on the
+   actual paper color with a fine rectangular frame, not an isolated floating PNG. */
+.tv .broadcast-discussion .broadcast-open img,
+.tv .broadcast-ability-takeover :is(.ability-before,.ability-after) img,
+.tv .broadcast-threat .alarm-label .broadcast-siren{
+ box-sizing:border-box;background:#e9e1ce!important;border:1px solid #aa956a!important;
+ border-radius:2px;box-shadow:inset 0 0 0 1px #fff3d999,0 1px 3px #0004;object-fit:contain;
+}
+.tv .broadcast-discussion .broadcast-open img{aspect-ratio:1/1}
+.tv .broadcast-ability-takeover .ability-takeover-art img{
+ background:#e9e1ce;border:2px solid #a48d61;border-radius:3px;box-shadow:inset 0 0 0 1px #fff3d999,0 5px 14px #0009;
+}
+
+/* First discussion (one revealed card): a physical five-place roster on the
+   board, unlike the dense later-round archive. Keep the actual profession
+   art unusually large. Later rounds switch to readable linear dossiers. */
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open){
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr);
+ align-content:center;align-items:center;gap:.45em!important;background:none!important;
+ border:0;padding:0 .25em;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open)> .broadcast-player{
+ display:grid;grid-column:auto!important;grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto;grid-auto-rows:auto;
+ min-width:0;min-height:0;align-items:center;justify-items:center;gap:.4em;
+ padding:.65em .35em .45em;max-height:100%;height:min(100%,25em);
+ background:#e9e1ce url(a/tile_aged_manila_paper.webp) center/220px 220px repeat!important;
+ border:1px solid #a58959!important;box-shadow:0 .45em 1em #0009!important;
+}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open)> .broadcast-player{
+ background:#e9e1ce url(/new/a/tile_aged_manila_paper.webp) center/220px 220px repeat!important;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-player::before{
+ content:"";position:absolute;top:-.26em;right:.3em;width:1.75em;height:1.75em;pointer-events:none;
+ background:url(a/paperclip_silver_a.webp) center/contain no-repeat;z-index:1;
+}
+.tv[data-theme="new-year"] .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-player::before{background-image:url(/new/a/paperclip_silver_a.webp)}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-face{
+ grid-column:1;grid-row:1;width:min(78%,9em);max-width:78%;height:auto;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-player-info>strong{
+ grid-column:1;grid-row:2;font:700 clamp(23px,2.1vw,38px)/1.08 Oswald,sans-serif;text-align:center;max-width:100%;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open{
+ grid-column:1!important;grid-row:3;display:grid;grid-template-columns:1fr;
+ grid-template-rows:auto auto;justify-items:center;align-content:center;gap:.3em;min-height:0;align-self:stretch;
+ border:0;border-top:1px solid #a5906d!important;padding:.35em 0;max-width:100%;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open img{
+ width:min(80%,6.75em);height:auto;max-height:16vh;object-fit:contain;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open>div{
+ text-align:center;max-width:100%;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open b{
+ font:700 clamp(21px,1.8vw,33px)/1.12 Oswald,sans-serif;overflow-wrap:anywhere;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-player-info>.broadcast-ready{
+ grid-column:1;grid-row:4;text-align:center;font-size:clamp(15px,1.16vw,22px);white-space:normal;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open):has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* Small ballot: no giant UI frame obscuring the beautifully illustrated room.
+   Portrait silhouettes stay readable over a subtle gradient at the lower edge. */
+.tv:is(.vote,.runoff,.defense) .broadcast-vote .candidates.grid5{
+ border:0!important;border-image:none!important;background:linear-gradient(180deg,transparent 12%,#10191e5c 48%,#10191e8a 92%,transparent)!important;padding:0;
+}
+.tv:is(.vote,.runoff,.defense) .broadcast-vote .candidates.grid5 .broadcast-player{border-bottom-color:#bca16f70}
+.tv .broadcast-verdict .broadcast-expelled{background:linear-gradient(90deg,#121a1e8c,#121a1e24)!important}
+/* The maximum 16-person ballot must fit full twenty-character nicknames
+   without wrapping the bar rows or pushing the last two votes off stage. */
+.tv .broadcast-verdict .broadcast-poll:has(.broadcast-bar:nth-of-type(12)){
+ padding:.45em .58em;gap:.07em;
+}
+.tv .broadcast-verdict .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar{
+ grid-template-columns:1.3em minmax(0,14em) minmax(0,1fr) 2ch;
+ font-size:clamp(16px,1.25vw,23px);line-height:1.04;min-height:1.12em;
+}
+.tv .broadcast-verdict .broadcast-poll:has(.broadcast-bar:nth-of-type(12)) .broadcast-bar strong{
+ overflow-wrap:anywhere;line-height:1.05;font-weight:650;
+}
+/* First-round dossier cards need a true text track for unusually long names
+   and occupations; don't let the picture's implicit row push text out. */
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open)>.broadcast-player{
+ height:min(100%,29em);grid-template-rows:auto auto minmax(min-content,1fr) auto;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-face{
+ width:min(72%,8.3em);max-width:72%;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open{
+ grid-template-rows:auto minmax(min-content,1fr);justify-self:stretch;width:100%;min-width:0;box-sizing:border-box;
+ align-content:center;align-items:center;padding:.3em .12em;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open>div{
+ width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere;align-self:start;
+}
+/* The old winter recap selector carried a six-column layout. Pin the exact
+   first-dossier shot to the same one-column portrait/card frame in both
+   seasonal themes, overriding that legacy selector rather than its content. */
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open)>.broadcast-player{
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(min-content,1fr) auto!important;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-face{
+ grid-column:1!important;grid-row:1!important;width:min(72%,8.3em)!important;max-width:72%!important;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open{
+ grid-column:1!important;grid-row:3!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-open img{
+ width:min(80%,6.75em)!important;height:auto!important;max-height:16vh;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-player-info>strong{
+ grid-column:1!important;grid-row:2!important;justify-self:stretch;
+}
+.tv .broadcast-discussion .broadcast-grid.dossiers.grid5:not(:has(.broadcast-open+.broadcast-open,.broadcast-more)):has(.broadcast-open) .broadcast-player-info>.broadcast-ready{
+ grid-column:1!important;grid-row:4!important;
+}
+
+/* Only the two public illustrations move; their captions stay registered.
+   The transient unlocked prop is an actual themed art asset on the same
+   atlas mount, and cannot affect layout or game state. */
+.tv .broadcast-ability :is(.ability-before,.ability-after){position:relative;overflow:visible}
+.tv .broadcast-ability :is(.ability-before,.ability-after)>img{position:relative;z-index:1;transform-origin:center}
+.tv .broadcast-ability .ability-effect-arrow{position:relative;z-index:0;transform-origin:center}
+.tv .broadcast-ability-takeover .ability-before>.ability-unlock-ghost{
+ position:absolute;z-index:3;top:0;left:50%;pointer-events:none;transform:translateX(-50%);
+}
+.tv .broadcast-ability-takeover .ability-card-illustration{transform-origin:center}
+/* A dedicated illustrated vault becomes the temporary effect shot. Keep the
+   underlying discussion text from ghosting behind the new card and caption. */
+.tv .broadcast-stage>.broadcast-ability-takeover{
+ background:linear-gradient(90deg,#0b1318e8,#10191ddd),url(a/bg_secret_vault.webp) center/cover no-repeat!important;
+}
+.tv[data-theme="new-year"] .broadcast-stage>.broadcast-ability-takeover{
+ background:linear-gradient(90deg,#0b1318e8,#10191ddd),url(/new/a/bg_secret_vault.webp) center/cover no-repeat!important;
+}
