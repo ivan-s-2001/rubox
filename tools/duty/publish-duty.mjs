@@ -8,7 +8,7 @@ const output=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:['
 const git=(cwd,...args)=>output('git',args,cwd);
 function files(root,rel=''){
  const values=[];for(const basename of readdirSync(root)){const p=join(root,basename),name=rel+basename,st=lstatSync(p);if(st.isSymbolicLink())throw Error('Ссылки запрещены: '+name);
- if(st.isDirectory())values.push(...files(p,name+'/'));else if(st.isFile()&&st.size>0&&st.size<95*1024*1024 && /^(?:voice-bank\.json|voice-pools\.json|voice-\d{4}\.bin|events\/index\.json|events\/bunker\.[a-z0-9.-]+\/(?:family|adult)\/[a-f0-9]{64}\.wav)$/.test(name))values.push(name);
+ if(st.isDirectory())values.push(...files(p,name+'/'));else if(st.isFile()&&st.size>0&&st.size<95*1024*1024 && /^(?:voice-bank\.json|voice-pools\.json|stress-provenance\.json|voice-\d{4}\.bin|events\/index\.json|events\/bunker\.[a-z0-9.-]+\/(?:family|adult)\/[a-f0-9]{64}\.wav)$/.test(name))values.push(name);
  else throw Error('Файл банка не разрешён: '+name);
  }return values;
 }

@@ -39,7 +39,8 @@ test('reject incorrect hashes, absent whole recording, and family profanity; no 
 test('published bank auto selected, entire real packed fixture clips decoded, no legacy fallback',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'duty-pool-')); t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const destination=join(dir,'duty'),wavdir=join(dir,'wav');mkdirSync(destination);mkdirSync(wavdir);
- const rows=[...family,...adult];
+ const lead=entry('Посмотрим, что удалось прихватить.'), value=entry('Набор отвёрток и пассатижей.');
+ const rows=[...family,...adult,lead,value];
  // Existing authorized reference WAV is only a deterministic fixture, not a
  // synthesised reading of the text in this test!
  const fixture=readFileSync(new URL('./voicebank/dispatcher/sealed.wav',import.meta.url));
@@ -47,13 +48,23 @@ test('published bank auto selected, entire real packed fixture clips decoded, no
  writeFileSync(join(dir,'plan.json'),JSON.stringify({segments:rows,renders:rows.map(e=>({id:e.audioId,text:e.renderText}))}));
  const pack=spawnSync(process.execPath,[new URL('./pack-voice-bank.mjs',import.meta.url).pathname,join(dir,'plan.json'),wavdir,destination],{encoding:'utf8'});
  assert.equal(pack.status,0,pack.stderr);
- mkdirSync(join(destination,'events'));writeFileSync(join(destination,'events','index.json'),JSON.stringify(index));
+ mkdirSync(join(destination,'events'));writeFileSync(join(destination,'events','index.json'),JSON.stringify({...index,pools:{...index.pools,'bunker.reveal.prefix.baggage':{family:[lead],adult:[]}}}));
  let legacyCalls=0;
  const legacy={split:()=>[{}],render:async()=>{legacyCalls++;return fixture;}};
  const chosen=withDispatcher(legacy,dir);
  const text=chosen.line(discussion,{config:{audience:'family'}});
  assert.ok(family.some(e=>e.text===text));
  assert.equal(readPCM16(await chosen.render(text)).pcm.length,readPCM16(fixture).pcm.length);
+ const composed=chosen.line('bunker.reveal.card-open',{config:{audience:'family'}},'Багаж — '+value.text,'Характеристика: Багаж. '+value.text,{category:'baggage',value:value.text},'Характеристика: Багаж. '+value.text);
+ assert.equal(composed,lead.text+' '+value.text);
+ const f=readPCM16(fixture),combined=readPCM16(await chosen.render(composed));
+ assert.equal(combined.pcm.length,2*f.pcm.length+Math.round(f.rate*lead.pauseMs/1000)*2);
+ const {createBankTTS}=await import('./voice-bank.mjs');
+ const tts=createBankTTS({bank:chosen});tts.setEnabled(true,true);
+ tts.offer({id:'reveal',phaseId:'card',text:composed});
+ for(let i=0;i<100&&!tts.status({tv:true}).mediaId;i++)await new Promise(r=>setTimeout(r,5));
+ assert.equal(tts.status({tv:true}).captionText,composed);
+ assert.ok(tts.status({tv:true}).mediaId);tts.close();
  assert.equal(await chosen.render('Отсутствующая запись.'),null);
  assert.equal(legacyCalls,0);
 });
