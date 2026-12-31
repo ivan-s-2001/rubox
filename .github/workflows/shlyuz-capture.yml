@@ -20,6 +20,12 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
+      - name: Install and verify video encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
       - run: python -u .github/scripts/capture120.py
       - uses: actions/upload-artifact@v4
         if: always()
