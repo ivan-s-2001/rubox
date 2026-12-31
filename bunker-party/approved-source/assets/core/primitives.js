@@ -20,3 +20,11 @@ zig=(x,y,w,h,r=0,col=Y,cl='in',t=.1)=>center(x,y,w,h,rot(r)+bg(col)+dly(t)+'clip
 check=(x,y,s=1,on=true,t=.1,instant=false)=>place(fullArt(on?'ok':'wait',disc(30,30,60,60,on?M:Y,'border:5px solid var(--i);box-shadow:2px 3px 0 var(--i);',on?box(9,8,33,22,'border:solid var(--i);border-width:0 0 9px 9px;transform:rotate(-47deg)'):many(3,j=>disc(13+12*j,25,9,9,I)))),x,y,60,60,s,on?-5:6,instant?'':'in',t),
 pin=(x,y)=>disc(x,y,33,33,R,bk+'box-shadow:1px 6px var(--i),inset 3px 4px #ff956b;'),
 ring=(r,n,c)=>many(n,i=>center(0,0,0,0,rot(i*360/n),c(r,i)))
+
+// A fixed rack of lamps. Slots are counts, never voter identities.
+function lampRack(x,y,width,submitted,eligible,active=false){
+  const n=Math.min(16,Math.max(0,Number(eligible)||0)),lit=Math.min(n,Math.max(0,Number(submitted)||0));
+  return center(x,y,width,39,'',rivet(12,15,14)+rivet(width-21,15,14)+
+    div('lamp-slots',many(n||4,i=>div('lamp-cell'+(i<lit?' is-lit':'')))),
+    'approved-lamp-rack'+(active?' is-locked':''),'aria-hidden="true" data-lit="'+lit+'"');
+}

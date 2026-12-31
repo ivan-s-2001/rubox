@@ -145,7 +145,7 @@ function approvedPlay(v,ctx){
             compactStatus(p,x+step*.31,y+8*s,.8*s,p.ready?'ready':'pending');
           return div('full approved-dossier',body,'','data-player="'+label(p.id)+'" data-more="'+other+'"');
         }).join('')+
-        hand(v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,808,47,-3,.67,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,802,38,M,3,.72,315);
+        hand(v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,808,47,-3,.67,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,802,38,v.submitted>=v.eligible?M:P,3,.72,315);
     }
     case 'vote':case 'runoff':{
       const ids=new Set(v.candidates||[]), open=v.anonymousVote===false, dense=ps.length>8;
@@ -176,7 +176,7 @@ function approvedPlay(v,ctx){
             (candidate&&open?pile(p,x,y,step,s):'');
         }).join('')+
         txt('<span id="timer" aria-label="Время голосования">'+(v.paused?'Пауза':'')+'</span>',800,791,v.paused?80:133,Y,-3,'land',.21,492)+
-        copy('Бюллетени '+count(v.submitted)+' / '+count(v.eligible),339,793,540,54,33,'','fade',.52)+
+        copy('Бюллетени '+count(v.submitted)+' / '+count(v.eligible),339,772,540,54,36,'','fade',.52)+lampRack(339,827,376,v.submitted,v.eligible)+
         copy(open?'Ваш выбор виден всем':'Ваш выбор скрыт',1245,793,540,72,33,'','fade',.52)+
         (ctx.voteConstraintText?copy(label(ctx.voteConstraintText),800,683,1340,50,24,'',''):'')+
         (ability?abilityCompact(ability,1295,dense?58:92,480):'');
@@ -202,7 +202,9 @@ function approvedPlay(v,ctx){
           h(pid,x+(dense?25:38),y,avatarS,-3,'in',.6)+
           center(nameX,y,nameW,step-4,'font-family:head;font-size:'+font+'px;color:var(--i);line-height:1.04;justify-content:center;text-transform:uppercase;',
             '<span class="approved-tally-name" title="'+label(raw)+'">'+label(raw)+'</span>','text')+
-          box(barX,y-Math.min(11,step*.17),count(c)>0?Math.max(4,barW*count(c)/max):0,Math.min(22,step*.34),bg(pid===id?R:'#45847b')+(count(c)>0?'border:2px solid var(--i);':''),'')+
+          box(barX,y-Math.min(11,step*.17),barW,Math.min(22,step*.34),'',
+            count(c)>0?div('approved-tally-fill'+(pid===id?' is-out':''),'',
+              'width:'+100*count(c)/max+'%;--hit:'+(.52+row*.037)+'s;'):'','approved-tally-track')+
           copy(String(c),x+(dense?322:640),y,dense?36:68,step,Math.min(dense?27:40,step*.64),'color:var(--i);font-family:head;',''),
           '', 'data-tally-player="'+label(pid)+'"');
       }).join('');

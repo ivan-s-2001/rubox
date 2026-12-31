@@ -16,17 +16,49 @@ function phoneRosterRow(p, extra='') {
   return '<div class="row phone-person">'+miniAvatar(p.id)+'<div class="phone-person-name"><b>'+nameOf(p.id)+'</b>'+phoneOffline(p.id)+'</div>'+extra+'</div>';
 }
 function avatarSlots(){return [...Array.from({length:16},(_,i)=>i+1),...Object.keys(v?.contentAvatars||{}).map(Number).filter(n=>Number.isInteger(n)&&n>=17&&n<=32).sort((a,b)=>a-b)];}
+function phoneWaiting() {
+  const seat = v.pairing;
+  if (seat) return phonePanel('phone-waiting',phoneHeading('Покажи код ведущему','Возврат в игру','sys03')+
+    '<output class="return-ticket" aria-label="Код нового телефона">'+esc(seat.code)+'</output>'+
+    '<p>Оставь экран открытым. Ведущий выберет твоё имя и введёт эти цифры на своём телефоне.</p>'+
+    '<p class="phone-hint">Код действует две минуты. После подтверждения ты вернёшься в партию автоматически.</p>'+
+    btn('cancel-return','Отменить','wide'));
+  return phonePanel('phone-waiting',phoneHeading('Игра уже идёт','Подключение','sys03')+
+    '<p>Уже играешь? Открой игру в прежнем браузере. Если сменил телефон, запроси код и покажи его ведущему.</p>'+
+    btn('return-code','Вернуть своё место','gold wide phone-primary')+
+    '<p class="phone-hint">Войти впервые получится со следующей партии. Этот экран обновится сам.</p>');
+}
+function lostPlayers() {
+  return v.roster.filter(p=>p.online===false && !p.bot && p.id!==v.mine);
+}
+function phoneReturnMenu() {
+  const lost=lostPlayers();
+  const canScan=Number.isInteger(v.joinQrIndex)&&v.joinQrIndex>=0&&!/^(127\.|localhost$)/.test(location.hostname);
+  return title('Вернуть игрока')+'<p>Пусть игрок откроет игру на новом телефоне и нажмёт «Вернуть своё место».</p>'+
+    (canScan?'<figure class="return-qr"><img src="/qr'+v.joinQrIndex+'?v='+encodeURIComponent(location.origin)+'" alt="Вход в игру"><figcaption>'+esc(location.host)+'</figcaption></figure>':'')+
+    '<div class="return-players">'+(lost.length?'<h3>Чьё место вернуть?</h3>'+join(lost.map(p=>
+      phoneRosterRow(p,btn('pair:'+p.id,'Выбрать','gold'))))+
+      '<p class="hint">Сверь имя и портрет с владельцем. Новый телефон получит все его карты.</p>':
+      '<p class="hint">Все на связи. Если кто-то сменил телефон, закройте игру на старом и подождите 10–12 секунд.</p>')+'</div>';
+}
+function phonePairInput(id) {
+  return title('Новый телефон')+phoneRosterRow({id})+
+    '<label class="pair-label" for="pair-digits">Код с экрана этого игрока</label>'+
+    '<input id="pair-digits" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="6" placeholder="6 цифр">'+
+    btn('pair-check:'+id,'Проверить и продолжить','gold wide phone-primary')+btn('return-menu','Назад','wide');
+}
 function phoneLobby() {
   if (!v.mine) {
     if (ps.length >= 16) return phonePanel('phone-join',phoneHeading('Все места заняты','16 из 16','sys06')+'<p>В комнате уже 16 игроков. Если ты уже участник, открой игру в прежнем браузере или старой вкладке. После удаления данных сайта прежнее место восстановить нельзя.</p>');
     if (ps.some(p=>p.avatar===av)) { if (draft) note('Портрет заняли. Проверь новый выбор.'); av=avatarSlots().find(n=>!ps.some(p=>p.avatar===n)); }
     return phonePanel('phone-join',phoneHeading('Вход в бункер',v.config.audience==='adult'?'Режим 18+':'Семейный режим','sys03')+'<div class="phone-enrollment"><label for="phone-nickname">Имя участника</label><input id="phone-nickname" aria-label="Твоё имя" enterkeyhint="go" autocomplete="nickname" maxlength="20" placeholder="Как к тебе обращаться?" value="'+esc(draft)+'"><label id="portrait-label">Портрет</label><div class="pick" role="group" aria-labelledby="portrait-label">'+join(avatarSlots().map(n=>btn('av:'+n,photo(n),av===n?'sel':'',ps.some(p=>p.avatar===n)).replace('<button','<button aria-label="'+esc(v.contentAvatars?.[n]?.title||('Портрет '+n))+'" aria-pressed="'+(av===n)+'"')))+'</div></div>'+btn('join','Войти в бункер →','gold wide phone-primary',!av));
   }
-  const count=ps.filter(p=>p.ready).length, all=ps.length>=4&&count===ps.length, mineReady=ready(v.mine);
-  const hint=ps.length<4?'Для старта нужно минимум 4 игрока.':!mineReady?'Нажми «Я готов», когда можно начинать.':!all?'Ждём игроков: '+(ps.length-count):boss?'Все готовы. Можно начинать.':'Игру запускает '+nameOf(v.leader)+'.';
+  const lost=lostPlayers();
+  const count=ps.filter(p=>p.ready&&p.online!==false).length, all=ps.length>=4&&count===ps.length, mineReady=ready(v.mine);
+  const hint=lost.length?'Нет связи · '+lost.map(p=>nameOf(p.id)).join(', ')+(boss?'. Дождись подключения или удали отсутствующих в настройках.':'. Ждём подключения.'):ps.length<4?'Для старта нужно минимум 4 игрока.':!mineReady?'Нажми «Я готов», когда можно начинать.':!all?'Ждём игроков: '+(ps.length-count):boss?'Все готовы. Можно начинать.':'Игру запускает '+nameOf(v.leader)+'.';
   const start=boss?btn('start','Начать игру →','wide '+(all?'gold phone-primary':''),!all):'', bots=boss?botControl():'';
   return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-readiness"><b class="phone-count">Готовы '+count+' из '+ps.length+'</b><div class="phone-progress" role="progressbar" aria-label="Готовность участников" aria-valuemin="0" aria-valuemax="'+ps.length+'" aria-valuenow="'+count+'"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div></div><p class="phone-hint">'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?start+'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(scenarioTitle(chosen)):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>':'')+btn('profile-edit','Сменить имя или аватар','wide phone-secondary approved-profile-link'))+
-  phonePanel('phone-roster',phoneTag('Участники','sys06')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,'<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт')+'</span>')))+'</div>'+btn('help',art('sys05')+'Как играть','wide'))+(bots?phonePanel('phone-testing-tools',bots):'');
+  phonePanel('phone-roster',phoneTag('Участники','sys06')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,'<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+(p.online===false?art('bulb_red'):art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт'))+'</span>')))+'</div>'+btn('help',art('sys05')+'Как играть','wide'))+(bots?phonePanel('phone-testing-tools',bots):'');
 }
 // Lobby identity editor: server remains the authority for unique avatars.
 function approvedProfileEditor(nameValue=person(v.mine).name||''){
@@ -434,7 +466,7 @@ function phoneSceneMotion() {
   const key=[v.gameId,ph,v.rulesGuide?.page,v.introBeat,v.round,v.activeId,v.speakerStage,v.result?.eliminatedId,ph==='vote'||ph==='runoff'?v.ballot:null,Boolean(me?.voteTargetId),!!v.plans?.closed,v.story?.ballot?.id,v.story?.result?.id,Boolean(me?.storyChoiceId),v.story?.pending?.contribution?.optionId].join('|');
   const progress=main.querySelector(".phone-progress span");
   const progressScope=ph==='lobby'?[ph,v.gameId].join('|'):[v.gameId,ph,v.round,v.ballot,v.story?.ballot?.id].join('|');
-  const progressValue=ph==='lobby'?ps.filter(p=>p.ready).length/Math.max(1,ps.length):ph==='story-vote'?(v.story?.ballot?.submitted||0)/Math.max(1,v.story?.ballot?.eligible||0):v.submitted/Math.max(1,v.eligible);
+  const progressValue=ph==='lobby'?ps.filter(p=>p.ready&&p.online!==false).length/Math.max(1,ps.length):ph==='story-vote'?(v.story?.ballot?.submitted||0)/Math.max(1,v.story?.ballot?.eligible||0):v.submitted/Math.max(1,v.eligible);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(progress&&phoneProgressKey===progressScope&&!reduce&&Number.isFinite(progressValue)&&Number.isFinite(phoneProgressValue)&&progressValue!==phoneProgressValue){
     const from=Math.max(0,Math.min(1,phoneProgressValue)),to=Math.max(0,Math.min(1,progressValue));

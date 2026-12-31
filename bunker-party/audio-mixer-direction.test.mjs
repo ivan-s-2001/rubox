@@ -5,7 +5,7 @@ const manifest={enabled:true,phaseMusic:{lobby:'climate',discussion:'anomaly',vo
 function fixture({defer=false,m=manifest,missing=()=>false}={}){
  const sources=[],medias=[],starts=[],fetched=[],pending=[],audios=[],active=new Set(),nodes=[];
  const param=()=>({value:0,cancelAndHoldAtTime(){},linearRampToValueAtTime(v){this.value=v}});
- const gain=()=>{const n={gain:param(),connect(){},disconnectCount:0,disconnect(){this.disconnectCount++},frequency:param(),Q:param(),delayTime:param(),normalize:true};nodes.push(n);return n};
+ const gain=()=>{const n={gain:param(),connect(to){this.output=to},disconnectCount:0,disconnect(){this.disconnectCount++},frequency:param(),Q:param(),delayTime:param(),normalize:true};nodes.push(n);return n};
  class Context{constructor(){this.sampleRate=32000;this.state='running';this.destination={};this.currentTime=0}createGain(){return gain()}createDynamicsCompressor(){return Object.assign(gain(),{threshold:param(),knee:param(),ratio:param(),attack:param(),release:param()})}createMediaElementSource(a){assert(!medias.some(x=>x.a===a),'MediaElementSource may bind once');const n=gain();medias.push({a,n});return n}createConvolver(){return gain()}createBiquadFilter(){return gain()}createDelay(){return gain()}createBuffer(){return {copyToChannel(){}}}
  async decodeAudioData(bin){return {path:bin.path,sampleRate:32000,duration:bin.path.includes('/music-')?20:.6,length:100,numberOfChannels:1,getChannelData:()=>Float32Array.from({length:100},()=>.06)}}
  createBufferSource(){const n={...gain(),loop:false,start(){starts.push({path:this.buffer.path,loop:this.loop});active.add(n)},stop(){active.delete(n);this.onended?.()},finish(){active.delete(n);this.onended?.()}};sources.push(n);return n}
@@ -267,7 +267,7 @@ test('Stage accents use only public deltas and never identify a vote or replay a
  }
 });
 test('Mechanical sounds stay short, taper at both ends, vary, and leave peak headroom',()=>{
- for(const rate of [32000,44100,48000])for(const kind of ['join','switch','mic','slip','tick','last']){
+ for(const rate of [32000,44100,48000])for(const kind of ['interlock','release','replug','join','switch','mic','slip','tick','last']){
    const pcm=accentPCM(kind,rate,387);
    assert.equal(pcm[0],0);
    assert.ok(pcm.at(-1)===0);
@@ -304,4 +304,32 @@ test('A handoff may start under the natural room tail, never under an unfinished
    assert.equal(line.pauseCount,0);
    m.close();
  }
+});
+test('Lobby contact closes exactly once for an online quorum, missed pulses never replay',()=>{
+ const lobby=roster=>({tv:true,phase:'lobby',phaseId:'l',roster});
+ const all=Array.from({length:5},(_,id)=>({id,online:true,ready:true}));
+ const pending=all.map((p,i)=>i===4?{...p,ready:false}:p);
+ const offline=all.map((p,i)=>i===3?{...p,online:false}:p);
+ assert.equal(stageAccent(lobby(pending),lobby(all)),'interlock');
+ assert.equal(stageAccent(lobby(all),lobby(all)),null);
+ assert.equal(stageAccent(lobby(all),lobby(pending)),'release');
+ assert.equal(stageAccent(lobby(all),lobby(offline)),'release');
+ assert.equal(stageAccent(lobby(offline),lobby(all)),'interlock');
+ assert.equal(stageAccent(lobby(offline),lobby(pending)),'replug');
+ assert.notEqual(stageAccent(lobby(pending),lobby(offline)),'interlock');
+ assert.notEqual(stageAccent(lobby(pending),lobby(all.slice(0,3))),'interlock');
+ assert.equal(stageAccent(null,lobby(all)),null);
+});
+test('One speech EQ follows narrator, speaker and discussion only on the music bus',async()=>{
+ const f=fixture(), sync=async(phase,extra={})=>f.mixer.sync({tv:true,gameId:'g',phaseId:phase,phase,...extra});
+ await sync('lobby');
+ const eq=f.nodes.find(n=>n.type==='peaking'&&n.frequency.value===2450);
+ assert.equal(eq.gain.value,0);assert.equal(eq.output,f.nodes[0]);
+ assert.equal(f.nodes.filter(n=>n.output===eq).length,1);
+ assert.equal(f.nodes[2].output,eq);
+ await sync('discussion');assert.equal(eq.gain.value,-2);
+ await sync('reveal',{speakerStage:'speaking'});assert.equal(eq.gain.value,-3);
+ const a=f.mixer.createVoiceElement();await a.play();assert.equal(eq.gain.value,-4);
+ a.pause();await sync('vote');await new Promise(r=>setTimeout(r,1100));
+ assert.equal(eq.gain.value,0);f.mixer.close();
 });

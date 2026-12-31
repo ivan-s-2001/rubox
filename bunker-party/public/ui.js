@@ -245,7 +245,8 @@ function legalAction(a) {
   if(a.type==='story-vote') return phoneCanStoryVote(a.targetId);
   if(a.type==='story-contribute') return typeof phoneCanStoryContribute==='function'&&phoneCanStoryContribute(a.targetId,a.cardId);
   if(a.type==='vote') return !v.paused && me?.canVote && a.targetId!==v.mine && v.candidates?.includes(a.targetId);
-  if(a.type==='kick'||a.type==='transfer') return !!boss && a.targetId!==v.mine && (a.type!=='kick'||ph==='lobby') && v.roster.some(p=>p.id===a.targetId&&(a.type!=='transfer'||!p.bot));
+  if(a.type==='return-seat')return !!boss && ph!=='lobby' && lostPlayers().some(p=>p.id===a.targetId);
+  if(a.type==='kick'||a.type==='transfer') return !!boss && a.targetId!==v.mine && (a.type!=='kick'||ph==='lobby') && v.roster.some(p=>p.id===a.targetId&&(a.type!=='transfer'||(!p.bot&&p.online!==false)));
   if(a.type==='ability') {
     const card=phoneAbilities().find(c=>phoneAbilityId(c)===a.abilityId)||(!a.abilityId?phoneAbilities()[0]:null);
     return !!card?.canUse&&!card.used&&!card.pending&&card.timing!=='queued'&&card.options.some(o=>phoneOptionKey(o)===phoneOptionKey(a));
@@ -264,7 +265,8 @@ function showActionConfirm(a, heading, body, accept, returnTo) {
 function cancelAction() {
   const back=pendingAction?.returnTo,handSnapshot=pendingAction?.handSnapshot;pendingAction=null;
   if(back==='hand'){openPhoneHand(handSnapshot);return;}
-  if(back==='manage'&&boss){show(manage());return;}
+  if(back==='manage'&&boss){show(manage());modal.dataset.menu='manage';return;}
+  if(back==='return-menu'&&boss){openReturnMenu();return;}
   if(back==='host'&&boss){show(title('Ведущий')+controls());modal.dataset.menu='host';return;}
   modal.close();
 }
@@ -299,6 +301,7 @@ function show(t) {
   else modal.removeAttribute('aria-labelledby');
   labelItems(modal);
   if (!modal.open) modal.showModal();
+  if($("#connection").textContent)connectionStatus(true);
   modal.scrollTop = 0;
 }
 function info() {
@@ -414,14 +417,14 @@ function settings() {
 }
 function manage() {
   return (
-    "<h3>Передать ведение</h3>" +
+    '<section class="phone-manage"><h3>'+(ph==="lobby"?"Участники":"Передать ведение")+'</h3>' +
     join(
       v.roster
         .filter((p) => p.id !== v.mine)
         .map((p) =>
           row(
             p,
-            (p.bot===true?"":btn("transfer:" + p.id, "Передать")) +
+            (p.bot===true?"":p.online===false?'<span class="manage-offline">Нет связи</span>':btn("transfer:" + p.id, "Передать")) +
               (ph === "lobby"
                 ? btn(
                     "kick:" + p.id,
@@ -431,8 +434,16 @@ function manage() {
                 : ""),
           ),
         ),
-    )
+    )+'</section>'
   );
+}
+function openReturnMenu(){
+  show(phoneReturnMenu());
+  modal.dataset.menu="return-menu";
+}
+function returnControl(){
+  const count=lostPlayers().length;
+  return btn("return-menu",art("sys03")+"Вернуть игрока"+(count?" · без связи "+count:""),"wide"+(count?" gold":""));
 }
 function botControl(){
   if(!boss||!v.botSettings||ph!=="lobby")return "";
@@ -669,7 +680,7 @@ function tvReactions(box,now) {
   }
 }
 function controls(inline = false) {
-  if(ph==="rules")return inline?"":narrationControl()+audioControl()+btn("manage","Передать ведение","wide");
+  if(ph==="rules")return inline?"":returnControl()+narrationControl()+audioControl()+btn("manage","Передать ведение","wide");
   const next = {
     catastrophe: "Показать бункер",
     shelter: "Перейти к раздаче",
@@ -723,7 +734,7 @@ function controls(inline = false) {
     (ph === "final"
       ? btn("lobby", art("sys13") + "В лобби", "gold wide")
       : advance) +
-    narrationControl() + audioControl() + btn("manage", "Передать ведение", "wide")
+    returnControl() + narrationControl() + audioControl() + btn("manage", "Передать ведение", "wide")
   );
 }
 function labelItems(root) {
@@ -948,13 +959,18 @@ function render(keep = false) {
   const header =
     "<header>" +
     logo +
-    tag(ph === "lobby" ? "Зона сбора" : labels[v.introBeat || ph]) +
+    tag(ph === "lobby" ? "Зона сбора" : !me ? "Пропуск" : labels[v.introBeat || ph]) +
     (v.mine
       ? '<b class="phone-identity">'+miniAvatar(v.mine)+'<span>'+nameOf(v.mine)+'</span>'+(boss?art("sys11"):"")+'</b>'
       : "") +
     "</header>";
   if (ph !== "lobby" && !me) {
-    main.innerHTML = header+phonePanel('phone-waiting',phoneHeading('Игра уже идёт','Подключение','sys03')+'<p>Новые участники смогут войти в следующую партию. Этот экран обновится автоматически.</p><p class="phone-hint">Если ты уже играл, открой игру в прежнем браузере или старой вкладке. После удаления данных сайта или смены браузера вернуть своё место не получится.</p>');
+    const key=[v.roomInstanceId,v.pairing?.code,v.pairing?.expires].join('|');
+    if(main.querySelector('.phone-waiting')?.dataset.waitKey!==key){
+      main.innerHTML = header+phoneWaiting();
+      main.querySelector('.phone-waiting').dataset.waitKey=key;
+      window.approvedPhoneEnhance?.(main,v);
+    }
     return;
   }
   let body = "";
@@ -1069,6 +1085,24 @@ function clock() {
     }
   }
 }
+let unconfirmedAction=false;
+function connectionStatus(lost) {
+  const bar=$("#connection");
+  const message=lost?"Связь с ПК потеряна. Восстанавливаем…":"";
+  if(bar.textContent!==message)bar.textContent=message;
+  let notice=modal.querySelector(".phone-no-network");
+  if(lost&&modal.open&&!notice){
+    notice=document.createElement("div");
+    notice.className="phone-no-network";
+    notice.setAttribute("role","status");
+    notice.textContent=message;
+    modal.prepend(notice);
+  }else if(!lost){
+    notice?.remove();
+    if(unconfirmedAction)note("Связь восстановлена. Проверь, принято ли последнее действие.");
+    unconfirmedAction=false;
+  }
+}
 async function request(action) {
   if (busy || (!action && polling)) return;
   const menuSnapshot={menu:modal.dataset.menu,scroll:modal.scrollTop,focus:document.activeElement?.dataset?.audioLevel};
@@ -1098,10 +1132,15 @@ async function request(action) {
         $("#connection").textContent="Адрес подключения отклонён. Откройте актуальный QR-код на ТВ.";
         return;
       }
-      $("#connection").textContent = "";
-      if (res.status === 204) return;
+      if (res.status === 204) {connectionStatus(false);return;}
       data = await res.json();
+      if(n!==seq)return;
+      connectionStatus(false);
       if (data.error) {
+        if(action?.type==="return-seat"&&boss&&lostPlayers().some(p=>p.id===action.targetId)){
+          show(phonePairInput(action.targetId));
+          modal.dataset.menu="pair";modal.dataset.player=action.targetId;
+        }
         note(data.error);
         return;
       }
@@ -1117,7 +1156,7 @@ async function request(action) {
     const restarted = !!v?.roomInstanceId && !!data.roomInstanceId &&
       v.roomInstanceId !== data.roomInstanceId;
     if (restarted) note("Сервер перезапущен. Начните новую партию.");
-    else if (v?.mine && !data.mine) note("Ты вышел из комнаты. Можно войти снова.");
+    else if (v?.mine && !data.mine) note(data.phase==="lobby"?"Ты вышел из комнаты. Можно войти снова.":"Этот телефон отключён от места игрока.");
     if (
       v?.phase === "discussion" &&
       data.phase === "discussion" &&
@@ -1127,6 +1166,11 @@ async function request(action) {
     )
       note("Сыграна спецкарта. Подтверди готовность заново.");
     const abilityChanged=v?.abilityEvents?.length!==data.abilityEvents?.length;
+    const wasWaiting=!v?.mine&&!!v?.pairing&&data.mine;
+    const codeExpired=v?.pairing&&!data.pairing&&!data.mine&&!action&&v.gameId===data.gameId;
+    const sameParty=v?.gameId&&v.gameId===data.gameId&&v.mine===data.mine&&v.leader===data.leader;
+    const keepPairing=sameParty&&!action&&modal.open&&["return-menu","pair"].includes(modal.dataset.menu);
+    const rosterChanged=modal.open&&(v?.joinQrIndex!==data.joinQrIndex||JSON.stringify(v?.roster)!==JSON.stringify(data.roster));
     const samePhonePhase=!data.tv&&v?.gameId===data.gameId&&v?.phaseId===data.phaseId&&v?.mine===data.mine&&v?.leader===data.leader;
     // Another participant's special card must not dismiss a legal choice.
     // Revalidate the confirmation after installing authoritative state; refresh
@@ -1134,13 +1178,13 @@ async function request(action) {
     const retainedHand=!action&&abilityChanged&&samePhonePhase?phoneHandSnapshot():null;
     const retainAbilityConfirmation=!action&&abilityChanged&&samePhonePhase&&modal.open&&["action-confirm","reveal-confirm","voice-skip"].includes(modal.dataset.menu);
     const keepAudioModal=modal.open&&["audio-settings","audio-preview"].includes(action?.type)&&v?.phaseId===data.phaseId&&v?.mine===data.mine&&v?.leader===data.leader;
-    if (
+    if (!keepPairing && (
       v?.phaseId !== data.phaseId ||
       v?.mine !== data.mine ||
       v?.leader !== data.leader ||
       (action&&!keepAudioModal) ||
       (abilityChanged&&!retainedHand&&!retainAbilityConfirmation)
-    ) {
+    )) {
       modal.close();
       if (
         action?.type === "join" ||
@@ -1154,8 +1198,9 @@ async function request(action) {
         v?.mine !== data.mine ||
         action?.type === "vote" ||
         ["advice","support-plan","close-plans"].includes(action?.type)
-      )
+      ) {
         window.scrollTo(0,0);main.scrollTop=0;
+      }
     }
     const keep =
       !action &&
@@ -1177,6 +1222,22 @@ async function request(action) {
     v = data;
     if(v.phase==="lobby"&&chosen&&!v.scenarioOptions?.includes(chosen))chosen="";
     render(keep);
+    if(wasWaiting)note("Ты снова в игре");
+    if(codeExpired)note("Код больше не действует. Запроси новый.");
+    if(action?.type==="return-seat")note("Место возвращено · "+person(action.targetId).name);
+    if(modal.open&&boss&&rosterChanged){
+      const menu=modal.dataset.menu;
+      if(menu==="return-menu"||menu==="pair"&&!lostPlayers().some(p=>p.id===modal.dataset.player)){
+        openReturnMenu();
+        if(menu==="pair")note("Игрок уже на связи");
+      }else if(menu==="settings"||menu==="manage"){
+        const list=modal.querySelector(".phone-manage");
+        if(list){list.outerHTML=manage();labelItems(modal);}
+      }else if(menu==="host"){
+        const button=modal.querySelector('[data-key="return-menu"]');
+        if(button)button.outerHTML=returnControl();
+      }
+    }
     if(retainedHand&&modal.open)openPhoneHand(retainedHand);
     if(modal.open&&modal.dataset.menu==="reveal-confirm"&&(!pendingReveal||pendingReveal.phaseId!==v.phaseId||!legalRevealCard(pendingReveal.id))){pendingReveal=null;modal.close();note("Карта больше недоступна на этом ходу.");}
     if(modal.open&&modal.dataset.menu==='action-confirm'&&!legalAction(pendingAction?.action)){pendingAction=null;modal.close();note('Действие больше недоступно. Проверь текущий этап.');}
@@ -1216,7 +1277,7 @@ async function request(action) {
       modal.dataset.menu === "host" &&
       boss &&
       ph !== "lobby" &&
-      !!(["vote", "runoff"].includes(ph) && (v.deadline || v.paused)) !==
+      !!(["vote", "runoff", "story-vote"].includes(ph) && (v.deadline || v.paused)) !==
         !!modal.querySelector("[data-key=pause],[data-key=resume]")
     ) {
       show(title("Ведущий") + controls());
@@ -1239,8 +1300,10 @@ async function request(action) {
       }
     }
   } catch (e) {
-    if (n === seq)
-      $("#connection").textContent = "Связь с ПК потеряна. Восстанавливаем…";
+    if (n === seq) {
+      connectionStatus(true);
+      if(action)unconfirmedAction=true;
+    }
     console.warn(e);
   } finally {
     clearTimeout(timeout);
@@ -1253,6 +1316,7 @@ async function request(action) {
 }
 document.onkeydown = (e) => {
   if (e.key === "Enter" && !e.isComposing && e.target.matches("input:not([type=range])")){
+    if(e.target.id==="pair-digits"){e.preventDefault();modal.querySelector('[data-key^="pair-check:"]')?.click();return;}
     if(e.target.id==="profile-name"){e.preventDefault();modal.querySelector("[data-key=profile-save]")?.click();return;}
     main.querySelector("[data-key=join]")?.click();
   }
@@ -1260,6 +1324,7 @@ document.onkeydown = (e) => {
 document.oninput = (e) => {
   if(e.target.matches('input[data-audio-level]')){const el=e.target,out=el.closest('label')?.querySelector('output'),key=el.dataset.audioLevel,n=Number(el.value);if(out)out.value=el.value+'%';if(boss&&v.audioSettings&&Object.hasOwn(audioLabels,key)&&Number.isInteger(n)&&n>=0&&n<=100)queueAudioSettings({[key]:n});return;}
   if (e.target.matches("input,textarea")) e.target.setCustomValidity("");
+  if(e.target.id==="pair-digits"){e.target.value=e.target.value.replace(/\D/g,"");return;}
   if(e.target.id==="profile-name")return;
   if (e.target.matches("input,textarea")) draft = e.target.value;
   if (e.target.matches("textarea") && $("#plan-size")) $("#plan-size").textContent=draft.length+" / 240";
@@ -1331,7 +1396,26 @@ document.onclick = (e) => {
       modal.dataset.menu = "settings";
       return;
     case "manage":
-      return show(manage());
+      show(manage());modal.dataset.menu="manage";return;
+    case "return-menu":
+      if(boss&&ph!=="lobby")openReturnMenu();
+      return;
+    case "pair":
+      if(!boss||!lostPlayers().some(p=>p.id===x))return;
+      show(phonePairInput(x));
+      modal.dataset.menu="pair";modal.dataset.player=x;
+      modal.querySelector("#pair-digits").focus();
+      return;
+    case "pair-check": {
+      const field=modal.querySelector("#pair-digits");
+      if(!field||!/^\d{6}$/.test(field.value)){
+        field?.setCustomValidity("Введи шесть цифр с нового телефона");field?.reportValidity();return;
+      }
+      Object.assign(a,{type:"return-seat",targetId:x,code:field.value,confirm:true});
+      return showActionConfirm(a,"Вернуть место?",phoneRosterRow({id:x})+
+        '<p>Сверь код <b>'+a.code+'</b> на телефоне игрока. Его карты и управление перейдут на этот телефон. Старый доступ закроется.</p>',
+        "Вернуть место","return-menu");
+    }
     case "info":
       return show(info());
     case "hand":
@@ -1525,6 +1609,8 @@ document.onclick = (e) => {
 };
 setInterval(clock, 250);
 setInterval(() => request(), 550);
+window.addEventListener("online",()=>request());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)request();});
 // Cancel a spoken card promptly on start-speech, without speeding all other polls.
 setInterval(() => { if(screenTV && v?.speakerStage==="announcing")request(); }, 150);
 request();

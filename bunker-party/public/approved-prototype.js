@@ -22,6 +22,14 @@ zig=(x,y,w,h,r=0,col=Y,cl='in',t=.1)=>center(x,y,w,h,rot(r)+bg(col)+dly(t)+'clip
 check=(x,y,s=1,on=true,t=.1,instant=false)=>place(fullArt(on?'ok':'wait',disc(30,30,60,60,on?M:Y,'border:5px solid var(--i);box-shadow:2px 3px 0 var(--i);',on?box(9,8,33,22,'border:solid var(--i);border-width:0 0 9px 9px;transform:rotate(-47deg)'):many(3,j=>disc(13+12*j,25,9,9,I)))),x,y,60,60,s,on?-5:6,instant?'':'in',t),
 pin=(x,y)=>disc(x,y,33,33,R,bk+'box-shadow:1px 6px var(--i),inset 3px 4px #ff956b;'),
 ring=(r,n,c)=>many(n,i=>center(0,0,0,0,rot(i*360/n),c(r,i)))
+
+// A fixed rack of lamps. Slots are counts, never voter identities.
+function lampRack(x,y,width,submitted,eligible,active=false){
+  const n=Math.min(16,Math.max(0,Number(eligible)||0)),lit=Math.min(n,Math.max(0,Number(submitted)||0));
+  return center(x,y,width,39,'',rivet(12,15,14)+rivet(width-21,15,14)+
+    div('lamp-slots',many(n||4,i=>div('lamp-cell'+(i<lit?' is-lit':'')))),
+    'approved-lamp-rack'+(active?' is-locked':''),'aria-hidden="true" data-lit="'+lit+'"');
+}
 const approvedAvatarHat1=t=>box(53,26,93,30,bg('#493c39')+bk+'border-radius:18px;',many(2,k=>disc(15+52*k,10,49,42,'linear-gradient(130deg,#99fff3 26%,#263138 27% 64%,#6e938c 65%)',bk+'box-shadow:inset 0 0 0 4px #efb339;')));
 const approvedAvatarHat2=t=>box(79,20,45,38,bg(P)+bk+'border-radius:12px;',box(12,2,9,22,bg(R))+box(5,9,23,9,bg(R)));
 const approvedAvatarHat3=t=>box(19,24,160,50,bg(t)+bk+'border-radius:80px 80px 7px 6px;box-shadow:inset 0 7px #ffec91;',box(50,-19,44,55,bg(t)+bk+'border-radius:10px;border-bottom:0')+box(-14,38,177,20,bg(t)+bk+'border-radius:17px;'));
@@ -925,6 +933,7 @@ function approvedOpening(v,ctx) {
     }).join('');
   };
   if(phase==='lobby'){
+    const ready=roster.filter(p=>p.ready&&p.online!==false).length, launch=n>=4&&ready===n;
     const url=(ctx.urls||v.urls||[])[0]||'';
     const display=String(url).replace(/^https?:\/\//i,'').replace(/\/$/,'');
     const ticket=place(fullArt('invite',all('',bg(P)+bk+sh,'shade')+box(5,359,325,41,'','','haz')+pin(162,-3))+
@@ -941,7 +950,8 @@ function approvedOpening(v,ctx) {
       logo+tag('Останутся не все',535,432,45,P,-4,.59,470,'punch')+dj(1024,322,.81,12,'woosh',.42)+ticket+
       box(0,565,1600,345,'background:linear-gradient(#171625bb,#11111a);border-top:7px solid var(--i);',box(0,0,1600,20,'opacity:.9','','haz'))+
       tag(config.audience==='adult'?'Игра 18+':'Семейная игра',270,564,33,I,-3,.72,307)+
-      tag('Прибыли  '+n+' / 16',800,569,39,Y,1,.75,391)+tag('Готовы  '+roster.filter(p=>p.ready&&p.online!==false).length+' / '+n,1320,565,34,M,3,.8,259)+
+      tag('Прибыли  '+n+' / 16',654,569,37,Y,1,.75,339)+lampRack(1000,571,314,ready,n,launch)+
+      tag(launch?'Все готовы!':'Готовы  '+ready+' / '+n,1320,565,34,launch?M:P,3,.8,265,launch?'approved-lock-label':'in')+
       (n?group(roster):copy('Подключитесь с телефона. Для старта нужно минимум четыре игрока.',800,730,1250,98,40,'','fade',.3));
   }
   if(phase==='rules'){
@@ -1165,7 +1175,7 @@ function approvedPlay(v,ctx){
             compactStatus(p,x+step*.31,y+8*s,.8*s,p.ready?'ready':'pending');
           return div('full approved-dossier',body,'','data-player="'+label(p.id)+'" data-more="'+other+'"');
         }).join('')+
-        hand(v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,808,47,-3,.67,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,802,38,M,3,.72,315);
+        hand(v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,808,47,-3,.67,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,802,38,v.submitted>=v.eligible?M:P,3,.72,315);
     }
     case 'vote':case 'runoff':{
       const ids=new Set(v.candidates||[]), open=v.anonymousVote===false, dense=ps.length>8;
@@ -1196,7 +1206,7 @@ function approvedPlay(v,ctx){
             (candidate&&open?pile(p,x,y,step,s):'');
         }).join('')+
         txt('<span id="timer" aria-label="Время голосования">'+(v.paused?'Пауза':'')+'</span>',800,791,v.paused?80:133,Y,-3,'land',.21,492)+
-        copy('Бюллетени '+count(v.submitted)+' / '+count(v.eligible),339,793,540,54,33,'','fade',.52)+
+        copy('Бюллетени '+count(v.submitted)+' / '+count(v.eligible),339,772,540,54,36,'','fade',.52)+lampRack(339,827,376,v.submitted,v.eligible)+
         copy(open?'Ваш выбор виден всем':'Ваш выбор скрыт',1245,793,540,72,33,'','fade',.52)+
         (ctx.voteConstraintText?copy(label(ctx.voteConstraintText),800,683,1340,50,24,'',''):'')+
         (ability?abilityCompact(ability,1295,dense?58:92,480):'');
@@ -1222,7 +1232,9 @@ function approvedPlay(v,ctx){
           h(pid,x+(dense?25:38),y,avatarS,-3,'in',.6)+
           center(nameX,y,nameW,step-4,'font-family:approved-head;font-size:'+font+'px;color:var(--i);line-height:1.04;justify-content:center;text-transform:uppercase;',
             '<span class="approved-tally-name" title="'+label(raw)+'">'+label(raw)+'</span>','text')+
-          box(barX,y-Math.min(11,step*.17),count(c)>0?Math.max(4,barW*count(c)/max):0,Math.min(22,step*.34),bg(pid===id?R:'#45847b')+(count(c)>0?'border:2px solid var(--i);':''),'')+
+          box(barX,y-Math.min(11,step*.17),barW,Math.min(22,step*.34),'',
+            count(c)>0?div('approved-tally-fill'+(pid===id?' is-out':''),'',
+              'width:'+100*count(c)/max+'%;--hit:'+(.52+row*.037)+'s;'):'','approved-tally-track')+
           copy(String(c),x+(dense?322:640),y,dense?36:68,step,Math.min(dense?27:40,step*.64),'color:var(--i);font-family:approved-head;',''),
           '', 'data-tally-player="'+label(pid)+'"');
       }).join('');

@@ -13,6 +13,7 @@ import {ACTIVE_EXTENSION} from "./content/active-catalog.mjs";
 export {createActiveStudioRecord,validateActiveStudioRecord};
 export {loadVerifiedDutyBank,inspectVerifiedDutyBank} from "./duty-bank-loader.mjs";
 import {serveStaticHttp} from "./runtime/static-http.mjs";
+import {createSeatReturn} from "./runtime/seat-return.mjs";
 import {isLocalAddress,createLanAddresses,routeSourceAddress,chooseHealthyLan,localHttpProbe} from "./runtime/network.mjs";
 import { createNarrator } from "./ai-host.mjs";
 import { createLocalTTS } from "./local-tts.mjs";
@@ -45,6 +46,8 @@ export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP
 // Unjoined browser sessions are disposable. Preserve every joined participant
 // (including those outside the shelter) separately from this bounded guest set.
 const guestTokens = new Set(), MAX_GUEST_SESSIONS = 256;
+const seatReturn = createSeatReturn();
+const OFFLINE_MS = 10000;
 function touchGuest(token){
   guestTokens.delete(token);guestTokens.add(token);
   while(guestTokens.size>MAX_GUEST_SESSIONS){
@@ -52,6 +55,7 @@ function touchGuest(token){
     guestTokens.delete(stale);
     const staleId=sessions.get(stale);
     sessions.delete(stale);
+    seatReturn.forget(stale);
     if(staleId)seen.delete(staleId);
   }
 }
@@ -76,6 +80,27 @@ let s = lobby(undefined,undefined,studio),
 let audioSettings={...DEFAULT_AUDIO},audioPreviewRevision=0,audioPreviewUntil=0;
 let botFast=false, botController=createBotController();
 const seen = new Map();
+function restoreSeat(actorId, action) {
+  const now = Date.now();
+  if (!s.game || actorId !== leader || action.phaseId !== currentPhase() || action.confirm !== true)
+    throw Error("Вернуть место может только ведущий текущей партии");
+  const seat = s.roster.find(p => p.id === action.targetId && !p.bot && p.id !== leader);
+  if (!seat || seat.online !== false || now - (seen.get(seat.id) ?? 0) < OFFLINE_MS)
+    throw Error("Вернуть можно только место игрока без связи");
+  const newToken = seatReturn.take(action.code, s.game.gameId, now);
+  const guestId = sessions.get(newToken);
+  if (!guestTokens.has(newToken) || !guestId || now - (seen.get(guestId) ?? 0) >= OFFLINE_MS)
+    throw Error("Открой игру на новом телефоне и запроси код ещё раз.");
+  // No await between revocation and reassignment. Pending POSTs also check
+  // their original mapping after the body arrives. Game and ballots stay put.
+  for (const [oldToken, id] of sessions) if (id === seat.id) sessions.delete(oldToken);
+  guestTokens.delete(newToken);
+  sessions.set(newToken, seat.id);
+  seen.delete(guestId);
+  seen.set(seat.id, now);
+  seat.online = true;
+  s.revision++;
+}
 const secureRandom = () => randomInt(0, 0x100000000) / 0x100000000;
 // The CSS edition ships without a selected narrator. Voice is an explicit
 // server-side injection only; old files, environment variables and installed
@@ -181,7 +206,7 @@ const leaderTimer = setInterval(() => {
   if(!ip&&refreshUrls()){s.revision++;void refreshInvite().then(changed=>{if(changed)s.revision++;});}
   let onlineChanged = false;
   s.roster = s.roster.map((p) => {
-    const online = p.bot===true || now - (seen.get(p.id) ?? 0) < 10000;
+    const online = p.bot===true || now - (seen.get(p.id) ?? 0) < OFFLINE_MS;
     if (p.online === online) return p;
     onlineChanged = true;
     return { ...p, online };
@@ -331,7 +356,14 @@ const server = http.createServer(async (req, res) => {
             if(gate.active&&a.skipCueId!==undefined&&a.skipCueId!==gate.cueId)throw Error("Началась другая реплика. Подтвердите переход заново.");
             if(gate.active&&a.type!=="rule-skip"&&a.skipNarration!==true)throw Error("Диктор ещё говорит. Дождитесь окончания или выберите «Пропустить озвучку».");
           }
-          if(["bot-add","bot-remove","bot-clear","bot-fast"].includes(a.type)){
+          if (a.type === "return-code" || a.type === "cancel-return") {
+            if (!s.game || !guestTokens.has(token) || a.phaseId !== currentPhase())
+              throw Error("Код доступен на новом телефоне во время партии");
+            if (a.type === "return-code") seatReturn.issue(token, s.game.gameId, Date.now());
+            else seatReturn.forget(token);
+          } else if (a.type === "return-seat") {
+            restoreSeat(id, a);
+          } else if(["bot-add","bot-remove","bot-clear","bot-fast"].includes(a.type)){
             if(id!==leader||!s.roster.some(p=>p.id===id&&p.bot!==true)||view(s).phase!=="lobby"||a.phaseId!==view(s).phaseId)
               throw Error("Боты доступны только ведущему в лобби");
             if(a.type==="bot-add"){
@@ -378,9 +410,9 @@ const server = http.createServer(async (req, res) => {
             if (
               id !== leader ||
               a.phaseId !== view(s).phaseId ||
-              !s.roster.find((p) => p.id === a.targetId && p.bot!==true)
+              !s.roster.find((p) => p.id === a.targetId && p.bot!==true && p.online !== false && p.id !== leader)
             )
-              throw Error("Передача недоступна");
+              throw Error("Передать ведение можно только другому игроку на связи.");
             leader = a.targetId;
             s.revision++;
           } else {
@@ -412,7 +444,9 @@ const server = http.createServer(async (req, res) => {
           if (a.type === "join") {
             Object.assign(s.roster.at(-1), { avatar: a.avatar, online: true });
             guestTokens.delete(token);
+            seatReturn.forget(token);
           }
+          if (a.type === "lobby") seatReturn.clear();
           // A kicked seat is no longer protected by the joined-session cap
           // exemption. Keep immediate rejoin possible, but subject its cookie
           // to the same LRU bound as any other guest. Outside survivors remain
@@ -423,7 +457,8 @@ const server = http.createServer(async (req, res) => {
           if(s.revision!==beforeRevision)observeNarration();
         }
         const mine = !tv && s.roster.some((p) => p.id === id) ? id : null;
-        const stamp=stampFor(tv,id===leader,mine);
+        const pairing = !tv && !mine && s.game ? seatReturn.current(token, s.game.gameId, Date.now()) : null;
+        const stamp=stampFor(tv,id===leader,mine) + (pairing ? "-waiting-"+pairing.expires : "");
         // Poll validators belong to the authenticated projection, not just the room.
         if (req.method === "GET" && !freshSession && req.url === "/api?" + stamp) {
           res.writeHead(204);
@@ -449,6 +484,8 @@ const server = http.createServer(async (req, res) => {
             ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioPreviewRevision,audioPreviewUntil,audioPreviewAvailable,audioChannels:{music:audioManifest.enabled===true,ambience:audioManifest.ambienceEnabled===true,sfx:audioManifest.sfxEnabled===true,voice:tts.status().available,voiceSpace:tts.status().available}}:{}),
             clock: Date.now(),
             urls: tv ? inviteUrls : [],
+            ...(pairing ? {pairing} : {}),
+            ...(mine && mine === leader && s.game ? {joinQrIndex:inviteUrls.indexOf("http://" + req.headers.host)} : {}),
           }),
         );
       }

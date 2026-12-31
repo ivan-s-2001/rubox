@@ -235,7 +235,11 @@ export function stageAccent(old,v){
     v.activeId===old.activeId&&v.order?.includes(v.activeId))return 'mic';
   if(old.phaseId!==v.phaseId)return null;
   if(v.phase==='lobby'&&old.roster&&v.roster){
+    const locked=roster=>roster.length>=4&&roster.every(p=>p.ready&&p.online!==false);
+    if(locked(v.roster)&&!locked(old.roster))return 'interlock';
     if(v.roster.some(p=>!old.roster.some(o=>o.id===p.id)))return 'join';
+    if(v.roster.some(p=>p.online===true&&old.roster.some(o=>o.id===p.id&&o.online===false)))return 'replug';
+    if(locked(old.roster)&&!locked(v.roster))return 'release';
     if(v.roster.some(p=>p.ready&&old.roster.some(o=>o.id===p.id&&!o.ready)))return 'switch';
   }
   if(v.submitted>old.submitted){
@@ -249,7 +253,7 @@ export function stageAccent(old,v){
 // damped modes give the housing its size. Delays follow the CSS contact
 // frames (78% of .66 s for the microphone). No timers or downloaded clips.
 export function accentPCM(kind,rate,seed=1){
-  const seconds={join:.34,switch:.16,slip:.47,mic:.65,tick:.105,last:.18}[kind];
+  const seconds={interlock:.62,release:.29,replug:.27,join:.34,switch:.16,slip:.47,mic:.65,tick:.105,last:.18}[kind];
   if(!Number.isFinite(seconds))throw RangeError('Unknown stage accent');
   const pcm=new Float32Array(Math.ceil(seconds*rate)),tau=Math.PI*2;
   const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2147483648-1);
@@ -277,6 +281,21 @@ export function accentPCM(kind,rate,seed=1){
     strike(at+.011,219,.022,.21*weight);
   }
   switch(kind){
+    case 'interlock':
+      // Ratchet, sliding bolt, then the contact of the two steel stops.
+      // The stop lands with the latches on the lobby's lamp housing.
+      latch(0,.69);rub(.018,.226,110,1420,.49);
+      for(const [i,t] of [.04,.074,.115,.165].entries())latch(t,.21+i*.055);
+      rub(.201,.067,130,3200,.46);latch(.238,1);
+      strike(.244,98,.068,.37);strike(.244,274,.047,.22);
+      strike(.248,781,.038,.115);strike(.257,1934,.041,.067);
+      latch(.313,.37);strike(.318,151,.033,.15);break;
+    case 'release':
+      latch(0,.63);rub(.012,.172,160,1970,.31);
+      strike(.139,312,.026,.21);latch(.161,.42);break;
+    case 'replug':
+      latch(0,.42);rub(.009,.058,660,3900,.22);latch(.078,.65);
+      strike(.082,412,.033,.19);strike(.092,1483,.02,.08);break;
     case 'join':
       strike(0,125,.064,.30);rub(0,.098,170,1150,.38);latch(.056,1);
       strike(.077,906,.043,.15);strike(.077,2313,.023,.09);break;
@@ -308,7 +327,7 @@ function ramp(param,value,time,duration){
   param.linearRampToValueAtTime(value,time+duration);
 }
 export function createAudioMixer({Context=globalThis.AudioContext||globalThis.webkitAudioContext,fetchAudio=globalThis.fetch,makeAudio=()=>new Audio(),manifest={},wait=ms=>new Promise(r=>setTimeout(r,ms)),random=Math.random}={}){
-  let ctx=null,master=null,compressor=null,closed=false,settings={...DEFAULT_AUDIO},scene=null,previous=null,voiceOwner=null,voiceSeq=0,sceneSeq=0,resumeTask=null,activeVoice=null;
+  let ctx=null,master=null,compressor=null,speechEQ=null,closed=false,settings={...DEFAULT_AUDIO},scene=null,previous=null,voiceOwner=null,voiceSeq=0,sceneSeq=0,resumeTask=null,activeVoice=null;
   let cacheBytes=0, sfxActive=null,sfxName=null,sfxAbilityId=null,sfxSeq=0,sfxQuietUntil=0,abilityGame="",playedAbilities=new Set(),deferredAbilities=new Map(),voiceMix=null,roomIR=null,previewAudio=null;
   const pickSfx=createSfxPicker(manifest,random);
   const voiceProfile=['legacy','v2','service'].includes(manifest.voiceProfile)?manifest.voiceProfile:'service';
@@ -322,7 +341,18 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       master=ctx.createGain();master.gain.value=0;
       compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-2;compressor.knee.value=0;compressor.ratio.value=20;compressor.attack.value=.003;compressor.release.value=.15;
       master.connect(compressor);compressor.connect(ctx.destination);
-      for(const b of buses){const n=ctx.createGain();n.gain.value=0;n.connect(master);nodes[b]=n;}
+      for(const b of buses){const n=ctx.createGain();n.gain.value=0;nodes[b]=n;}
+      // Leave the selected voice, ambience and dry impacts untouched. Make
+      // room for consonants in the backing track while someone is speaking.
+      speechEQ=null;
+      if(ctx.createBiquadFilter){
+        const filter=ctx.createBiquadFilter();
+        if(filter?.frequency&&filter.Q&&filter.gain){
+          filter.type='peaking';filter.frequency.value=2450;filter.Q.value=.82;filter.gain.value=0;
+          filter.connect(master);speechEQ=filter;
+        }
+      }
+      for(const b of buses)nodes[b].connect(b==='music'&&speechEQ?speechEQ:master);
       applyLevels(0);
       return true;
     } catch {try{void ctx?.close();}catch{}ctx=null;return false;}
@@ -345,6 +375,10 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     if(!ctx||closed)return;
     const values=levels(),t=ctx.currentTime;
     ramp(master.gain,values.master,t,duration);
+    if(speechEQ){
+      const db=voiceOwner?-4:scene?.playerSpeaking?-3:scene?.conversation?-2:0;
+      ramp(speechEQ.gain,db,t,duration);
+    }
     for(const b of buses)ramp(nodes[b].gain,values[b],t,duration);
     if(voiceMix?.energetic&&!voiceMix.fading)voiceMix.energetic.set(settings,t,duration);
     else if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace,voiceProfile,settings.voiceMetal):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);if(voiceMix.presence)ramp(voiceMix.presence.gain,2.5*settings.voicePresence/100,t,duration);}
@@ -429,6 +463,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     if(accent){fadeTrack(accent,.015);accent=null;}
   }
   function playAccent(kind){
+    if(kind==='interlock'||kind==='release')stopAccent();
     if(!kind||!ctx?.createBuffer||ctx.state!=='running'||closed||settings.muted||!settings.sfx||
       !manifest.sfxEnabled||scene?.paused||sfxName||deferredAbilities.size||accent||
       (voiceOwner&&!(kind==='mic'&&activeVoice?.inTail))||
@@ -436,7 +471,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const pcm=accentPCM(kind,ctx.sampleRate,++accentSeed);
     const buffer=ctx.createBuffer(1,pcm.length,ctx.sampleRate);
     buffer.copyToChannel(pcm,0);
-    const gain=kind==='mic'?1:kind==='tick'?.45:.61;
+    const gain=kind==='mic'?1:kind==='interlock'?.83:kind==='tick'?.45:.61;
     accent=startBuffer('sfx',buffer,gain,false,entry=>{if(accent===entry)accent=null;});
   }
   // Sample the TV's own corrected clock. Don't schedule a second timer,

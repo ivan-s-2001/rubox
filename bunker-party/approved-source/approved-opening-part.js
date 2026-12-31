@@ -38,6 +38,7 @@ function approvedOpening(v,ctx) {
     }).join('');
   };
   if(phase==='lobby'){
+    const ready=roster.filter(p=>p.ready&&p.online!==false).length, launch=n>=4&&ready===n;
     const url=(ctx.urls||v.urls||[])[0]||'';
     const display=String(url).replace(/^https?:\/\//i,'').replace(/\/$/,'');
     const ticket=place(fullArt('invite',all('',bg(P)+bk+sh,'shade')+box(5,359,325,41,'','','haz')+pin(162,-3))+
@@ -54,7 +55,8 @@ function approvedOpening(v,ctx) {
       logo+tag('Останутся не все',535,432,45,P,-4,.59,470,'punch')+dj(1024,322,.81,12,'woosh',.42)+ticket+
       box(0,565,1600,345,'background:linear-gradient(#171625bb,#11111a);border-top:7px solid var(--i);',box(0,0,1600,20,'opacity:.9','','haz'))+
       tag(config.audience==='adult'?'Игра 18+':'Семейная игра',270,564,33,I,-3,.72,307)+
-      tag('Прибыли  '+n+' / 16',800,569,39,Y,1,.75,391)+tag('Готовы  '+roster.filter(p=>p.ready&&p.online!==false).length+' / '+n,1320,565,34,M,3,.8,259)+
+      tag('Прибыли  '+n+' / 16',654,569,37,Y,1,.75,339)+lampRack(1000,571,314,ready,n,launch)+
+      tag(launch?'Все готовы!':'Готовы  '+ready+' / '+n,1320,565,34,launch?M:P,3,.8,265,launch?'approved-lock-label':'in')+
       (n?group(roster):copy('Подключитесь с телефона. Для старта нужно минимум четыре игрока.',800,730,1250,98,40,'','fade',.3));
   }
   if(phase==='rules'){

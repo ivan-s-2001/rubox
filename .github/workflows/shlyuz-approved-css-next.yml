@@ -18,7 +18,7 @@ jobs:
       - name: Verify approved renderer is reproducible
         run: |
           node bunker-party/approved-source/build.mjs
-          git diff --exit-code -- bunker-party/public/approved-prototype.js bunker-party/public/approved-layout.css bunker-party/public/approved-catastrophe-intro.css
+          git diff --exit-code -- bunker-party/public/approved-prototype.js bunker-party/public/approved-prototype.css bunker-party/public/approved-layout.css bunker-party/public/approved-catastrophe-intro.css
       - name: Verify authoring editor is reproducible
         run: |
           node bunker-party/content/build-editor.mjs
@@ -48,6 +48,10 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
       - run: python -m playwright install --with-deps chromium
+      - name: Keep a secret ballot and hand when changing phones
+        run: python bunker-party/phone-return.test.py
+        env:
+          OUT: approved-transfer
       - name: All fixture UI states
         run: python bunker-party/approved-browser.test.py
         env:
@@ -102,3 +106,4 @@ jobs:
             approved-css-only-report.json
             approved-browser-shots
             approved-live
+            approved-transfer

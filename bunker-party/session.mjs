@@ -158,6 +158,8 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   if (host && a.type === "kick" && s.roster.some((x) => x.id === a.targetId))
     return { ...next, roster: s.roster.filter((x) => x.id !== a.targetId) };
   if (host && a.type === "start") {
+    if (s.roster.some(p => p.online === false))
+      throw Error("Не все на связи. Дождись подключения или удали отсутствующих в настройках.");
     if (s.roster.length < 4 || s.roster.some((x) => !x.ready))
       throw Error("Ожидаем готовности всех участников");
     const seed=a.seed??randomUUID();

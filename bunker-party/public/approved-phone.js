@@ -73,10 +73,12 @@
       const section=root.querySelector(".phone-lobby-actions");
       const heading=section?.querySelector(".phone-heading");
       if(heading){
-        const h=heading.querySelector("h2");if(h)h.textContent="Все в сборе?";
+        const h=heading.querySelector("h2");const allReady=people.length>=4&&people.every(p=>p.ready&&p.online!==false);
+        if(h)h.textContent=allReady?"Все готовы!":"Все в сборе?";
         if(!section.querySelector(".approved-lobby-hero")){
           const hero=document.createElement("div");hero.className="approved-lobby-hero";
-          hero.append(portrait(Number(mine.avatar),184),text("b",mine.name));
+          hero.append(portrait(Number(mine.avatar),160),text("b",mine.name));
+          if(mine.ready&&mine.online!==false)hero.append(text("span","Готов","approved-ready-seal"));
           heading.after(hero);
         }
       }

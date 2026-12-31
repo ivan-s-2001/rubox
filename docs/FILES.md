@@ -557,6 +557,8 @@ bunker-party/
 ├── runtime/
 │   ├── network.mjs
 │   ├── network.test.mjs
+│   ├── seat-return.mjs
+│   ├── seat-return.test.mjs
 │   ├── static-http.mjs
 │   └── static-http.test.mjs
 ├── story-design/
@@ -694,6 +696,7 @@ bunker-party/
 ├── phone-actions.test.py
 ├── phone-direction.test.py
 ├── phone-phase-layout.test.py
+├── phone-return.test.py
 ├── phone-special-target.test.py
 ├── prepare-duty-stress.py
 ├── prepare-duty-stress.test.py

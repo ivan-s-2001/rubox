@@ -106,3 +106,16 @@ test('Approved stage: all 47 special events and seven-event queue',()=>{
  assert.equal(queue.after.abilityEvents.length,7);
  for(const e of queue.after.abilityEvents)paint(queue.after,e);
 });
+test('TV readiness strip counts online seats, holds its geometry and respects four-player minimum',()=>{
+ for(const n of [3,4,5,8,16]){
+  const t=makeParty(n,{});
+  const ready=()=>paint(publicSnap(t));
+  assert.match(ready(),new RegExp('data-lit="'+(n-1)+'"'));
+  t.send('p'+n,'ready',{value:true});
+  assert.equal(ready().includes('Все готовы!'),n>=4);
+  t.s.roster[0].online=false;
+  const html=ready();assert(!html.includes('is-locked'));assert(!html.includes('Все готовы!'));
+  assert.equal((html.match(/lamp-cell is-lit/g)||[]).length,n-1);
+  assert.equal((html.match(/lamp-cell/g)||[]).length,n);
+ }
+});

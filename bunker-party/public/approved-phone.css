@@ -715,3 +715,51 @@ body.phone.phone .phone-elimination .phone-turn-person .phone-kicker{display:blo
  body.phone.phone .phone-elimination .phone-turn-person{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center}
  body.phone.phone .phone-elimination .phone-turn-person>div:not(.approved-portrait){justify-items:center}
 }
+
+/* Private new-phone pairing. The large ticket stays on the waiting phone. */
+body.phone.phone .phone-waiting{max-width:100%;margin-top:clamp(16px,7vh,65px)}
+body.phone.phone .phone-waiting .return-ticket{
+ display:block;position:relative;margin:20px auto;padding:10px 0 15px .1em;max-width:305px;
+ background:var(--p);color:var(--i);font:clamp(42px,14vw,64px)/1.2 approved-head,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:.1em;text-align:center;white-space:nowrap;
+ border:4px solid var(--i);box-shadow:3px 6px var(--i);transform:rotate(-1deg);
+}
+.return-ticket::after{
+ content:"";position:absolute;left:8px;right:8px;bottom:5px;height:4px;
+ background:repeating-linear-gradient(115deg,var(--i) 0 8px,var(--y) 8px 16px);
+}
+body.phone.phone dialog .return-qr{width:min(100%,210px);margin:14px auto 22px;text-align:center}
+body.phone.phone dialog .return-qr img{
+ display:block;width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;background:#fff;
+ border:4px solid var(--i);box-shadow:2px 4px var(--i);
+}
+body.phone.phone dialog .return-qr figcaption{
+ margin-top:10px;color:var(--m);font:17px/1.26 approved-bold,sans-serif;overflow-wrap:anywhere;
+}
+body.phone.phone dialog .return-players .row{margin-bottom:10px}
+body.phone.phone dialog .return-players button{flex:none;padding-inline:10px!important}
+body.phone.phone dialog .pair-label{display:block;color:var(--p);font:17px/1.3 approved-bold,sans-serif;margin:20px 0 6px}
+body.phone.phone dialog #pair-digits{
+ width:100%;box-sizing:border-box;min-height:60px;background:var(--p);color:var(--i);text-align:center;
+ letter-spacing:.1em;font:32px/1.1 approved-head,sans-serif;border:3px solid var(--i);margin-bottom:14px;
+}
+body.phone.phone dialog #pair-digits::placeholder{font-size:23px;letter-spacing:normal;color:#574e4d}
+body.phone.phone dialog .manage-offline{font:15px/1.25 approved-bold,sans-serif;color:var(--y)}
+body.phone.phone .phone-lobby-actions .phone-hint{overflow-wrap:anywhere}
+body.phone.phone dialog .phone-no-network{
+ position:sticky;top:0;z-index:6;margin-right:50px;padding:8px;
+ background:#842f24;color:white;font:16px/1.3 approved-bold,sans-serif;
+}
+
+/* Signed-in lobby pass. Keep the primary action close on short phones. */
+body.phone.phone .approved-lobby-hero .approved-ready-seal{position:absolute;z-index:2;right:4%;top:7%;transform:rotate(11deg);color:var(--i);background:var(--m);border:3px solid var(--i);box-shadow:0 3px var(--i),inset 0 0 0 2px var(--m),inset 0 0 0 4px var(--i);padding:7px 12px;font:22px/1 approved-head,Oswald,sans-serif;text-transform:uppercase}
+body.phone.phone .phone-readiness .phone-progress{display:block;width:min(34%,120px);flex:none;height:15px;box-shadow:0 2px var(--i),inset 0 3px #302c3f}
+body.phone.phone .phone-readiness .phone-progress span{display:block;height:100%;box-shadow:inset 0 3px #b8ffdf,inset 0 -2px #298980}
+@media(max-height:740px){
+ body.phone.phone .approved-lobby-hero{margin:4px auto 0}
+ body.phone.phone .approved-lobby-hero :is(.approved-phone-avatar,.approved-portrait){width:clamp(92px,17vh,126px)!important;height:clamp(92px,17vh,126px)!important}
+ body.phone.phone :is(.phone-lobby-actions,.phone-join) .phone-heading>h2{font-size:clamp(29px,5.3vh,39px)!important}
+ body.phone.phone .phone-join .pick{gap:4px}
+ body.phone.phone .phone-join .pick button{min-height:48px;padding:1px!important}
+ body.phone.phone .phone-join .pick .approved-portrait.pic{width:clamp(39px,6.6vh,48px)!important;height:clamp(39px,6.6vh,48px)!important}
+}
