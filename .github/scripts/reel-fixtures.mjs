@@ -8,7 +8,7 @@ const keep=(name,pid,force=false)=>{
  if(frames[name]&&!force)return;
  const v=view(s),seat=pid??v.activeId??ids[0],local=view(s,seat);
  const base={roomInstanceId:'reel-fixture',stamp:'reel-fixture-'+name,leader:'p0',urls:['http://127.0.0.1'],narrator:{enabled:false},narration:{enabled:false,state:'off'},serverNow:1000,clock:1000};
- frames[name]={tv:{...v,...base,tv:true,mine:null},phone:{...local,...base,tv:false,mine:local.me?seat:null}};
+ frames[name]={tv:{...v,...base,tv:true,mine:null},phone:{...local,...base,tv:false,mine:(local.me||v.roster.some(p=>p.id===seat))?seat:null}};
 };
 for(let i=0;i<4;i++){send(player(ids[i]),'join',{value:names[i],avatar:i+1});send(player(ids[i]),'ready',{value:i!==3});}
 send(host,'settings',{value:{rulesGuide:false,specialMode:'off',campVotes:true,audience:'family',storyMode:true,anonymousVote:false}});
@@ -42,8 +42,8 @@ for(let tick=0;tick<800;tick++){
    if(own.me.canVote){
     send(player(p.id),'vote',{targetId:v.candidates.find(id=>id!==p.id)});
     count++;
-    if(v.phase==='vote'&&view(s).phase==='vote'&&count===2)keep('vote-mid',p.id);
-    if(v.phase==='vote'&&view(s).phase==='vote'&&count===4)keep('vote-near',p.id);
+    if(v.phase==='vote'&&view(s).phase==='vote'&&count===2)keep('vote-mid','p0');
+    if(v.phase==='vote'&&view(s).phase==='vote'&&count===4)keep('vote-near','p0');
    }
   }
   if(view(s).phase===v.phase)send(host,'advance',{confirm:true});continue;
