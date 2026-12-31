@@ -12,7 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install --no-save --no-audit --no-fund playwright
-      - run: npx playwright install chromium --with-deps
+      - run: |
+          npx playwright install chromium
+          if ! node -e "require('playwright').chromium.launch().then(b => b.close())"; then
+            npx playwright install-deps chromium
+          fi
       - run: |
           python3 -m http.server 9876 --directory site >/tmp/shlyuz-pages.log 2>&1 &
           node scripts/site-qa.cjs

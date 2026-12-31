@@ -28,3 +28,20 @@ jobs:
       - name: Deploy clean public site only
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check both published download links and release notes
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          version="$(jq -er .version release-manifest.json)"
+          base="https://github.com/$GITHUB_REPOSITORY/releases"
+          exe="$base/download/shlyuz-v$version/Shlyuz-$version-Setup.exe"
+          for attempt in {1..15}; do
+            if curl -fsSL --max-time 15 "${SITE%/}/?build=$GITHUB_SHA" -o /tmp/download-page &&
+              [[ "$(grep -oF "$exe" /tmp/download-page | wc -l)" == 2 ]] &&
+              grep -qF "$base/tag/shlyuz-v$version" /tmp/download-page; then
+              echo "Both public download links and notes verified at $SITE for $version"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
