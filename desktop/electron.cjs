@@ -1,10 +1,14 @@
-const {app,BrowserWindow,dialog,session,Menu}=require('electron');
+const {app,BrowserWindow,dialog,session,Menu,nativeImage}=require('electron');
 const path=require('node:path');
 const fs=require('node:fs');
 const {randomUUID}=require('node:crypto');
 const {pathToFileURL}=require('node:url');
 const {startWithAvailablePort}=require('./launch-port.cjs');
 let server,window,editorWindow,closing=false,contentApi,activePath;
+const appIcon=()=>{const png=path.join(process.resourcesPath,'icon.png');return nativeImage.createFromPath(fs.existsSync(png)?png:path.join(process.resourcesPath,'icon.ico'));};
+const legacyUserData=app.getPath('userData');
+app.setName('Шлюз');
+app.setPath('userData',legacyUserData);
 const activeFile=()=>activePath;
 function readActivePack(){
  try{
@@ -26,8 +30,9 @@ async function restartConfirm(message){
 function restart(){app.relaunch();app.quit();}
 async function openStudio(){
  if(editorWindow&&!editorWindow.isDestroyed()){editorWindow.focus();return;}
- editorWindow=new BrowserWindow({title:'Шлюз · мастерская контента',width:1360,height:880,minWidth:650,minHeight:520,autoHideMenuBar:true,backgroundColor:'#18202c',webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
+ editorWindow=new BrowserWindow({title:'Шлюз · мастерская контента',icon:appIcon(),width:1360,height:880,minWidth:650,minHeight:520,autoHideMenuBar:true,backgroundColor:'#18202c',webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
  const file=path.join(__dirname,'studio','editor.html'),allowed=pathToFileURL(file).href;
+ editorWindow.on('page-title-updated',e=>{e.preventDefault();editorWindow.setTitle('Шлюз · мастерская контента');});
  editorWindow.webContents.setWindowOpenHandler(()=>({action:'deny'}));
  editorWindow.webContents.on('will-navigate',(e,url)=>{if(url!==allowed)e.preventDefault()});
  editorWindow.on('closed',()=>{editorWindow=null;});
@@ -89,8 +94,9 @@ if(!lock){app.quit()}else{
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);
    Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Игра',submenu:[{label:'Подключение телефонов',click:menuAction(showNetworkHelp)},{type:'separator'},{label:'Мастерская контента',click:menuAction(openStudio)},{label:'Импортировать и применить каталог…',click:menuAction(importStudio)},{label:'Экспорт активного каталога…',click:menuAction(exportStudio)},{type:'separator'},{label:'Вернуть базовый каталог…',click:menuAction(resetStudio)},{type:'separator'},{label:'Выход',role:'quit'}]},{label:'Вид',submenu:[{label:'Полноэкранный режим',accelerator:'F11',role:'togglefullscreen'}]}]));
-   window=new BrowserWindow({title:'Шлюз · локальная игра',icon:path.join(process.resourcesPath,'icon.ico'),width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{autoplayPolicy:"no-user-gesture-required",contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
+   window=new BrowserWindow({title:'Шлюз · локальная игра',icon:appIcon(),width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{autoplayPolicy:"no-user-gesture-required",contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
    const allowed=url=>{try{return new URL(url).origin===origin}catch{return false}};
+   window.on('page-title-updated',e=>{e.preventDefault();window.setTitle('Шлюз');});
    window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
    for(const event of ['will-navigate','will-redirect'])window.webContents.on(event,(e,url)=>{if(!allowed(url))e.preventDefault()});
    window.webContents.on('before-input-event',(e,input)=>{if(input.type==='keyDown'&&input.key==='F11'){e.preventDefault();window.setFullScreen(!window.isFullScreen())}else if(input.type==='keyDown'&&input.key==='Escape'&&window.isFullScreen()){e.preventDefault();window.setFullScreen(false)}});

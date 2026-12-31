@@ -758,8 +758,10 @@ bunker-party/
 desktop/
 ├── build/
 │   ├── asset-manifest.json
+│   ├── generate-app-icon.py
 │   ├── INSTALLER-ART.md
-│   └── installer.nsh
+│   ├── installer.nsh
+│   └── verify-branding.ps1
 ├── approved-web.mjs
 ├── electron.cjs
 ├── launch-port.cjs

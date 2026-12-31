@@ -26,7 +26,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: 52859840093
-      # Release 0.8.2: stable, manually selectable LAN invitation.
+      # Release 0.8.4: original CSS vault icon and native Windows branding.
       # The bundled smoke acknowledges the measured accelerated voice duration.
       - name: Verify the exact catalog and reuse the original dry recordings
         shell: pwsh
@@ -44,10 +44,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node bunker-party/verify-duty-desktop.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install pillow playwright
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python desktop/build/generate-app-icon.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm --prefix desktop run dist:win
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $files = @(Get-ChildItem desktop/out -Filter '*Setup.exe')
           if ($files.Count -ne 1) { throw 'Expected a single installer' }
+          & ./desktop/build/verify-branding.ps1 -Installer $files[0].FullName -ExpectedVersion '0.8.4'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-FileHash $files[0].FullName -Algorithm SHA256 | Format-List | Out-File desktop/out/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -59,3 +65,11 @@ jobs:
           overwrite: true
           retention-days: 30
           compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shlyuz-Windows-branding-proof
+          path: |
+            desktop/build/icon.png
+            desktop/build/icon.ico
+          if-no-files-found: error
+          retention-days: 30

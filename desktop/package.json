@@ -1,7 +1,7 @@
 {
-  "name": "rubox-bunker-desktop",
+  "name": "shlyuz-desktop",
   "productName": "Шлюз",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "private": true,
   "main": "electron.cjs",
   "description": "Шлюз: локальная ролевая игра на 4–16 участников",
@@ -40,7 +40,8 @@
         }
       ],
       "signAndEditExecutable": true,
-      "icon": "build/icon.ico"
+      "icon": "build/icon.ico",
+      "executableName": "Шлюз"
     },
     "nsis": {
       "oneClick": false,
@@ -61,12 +62,17 @@
       "uninstallerSidebar": "build/uninstallerSidebar.bmp",
       "include": "build/installer.nsh",
       "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico"
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Шлюз"
     },
     "extraResources": [
       {
         "from": "build/icon.ico",
         "to": "icon.ico"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
       },
       {
         "from": "voicebank",
