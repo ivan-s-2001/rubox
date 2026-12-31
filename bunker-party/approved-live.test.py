@@ -60,8 +60,11 @@ def run(n, pw):
             URL=next((x for x in public_tv.get('urls',[]) if nonloopback(x)), '')
         assert nonloopback(URL) and URL in public_tv.get('urls',[]), ('Missing actual advertised non-loopback LAN URL',URL,public_tv.get('urls'))
         import cv2, numpy as np
-        until(tv,"(url)=>document.querySelector('.approved-stage [data-art=invite] img,.broadcast-join aside img,.home aside img')?.complete&&typeof v!=='undefined'&&v.urls[network]===url",URL,timeout=90000)
-        qr_bytes=tv.locator('.approved-stage [data-art=invite] img,.broadcast-join aside img,.home aside img').screenshot()
+        until(tv,"(url)=>typeof v!=='undefined'&&v.urls[network]===url",URL,timeout=10000)
+        invite=tv.locator('.approved-stage img[alt="QR-код подключения"]')
+        invite.wait_for(state='visible',timeout=10000)
+        invite.evaluate('(img)=>img.decode()')
+        qr_bytes=invite.screenshot(animations='disabled')
         qr_image=cv2.imdecode(np.frombuffer(qr_bytes,np.uint8),cv2.IMREAD_COLOR)
         qr_decoded=cv2.QRCodeDetector().detectAndDecode(qr_image)[0]
         if not qr_decoded:
