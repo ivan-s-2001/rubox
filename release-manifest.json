@@ -1,8 +1,8 @@
 {
-  "version": "0.8.5",
-  "commit": "3fde3d03b84c8370ff0242e3664128ad29b4ed75",
-  "engineRun": 52981149693,
-  "windowsRun": 52981149550,
-  "artifact": 18337355651,
-  "zipSha256": "98889a2c1f68684b2f7547466849d7a3075d2e422768a3fee1ea8e56580863ff"
+  "version": "0.8.6",
+  "commit": "f5dd074f0ad187f4bc2e13b67fe456cfff6ca87d",
+  "engineRun": 52987818036,
+  "windowsRun": 52987818045,
+  "artifact": 18339852098,
+  "zipSha256": "684c0f57eb2e7466a81285a7687c400b865737a72b52fdf71e490ec01201a271"
 }
