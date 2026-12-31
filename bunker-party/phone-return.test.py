@@ -58,6 +58,17 @@ try:
                 return face.width>0 && seal.width>0 && seal.left>=face.right && seal.right<=innerWidth
                   && box('[data-key=start]').bottom<=box('.approved-phone-footer').top}''',timeout=4000)
             snap(host,f'lobby-ready-{w}')
+            # Exercise the entire rotated ink border, including the side next to the portrait.
+            bounds=host.evaluate('''()=>{
+                const seal=document.querySelector('.approved-ready-seal');
+                const box=s=>document.querySelector(s).getBoundingClientRect();
+                seal.style.setProperty('font-size',(parseFloat(getComputedStyle(seal).fontSize)*2)+'px','important');
+                const stamp=seal.getBoundingClientRect(),face=box('.approved-lobby-hero .approved-phone-avatar');
+                const panel=box('.phone-lobby-actions');
+                seal.style.removeProperty('font-size');
+                return [face.left-panel.left,stamp.left-face.right,panel.right-stamp.right];
+            }''')
+            assert min(bounds)>=0,(w,'200% stamp clearance',bounds)
         saved_face=host.locator('.approved-lobby-hero .approved-phone-avatar').element_handle()
         saved_start=host.locator('[data-key=start]').element_handle()
         host.locator('.phone-roster summary').tap()
