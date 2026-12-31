@@ -1,0 +1,45 @@
+name: Shlyuz special-card and finale 120fps
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shlyuz-reels120-special.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        clip: [ability, final]
+    env:
+      CLIP: ${{ matrix.clip }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --depth 1 origin tag shlyuz-v0.8.6
+          git diff --exit-code shlyuz-v0.8.6 HEAD -- bunker-party desktop
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
+      - run: python -u .github/scripts/capture-reels120.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Shlyuz-086-reel120-extra-${{ matrix.clip }}
+          path: reel120-*/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
