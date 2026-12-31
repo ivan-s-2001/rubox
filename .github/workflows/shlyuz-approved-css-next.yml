@@ -49,6 +49,8 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
       - run: python -m playwright install --with-deps chromium
+      - name: Phone layouts, long names and 200% text across phases
+        run: python bunker-party/phone-phase-layout.test.py
       - name: Single stable invitation QR
         run: python bunker-party/network-qr-browser.test.py
       - name: Keep a secret ballot and hand when changing phones
@@ -68,12 +70,11 @@ jobs:
         run: python bunker-party/content/editor.test.py
       - name: Complete catalog editor desktop and phone
         run: python bunker-party/content/studio/editor.test.py
-      - name: Phone touch, focus, and large text across phases
+      - name: Phone touch, focus and direction
         run: |
           python bunker-party/phone-actions.test.py
           python bunker-party/phone-direction.test.py
           python bunker-party/focus-regression.test.py
-          python bunker-party/phone-phase-layout.test.py
       - name: Expanded special targeting and generated live cards
         run: |
           python bunker-party/phone-special-target.test.py

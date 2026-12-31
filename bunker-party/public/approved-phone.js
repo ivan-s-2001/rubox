@@ -77,8 +77,10 @@
         if(h)h.textContent=allReady?"Все готовы!":"Все в сборе?";
         if(!section.querySelector(".approved-lobby-hero")){
           const hero=document.createElement("div");hero.className="approved-lobby-hero";
-          hero.append(portrait(Number(mine.avatar),160),text("b",mine.name));
-          if(mine.ready&&mine.online!==false)hero.append(text("span","Готов","approved-ready-seal"));
+          const badge=document.createElement("div");badge.className="approved-lobby-badge";
+          badge.append(portrait(Number(mine.avatar),160));
+          if(mine.ready&&mine.online!==false)badge.append(text("span","Готов","approved-ready-seal"));
+          hero.append(badge,text("b",mine.name));
           heading.after(hero);
         }
       }
