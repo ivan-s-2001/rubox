@@ -2,10 +2,14 @@ name: Publish verified Shlyuz 0.8.1 installer
 on:
   push:
     branches: [gh-pages]
+    paths: ['.github/workflows/publish-shlyuz.yml']
   workflow_dispatch:
 permissions:
   actions: read
   contents: write
+concurrency:
+  group: shlyuz-verified-release
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
