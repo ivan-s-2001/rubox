@@ -507,6 +507,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   function setSettings(patch){
     const clean=validatedAudioPatch(patch);if(Object.entries(clean).every(([k,v])=>settings[k]===v))return;
     settings={...settings,...clean};applyLevels(.08);
+    if(previewAudio&&(settings.muted||!settings.master||!settings.voice))stopVoicePreview();
     if(settings.muted||settings.sfx===0){stopSfx();flushMutedAbilities();}
   }
   async function sync(v,visibleAbilityId=null){
@@ -549,7 +550,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const a=makeAudio(),originalPlay=a.play.bind(a),originalPause=a.pause.bind(a);
     const owner=++voiceSeq;let source=null,active=false,serial=0,chain=[],tailTimer=0,fadeTimer=0;
     function wire(){
-      source??=ctx.createMediaElementSource(a);if(!manifest.voiceProfile&&ctx.createOscillator&&ctx.createWaveShaper&&ctx.createDelay){const energetic=wireEnergeticVoice(ctx,source,nodes.voice);voiceMix={owner,energetic};return;}const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=voiceProfile==='legacy'?1:VOICE_CORE_GAIN;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null,presence=null;
+      source??=ctx.createMediaElementSource(a);if(!manifest.voiceProfile&&ctx.createOscillator&&ctx.createWaveShaper&&ctx.createDelay){try{const energetic=wireEnergeticVoice(ctx,source,nodes.voice);voiceMix={owner,energetic};return;}catch{/* Partial native DSP is disposed; the service graph keeps the line intelligible. */}}const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=voiceProfile==='legacy'?1:VOICE_CORE_GAIN;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null,presence=null;
       try{if(ctx.createConvolver&&ctx.createBuffer&&ctx.createBiquadFilter){
         const filter=(type,hz)=>{const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=hz;chain.push(f);return f;};
         const bh=filter('highpass',serviceVoice?175:250),bl=filter('lowpass',serviceVoice?5300:3500),peak=filter('peaking',serviceVoice?2100:1600);peak.gain.value=serviceVoice?1.8:2.4;peak.Q.value=1;band=ctx.createGain();chain.push(band);source.connect(bh);bh.connect(bl);bl.connect(peak);peak.connect(band);band.connect(sum);
@@ -560,7 +561,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       }}catch{for(const n of chain.slice(2))try{n.disconnect();}catch{}chain=chain.slice(0,2);wet=null;band=null;reflection=null;presence=null;if(serviceVoice){try{sum.disconnect();sum.connect(nodes.voice);}catch{}}}
       voiceMix={owner,dry,band,wet,reflection,presence};
     }
-    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){voiceMix.energetic?.stop();for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}if(chain.length){try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];}if(activeVoice?.owner===owner)activeVoice=null;if(previewAudio===a)previewAudio=null;releaseVoice(owner);};
+    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){voiceMix.energetic?.stop();for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}if(chain.length){try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];}if(activeVoice?.owner===owner)activeVoice=null;if(previewAudio===a)previewAudio=null;if(preview){try{a.removeAttribute?.('src');a.load?.();}catch{}}releaseVoice(owner);};
     // Natural speech ending leaves the room response time to decay. Any explicit
     // pause/cancel still disconnects every node immediately, including tail.
     a.addEventListener('ended',()=>{
@@ -576,12 +577,13 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     });a.addEventListener('error',()=>{if(active||chain.length)cleanup();});
     a.play=async()=>{
       const generation=++serial;if(closed||!(await ensureRunning())||generation!==serial)throw Error('Локальный звук недоступен');
-      if(preview&&(voiceOwner&&!activeVoice?.preview||scene?.playerSpeaking))throw Error('Диктор или игрок уже говорит');
+      if(preview&&(settings.muted||!settings.master||!settings.voice||voiceOwner&&!activeVoice?.preview||scene?.playerSpeaking))throw Error('Диктор или игрок уже говорит');
       if(!preview&&previewAudio)stopVoicePreview();
       stopAccent();
       voiceOwner=owner; // claim before cleanup of older tail, never briefly release duck
       if(activeVoice&&activeVoice.owner!==owner)activeVoice.retire();
-      try{if(!chain.length)wire();}catch(e){cleanup();throw e;}
+      clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;
+      try{if(!chain.length&&voiceMix?.owner!==owner)wire();}catch(e){cleanup();throw e;}
       activeVoice={owner,preview,retire:()=>{cleanup();try{originalPause();}catch{}}};active=true;applyLevels(ATTACK_MS/1000); // current event tail ducks; never start new SFX during speech
       await wait(ATTACK_MS+15);
       if(closed||generation!==serial||!active||voiceOwner!==owner)throw Error('Реплика отменена');
@@ -601,7 +603,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
   }
   function stopVoicePreview(){const a=previewAudio;previewAudio=null;if(a)try{a.pause();}catch{}}
   async function previewVoice(){
-    if(closed||voiceOwner&&!activeVoice?.preview||scene?.playerSpeaking)return false;
+    if(closed||settings.muted||!settings.master||!settings.voice||voiceOwner&&!activeVoice?.preview||scene?.playerSpeaking)return false;
     stopVoicePreview();const a=createVoiceElement({preview:true});previewAudio=a;a.src='/tts-preview';
     try{await a.play();return previewAudio===a;}catch{if(previewAudio===a)stopVoicePreview();return false;}
   }

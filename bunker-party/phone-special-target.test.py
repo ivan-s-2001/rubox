@@ -63,6 +63,10 @@ try:
    report=p.evaluate('([a,b])=>{v=b;rememberPrivateAbility(a,b);return phonePrivateAbility()}',[gift,gift_after]);assert 'Секретное распоряжение' in report and 'Отменено другим участником' in report
    # Public ban state suppresses the vote action and gives its owner a clear reason.
    vote=copy.deepcopy(next(x['phoneHost'] for x in party['states'] if x['tag'].startswith('vote-')));vote['me']['canVote']=False;vote['voteConstraints']={'bannedIds':[vote['mine']]};vote['stamp']='fixture-banned';feed(vote);assert 'бюллетень заблокирован спецкартой' in p.locator('main').inner_text();assert not p.locator('main button[data-key^="vote:"]:visible:not(:disabled)').count()
+   queued=copy.deepcopy(vote);queued['paused']=True;queued['me']['abilities']=[{**ability,'pending':True,'timing':'queued','used':False,'canUse':False,'options':[]}]
+   feed(queued);p.evaluate('()=>openPhoneHand()');assert p.locator('[data-key="cancel-ability:fixture-select"]').is_disabled()
+   assert p.get_by_text('Игра на паузе. Отменить можно после её снятия.',exact=True).count()
+   queued['paused']=False;queued['me']['alive']=False;feed(queued);p.evaluate('()=>openPhoneHand()');assert p.locator('[data-key="cancel-ability:fixture-select"]').is_disabled()
    assert p.evaluate('document.documentElement.scrollWidth')<=w and not errors,errors
    print(f'PASS {n} @ {w}: target triples, grouped server choices, private exact selection receipt, stale unavailable, duplicate categories',flush=True)
    p.close()

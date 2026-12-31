@@ -1115,6 +1115,20 @@ function commitPower(g:Game,p:Player,power:AbilityState,option:AbilityOption) {
     g.extraDiscoveries.push(...add);
     discovered.push(...add.map(i=>({round:i+1,text:g.stages[i]})));
   }
+  // The round summary is current public information, not an immutable event
+  // log. A healing or baggage transfer can change a card already displayed
+  // earlier this round. Keep exactly one row with its current owner/value.
+  // Immutable historical effect events remain below for the replay/takeover.
+  if(["heal","removePhobia","stealInventory"].includes(op)){
+    for(const entry of revealed){
+      const index=g.roundCards.findIndex(r=>r.card.id===entry.card.id);
+      if(index<0)g.roundCards.push(entry);
+      else {
+        g.roundCards[index]=entry;
+        g.roundCards=g.roundCards.filter((r,i)=>i===index||r.card.id!==entry.card.id);
+      }
+    }
+  }
   power.used=true;
   delete power.pending;
   delete power.notice;
@@ -1406,10 +1420,13 @@ export function getPublicView(g: Game, roster: Roster) {
         ? g.revealedThisRound.includes(id)
         : votePhase
           ? Object.hasOwn(g.votes, id)
+          : g.phase === "story-vote"
+            ? Boolean(g.story?.ballot&&Object.hasOwn(g.story.ballot.choices,id))
           : g.phase === "threat"
             ? Object.hasOwn(g.advice, id)
             : false;
   const eligible = votePhase ? ballotElectorate(g) :
+    g.phase === "story-vote" ? electorate(g) :
     g.phase === "threat" ||
     ((votePhase || (g.phase === "discussion" && hasVote(g))) && g.campVotes)
       ? g.players

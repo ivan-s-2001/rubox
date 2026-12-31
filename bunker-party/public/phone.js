@@ -78,7 +78,7 @@ function phoneSpecialCard(a){
   const inspected=a.inspectedCards?.length?a.inspectedCards:(a.inspected?[a.inspected]:[]);
   return phonePanel('phone-special'+(a.used?' phone-special-used':queued?' phone-special-queued':can?' phone-special-ready':''),phonePowerArt(a)+phoneTag(status,a.used?'bulb_green':queued?'bulb_amber':can?'w06':'sys10')+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.description)+'</p>'+
     (a.notice?'<p class="phone-notice">'+esc(a.notice)+'</p>':'')+
-    (queued?'<p class="phone-hint">Спецкарта применится в безопасный момент. До этого можно отменить.</p>'+btn('cancel-ability:'+id,'Отменить запланированное','wide'):"")+
+    (queued?'<p class="phone-hint">'+(v.paused?'Игра на паузе. Отменить можно после её снятия.':!me?.alive?'Ты больше не участвуешь в отборе.':'Спецкарта применится в безопасный момент. До этого можно отменить.')+'</p>'+btn('cancel-ability:'+id,'Отменить запланированное','wide',v.paused||!me?.alive):"")+
     (can?phoneAbilityTargets(a)+btn(a.id?'ability:'+id:'ability',trait(7)+(a.timing==="later"?'Запланировать':'Применить'),'gold wide phone-primary'):"")+
     join(inspected.filter(x=>x?.card&&!(phoneAbilityReceipt?.inspected?.some(y=>y.card.id===x.card.id)&&phoneAbilityReceipt.gameId===v.gameId&&phoneAbilityReceipt.round===v.round)).map(x=>'<div class="phone-inspected">'+phoneTag('Только для тебя'+(x.targetId?' · '+nameOf(x.targetId):''))+phoneCard(x.card,false,true)+'</div>')));
 }
@@ -257,7 +257,7 @@ function phoneStoryCapabilities(story){
 let phoneMapCache=null;
 function phoneStoryMap(story){
   if(!story)return "";
-  const key=JSON.stringify([v.gameId,v.mine,story.shelterId,story.shelterTitle,story.rooms,story.topology,story.capabilities]);
+  const key=JSON.stringify([v.gameId,v.mine,story.shelterId,story.shelterTitle,story.rooms,story.topology,story.capabilities,story.supplies]);
   if(phoneMapCache?.key===key)return phoneMapCache.html;
   const base=(story.rooms||[]).filter(r=>Number.isInteger(r.x)&&Number.isInteger(r.y)&&r.x>=0&&r.y>=0&&r.x<=20&&r.y<=20);
   const known=new Map(base.map((r,i)=>[r.id,{...r,n:i+1}]));
@@ -278,7 +278,9 @@ function phoneStoryMap(story){
     const supports=(r.support||[]).map(l=>{const room=(story.rooms||[]).find(x=>x.id===l.roomId);return '<li><b>'+esc(room?.title||"Помещение")+'</b> · '+(l.available===false?'Недоступно':'Доступно')+(l.description?' — '+esc(l.description):'')+'</li>';}).join("");
     return '<li class="phone-story-room '+(r.available===true?"available":"unavailable")+'"><span class="phone-story-room-symbol">'+(number?'<b>'+number+'</b>':art(r.secret?"prop09":"sys10","glyph"))+'</span><div><h3>'+esc(r.title)+'</h3><span class="phone-story-room-status">'+art(status[1])+status[0]+(story.topology?.entry===r.id?" · Вход":"")+'</span>'+(r.description?'<p>'+esc(r.description)+'</p>':'')+(supports?'<ul class="phone-story-support">'+supports+'</ul>':'')+'</div></li>';
   }));
-  const html='<div class="phone-story-map"><h3>'+esc(story.shelterTitle||"Убежище")+'</h3>'+diagram+phoneStoryCapabilities(story)+'<ul class="phone-story-rooms" aria-label="Помещения и их состояние">'+list+'</ul></div>';
+  const stocks=(story.supplies||[]).filter(r=>Number.isSafeInteger(r.amount)&&Number.isSafeInteger(r.max)&&r.max>0&&r.amount>=0&&r.amount<=r.max);
+  const supplies=stocks.length?'<section class="phone-story-stocks"><h3>Запасы</h3>'+join(stocks.map(r=>'<div class="phone-story-stock"><span>'+esc(r.title)+'</span><b>'+r.amount+' из '+r.max+'</b><div class="phone-stock-meter" role="meter" aria-label="'+esc(r.title)+'" aria-valuemin="0" aria-valuemax="'+r.max+'" aria-valuenow="'+r.amount+'"><span style="width:'+100*r.amount/r.max+'%"></span></div>'+(!r.available?'<small>Сейчас недоступны</small>':'')+'</div>'))+'</section>':'';
+  const html='<div class="phone-story-map"><h3>'+esc(story.shelterTitle||"Убежище")+'</h3>'+diagram+phoneStoryCapabilities(story)+supplies+'<ul class="phone-story-rooms" aria-label="Помещения и их состояние">'+list+'</ul></div>';
   phoneMapCache={key,html};return html;
 }
 function phoneStoryHistory(story){
@@ -307,7 +309,8 @@ function phoneStoryStage(){
     const method=result.method==="tie"?"Равный счёт · решено по правилам":result.method==="abstained"?"Нет голосов · сработал запасной вариант":"Решение группы";
     const total=Object.values(result.counts||{}).filter(n=>Number.isFinite(n)&&n>=0).reduce((a,b)=>a+b,0);
     const count=Number(result.counts?.[result.optionId]);
-    const opened=result.kind==='secret'?(story.rooms||[]).find(r=>r.secret):null;
+    const slot=result.kind==='secret'&&/^secret-slot-\d+$/.test(result.optionId||'')?Number(result.optionId.split('-').at(-1))-1:-1;
+    const opened=result.kind==='secret'?(story.rooms||[]).find(r=>r.secret&&r.slot===slot):null;
     const tally=(result.options||[]).map(o=>'<li><span>'+esc(o.label)+'</span><b>'+Math.max(0,Number(result.counts?.[o.id])||0)+'</b></li>').join("");
     return phonePanel("phone-story phone-story-result",phoneHeading(result.kind==="secret"?"Сектор открыт":"Решение принято",method,"w07")+
       '<article class="phone-story-result-card">'+art(result.kind==="secret"?"prop09":"badge12","ico")+'<h3>'+esc(opened?.title||result.label||"Решение группы")+'</h3><p>'+esc(result.consequence||"")+'</p>'+(Number.isFinite(count)&&total>0?'<b>Голосов за решение: '+count+' из '+total+'</b>':'')+'</article>'+

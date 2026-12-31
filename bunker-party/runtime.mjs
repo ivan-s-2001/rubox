@@ -45,6 +45,16 @@ export async function startServer({ port = 8787, root, ip = process.env.RUBOX_IP
 // Unjoined browser sessions are disposable. Preserve every joined participant
 // (including those outside the shelter) separately from this bounded guest set.
 const guestTokens = new Set(), MAX_GUEST_SESSIONS = 256;
+function touchGuest(token){
+  guestTokens.delete(token);guestTokens.add(token);
+  while(guestTokens.size>MAX_GUEST_SESSIONS){
+    const stale=guestTokens.values().next().value;
+    guestTokens.delete(stale);
+    const staleId=sessions.get(stale);
+    sessions.delete(stale);
+    if(staleId)seen.delete(staleId);
+  }
+}
 const {urls,refresh:refreshUrls}=createLanAddresses({ip,networkInterfaces,getPort:()=>port});
 let s = lobby(undefined,undefined,studio),
   leader = null;
@@ -256,16 +266,7 @@ const server = http.createServer(async (req, res) => {
             "rb=" + token + "; HttpOnly; SameSite=Strict; Path=/",
           );
         }
-        if(guestTokens.has(token)){
-          guestTokens.delete(token);guestTokens.add(token); // refresh LRU position
-          while(guestTokens.size>MAX_GUEST_SESSIONS){
-            const stale=guestTokens.values().next().value;
-            guestTokens.delete(stale);
-            const staleId=sessions.get(stale);
-            sessions.delete(stale);
-            if(staleId)seen.delete(staleId);
-          }
-        }
+        if(guestTokens.has(token))touchGuest(token); // refresh LRU position
         const id = sessions.get(token);
         if (!tv) {
           seen.set(id, Date.now());
@@ -395,6 +396,13 @@ const server = http.createServer(async (req, res) => {
           if (a.type === "join") {
             Object.assign(s.roster.at(-1), { avatar: a.avatar, online: true });
             guestTokens.delete(token);
+          }
+          // A kicked seat is no longer protected by the joined-session cap
+          // exemption. Keep immediate rejoin possible, but subject its cookie
+          // to the same LRU bound as any other guest. Outside survivors remain
+          // roster members and retain their authenticated sessions.
+          if(a.type==="kick"&&s.revision!==beforeRevision&&!s.roster.some(p=>p.id===a.targetId)){
+            for(const [oldToken,oldId] of sessions)if(oldId===a.targetId){touchGuest(oldToken);break;}
           }
           if(s.revision!==beforeRevision)observeNarration();
         }

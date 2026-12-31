@@ -155,8 +155,8 @@ function approvedPlay(v,ctx){
       // branch never builds a path or a target-linked DOM attribute.
       function pile(p,x,y,step,s){
         const voters=ps.filter(a=>a.ballotState==='submitted'&&a.ballotTargetId===p.id);
-        const cols=dense?8:Math.min(8,Math.max(4,Math.floor(step/34)));
-        const cell=Math.min(43,(step-7)/cols), rise=dense?24:Math.min(43,cell);
+        const cols=dense?Math.max(1,Math.min(voters.length,voters.length>12?8:6)):Math.min(8,Math.max(1,Math.min(voters.length,Math.floor(step/34))));
+        const cell=Math.min(43,(step-7)/cols), rise=dense?Math.min(34,cell):Math.min(43,cell);
         const top=y+80*s+(dense?49:65);
         return div('full ballot-received-heads',voters.map((a,j)=>{
           const start=positions.get(a.id), row=Math.floor(j/cols), len=Math.min(cols,voters.length-row*cols);
@@ -189,13 +189,28 @@ function approvedPlay(v,ctx){
         hand('Защищайтесь. У вас ещё есть шанс!',800,820,49,-4,.91,1123)+(ability?abilityCompact(ability,1300,91,460):'');
     }
     case 'elimination':{
-      const id=tally.eliminatedId, pairs=Object.entries(tally.counts||{}).filter(([id])=>valid(id)).sort((a,b)=>b[1]-a[1]), max=Math.max(1,...pairs.map(p=>count(p[1]))), step=Math.min(95,419/Math.max(1,pairs.length));
+      const id=tally.eliminatedId, pairs=Object.entries(tally.counts||{}).filter(([id])=>valid(id)).sort((a,b)=>b[1]-a[1]), max=Math.max(1,...pairs.map(p=>count(p[1])));
+      // All candidates stay visible at 16 seats. Two balanced columns avoid
+      // tiny 26-pixel rows; typeset each name inside its own reserved strip.
+      const cols=pairs.length>8?2:1, rows=Math.ceil(pairs.length/cols), step=Math.min(80,442/Math.max(1,rows)), dense=cols===2;
+      const panelW=720, cellW=dense?342:685, nameW=dense?185:255, listTop=113+Math.max(0,(442-rows*step)/2);
+      const rowsArt=pairs.map(([pid,c],j)=>{
+        const col=Math.floor(j/rows), row=j%rows, x=10+col*cellW, y=listTop+row*step;
+        const raw=String(find(pid)?.name||'Участник'), nameX=x+(dense?140:200), avatarS=Math.min(dense?.40:.33,(step-7)/190);
+        const font=approvedTypeSize(raw,nameW-8,step-8,dense?20:28,2,13), barX=x+(dense?239:340),barW=dense?68:235;
+        return div('full approved-tally-row',
+          h(pid,x+(dense?25:38),y,avatarS,-3,'in',.6)+
+          center(nameX,y,nameW,step-4,'font-family:head;font-size:'+font+'px;color:var(--i);line-height:1.04;justify-content:center;text-transform:uppercase;',
+            '<span class="approved-tally-name" title="'+label(raw)+'">'+label(raw)+'</span>','text')+
+          box(barX,y-Math.min(11,step*.17),count(c)>0?Math.max(4,barW*count(c)/max):0,Math.min(22,step*.34),bg(pid===id?R:'#45847b')+(count(c)>0?'border:2px solid var(--i);':''),'')+
+          copy(String(c),x+(dense?322:640),y,dense?36:68,step,Math.min(dense?27:40,step*.64),'color:var(--i);font-family:head;',''),
+          '', 'data-tally-player="'+label(pid)+'"');
+      }).join('');
       return skyline()+all('','background:#16121c76;')+tag(tally.method==='draw'?'Решил жребий':'Решение группы',462,132,42,Y,-5,.27,444)+star(444,421,716,560,I,13,.71,0,'in',.19)+
         h(id,430,395,2.34,8,'up',.12)+n(id,438,586,61,-4,.58,P,480)+
         center(458,707,622,114,rot(-9)+bg(R)+bk+'box-shadow:inset 0 0 0 6px var(--a),inset 0 0 0 10px var(--i);font-size:64px;color:var(--i);animation:stamp .34s cubic-bezier(.2,.8,.2,1) 1.1s both;','На поверхность','text label')+
-        box(840,132,650,630,rot(2)+bg(P)+bk+sh+dly(.4),tag('Итоги голосования',315,30,38,Y,-5,.51,450)+
-          pairs.map(([pid,c],j)=>{let y=106+j*step,s=Math.min(.48,step/180);return h(pid,45,y,s,-4,'in',.6)+copy(nm(pid),180,y,220,step,Math.min(32,step*.7),'justify-content:flex-start;font-family:head;color:var(--i);overflow-wrap:anywhere;','')+box(295,y-step*.2,Math.max(5,235*count(c)/max),Math.max(7,step*.32),bg(pid===id?R:'#45847b')+'border:2px solid var(--i);','')+copy(String(c),575,y,65,step,Math.min(40,step*.7),'color:var(--i);font-family:head;','');}).join('')+
-          copy('Бюллетени: '+count(tally.ballots)+' · учтено: '+pairs.reduce((a,[,c])=>a+count(c),0),315,575,580,55,33,'color:var(--i);','fade',.9),'zip right shade');
+        box(809,132,panelW,630,rot(2)+bg(P)+bk+sh+dly(.4),tag('Итоги голосования',panelW/2-6,30,38,Y,-5,.51,450)+
+          rowsArt+copy('Бюллетени: '+count(tally.ballots)+' · учтено: '+pairs.reduce((a,[,c])=>a+count(c),0),panelW/2-6,575,660,55,33,'color:var(--i);','fade',.9),'zip right shade');
     }
     case 'threat':{
       const question=String(v.scenario?.finalChallenge||v.scenario?.threat||'');

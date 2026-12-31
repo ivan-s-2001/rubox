@@ -539,7 +539,8 @@ bunker-party/
 │   ├── local-tts-tv.js
 │   ├── phone.js
 │   ├── titles.js
-│   └── ui.js
+│   ├── ui.js
+│   └── voice-energetic.js
 ├── qr/
 │   ├── index.js
 │   ├── LICENSE
@@ -658,6 +659,8 @@ bunker-party/
 ├── download-qwen-duty.py
 ├── duty-bank-loader.mjs
 ├── duty-bank-loader.test.mjs
+├── duty-bank-reuse.mjs
+├── duty-bank-reuse.test.mjs
 ├── duty-pools.mjs
 ├── duty-preview-http.test.mjs
 ├── duty-preview-text.mjs
@@ -689,6 +692,7 @@ bunker-party/
 ├── package.json
 ├── phone-actions.test.py
 ├── phone-direction.test.py
+├── phone-phase-layout.test.py
 ├── phone-special-target.test.py
 ├── prepare-duty-stress.py
 ├── prepare-duty-stress.test.py
@@ -699,6 +703,7 @@ bunker-party/
 ├── README.md
 ├── rebrand-fixtures.mjs
 ├── reconnect-stamp.test.mjs
+├── release-rules-audit.test.mjs
 ├── render-duty-bank.py
 ├── render-duty-bank.test.py
 ├── reveal-ui.test.mjs
@@ -720,8 +725,10 @@ bunker-party/
 ├── START.cmd
 ├── studio-voice-plan.mjs
 ├── studio-voice-plan.test.mjs
+├── transport-adversarial.test.mjs
 ├── transport.test.mjs
 ├── tv-ability-fixtures.mjs
+├── tv-direction-audit.test.py
 ├── UX.md
 ├── verify-duty-bank.mjs
 ├── verify-duty-desktop.mjs
@@ -733,13 +740,16 @@ bunker-party/
 ├── voice-bank.mjs
 ├── voice-bank.test.mjs
 ├── voice-category-intros.mjs
+├── voice-energetic-browser.test.py
 ├── voice-gate-http.test.mjs
 ├── voice-gate.mjs
 ├── voice-gate.test.mjs
+├── voice-lifecycle-browser.test.py
 ├── voice-natural.mjs
 ├── voice-phrases.mjs
 ├── voice-reload.test.mjs
 ├── voice-room.test.mjs
+├── voice-speed-http.test.mjs
 └── voice-variety.test.mjs
 desktop/
 ├── build/

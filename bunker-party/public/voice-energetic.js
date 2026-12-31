@@ -4,12 +4,13 @@ export const voicePlaybackRate=(settings={voiceTempo:100})=>1+.24*Math.max(0,Mat
 const clamp=x=>Math.max(0,Math.min(1,x));
 const scaled=(value,mid,max=1.35)=>value<=mid?clamp(value/mid):1+(max-1)*clamp((value-mid)/(100-mid));
 export function wireEnergeticVoice(ctx,source,destination){
-  const nodes=[],running=[],make=(kind,...args)=>{const n=ctx[kind](...args);nodes.push(n);return n;};
+  const nodes=[],running=[],dispose=()=>{try{source.disconnect();}catch{}for(const n of running)try{n.stop();}catch{}for(const n of nodes)try{n.disconnect();}catch{}running.length=nodes.length=0;},make=(kind,...args)=>{const n=ctx[kind](...args);nodes.push(n);return n;};
   const gain=(x=0)=>{const n=make('createGain');n.gain.value=x;return n;};
   const filter=(type,hz,q=.707,g=0)=>{const n=make('createBiquadFilter');n.type=type;n.frequency.value=hz;n.Q.value=q;n.gain.value=g;return n;};
   const route=(...ns)=>{for(let i=1;i<ns.length;i++)ns[i-1].connect(ns[i]);};
   function ctl(values,dt){const b=ctx.createBuffer(1,values.length,ctx.sampleRate);b.copyToChannel(values,0);const n=make('createBufferSource');n.buffer=b;n.loop=true;n.start(dt);running.push(n);return n;}
   function osc(hz,type='sine'){const n=make('createOscillator');n.frequency.value=hz;n.type=type;n.start();running.push(n);return n;}
+  try{
   const output=gain(.88),direct=gain(1),fx=gain(),body=gain(),shifted=gain(1),base=gain(1),dryPitch=gain(1),pitchMix=gain();route(source,direct,output,destination);route(fx,output);
   // Two overlapping delay heads with complementary windows. Delay slope .18
   // lowers pitch ~18% while HTMLMediaElement owns independent speed and end.
@@ -33,5 +34,6 @@ export function wireEnergeticVoice(ctx,source,destination){
   const crush=make('createWaveShaper');crush.curve=Float32Array.from({length:4097},(_,i)=>Math.round((i/2048-1)*40)/40);const burstBand=filter('highpass',500),bd=make('createDelay',.06);bd.delayTime.value=.023;const burst=gain();route(comp,crush,burstBand,bd,burst,burstMix,fx);
   const period=Math.round(ctx.sampleRate*1.52),gate=Float32Array.from({length:period},(_,i)=>{const t=i/ctx.sampleRate;return t>=.18&&t<.265?Math.sin(Math.PI*(t-.18)/.085)**2:0;});ctl(gate,ctx.currentTime).connect(burst.gain);
   const set=(settings,t=ctx.currentTime,duration=.06)=>{const p=scaled(settings.voicePresence,40),m=scaled(settings.voiceMetal,45),s=scaled(settings.voiceSpace,66),amount=clamp(Math.max(p,m,s)),pitchWet=clamp(p*4),params=[[direct,1-amount],[fx,amount],[dryPitch,1-pitchWet],[pitchMix,pitchWet],[body,1-.27*.45*m],[vocMix,.27*m],[ringMix,.15*m],[doubleMix,.06*s],[flangeMix,.07*s],[burstMix,.19*m],...pitchScales.map(node=>[node,p])];for(const [node,v] of params){node.gain.cancelScheduledValues(t);node.gain.setTargetAtTime(v,t,Math.max(.001,duration/3));}};
-  return {set,fade(t=ctx.currentTime,duration=.12){output.gain.cancelScheduledValues(t);output.gain.setTargetAtTime(0,t,duration/5);},stop(){try{source.disconnect(direct);source.disconnect(dryPitch);for(const n of nodes)try{source.disconnect(n);}catch{}}catch{}for(const n of running)try{n.stop();}catch{}for(const n of nodes)try{n.disconnect();}catch{}}};
+  return {set,fade(t=ctx.currentTime,duration=.12){output.gain.cancelScheduledValues(t);output.gain.setTargetAtTime(0,t,duration/5);},stop:dispose};
+  }catch(error){dispose();throw error;}
 }

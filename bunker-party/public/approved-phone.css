@@ -697,3 +697,21 @@ body.phone.phone .phone-schedule{grid-template-columns:repeat(auto-fit,minmax(46
  body.phone.phone .phone-ballot-receipt .approved-icon{animation:sl-pick .42s var(--e) both}
 }
 @keyframes sl-pick{0%{scale:.86;rotate:-12deg}56%{scale:1.12;rotate:7deg}100%{scale:1;rotate:0deg}}
+
+/* Public shelter supplies remain visible after a special-card announcement. */
+body.phone.phone .phone-story-stocks{display:grid;gap:7px;min-width:0}
+body.phone.phone .phone-story-stock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center;padding:8px 10px;background:#282c32;border-left:3px solid var(--m);color:var(--p);min-width:0;overflow-wrap:anywhere}
+body.phone.phone .phone-story-stock>b{color:var(--y)!important;white-space:nowrap}
+body.phone.phone .phone-story-stock>small{grid-column:1/-1;color:var(--p)!important}
+body.phone.phone .phone-stock-meter{grid-column:1/-1;background:var(--i);height:8px;border:1px solid #735b34;overflow:hidden}
+body.phone.phone .phone-stock-meter>span{display:block;height:100%;background:var(--m)}
+/* Phone text and touch rectangles stay straight (the decorative artwork moves). */
+body.phone.phone .phone-heading>h2{transform:none!important;margin-inline:0!important;min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.phone.phone .phone-vote .phone-person:has(.approved-vote-hit){transform:none!important}
+body.phone.phone .phone-elimination .phone-turn-person{box-sizing:border-box!important;max-width:100%;min-width:0;padding-inline:0!important}
+body.phone.phone .phone-elimination .phone-turn-person>div:not(.approved-portrait){width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
+body.phone.phone .phone-elimination .phone-turn-person .phone-kicker{display:block!important;box-sizing:border-box;transform:none!important;overflow-wrap:anywhere;white-space:normal!important}
+@media(max-width:400px){
+ body.phone.phone .phone-elimination .phone-turn-person{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center}
+ body.phone.phone .phone-elimination .phone-turn-person>div:not(.approved-portrait){justify-items:center}
+}

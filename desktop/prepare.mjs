@@ -4,6 +4,7 @@ import { join, dirname } from 'node:path';
 import { build } from 'esbuild';
 import {copyApprovedWeb} from './approved-web.mjs';
 import {inspectVerifiedDutyBank} from '../bunker-party/duty-bank-loader.mjs';
+import {verifyReusedDutyBank} from '../bunker-party/duty-bank-reuse.mjs';
 
 // Package the same LAN application launched by npm start, not the archived
 // Socket.IO/Vite application that used to occupy this desktop wrapper.
@@ -15,7 +16,9 @@ const bankDir=join(desktop,'voicebank');
 await rm(bankDir,{recursive:true,force:true});await mkdir(bankDir,{recursive:true});
 if(process.env.SHLYUZ_DUTY_BANK_DIR){
  const input=process.env.SHLYUZ_DUTY_BANK_DIR,checked=inspectVerifiedDutyBank(input);
- if(process.env.GITHUB_SHA&&checked.profile.sourceCommit!==process.env.GITHUB_SHA)throw Error('Bank source commit differs from installer source');
+ if(process.env.GITHUB_SHA&&checked.profile.sourceCommit!==process.env.GITHUB_SHA){
+  await verifyReusedDutyBank({dir:input,sourceRoot:join(root,'bunker-party'),checked,expectedSource:process.env.SHLYUZ_DUTY_BANK_SOURCE_COMMIT});
+ }
  for(const name of checked.files)await copyFile(join(input,name),join(bankDir,name));
  console.log('Verified new Duty bank:',checked.profile.count,'clips');
 }

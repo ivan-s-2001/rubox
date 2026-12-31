@@ -49,6 +49,9 @@ def run(n,w,h,pw):
   assert st()['introBeat']=='shelter'
   sync(pages[1],st(1));assert pages[1].locator('.phone-story-map-diagram').count()==1
   assert pages[1].locator('.phone-story-rooms>li').count()==len(st(1)['story']['rooms'])
+  for stock in st(1)['story'].get('supplies',[]):
+   item=pages[1].locator('.phone-story-stock').filter(has_text=stock['title']);assert item.get_by_text(f"{stock['amount']} из {stock['max']}",exact=True).count()
+   assert item.locator('[role=meter]').get_attribute('aria-valuenow')==str(stock['amount'])
   assert pages[1].locator('.phone-story-rooms>li').count()>=5
   assert_timer(pages[1],False);shot(pages[1],'shelter')
   for _ in range(3):act(0,'advance')
@@ -138,6 +141,13 @@ def run(n,w,h,pw):
     assert st()['phase']=='story-result'
     sync(receiver,st(clickable));assert receiver.locator('.phone-story-result-card').count()
     assert receiver.get_by_text(st()['story']['result']['consequence'],exact=True).count()
+    if st()['story']['result']['kind']=='secret':
+     result=st()['story']['result'];slot=int(result['optionId'].split('-')[-1])-1
+     selected=next(r for r in st()['story']['rooms'] if r.get('secret') and r.get('slot')==slot)
+     assert receiver.locator('.phone-story-result-card h3').text_content()==selected['title']
+    for stock in st()['story'].get('supplies',[]):
+     if receiver.locator('.phone-story-map-diagram').count():
+      assert receiver.locator('.phone-story-stock').filter(has_text=stock['title']).locator('[role=meter]').get_attribute('aria-valuenow')==str(stock['amount'])
     assert_timer(receiver,False);shot(receiver,f'{stories}-result')
     act(0,'advance',confirm=True)
    elif ph in ('vote','runoff'):

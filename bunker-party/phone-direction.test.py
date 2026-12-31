@@ -48,9 +48,9 @@ try:
    if i==1:p.emulate_media(reduced_motion='reduce')
    patch_page(p);p.on('pageerror',lambda e:errs.append(str(e)));p.on('dialog',lambda d:(native.append(d.message),d.dismiss()));p.goto(URL);sync(i)
   ids=[get(i)['mine'] for i in range(5)]
-  act(0,'narration',value=False);act(0,'settings',value={'rulesGuide':True,'newYear':True,'specialMode':'abilities'})
+  act(0,'narration',value=False);act(0,'settings',value={'rulesGuide':True,'storyMode':False,'specialMode':'abilities'})
   for i in range(5):act(i,'ready',value=True)
-  act(0,'start',scenarioId='ny01')
+  act(0,'start',scenarioId='05')
   saw_role=False;saw_rules=0
   for _ in range(140):
    s=get();ph=s['phase']
@@ -67,7 +67,7 @@ try:
     if a['me']['canReveal']:
      if not saw_role and z==0:
       sync(0);sync(1)
-      assert pages[0].locator('.phone-turn-mine b').text_content()=='Выбери карту'
+      assert pages[0].locator('.phone-turn-mine b').text_content()=='Твой ход'
       assert pages[1].locator('.phone-turn-person b').text_content()=='Выбирает карту'
       saw_role=True
      act(z,'reveal',cardId=next(c['id'] for c in a['me']['cards'] if not c['revealed'] and (s['round']!=1 or c['categoryId']=='profession')))
@@ -86,6 +86,10 @@ try:
   pages[0].set_viewport_size({'width':320,'height':568})
   for i in range(1,5):act(i,'vote',targetId=ids[0])
   assert get()['phase']=='elimination' and get()['result']['eliminatedId']==ids[0]
+  pages[0].reload();sync();assert get()['leader']==ids[0] and not get()['me']['alive']
+  assert pages[0].locator('main [data-key=host]').is_visible()
+  click(0,'host');assert pages[0].locator('dialog[open]').count() and pages[0].locator('dialog [data-key=advance]').is_enabled()
+  click(0,'close')
   for i,name in [(0,'eliminated-320'),(1,'continues-390')]:
    shot(i,name+'-after')
    assert ('Ты выбываешь' if i==0 else 'Ты продолжаешь борьбу') in pages[i].locator('.phone-elimination').text_content()
