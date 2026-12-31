@@ -40,12 +40,7 @@ jobs:
             gh api "repos/$GH_REPO/actions/runs/$id" | jq -e --arg sha "$commit" '.head_sha==$sha and .status=="completed" and .conclusion=="success"'
           done
           gh api "repos/$GH_REPO/actions/artifacts/$artifact" | jq -e --arg sha "$commit" --arg digest "sha256:$digest" --argjson run "$windows" '.expired==false and .digest==$digest and .workflow_run.id==$run and .workflow_run.head_sha==$sha'
-          if gh release view "$tag" --json assets,targetCommitish --jq '.targetCommitish' 2>/dev/null | grep -Fxq "$commit"; then
-            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$exe"; then
-              echo "Exact release already published"
-              exit 0
-            fi
-          fi
+          jq -er '.notes // "Проверенная сборка Windows."' release-manifest.json > "$RUNNER_TEMP/notes.md"
           gh api "repos/$GH_REPO/actions/artifacts/$artifact/zip" > verified.zip
           echo "$digest  verified.zip" | sha256sum -c
           unzip -q verified.zip -d installer
@@ -53,4 +48,16 @@ jobs:
           test -n "$path"
           cd "$(dirname "$path")"
           sha256sum "$exe" > SHA256SUMS.txt
-          gh release create "$tag" --target "$commit" --title "Шлюз $version" --notes "Проверенная сборка Windows. Тесты ядра и Chromium, а также Windows CI успешно. Установите на ПК, подключите телефоны и телевизор к одной локальной сети. Физическая домашняя сеть отдельно не проверена." "$exe" SHA256SUMS.txt
+          if existing="$(gh release view "$tag" --json targetCommitish --jq .targetCommitish 2>/dev/null)"; then
+            [[ "$existing" == "$commit" ]]
+          else
+            gh release create "$tag" --target "$commit" --title "Шлюз $version" --notes-file "$RUNNER_TEMP/notes.md" "$exe" SHA256SUMS.txt
+          fi
+          mkdir -p "$RUNNER_TEMP/release-check"
+          gh release download "$tag" --dir "$RUNNER_TEMP/release-check" --pattern "$exe" --pattern SHA256SUMS.txt
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/release-check/SHA256SUMS.txt"
+          cd "$RUNNER_TEMP/release-check"
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release view "$tag" --json url,isDraft,isPrerelease,targetCommitish
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$tag"
