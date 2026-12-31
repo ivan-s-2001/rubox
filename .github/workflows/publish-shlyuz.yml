@@ -40,7 +40,16 @@ jobs:
             gh api "repos/$GH_REPO/actions/runs/$id" | jq -e --arg sha "$commit" '.head_sha==$sha and .status=="completed" and .conclusion=="success"'
           done
           gh api "repos/$GH_REPO/actions/artifacts/$artifact" | jq -e --arg sha "$commit" --arg digest "sha256:$digest" --argjson run "$windows" '.expired==false and .digest==$digest and .workflow_run.id==$run and .workflow_run.head_sha==$sha'
+          # Tag the release commit containing the manifest. The game and all
+          # packaging inputs must be identical to the already tested revision.
+          gh api "repos/$GH_REPO/compare/$commit...$GITHUB_SHA" | jq -e --arg sha "$commit" '
+            .merge_base_commit.sha == $sha and .behind_by == 0 and
+            (.files | type == "array") and
+            all(.files[]; .status == "modified" and
+              (.filename == "release-manifest.json" or .filename == ".github/workflows/publish-shlyuz.yml"))'
           jq -er '.notes // "Проверенная сборка Windows."' release-manifest.json > "$RUNNER_TEMP/notes.md"
+          echo >> "$RUNNER_TEMP/notes.md"
+          echo "Сборка и проверки выполнены для https://github.com/$GH_REPO/commit/$commit" >> "$RUNNER_TEMP/notes.md"
           gh api "repos/$GH_REPO/actions/artifacts/$artifact/zip" > verified.zip
           echo "$digest  verified.zip" | sha256sum -c
           unzip -q verified.zip -d installer
@@ -48,11 +57,12 @@ jobs:
           test -n "$path"
           cd "$(dirname "$path")"
           sha256sum "$exe" > SHA256SUMS.txt
-          if existing="$(gh release view "$tag" --json targetCommitish --jq .targetCommitish 2>/dev/null)"; then
-            [[ "$existing" == "$commit" ]]
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Existing release, checking its manifest and downloads."
           else
-            gh release create "$tag" --target "$commit" --title "Шлюз $version" --notes-file "$RUNNER_TEMP/notes.md" "$exe" SHA256SUMS.txt
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Шлюз $version" --notes-file "$RUNNER_TEMP/notes.md" "$exe" SHA256SUMS.txt
           fi
+          gh api "repos/$GH_REPO/contents/release-manifest.json?ref=$tag" --jq .content | base64 --decode | cmp - release-manifest.json
           mkdir -p "$RUNNER_TEMP/release-check"
           gh release download "$tag" --dir "$RUNNER_TEMP/release-check" --pattern "$exe" --pattern SHA256SUMS.txt
           cmp SHA256SUMS.txt "$RUNNER_TEMP/release-check/SHA256SUMS.txt"
