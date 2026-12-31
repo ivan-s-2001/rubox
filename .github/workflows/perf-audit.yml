@@ -33,6 +33,21 @@ jobs:
           p.write_text(s)
           PY
           QA_REPORT=motion-transitions.json QA_SAMPLE_MS=1000 python bunker-party/asset-perf.test.py
+      - name: Candidate smoothing versus baseline
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('bunker-party/approved-source/styles/animations/staging.css')
+          s=p.read_text()
+          prev='@keyframes snap{0%,40%{opacity:0}41%,100%{opacity:1}}'
+          assert prev in s
+          s=s.replace(prev,'@keyframes snap{0%,30%{opacity:0}30%{animation-timing-function:cubic-bezier(.22,.62,.3,1)}56%,100%{opacity:1}}')
+          p.write_text(s)
+          PY
+          # Build only the approved CSS asset; build needs repository devDependency.
+          npm ci
+          node bunker-party/approved-source/build.mjs
+          QA_REPORT=motion-candidate.json QA_SCENES=catastrophe,shelter-map,card-reveal,story-ballot,story-results,expulsion-ballot,elimination,final QA_SIZES=1280x720,1920x1080 QA_SAMPLE_MS=1000 python bunker-party/asset-perf.test.py
       - name: Actual mobile renderer with motion enabled
         run: |
           python - <<'PY'
@@ -57,3 +72,4 @@ jobs:
             motion-tv.json
             motion-transitions.json
             motion-phone.jsonl
+            motion-candidate.json
