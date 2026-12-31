@@ -47,18 +47,56 @@ function phonePairInput(id) {
     '<input id="pair-digits" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="6" placeholder="6 цифр">'+
     btn('pair-check:'+id,'Проверить и продолжить','gold wide phone-primary')+btn('return-menu','Назад','wide');
 }
+function lobbyReadiness(){
+  const lost=lostPlayers();
+  const count=ps.filter(p=>p.ready&&p.online!==false).length, all=ps.length>=4&&count===ps.length, mineReady=ready(v.mine);
+  const hint=lost.length?'Нет связи · '+lost.map(p=>nameOf(p.id)).join(', ')+(boss?'. Дождись подключения или удали отсутствующих в настройках.':'. Ждём подключения.'):ps.length<4?'Для старта нужно минимум 4 игрока.':!mineReady?'Нажми «Я готов», когда можно начинать.':!all?'Ждём игроков: '+(ps.length-count):boss?'':'Игру запускает '+nameOf(v.leader)+'.';
+  return {count,all,mineReady,hint};
+}
+function lobbySeatStatus(p){
+  return '<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+(p.online===false?art('bulb_red'):art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт'))+'</span>';
+}
+// Readiness updates from other seats should not tear down the local portrait,
+// disclosure, focus or the listener's controls. Structural edits use full render.
+function patchLobbyReady(previous){
+  const before=previous?.roster;
+  if(!v.mine||previous?.phase!=='lobby'||previous.roomInstanceId!==v.roomInstanceId||
+     previous.phaseId!==v.phaseId||previous.mine!==v.mine||previous.leader!==v.leader||
+     previous.botSettings?.fast!==v.botSettings?.fast||before?.length!==ps.length)return false;
+  const changed=[];
+  for(const [i,p] of ps.entries()){
+    const old=before[i];
+    if(old.id!==p.id||old.name!==p.name||old.avatar!==p.avatar||old.bot!==p.bot||old.online!==p.online)return false;
+    if(old.ready!==p.ready){if(p.id===v.mine)return false;changed.push(i);}
+  }
+  if(!changed.length)return false;
+  const box=main.querySelector('.phone-lobby-actions'),seats=main.querySelectorAll('.phone-roster .phone-roster-status');
+  const bar=box?.querySelector('.phone-progress'),tip=box?.querySelector('.phone-hint'),start=box?.querySelector('[data-key=start]');
+  if(!bar||!tip||seats.length!==ps.length||(boss&&!start))return false;
+  const {count,all,hint}=lobbyReadiness();
+  box.querySelector('.phone-count').textContent='Готовы '+count+' из '+ps.length;
+  bar.setAttribute('aria-valuenow',String(count));
+  bar.firstElementChild.style.width=(100*count/ps.length)+'%';
+  phoneProgressValue=count/ps.length;
+  tip.hidden=!hint;tip.innerHTML=hint;
+  if(start){
+    start.disabled=!all;
+    start.classList.toggle('gold',all);start.classList.toggle('phone-primary',all);
+  }
+  for(const i of changed)seats[i].outerHTML=lobbySeatStatus(ps[i]);
+  window.approvedPhoneEnhance?.(main,v);
+  return true;
+}
 function phoneLobby() {
   if (!v.mine) {
     if (ps.length >= 16) return phonePanel('phone-join',phoneHeading('Все места заняты','16 из 16','sys06')+'<p>В комнате уже 16 игроков. Если ты уже участник, открой игру в прежнем браузере или старой вкладке. После удаления данных сайта прежнее место восстановить нельзя.</p>');
     if (ps.some(p=>p.avatar===av)) { if (draft) note('Портрет заняли. Проверь новый выбор.'); av=avatarSlots().find(n=>!ps.some(p=>p.avatar===n)); }
     return phonePanel('phone-join',phoneHeading('Вход в бункер',v.config.audience==='adult'?'Режим 18+':'Семейный режим','sys03')+'<div class="phone-enrollment"><label for="phone-nickname">Имя участника</label><input id="phone-nickname" aria-label="Твоё имя" enterkeyhint="go" autocomplete="nickname" maxlength="20" placeholder="Как к тебе обращаться?" value="'+esc(draft)+'"><label id="portrait-label">Портрет</label><div class="pick" role="group" aria-labelledby="portrait-label">'+join(avatarSlots().map(n=>btn('av:'+n,photo(n),av===n?'sel':'',ps.some(p=>p.avatar===n)).replace('<button','<button aria-label="'+esc(v.contentAvatars?.[n]?.title||('Портрет '+n))+'" aria-pressed="'+(av===n)+'"')))+'</div></div>'+btn('join','Войти в бункер →','gold wide phone-primary',!av));
   }
-  const lost=lostPlayers();
-  const count=ps.filter(p=>p.ready&&p.online!==false).length, all=ps.length>=4&&count===ps.length, mineReady=ready(v.mine);
-  const hint=lost.length?'Нет связи · '+lost.map(p=>nameOf(p.id)).join(', ')+(boss?'. Дождись подключения или удали отсутствующих в настройках.':'. Ждём подключения.'):ps.length<4?'Для старта нужно минимум 4 игрока.':!mineReady?'Нажми «Я готов», когда можно начинать.':!all?'Ждём игроков: '+(ps.length-count):boss?'Все готовы. Можно начинать.':'Игру запускает '+nameOf(v.leader)+'.';
+  const {count,all,mineReady,hint}=lobbyReadiness();
   const start=boss?btn('start','Начать игру →','wide '+(all?'gold phone-primary':''),!all):'', bots=boss?botControl():'';
-  return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-readiness"><b class="phone-count">Готовы '+count+' из '+ps.length+'</b><div class="phone-progress" role="progressbar" aria-label="Готовность участников" aria-valuemin="0" aria-valuemax="'+ps.length+'" aria-valuenow="'+count+'"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div></div><p class="phone-hint">'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?start+'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(scenarioTitle(chosen)):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>':'')+btn('profile-edit','Сменить имя или аватар','wide phone-secondary approved-profile-link'))+
-  phonePanel('phone-roster',phoneTag('Участники','sys06')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,'<span class="phone-roster-status">'+(v.leader===p.id?art('sys11'):'')+(p.online===false?art('bulb_red'):art(p.ready?'bulb_green':'bulb_off')+(p.ready?'Готов':'Ждёт'))+'</span>')))+'</div>'+btn('help',art('sys05')+'Как играть','wide'))+(bots?phonePanel('phone-testing-tools',bots):'');
+  return phonePanel('phone-lobby-actions',phoneHeading('Лобби',(v.config.audience==='adult'?'18+':'Семейный')+' · '+ps.length+' / 16','sys06')+'<div class="phone-readiness"><b class="phone-count">Готовы '+count+' из '+ps.length+'</b><div class="phone-progress" role="progressbar" aria-label="Готовность участников" aria-valuemin="0" aria-valuemax="'+ps.length+'" aria-valuenow="'+count+'"><span style="width:'+100*count/Math.max(1,ps.length)+'%"></span></div></div>'+'<p class="phone-hint"'+(hint?'':' hidden')+'>'+hint+'</p>'+btn('ready',art(mineReady?'w07':'w06')+(mineReady?'Отменить готовность':'Я готов'),'wide '+(!mineReady?'gold phone-primary':''))+(boss?start+'<div class="phone-host-options">'+btn('stories',chosen?incident(chosen)+esc(scenarioTitle(chosen)):art('sys12')+'Случайная катастрофа','wide')+btn('settings',art('sys08')+'Настройки','wide')+'</div>':'')+btn('profile-edit','Сменить имя или аватар','wide phone-secondary approved-profile-link'))+
+  phonePanel('phone-roster',phoneTag('Участники','sys06')+'<div class="phone-person-list">'+join(ps.map(p=>phoneRosterRow(p,lobbySeatStatus(p))))+'</div>'+btn('help',art('sys05')+'Как играть','wide'))+(bots?phonePanel('phone-testing-tools',bots):'');
 }
 // Lobby identity editor: server remains the authority for unique avatars.
 function approvedProfileEditor(nameValue=person(v.mine).name||''){

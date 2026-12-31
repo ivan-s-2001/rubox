@@ -91,7 +91,7 @@ body.phone.phone .phone-join .pick button{
 body.phone.phone .phone-join .pick button.sel{border-color:var(--m);background:#121119!important}
 body.phone.phone .phone-join .pick button.sel::after{background:var(--m);color:var(--i);border:2px solid var(--i);border-radius:100%}
 body.phone.phone .phone-progress{height:15px;background:#12111c;border:3px solid var(--i);border-radius:0}
-body.phone.phone .phone-progress span{background:var(--m);box-shadow:0 0 8px #66edce55}
+body.phone.phone .phone-progress span{transform-origin:left center;background:var(--m);box-shadow:0 0 8px #66edce55}
 body.phone.phone .phone-count{color:var(--m)!important;font:24px/1.15 approved-head,Oswald,sans-serif!important}
 body.phone.phone :is(.phone-status,.phone-status:has(.hostMenu),.phone-status:not(:has(.hostMenu))){
  background:#12111c!important;border:3px solid var(--i)!important;box-shadow:1px 3px var(--i);color:var(--p);min-height:50px;
@@ -317,12 +317,11 @@ body.phone.phone main>header .phone-identity{display:none!important}
 body.phone.phone .phone-heading .phone-kicker{width:auto!important;max-width:100%;margin-inline:auto;align-self:center;justify-self:center}
 body.phone.phone .phone-heading h2{margin-bottom:8px}
 body.phone.phone .phone-kicker .glyph{display:none!important}
-body.phone.phone .approved-lobby-hero{position:relative;display:grid;place-items:center;gap:0;margin:13px auto 5px}
+body.phone.phone .approved-lobby-hero{--pass-face:clamp(84px,min(40vw,17vh),160px);position:relative;display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);place-items:center;gap:0;margin:13px auto 5px}
 body.phone.phone .approved-lobby-hero::before{content:"";position:absolute;inset:10px -14px 14px;background:#161625;clip-path:polygon(50% 0,58% 17%,82% 4%,79% 27%,99% 34%,82% 47%,100% 67%,78% 69%,88% 94%,61% 83%,49% 100%,37% 83%,13% 96%,22% 68%,0 66%,18% 47%,1% 27%,30% 26%,18% 5%,41% 17%)}
-body.phone.phone .approved-lobby-hero b{z-index:1;position:relative;display:block;max-width:95%;padding:4px 11px;background:var(--y);color:var(--i);border:3px solid var(--i);box-shadow:1px 3px var(--i);font:21px/1.07 approved-head,Oswald,sans-serif;text-transform:uppercase;transform:rotate(-3deg);text-align:center;overflow-wrap:anywhere}
-body.phone.phone .phone-readiness{order:4;display:flex;align-items:center;justify-content:center;gap:6px}
+body.phone.phone .approved-lobby-hero b{z-index:1;position:relative;display:block;box-sizing:border-box;min-width:min(151px,95%);width:max-content;max-width:95%;padding:4px 11px;background:var(--y);color:var(--i);border:3px solid var(--i);box-shadow:1px 3px var(--i);font:21px/1.07 approved-head,Oswald,sans-serif;text-transform:uppercase;transform:rotate(-3deg);text-align:center;overflow-wrap:anywhere}
+body.phone.phone .phone-readiness{display:flex;align-items:center;justify-content:center;gap:6px}
 body.phone.phone .phone-readiness .phone-count{font:18px/1.15 approved-bold,Arial,sans-serif!important;color:var(--y)!important}
-body.phone.phone .phone-readiness .phone-progress{display:none}
 body.phone.phone .approved-fold{color:var(--p);width:100%;border:0;background:transparent}
 body.phone.phone .approved-fold>summary{cursor:pointer;min-height:44px;display:grid;place-items:center;text-align:center;text-decoration:underline;text-underline-offset:4px;font:17px/1.25 approved-bold,Arial,sans-serif;list-style:none}
 body.phone.phone .approved-fold>summary::marker{content:""}
@@ -746,18 +745,22 @@ body.phone.phone dialog #pair-digits{
 body.phone.phone dialog #pair-digits::placeholder{font-size:23px;letter-spacing:normal;color:#574e4d}
 body.phone.phone dialog .manage-offline{font:15px/1.25 approved-bold,sans-serif;color:var(--y)}
 body.phone.phone .phone-lobby-actions .phone-hint{overflow-wrap:anywhere}
+body.phone.phone .phone-lobby-actions .phone-hint[hidden]{display:none!important}
 body.phone.phone dialog .phone-no-network{
  position:sticky;top:0;z-index:6;margin-right:50px;padding:8px;
  background:#842f24;color:white;font:16px/1.3 approved-bold,sans-serif;
 }
 
 /* Signed-in lobby pass. Keep the primary action close on short phones. */
-body.phone.phone .approved-lobby-hero .approved-ready-seal{position:absolute;z-index:2;right:4%;top:7%;transform:rotate(11deg);color:var(--i);background:var(--m);border:3px solid var(--i);box-shadow:0 3px var(--i),inset 0 0 0 2px var(--m),inset 0 0 0 4px var(--i);padding:7px 12px;font:22px/1 approved-head,Oswald,sans-serif;text-transform:uppercase}
+body.phone.phone .approved-lobby-hero :is(.approved-phone-avatar,.approved-portrait){width:var(--pass-face)!important;height:var(--pass-face)!important}
+body.phone.phone .phone-lobby-actions button[data-key=ready].wide:not(.gold){background:#292c3c!important;color:var(--m)!important;font-size:16px!important;min-height:46px;padding:6px 10px}
+body.phone.phone .phone-lobby-actions button[data-key=ready].wide:not(.gold) .approved-icon{display:none}
+body.phone.phone .approved-lobby-hero .approved-ready-seal{position:absolute;z-index:2;left:calc(50% + var(--pass-face) / 2 + 5px);top:15%;width:max-content;white-space:nowrap;transform:rotate(11deg);color:var(--i);background:var(--m);border:3px solid var(--i);box-shadow:0 3px var(--i),inset 0 0 0 2px var(--m),inset 0 0 0 4px var(--i);padding:6px clamp(6px,1.9vw,11px);font:clamp(14px,4.6vw,22px)/1 approved-head,Oswald,sans-serif;text-transform:uppercase}
 body.phone.phone .phone-readiness .phone-progress{display:block;width:min(34%,120px);flex:none;height:15px;box-shadow:0 2px var(--i),inset 0 3px #302c3f}
 body.phone.phone .phone-readiness .phone-progress span{display:block;height:100%;box-shadow:inset 0 3px #b8ffdf,inset 0 -2px #298980}
 @media(max-height:740px){
  body.phone.phone .approved-lobby-hero{margin:4px auto 0}
- body.phone.phone .approved-lobby-hero :is(.approved-phone-avatar,.approved-portrait){width:clamp(92px,17vh,126px)!important;height:clamp(92px,17vh,126px)!important}
+ body.phone.phone .phone-lobby-actions{gap:9px}
  body.phone.phone :is(.phone-lobby-actions,.phone-join) .phone-heading>h2{font-size:clamp(29px,5.3vh,39px)!important}
  body.phone.phone .phone-join .pick{gap:4px}
  body.phone.phone .phone-join .pick button{min-height:48px;padding:1px!important}

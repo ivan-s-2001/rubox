@@ -59,6 +59,14 @@ $exe=[ShlyuzShortcut]::ReadTarget($desktop)
 $info=(Get-Item -LiteralPath $exe).VersionInfo
 if($info.ProductName -ne 'Шлюз' -or $info.FileDescription -notmatch 'Шлюз' -or $info.ProductVersion -notlike "$ExpectedVersion*"){throw "Incorrect EXE version resource: $($info.ProductName), $($info.FileDescription), $($info.ProductVersion)"}
 Check-Icon ([Drawing.Icon]::ExtractAssociatedIcon($exe)) $expected 'Installed EXE'
+# Windows Settings reads the installation entry, independently of EXE metadata.
+$roots=@('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+         'HKCU:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*')
+$installed=@(Get-ItemProperty -Path $roots -ErrorAction SilentlyContinue | Where-Object {
+  $_.DisplayName -match '^Шлюз(?:\s|$)' -and $_.DisplayVersion -like "$ExpectedVersion*" -and $_.UninstallString
+})
+if(-not $installed.Count){throw "Missing installed Shlyuz entry for $ExpectedVersion"}
+Write-Host "Windows Installed apps: $($installed[0].DisplayName) / $($installed[0].DisplayVersion)"
 $proc=Start-Process -FilePath $exe -PassThru
 try {
  $wnd=[IntPtr]::Zero

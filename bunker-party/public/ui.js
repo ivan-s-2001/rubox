@@ -836,6 +836,9 @@ function patchTV(parent, incoming) {
     }
     if(old.nodeType!==Node.ELEMENT_NODE) continue;
     if(old.id==="timer" || old.id==="emoji") continue;
+    // Native equality skips the many unchanged CSS layers of a portrait or
+    // room while changed counters and newly cast public slips still update.
+    if(old.childElementCount && old.isEqualNode(next))continue;
     if(next.dataset.art==='ok'&&old.dataset.art==='wait'){
       const ready=next.cloneNode(true);
       old.replaceWith(ready);
@@ -871,7 +874,7 @@ function approvedSwapShot(stage,content){
   const nextScene=next.querySelector(":scope > .approved-narrator-scene")||next;
   const room=oldScene.firstElementChild,fresh=nextScene.firstElementChild;
   if((oldScene===old)!==(nextScene===next)||!room?.dataset.approvedRoom||
-    room.dataset.approvedRoom!==fresh?.dataset.approvedRoom||room.outerHTML!==fresh.outerHTML){
+    room.dataset.approvedRoom!==fresh?.dataset.approvedRoom||!room.isEqualNode(fresh)){
     stage.replaceChildren(temp.content);return;
   }
   for(const node of [...oldScene.childNodes])if(node!==room)node.remove();
@@ -971,7 +974,7 @@ function renderApprovedTV(){
   clock();
   return true;
 }
-function render(keep = false) {
+function render(keep = false, previous = null) {
   // The TV bridge already installs these registries once for every view.
   if(!v.tv)window.ShlyuzApproved?.setContentArt?.(v.contentArt,v.scenarioCatalog,v.contentAvatars,v.players||v.roster);
   if(v.tv&&network>=v.urls.length)network=0;
@@ -1005,6 +1008,7 @@ function render(keep = false) {
     }
     return;
   }
+  if(keep && ph==="lobby" && patchLobbyReady(previous))return;
   let body = "";
   if (ph === "lobby") body = phoneLobby();
   else if(ph==="rules")body=phoneRules();
@@ -1251,9 +1255,10 @@ async function request(action) {
     const narrationMenu=menuSnapshot.menu;
     if(v?.phaseId!==data.phaseId||v?.mine!==data.mine||action?.type==='advice')planDraft=null;
     if(!data.tv) rememberPrivateAbility(v,data);
+    const previous=v;
     v = data;
     if(v.phase==="lobby"&&chosen&&!v.scenarioOptions?.includes(chosen))chosen="";
-    render(keep);
+    render(keep,previous);
     if(wasWaiting)note("Ты снова в игре");
     if(codeExpired)note("Код больше не действует. Запроси новый.");
     if(action?.type==="return-seat")note("Место возвращено · "+person(action.targetId).name);

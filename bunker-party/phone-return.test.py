@@ -48,7 +48,28 @@ try:
             act(i,'ready',value=True)
         host.goto(url)
         host.locator('.approved-ready-seal').wait_for(timeout=7000)
-        snap(host,'lobby-ready-320')
+        # A short name must not shrink the starburst and move the seal onto the face.
+        for w,h in [(390,844),(360,800),(320,568)]:
+            host.set_viewport_size({'width':w,'height':h})
+            host.evaluate('()=>document.fonts.ready')
+            host.wait_for_function('''()=>{const box=s=>document.querySelector(s).getBoundingClientRect();
+                const face=box('.approved-lobby-hero .approved-phone-avatar');
+                const seal=box('.approved-ready-seal');
+                return face.width>0 && seal.width>0 && seal.left>=face.right && seal.right<=innerWidth
+                  && box('[data-key=start]').bottom<=box('.approved-phone-footer').top}''',timeout=4000)
+            snap(host,f'lobby-ready-{w}')
+        saved_face=host.locator('.approved-lobby-hero .approved-phone-avatar').element_handle()
+        saved_start=host.locator('[data-key=start]').element_handle()
+        host.locator('.phone-roster summary').tap()
+        for value in [False,True]:
+            act(4,'ready',value=value)
+            host.wait_for_function('(ready)=>document.querySelector("[data-key=start]").disabled===!ready',arg=value,timeout=5000)
+            assert saved_face.evaluate("el=>el.isConnected") and saved_start.evaluate("el=>el.isConnected")
+            assert host.locator('.phone-roster details[open]').count()==1
+            assert host.locator('.phone-readiness .phone-progress').get_attribute('aria-valuenow')==('5' if value else '4')
+            assert host.locator('.phone-lobby-actions .phone-hint').is_visible()!=value
+            assert ('Готов' if value else 'Ждёт') in host.locator('.phone-roster-status').last.text_content()
+        print('Readiness changes preserve the portrait, start button and expanded roster.')
         view=act(0,'start',scenarioId='05')
         for _ in range(100):
             if view['phase']=='vote': break
