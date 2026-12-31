@@ -2,7 +2,7 @@ name: Shlyuz skyline raster A-B
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/shlyuz-skyline-ab.yml']
+    paths: ['.github/workflows/shlyuz-skyline-ab.yml','.github/scripts/skyline-crop.py','bunker-party/approved-source/assets/world/skyline.js']
   workflow_dispatch:
 permissions:
   contents: read

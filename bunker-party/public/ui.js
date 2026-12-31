@@ -810,12 +810,26 @@ function patchTV(parent, incoming) {
         // Only a live arrival flies. The next poll and reconnect must leave
         // earlier arrivals alone, even when the new row is re-centred.
         parent.append(added);
-        if(added.classList.contains('approved-slip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        if(added.classList.contains('approved-slip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          const land=event=>{
+            if(event.target!==added||event.animationName!=='sl-vote-flight')return;
+            added.removeEventListener('animationend',land);
+            added.removeEventListener('animationcancel',land);
+            added.classList.remove('in-flight');
+          };
+          added.addEventListener('animationend',land);
+          added.addEventListener('animationcancel',land);
           added.classList.add('in-flight');
+        }
       }
       else{
         const old=existing.get(id);
-        if(old.classList.contains('in-flight'))node.classList.add('in-flight');
+        if(old.classList.contains('in-flight')){
+          node.classList.add('in-flight');
+          // Other ballots can arrive mid-flight. Re-centre the destination
+          // smoothly but keep this flight's launch vector fixed.
+          for(const key of ['--from-x','--from-y'])node.style.setProperty(key,old.style.getPropertyValue(key));
+        }
         for(const attr of [...old.attributes])if(!node.hasAttribute(attr.name))old.removeAttribute(attr.name);
         for(const attr of [...node.attributes])if(old.getAttribute(attr.name)!==attr.value)old.setAttribute(attr.name,attr.value);
         patchTV(old,node);
@@ -867,7 +881,7 @@ function approvedFit(stage=main.querySelector(".approved-stage")){
 // animation phase and avoiding another large background rasterization.
 function approvedSwapShot(stage,content){
   const old=stage.querySelector(":scope > .approved-shot");
-  if(!old){stage.innerHTML=content;return;}
+  if(!old){stage.innerHTML=content;return false;}
   const temp=document.createElement("template");temp.innerHTML=content;
   const next=temp.content.firstElementChild;
   const oldScene=old.querySelector(":scope > .approved-narrator-scene")||old;
@@ -875,18 +889,31 @@ function approvedSwapShot(stage,content){
   const room=oldScene.firstElementChild,fresh=nextScene.firstElementChild;
   if((oldScene===old)!==(nextScene===next)||!room?.dataset.approvedRoom||
     room.dataset.approvedRoom!==fresh?.dataset.approvedRoom||!room.isEqualNode(fresh)){
-    stage.replaceChildren(temp.content);return;
+    stage.replaceChildren(temp.content);return false;
   }
   for(const node of [...oldScene.childNodes])if(node!==room)node.remove();
   for(const node of [...nextScene.childNodes])if(node!==fresh)oldScene.append(node);
   if(oldScene!==old){
-    for(const node of [...old.childNodes])if(node!==oldScene)node.remove();
-    for(const node of [...next.childNodes])if(node!==nextScene)old.append(node);
+    // Keep an unchanged radio cue attached while foreground props change.
+    // Replacing its bubble would replay the entrance during the same sentence.
+    const lane=oldScene.nextElementSibling,newLane=nextScene.nextElementSibling;
+    if(lane?.matches(".approved-narrator-lane")&&newLane?.matches(".approved-narrator-lane")&&
+      lane.dataset.narratorCue===newLane.dataset.narratorCue){
+      for(const attr of [...lane.attributes])if(!newLane.hasAttribute(attr.name))lane.removeAttribute(attr.name);
+      for(const attr of [...newLane.attributes])if(lane.getAttribute(attr.name)!==attr.value)lane.setAttribute(attr.name,attr.value);
+      patchTV(lane,newLane);
+    }else{
+      for(const node of [...old.childNodes])if(node!==oldScene)node.remove();
+      for(const node of [...next.childNodes])if(node!==nextScene)old.append(node);
+    }
   }
   for(const node of [...stage.childNodes])if(node!==old)node.remove();
   for(const node of [...temp.content.childNodes])if(node!==next)stage.append(node);
-  // Only the shot entrance restarts; art/ambient timelines remain untouched.
-  if(old.style.animation){old.style.removeProperty("animation");void old.offsetWidth;}
+  // A continuous set must not zoom or fade to black again. Its new props
+  // already enter on their own authored timelines. Cancel the previous
+  // whole-shot entrance without a synchronous layout flush.
+  old.style.removeProperty("animation");
+  return true;
 }
 function approvedTransitionKind(oldKey){
   if(tvCurrentAbility())return "bang";
@@ -953,13 +980,13 @@ function renderApprovedTV(){
   if(changed||!stage.firstElementChild){
     clearTimeout(approvedTransitionTimer);
     const prev=approvedShotKey;
-    approvedSwapShot(stage,content);
+    const continuousSet=approvedSwapShot(stage,content);
     tvShotOpened=performance.now();
     approvedShotKey=key;approvedShotMarkup=html;
     if(prev&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
       const f=api.transition(approvedTransitionKind(prev));
       const shot=stage.querySelector(".approved-shot");
-      if(f.entrance)shot.style.animation=f.entrance+" both";
+      if(f.entrance&&!continuousSet)shot.style.animation=f.entrance+" both";
       if(f.overlay){const fx=document.createElement("div");fx.className="approved-transition";fx.innerHTML=f.overlay;stage.append(fx);approvedTransitionTimer=setTimeout(()=>fx.remove(),900);}
     }
   }else if(approvedShotMarkup!==html){

@@ -11,8 +11,8 @@ FRAMES=json.loads(subprocess.check_output(['node','--input-type=module','-e',src
 code=(ROOT/'public'/'approved-prototype.js').read_text()
 old="disc(1180,319,2900,2900,'repeating-conic-gradient(transparent 0deg 4deg,#ffde7b30 5deg 10deg)','')"
 new="box(0,0,1600,900,'background:repeating-conic-gradient(at 1180px 319px,transparent 0deg 4deg,#ffde7b30 5deg 10deg);')"
-assert code.count(old)==1
-cropped=code.replace(old,new)
+assert code.count(new)==1
+original=code.replace(new,old)
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*x,**k):super().__init__(*x,directory=str(ROOT/'public'),**k)
  def do_GET(self):
@@ -34,7 +34,7 @@ try:
     def feed(s):
      now=int(time.time()*1000);state.clear();state.update(s);state.update(urls=[URL],clock=now,serverNow=now,audioSettings={'muted':True,'master':95,'music':80,'ambience':0,'sfx':100,'voice':100})
     page.route('**/api*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps(state,ensure_ascii=False)) if route.request.method=='GET' else route.fulfill(status=403))
-    if variant=='crop':page.route('**/approved-prototype.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=cropped))
+    if variant=='original':page.route('**/approved-prototype.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=original))
     page.on('pageerror',lambda e:errors.append(str(e)))
     feed(FRAMES['shelter-map']);page.goto(URL+'/tv?motion='+('full' if mode=='static' else mode));page.wait_for_function("()=>typeof v!=='undefined'&&v?.stamp");page.locator('.approved-stage').wait_for();page.evaluate('()=>document.fonts.ready');page.wait_for_timeout(800)
     for scene in ('elimination','final'):
@@ -58,5 +58,5 @@ for scene in ('elimination','final'):
  # Screen-space clipping may shift antialiasing by a fraction of a pixel;
  # reject visible drift, content change or wrong gradient center.
  assert row['meanAbsoluteChannelDifference']<.35 and row['fractionChannelsDifferenceGT10']<.002,row
-(OUT/'landscape-proof.json').write_text(json.dumps({'method':'actual 0.8.6 renderer with one runtime A/B layer geometry change; forced SwiftShader diagnostic, not physical hardware FPS','rows':out,'visual':visual,'errors':errors},indent=2))
+(OUT/'landscape-proof.json').write_text(json.dumps({'method':'current renderer with one runtime A/B layer geometry change; forced SwiftShader diagnostic, not physical hardware FPS','rows':out,'visual':visual,'errors':errors},indent=2))
 assert not errors,errors[:5]

@@ -1,7 +1,7 @@
 {
   "name": "shlyuz-desktop",
   "productName": "Шлюз",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "description": "Шлюз · локальная ролевая игра на 4–16 участников",
   "scripts": {

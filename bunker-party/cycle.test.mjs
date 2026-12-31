@@ -143,6 +143,33 @@ test("Без таймера, снятие готовности и порог 75%
   assert.throws(() => t.send("p1", "vote", { targetId: "p3" }));
   assert.throws(() => t.send("p3", "vote", { targetId: "p3" }));
 });
+test("Повтор готовности и повтор настроек не сбрасывают состояние", () => {
+  let s = lobby("idempotent-ready");
+  const player={role:"player",id:"p1"}, host={role:"host",id:"tv"};
+  const act=(actor,type,extra={})=>dispatch(s,actor,{phaseId:view(s).phaseId,type,...extra},1000);
+  s=act(player,"join",{value:"Участник"});
+  s=act(player,"ready",{value:true});
+  assert.equal(act(player,"ready",{value:true}),s);
+  assert.equal(act(host,"settings",{value:{audience:s.config.audience}}),s);
+  const changed=act(host,"settings",{value:{rulesGuide:!s.config.rulesGuide}});
+  assert.equal(changed.roster[0].ready,false);
+  assert.notEqual(view(changed).phaseId,view(s).phaseId);
+  const t=table(5);
+  until(t,"discussion",3);
+  const initial=t.g;assert.equal(t.send("p1","ready",{value:false}),initial);
+  for(let i=1;i<=5;i++)t.send("p"+i,"ready",{value:true});
+  const all=t.g, deadline=all.deadline;
+  assert.ok(deadline);
+  assert.equal(t.send("p1","ready",{value:true}),all);
+  assert.equal(t.g.deadline,deadline);
+  t.send("p1","ready",{value:false});
+  assert.equal(t.g.deadline,null);
+  assert.equal(t.g.readyIds.length,4);
+  const waiting=t.g;
+  assert.equal(t.send("p1","ready",{value:false}),waiting);
+  t.send("p1","ready",{value:true});
+  assert.ok(t.g.deadline>deadline);
+});
 test("Ничья, защита, переголосование и жребий", () => {
   const t = table(4);
   until(t, "vote", 4);

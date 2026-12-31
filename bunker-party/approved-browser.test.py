@@ -6,6 +6,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent
 PARTIES=json.loads(subprocess.check_output(['node','rebrand-fixtures.mjs'],cwd=ROOT,text=True))
+BALLOTS=json.loads(subprocess.check_output(['node','scene-ballot-fixtures.mjs'],cwd=ROOT,text=True))
 class H(SimpleHTTPRequestHandler):
  def __init__(self,*x,**k):super().__init__(*x,directory=str(ROOT/'public'),**k)
  def do_GET(self):
@@ -55,6 +56,42 @@ try:
       if party['audience']=='family' and not party['winter'] and w in (1280,390) and actual==role and st['tag'] in ('lobby-ready','intro-catastrophe','intro-shelter','round-1','reveal-choose-1','reveal-announce-1','discussion-1','vote-3','final'):
        page.screenshot(path=str(SHOTS/f'{role}-{party["n"]}-{st["tag"]}.jpg'),type='jpeg',quality=84,full_page=role=='phone')
     print(role,w,party['n'],party['winter'],party['audience'],len(checks),flush=True)
+   page.close()
+  # Continuity under real (non-reduced) motion: entering a new illustrated
+  # beat within the same room must keep its light, set and narrator cue alive.
+  for party in [p for p in PARTIES if p['audience']=='family']:
+   page=browser.new_page(viewport={'width':1280,'height':720},reduced_motion='no-preference')
+   page.on('pageerror',lambda e:errors.append(str(e)))
+   page.add_init_script("(()=>{const orig=window.setInterval;window.setInterval=function(f,ms,...a){return [150,550].includes(ms)?0:orig.call(this,f,ms,...a)}})()")
+   states={st['tag']:st['tv'] for st in party['states']}
+   feed(states['round-1'])
+   page.route('**/api*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps(state,ensure_ascii=False)) if route.request.method=='GET' else route.fulfill(status=403))
+   page.goto(URL+'/tv?motion=full')
+   page.wait_for_function("()=>typeof v!=='undefined'&&v?.stamp")
+   feed(states['reveal-choose-1']);page.evaluate('d=>{v=d;render(false)}',state)
+   page.evaluate("()=>{window.continuityRoom=document.querySelector('.approved-room-backdrop');window.continuityShot=document.querySelector('.approved-shot')}")
+   for tag in ['reveal-announce-1','reveal-speak-1']:
+    feed(states[tag]);page.evaluate('d=>{v=d;render(false)}',state)
+    assert page.evaluate("""()=>{const shot=document.querySelector('.approved-shot');return continuityRoom===document.querySelector('.approved-room-backdrop')&&continuityShot===shot&&!shot.style.animation&&getComputedStyle(shot).opacity==='1'}"""),(party['n'],tag,'continuous set faded or replaced')
+   # Exercise two public renderings of one valid cue with the real actor art.
+   assert page.evaluate("""()=>{const render=window.ShlyuzApproved.render,stage=document.querySelector('.approved-stage'),data={...v,phase:'discussion',speakerStage:null},cue={id:'continuity-qa',phaseId:v.phaseId,text:'Проверяем непрерывность реплики.',speaking:true};
+    const markup=ctx=>'<div class="approved-shot">'+render(data,{players:ps,narratorEnabled:true,narrator:ctx})+'</div>';
+    approvedSwapShot(stage,markup(cue));const room=stage.querySelector('.approved-room-backdrop'),lane=stage.querySelector('.approved-narrator-lane'),bubble=lane.querySelector('.approved-narrator-bubble');
+    const retained=approvedSwapShot(stage,markup({...cue,speaking:false}));
+    return retained&&room===stage.querySelector('.approved-room-backdrop')&&lane===stage.querySelector('.approved-narrator-lane')&&bubble===lane.querySelector('.approved-narrator-bubble')&&!lane.classList.contains('is-speaking') }"""),(party['n'],'same radio cue restarted')
+   checks.append({'key':['continuous-motion',party['n']],'metrics':{'sameRoom':True,'sameNarratorCue':True}})
+   ballots=next(b for b in BALLOTS if b['n']==party['n'] and not b['anonymousVote'] and b['campVotes'])
+   bs={st['tag']:st['tv'] for st in ballots['states']}
+   feed(bs['vote-empty']);page.evaluate('d=>{v=d;render(false)}',state)
+   freeze=page.add_style_tag(content='.approved-slip.in-flight {animation-play-state:paused!important}')
+   feed(bs['vote-one']);page.evaluate('d=>{v=d;render(false)}',state)
+   assert page.evaluate("""()=>{window.firstSlip=document.querySelector('.approved-slip');window.firstVector=firstSlip?.style.getPropertyValue('--from-x');return !!firstSlip?.classList.contains('in-flight')}"""),party['n']
+   feed(bs['vote-partial']);page.evaluate('d=>{v=d;render(false)}',state)
+   assert page.evaluate("""()=>firstSlip.isConnected&&firstSlip.classList.contains('in-flight')&&firstSlip.style.getPropertyValue('--from-x')===firstVector&&document.querySelectorAll('.approved-slip').length===v.submitted"""),(party['n'],'new vote reset old flight')
+   freeze.evaluate('e=>e.remove()')
+   page.wait_for_function("()=>document.querySelectorAll('.approved-slip.in-flight').length===0",timeout=5000)
+   assert page.evaluate("()=>firstSlip.isConnected&&document.querySelectorAll('.approved-slip').length===v.submitted"),party['n']
+   checks.append({'key':['continuous-ballot',party['n']],'metrics':{'stableLaunch':True,'settled':True}})
    page.close()
   # Inspect every native drawing at once, with animation frozen at its
   # resting pose. Use the same shipped script and styles as the controller.

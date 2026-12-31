@@ -126,7 +126,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     };
   }
   if (!host && a.type === "ready" && p && typeof a.value === "boolean")
-    return {
+    return p.ready===a.value ? s : {
       ...next,
       roster: s.roster.map((x) => (x === p ? { ...p, ready: a.value } : x)),
     };
@@ -148,6 +148,9 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     }
     if(s.studio)config.specialMode=studioSpecialProfile(s.studio,config.audience,config.specialMode).specialMode;
     if(config.audience==="family"&&s.roster.some(p=>!familyTextAllowed(p.name)))throw Error("Семейный режим: сначала удалите участника с неподходящим именем, он сможет войти снова");
+    // Retried or identical settings are not a new lobby phase and must not
+    // erase everyone's readiness.
+    if(Object.keys(config).every(key=>config[key]===s.config[key]))return s;
     return {
       ...next,
       config,

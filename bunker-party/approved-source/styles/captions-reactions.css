@@ -29,7 +29,7 @@
 @media(prefers-reduced-motion:no-preference){
  .approved-stage .approved-slip.in-flight{animation:sl-vote-flight .58s cubic-bezier(.21,.7,.27,1) both}
  .approved-stage #timer.broadcast-urgent{animation:sl-urgent 1s ease-out infinite}
- .approved-stage .approved-slip{transition:left .2s ease-out,top .2s ease-out}
+ .approved-stage .approved-slip{transition:left .2s ease-out,top .2s ease-out,scale .2s ease-out,rotate .2s ease-out}
 }
 @keyframes sl-vote-flight{
  0%{translate:var(--from-x) var(--from-y);scale:.43;rotate:-12deg}

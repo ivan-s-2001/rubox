@@ -1270,6 +1270,9 @@ function reduceAction(
         (!p.alive && (!hasVote(g) || !g.campVotes))
       )
         return fail("Готовность сейчас недоступна");
+      // Idempotent readiness retries must not reorder the ready list or
+      // generate another public revision (and resulting animation/audio work).
+      if(g.readyIds.includes(p.id)===action.value)return state;
       g.readyIds = g.readyIds.filter((id) => id !== p.id);
       if (action.value) g.readyIds.push(p.id);
       const required = hasVote(g) ? electorate(g).length : alive(g).length;
