@@ -1,7 +1,0 @@
-.acx-city{position:absolute;inset:0;pointer-events:none}
-.acx-building{position:absolute;bottom:var(--ground);left:var(--x);width:var(--w);height:var(--h);background:var(--c);border:7px solid var(--ink);box-shadow:inset -15px 0 #11172565,7px 9px var(--ink);transform:rotate(var(--rot));transform-origin:bottom center}
-.acx-building::before{content:'';position:absolute;top:-29px;left:13%;width:70%;height:25px;border:6px solid var(--ink);background:var(--c);border-radius:7px 6px 0 0}
-.acx-building::after{content:'';position:absolute;inset:25px 17px 22px 14px;background:repeating-linear-gradient(0deg,transparent 0 25px,var(--c) 25px 40px),repeating-linear-gradient(90deg,#fbd17a 0 15px,transparent 15px 30px);opacity:var(--lit);animation:acx-windowblink 6s var(--d) ease infinite}
-@keyframes acx-windowblink{0%,78%,100%{opacity:var(--lit)}80%,84%{opacity:0}}
-.acx-city.acx-rear .acx-building{border-width:5px;box-shadow:inset -10px 0 #11172550;opacity:.75}
-.acx-tower{position:absolute;right:80px;bottom:214px;width:130px;height:315px;background:#49586b;border:8px solid var(--ink);box-shadow:inset -20px -10px #293145;transform:rotate(9deg)}.acx-tower::before{content:'';position:absolute;top:-33px;left:-15px;width:144px;height:45px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#100f18}.acx-tower::after{content:'';position:absolute;top:30px;left:25px;width:67px;height:80px;border:9px solid var(--ink);background:#ffbf34;border-radius:50% 50% 4px 4px;box-shadow:inset 8px 8px #ffe0aa}

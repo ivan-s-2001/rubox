@@ -1,4 +1,0 @@
-.approved-catastrophe-intro[data-scene="solar"] .acx-city.acx-front .acx-building::after{opacity:.08;animation:acx-power-fail 4s ease both}
-@keyframes acx-power-fail{0%,8%{opacity:.78}9%,12%{opacity:0}13%{opacity:.6}18%,100%{opacity:.08}}
-.acx-coronal-tongue{position:absolute;right:var(--x);top:var(--y);width:var(--w);height:var(--h);border:8px solid var(--ink);border-radius:64% 30% 74% 21%;background:#ff8740;box-shadow:inset 10px 12px #ffd264;transform:rotate(var(--r));animation:acx-corona-flicker 4s ease-in-out infinite alternate;animation-delay:var(--d)}
-@keyframes acx-corona-flicker{to{scale:1.04 1.16;opacity:.8}}

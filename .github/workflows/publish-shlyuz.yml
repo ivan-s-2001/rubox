@@ -1,0 +1,29 @@
+name: Publish verified Shlyuz 0.8.1 installer
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download exact approved archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view shlyuz-v0.8.1 -R ivan-s-2001/rubox --json assets --jq '.assets[].name' | grep -Fxq 'Shlyuz-0.8.1-Setup.exe'; then
+            echo "Installer already published"
+            exit 0
+          fi
+          gh api repos/ivan-s-2001/rubox/actions/artifacts/18319371053/zip > verified.zip
+          echo 'fe910bed146b320c6c186cc6fd593df43f1ebfd281129e4cca0fcc43c7942259  verified.zip' | sha256sum -c
+          unzip -q verified.zip -d installer
+          exe="$(find installer -type f -name Shlyuz-0.8.1-Setup.exe -print -quit)"
+          test -n "$exe"
+          cd "$(dirname "$exe")"
+          sha256sum Shlyuz-0.8.1-Setup.exe > SHA256SUMS.txt
+          gh release create shlyuz-v0.8.1 -R ivan-s-2001/rubox --target 5924b93b2e3ddd270fd30e7d1e3f8589c294d78f --title 'Шлюз 0.8.1' --notes 'Проверенная сборка Windows. 477 автоматических тестов и Chromium успешно; физическая домашняя сеть отдельно не проверена. Сборка содержит голосовой банк. Установите на ПК, подключите телефоны по QR в той же локальной сети.' Shlyuz-0.8.1-Setup.exe SHA256SUMS.txt
