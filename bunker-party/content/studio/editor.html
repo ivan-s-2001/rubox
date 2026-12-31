@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шлюз · Мастерская контента</title><link rel="stylesheet" href="editor.css">
+</head><body>
+<header class="toolbar"><div class="brand"><strong>ШЛЮЗ</strong><span>Мастерская контента</span></div><div class="toolbar-actions">
+<button id="restore" type="button">Загрузить исходный каталог</button><button id="import" type="button">Импорт JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" class="primary" type="button">Экспорт JSON</button></div></header>
+<section class="intro"><div><h1>Каталог игры</h1><p>Создавайте локальные наборы. Изменения не становятся частью игры автоматически.</p></div><div class="project-state"><b id="catalog-count"></b><span id="save-status" role="status">Каталог загружается…</span></div></section>
+<nav id="sections" aria-label="Разделы каталога"></nav>
+<main class="studio">
+ <aside class="files" aria-label="Состав раздела"><div class="panel-head"><h2 id="files-title">Файлы</h2><button id="add-file" type="button" class="small primary" hidden>+ Катастрофа</button><button id="add-shelter" type="button" class="small" hidden>+ Убежище</button></div><div id="scenario-filter"></div><div id="file-list" class="file-list"></div><button id="delete-file" type="button" class="danger small" hidden>Удалить файл из каталога</button></aside>
+ <section class="records" aria-label="Записи"><div class="panel-head"><div><h2 id="records-title">Записи</h2><span id="record-count" class="muted"></span></div><button id="add-record" type="button" class="primary small" disabled>+ Запись</button></div><label for="query">Поиск по названию, тексту и ID</label><input id="query" type="search" placeholder="Найти запись…"><div id="audience-filter" hidden><label for="audience-select">Режим контента</label><select id="audience-select"><option value="">Все режимы</option><option value="family">Семейный</option><option value="adult">18+</option></select></div><div id="record-list" class="record-list"></div><div class="page-controls"><button id="prev" type="button" disabled>Назад</button><span id="page-count"></span><button id="next" type="button" disabled>Далее</button></div></section>
+ <section class="details" aria-label="Поля записи"><div class="panel-head detail-head"><div><span class="muted" id="file-path"></span><h2 id="record-title">Выберите запись</h2></div><div class="toolbar-actions"><button id="duplicate" type="button" disabled>Копировать</button><button id="delete-record" type="button" class="danger" disabled>Удалить</button></div></div>
+ <form id="form" novalidate><div id="fields" class="field-grid"></div><div class="form-actions"><button type="submit" id="save" class="primary" disabled>Сохранить запись</button><button type="button" id="cancel" disabled>Отменить правки</button><button type="button" id="raw-record" disabled>JSON записи</button><button type="button" id="raw-file" disabled>JSON файла</button></div></form></section>
+ <section class="validation" aria-label="Проверка каталога"><div class="panel-head"><h2>Проверка каталога</h2><div class="toolbar-actions"><button id="undo" type="button" disabled>Отменить последнее сохранение</button><button id="validate" type="button" class="primary">Проверить все связи</button></div></div><p id="status" role="status" aria-live="polite"></p><ul id="errors"></ul></section>
+</main>
+<footer><span>Работает без Интернета. Исходные игровые файлы не меняются.</span><button id="raw-pack" type="button">JSON всего каталога</button></footer>
+<dialog id="dialog" aria-labelledby="modal-title"><article><h2 id="modal-title"></h2><div id="modal-body"></div><p id="modal-error" role="alert"></p><div class="toolbar-actions modal-actions"><button type="button" id="modal-close">Отмена</button><button type="button" id="modal-save" class="primary">Применить</button></div></article></dialog>
+<script src="editor-data.js"></script><script src="editor.js"></script>
+</body></html>

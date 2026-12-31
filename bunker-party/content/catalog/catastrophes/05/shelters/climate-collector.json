@@ -1,0 +1,63 @@
+{
+  "id": "climate-collector",
+  "title": "Сухой коллектор",
+  "initialTags": [
+    "c05-collector",
+    "c05-water-tanks",
+    "c05-filter",
+    "c05-repair-bench",
+    "c05-energy-limited",
+    "water",
+    "energy",
+    "workshop",
+    "storage"
+  ],
+  "rooms": [
+    {
+      "id": "c05-water-tanks",
+      "title": "Резервуары пресной воды",
+      "description": "Защищённый запас питьевой воды."
+    },
+    {
+      "id": "c05-filter",
+      "title": "Фильтрационная",
+      "description": "Станция обработки воды."
+    },
+    {
+      "id": "c05-repair-bench",
+      "title": "Ремонтный стол",
+      "description": "Сменные детали и место для бытового ремонта."
+    },
+    {
+      "id": "c05-living",
+      "title": "Жилая секция",
+      "description": "Койки и бытовое помещение."
+    }
+  ],
+  "secretRooms": [
+    {
+      "id": "c05-deep-well",
+      "title": "Скважина к подземным водам",
+      "description": "Независимый источник требует отдельной смены.",
+      "tags": [
+        "c05-deep-well"
+      ]
+    },
+    {
+      "id": "c05-water-archive",
+      "title": "Архив проб и карт подземных вод",
+      "description": "Сведения о местах для дальнейшего поиска воды.",
+      "tags": [
+        "c05-water-archive"
+      ]
+    },
+    {
+      "id": "c05-spare-filter",
+      "title": "Склад резервных фильтров",
+      "description": "Замены для ремонтного резерва.",
+      "tags": [
+        "c05-spare-filter"
+      ]
+    }
+  ]
+}

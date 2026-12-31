@@ -1,0 +1,32 @@
+{
+  "id": "prop-bunk",
+  "source": "approved-static",
+  "componentId": "prop-bunk",
+  "title": "Двухъярусная койка",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Кровать, подушка и свёрнутое покрывало.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/supplies.js",
+      "symbol": "deco",
+      "variant": "bunk"
+    }
+  ],
+  "animations": [],
+  "fallback": false,
+  "mapping": {
+    "roomMatches": [
+      "жилые комнаты, идентификатор living"
+    ],
+    "legacyIconAliases": [
+      "r04",
+      "prop-bunk"
+    ],
+    "roundMatches": [
+      "койк",
+      "жил",
+      "спальн"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "room-radio",
+  "source": "approved-static",
+  "componentId": "room-radio",
+  "title": "Радиорубка",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Радиостанция с антенной и сигнальной лампой.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/rooms/radio.js",
+      "symbol": "approvedStoryRadio"
+    },
+    {
+      "file": "approved-source/assets/rooms/room-drawing.js",
+      "symbol": "approvedStoryRoomArt"
+    }
+  ],
+  "animations": [
+    "lamp"
+  ],
+  "mapping": {
+    "roomMatches": [
+      "радиоруб",
+      "радиостанц",
+      "комната связи",
+      "radio-room",
+      "signal-room",
+      "radio_station",
+      "radio-mast"
+    ]
+  }
+}

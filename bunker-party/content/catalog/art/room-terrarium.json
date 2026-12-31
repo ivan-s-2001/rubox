@@ -1,0 +1,26 @@
+{
+  "id": "room-terrarium",
+  "source": "approved-static",
+  "componentId": "room-terrarium",
+  "title": "Террариум",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Закрытая ёмкость с живым организмом, рисуется непосредственно в approvedStoryRoomArt.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/rooms/room-drawing.js",
+      "symbol": "approvedStoryRoomArt"
+    },
+    {
+      "file": "approved-source/assets/rooms/room-drawing.js",
+      "symbol": "approvedStoryRoomArt"
+    }
+  ],
+  "animations": [],
+  "mapping": {
+    "roomMatches": [
+      "террариум",
+      "symbiont"
+    ]
+  }
+}

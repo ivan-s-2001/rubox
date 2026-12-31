@@ -1,0 +1,49 @@
+{
+  "id": "head-07",
+  "source": "approved-static",
+  "componentId": "head-07",
+  "title": "Косая шапка",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: тёмная косая шапка со светлым кругом, нахмуренные брови, респиратор.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 7,
+      "dataArt": "head-07",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-07.js",
+      "symbol": "approvedAvatar07"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/helmet.js",
+      "symbol": "approvedAvatarHat7"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#f75932",
+  "accessories": [
+    "Тёмная косая шапка со светлым кругом",
+    "Нахмуренные брови",
+    "Респиратор"
+  ]
+}

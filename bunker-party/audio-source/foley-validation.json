@@ -1,0 +1,601 @@
+{
+  "assertions": "all file hashes distinct and equal manifest; valid finite decoded PCM; peak below -6 dBFS; quiet tail; max normalized xcorr variant <0.92",
+  "events": [
+    {
+      "event": "profession",
+      "highest_variant_correlation": 0.601,
+      "average_variant_spectral_centroid_hz": 624,
+      "bass_energy_percent": 62.6
+    },
+    {
+      "event": "biology",
+      "highest_variant_correlation": 0.566,
+      "average_variant_spectral_centroid_hz": 992,
+      "bass_energy_percent": 55.4
+    },
+    {
+      "event": "health",
+      "highest_variant_correlation": 0.135,
+      "average_variant_spectral_centroid_hz": 1169,
+      "bass_energy_percent": 12.3
+    },
+    {
+      "event": "hobby",
+      "highest_variant_correlation": 0.305,
+      "average_variant_spectral_centroid_hz": 1098,
+      "bass_energy_percent": 45.7
+    },
+    {
+      "event": "inventory",
+      "highest_variant_correlation": 0.205,
+      "average_variant_spectral_centroid_hz": 961,
+      "bass_energy_percent": 32.1
+    },
+    {
+      "event": "fact",
+      "highest_variant_correlation": 0.27,
+      "average_variant_spectral_centroid_hz": 1742,
+      "bass_energy_percent": 23.8
+    },
+    {
+      "event": "dossier",
+      "highest_variant_correlation": 0.299,
+      "average_variant_spectral_centroid_hz": 1211,
+      "bass_energy_percent": 28.4
+    },
+    {
+      "event": "ability-reveal",
+      "highest_variant_correlation": 0.41,
+      "average_variant_spectral_centroid_hz": 822,
+      "bass_energy_percent": 43.2
+    },
+    {
+      "event": "ability-private",
+      "highest_variant_correlation": 0.214,
+      "average_variant_spectral_centroid_hz": 1567,
+      "bass_energy_percent": 17.6
+    },
+    {
+      "event": "ability-change",
+      "highest_variant_correlation": 0.435,
+      "average_variant_spectral_centroid_hz": 1189,
+      "bass_energy_percent": 38.6
+    },
+    {
+      "event": "ability-vote",
+      "highest_variant_correlation": 0.643,
+      "average_variant_spectral_centroid_hz": 558,
+      "bass_energy_percent": 62.6
+    },
+    {
+      "event": "ready",
+      "highest_variant_correlation": 0.553,
+      "average_variant_spectral_centroid_hz": 448,
+      "bass_energy_percent": 56.2
+    },
+    {
+      "event": "vote",
+      "highest_variant_correlation": 0.386,
+      "average_variant_spectral_centroid_hz": 1126,
+      "bass_energy_percent": 37.1
+    },
+    {
+      "event": "tally",
+      "highest_variant_correlation": 0.734,
+      "average_variant_spectral_centroid_hz": 473,
+      "bass_energy_percent": 71.3
+    },
+    {
+      "event": "ballot-close",
+      "highest_variant_correlation": 0.683,
+      "average_variant_spectral_centroid_hz": 685,
+      "bass_energy_percent": 64.6
+    },
+    {
+      "event": "door",
+      "highest_variant_correlation": 0.401,
+      "average_variant_spectral_centroid_hz": 502,
+      "bass_energy_percent": 72.0
+    },
+    {
+      "event": "eliminated",
+      "highest_variant_correlation": 0.555,
+      "average_variant_spectral_centroid_hz": 351,
+      "bass_energy_percent": 75.7
+    },
+    {
+      "event": "finale",
+      "highest_variant_correlation": 0.458,
+      "average_variant_spectral_centroid_hz": 513,
+      "bass_energy_percent": 50.8
+    },
+    {
+      "event": "rules",
+      "highest_variant_correlation": 0.294,
+      "average_variant_spectral_centroid_hz": 1440,
+      "bass_energy_percent": 26.9
+    },
+    {
+      "event": "round",
+      "highest_variant_correlation": 0.739,
+      "average_variant_spectral_centroid_hz": 250,
+      "bass_energy_percent": 56.7
+    },
+    {
+      "event": "discussion",
+      "highest_variant_correlation": 0.181,
+      "average_variant_spectral_centroid_hz": 1362,
+      "bass_energy_percent": 18.0
+    },
+    {
+      "event": "shelter",
+      "highest_variant_correlation": 0.498,
+      "average_variant_spectral_centroid_hz": 644,
+      "bass_energy_percent": 65.8
+    }
+  ],
+  "files": [
+    {
+      "file": "sfx-profession-v1.ogg",
+      "spectral_centroid_hz": 584,
+      "bass_energy_percent": 65.8,
+      "treble_above_3500Hz_percent": 1.8,
+      "tail_10ms_rms_dBFS": -117.69
+    },
+    {
+      "file": "sfx-profession-v2.ogg",
+      "spectral_centroid_hz": 658,
+      "bass_energy_percent": 60.9,
+      "treble_above_3500Hz_percent": 2.4,
+      "tail_10ms_rms_dBFS": -110.65
+    },
+    {
+      "file": "sfx-profession-v3.ogg",
+      "spectral_centroid_hz": 631,
+      "bass_energy_percent": 61.0,
+      "treble_above_3500Hz_percent": 2.1,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-biology-v1.ogg",
+      "spectral_centroid_hz": 1039,
+      "bass_energy_percent": 54.5,
+      "treble_above_3500Hz_percent": 7.0,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-biology-v2.ogg",
+      "spectral_centroid_hz": 961,
+      "bass_energy_percent": 57.1,
+      "treble_above_3500Hz_percent": 6.2,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-biology-v3.ogg",
+      "spectral_centroid_hz": 975,
+      "bass_energy_percent": 54.5,
+      "treble_above_3500Hz_percent": 5.3,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-health-v1.ogg",
+      "spectral_centroid_hz": 1162,
+      "bass_energy_percent": 12.0,
+      "treble_above_3500Hz_percent": 6.0,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-health-v2.ogg",
+      "spectral_centroid_hz": 1211,
+      "bass_energy_percent": 12.1,
+      "treble_above_3500Hz_percent": 6.6,
+      "tail_10ms_rms_dBFS": -105.72
+    },
+    {
+      "file": "sfx-health-v3.ogg",
+      "spectral_centroid_hz": 1133,
+      "bass_energy_percent": 12.7,
+      "treble_above_3500Hz_percent": 5.9,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-hobby-v1.ogg",
+      "spectral_centroid_hz": 1087,
+      "bass_energy_percent": 47.7,
+      "treble_above_3500Hz_percent": 5.9,
+      "tail_10ms_rms_dBFS": -114.75
+    },
+    {
+      "file": "sfx-hobby-v2.ogg",
+      "spectral_centroid_hz": 1007,
+      "bass_energy_percent": 48.5,
+      "treble_above_3500Hz_percent": 5.4,
+      "tail_10ms_rms_dBFS": -114.59
+    },
+    {
+      "file": "sfx-hobby-v3.ogg",
+      "spectral_centroid_hz": 1199,
+      "bass_energy_percent": 40.9,
+      "treble_above_3500Hz_percent": 6.5,
+      "tail_10ms_rms_dBFS": -129.69
+    },
+    {
+      "file": "sfx-inventory-v1.ogg",
+      "spectral_centroid_hz": 1014,
+      "bass_energy_percent": 27.2,
+      "treble_above_3500Hz_percent": 3.2,
+      "tail_10ms_rms_dBFS": -118.69
+    },
+    {
+      "file": "sfx-inventory-v2.ogg",
+      "spectral_centroid_hz": 914,
+      "bass_energy_percent": 36.9,
+      "treble_above_3500Hz_percent": 3.3,
+      "tail_10ms_rms_dBFS": -118.6
+    },
+    {
+      "file": "sfx-inventory-v3.ogg",
+      "spectral_centroid_hz": 954,
+      "bass_energy_percent": 32.1,
+      "treble_above_3500Hz_percent": 3.1,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-fact-v1.ogg",
+      "spectral_centroid_hz": 1799,
+      "bass_energy_percent": 22.9,
+      "treble_above_3500Hz_percent": 13.5,
+      "tail_10ms_rms_dBFS": -98.13
+    },
+    {
+      "file": "sfx-fact-v2.ogg",
+      "spectral_centroid_hz": 1720,
+      "bass_energy_percent": 23.8,
+      "treble_above_3500Hz_percent": 13.0,
+      "tail_10ms_rms_dBFS": -89.05
+    },
+    {
+      "file": "sfx-fact-v3.ogg",
+      "spectral_centroid_hz": 1707,
+      "bass_energy_percent": 24.7,
+      "treble_above_3500Hz_percent": 12.7,
+      "tail_10ms_rms_dBFS": -112.25
+    },
+    {
+      "file": "sfx-dossier-v1.ogg",
+      "spectral_centroid_hz": 1290,
+      "bass_energy_percent": 27.5,
+      "treble_above_3500Hz_percent": 5.4,
+      "tail_10ms_rms_dBFS": -111.46
+    },
+    {
+      "file": "sfx-dossier-v2.ogg",
+      "spectral_centroid_hz": 1133,
+      "bass_energy_percent": 30.6,
+      "treble_above_3500Hz_percent": 4.0,
+      "tail_10ms_rms_dBFS": -98.68
+    },
+    {
+      "file": "sfx-dossier-v3.ogg",
+      "spectral_centroid_hz": 1210,
+      "bass_energy_percent": 27.1,
+      "treble_above_3500Hz_percent": 4.6,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-ability-reveal-v1.ogg",
+      "spectral_centroid_hz": 833,
+      "bass_energy_percent": 43.7,
+      "treble_above_3500Hz_percent": 2.8,
+      "tail_10ms_rms_dBFS": -135.26
+    },
+    {
+      "file": "sfx-ability-reveal-v2.ogg",
+      "spectral_centroid_hz": 770,
+      "bass_energy_percent": 46.7,
+      "treble_above_3500Hz_percent": 2.6,
+      "tail_10ms_rms_dBFS": -114.85
+    },
+    {
+      "file": "sfx-ability-reveal-v3.ogg",
+      "spectral_centroid_hz": 864,
+      "bass_energy_percent": 39.3,
+      "treble_above_3500Hz_percent": 2.8,
+      "tail_10ms_rms_dBFS": -148.77
+    },
+    {
+      "file": "sfx-ability-private-v1.ogg",
+      "spectral_centroid_hz": 1544,
+      "bass_energy_percent": 17.5,
+      "treble_above_3500Hz_percent": 8.4,
+      "tail_10ms_rms_dBFS": -123.84
+    },
+    {
+      "file": "sfx-ability-private-v2.ogg",
+      "spectral_centroid_hz": 1583,
+      "bass_energy_percent": 17.9,
+      "treble_above_3500Hz_percent": 8.5,
+      "tail_10ms_rms_dBFS": -111.81
+    },
+    {
+      "file": "sfx-ability-private-v3.ogg",
+      "spectral_centroid_hz": 1573,
+      "bass_energy_percent": 17.3,
+      "treble_above_3500Hz_percent": 8.8,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-ability-change-v1.ogg",
+      "spectral_centroid_hz": 1161,
+      "bass_energy_percent": 39.6,
+      "treble_above_3500Hz_percent": 7.7,
+      "tail_10ms_rms_dBFS": -101.99
+    },
+    {
+      "file": "sfx-ability-change-v2.ogg",
+      "spectral_centroid_hz": 1233,
+      "bass_energy_percent": 37.9,
+      "treble_above_3500Hz_percent": 8.0,
+      "tail_10ms_rms_dBFS": -128.21
+    },
+    {
+      "file": "sfx-ability-change-v3.ogg",
+      "spectral_centroid_hz": 1173,
+      "bass_energy_percent": 38.3,
+      "treble_above_3500Hz_percent": 7.5,
+      "tail_10ms_rms_dBFS": -113.2
+    },
+    {
+      "file": "sfx-ability-vote-v1.ogg",
+      "spectral_centroid_hz": 560,
+      "bass_energy_percent": 62.1,
+      "treble_above_3500Hz_percent": 1.8,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-ability-vote-v2.ogg",
+      "spectral_centroid_hz": 564,
+      "bass_energy_percent": 62.4,
+      "treble_above_3500Hz_percent": 2.1,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-ability-vote-v3.ogg",
+      "spectral_centroid_hz": 549,
+      "bass_energy_percent": 63.2,
+      "treble_above_3500Hz_percent": 2.1,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-ready-v1.ogg",
+      "spectral_centroid_hz": 424,
+      "bass_energy_percent": 56.9,
+      "treble_above_3500Hz_percent": 0.6,
+      "tail_10ms_rms_dBFS": -97.3
+    },
+    {
+      "file": "sfx-ready-v2.ogg",
+      "spectral_centroid_hz": 452,
+      "bass_energy_percent": 57.2,
+      "treble_above_3500Hz_percent": 0.7,
+      "tail_10ms_rms_dBFS": -92.11
+    },
+    {
+      "file": "sfx-ready-v3.ogg",
+      "spectral_centroid_hz": 467,
+      "bass_energy_percent": 54.5,
+      "treble_above_3500Hz_percent": 0.7,
+      "tail_10ms_rms_dBFS": -114.68
+    },
+    {
+      "file": "sfx-vote-v1.ogg",
+      "spectral_centroid_hz": 1142,
+      "bass_energy_percent": 35.4,
+      "treble_above_3500Hz_percent": 5.2,
+      "tail_10ms_rms_dBFS": -138.96
+    },
+    {
+      "file": "sfx-vote-v2.ogg",
+      "spectral_centroid_hz": 1140,
+      "bass_energy_percent": 39.2,
+      "treble_above_3500Hz_percent": 5.6,
+      "tail_10ms_rms_dBFS": -95.66
+    },
+    {
+      "file": "sfx-vote-v3.ogg",
+      "spectral_centroid_hz": 1096,
+      "bass_energy_percent": 36.8,
+      "treble_above_3500Hz_percent": 5.1,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-tally-v1.ogg",
+      "spectral_centroid_hz": 398,
+      "bass_energy_percent": 77.5,
+      "treble_above_3500Hz_percent": 2.0,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-tally-v2.ogg",
+      "spectral_centroid_hz": 538,
+      "bass_energy_percent": 65.3,
+      "treble_above_3500Hz_percent": 2.9,
+      "tail_10ms_rms_dBFS": -118.23
+    },
+    {
+      "file": "sfx-tally-v3.ogg",
+      "spectral_centroid_hz": 483,
+      "bass_energy_percent": 71.0,
+      "treble_above_3500Hz_percent": 2.7,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-ballot-close-v1.ogg",
+      "spectral_centroid_hz": 660,
+      "bass_energy_percent": 65.9,
+      "treble_above_3500Hz_percent": 3.8,
+      "tail_10ms_rms_dBFS": -111.4
+    },
+    {
+      "file": "sfx-ballot-close-v2.ogg",
+      "spectral_centroid_hz": 686,
+      "bass_energy_percent": 64.2,
+      "treble_above_3500Hz_percent": 4.3,
+      "tail_10ms_rms_dBFS": -99.56
+    },
+    {
+      "file": "sfx-ballot-close-v3.ogg",
+      "spectral_centroid_hz": 708,
+      "bass_energy_percent": 63.8,
+      "treble_above_3500Hz_percent": 4.5,
+      "tail_10ms_rms_dBFS": -121.58
+    },
+    {
+      "file": "sfx-door-v1.ogg",
+      "spectral_centroid_hz": 506,
+      "bass_energy_percent": 72.1,
+      "treble_above_3500Hz_percent": 2.6,
+      "tail_10ms_rms_dBFS": -108.17
+    },
+    {
+      "file": "sfx-door-v2.ogg",
+      "spectral_centroid_hz": 498,
+      "bass_energy_percent": 72.2,
+      "treble_above_3500Hz_percent": 2.6,
+      "tail_10ms_rms_dBFS": -86.72
+    },
+    {
+      "file": "sfx-door-v3.ogg",
+      "spectral_centroid_hz": 501,
+      "bass_energy_percent": 71.6,
+      "treble_above_3500Hz_percent": 2.5,
+      "tail_10ms_rms_dBFS": -157.18
+    },
+    {
+      "file": "sfx-eliminated-v1.ogg",
+      "spectral_centroid_hz": 360,
+      "bass_energy_percent": 75.0,
+      "treble_above_3500Hz_percent": 1.0,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-eliminated-v2.ogg",
+      "spectral_centroid_hz": 348,
+      "bass_energy_percent": 76.0,
+      "treble_above_3500Hz_percent": 1.0,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-eliminated-v3.ogg",
+      "spectral_centroid_hz": 344,
+      "bass_energy_percent": 76.1,
+      "treble_above_3500Hz_percent": 0.9,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-finale-v1.ogg",
+      "spectral_centroid_hz": 512,
+      "bass_energy_percent": 50.5,
+      "treble_above_3500Hz_percent": 0.4,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-finale-v2.ogg",
+      "spectral_centroid_hz": 511,
+      "bass_energy_percent": 50.9,
+      "treble_above_3500Hz_percent": 0.4,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-finale-v3.ogg",
+      "spectral_centroid_hz": 517,
+      "bass_energy_percent": 51.1,
+      "treble_above_3500Hz_percent": 0.4,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-rules-v1.ogg",
+      "spectral_centroid_hz": 1415,
+      "bass_energy_percent": 28.9,
+      "treble_above_3500Hz_percent": 7.1,
+      "tail_10ms_rms_dBFS": -136.32
+    },
+    {
+      "file": "sfx-rules-v2.ogg",
+      "spectral_centroid_hz": 1419,
+      "bass_energy_percent": 27.1,
+      "treble_above_3500Hz_percent": 6.8,
+      "tail_10ms_rms_dBFS": -110.09
+    },
+    {
+      "file": "sfx-rules-v3.ogg",
+      "spectral_centroid_hz": 1487,
+      "bass_energy_percent": 24.6,
+      "treble_above_3500Hz_percent": 7.9,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-round-v1.ogg",
+      "spectral_centroid_hz": 247,
+      "bass_energy_percent": 54.0,
+      "treble_above_3500Hz_percent": 0.2,
+      "tail_10ms_rms_dBFS": -116.08
+    },
+    {
+      "file": "sfx-round-v2.ogg",
+      "spectral_centroid_hz": 243,
+      "bass_energy_percent": 58.0,
+      "treble_above_3500Hz_percent": 0.2,
+      "tail_10ms_rms_dBFS": -103.02
+    },
+    {
+      "file": "sfx-round-v3.ogg",
+      "spectral_centroid_hz": 259,
+      "bass_energy_percent": 58.1,
+      "treble_above_3500Hz_percent": 0.3,
+      "tail_10ms_rms_dBFS": -121.45
+    },
+    {
+      "file": "sfx-discussion-v1.ogg",
+      "spectral_centroid_hz": 1356,
+      "bass_energy_percent": 18.5,
+      "treble_above_3500Hz_percent": 5.1,
+      "tail_10ms_rms_dBFS": -115.65
+    },
+    {
+      "file": "sfx-discussion-v2.ogg",
+      "spectral_centroid_hz": 1410,
+      "bass_energy_percent": 17.8,
+      "treble_above_3500Hz_percent": 5.9,
+      "tail_10ms_rms_dBFS": -107.46
+    },
+    {
+      "file": "sfx-discussion-v3.ogg",
+      "spectral_centroid_hz": 1321,
+      "bass_energy_percent": 17.7,
+      "treble_above_3500Hz_percent": 4.5,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-shelter-v1.ogg",
+      "spectral_centroid_hz": 643,
+      "bass_energy_percent": 65.9,
+      "treble_above_3500Hz_percent": 3.6,
+      "tail_10ms_rms_dBFS": -200.0
+    },
+    {
+      "file": "sfx-shelter-v2.ogg",
+      "spectral_centroid_hz": 641,
+      "bass_energy_percent": 66.3,
+      "treble_above_3500Hz_percent": 3.7,
+      "tail_10ms_rms_dBFS": -127.11
+    },
+    {
+      "file": "sfx-shelter-v3.ogg",
+      "spectral_centroid_hz": 647,
+      "bass_energy_percent": 65.3,
+      "treble_above_3500Hz_percent": 3.3,
+      "tail_10ms_rms_dBFS": -200.0
+    }
+  ]
+}

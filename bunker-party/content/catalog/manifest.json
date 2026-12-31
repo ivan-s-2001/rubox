@@ -1,0 +1,236 @@
+{
+  "format": "shlyuz-catalog",
+  "version": 1,
+  "categories": [
+    {
+      "id": "profession",
+      "title": "Профессия",
+      "path": "cards/profession.json"
+    },
+    {
+      "id": "biology",
+      "title": "Биология",
+      "path": "cards/biology.json"
+    },
+    {
+      "id": "body",
+      "title": "Телосложение",
+      "path": "cards/body.json"
+    },
+    {
+      "id": "health",
+      "title": "Здоровье",
+      "path": "cards/health.json"
+    },
+    {
+      "id": "hobby",
+      "title": "Хобби",
+      "path": "cards/hobby.json"
+    },
+    {
+      "id": "phobia",
+      "title": "Фобия",
+      "path": "cards/phobia.json"
+    },
+    {
+      "id": "personality",
+      "title": "Характер",
+      "path": "cards/personality.json"
+    },
+    {
+      "id": "fact",
+      "title": "Факт о себе",
+      "path": "cards/fact.json"
+    },
+    {
+      "id": "inventory",
+      "title": "Багаж",
+      "path": "cards/inventory.json"
+    },
+    {
+      "id": "skill",
+      "title": "Дополнительный навык",
+      "path": "cards/skill.json"
+    }
+  ],
+  "catastrophes": [
+    {
+      "id": "05",
+      "path": "catastrophes/05/scenario.json"
+    },
+    {
+      "id": "13",
+      "path": "catastrophes/13/scenario.json"
+    },
+    {
+      "id": "23",
+      "path": "catastrophes/23/scenario.json"
+    },
+    {
+      "id": "26",
+      "path": "catastrophes/26/scenario.json"
+    },
+    {
+      "id": "28",
+      "path": "catastrophes/28/scenario.json"
+    }
+  ],
+  "universal": {
+    "events": "universal/events.json",
+    "finales": "universal/finales.json"
+  },
+  "art": "art/index.json",
+  "avatars": "avatars/index.json",
+  "narrator": {
+    "format": "shlyuz-narrator-bank",
+    "files": [
+      "narrator/abilities/cancel-special.adult.json",
+      "narrator/abilities/cancel-special.family.json",
+      "narrator/abilities/discover-secret.adult.json",
+      "narrator/abilities/discover-secret.family.json",
+      "narrator/abilities/discover.adult.json",
+      "narrator/abilities/discover.family.json",
+      "narrator/abilities/grant-special.adult.json",
+      "narrator/abilities/grant-special.family.json",
+      "narrator/abilities/heal.adult.json",
+      "narrator/abilities/heal.family.json",
+      "narrator/abilities/peek.adult.json",
+      "narrator/abilities/peek.family.json",
+      "narrator/abilities/private-change.adult.json",
+      "narrator/abilities/private-change.family.json",
+      "narrator/abilities/remove-phobia.adult.json",
+      "narrator/abilities/remove-phobia.family.json",
+      "narrator/abilities/reroll.adult.json",
+      "narrator/abilities/reroll.family.json",
+      "narrator/abilities/reserve.adult.json",
+      "narrator/abilities/reserve.family.json",
+      "narrator/abilities/reveal.adult.json",
+      "narrator/abilities/reveal.family.json",
+      "narrator/abilities/room-break.adult.json",
+      "narrator/abilities/room-break.family.json",
+      "narrator/abilities/room-repair.adult.json",
+      "narrator/abilities/room-repair.family.json",
+      "narrator/abilities/steal-inventory.adult.json",
+      "narrator/abilities/steal-inventory.family.json",
+      "narrator/abilities/supplies.adult.json",
+      "narrator/abilities/supplies.family.json",
+      "narrator/abilities/swap.adult.json",
+      "narrator/abilities/swap.family.json",
+      "narrator/abilities/vote-ban-boost.adult.json",
+      "narrator/abilities/vote-ban-boost.family.json",
+      "narrator/abilities/vote-ban.adult.json",
+      "narrator/abilities/vote-ban.family.json",
+      "narrator/abilities/vote-boost.adult.json",
+      "narrator/abilities/vote-boost.family.json",
+      "narrator/abilities/vote-cancel-boost.adult.json",
+      "narrator/abilities/vote-cancel-boost.family.json",
+      "narrator/abilities/vote-deflect.adult.json",
+      "narrator/abilities/vote-deflect.family.json",
+      "narrator/abilities/vote-shield.adult.json",
+      "narrator/abilities/vote-shield.family.json",
+      "narrator/categories/biology.adult.json",
+      "narrator/categories/biology.family.json",
+      "narrator/categories/body.adult.json",
+      "narrator/categories/body.family.json",
+      "narrator/categories/fact.adult.json",
+      "narrator/categories/fact.family.json",
+      "narrator/categories/health.adult.json",
+      "narrator/categories/health.family.json",
+      "narrator/categories/hobby.adult.json",
+      "narrator/categories/hobby.family.json",
+      "narrator/categories/inventory.adult.json",
+      "narrator/categories/inventory.family.json",
+      "narrator/categories/personality.adult.json",
+      "narrator/categories/personality.family.json",
+      "narrator/categories/phobia.adult.json",
+      "narrator/categories/phobia.family.json",
+      "narrator/categories/profession.adult.json",
+      "narrator/categories/profession.family.json",
+      "narrator/categories/skill.adult.json",
+      "narrator/categories/skill.family.json",
+      "narrator/phases/ability-used.adult.json",
+      "narrator/phases/ability-used.family.json",
+      "narrator/phases/discussion-open.adult.json",
+      "narrator/phases/discussion-open.family.json",
+      "narrator/phases/discussion-ready.adult.json",
+      "narrator/phases/discussion-ready.family.json",
+      "narrator/phases/final-result.adult.json",
+      "narrator/phases/final-result.family.json",
+      "narrator/phases/final-threat.adult.json",
+      "narrator/phases/final-threat.family.json",
+      "narrator/phases/intro-briefing.adult.json",
+      "narrator/phases/intro-briefing.family.json",
+      "narrator/phases/intro-catastrophe.adult.json",
+      "narrator/phases/intro-catastrophe.family.json",
+      "narrator/phases/intro-shelter.adult.json",
+      "narrator/phases/intro-shelter.family.json",
+      "narrator/phases/lobby.adult.json",
+      "narrator/phases/lobby.family.json",
+      "narrator/phases/paused.adult.json",
+      "narrator/phases/paused.family.json",
+      "narrator/phases/reveal-reaction.adult.json",
+      "narrator/phases/reveal-reaction.family.json",
+      "narrator/phases/reveal-speaking.adult.json",
+      "narrator/phases/reveal-speaking.family.json",
+      "narrator/phases/reveal-turn.adult.json",
+      "narrator/phases/reveal-turn.family.json",
+      "narrator/phases/round-open.adult.json",
+      "narrator/phases/round-open.family.json",
+      "narrator/phases/rules-cards.adult.json",
+      "narrator/phases/rules-cards.family.json",
+      "narrator/phases/rules-discussion.adult.json",
+      "narrator/phases/rules-discussion.family.json",
+      "narrator/phases/rules-shelter.adult.json",
+      "narrator/phases/rules-shelter.family.json",
+      "narrator/phases/rules-survival.adult.json",
+      "narrator/phases/rules-survival.family.json",
+      "narrator/phases/rules-vote.adult.json",
+      "narrator/phases/rules-vote.family.json",
+      "narrator/phases/story-choice.adult.json",
+      "narrator/phases/story-choice.family.json",
+      "narrator/phases/story-consequence.adult.json",
+      "narrator/phases/story-consequence.family.json",
+      "narrator/phases/story-discovery.adult.json",
+      "narrator/phases/story-discovery.family.json",
+      "narrator/phases/story-prepare.adult.json",
+      "narrator/phases/story-prepare.family.json",
+      "narrator/phases/story-secret.adult.json",
+      "narrator/phases/story-secret.family.json",
+      "narrator/phases/vote-close.adult.json",
+      "narrator/phases/vote-close.family.json",
+      "narrator/phases/vote-defense.adult.json",
+      "narrator/phases/vote-defense.family.json",
+      "narrator/phases/vote-elimination.adult.json",
+      "narrator/phases/vote-elimination.family.json",
+      "narrator/phases/vote-open.adult.json",
+      "narrator/phases/vote-open.family.json",
+      "narrator/phases/vote-tie.adult.json",
+      "narrator/phases/vote-tie.family.json"
+    ]
+  },
+  "specialCards": {
+    "format": "shlyuz-special-card-list",
+    "files": [
+      "special-cards/abilities.json",
+      "special-cards/goals.json"
+    ]
+  },
+  "audio": {
+    "format": "shlyuz-audio-catalog",
+    "files": [
+      "audio/manifest.json"
+    ]
+  },
+  "rules": {
+    "format": "shlyuz-rules-guide",
+    "files": [
+      "rules/guide.json"
+    ]
+  },
+  "specialTemplates": {
+    "format": "shlyuz-special-templates",
+    "files": [
+      "special-cards/templates.json"
+    ]
+  }
+}

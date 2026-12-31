@@ -1,0 +1,27 @@
+/* Approved category props: individual object motion. */
+
+@keyframes needle-sway{0%,100%{rotate:-13deg}55%{rotate:12deg}}
+@keyframes tape-wig{0%,100%{rotate:5deg}50%{rotate:-4deg}}
+@keyframes fear-glance{0%,23%,100%{translate:0 0}42%,65%{translate:8px -2px}}
+@keyframes mask-sway{0%,100%{rotate:-4deg;translate:0 0}50%{rotate:4deg;translate:0 -6px}}
+@keyframes tool-knock{0%,100%{rotate:0deg}15%{rotate:-9deg}35%{rotate:6deg}60%{rotate:0deg}}
+@keyframes height-pointer{0%,100%{translate:0 28px}50%{translate:0 -20px}}
+@keyframes spider-leg{0%{scale:1 1}100%{scale:.83 1;translate:2px -3px}}
+@keyframes weld-flash{0%,30%,100%{scale:.8;opacity:.3}38%,60%{scale:1.04;opacity:1}46%{scale:.94;opacity:.6}}
+
+@media (prefers-reduced-motion:reduce){[data-art^="prop-"],[data-art="height-tape"]{animation:none!important}[data-art^="prop-"] *,[data-art="height-tape"] *{animation:none!important}}
+
+/* Moving details stay local to the prop. Tiny phone list thumbnails are quiet. */
+@media(prefers-reduced-motion:no-preference){
+ :is(.approved-stage,.approved-icon.ico,.ink-review) .ink-turn{animation:fan 6s linear infinite}
+ :is(.approved-stage,.approved-icon.ico,.ink-review) .ink-glint{animation:ink-spark 3.2s ease-in-out infinite}
+ :is(.approved-stage,.approved-icon.ico,.ink-review) .ink-steam{animation:ink-mist 2.4s ease-out infinite}
+ :is(.approved-stage,.approved-icon.ico,.ink-review) .ink-swing{animation:ink-swing 3.5s ease-in-out infinite}
+ :is(.approved-stage,.approved-icon.ico,.ink-review) .ink-pulse{animation:ink-beat 2.8s ease-out infinite}
+ :is(.approved-stage,.approved-icon.ico,.ink-review) .ink-bob{animation:ink-bob 2.7s ease-in-out infinite}
+}
+@keyframes ink-spark{0%,62%,100%{scale:.75;opacity:.65}75%,87%{scale:1;opacity:1}81%{scale:1.13;rotate:18deg}}
+@keyframes ink-mist{0%{translate:0 6px;opacity:.12}30%{opacity:.9}100%{translate:9px -18px;opacity:0}}
+@keyframes ink-swing{0%,40%,100%{rotate:-2deg}53%{rotate:12deg}66%{rotate:-9deg}78%{rotate:4deg}}
+@keyframes ink-beat{0%,60%,100%{scale:1}68%{scale:1.085}76%{scale:.96}83%{scale:1.04}}
+@keyframes ink-bob{0%,100%{translate:0 0}50%{translate:1px -6px}}

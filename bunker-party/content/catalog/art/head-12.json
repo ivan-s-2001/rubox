@@ -1,0 +1,50 @@
+{
+  "id": "head-12",
+  "source": "approved-static",
+  "componentId": "head-12",
+  "title": "Лавандовые уши",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: очень длинные уши, маленькая розовая полоска на лбу, открытый рот, красная повязка с жёлтой звездой.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 12,
+      "dataArt": "head-12",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-12.js",
+      "symbol": "approvedAvatar12"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/band.js",
+      "symbol": "approvedAvatarHat4"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#ca95d5",
+  "accessories": [
+    "Очень длинные уши",
+    "Маленькая розовая полоска на лбу",
+    "Открытый рот",
+    "Красная повязка с жёлтой звездой"
+  ]
+}

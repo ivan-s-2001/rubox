@@ -1,0 +1,111 @@
+name: Shlyuz approved CSS game
+on:
+  push:
+    branches: [main]
+    paths: ['bunker-party/**','desktop/**','scripts/update-file-map.mjs','docs/FILES.md','package.json','package-lock.json','.github/workflows/shlyuz-approved-css-next.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Verify approved renderer is reproducible
+        run: |
+          node bunker-party/approved-source/build.mjs
+          git diff --exit-code -- bunker-party/public/approved-prototype.js bunker-party/public/approved-prototype.css bunker-party/public/approved-layout.css bunker-party/public/approved-catastrophe-intro.css
+      - name: Verify authoring editor is reproducible
+        run: |
+          node bunker-party/content/build-editor.mjs
+          git diff --exit-code -- bunker-party/content/editor-data.js
+      - name: Verify complete catalog and editor are reproducible
+        run: |
+          node bunker-party/content/studio/catalog.mjs validate
+          node bunker-party/content/studio/catalog.mjs compile
+          node bunker-party/content/studio/build-editor.mjs
+          git diff --exit-code -- bunker-party/content/studio/compiled.json bunker-party/content/studio/editor-data.js
+      - name: Verify architecture file map
+        run: |
+          npm run docs:files
+          git diff --exit-code -- docs/FILES.md
+      - name: Rules, content and real HTTP
+        run: node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/content/studio/*.test.mjs bunker-party/story-design/*.test.mjs bunker-party/runtime/*.test.mjs
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
+      - run: python -m playwright install --with-deps chromium
+      - name: Single stable invitation QR
+        run: python bunker-party/network-qr-browser.test.py
+      - name: Keep a secret ballot and hand when changing phones
+        run: python bunker-party/phone-return.test.py
+        env:
+          OUT: approved-transfer
+      - name: All fixture UI states
+        run: python bunker-party/approved-browser.test.py
+        env:
+          QA_REPORT: approved-browser-report.json
+          QA_SHOTS: approved-browser-shots
+      - name: CSS-only graphics, all states and dialogs
+        run: python bunker-party/approved-css-only.test.py
+        env:
+          QA_REPORT: approved-css-only-report.json
+      - name: Authoring editor desktop and phone
+        run: python bunker-party/content/editor.test.py
+      - name: Complete catalog editor desktop and phone
+        run: python bunker-party/content/studio/editor.test.py
+      - name: Phone touch, focus, and large text across phases
+        run: |
+          python bunker-party/phone-actions.test.py
+          python bunker-party/phone-direction.test.py
+          python bunker-party/focus-regression.test.py
+          python bunker-party/phone-phase-layout.test.py
+      - name: Expanded special targeting and generated live cards
+        run: |
+          python bunker-party/phone-special-target.test.py
+          python bunker-party/generated-special-phone-live.test.py
+      - name: Narrator presentation and live voice controls
+        run: |
+          python bunker-party/narrator-tv-browser.test.py
+          python bunker-party/audio-preview-browser.test.py
+          python bunker-party/voice-energetic-browser.test.py
+          python bunker-party/voice-lifecycle-browser.test.py
+          python bunker-party/audio-routing-browser.test.py
+      - name: Actual story phone ballots
+        run: python bunker-party/story-design/phone-browser.test.py
+      - name: Actual story TV ballots
+        run: python bunker-party/story-design/tv-browser.test.py
+      - name: Long-name vote tally and TV geometry
+        run: python bunker-party/tv-direction-audit.test.py
+        env:
+          QA_TV_PARTIES: 4,16
+      - name: Actual server, browser phones and TV
+        run: python bunker-party/approved-live.test.py 5 16
+        env:
+          OUT: approved-live
+          QA_CAPTURE: key
+          RUBOX_REAL_LAN: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approved-css-browser-proof
+          path: |
+            approved-browser-report.json
+            approved-css-only-report.json
+            approved-browser-shots
+            approved-live
+            approved-transfer

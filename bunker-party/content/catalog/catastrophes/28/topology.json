@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "shelters": {
+    "depot": {
+      "entry": "base-living",
+      "rooms": [
+        {
+          "id": "base-living",
+          "x": 0,
+          "y": 1,
+          "title": "Жилой сектор",
+          "base": true
+        },
+        {
+          "id": "service_tunnel",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "repair_bay",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "id": "stored_parts",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "backup_generator",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "passages": [
+        {
+          "from": "base-living",
+          "to": "service_tunnel"
+        },
+        {
+          "from": "service_tunnel",
+          "to": "repair_bay"
+        },
+        {
+          "from": "repair_bay",
+          "to": "stored_parts"
+        },
+        {
+          "from": "repair_bay",
+          "to": "backup_generator"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "backup_generator",
+          "to": "repair_bay",
+          "kind": "power",
+          "description": "Резервное питание для инструментов."
+        },
+        {
+          "from": "stored_parts",
+          "to": "repair_bay",
+          "kind": "materials",
+          "description": "Запас деталей разрешает дополнительные варианты ремонта."
+        }
+      ]
+    },
+    "greenhouse": {
+      "entry": "base-living",
+      "rooms": [
+        {
+          "id": "base-living",
+          "x": 0,
+          "y": 1,
+          "title": "Жилой сектор",
+          "base": true
+        },
+        {
+          "id": "warm_greenhouse",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "seed_bank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "water_tank",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "id": "food_storage",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "passages": [
+        {
+          "from": "base-living",
+          "to": "warm_greenhouse"
+        },
+        {
+          "from": "base-living",
+          "to": "food_storage"
+        },
+        {
+          "from": "warm_greenhouse",
+          "to": "seed_bank"
+        },
+        {
+          "from": "warm_greenhouse",
+          "to": "water_tank"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "water_tank",
+          "to": "warm_greenhouse",
+          "kind": "water",
+          "description": "Водонакопитель обеспечивает полив."
+        },
+        {
+          "from": "seed_bank",
+          "to": "warm_greenhouse",
+          "kind": "food",
+          "description": "Семенной фонд позволяет перезапустить посадки."
+        }
+      ]
+    },
+    "relay": {
+      "entry": "base-living",
+      "rooms": [
+        {
+          "id": "base-living",
+          "x": 0,
+          "y": 1,
+          "title": "Жилой сектор",
+          "base": true
+        },
+        {
+          "id": "radio_station",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "dispatch_archive",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "route_board",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "maintenance_bench",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "passages": [
+        {
+          "from": "base-living",
+          "to": "radio_station"
+        },
+        {
+          "from": "radio_station",
+          "to": "dispatch_archive"
+        },
+        {
+          "from": "dispatch_archive",
+          "to": "route_board"
+        },
+        {
+          "from": "radio_station",
+          "to": "maintenance_bench"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "maintenance_bench",
+          "to": "radio_station",
+          "kind": "repair",
+          "description": "Рабочая мастерская поддерживает связь."
+        },
+        {
+          "from": "dispatch_archive",
+          "to": "route_board",
+          "kind": "information",
+          "description": "Архив помогает обновлять схему маршрутов."
+        }
+      ]
+    }
+  }
+}

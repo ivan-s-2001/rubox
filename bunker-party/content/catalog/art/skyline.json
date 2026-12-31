@@ -1,0 +1,27 @@
+{
+  "id": "skyline",
+  "source": "approved-static",
+  "componentId": "skyline",
+  "title": "Город снаружи",
+  "kind": "scene",
+  "style": "approved-ink-css",
+  "description": "Универсальная панорама города; исходный резервный фон неизвестной катастрофы.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/world/skyline.js",
+      "symbol": "skyline"
+    },
+    {
+      "file": "approved-source/approved-opening-part.js",
+      "symbol": "approvedCatastropheSky"
+    }
+  ],
+  "animations": [
+    "fan",
+    "haze",
+    "lamp",
+    "drift",
+    "breathe"
+  ],
+  "fallback": true
+}

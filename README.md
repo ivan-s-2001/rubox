@@ -16,9 +16,9 @@
 ![Игроки](https://img.shields.io/badge/игроки-4–16-42c5ae)
 ![Сеть](https://img.shields.io/badge/сеть-локальная-34454d)
 
-<a href="https://ivan-s-2001.github.io/shlyuz/"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/gh-pages/screen30.webp" width="720" alt="Шлюз: настоящий игровой экран и пульт телефона" /></a>
+<a href="https://ivan-s-2001.github.io/shlyuz/"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/main/site/screen30.webp" width="720" alt="Шлюз: настоящий игровой экран и пульт телефона" /></a>
 
-[Скачать игру](https://github.com/ivan-s-2001/shlyuz/releases/latest) · [Посмотреть сайт](https://ivan-s-2001.github.io/shlyuz/) · [Исходники](https://github.com/ivan-s-2001/shlyuz/tree/shlyuz-approved-css-next) · [Сообщить об ошибке](https://github.com/ivan-s-2001/shlyuz/issues/new)
+[Скачать игру](https://github.com/ivan-s-2001/shlyuz/releases/latest) · [Посмотреть сайт](https://ivan-s-2001.github.io/shlyuz/) · [Исходники](https://github.com/ivan-s-2001/shlyuz/tree/main) · [Сообщить об ошибке](https://github.com/ivan-s-2001/shlyuz/issues/new)
 
 </div>
 
@@ -26,12 +26,12 @@
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/gh-pages/screen0.webp" alt="Лобби: общий экран и телефон"><br/><strong>01. Соберите компанию</strong><br/>Один общий экран, каждый подключается с телефона.</td>
-<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/gh-pages/screen30.webp" alt="Раскрытие профессии"><br/><strong>02. Откройте карты</strong><br/>У каждого свои способности, слабости и секреты. Убедите остальных.</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/main/site/screen0.webp" alt="Лобби: общий экран и телефон"><br/><strong>01. Соберите компанию</strong><br/>Один общий экран, каждый подключается с телефона.</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/main/site/screen30.webp" alt="Раскрытие профессии"><br/><strong>02. Откройте карты</strong><br/>У каждого свои способности, слабости и секреты. Убедите остальных.</td>
 </tr>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/gh-pages/screen40.webp" alt="Выбор сектора убежища"><br/><strong>03. Выбирайте план</strong><br/>Исследуйте убежище, принимайте решения и меняйте его состояние.</td>
-<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/gh-pages/screen65.webp" alt="Открытое голосование"><br/><strong>04. Голосуйте</strong><br/>Решайте, кто покинет убежище и кто останется.</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/main/site/screen40.webp" alt="Выбор сектора убежища"><br/><strong>03. Выбирайте план</strong><br/>Исследуйте убежище, принимайте решения и меняйте его состояние.</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/ivan-s-2001/shlyuz/main/site/screen65.webp" alt="Открытое голосование"><br/><strong>04. Голосуйте</strong><br/>Решайте, кто покинет убежище и кто останется.</td>
 </tr>
 </table>
 
@@ -58,10 +58,10 @@
 
 ## Для разработчиков
 
-Актуальная игровая реализация находится в ветке [`shlyuz-approved-css-next`](https://github.com/ivan-s-2001/shlyuz/tree/shlyuz-approved-css-next). Ветка `main` хранит раннюю сетевую основу; опубликованные установщики собираются из игровой ветки.
+Актуальная игра, сайт и автоматическая публикация релизов находятся в `main`.
 
 ```bash
-git clone --branch shlyuz-approved-css-next https://github.com/ivan-s-2001/shlyuz.git
+git clone https://github.com/ivan-s-2001/shlyuz.git
 cd shlyuz
 npm ci
 npm run build
@@ -74,7 +74,7 @@ npm start
 npm test
 ```
 
-- [Архитектура и структура](https://github.com/ivan-s-2001/shlyuz/blob/shlyuz-approved-css-next/docs/ARCHITECTURE.md)
+- [Архитектура и структура](https://github.com/ivan-s-2001/shlyuz/blob/main/docs/ARCHITECTURE.md)
 - [Автоматические проверки](https://github.com/ivan-s-2001/shlyuz/actions)
 - [Релизы и история обновлений](https://github.com/ivan-s-2001/shlyuz/releases)
 

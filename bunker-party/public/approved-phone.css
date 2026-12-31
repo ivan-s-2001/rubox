@@ -1,0 +1,765 @@
+/* Approved CSS prototype: personal controller, bound to the existing game.
+   Typography and palette are identical to the TV artwork; no extra layout
+   assets, no mock state, no changes to buttons/commands. Load last. */
+body.phone.phone{
+ --i:#100f18;--y:#ffc134;--a:#f64a28;--p:#ffefca;--m:#66edce;
+ --room:#2c4453;--mobile-bg:#151525;--mobile-surface:#232330;--mobile-ink:var(--p);
+ --mobile-muted:#c6c6d0;--mobile-line:#343447;--mobile-gold:var(--y);
+ --signal:var(--y);--signal-ok:var(--m);--signal-ink:var(--i);--signal-white:var(--p);
+ background:#10101b;color:var(--p);font:17px/1.35 approved-body,Manrope,Arial,sans-serif;
+ min-height:100dvh;height:auto;overflow:auto;overflow-x:hidden;
+}
+body.phone.phone:is(.vote,.runoff,.defense,.elimination,.threat){--room:#6d3034}
+body.phone.phone #scene{
+ background:radial-gradient(ellipse at 50% 6%,var(--room),transparent 90%),radial-gradient(#0003 1px,transparent 1.1px) 0 0/5px 5px,linear-gradient(95deg,#181827,#10101b)!important;
+}
+body.phone.phone #scene::after{display:none!important}
+body.phone.phone main{
+ box-sizing:border-box;width:min(100%,520px);margin:0 auto;min-height:100dvh;
+ border:0!important;border-image:none!important;border-radius:0!important;
+ color:var(--p);background:transparent!important;box-shadow:none;padding:0 19px 24px!important;
+ gap:14px;max-width:100%;
+}
+body.phone.phone main:has(nav){padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+body.phone.phone header{
+ min-height:57px;margin-inline:-19px;padding:8px 12px 8px 16px;
+ background:#12111c;border:0;border-bottom:3px solid #05070c;
+ box-shadow:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;
+}
+body.phone.phone header .brand{
+ flex:none;font:20px/1.1 approved-head,Oswald,Arial,sans-serif!important;color:var(--y)!important;
+ background:none;border:0;outline:0;transform:rotate(-3deg);letter-spacing:-.02em;padding:3px;
+ text-shadow:1px 2px var(--i);
+}
+body.phone.phone header>small:nth-child(2){
+ color:var(--p)!important;letter-spacing:0;font:700 12px/1.15 approved-body,Manrope,Arial,sans-serif!important;overflow-wrap:anywhere;
+}
+body.phone.phone header .phone-identity{color:var(--p);font:18px/1.05 approved-head,Oswald,sans-serif;max-width:125px!important}
+body.phone.phone header .phone-identity span{color:var(--p)!important;min-width:0;text-overflow:ellipsis}
+body.phone.phone .phone-panel{border:0;background:none;color:var(--p);box-shadow:none;padding:0;gap:12px}
+body.phone.phone :is(main,dialog) :is(h2,h3){font-family:approved-head,Oswald,Arial,sans-serif!important;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+body.phone.phone .phone-heading>h2,body.phone.phone .phone-join .phone-heading>h2,body.phone.phone .phone-vote .phone-heading h2{
+ color:var(--p)!important;font:clamp(34px,10.3vw,43px)/1.07 approved-head,Oswald,Arial,sans-serif!important;
+ text-transform:uppercase;transform:rotate(-3deg);text-shadow:2px 4px var(--i)!important;margin:7px -2px 15px;text-align:center;text-wrap:balance;
+}
+body.phone.phone .phone-heading{align-items:center;justify-content:center;text-align:center;border:0!important}
+body.phone.phone :is(.phone-kicker,.phone-heading .phone-kicker){
+ display:inline-flex;align-self:center;gap:6px;align-items:center;justify-content:center;
+ font:20px/1.17 approved-head,Oswald,sans-serif!important;max-width:100%;
+ background:var(--y)!important;color:var(--i)!important;
+ text-transform:uppercase;transform:rotate(-2.2deg);border:3px solid var(--i)!important;
+ border-image:none!important;box-shadow:2px 3px var(--i);padding:3px 10px;
+ letter-spacing:0;
+}
+body.phone.phone :is(.phone-kicker,.phone-roster-status) .glyph{background:none!important;border:0!important;border-image:none!important;box-shadow:none;padding:0;width:17px;height:17px}
+body.phone.phone .phone-panel p,body.phone.phone .phone-join p,body.phone.phone .phone-hint,body.phone.phone .phone-notice{
+ color:var(--p)!important;text-shadow:none;font:16px/1.41 approved-body,Manrope,Arial,sans-serif!important;
+}
+body.phone.phone .phone-panel .phone-muted{color:#c6c6d0!important}
+body.phone.phone button,body.phone.phone input,body.phone.phone textarea,body.phone.phone select{font-family:approved-body,Manrope,Arial,sans-serif}
+body.phone.phone button{touch-action:manipulation;max-width:100%;overflow-wrap:anywhere}
+body.phone.phone button:is(.wide,.danger):not(.row){
+ border:3px solid var(--i)!important;border-image:none!important;border-radius:4px;
+ background:#36364c!important;color:var(--p)!important;box-shadow:1px 5px var(--i)!important;
+ font:19px/1.2 approved-bold,Manrope,Arial,sans-serif!important;text-shadow:none;transform:rotate(.4deg);
+ min-height:48px;padding:9px 13px;
+}
+body.phone.phone button:is(.wide.gold,.phone-primary){
+ background:var(--y)!important;color:var(--i)!important;font:24px/1.12 approved-head,Oswald,sans-serif!important;
+ min-height:55px;transform:rotate(-1.3deg);text-transform:uppercase;letter-spacing:.002em;
+}
+body.phone.phone button.danger:not(.row){background:#fd5a3b!important;color:var(--i)!important}
+body.phone.phone button:is(.wide,.danger,.phone-primary):disabled{
+ border:3px solid var(--i)!important;border-image:none!important;background:#3a3949!important;color:#aaa9b2!important;opacity:.72;
+ box-shadow:none!important;transform:none;
+}
+body.phone.phone button[data-key=ready].wide:not(.gold){background:var(--m)!important;color:var(--i)!important}
+body.phone.phone button[data-key=join][aria-busy=true]{background:var(--y)!important;color:var(--i)!important}
+body.phone.phone :is(input,textarea,select,.phone-enrollment input){
+ background:#fff1cf!important;color:#181620!important;border:3px solid #151322!important;
+ border-image:none!important;box-shadow:none;border-radius:4px;padding:10px 12px;
+ font:16px/1.4 approved-body,Manrope,Arial,sans-serif!important;min-height:44px;
+}
+body.phone.phone input[type=range]{border:0!important;padding:0;accent-color:var(--m)}
+body.phone.phone :is(input,textarea)::placeholder{color:#6b625e}
+body.phone.phone .phone-enrollment label{font:18px/1.2 approved-bold,Manrope,sans-serif;color:var(--p)}
+body.phone.phone .phone-join .pick{gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+body.phone.phone .phone-join .pick button{
+ display:grid;place-items:center;min-height:64px;min-width:0;padding:2px;border:3px solid transparent;
+ background:#201e31!important;border-image:none!important;box-shadow:none;border-radius:5px;
+}
+body.phone.phone .phone-join .pick button.sel{border-color:var(--m);background:#121119!important}
+body.phone.phone .phone-join .pick button.sel::after{background:var(--m);color:var(--i);border:2px solid var(--i);border-radius:100%}
+body.phone.phone .phone-progress{height:15px;background:#12111c;border:3px solid var(--i);border-radius:0}
+body.phone.phone .phone-progress span{background:var(--m);box-shadow:0 0 8px #66edce55}
+body.phone.phone .phone-count{color:var(--m)!important;font:24px/1.15 approved-head,Oswald,sans-serif!important}
+body.phone.phone :is(.phone-status,.phone-status:has(.hostMenu),.phone-status:not(:has(.hostMenu))){
+ background:#12111c!important;border:3px solid var(--i)!important;box-shadow:1px 3px var(--i);color:var(--p);min-height:50px;
+ padding:6px 8px;min-width:0;flex-wrap:wrap;
+}
+body.phone.phone .phone-round,body.phone.phone .phone-round b{color:var(--y)!important;font-family:approved-head,Oswald,sans-serif}
+body.phone.phone .phone-status small{color:var(--p)!important}
+body.phone.phone .phone-status #timer:not(:empty){background:none!important;color:var(--y)!important;border:0!important;text-shadow:1px 2px var(--i);font:30px/1 approved-head,Oswald,sans-serif}
+body.phone.phone .phone-status .hostMenu,body.phone.phone .hostMenu:not(.wide){background:#36364c!important;color:var(--p)!important;border:2px solid var(--i)!important;min-height:44px;box-shadow:none}
+body.phone.phone .phone-brief{
+ border:3px solid var(--i)!important;border-image:none!important;background:#232330!important;color:var(--p)!important;box-shadow:1px 4px var(--i);border-radius:4px;
+}
+body.phone.phone .phone-brief :is(b,small,i){color:var(--p)!important}
+body.phone.phone .phone-turn-person{
+ display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;background:transparent!important;border:0!important;border-image:none!important;
+ border-bottom:3px solid var(--i)!important;padding:9px 2px;box-shadow:none;gap:10px;
+}
+body.phone.phone .phone-turn-person :is(b,h2){color:var(--p)!important;font:clamp(27px,8vw,40px)/1.05 approved-head,Oswald,sans-serif!important;text-transform:uppercase;text-shadow:2px 3px var(--i)!important;overflow-wrap:anywhere}
+body.phone.phone .phone-turn-person .phone-kicker{font-size:15px!important}
+body.phone.phone .phone-turn-mine b{color:var(--y)!important}
+body.phone.phone .phone-person.row,.phone.phone dialog .phone-person.row{
+ background:var(--p)!important;border:3px solid var(--i)!important;border-image:none!important;
+ color:var(--i)!important;box-shadow:1px 4px var(--i)!important;border-radius:1px;
+ min-width:0;gap:7px;padding:5px 7px;min-height:58px;
+}
+body.phone.phone .phone-person.row:nth-child(even){transform:rotate(-.55deg)}
+body.phone.phone .phone-person.row:nth-child(odd){transform:rotate(.45deg)}
+body.phone.phone .phone-person-name{min-width:0;flex:1}
+body.phone.phone .phone-person-name b,body.phone.phone .phone-vote .phone-person-name b{color:var(--i)!important;font:22px/1.12 approved-head,Oswald,sans-serif!important;text-transform:uppercase;overflow-wrap:anywhere}
+body.phone.phone .phone-roster-status{color:#0a6056!important;font:15px/1.15 approved-bold,Manrope,sans-serif!important}
+body.phone.phone .phone-offline{color:#8f2f28!important}
+body.phone.phone .phone-vote .phone-person .danger{font:18px/1.05 approved-head,Oswald,sans-serif!important;padding:5px 8px;min-width:64px;min-height:44px}
+body.phone.phone .phone-vote .phone-person-list,body.phone.phone .phone-result-list{border:0}
+body.phone.phone .phone-card.row,
+body.phone.phone .phone-card.row.open,
+body.phone.phone dialog .phone-card.row.open{
+ border:3px solid var(--i)!important;border-image:none!important;background:var(--p)!important;
+ box-shadow:1px 4px var(--i)!important;border-radius:3px;padding:9px;color:var(--i)!important;
+ gap:10px;min-width:0;min-height:68px;
+}
+body.phone.phone .phone-card.row.open{background:var(--y)!important}
+body.phone.phone .phone-card.row .phone-card-copy b{font:22px/1.12 approved-head,Oswald,sans-serif!important;text-transform:uppercase;color:var(--i)!important;overflow-wrap:anywhere}
+body.phone.phone .phone-card.row .phone-card-copy small,body.phone.phone .phone-card.row .phone-card-state{color:#544c46!important}
+body.phone.phone .phone-card.row.open .phone-card-state{color:#382600!important}
+body.phone.phone .phone-card.row.shown .phone-card-state{color:#0a6056!important}
+body.phone.phone .phone-turn-open .phone-revealed-card{
+ border:3px solid var(--i)!important;border-image:none!important;background:var(--p)!important;
+ color:var(--i)!important;box-shadow:1px 5px var(--i)!important;transform:rotate(1.3deg);
+ padding:12px;min-height:110px;
+}
+body.phone.phone .phone-revealed-card h2{color:var(--i)!important;text-transform:uppercase;font:clamp(25px,7vw,34px)/1.13 approved-head,Oswald,sans-serif!important;text-shadow:none!important}
+body.phone.phone .phone-revealed-card .phone-kicker{background:var(--i)!important;color:var(--p)!important;box-shadow:none;font-size:16px!important;justify-self:start}
+body.phone.phone :is(.card-detail-note,.room-detail-note){line-height:1.35;font-size:15px}
+body.phone.phone :is(.phone-card,.phone-revealed-card,.phone-summary-card,.phone-special,.phone-ability-private,.phone-ability-effect,.phone-goal-result) .card-detail-note{color:#544c46!important}
+body.phone.phone :is(.phone-card,.phone-revealed-card,.phone-summary-card,.phone-special,.phone-ability-private,.phone-ability-effect,.phone-goal-result) img:is(.ico,.special,.ability-effect-icon,.atlas-illustration){
+ border:3px solid var(--i)!important;border-image:none!important;border-radius:3px!important;
+ padding:3px;background:#ffe7a4!important;box-shadow:1px 2px var(--i);object-fit:contain;
+}
+body.phone.phone img:is(.glyph,.reaction,.pic){background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:0}
+body.phone.phone .phone-catastrophe .phone-cat-image{border:3px solid var(--i);box-shadow:1px 4px var(--i)}
+body.phone.phone :is(.phone-shelter,.phone-round-intro) .spec>div,body.phone.phone dialog .spec>div,
+body.phone.phone .phone-schedule>div{
+ background:#242538!important;color:var(--p)!important;border:3px solid var(--i)!important;box-shadow:1px 3px var(--i);border-radius:3px;
+}
+body.phone.phone :is(.phone-schedule b,.phone-shelter .spec b,.phone-round-intro .plans>small){color:var(--y)!important}
+body.phone.phone .phone-round-intro .plans>.unit{color:var(--p)!important;border-bottom:2px dashed #80758b}
+body.phone.phone .phone-rule-item{border-color:#695e7a!important}
+body.phone.phone .phone-rule-item b{font:24px/1.1 approved-head,Oswald,sans-serif;color:var(--y)!important}
+body.phone.phone :is(.phone-cue,.phone-hint,.phone-notice,.hint,.receipt,.phone-card-help,.phone-camp-status){
+ border:0!important;border-image:none!important;background:transparent!important;color:var(--y)!important;
+ text-shadow:none!important;font:16px/1.4 approved-bold,Manrope,sans-serif!important;text-align:center;
+}
+body.phone.phone .phone-turn .emotes button{
+ background:#242538!important;border:2px solid var(--i)!important;min-height:44px;box-shadow:1px 3px var(--i);transform:rotate(-3deg);border-radius:3px;
+}
+body.phone.phone .phone-turn .emotes button:nth-child(even){transform:rotate(3deg)}
+body.phone.phone .phone-reaction-label{color:var(--m)!important}
+body.phone.phone .phone-summary-entry{background:transparent!important;border:0;box-shadow:none}
+body.phone.phone .phone-summary-card{background:var(--p)!important;border:3px solid var(--i)!important;box-shadow:1px 4px var(--i);color:var(--i)!important;padding:8px}
+body.phone.phone .phone-summary-card b{color:var(--i)!important;font:21px/1.15 approved-head,Oswald,sans-serif}
+body.phone.phone .phone-summary-card small{color:#544c46!important}
+body.phone.phone :is(.phone-ballot-receipt,.phone-verdict-personal,.plan-receipt){
+ background:var(--m)!important;border:3px solid var(--i)!important;border-image:none!important;box-shadow:1px 5px var(--i);color:var(--i)!important;padding:12px;
+}
+body.phone.phone :is(.phone-ballot-receipt,.phone-verdict-personal,.plan-receipt) :is(p,b){color:var(--i)!important}
+body.phone.phone .phone-vote-submitted .phone-heading :is(h2,.phone-kicker){color:var(--m)!important}
+body.phone.phone .phone-vote-submitted .phone-heading .phone-kicker{background:var(--m)!important;color:var(--i)!important}
+body.phone.phone .phone-verdict-personal.expelled{background:#ff6c48!important}
+body.phone.phone .phone-result-list strong{color:var(--y)!important}
+body.phone.phone :is(.phone-goal-result,.phone-special-list .phone-special,.phone-ability-effect,.phone-ability-private),
+body.phone.phone .phone-special-list .phone-special{
+ background:var(--p)!important;border:3px solid var(--i)!important;border-image:none!important;
+ box-shadow:1px 5px var(--i)!important;color:var(--i)!important;border-radius:3px;padding:12px;
+}
+body.phone.phone :is(.phone-goal-result,.phone-special,.phone-ability-effect,.phone-ability-private) :is(h3,p,label,b,small){color:var(--i)!important}
+body.phone.phone :is(.phone-special,.phone-ability-effect,.phone-ability-private) h3{font-size:26px!important;text-transform:uppercase}
+body.phone.phone .phone-special-list .phone-special .phone-inspected{background:#cbf0d7!important;border:2px dashed #0a6056;color:var(--i)!important}
+body.phone.phone .phone-ability-effect :is(.ability-before,.ability-after) span,body.phone.phone .phone-ability-private :is(.ability-before,.ability-after) span{color:var(--i)!important}
+body.phone.phone .plan-board .plan-winner{background:#9df0d6!important;border-color:var(--i)!important}
+body.phone.phone .plan-tools button{background:#36364c!important;color:var(--p)!important;border:3px solid var(--i)!important;min-height:44px}
+body.phone.phone :is(.phone-testing-tools .bot-controls h3,.phone-host-options button){color:var(--y)!important}
+body.phone.phone nav{
+ width:min(100%,520px)!important;bottom:env(safe-area-inset-bottom);
+ background:#090912!important;border:0!important;border-top:3px solid var(--i)!important;border-image:none!important;
+ box-shadow:0 -4px 12px #100f1860!important;padding:3px 2px 5px;gap:2px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+}
+body.phone.phone nav button{
+ min-height:52px;padding:4px 2px;background:#232330!important;color:var(--p)!important;border:0!important;border-radius:1px;
+ font:14px/1.13 approved-bold,Manrope,sans-serif!important;text-shadow:none;white-space:normal;
+}
+body.phone.phone nav button:active,body.phone.phone nav button:focus-visible{background:var(--y)!important;color:var(--i)!important}
+body.phone.phone nav .glyph{width:24px;height:24px}
+body.phone.phone dialog{
+ width:min(calc(100% - 24px),500px);max-height:calc(93dvh - env(safe-area-inset-top));
+ background:#242538!important;border:3px solid var(--i)!important;border-image:none!important;
+ border-radius:4px;padding:15px;color:var(--p)!important;box-shadow:3px 8px 0 var(--i),0 0 40px #09091280;
+}
+body.phone.phone dialog::backdrop{background:#100f18ba}
+body.phone.phone dialog h2{color:var(--p)!important;font:clamp(30px,8.5vw,39px)/1.1 approved-head,Oswald,sans-serif!important;text-shadow:2px 3px var(--i)}
+body.phone.phone dialog :is(p,h3){color:var(--p)!important}
+body.phone.phone dialog .close{background:var(--y)!important;color:var(--i)!important;border:3px solid var(--i);border-radius:3px;min-width:44px;min-height:44px}
+body.phone.phone dialog .row:not(.phone-card){background:#303044;color:var(--p);border-bottom:2px solid var(--i)}
+body.phone.phone dialog .row:not(.phone-person,.phone-card) :is(b,small){color:var(--p)!important}
+body.phone.phone dialog .phone-person :is(b,small){color:var(--i)!important}
+body.phone.phone dialog .row:not(.phone-person) button{background:#36364c!important;color:var(--p)!important;border:2px solid var(--i)!important;min-height:44px}
+body.phone.phone dialog[data-menu="settings"] button[data-key^="set:"]{
+ background:#201e31!important;color:var(--p)!important;border:3px solid var(--i)!important;min-height:48px;padding:10px;box-shadow:1px 4px var(--i)
+}
+body.phone.phone dialog[data-menu="settings"] h3{border-top:2px solid var(--i);color:var(--y)!important}
+body.phone.phone dialog[data-menu="journal"] article,body.phone.phone dialog .journal-entry{
+ background:var(--p)!important;color:var(--i)!important;border:3px solid var(--i)!important;box-shadow:1px 4px var(--i);padding:10px;margin:6px 0;
+}
+body.phone.phone dialog .journal-entry :is(small,p),body.phone.phone dialog[data-menu="journal"] article>small{color:#544c46!important}
+body.phone.phone .journal-open-votes :is(summary,li){color:var(--i)!important}
+body.phone.phone .journal-open-votes>summary{background:#ffda8b!important;border-color:var(--i)!important}
+body.phone.phone .audio-controls{border-color:#36364c;color:var(--p)}
+body.phone.phone .audio-controls output{color:var(--m)!important}
+body.phone.phone #toast:not(:empty){background:#f64a28!important;color:var(--i)!important;border:3px solid var(--i)!important;text-shadow:none;font:17px/1.3 approved-bold,Manrope,sans-serif;box-shadow:2px 4px var(--i)}
+body.phone.phone :is(button,input,select,textarea):focus-visible{outline:3px solid #54ecc5!important;outline-offset:3px}
+body.phone.phone .approved-phone-avatar{position:relative!important;display:inline-grid!important;place-items:center;flex:none!important;overflow:visible!important;isolation:isolate;line-height:0;box-sizing:border-box;width:var(--portrait-size);height:var(--portrait-size)}
+body.phone.phone .approved-phone-avatar :is(.abs,.full,.pic,.layer){position:absolute}
+body.phone.phone .approved-phone-avatar :is(.full,.pic,.layer){inset:0}
+body.phone.phone .approved-phone-avatar .pic{width:auto;height:auto;max-width:none;max-height:none}
+body.phone.phone .approved-phone-avatar .abs{max-width:none;max-height:none}
+@media(max-width:370px){
+ body.phone.phone main{padding-inline:13px!important;gap:12px}
+ body.phone.phone header{margin-inline:-13px;padding-inline:8px;gap:5px}
+ body.phone.phone .phone-turn-person{grid-template-columns:57px minmax(0,1fr)}
+ body.phone.phone .phone-join .pick{gap:4px}
+ body.phone.phone .phone-join .pick button{min-height:55px}
+ body.phone.phone .phone-person-name b{font-size:20px!important}
+ body.phone.phone nav button{font-size:12px!important}
+ body.phone.phone .phone-vote .phone-person .danger{min-width:58px;padding:4px 5px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.phone.phone .approved-phone-avatar *,body.phone.phone :is(.phone-heading,.phone-panel,button){animation:none!important;transition:none!important}
+}
+
+/* Composition pass: the handset itself is a lightweight game prop, not an
+   app dashboard. Real controls remain in the DOM and keep their actions. */
+body.phone.phone main{padding-bottom:90px!important}
+body.phone.phone main:has(nav){padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+body.phone.phone main:has(.phone-status)>header{display:none!important}
+/* A real grid keeps the centre counter, host control and live clock in
+   separate tracks, including during a pause and on a 320px handset. */
+body.phone.phone main>.phone-status,
+body.phone.phone main>.phone-status:not(:has(.hostMenu)){
+ order:-20; margin:0 -19px 2px; background:#12111c!important; border:0!important;
+ border-bottom:3px solid #05070c!important; min-height:57px; height:auto; max-height:none;
+ padding:calc(6px + env(safe-area-inset-top)) 12px 6px; box-shadow:none!important;
+ display:grid; grid-template-columns:max-content minmax(0,1fr) max-content max-content;
+ grid-template-rows:auto; align-items:center; gap:4px 6px;
+}
+body.phone.phone main>.phone-status>.phone-round{grid-column:1;letter-spacing:0;font-size:17px}
+body.phone.phone main>.phone-status>small{
+ grid-column:2;min-width:0;font:14px/1.17 approved-bold,Arial,sans-serif;
+ text-wrap:balance;text-align:center;white-space:normal;overflow-wrap:normal;
+}
+body.phone.phone main>.phone-status>.hostMenu{
+ grid-area:1/4;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;
+ background:none!important;color:var(--p)!important;border:0!important;box-shadow:none!important;
+ padding:0 3px!important;font:15px/1.1 approved-bold,Arial,sans-serif;min-height:44px;min-width:44px;
+}
+body.phone.phone main>.phone-status .hostMenu .glyph{display:none!important}
+body.phone.phone main>.phone-status .hostMenu::after{
+ content:"";width:21px;height:16px;border-block:3px solid var(--y);box-sizing:border-box;
+ background:linear-gradient(var(--y),var(--y)) center / 100% 3px no-repeat;
+}
+body.phone.phone main>.phone-status #timer:not(:empty){
+ grid-area:1/3;align-self:center;white-space:nowrap;position:static;width:auto;min-width:0!important;
+ font:clamp(23px,6.6vw,32px)/1.08 approved-head,Oswald,sans-serif!important;
+ font-variant-numeric:tabular-nums;color:var(--m)!important;text-shadow:none!important;padding:0!important;
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+body.phone.phone main>.phone-status #timer :is(img,.timer-icon,.approved-icon,.dial),
+body.phone.phone main>.phone-status #timer::before,body.phone.phone main>.phone-status #timer::after,
+body.phone.phone main>.phone-status #timer:empty{display:none!important;content:none!important}
+body.phone.phone.discussion main>.phone-status #timer:not(:empty){
+ grid-area:2/1/3/-1;font:15px/1.2 approved-bold,Arial,sans-serif!important;text-align:center;
+}
+body.phone.phone main>.phone-status #timer.broadcast-urgent:not(:empty){color:#ff8263!important}
+body.phone.phone main>.phone-status:has(#timer:not(:empty)) .hostMenu>span.menu-label{display:none}
+@media(max-width:370px){
+ body.phone.phone main>.phone-status .hostMenu>span.menu-label{display:none}
+ body.phone.phone main>.phone-status>small{font-size:13px}
+}
+body.phone.phone .approved-phone-footer{
+ position:fixed;left:50%;transform:translateX(-50%);bottom:env(safe-area-inset-bottom);
+ z-index:20;width:min(100%,520px);display:flex;align-items:center;gap:10px;
+ background:#14141f;border-top:3px solid var(--i);height:57px;padding:5px 13px;
+}
+body.phone.phone main:has(nav)>.approved-phone-footer{bottom:calc(55px + env(safe-area-inset-bottom))}
+body.phone.phone .approved-footer-identity{min-width:0;flex:1}
+body.phone.phone .approved-footer-identity b{
+ color:var(--p);font:20px/1 approved-head,Oswald,sans-serif;display:block;text-transform:uppercase;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body.phone.phone .approved-footer-identity small{display:block;color:#c0bbc1;font:14px/1.25 approved-body,Manrope,sans-serif}
+body.phone.phone nav{z-index:21;min-height:55px;max-height:55px;padding:2px 0 4px;box-shadow:none!important}
+body.phone.phone nav button{min-height:49px;max-height:49px;font-size:15px!important;display:grid;place-items:center}
+body.phone.phone nav .glyph{display:none!important}
+body.phone.phone main>header .phone-identity{display:none!important}
+body.phone.phone .phone-heading .phone-kicker{width:auto!important;max-width:100%;margin-inline:auto;align-self:center;justify-self:center}
+body.phone.phone .phone-heading h2{margin-bottom:8px}
+body.phone.phone .phone-kicker .glyph{display:none!important}
+body.phone.phone .approved-lobby-hero{position:relative;display:grid;place-items:center;gap:0;margin:13px auto 5px}
+body.phone.phone .approved-lobby-hero::before{content:"";position:absolute;inset:10px -14px 14px;background:#161625;clip-path:polygon(50% 0,58% 17%,82% 4%,79% 27%,99% 34%,82% 47%,100% 67%,78% 69%,88% 94%,61% 83%,49% 100%,37% 83%,13% 96%,22% 68%,0 66%,18% 47%,1% 27%,30% 26%,18% 5%,41% 17%)}
+body.phone.phone .approved-lobby-hero b{z-index:1;position:relative;display:block;max-width:95%;padding:4px 11px;background:var(--y);color:var(--i);border:3px solid var(--i);box-shadow:1px 3px var(--i);font:21px/1.07 approved-head,Oswald,sans-serif;text-transform:uppercase;transform:rotate(-3deg);text-align:center;overflow-wrap:anywhere}
+body.phone.phone .phone-readiness{order:4;display:flex;align-items:center;justify-content:center;gap:6px}
+body.phone.phone .phone-readiness .phone-count{font:18px/1.15 approved-bold,Arial,sans-serif!important;color:var(--y)!important}
+body.phone.phone .phone-readiness .phone-progress{display:none}
+body.phone.phone .approved-fold{color:var(--p);width:100%;border:0;background:transparent}
+body.phone.phone .approved-fold>summary{cursor:pointer;min-height:44px;display:grid;place-items:center;text-align:center;text-decoration:underline;text-underline-offset:4px;font:17px/1.25 approved-bold,Arial,sans-serif;list-style:none}
+body.phone.phone .approved-fold>summary::marker{content:""}
+body.phone.phone .approved-fold>summary::-webkit-details-marker{display:none}
+body.phone.phone .approved-fold[open]>summary{color:var(--y)}
+body.phone.phone .phone-turn-own .phone-turn-person{
+ display:block!important;text-align:center;padding:0!important;border:0!important;gap:0;
+}
+body.phone.phone .phone-turn-own .phone-turn-person>.approved-phone-avatar,
+body.phone.phone .phone-turn-own .phone-turn-person>img.pic{display:none!important}
+body.phone.phone .phone-turn-own .phone-turn-person .phone-kicker{display:inline-flex!important;width:auto!important;font-size:20px!important;background:var(--m)!important;color:var(--i)!important;margin:5px auto 12px}
+body.phone.phone .phone-turn-own .phone-turn-person b{display:block;color:var(--p)!important;transform:rotate(-3deg);font:clamp(34px,10vw,43px)/1.07 approved-head,Oswald,sans-serif!important;letter-spacing:-.02em;text-shadow:2px 4px var(--i)!important}
+body.phone.phone .phone-turn-open .phone-revealed-card,body.phone.phone .phone-turn-open .phone-revealed-card>div,
+body.phone.phone .approved-focus-card{
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+body.phone.phone .phone-turn-open .phone-revealed-card,.phone.phone .approved-focus-card{
+ width:84%;margin:12px auto 14px;min-height:205px!important;padding:14px 12px 18px!important;
+ background:var(--p)!important;color:var(--i)!important;border:3px solid var(--i)!important;border-image:none!important;
+ box-shadow:2px 6px var(--i)!important;transform:rotate(2deg);position:relative;gap:8px;
+}
+body.phone.phone .phone-revealed-card>div{display:contents!important}
+body.phone.phone .phone-revealed-card .phone-kicker,body.phone.phone .approved-focus-card>small{
+ order:-2;align-self:center;display:inline-block;background:var(--i)!important;color:var(--p)!important;
+ font:18px/1.17 approved-head,Oswald,sans-serif!important;text-transform:uppercase;padding:5px 10px;
+ border:0!important;transform:rotate(-3deg);box-shadow:none!important;
+}
+body.phone.phone .phone-turn-open .phone-revealed-card>.ico,body.phone.phone .approved-focus-card>.ico{
+ order:-1;width:106px!important;height:106px!important;max-height:none!important;
+ background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;
+ object-fit:contain;
+}
+body.phone.phone .phone-revealed-card h2,body.phone.phone .approved-focus-card>b{
+ color:var(--i)!important;text-transform:uppercase;font:clamp(28px,8.5vw,36px)/1.11 approved-head,Oswald,sans-serif!important;
+ text-align:center;transform:rotate(-3deg);text-shadow:none!important;overflow-wrap:anywhere;margin:0!important;
+}
+body.phone.phone .approved-focus-card>.card-detail-note{color:#544c46!important}
+body.phone.phone .phone-turn-own .phone-card-list>.approved-focus-card+ p{text-align:center;margin:8px auto}
+body.phone.phone .phone-turn-own .phone-card-list>.approved-reveal-button{margin-top:5px}
+body.phone.phone .approved-discuss-faces{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:9px auto 5px;width:100%}
+body.phone.phone .approved-discuss-face{position:relative;display:inline-flex}
+body.phone.phone .approved-ready-tick{position:absolute;right:-2px;bottom:2px;width:20px;height:20px;border:2px solid var(--i);border-radius:50%;background:var(--m);color:var(--i);font:14px/16px Arial,sans-serif;text-align:center}
+body.phone.phone .phone-discuss-actions .phone-count{color:var(--y)!important;font:18px/1.15 approved-bold,Arial,sans-serif!important;text-align:center}
+body.phone.phone .phone-discuss-actions .phone-progress{height:6px;border:0;background:#171625;border-radius:0}
+body.phone.phone .phone-discussion-tools{display:flex!important;flex-direction:column;gap:4px}
+body.phone.phone .phone-vote .phone-person:has(.approved-vote-hit){position:relative;min-height:60px;padding-right:42px}
+body.phone.phone .phone-vote button.approved-vote-hit{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:44px;min-width:0!important;
+ border:0!important;box-shadow:none!important;background:transparent!important;color:var(--i)!important;
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;padding-right:13px!important;
+ transform:none!important;font:28px/1 approved-body,Arial,sans-serif!important
+}
+body.phone.phone .phone-vote .phone-person:has(.approved-vote-hit):focus-within{outline:3px solid var(--m);outline-offset:3px}
+body.phone.phone .phone-vote .approved-compare-link{background:none!important;border:0!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:5px;min-height:44px;font:17px approved-bold,Arial,sans-serif!important}
+body.phone.phone .phone-vote .approved-compare-link img{display:none!important}
+@media(max-width:370px){
+ body.phone.phone main>.phone-status{margin-inline:-13px;padding-inline:8px}
+ body.phone.phone .phone-turn-open .phone-revealed-card,.phone.phone .approved-focus-card{min-height:184px!important;width:89%}
+ body.phone.phone .phone-turn-open .phone-revealed-card>.ico,body.phone.phone .approved-focus-card>.ico{width:93px!important;height:93px!important}
+ body.phone.phone nav button{font-size:12px!important}
+}
+body.phone.phone .phone-revealed-card .phone-kicker{order:-3!important}
+body.phone.phone .phone-turn-open .phone-revealed-card>.ico{order:0!important}
+body.phone.phone .approved-crew>summary{background:#36364c;border:3px solid var(--i);border-radius:4px;text-decoration:none;box-shadow:1px 5px var(--i);min-height:48px}
+body.phone.phone .approved-crew{margin:0 auto 8px}
+body.phone.phone .phone-final #crew{border:0}
+body.phone.phone .phone-final .plan-board{border:0}
+body.phone.phone .phone-final .plan-board>.phone-kicker{font-size:17px!important;width:auto!important;margin:0 auto 4px;justify-self:center}
+body.phone.phone .phone-final .plan-board>h3{font:20px/1.15 approved-bold,Arial,sans-serif!important;text-align:center;color:var(--m)!important;text-transform:none!important}
+body.phone.phone .phone-final .plan-board .phone-goal-result>button[data-key^="support-plan:"]{font:22px/1.12 approved-head,Oswald,sans-serif!important;text-transform:uppercase;background:var(--y)!important;color:var(--i)!important}
+body.phone.phone .phone-vote button.approved-vote-hit{background:transparent!important;color:var(--i)!important;border:0!important;box-shadow:none!important}
+body.phone.phone :is(.phone-kicker,.phone-heading .phone-kicker,.phone-turn-own .phone-turn-person .phone-kicker,.phone-revealed-card .phone-kicker){
+ font-family:approved-head,Oswald,Arial,sans-serif!important;font-weight:700!important;
+}
+body.phone.phone .phone-final .crew-link{color:var(--p)!important;text-decoration:underline;text-underline-offset:4px;min-height:44px;background:transparent!important;box-shadow:none!important;border:0!important}
+body.phone.phone .phone-turn-open .phone-revealed-card>.phone-kicker{order:-2!important;grid-column:auto;grid-row:auto}
+body.phone.phone .phone-turn-open .phone-revealed-card>div{order:1!important}
+body.phone.phone .phone-ability-effect{
+ background:var(--p)!important;border:3px solid var(--i)!important;border-image:none!important;
+ box-shadow:2px 6px var(--i)!important;transform:rotate(-.8deg);padding:15px!important;
+}
+body.phone.phone .phone-ability-effect>.phone-kicker{background:var(--a)!important;color:var(--i)!important;font-size:19px!important;align-self:center}
+body.phone.phone .phone-ability-effect h3{font:30px/1.1 approved-head,Oswald,sans-serif!important;color:var(--i)!important;text-transform:uppercase;text-align:center}
+body.phone.phone .phone-ability-effect p{color:var(--i)!important;text-align:center}
+/* Lobby pass editor, identical portrait selection language to joining. */
+body.phone.phone button.approved-profile-link.wide{
+ background:transparent!important;color:var(--p)!important;border:0!important;box-shadow:none!important;
+ min-height:44px;text-decoration:underline;text-underline-offset:4px;transform:none;
+ font:17px/1.2 approved-bold,Arial,sans-serif!important;
+}
+body.phone.phone .approved-profile-editor{display:grid;gap:12px;padding:3px 1px 5px}
+body.phone.phone .approved-profile-editor .phone-heading{display:grid;justify-items:center;gap:5px}
+body.phone.phone .approved-profile-editor .phone-heading h2{color:var(--p)!important;text-align:center}
+body.phone.phone .approved-profile-editor p{text-align:center;margin:0;color:var(--p)!important}
+body.phone.phone .approved-profile-editor .phone-enrollment{display:grid;gap:7px}
+body.phone.phone .approved-profile-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+body.phone.phone .approved-profile-pick button{
+ display:grid;place-items:center;position:relative;min-width:0;min-height:60px;padding:2px;
+ border:3px solid transparent!important;box-shadow:none!important;border-radius:4px;background:#201e31!important;
+}
+body.phone.phone .approved-profile-pick button.sel{border-color:var(--m)!important;background:#121119!important}
+body.phone.phone .approved-profile-pick button.sel::after{
+ content:"✓";position:absolute;right:2px;bottom:2px;width:19px;height:19px;
+ color:var(--i);background:var(--m);border:2px solid var(--i);border-radius:50%;
+ font:14px/15px Arial,sans-serif;text-align:center;
+}
+body.phone.phone .approved-profile-pick button:disabled{opacity:.42;filter:grayscale(.4)}
+body.phone.phone .approved-profile-pick button:disabled::after{
+ content:"×";position:absolute;right:2px;bottom:2px;width:18px;height:18px;
+ color:var(--i);background:var(--p);border:2px solid var(--i);border-radius:50%;
+ font:16px/14px Arial,sans-serif;text-align:center;
+}
+@media(max-width:370px){
+ body.phone.phone .approved-profile-pick{gap:4px}
+ body.phone.phone .approved-profile-pick button{min-height:52px}
+}
+
+/* The scrollport ENDS above the fixed identity/nav. Browser scrollIntoView,
+   keyboard focus and the actual click target cannot disappear under it. */
+html:has(body.phone.phone){height:100%;overflow:hidden;overscroll-behavior:none}
+body.phone.phone{height:100dvh;min-height:0;overflow:hidden!important;overscroll-behavior:none}
+body.phone.phone main{
+ height:100dvh;min-height:0!important;overflow-y:auto!important;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffc13466 transparent;
+ padding-bottom:18px!important;scroll-padding-block:12px 16px;
+}
+body.phone.phone main:has(>.approved-phone-footer){height:calc(100dvh - 57px - env(safe-area-inset-bottom))}
+body.phone.phone main:has(nav){height:calc(100dvh - 55px - env(safe-area-inset-bottom));padding-bottom:18px!important}
+body.phone.phone main:has(nav):has(>.approved-phone-footer){height:calc(100dvh - 112px - env(safe-area-inset-bottom))}
+body.phone.phone main>*{flex-shrink:0}
+body.phone.phone main :is(button,input,textarea,select,summary){scroll-margin-block:14px!important}
+body.phone.phone main>nav,body.phone.phone main>.approved-phone-footer{position:fixed;overflow:visible}
+body.phone.phone main>nav{scroll-margin:0}
+body.phone.phone main>.phone-status:has(.hostMenu){position:relative!important;top:auto!important}
+body.phone.phone:is(.vote,.runoff,.story-vote) main>.phone-status{position:sticky!important;top:0!important;z-index:5}
+body.phone.phone:is(.vote,.runoff) main{scroll-padding-top:80px}
+body.phone.phone dialog{scroll-padding-block:18px}
+body.phone.phone dialog :is(button,input,textarea,select,summary){scroll-margin-block:12px!important}
+
+/* Source art geometry uses a 200x200 reference canvas. Each CSS icon wrapper
+   supplies its rendered size; preserve the approved line art on cream cards. */
+body.phone.phone .approved-icon{display:inline-block;position:relative;flex:none;vertical-align:middle;line-height:0;max-width:100%;overflow:hidden;background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:0!important}
+body.phone.phone .approved-icon-inner{position:absolute;inset:auto;left:0;top:0;transform-origin:top left;pointer-events:none}
+body.phone.phone :is(.phone-card,.phone-summary-card) .approved-icon.ico{
+ width:51px!important;height:51px!important;--approved-icon-scale:.255;flex:none;
+}
+body.phone.phone :is(.phone-revealed-card,.approved-focus-card) .approved-icon.ico{
+ width:106px!important;height:106px!important;--approved-icon-scale:.53;flex:none;
+}
+body.phone.phone :is(.phone-special,.phone-ability-effect,.phone-ability-private) .approved-icon.special{
+ width:62px!important;height:62px!important;--approved-icon-scale:.31;
+}
+body.phone.phone .phone-catastrophe .phone-cat-image{
+ display:block;width:100%!important;max-width:100%;height:auto!important;aspect-ratio:16/9;min-height:0;
+ background:none!important;border:3px solid var(--i)!important;border-image:none!important;
+ overflow:hidden;box-shadow:1px 5px var(--i);
+}
+body.phone.phone .phone-catastrophe .phone-cat-image .approved-icon-inner{height:auto}
+body.phone.phone .phone-rule-item .approved-icon.glyph{width:42px!important;height:42px!important;--approved-icon-scale:.21}
+body.phone.phone .phone-join .pick .approved-portrait,body.phone.phone .approved-profile-pick .approved-portrait{max-width:100%;flex:none}
+body.phone.phone .phone-turn-own .phone-turn-person>.approved-portrait{display:none!important}
+body.phone.phone .phone-turn .emotes button .approved-icon.reaction{width:38px!important;height:38px!important;--approved-icon-scale:.19}
+body.phone.phone :is(.phone-kicker,.phone-roster-status) .approved-icon.glyph{width:17px!important;height:17px!important;--approved-icon-scale:.085}
+body.phone.phone .phone-brief .approved-icon.glyph{width:36px!important;height:36px!important;--approved-icon-scale:.18}
+@media(max-width:370px){
+ body.phone.phone :is(.phone-revealed-card,.approved-focus-card) .approved-icon.ico{width:93px!important;height:93px!important;--approved-icon-scale:.465}
+}
+
+/* Old assets remain in the project for compatibility, but no legacy raster
+   skins are composed into the approved phone. CSS gradients are intentional. */
+body.phone.phone{
+ --skin:none!important;--phone-icon-frame:none!important;--phone-icon-paper:none!important;
+}
+body.phone.phone :is(.hazard,.plans,.spec,.summary,.posters,.host,.host small,.sound,.close,.row,.guide,.helpgrid,.phone-panel,article,[class*="phone-ability"],.phone-brief,.phone-status,.phone-special-list,.progress,.dial,.focus,.pick button,input,textarea,select){
+ border-image-source:none!important;
+}
+body.phone.phone :is(.hazard,.plans,.spec,.summary,.posters,.host,.host small,.sound,.close,.row,.guide,.helpgrid,.phone-panel,article,[class*="phone-ability"],.phone-brief,.phone-status,.phone-special-list,.progress,.dial,button,input,textarea,select){
+ background-image:none!important;
+}
+body.phone.phone .hazard{background:repeating-linear-gradient(120deg,var(--i) 0 16px,var(--y) 17px 33px)!important}
+body.phone.phone :is(header,footer,.host,.summary,.guide)::before,body.phone.phone :is(header,footer,.host,.summary,.guide)::after{background-image:none!important;border-image-source:none!important}
+body.phone.phone dialog::-webkit-scrollbar-thumb{background:#ffc13466!important;border-radius:4px}
+body.phone.phone dialog::-webkit-scrollbar-track{background:#151525!important}
+body.phone.phone .plans,body.phone.phone .spec{background-color:#242538!important}
+/* Explicit viewport bounds also survive an intro panel taller than a short
+   phone viewport. Non-interactive identity never captures pointer events. */
+body.phone.phone main{
+ position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ margin:0 auto!important;height:auto!important;max-height:none!important;
+}
+body.phone.phone main:has(>.approved-phone-footer){bottom:calc(57px + env(safe-area-inset-bottom))!important}
+body.phone.phone main:has(nav){bottom:calc(55px + env(safe-area-inset-bottom))!important}
+body.phone.phone main:has(nav):has(>.approved-phone-footer){bottom:calc(112px + env(safe-area-inset-bottom))!important}
+body.phone.phone .approved-phone-footer{pointer-events:none!important}
+body.phone.phone .approved-portrait.pic{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:0!important;position:relative!important;object-fit:contain;flex:none;overflow:hidden}
+body.phone.phone :is(.phone-person,.phone-result-list,.phone-summary-list) .approved-portrait.pic{width:42px!important;height:42px!important}
+body.phone.phone .phone-turn-person>.approved-portrait.pic{width:66px!important;height:66px!important}
+body.phone.phone .phone-roster-status .approved-icon:not(.glyph){width:17px!important;height:17px!important}
+body.phone.phone :is(.phone-join .pick,.approved-profile-pick) .approved-portrait.pic{width:54px!important;height:54px!important}
+@media(max-width:370px){
+ body.phone.phone :is(.phone-person,.phone-result-list,.phone-summary-list) .approved-portrait.pic{width:36px!important;height:36px!important}
+ body.phone.phone :is(.phone-join .pick,.approved-profile-pick) .approved-portrait.pic{width:48px!important;height:48px!important}
+}
+@media(max-height:650px) and (max-width:390px){
+ body.phone.phone.reveal main>.phone-status{min-height:46px;flex-wrap:nowrap!important;padding:4px 8px;gap:3px}
+ body.phone.phone.reveal main>.phone-status .hostMenu{font-size:13px!important;min-height:44px!important;padding:0 3px!important;flex:0 0 auto;white-space:nowrap}
+ body.phone.phone.reveal .phone-round{font-size:15px!important;white-space:nowrap}
+ body.phone.phone.reveal .phone-round b{font-size:22px!important}
+ body.phone.phone.reveal .phone-status small{font-size:11px!important;white-space:nowrap}
+ body.phone.phone.reveal .phone-turn{gap:7px!important}
+ body.phone.phone.reveal .phone-turn-own .phone-turn-person .phone-kicker{font-size:16px!important;margin:2px auto 4px}
+ body.phone.phone.reveal .phone-turn-own .phone-turn-person b{font-size:32px!important;line-height:1.04!important}
+ body.phone.phone.reveal .phone-turn-open .phone-revealed-card,body.phone.phone.reveal .approved-focus-card{min-height:145px!important;padding:8px 10px 12px!important;margin:6px auto 8px;gap:5px;width:86%}
+ body.phone.phone.reveal .phone-turn-open .phone-revealed-card>.ico,body.phone.phone.reveal .approved-focus-card>.ico{width:74px!important;height:74px!important}
+ body.phone.phone.reveal .phone-revealed-card h2,body.phone.phone.reveal .approved-focus-card>b{font-size:27px!important}
+ body.phone.phone.reveal .phone-revealed-card .phone-kicker,body.phone.phone.reveal .approved-focus-card>small{font-size:15px!important;padding:4px 8px}
+ body.phone.phone.reveal .phone-turn-own .phone-card-list>p{margin:2px auto}
+}
+/* Rotated headline retains the reference slant but its transformed bounding
+   box must stay inside the participant stage; allow 12px for corner rise. */
+body.phone.phone .phone-turn-own .phone-turn-person{padding:2px 6px 12px!important}
+/* Threat used to make nav static and clear its centering transform in legacy
+   layouts. Always use the same fixed controller dock in every phase. */
+body.phone.phone main>nav{
+ position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:env(safe-area-inset-bottom)!important;transform:translateX(-50%)!important;
+ margin:0!important;width:min(100%,520px)!important;
+}
+
+/* Elimination is a readable verdict followed by the exact ballot result. */
+body.phone.phone .phone-elimination {display:flex!important;flex-direction:column;align-items:stretch;min-width:0;width:100%;max-width:100%;gap:12px;padding-inline:14px!important;box-sizing:border-box}
+body.phone.phone .phone-elimination .phone-turn-person{display:grid!important;grid-template-columns:58px minmax(0,1fr)!important;gap:8px;align-items:center;width:100%;min-width:0}
+body.phone.phone .phone-elimination .phone-turn-person>div{min-width:0;max-width:100%}
+body.phone.phone .phone-elimination .phone-turn-person>.approved-portrait.pic{width:54px!important;height:54px!important}
+body.phone.phone .phone-elimination .phone-turn-person .phone-kicker{display:inline-flex!important;width:max-content!important;max-width:100%;white-space:normal!important;margin:0 0 7px!important;padding:5px 8px;transform:rotate(-1.5deg)}
+body.phone.phone .phone-elimination .phone-turn-person :is(h2,p){max-width:100%;overflow-wrap:anywhere;white-space:normal}
+body.phone.phone .phone-elimination .phone-verdict-personal{display:flex!important;align-items:center;gap:10px;width:100%;max-width:100%;min-width:0;min-height:0;white-space:normal!important;text-align:left!important;overflow-wrap:anywhere;color:var(--i)!important;font:16px/1.35 approved-bold,Arial,sans-serif!important;padding:10px!important;box-sizing:border-box}
+body.phone.phone .phone-elimination .phone-verdict-personal .approved-icon{flex:0 0 38px;max-width:38px;max-height:38px}
+body.phone.phone .phone-elimination .phone-verdict{display:none!important}
+body.phone.phone .phone-elimination>.phone-kicker{align-self:center;max-width:100%;white-space:normal}
+body.phone.phone .phone-elimination .phone-result-list{display:flex!important;flex-direction:column;gap:8px;width:100%;min-width:0;max-width:100%}
+body.phone.phone .phone-elimination .phone-result-list .phone-person{display:grid!important;grid-template-columns:36px minmax(0,1fr) 34px!important;align-items:center;padding:5px 7px!important;margin:0!important;min-width:0;width:100%;max-width:100%;transform:none!important;box-sizing:border-box}
+body.phone.phone .phone-elimination .phone-result-list strong{min-width:0!important;width:100%;color:var(--i)!important;text-align:center;padding:0!important}
+body.phone.phone .phone-elimination .phone-result-list .phone-person-name b{font-size:clamp(17px,5.2vw,22px)!important;white-space:normal;overflow-wrap:anywhere}
+
+/* Authoritative story decisions. One action per screen; the same ink/cream
+   components as the approved prototype. Map nodes are CSS, not bitmap assets. */
+body.phone.phone .phone-story{gap:14px}
+body.phone.phone .phone-story-description{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+body.phone.phone .phone-story-options{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+body.phone.phone .phone-story-option{display:grid;grid-template-columns:52px minmax(0,1fr);gap:9px;align-items:start;padding:12px;background:var(--p)!important;color:var(--i)!important;border:3px solid var(--i)!important;box-shadow:2px 4px var(--i);border-radius:3px}
+body.phone.phone .phone-story-option.unavailable{background:#d6d1bc!important}
+body.phone.phone .phone-story-option-stamp{display:grid;place-items:center;min-height:48px;width:52px;background:var(--i);color:var(--y);border:2px solid var(--i);transform:rotate(-5deg)}
+body.phone.phone .phone-story-option:nth-child(2) .phone-story-option-stamp{transform:rotate(4deg);background:#493b59;color:var(--p)}
+body.phone.phone .phone-story-option-stamp>b{font:36px/1 approved-head,Arial,sans-serif}
+body.phone.phone .phone-story-option-stamp>.approved-icon{width:44px!important;height:44px!important;flex:none}
+body.phone.phone .phone-story-option-copy{min-width:0;display:grid;gap:8px;align-content:start}
+body.phone.phone .phone-story-option-copy h3{font:25px/1.1 approved-head,Oswald,sans-serif!important;color:var(--i)!important;overflow-wrap:anywhere;text-shadow:none!important;margin:0}
+body.phone.phone .phone-story-option-copy p,body.phone.phone .phone-story-option-copy b{font-size:15px;line-height:1.35;color:var(--i)!important;margin:0}
+body.phone.phone .phone-story-option-copy .phone-story-denied{border-left:3px solid #a93c35;background:#f8cfac;padding:7px;color:#752b29!important}
+body.phone.phone .phone-story-option>button{grid-column:1/-1;width:100%;margin:1px 0 0;min-height:48px}
+body.phone.phone .phone-story-option>button:disabled{background:#353647!important}
+body.phone.phone .phone-story-receipt{display:flex;align-items:center;gap:12px}
+body.phone.phone .phone-story-receipt b{font:23px/1.12 approved-head,Oswald,sans-serif}
+body.phone.phone .phone-story-receipt p{margin:4px 0;line-height:1.35}
+body.phone.phone .phone-story-progress{display:grid;gap:6px;min-width:0}
+body.phone.phone .phone-story-progress .phone-count{font:22px/1.1 approved-head,Oswald,sans-serif}
+body.phone.phone .phone-story-contribution{padding:10px;border-left:3px solid var(--m);color:var(--m)!important;background:#242a30}
+body.phone.phone .phone-story-result-card{display:grid;place-items:center;gap:10px;text-align:center;padding:17px 12px;background:var(--p)!important;color:var(--i)!important;border:3px solid var(--i)!important;box-shadow:2px 6px var(--i);border-radius:3px;transform:rotate(-1.3deg)}
+body.phone.phone .phone-story-result-card>h3{font:clamp(28px,8vw,40px)/1.07 approved-head,Oswald,sans-serif!important;color:var(--i)!important;text-shadow:none!important;overflow-wrap:anywhere}
+body.phone.phone .phone-story-result-card p,body.phone.phone .phone-story-result-card b{color:var(--i)!important;margin:0;line-height:1.35}
+body.phone.phone .phone-story-result-card>.approved-icon{width:88px!important;height:88px!important}
+body.phone.phone .phone-story-fold{width:100%;min-width:0;border:0;border-top:2px solid #6b5c43;padding:0;color:var(--p)}
+body.phone.phone .phone-story-fold>summary{cursor:pointer;min-height:44px;padding:12px 4px;font:18px/1.2 approved-bold,Arial,sans-serif;overflow-wrap:anywhere}
+body.phone.phone .phone-story-fold>summary:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+body.phone.phone .phone-story-info,body.phone.phone .phone-story-map,body.phone.phone .phone-story-history{display:grid;gap:10px;min-width:0}
+body.phone.phone .phone-story-map>h3,body.phone.phone .phone-story-history>h3{font:24px/1.12 approved-head,Oswald,sans-serif!important;color:var(--y)!important;text-shadow:none!important;overflow-wrap:anywhere;margin:0}
+body.phone.phone .phone-story-map-diagram{position:relative;width:100%;aspect-ratio:var(--story-cols)/var(--story-rows);min-height:104px;isolation:isolate;border:2px solid #735b34;overflow:hidden;background:radial-gradient(#0005 1px,transparent 1.5px) 0 0/6px 6px,#201e28}
+body.phone.phone .phone-story-link{position:absolute;height:4px;transform-origin:left center;z-index:0;background:#b9ae8b;border-radius:4px}
+body.phone.phone .phone-story-link.dependency{height:2px;background:repeating-linear-gradient(90deg,var(--m) 0 6px,transparent 6px 9px);z-index:1;transform-origin:left center}
+body.phone.phone .phone-story-link.unavailable{background:repeating-linear-gradient(90deg,#ff765b 0 5px,transparent 5px 10px)}
+body.phone.phone .phone-story-map-node{position:absolute;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;grid-template-columns:1fr 16px;gap:0;min-width:44px;width:min(61px,calc(88% / var(--story-cols)));height:44px;background:var(--p)!important;color:var(--i)!important;border:2px solid var(--i);box-shadow:1px 3px var(--i);padding:3px;border-radius:2px}
+body.phone.phone .phone-story-map-node.entry{outline:2px solid var(--y);outline-offset:2px}
+body.phone.phone .phone-story-map-node.unavailable{background:#d6abaa!important;border-style:dashed}
+body.phone.phone .phone-story-map-node>b{font:28px/1 approved-head,Oswald,sans-serif;color:var(--i)!important}
+body.phone.phone .phone-story-map-node .approved-icon{width:16px!important;height:16px!important}
+body.phone.phone .phone-story-map-legend{display:flex;flex-wrap:wrap;justify-content:space-between;font:13px/1.25 approved-bold,Arial,sans-serif;color:#c5b99d}
+body.phone.phone .phone-story-map-legend>span:last-child{color:var(--m)}
+body.phone.phone .phone-story-capabilities{display:flex;gap:5px;flex-wrap:wrap}
+body.phone.phone .phone-story-capabilities>span{padding:3px 7px;background:#282c32;border:1px solid #5c6e65;color:var(--m);font:13px/1.2 approved-bold,Arial,sans-serif;border-radius:2px;overflow-wrap:anywhere}
+body.phone.phone .phone-story-rooms{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+body.phone.phone .phone-story-room{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:9px;background:var(--p)!important;color:var(--i)!important;border:2px solid var(--i);box-shadow:1px 2px var(--i);border-radius:2px;min-width:0}
+body.phone.phone .phone-story-room.unavailable{background:#d6cdb6!important}
+body.phone.phone .phone-story-room-symbol{display:grid;place-items:center;width:34px;height:34px;background:var(--i);color:var(--y)}
+body.phone.phone .phone-story-room-symbol>b{font:23px/1 approved-head,Oswald,sans-serif;color:var(--y)!important}
+body.phone.phone .phone-story-room-symbol>.approved-icon{width:28px!important;height:28px!important}
+body.phone.phone .phone-story-room>div{min-width:0}
+body.phone.phone .phone-story-room h3{color:var(--i)!important;font:19px/1.16 approved-bold,Arial,sans-serif!important;text-transform:none!important;text-shadow:none!important;margin:0;overflow-wrap:anywhere}
+body.phone.phone .phone-story-room-status{display:flex;align-items:center;gap:5px;font:14px/1.2 approved-bold,Arial,sans-serif;color:#2e544d!important;margin:3px 0}
+body.phone.phone .phone-story-room.unavailable .phone-story-room-status{color:#7b322e!important}
+body.phone.phone .phone-story-room-status .approved-icon{width:16px!important;height:16px!important}
+body.phone.phone .phone-story-room p{font-size:14px;line-height:1.4;color:var(--i)!important;margin:4px 0;overflow-wrap:anywhere}
+body.phone.phone .phone-story-support{margin:6px 0 0;padding-left:17px;font-size:13px;line-height:1.35;color:#564e3d!important;overflow-wrap:anywhere}
+body.phone.phone .phone-story-support b{color:var(--i)!important}
+body.phone.phone .phone-story-history article{border-left:3px solid var(--m);padding:6px 9px;background:#262532;overflow-wrap:anywhere}
+body.phone.phone .phone-story-history p{font-size:15px;line-height:1.35;margin:5px 0}
+body.phone.phone .phone-story-history small{color:#c5b99d}
+body.phone.phone dialog .phone-story-confirm{display:grid;gap:8px}
+body.phone.phone dialog .phone-story-confirm h3{font:25px/1.1 approved-head,Oswald,sans-serif!important;color:var(--p)!important;overflow-wrap:anywhere}
+body.phone.phone dialog .phone-story-confirm .approved-icon{width:72px!important;height:72px!important;justify-self:center}
+@media(max-width:370px){
+ body.phone.phone .phone-story-option{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:10px}
+ body.phone.phone .phone-story-option-stamp{width:42px;min-height:42px}
+ body.phone.phone .phone-story-option-stamp>.approved-icon{width:36px!important;height:36px!important}
+ body.phone.phone .phone-story-option-copy h3{font-size:23px!important}
+ body.phone.phone .phone-story-map-node{width:min(52px,calc(90% / var(--story-cols)));height:40px}
+}
+body.phone.phone .phone-story-tally{padding:0;margin:0;list-style:none;display:grid;gap:4px}
+body.phone.phone .phone-story-tally>li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 11px;background:#282631;color:var(--p);min-width:0;border-left:3px solid var(--y);font-size:15px;overflow-wrap:anywhere}
+body.phone.phone .phone-story-tally>li>b{font:23px/1 approved-head,Oswald,sans-serif;color:var(--y);flex:none}
+body.phone.phone .phone-story-shelter-fact{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--p)!important;border:2px solid var(--i);box-shadow:1px 3px var(--i);color:var(--i)!important}
+body.phone.phone .phone-story-shelter-fact>b{font:23px/1.1 approved-head,Oswald,sans-serif;color:var(--i)!important}
+body.phone.phone .phone-story-pledges{grid-column:1/-1;display:grid;gap:8px;min-width:0;padding-top:5px;border-top:1px dashed #7d6a53}
+body.phone.phone .phone-story-pledges>b{font:15px/1.2 approved-bold,Arial,sans-serif;color:var(--i)!important;margin:2px 0}
+body.phone.phone .phone-story-pledges>button{width:100%;font-size:19px!important;white-space:normal;overflow-wrap:anywhere;min-height:48px}
+body.phone.phone .phone-story-option-copy .phone-story-enabled{color:#2e544d!important;font-weight:700}
+/* Special target selection: native keyboard/touch controls, exact same approved palette. */
+body.phone.phone .phone-power-target{display:grid;gap:6px;min-width:0}
+body.phone.phone .phone-power-target label{font:700 15px/1.3 approved-bold,Manrope,sans-serif!important;overflow-wrap:anywhere}
+body.phone.phone .phone-power-target select{min-width:0;width:100%;max-width:100%;min-height:48px;color:var(--p)!important;background:#242433!important}
+body.phone.phone .phone-target-hint{margin:0;font:14px/1.3 approved-body,Manrope,sans-serif!important}
+body.phone.phone .phone-power-confirm-target{display:grid;gap:4px;padding:10px;border:2px solid var(--i);background:var(--y);color:var(--i)!important;overflow-wrap:anywhere}
+body.phone.phone .phone-power-confirm-target :is(b,span){color:var(--i)!important}
+
+/* Dedicated voice processing controls: same approved cream/ink system, readable touch targets. */
+body.phone.phone .voice-fx{display:grid;gap:5px;margin-top:12px;padding:10px 9px;background:#201b2b;border:3px solid var(--i);box-shadow:3px 3px var(--i);border-radius:5px}
+body.phone.phone .voice-fx h3{font:25px/1.1 approved-head,sans-serif;color:var(--y);margin:0}
+body.phone.phone .voice-fx .audio-level small{font:13px/1.2 approved-body,sans-serif;color:#ffefca;opacity:.85}
+body.phone.phone .voice-fx .audio-level output{font:18px/1 approved-bold,sans-serif;color:var(--m)}
+body.phone.phone .voice-fx-presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+body.phone.phone .voice-fx-presets button{font-size:18px!important;min-height:44px;overflow-wrap:anywhere;line-height:1.05}
+body.phone.phone .voice-fx button[data-key="audio-preview"]{background:var(--m)!important;color:var(--i)!important}
+body.phone.phone .voice-fx button[data-key="audio-preview"]:disabled{background:#3a3949!important;color:#aaa9b2!important}
+
+/* The controller is handled at arm's length. Keep paper labels and touch
+   geometry steady while the animated ink parts inside the controls move. */
+body.phone.phone:is(.vote,.runoff,.story-vote) main{scroll-padding-block:74px 16px}
+body.phone.phone .phone-turn .emotes{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+@media(min-width:406px){body.phone.phone .phone-turn .emotes{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:335px){body.phone.phone .phone-turn .emotes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.phone.phone main{grid-template-columns:minmax(0,1fr);align-content:start}
+body.phone.phone main>:is(section,article,.phone-panel,details){min-width:0;max-width:100%}
+body.phone.phone :is(button,input,textarea,select,summary){touch-action:manipulation}
+body.phone.phone :is(button,summary,input,textarea,select):focus-visible{outline:3px solid var(--m)!important;outline-offset:3px}
+body.phone.phone .phone-elimination .phone-verdict-personal{padding:10px 12px;line-height:1.28!important;background:var(--m)!important;color:var(--i)!important;border:3px solid var(--i);box-shadow:3px 4px var(--i);border-radius:4px}
+body.phone.phone .phone-elimination .phone-verdict-personal.expelled{background:#ff8263!important}
+body.phone.phone .phone-turn .emotes button{min-height:51px;display:grid;place-items:center;position:relative;padding:1px!important}
+body.phone.phone .phone-turn .emotes button .approved-icon.reaction{width:46px!important;height:46px!important}
+body.phone.phone :is(.phone-lobby-actions,.approved-profile-editor) .approved-phone-avatar{overflow:visible}
+body.phone.phone .phone-elimination .phone-result-list .row{background:#ffefca!important;color:var(--i)!important}
+body.phone.phone .phone-elimination .phone-result-list .phone-person-name b{color:var(--i)!important}
+body.phone.phone .phone-schedule div small{display:block;color:var(--p)!important;letter-spacing:0;font:12px/1.2 approved-bold,sans-serif}
+body.phone.phone .phone-schedule div{display:grid;justify-items:center;gap:5px;border:2px solid var(--i);padding:7px 2px}
+body.phone.phone .phone-schedule b{color:var(--y)!important}
+body.phone.phone .phone-schedule{grid-template-columns:repeat(auto-fit,minmax(46px,1fr))}
+@media(prefers-reduced-motion:no-preference){
+ body.phone.phone button:not(:disabled){transition:translate .13s ease-out,box-shadow .16s ease,background-color .17s}
+ body.phone.phone button:not(:disabled):active{translate:0 3px;box-shadow:none!important}
+ body.phone.phone .pick button.sel .approved-portrait{animation:sl-pick .36s var(--e) both}
+ body.phone.phone .phone-turn .emotes button:active .reaction{scale:1.18;rotate:-7deg}
+ body.phone.phone .phone-progress span{transition:width .34s cubic-bezier(.15,.83,.3,1)}
+ body.phone.phone .phone-ballot-receipt .approved-icon{animation:sl-pick .42s var(--e) both}
+}
+@keyframes sl-pick{0%{scale:.86;rotate:-12deg}56%{scale:1.12;rotate:7deg}100%{scale:1;rotate:0deg}}
+
+/* Public shelter supplies remain visible after a special-card announcement. */
+body.phone.phone .phone-story-stocks{display:grid;gap:7px;min-width:0}
+body.phone.phone .phone-story-stock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center;padding:8px 10px;background:#282c32;border-left:3px solid var(--m);color:var(--p);min-width:0;overflow-wrap:anywhere}
+body.phone.phone .phone-story-stock>b{color:var(--y)!important;white-space:nowrap}
+body.phone.phone .phone-story-stock>small{grid-column:1/-1;color:var(--p)!important}
+body.phone.phone .phone-stock-meter{grid-column:1/-1;background:var(--i);height:8px;border:1px solid #735b34;overflow:hidden}
+body.phone.phone .phone-stock-meter>span{display:block;height:100%;background:var(--m)}
+/* Phone text and touch rectangles stay straight (the decorative artwork moves). */
+body.phone.phone .phone-heading>h2{transform:none!important;margin-inline:0!important;min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.phone.phone .phone-vote .phone-person:has(.approved-vote-hit){transform:none!important}
+body.phone.phone .phone-elimination .phone-turn-person{box-sizing:border-box!important;max-width:100%;min-width:0;padding-inline:0!important}
+body.phone.phone .phone-elimination .phone-turn-person>div:not(.approved-portrait){width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
+body.phone.phone .phone-elimination .phone-turn-person .phone-kicker{display:block!important;box-sizing:border-box;transform:none!important;overflow-wrap:anywhere;white-space:normal!important}
+@media(max-width:400px){
+ body.phone.phone .phone-elimination .phone-turn-person{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center}
+ body.phone.phone .phone-elimination .phone-turn-person>div:not(.approved-portrait){justify-items:center}
+}
+
+/* Private new-phone pairing. The large ticket stays on the waiting phone. */
+body.phone.phone .phone-waiting{max-width:100%;margin-top:clamp(16px,7vh,65px)}
+body.phone.phone .phone-waiting .return-ticket{
+ display:block;position:relative;margin:20px auto;padding:10px 0 15px .1em;max-width:305px;
+ background:var(--p);color:var(--i);font:clamp(42px,14vw,64px)/1.2 approved-head,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:.1em;text-align:center;white-space:nowrap;
+ border:4px solid var(--i);box-shadow:3px 6px var(--i);transform:rotate(-1deg);
+}
+.return-ticket::after{
+ content:"";position:absolute;left:8px;right:8px;bottom:5px;height:4px;
+ background:repeating-linear-gradient(115deg,var(--i) 0 8px,var(--y) 8px 16px);
+}
+body.phone.phone dialog .return-qr{width:min(100%,210px);margin:14px auto 22px;text-align:center}
+body.phone.phone dialog .return-qr img{
+ display:block;width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;background:#fff;
+ border:4px solid var(--i);box-shadow:2px 4px var(--i);
+}
+body.phone.phone dialog .return-qr figcaption{
+ margin-top:10px;color:var(--m);font:17px/1.26 approved-bold,sans-serif;overflow-wrap:anywhere;
+}
+body.phone.phone dialog .return-players .row{margin-bottom:10px}
+body.phone.phone dialog .return-players button{flex:none;padding-inline:10px!important}
+body.phone.phone dialog .pair-label{display:block;color:var(--p);font:17px/1.3 approved-bold,sans-serif;margin:20px 0 6px}
+body.phone.phone dialog #pair-digits{
+ width:100%;box-sizing:border-box;min-height:60px;background:var(--p);color:var(--i);text-align:center;
+ letter-spacing:.1em;font:32px/1.1 approved-head,sans-serif;border:3px solid var(--i);margin-bottom:14px;
+}
+body.phone.phone dialog #pair-digits::placeholder{font-size:23px;letter-spacing:normal;color:#574e4d}
+body.phone.phone dialog .manage-offline{font:15px/1.25 approved-bold,sans-serif;color:var(--y)}
+body.phone.phone .phone-lobby-actions .phone-hint{overflow-wrap:anywhere}
+body.phone.phone dialog .phone-no-network{
+ position:sticky;top:0;z-index:6;margin-right:50px;padding:8px;
+ background:#842f24;color:white;font:16px/1.3 approved-bold,sans-serif;
+}
+
+/* Signed-in lobby pass. Keep the primary action close on short phones. */
+body.phone.phone .approved-lobby-hero .approved-ready-seal{position:absolute;z-index:2;right:4%;top:7%;transform:rotate(11deg);color:var(--i);background:var(--m);border:3px solid var(--i);box-shadow:0 3px var(--i),inset 0 0 0 2px var(--m),inset 0 0 0 4px var(--i);padding:7px 12px;font:22px/1 approved-head,Oswald,sans-serif;text-transform:uppercase}
+body.phone.phone .phone-readiness .phone-progress{display:block;width:min(34%,120px);flex:none;height:15px;box-shadow:0 2px var(--i),inset 0 3px #302c3f}
+body.phone.phone .phone-readiness .phone-progress span{display:block;height:100%;box-shadow:inset 0 3px #b8ffdf,inset 0 -2px #298980}
+@media(max-height:740px){
+ body.phone.phone .approved-lobby-hero{margin:4px auto 0}
+ body.phone.phone .approved-lobby-hero :is(.approved-phone-avatar,.approved-portrait){width:clamp(92px,17vh,126px)!important;height:clamp(92px,17vh,126px)!important}
+ body.phone.phone :is(.phone-lobby-actions,.phone-join) .phone-heading>h2{font-size:clamp(29px,5.3vh,39px)!important}
+ body.phone.phone .phone-join .pick{gap:4px}
+ body.phone.phone .phone-join .pick button{min-height:48px;padding:1px!important}
+ body.phone.phone .phone-join .pick .approved-portrait.pic{width:clamp(39px,6.6vh,48px)!important;height:clamp(39px,6.6vh,48px)!important}
+}

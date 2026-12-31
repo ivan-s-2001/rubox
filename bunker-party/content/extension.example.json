@@ -1,0 +1,1796 @@
+{
+  "format": "shlyuz-extension",
+  "version": 1,
+  "id": "example-pump-station",
+  "title": "Черновой пример расширения: Большая вода",
+  "tags": [
+    {
+      "id": "water",
+      "title": "Водоснабжение"
+    },
+    {
+      "id": "sealed",
+      "title": "Герметизация"
+    },
+    {
+      "id": "repair",
+      "title": "Ремонт"
+    },
+    {
+      "id": "surface",
+      "title": "Связь с поверхностью"
+    }
+  ],
+  "categories": [
+    {
+      "id": "profession",
+      "title": "Профессия",
+      "description": "Род деятельности и опыт работы.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "first",
+      "illustration": "art-filter",
+      "voiceCue": "cue-profession"
+    },
+    {
+      "id": "biology",
+      "title": "Биология",
+      "description": "Пол, возраст и репродуктивный статус вымышленного персонажа.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-dossier",
+      "voiceCue": "cue-biology"
+    },
+    {
+      "id": "body",
+      "title": "Телосложение",
+      "description": "Рост, вес и тип телосложения вымышленного персонажа.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-dossier",
+      "voiceCue": "cue-body"
+    },
+    {
+      "id": "health",
+      "title": "Здоровье",
+      "description": "Состояние здоровья и медицинские особенности.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-dossier",
+      "voiceCue": "cue-health"
+    },
+    {
+      "id": "hobby",
+      "title": "Хобби",
+      "description": "Увлечения и интересы.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-dossier",
+      "voiceCue": "cue-hobby"
+    },
+    {
+      "id": "phobia",
+      "title": "Фобия",
+      "description": "Страх персонажа; не автоматический приговор.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-phobia",
+      "voiceCue": "cue-phobia"
+    },
+    {
+      "id": "personality",
+      "title": "Характер",
+      "description": "Привычки и черты поведения.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-dossier",
+      "voiceCue": "cue-personality"
+    },
+    {
+      "id": "fact",
+      "title": "Факт о себе",
+      "description": "Необычный факт биографии.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-dossier",
+      "voiceCue": "cue-fact"
+    },
+    {
+      "id": "inventory",
+      "title": "Багаж",
+      "description": "Предмет, который удалось взять.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-filter",
+      "voiceCue": "cue-inventory"
+    },
+    {
+      "id": "skill",
+      "title": "Дополнительный навык",
+      "description": "Практическое умение вне основной профессии.",
+      "cardsPerPlayer": 1,
+      "revealPolicy": "choice",
+      "illustration": "art-filter",
+      "voiceCue": "cue-skill"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "filter-room",
+      "title": "Станция очистки воды",
+      "descriptions": {
+        "family": "Сменные кассеты помогают обслуживать водопровод.",
+        "adult": "Фильтры пережили потоп, но обслуживать их придётся вам."
+      },
+      "tags": [
+        "water",
+        "repair"
+      ],
+      "audience": "both",
+      "illustration": "art-filter"
+    }
+  ],
+  "hazards": [
+    {
+      "id": "water-ingress",
+      "title": "Вода в техническом коридоре",
+      "descriptions": {
+        "family": "В техническом коридоре обнаружена вода.",
+        "adult": "Коридор подтапливает. Новая комната обзавелась незапланированным бассейном."
+      },
+      "tags": [
+        "water",
+        "sealed"
+      ],
+      "audience": "both",
+      "illustration": "art-phobia"
+    }
+  ],
+  "shelters": [
+    {
+      "id": "old-pump-station",
+      "title": "Забытая насосная станция",
+      "descriptions": {
+        "family": "Герметичное техническое убежище. Вода доступна после очистки.",
+        "adult": "Старая насосная станция. Железо ещё держится, а инструкция давно потерялась."
+      },
+      "tags": [
+        "sealed",
+        "water",
+        "repair"
+      ],
+      "roomIds": [
+        "filter-room"
+      ],
+      "hazardIds": [
+        "water-ingress"
+      ],
+      "illustration": "art-pump-station",
+      "voiceCue": "cue-shelter"
+    }
+  ],
+  "catastrophes": [
+    {
+      "id": "flood-example",
+      "title": "Большая вода",
+      "descriptions": {
+        "family": "Серия рекордных ливней отрезала городские районы. В убежище нужно сохранить питьевую воду и связь с соседями.",
+        "adult": "Реки вышли из берегов, транспорт встал, город оказался разделён. Придётся освоить новую логистику и наладить питьевую воду."
+      },
+      "isolationMonths": {
+        "min": 3,
+        "max": 18
+      },
+      "compatibleShelterTags": [
+        "sealed"
+      ],
+      "incompatibleShelterTags": [],
+      "roomIds": [
+        "filter-room"
+      ],
+      "hazardIds": [
+        "water-ingress"
+      ],
+      "relatedTags": [
+        "water",
+        "repair",
+        "surface"
+      ],
+      "scene": "art-pump-station",
+      "mood": "climate",
+      "voiceCue": "cue-catastrophe",
+      "finalQuestion": {
+        "family": "Как обеспечить водой и связью обе группы?",
+        "adult": "Кто организует воду и связь, не устроив ещё один потоп?"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "profession-pump-technician",
+      "categoryId": "profession",
+      "text": "Техник насосных станций, 8 лет стажа",
+      "audience": "both",
+      "relatedTags": [
+        "water",
+        "repair"
+      ],
+      "illustration": "art-filter",
+      "spokenText": "Техник насосных станций. Восемь лет стажа.",
+      "introCue": "cue-profession",
+      "details": {
+        "occupation": "Техник насосных станций",
+        "experienceYears": 8
+      }
+    },
+    {
+      "id": "biology-female-adult",
+      "categoryId": "biology",
+      "text": "Женщина, 37 лет, фертильна",
+      "audience": "both",
+      "relatedTags": [],
+      "illustration": "art-biology-f",
+      "spokenText": "Женщина. Тридцать семь лет. Репродуктивный статус: фертильна.",
+      "introCue": "cue-biology",
+      "details": {
+        "sex": "female",
+        "age": 37,
+        "reproductiveStatus": "fertile"
+      }
+    },
+    {
+      "id": "body-medium",
+      "categoryId": "body",
+      "text": "172 см, 69 кг, среднее телосложение",
+      "audience": "both",
+      "relatedTags": [],
+      "illustration": "art-dossier",
+      "spokenText": "Сто семьдесят два сантиметра, шестьдесят девять килограммов. Среднее телосложение.",
+      "introCue": "cue-body",
+      "details": {
+        "heightCm": 172,
+        "weightKg": 69,
+        "bodyType": "Среднее"
+      }
+    },
+    {
+      "id": "health-allergy",
+      "categoryId": "health",
+      "text": "Аллергия на кошачью шерсть",
+      "audience": "both",
+      "relatedTags": [],
+      "illustration": "art-dossier",
+      "spokenText": "Аллергия на кошачью шерсть.",
+      "introCue": "cue-health",
+      "details": {
+        "condition": "Аллергия на кошачью шерсть",
+        "healthKind": "condition"
+      }
+    },
+    {
+      "id": "hobby-radio",
+      "categoryId": "hobby",
+      "text": "Собирает старые радиоприёмники · опыт 5 лет",
+      "audience": "both",
+      "relatedTags": [
+        "surface"
+      ],
+      "illustration": "art-dossier",
+      "spokenText": "Собирает старые радиоприёмники. Опыт — пять лет.",
+      "introCue": "cue-hobby",
+      "details": {
+        "hobby": "Собирает старые радиоприёмники",
+        "experienceYears": 5
+      }
+    },
+    {
+      "id": "phobia-dark",
+      "categoryId": "phobia",
+      "text": "Боязнь полной темноты",
+      "audience": "both",
+      "relatedTags": [],
+      "illustration": "art-phobia",
+      "spokenText": "Боязнь полной темноты.",
+      "introCue": "cue-phobia",
+      "details": {
+        "fear": "Боязнь полной темноты"
+      }
+    },
+    {
+      "id": "personality-organizer",
+      "categoryId": "personality",
+      "text": "Умеет мирить спорщиков, но терпеть не может спешку",
+      "audience": "both",
+      "relatedTags": [],
+      "illustration": "art-dossier",
+      "spokenText": "Умеет мирить спорщиков, но терпеть не может спешку.",
+      "introCue": "cue-personality",
+      "details": {
+        "trait": "Умеет мирить спорщиков, но терпеть не может спешку"
+      }
+    },
+    {
+      "id": "fact-maps",
+      "categoryId": "fact",
+      "text": "Однажды на спор составил карту целого подвала по памяти",
+      "audience": "both",
+      "relatedTags": [
+        "surface"
+      ],
+      "illustration": "art-dossier",
+      "spokenText": "Однажды на спор составил карту целого подвала по памяти.",
+      "introCue": "cue-fact",
+      "details": {
+        "circumstance": "Однажды на спор составил карту целого подвала по памяти"
+      }
+    },
+    {
+      "id": "inventory-filter",
+      "categoryId": "inventory",
+      "text": "Запасная кассета водяного фильтра",
+      "audience": "both",
+      "relatedTags": [
+        "water"
+      ],
+      "illustration": "art-filter",
+      "spokenText": "Запасная кассета водяного фильтра.",
+      "introCue": "cue-inventory",
+      "details": {
+        "item": "Запасная кассета водяного фильтра"
+      }
+    },
+    {
+      "id": "skill-knots",
+      "categoryId": "skill",
+      "text": "Умеет вязать спасательные узлы",
+      "audience": "both",
+      "relatedTags": [
+        "repair"
+      ],
+      "illustration": "art-dossier",
+      "spokenText": "Умеет вязать спасательные узлы.",
+      "introCue": "cue-skill",
+      "details": {
+        "skill": "Умеет вязать спасательные узлы"
+      }
+    }
+  ],
+  "avatars": [
+    {
+      "id": "otter-demo",
+      "title": "Выдра (рабочий эскиз)",
+      "componentId": "avatar-otter",
+      "states": [
+        {
+          "id": "idle",
+          "art": "art-otter-idle",
+          "animation": "headbob"
+        },
+        {
+          "id": "mini",
+          "art": "art-otter-mini",
+          "animation": "none"
+        },
+        {
+          "id": "ready",
+          "art": "art-otter-ready",
+          "animation": "pop"
+        },
+        {
+          "id": "eliminated",
+          "art": "art-otter-eliminated",
+          "animation": "land"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "discovery-filter",
+      "title": "Открылся технический сектор",
+      "trigger": "round",
+      "roundMin": 2,
+      "roundMax": 4,
+      "audience": "both",
+      "descriptions": {
+        "family": "В техническом секторе найдена станция очистки.",
+        "adult": "Наконец нашлась техника, которая способна сделать воду пригодной. Не потеряйте инструкцию."
+      },
+      "requiresTags": [
+        "water"
+      ],
+      "excludesTags": [],
+      "scene": "art-pump-station",
+      "voiceCue": "cue-discovery"
+    }
+  ],
+  "narrator": [
+    {
+      "id": "cue-catastrophe",
+      "purpose": "Объявление катастрофы",
+      "prompt": {
+        "family": "Озвучь реальный заголовок и описание, спокойно и тревожно. Не раскрывай будущие события.",
+        "adult": "Озвучь реальные факты. После описания добавь одну короткую колкость о ситуации, не о человеке."
+      },
+      "allowedSlots": [
+        "title"
+      ],
+      "phrases": {
+        "family": [
+          "Сводка получена. {title}.",
+          "Внимание. Поступило сообщение: {title}."
+        ],
+        "adult": [
+          "В эфире Дежурный. {title}.",
+          "Планы на спокойную жизнь отменены. {title}."
+        ]
+      }
+    },
+    {
+      "id": "cue-shelter",
+      "purpose": "Объявление убежища",
+      "prompt": {
+        "family": "Назови только опубликованные сведения об убежище.",
+        "adult": "Назови только опубликованные сведения. Не высмеивай личность игрока."
+      },
+      "allowedSlots": [
+        "title",
+        "capacity"
+      ],
+      "phrases": {
+        "family": [
+          "Найдено убежище: {title}.",
+          "Здесь можно переждать беду. Мест: {capacity}."
+        ],
+        "adult": [
+          "Нашлась крыша над головой: {title}.",
+          "Мест: {capacity}. Математика без скидок."
+        ]
+      }
+    },
+    {
+      "id": "cue-discovery",
+      "purpose": "Открытие помещения",
+      "prompt": {
+        "family": "Назови фактически открытый сектор и дай игрокам возможность обсудить его.",
+        "adult": "Назови только открытый сектор. Один комментарий по делу."
+      },
+      "allowedSlots": [
+        "discovery"
+      ],
+      "phrases": {
+        "family": [
+          "Внимание, новая находка: {discovery}."
+        ],
+        "adult": [
+          "Инвентаризация продолжается. {discovery}."
+        ]
+      }
+    },
+    {
+      "id": "cue-profession",
+      "purpose": "Раскрытие: Профессия",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "Посмотрим, кем вы работали. {cardText}"
+        ],
+        "adult": [
+          "Трудовая книжка пережила апокалипсис. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-biology",
+      "purpose": "Раскрытие: Биология",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "В личном досье появились сведения о персонаже. {cardText}"
+        ],
+        "adult": [
+          "Открываем запись о биологии персонажа. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-body",
+      "purpose": "Раскрытие: Телосложение",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "В досье появились физические параметры. {cardText}"
+        ],
+        "adult": [
+          "Замеры получены. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-health",
+      "purpose": "Раскрытие: Здоровье",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "Проверим медицинскую запись. {cardText}"
+        ],
+        "adult": [
+          "Медкарта на столе. Не путать с приговором. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-hobby",
+      "purpose": "Раскрытие: Хобби",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "Чем увлекается наш участник? {cardText}"
+        ],
+        "adult": [
+          "Посмотрим, пригодится ли увлечение на новом месте. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-phobia",
+      "purpose": "Раскрытие: Фобия",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "Поговорим о том, что тревожит персонажа. {cardText}"
+        ],
+        "adult": [
+          "У каждого есть слабое место. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-personality",
+      "purpose": "Раскрытие: Характер",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "Каким человеком может оказаться выживший? {cardText}"
+        ],
+        "adult": [
+          "Архив характера вскрыт. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-fact",
+      "purpose": "Раскрытие: Факт о себе",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "А вот неожиданный факт биографии. {cardText}"
+        ],
+        "adult": [
+          "В досье нашлась интересная сноска. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-inventory",
+      "purpose": "Раскрытие: Багаж",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "Откроем багаж. {cardText}"
+        ],
+        "adult": [
+          "Таможни больше нет, а багаж проверяем. {cardText}"
+        ]
+      }
+    },
+    {
+      "id": "cue-skill",
+      "purpose": "Раскрытие: Дополнительный навык",
+      "prompt": {
+        "family": "Озвучь только открытые сведения о категории. Доброжелательно, без ярлыков.",
+        "adult": "Используй короткую ситуационную шутку; не оценивай человека по здоровью, возрасту или телосложению."
+      },
+      "allowedSlots": [
+        "cardText"
+      ],
+      "phrases": {
+        "family": [
+          "Каким ещё умением может поделиться участник? {cardText}"
+        ],
+        "adult": [
+          "Диплом не единственный источник знаний. {cardText}"
+        ]
+      }
+    }
+  ],
+  "art": [
+    {
+      "id": "art-pump-station",
+      "kind": "scene",
+      "componentId": "scene-pump-station",
+      "description": "Утопленный город и насосная станция. Большие формы, чёрная обводка, два плоских цвета; свет и облака отдельно.",
+      "width": 1600,
+      "height": 900,
+      "layers": [
+        {
+          "id": "ground",
+          "shape": "rect",
+          "x": 0,
+          "y": 520,
+          "w": 1600,
+          "h": 380,
+          "fill": "teal",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "station",
+          "shape": "rect",
+          "x": 440,
+          "y": 260,
+          "w": 760,
+          "h": 450,
+          "fill": "violet",
+          "stroke": 8,
+          "rotation": -3,
+          "shadow": "ink-offset",
+          "texture": "halftone",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "door",
+          "shape": "rect",
+          "x": 680,
+          "y": 350,
+          "w": 260,
+          "h": 345,
+          "fill": "ink",
+          "stroke": 8,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "lamp",
+          "shape": "ellipse",
+          "x": 850,
+          "y": 310,
+          "w": 55,
+          "h": 55,
+          "fill": "yellow",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "pop",
+          "delayMs": 0,
+          "durationMs": 450
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-filter",
+      "kind": "prop",
+      "componentId": "prop-filter",
+      "description": "Кассета водяного фильтра; крупная читаемая форма в стиле утверждённого CSS-макета.",
+      "width": 200,
+      "height": 200,
+      "layers": [
+        {
+          "id": "case",
+          "shape": "rect",
+          "x": 48,
+          "y": 22,
+          "w": 104,
+          "h": 155,
+          "fill": "cream",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "two-tone",
+          "texture": "halftone",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "cap",
+          "shape": "rect",
+          "x": 34,
+          "y": 16,
+          "w": 132,
+          "h": 34,
+          "fill": "mint",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "screen",
+          "shape": "rect",
+          "x": 68,
+          "y": 58,
+          "w": 64,
+          "h": 92,
+          "fill": "teal",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-phobia",
+      "kind": "symbol",
+      "componentId": "symbol-phobia",
+      "description": "Иконка тревоги/страха: крупный восклицательный знак на простой цветной плашке.",
+      "width": 200,
+      "height": 200,
+      "layers": [
+        {
+          "id": "burst",
+          "shape": "burst",
+          "x": 14,
+          "y": 14,
+          "w": 172,
+          "h": 172,
+          "fill": "yellow",
+          "stroke": 6,
+          "rotation": -6,
+          "shadow": "ink-offset",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "line",
+          "shape": "rect",
+          "x": 88,
+          "y": 49,
+          "w": 24,
+          "h": 76,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "point",
+          "shape": "ellipse",
+          "x": 87,
+          "y": 143,
+          "w": 26,
+          "h": 26,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-otter-idle",
+      "kind": "portrait",
+      "componentId": "avatar-otter",
+      "description": "Черновая раскадровка CSS-аватара. Оригинальный размер 200×184, контур шесть–восемь пикселей, плоские тени и один блик на зрачке. Это задание художнику, не принятый новый портрет.",
+      "width": 200,
+      "height": 184,
+      "layers": [
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "x": 18,
+          "y": 33,
+          "w": 164,
+          "h": 140,
+          "fill": "orange",
+          "stroke": 8,
+          "rotation": 0,
+          "shadow": "two-tone",
+          "texture": "halftone",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-left",
+          "shape": "ellipse",
+          "x": 15,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": -25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-right",
+          "shape": "ellipse",
+          "x": 134,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": 25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-left",
+          "shape": "ellipse",
+          "x": 42,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": -5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-right",
+          "shape": "ellipse",
+          "x": 105,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": 5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-left",
+          "shape": "ellipse",
+          "x": 64,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-right",
+          "shape": "ellipse",
+          "x": 126,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-left",
+          "shape": "rect",
+          "x": 7,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-right",
+          "shape": "rect",
+          "x": 165,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "mouth",
+          "shape": "rect",
+          "x": 79,
+          "y": 131,
+          "w": 43,
+          "h": 20,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-otter-mini",
+      "kind": "portrait",
+      "componentId": "avatar-otter",
+      "description": "Та же узнаваемая голова без рамки, неподвижная миниатюра.",
+      "width": 200,
+      "height": 184,
+      "layers": [
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "x": 18,
+          "y": 33,
+          "w": 164,
+          "h": 140,
+          "fill": "orange",
+          "stroke": 8,
+          "rotation": 0,
+          "shadow": "two-tone",
+          "texture": "halftone",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-left",
+          "shape": "ellipse",
+          "x": 15,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": -25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-right",
+          "shape": "ellipse",
+          "x": 134,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": 25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-left",
+          "shape": "ellipse",
+          "x": 42,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": -5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-right",
+          "shape": "ellipse",
+          "x": 105,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": 5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-left",
+          "shape": "ellipse",
+          "x": 64,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-right",
+          "shape": "ellipse",
+          "x": 126,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-left",
+          "shape": "rect",
+          "x": 7,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-right",
+          "shape": "rect",
+          "x": 165,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "mouth",
+          "shape": "rect",
+          "x": 79,
+          "y": 131,
+          "w": 43,
+          "h": 20,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-otter-ready",
+      "kind": "portrait",
+      "componentId": "avatar-otter",
+      "description": "Те же уши, глаза и цвет. Изменяется рот, добавляется отметка готовности.",
+      "width": 200,
+      "height": 184,
+      "layers": [
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "x": 18,
+          "y": 33,
+          "w": 164,
+          "h": 140,
+          "fill": "orange",
+          "stroke": 8,
+          "rotation": 0,
+          "shadow": "two-tone",
+          "texture": "halftone",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-left",
+          "shape": "ellipse",
+          "x": 15,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": -25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-right",
+          "shape": "ellipse",
+          "x": 134,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": 25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-left",
+          "shape": "ellipse",
+          "x": 42,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": -5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-right",
+          "shape": "ellipse",
+          "x": 105,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": 5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-left",
+          "shape": "ellipse",
+          "x": 64,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-right",
+          "shape": "ellipse",
+          "x": 126,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-left",
+          "shape": "rect",
+          "x": 7,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-right",
+          "shape": "rect",
+          "x": 165,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "mouth",
+          "shape": "rect",
+          "x": 79,
+          "y": 131,
+          "w": 43,
+          "h": 20,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "check-dot",
+          "shape": "ellipse",
+          "x": 148,
+          "y": 10,
+          "w": 40,
+          "h": 40,
+          "fill": "mint",
+          "stroke": 5,
+          "rotation": 0,
+          "shadow": "ink-offset",
+          "texture": "none",
+          "animation": "pop",
+          "delayMs": 0,
+          "durationMs": 360
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-otter-eliminated",
+      "kind": "portrait",
+      "componentId": "avatar-otter",
+      "description": "Та же голова; опущенные брови и нейтральная поза, никакой подмены персонажа.",
+      "width": 200,
+      "height": 184,
+      "layers": [
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "x": 18,
+          "y": 33,
+          "w": 164,
+          "h": 140,
+          "fill": "orange",
+          "stroke": 8,
+          "rotation": 0,
+          "shadow": "two-tone",
+          "texture": "halftone",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-left",
+          "shape": "ellipse",
+          "x": 15,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": -25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "ear-right",
+          "shape": "ellipse",
+          "x": 134,
+          "y": 24,
+          "w": 51,
+          "h": 54,
+          "fill": "orange",
+          "stroke": 6,
+          "rotation": 25,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-left",
+          "shape": "ellipse",
+          "x": 42,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": -5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "eye-right",
+          "shape": "ellipse",
+          "x": 105,
+          "y": 68,
+          "w": 56,
+          "h": 52,
+          "fill": "cream",
+          "stroke": 7,
+          "rotation": 5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-left",
+          "shape": "ellipse",
+          "x": 64,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "pupil-right",
+          "shape": "ellipse",
+          "x": 126,
+          "y": 79,
+          "w": 18,
+          "h": 24,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-left",
+          "shape": "rect",
+          "x": 7,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "headset-right",
+          "shape": "rect",
+          "x": 165,
+          "y": 80,
+          "w": 28,
+          "h": 56,
+          "fill": "violet",
+          "stroke": 6,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "mouth",
+          "shape": "rect",
+          "x": 79,
+          "y": 131,
+          "w": 43,
+          "h": 20,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "brow",
+          "shape": "rect",
+          "x": 63,
+          "y": 64,
+          "w": 79,
+          "h": 10,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": -5,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-biology-f",
+      "kind": "symbol",
+      "componentId": "biology-f",
+      "description": "Только знак женского пола; возраст и репродуктивный статус выводятся текстом.",
+      "width": 200,
+      "height": 200,
+      "layers": [
+        {
+          "id": "ring",
+          "shape": "ring",
+          "x": 42,
+          "y": 15,
+          "w": 112,
+          "h": 112,
+          "fill": "none",
+          "stroke": 12,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "stem",
+          "shape": "rect",
+          "x": 94,
+          "y": 120,
+          "w": 12,
+          "h": 65,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "cross",
+          "shape": "rect",
+          "x": 66,
+          "y": 144,
+          "w": 68,
+          "h": 12,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-biology-m",
+      "kind": "symbol",
+      "componentId": "biology-m",
+      "description": "Только знак мужского пола; остальные данные выводятся текстом.",
+      "width": 200,
+      "height": 200,
+      "layers": [
+        {
+          "id": "ring",
+          "shape": "ring",
+          "x": 25,
+          "y": 73,
+          "w": 112,
+          "h": 112,
+          "fill": "none",
+          "stroke": 12,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "stem",
+          "shape": "rect",
+          "x": 111,
+          "y": 50,
+          "w": 73,
+          "h": 13,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": -45,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "arrow-top",
+          "shape": "rect",
+          "x": 142,
+          "y": 22,
+          "w": 44,
+          "h": 12,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "arrow-side",
+          "shape": "rect",
+          "x": 174,
+          "y": 22,
+          "w": 12,
+          "h": 44,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    },
+    {
+      "id": "art-dossier",
+      "kind": "symbol",
+      "componentId": "dossier",
+      "description": "Нейтральное досье: не изображает случайный предмет другого смысла. Утверждённая грамматика плоских форм, эскиз структуры.",
+      "width": 200,
+      "height": 200,
+      "layers": [
+        {
+          "id": "back",
+          "shape": "rect",
+          "x": 38,
+          "y": 35,
+          "w": 135,
+          "h": 125,
+          "fill": "yellow",
+          "stroke": 6,
+          "rotation": -8,
+          "shadow": "ink-offset",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "paper",
+          "shape": "rect",
+          "x": 65,
+          "y": 24,
+          "w": 99,
+          "h": 127,
+          "fill": "cream",
+          "stroke": 6,
+          "rotation": 6,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "lines",
+          "shape": "rect",
+          "x": 80,
+          "y": 56,
+          "w": 66,
+          "h": 8,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "line-b",
+          "shape": "rect",
+          "x": 78,
+          "y": 76,
+          "w": 58,
+          "h": 8,
+          "fill": "ink",
+          "stroke": 0,
+          "rotation": 0,
+          "shadow": "none",
+          "texture": "none",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        },
+        {
+          "id": "front",
+          "shape": "rect",
+          "x": 30,
+          "y": 100,
+          "w": 141,
+          "h": 72,
+          "fill": "yellow",
+          "stroke": 6,
+          "rotation": -4,
+          "shadow": "two-tone",
+          "texture": "halftone",
+          "animation": "none",
+          "delayMs": 0,
+          "durationMs": 0
+        }
+      ],
+      "style": "approved-ink-css"
+    }
+  ]
+}

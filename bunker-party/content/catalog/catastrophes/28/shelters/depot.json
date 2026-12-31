@@ -1,0 +1,35 @@
+{
+  "id": "depot",
+  "title": "Депо №7",
+  "initialTags": [
+    "repair_bay",
+    "stored_parts",
+    "service_tunnel",
+    "backup_generator",
+    "diesel_reserve"
+  ],
+  "rooms": [
+    "Ремонтный цех",
+    "Склад запчастей",
+    "Служебный тоннель",
+    "Генераторная"
+  ],
+  "secretRooms": [
+    {
+      "id": "depot_route_archive",
+      "title": "Архив маршрутов",
+      "tags": [
+        "old_route_maps"
+      ],
+      "description": "Планы старых дорог, тоннелей и остановок."
+    },
+    {
+      "id": "depot_manual_lift",
+      "title": "Зал ручных подъёмников",
+      "tags": [
+        "manual_lifts"
+      ],
+      "description": "Механические приспособления, не зависящие от питания."
+    }
+  ]
+}

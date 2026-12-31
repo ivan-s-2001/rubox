@@ -1,0 +1,38 @@
+{
+  "id": "catastrophe-26",
+  "source": "approved-static",
+  "componentId": "catastrophe-26",
+  "title": "Солнечный супер-шторм",
+  "kind": "scene",
+  "style": "approved-ink-css",
+  "description": "Солнечная корона, полярные сияния и искры электросети.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/catastrophes/scene.js",
+      "symbol": "approvedCatastropheIntro",
+      "scenarioId": "26",
+      "theme": "solar"
+    },
+    {
+      "file": "approved-source/styles/catastrophes/solar.css",
+      "symbol": "acx-sun-core",
+      "selector": "[data-scene=\"solar\"]"
+    },
+    {
+      "file": "approved-source/assets/catastrophes/solar.js",
+      "symbol": "approvedCataSolar"
+    }
+  ],
+  "animations": [
+    "acx-scene-in",
+    "acx-orbit",
+    "acx-sun-breathe",
+    "acx-power-fail",
+    "acx-spark",
+    "acx-wave-rise",
+    "acx-title-trip",
+    "acx-copy-arrive"
+  ],
+  "scenarioId": "26",
+  "theme": "solar"
+}

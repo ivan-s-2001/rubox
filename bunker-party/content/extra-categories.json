@@ -1,0 +1,4800 @@
+{
+  "format": "shlyuz-extra-categories",
+  "version": 1,
+  "categories": [
+    {
+      "id": "body",
+      "title": "Телосложение",
+      "cards": [
+        {
+          "id": "body-family-01",
+          "categoryId": "body",
+          "text": "Рост 152 см, вес 48 кг, компактное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят два сантиметра. Вес — сорок восемь килограммов. Телосложение — компактное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 152,
+            "weightKg": 48,
+            "bodyType": "компактное"
+          }
+        },
+        {
+          "id": "body-family-02",
+          "categoryId": "body",
+          "text": "Рост 155 см, вес 63 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят пять сантиметров. Вес — шестьдесят три килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 155,
+            "weightKg": 63,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-03",
+          "categoryId": "body",
+          "text": "Рост 158 см, вес 54 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят восемь сантиметров. Вес — пятьдесят четыре килограмма. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 158,
+            "weightKg": 54,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-04",
+          "categoryId": "body",
+          "text": "Рост 160 см, вес 70 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят сантиметров. Вес — семьдесят килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 160,
+            "weightKg": 70,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-05",
+          "categoryId": "body",
+          "text": "Рост 162 см, вес 55 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят два сантиметра. Вес — пятьдесят пять килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 162,
+            "weightKg": 55,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-06",
+          "categoryId": "body",
+          "text": "Рост 164 см, вес 59 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят четыре сантиметра. Вес — пятьдесят девять килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 164,
+            "weightKg": 59,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-07",
+          "categoryId": "body",
+          "text": "Рост 166 см, вес 72 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят шесть сантиметров. Вес — семьдесят два килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 166,
+            "weightKg": 72,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-08",
+          "categoryId": "body",
+          "text": "Рост 168 см, вес 60 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят восемь сантиметров. Вес — шестьдесят килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 168,
+            "weightKg": 60,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-09",
+          "categoryId": "body",
+          "text": "Рост 170 см, вес 65 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят сантиметров. Вес — шестьдесят пять килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 170,
+            "weightKg": 65,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-10",
+          "categoryId": "body",
+          "text": "Рост 172 см, вес 76 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят два сантиметра. Вес — семьдесят шесть килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 172,
+            "weightKg": 76,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-11",
+          "categoryId": "body",
+          "text": "Рост 174 см, вес 68 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят четыре сантиметра. Вес — шестьдесят восемь килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 174,
+            "weightKg": 68,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-12",
+          "categoryId": "body",
+          "text": "Рост 176 см, вес 81 кг, мускулистое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят шесть сантиметров. Вес — восемьдесят один килограмм. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 176,
+            "weightKg": 81,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-family-13",
+          "categoryId": "body",
+          "text": "Рост 178 см, вес 70 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят восемь сантиметров. Вес — семьдесят килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 178,
+            "weightKg": 70,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-14",
+          "categoryId": "body",
+          "text": "Рост 180 см, вес 85 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят сантиметров. Вес — восемьдесят пять килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 180,
+            "weightKg": 85,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-15",
+          "categoryId": "body",
+          "text": "Рост 182 см, вес 72 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят два сантиметра. Вес — семьдесят два килограмма. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 182,
+            "weightKg": 72,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-16",
+          "categoryId": "body",
+          "text": "Рост 184 см, вес 89 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят четыре сантиметра. Вес — восемьдесят девять килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 184,
+            "weightKg": 89,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-17",
+          "categoryId": "body",
+          "text": "Рост 186 см, вес 79 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят шесть сантиметров. Вес — семьдесят девять килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 186,
+            "weightKg": 79,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-18",
+          "categoryId": "body",
+          "text": "Рост 188 см, вес 95 кг, мускулистое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят восемь сантиметров. Вес — девяносто пять килограммов. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 188,
+            "weightKg": 95,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-family-19",
+          "categoryId": "body",
+          "text": "Рост 190 см, вес 80 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто сантиметров. Вес — восемьдесят килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 190,
+            "weightKg": 80,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-20",
+          "categoryId": "body",
+          "text": "Рост 192 см, вес 102 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто два сантиметра. Вес — сто два килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 192,
+            "weightKg": 102,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-21",
+          "categoryId": "body",
+          "text": "Рост 154 см, вес 56 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят четыре сантиметра. Вес — пятьдесят шесть килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 154,
+            "weightKg": 56,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-22",
+          "categoryId": "body",
+          "text": "Рост 157 см, вес 68 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят семь сантиметров. Вес — шестьдесят восемь килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 157,
+            "weightKg": 68,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-23",
+          "categoryId": "body",
+          "text": "Рост 159 см, вес 47 кг, компактное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят девять сантиметров. Вес — сорок семь килограммов. Телосложение — компактное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 159,
+            "weightKg": 47,
+            "bodyType": "компактное"
+          }
+        },
+        {
+          "id": "body-family-24",
+          "categoryId": "body",
+          "text": "Рост 161 см, вес 81 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят один сантиметр. Вес — восемьдесят один килограмм. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 161,
+            "weightKg": 81,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-25",
+          "categoryId": "body",
+          "text": "Рост 163 см, вес 64 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят три сантиметра. Вес — шестьдесят четыре килограмма. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 163,
+            "weightKg": 64,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-26",
+          "categoryId": "body",
+          "text": "Рост 165 см, вес 73 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят пять сантиметров. Вес — семьдесят три килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 165,
+            "weightKg": 73,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-27",
+          "categoryId": "body",
+          "text": "Рост 167 см, вес 57 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят семь сантиметров. Вес — пятьдесят семь килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 167,
+            "weightKg": 57,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-28",
+          "categoryId": "body",
+          "text": "Рост 169 см, вес 85 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят девять сантиметров. Вес — восемьдесят пять килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 169,
+            "weightKg": 85,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-29",
+          "categoryId": "body",
+          "text": "Рост 171 см, вес 64 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят один сантиметр. Вес — шестьдесят четыре килограмма. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 171,
+            "weightKg": 64,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-30",
+          "categoryId": "body",
+          "text": "Рост 173 см, вес 82 кг, мускулистое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят три сантиметра. Вес — восемьдесят два килограмма. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 173,
+            "weightKg": 82,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-family-31",
+          "categoryId": "body",
+          "text": "Рост 175 см, вес 72 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят пять сантиметров. Вес — семьдесят два килограмма. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 175,
+            "weightKg": 72,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-32",
+          "categoryId": "body",
+          "text": "Рост 177 см, вес 92 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят семь сантиметров. Вес — девяносто два килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 177,
+            "weightKg": 92,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-33",
+          "categoryId": "body",
+          "text": "Рост 179 см, вес 64 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят девять сантиметров. Вес — шестьдесят четыре килограмма. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 179,
+            "weightKg": 64,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-34",
+          "categoryId": "body",
+          "text": "Рост 181 см, вес 95 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят один сантиметр. Вес — девяносто пять килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 181,
+            "weightKg": 95,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-35",
+          "categoryId": "body",
+          "text": "Рост 183 см, вес 84 кг, мускулистое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят три сантиметра. Вес — восемьдесят четыре килограмма. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 183,
+            "weightKg": 84,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-family-36",
+          "categoryId": "body",
+          "text": "Рост 185 см, вес 78 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят пять сантиметров. Вес — семьдесят восемь килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 185,
+            "weightKg": 78,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-37",
+          "categoryId": "body",
+          "text": "Рост 187 см, вес 103 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят семь сантиметров. Вес — сто три килограмма. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 187,
+            "weightKg": 103,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-38",
+          "categoryId": "body",
+          "text": "Рост 189 см, вес 92 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят девять сантиметров. Вес — девяносто два килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 189,
+            "weightKg": 92,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-39",
+          "categoryId": "body",
+          "text": "Рост 191 см, вес 86 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто один сантиметр. Вес — восемьдесят шесть килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 191,
+            "weightKg": 86,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-40",
+          "categoryId": "body",
+          "text": "Рост 193 см, вес 110 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто три сантиметра. Вес — сто десять килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 193,
+            "weightKg": 110,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-41",
+          "categoryId": "body",
+          "text": "Рост 151 см, вес 53 кг, компактное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят один сантиметр. Вес — пятьдесят три килограмма. Телосложение — компактное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 151,
+            "weightKg": 53,
+            "bodyType": "компактное"
+          }
+        },
+        {
+          "id": "body-family-42",
+          "categoryId": "body",
+          "text": "Рост 156 см, вес 72 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят шесть сантиметров. Вес — семьдесят два килограмма. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 156,
+            "weightKg": 72,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-43",
+          "categoryId": "body",
+          "text": "Рост 160 см, вес 52 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят сантиметров. Вес — пятьдесят два килограмма. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 160,
+            "weightKg": 52,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-44",
+          "categoryId": "body",
+          "text": "Рост 164 см, вес 68 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят четыре сантиметра. Вес — шестьдесят восемь килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 164,
+            "weightKg": 68,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-45",
+          "categoryId": "body",
+          "text": "Рост 168 см, вес 75 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят восемь сантиметров. Вес — семьдесят пять килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 168,
+            "weightKg": 75,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-46",
+          "categoryId": "body",
+          "text": "Рост 172 см, вес 90 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят два сантиметра. Вес — девяносто килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 172,
+            "weightKg": 90,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-47",
+          "categoryId": "body",
+          "text": "Рост 176 см, вес 65 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят шесть сантиметров. Вес — шестьдесят пять килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 176,
+            "weightKg": 65,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-48",
+          "categoryId": "body",
+          "text": "Рост 180 см, вес 100 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят сантиметров. Вес — сто килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 180,
+            "weightKg": 100,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-49",
+          "categoryId": "body",
+          "text": "Рост 184 см, вес 77 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят четыре сантиметра. Вес — семьдесят семь килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 184,
+            "weightKg": 77,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-50",
+          "categoryId": "body",
+          "text": "Рост 188 см, вес 87 кг, стройное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят восемь сантиметров. Вес — восемьдесят семь килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 188,
+            "weightKg": 87,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-family-51",
+          "categoryId": "body",
+          "text": "Рост 153 см, вес 46 кг, компактное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят три сантиметра. Вес — сорок шесть килограммов. Телосложение — компактное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 153,
+            "weightKg": 46,
+            "bodyType": "компактное"
+          }
+        },
+        {
+          "id": "body-family-52",
+          "categoryId": "body",
+          "text": "Рост 159 см, вес 58 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят девять сантиметров. Вес — пятьдесят восемь килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 159,
+            "weightKg": 58,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-53",
+          "categoryId": "body",
+          "text": "Рост 165 см, вес 91 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят пять сантиметров. Вес — девяносто один килограмм. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 165,
+            "weightKg": 91,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-54",
+          "categoryId": "body",
+          "text": "Рост 170 см, вес 78 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят сантиметров. Вес — семьдесят восемь килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 170,
+            "weightKg": 78,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-55",
+          "categoryId": "body",
+          "text": "Рост 175 см, вес 85 кг, мускулистое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят пять сантиметров. Вес — восемьдесят пять килограммов. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 175,
+            "weightKg": 85,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-family-56",
+          "categoryId": "body",
+          "text": "Рост 180 см, вес 75 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят сантиметров. Вес — семьдесят пять килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 180,
+            "weightKg": 75,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-57",
+          "categoryId": "body",
+          "text": "Рост 185 см, вес 101 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят пять сантиметров. Вес — сто один килограмм. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 185,
+            "weightKg": 101,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-family-58",
+          "categoryId": "body",
+          "text": "Рост 190 см, вес 108 кг, плотное телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто сантиметров. Вес — сто восемь килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 190,
+            "weightKg": 108,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-family-59",
+          "categoryId": "body",
+          "text": "Рост 195 см, вес 94 кг, среднее телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто пять сантиметров. Вес — девяносто четыре килограмма. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 195,
+            "weightKg": 94,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-family-60",
+          "categoryId": "body",
+          "text": "Рост 198 см, вес 112 кг, крепкое телосложение",
+          "audience": "family",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто восемь сантиметров. Вес — сто двенадцать килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 198,
+            "weightKg": 112,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-adult-01",
+          "categoryId": "body",
+          "text": "Рост 149 см, вес 46 кг, компактное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто сорок девять сантиметров. Вес — сорок шесть килограммов. Телосложение — компактное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 149,
+            "weightKg": 46,
+            "bodyType": "компактное"
+          }
+        },
+        {
+          "id": "body-adult-02",
+          "categoryId": "body",
+          "text": "Рост 153 см, вес 73 кг, плотное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят три сантиметра. Вес — семьдесят три килограмма. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 153,
+            "weightKg": 73,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-adult-03",
+          "categoryId": "body",
+          "text": "Рост 156 см, вес 57 кг, среднее телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят шесть сантиметров. Вес — пятьдесят семь килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 156,
+            "weightKg": 57,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-adult-04",
+          "categoryId": "body",
+          "text": "Рост 158 см, вес 64 кг, крепкое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят восемь сантиметров. Вес — шестьдесят четыре килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 158,
+            "weightKg": 64,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-adult-05",
+          "categoryId": "body",
+          "text": "Рост 162 см, вес 82 кг, плотное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят два сантиметра. Вес — восемьдесят два килограмма. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 162,
+            "weightKg": 82,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-adult-06",
+          "categoryId": "body",
+          "text": "Рост 165 см, вес 50 кг, стройное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят пять сантиметров. Вес — пятьдесят килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 165,
+            "weightKg": 50,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-adult-07",
+          "categoryId": "body",
+          "text": "Рост 167 см, вес 96 кг, плотное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят семь сантиметров. Вес — девяносто шесть килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 167,
+            "weightKg": 96,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-adult-08",
+          "categoryId": "body",
+          "text": "Рост 169 см, вес 68 кг, среднее телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят девять сантиметров. Вес — шестьдесят восемь килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 169,
+            "weightKg": 68,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-adult-09",
+          "categoryId": "body",
+          "text": "Рост 171 см, вес 84 кг, мускулистое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят один сантиметр. Вес — восемьдесят четыре килограмма. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 171,
+            "weightKg": 84,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-adult-10",
+          "categoryId": "body",
+          "text": "Рост 173 см, вес 60 кг, стройное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят три сантиметра. Вес — шестьдесят килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 173,
+            "weightKg": 60,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-adult-11",
+          "categoryId": "body",
+          "text": "Рост 175 см, вес 94 кг, крепкое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят пять сантиметров. Вес — девяносто четыре килограмма. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 175,
+            "weightKg": 94,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-adult-12",
+          "categoryId": "body",
+          "text": "Рост 177 см, вес 76 кг, среднее телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят семь сантиметров. Вес — семьдесят шесть килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 177,
+            "weightKg": 76,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-adult-13",
+          "categoryId": "body",
+          "text": "Рост 179 см, вес 88 кг, мускулистое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят девять сантиметров. Вес — восемьдесят восемь килограммов. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 179,
+            "weightKg": 88,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-adult-14",
+          "categoryId": "body",
+          "text": "Рост 181 см, вес 69 кг, стройное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят один сантиметр. Вес — шестьдесят девять килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 181,
+            "weightKg": 69,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-adult-15",
+          "categoryId": "body",
+          "text": "Рост 183 см, вес 104 кг, плотное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят три сантиметра. Вес — сто четыре килограмма. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 183,
+            "weightKg": 104,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-adult-16",
+          "categoryId": "body",
+          "text": "Рост 185 см, вес 87 кг, крепкое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят пять сантиметров. Вес — восемьдесят семь килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 185,
+            "weightKg": 87,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-adult-17",
+          "categoryId": "body",
+          "text": "Рост 187 см, вес 76 кг, стройное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят семь сантиметров. Вес — семьдесят шесть килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 187,
+            "weightKg": 76,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-adult-18",
+          "categoryId": "body",
+          "text": "Рост 189 см, вес 103 кг, мускулистое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят девять сантиметров. Вес — сто три килограмма. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 189,
+            "weightKg": 103,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-adult-19",
+          "categoryId": "body",
+          "text": "Рост 191 см, вес 120 кг, плотное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто один сантиметр. Вес — сто двадцать килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 191,
+            "weightKg": 120,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-adult-20",
+          "categoryId": "body",
+          "text": "Рост 194 см, вес 97 кг, среднее телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто четыре сантиметра. Вес — девяносто семь килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 194,
+            "weightKg": 97,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-adult-21",
+          "categoryId": "body",
+          "text": "Рост 197 см, вес 115 кг, крепкое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто семь сантиметров. Вес — сто пятнадцать килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 197,
+            "weightKg": 115,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-adult-22",
+          "categoryId": "body",
+          "text": "Рост 201 см, вес 105 кг, среднее телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — двести один сантиметр. Вес — сто пять килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 201,
+            "weightKg": 105,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-adult-23",
+          "categoryId": "body",
+          "text": "Рост 155 см, вес 48 кг, компактное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто пятьдесят пять сантиметров. Вес — сорок восемь килограммов. Телосложение — компактное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 155,
+            "weightKg": 48,
+            "bodyType": "компактное"
+          }
+        },
+        {
+          "id": "body-adult-24",
+          "categoryId": "body",
+          "text": "Рост 160 см, вес 65 кг, среднее телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто шестьдесят сантиметров. Вес — шестьдесят пять килограммов. Телосложение — среднее.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 160,
+            "weightKg": 65,
+            "bodyType": "среднее"
+          }
+        },
+        {
+          "id": "body-adult-25",
+          "categoryId": "body",
+          "text": "Рост 172 см, вес 69 кг, стройное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят два сантиметра. Вес — шестьдесят девять килограммов. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 172,
+            "weightKg": 69,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-adult-26",
+          "categoryId": "body",
+          "text": "Рост 178 см, вес 110 кг, плотное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто семьдесят восемь сантиметров. Вес — сто десять килограммов. Телосложение — плотное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 178,
+            "weightKg": 110,
+            "bodyType": "плотное"
+          }
+        },
+        {
+          "id": "body-adult-27",
+          "categoryId": "body",
+          "text": "Рост 184 см, вес 105 кг, мускулистое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто восемьдесят четыре сантиметра. Вес — сто пять килограммов. Телосложение — мускулистое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 184,
+            "weightKg": 105,
+            "bodyType": "мускулистое"
+          }
+        },
+        {
+          "id": "body-adult-28",
+          "categoryId": "body",
+          "text": "Рост 190 см, вес 96 кг, крепкое телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто сантиметров. Вес — девяносто шесть килограммов. Телосложение — крепкое.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 190,
+            "weightKg": 96,
+            "bodyType": "крепкое"
+          }
+        },
+        {
+          "id": "body-adult-29",
+          "categoryId": "body",
+          "text": "Рост 196 см, вес 83 кг, стройное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — сто девяносто шесть сантиметров. Вес — восемьдесят три килограмма. Телосложение — стройное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 196,
+            "weightKg": 83,
+            "bodyType": "стройное"
+          }
+        },
+        {
+          "id": "body-adult-30",
+          "categoryId": "body",
+          "text": "Рост 203 см, вес 128 кг, крупное телосложение",
+          "audience": "adult",
+          "relatedTags": [
+            "physical-profile"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рост — двести три сантиметра. Вес — сто двадцать восемь килограммов. Телосложение — крупное.",
+          "introCue": "cue-body",
+          "details": {
+            "heightCm": 203,
+            "weightKg": 128,
+            "bodyType": "крупное"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phobia",
+      "title": "Фобия",
+      "cards": [
+        {
+          "id": "phobia-family-01",
+          "categoryId": "phobia",
+          "text": "Боится высоты и открытых балконов",
+          "audience": "family",
+          "relatedTags": [
+            "space"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится высоты и открытых балконов.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-02",
+          "categoryId": "phobia",
+          "text": "Боится замкнутых помещений без окна",
+          "audience": "family",
+          "relatedTags": [
+            "space"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится замкнутых помещений без окна.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-03",
+          "categoryId": "phobia",
+          "text": "Боится неосвещённых коридоров",
+          "audience": "family",
+          "relatedTags": [
+            "darkness"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится неосвещённых коридоров.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-04",
+          "categoryId": "phobia",
+          "text": "Боится глубокой воды, где не видно дна",
+          "audience": "family",
+          "relatedTags": [
+            "water"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится глубокой воды, где не видно дна.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-05",
+          "categoryId": "phobia",
+          "text": "Боится грозы и громких раскатов грома",
+          "audience": "family",
+          "relatedTags": [
+            "weather"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится грозы и громких раскатов грома.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-06",
+          "categoryId": "phobia",
+          "text": "Боится пауков, даже самых маленьких",
+          "audience": "family",
+          "relatedTags": [
+            "animals"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится пауков, даже самых маленьких.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-07",
+          "categoryId": "phobia",
+          "text": "Боится змей, даже на картинках",
+          "audience": "family",
+          "relatedTags": [
+            "animals"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится змей, даже на картинках.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-08",
+          "categoryId": "phobia",
+          "text": "Боится мышей, особенно когда они шуршат",
+          "audience": "family",
+          "relatedTags": [
+            "animals"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится мышей, особенно когда они шуршат.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-09",
+          "categoryId": "phobia",
+          "text": "Боится пчёл и ос, когда они кружат рядом",
+          "audience": "family",
+          "relatedTags": [
+            "animals"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится пчёл и ос, когда они кружат рядом.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-10",
+          "categoryId": "phobia",
+          "text": "Боится стай незнакомых собак",
+          "audience": "family",
+          "relatedTags": [
+            "animals"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится стай незнакомых собак.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-11",
+          "categoryId": "phobia",
+          "text": "Боится голубей, внезапно взлетающих над головой",
+          "audience": "family",
+          "relatedTags": [
+            "animals"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится голубей, внезапно взлетающих над головой.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-12",
+          "categoryId": "phobia",
+          "text": "Боится кукол с открытыми глазами",
+          "audience": "family",
+          "relatedTags": [
+            "objects"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится кукол с открытыми глазами.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-13",
+          "categoryId": "phobia",
+          "text": "Боится манекенов в полумраке",
+          "audience": "family",
+          "relatedTags": [
+            "objects"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится манекенов в полумраке.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-14",
+          "categoryId": "phobia",
+          "text": "Боится зеркала в тёмной комнате",
+          "audience": "family",
+          "relatedTags": [
+            "darkness"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится зеркала в тёмной комнате.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-15",
+          "categoryId": "phobia",
+          "text": "Боится резких хлопков и лопающихся шариков",
+          "audience": "family",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится резких хлопков и лопающихся шариков.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-16",
+          "categoryId": "phobia",
+          "text": "Боится звука пожарной сирены",
+          "audience": "family",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится звука пожарной сирены.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-17",
+          "categoryId": "phobia",
+          "text": "Боится шёпота за стеной, источник которого неизвестен",
+          "audience": "family",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится шёпота за стеной, источник которого неизвестен.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-18",
+          "categoryId": "phobia",
+          "text": "Боится полной тишины в незнакомом месте",
+          "audience": "family",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится полной тишины в незнакомом месте.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-19",
+          "categoryId": "phobia",
+          "text": "Боится вида крови и медицинских процедур",
+          "audience": "family",
+          "relatedTags": [
+            "medical"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится вида крови и медицинских процедур.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-20",
+          "categoryId": "phobia",
+          "text": "Боится уколов и игл",
+          "audience": "family",
+          "relatedTags": [
+            "medical"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится уколов и игл.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-21",
+          "categoryId": "phobia",
+          "text": "Боится стоматологического кресла",
+          "audience": "family",
+          "relatedTags": [
+            "medical"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится стоматологического кресла.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-22",
+          "categoryId": "phobia",
+          "text": "Боится снятия повязки с раны",
+          "audience": "family",
+          "relatedTags": [
+            "medical"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится снятия повязки с раны.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-23",
+          "categoryId": "phobia",
+          "text": "Боится движущихся эскалаторов",
+          "audience": "family",
+          "relatedTags": [
+            "travel"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится движущихся эскалаторов.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-24",
+          "categoryId": "phobia",
+          "text": "Боится лифтов, даже просторных",
+          "audience": "family",
+          "relatedTags": [
+            "travel"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится лифтов, даже просторных.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-25",
+          "categoryId": "phobia",
+          "text": "Боится подземных туннелей с низким потолком",
+          "audience": "family",
+          "relatedTags": [
+            "space"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится подземных туннелей с низким потолком.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-26",
+          "categoryId": "phobia",
+          "text": "Боится шатающихся мостиков",
+          "audience": "family",
+          "relatedTags": [
+            "travel"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится шатающихся мостиков.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-27",
+          "categoryId": "phobia",
+          "text": "Боится плавания на маленькой лодке",
+          "audience": "family",
+          "relatedTags": [
+            "water"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится плавания на маленькой лодке.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-28",
+          "categoryId": "phobia",
+          "text": "Боится сильного ветра за стеной",
+          "audience": "family",
+          "relatedTags": [
+            "weather"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится сильного ветра за стеной.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-29",
+          "categoryId": "phobia",
+          "text": "Боится ледяных поверхностей, на которых можно поскользнуться",
+          "audience": "family",
+          "relatedTags": [
+            "weather"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится ледяных поверхностей, на которых можно поскользнуться.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-30",
+          "categoryId": "phobia",
+          "text": "Боится густого тумана",
+          "audience": "family",
+          "relatedTags": [
+            "weather"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится густого тумана.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-31",
+          "categoryId": "phobia",
+          "text": "Боится незнакомых больших механизмов",
+          "audience": "family",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится незнакомых больших механизмов.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-32",
+          "categoryId": "phobia",
+          "text": "Боится автоматически закрывающихся дверей",
+          "audience": "family",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится автоматически закрывающихся дверей.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-33",
+          "categoryId": "phobia",
+          "text": "Боится электрических искр",
+          "audience": "family",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится электрических искр.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-34",
+          "categoryId": "phobia",
+          "text": "Боится тиканья часов в пустой комнате",
+          "audience": "family",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится тиканья часов в пустой комнате.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-35",
+          "categoryId": "phobia",
+          "text": "Боится работающих вентиляторов вблизи",
+          "audience": "family",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится работающих вентиляторов вблизи.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-36",
+          "categoryId": "phobia",
+          "text": "Боится потерять связь с группой",
+          "audience": "family",
+          "relatedTags": [
+            "isolation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится потерять связь с группой.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-37",
+          "categoryId": "phobia",
+          "text": "Боится остаться за запертой дверью",
+          "audience": "family",
+          "relatedTags": [
+            "isolation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится остаться за запертой дверью.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-38",
+          "categoryId": "phobia",
+          "text": "Боится оказаться в незнакомом городе без карты",
+          "audience": "family",
+          "relatedTags": [
+            "orientation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится оказаться в незнакомом городе без карты.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-39",
+          "categoryId": "phobia",
+          "text": "Боится потерять ключи и не суметь выйти",
+          "audience": "family",
+          "relatedTags": [
+            "orientation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится потерять ключи и не суметь выйти.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-40",
+          "categoryId": "phobia",
+          "text": "Боится заблудиться в лесу",
+          "audience": "family",
+          "relatedTags": [
+            "orientation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится заблудиться в лесу.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-41",
+          "categoryId": "phobia",
+          "text": "Боится выйти на сцену перед незнакомыми людьми",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится выйти на сцену перед незнакомыми людьми.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-42",
+          "categoryId": "phobia",
+          "text": "Боится говорить в микрофон",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится говорить в микрофон.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-43",
+          "categoryId": "phobia",
+          "text": "Боится спеть в присутствии компании",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится спеть в присутствии компании.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-44",
+          "categoryId": "phobia",
+          "text": "Боится опоздать на важную встречу",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится опоздать на важную встречу.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-45",
+          "categoryId": "phobia",
+          "text": "Боится задать вопрос и получить неожиданное внимание",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится задать вопрос и получить неожиданное внимание.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-46",
+          "categoryId": "phobia",
+          "text": "Боится сломать чужую вещь",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится сломать чужую вещь.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-47",
+          "categoryId": "phobia",
+          "text": "Боится телефонных разговоров с незнакомцами",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится телефонных разговоров с незнакомцами.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-48",
+          "categoryId": "phobia",
+          "text": "Боится громкого смеха за спиной",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится громкого смеха за спиной.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-49",
+          "categoryId": "phobia",
+          "text": "Боится незнакомой еды с непонятным составом",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится незнакомой еды с непонятным составом.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-50",
+          "categoryId": "phobia",
+          "text": "Боится грибов, происхождение которых неизвестно",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится грибов, происхождение которых неизвестно.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-51",
+          "categoryId": "phobia",
+          "text": "Боится жуков, попавших в продукты",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится жуков, попавших в продукты.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-52",
+          "categoryId": "phobia",
+          "text": "Боится плесени на стенах",
+          "audience": "family",
+          "relatedTags": [
+            "hygiene"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится плесени на стенах.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-53",
+          "categoryId": "phobia",
+          "text": "Боится грязных дверных ручек",
+          "audience": "family",
+          "relatedTags": [
+            "hygiene"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится грязных дверных ручек.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-54",
+          "categoryId": "phobia",
+          "text": "Боится царапающего звука пенопласта",
+          "audience": "family",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится царапающего звука пенопласта.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-55",
+          "categoryId": "phobia",
+          "text": "Боится червей в земле",
+          "audience": "family",
+          "relatedTags": [
+            "animals"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится червей в земле.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-56",
+          "categoryId": "phobia",
+          "text": "Боится высоких лестниц без перил",
+          "audience": "family",
+          "relatedTags": [
+            "space"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится высоких лестниц без перил.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-57",
+          "categoryId": "phobia",
+          "text": "Боится сильного течения в реке",
+          "audience": "family",
+          "relatedTags": [
+            "water"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится сильного течения в реке.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-58",
+          "categoryId": "phobia",
+          "text": "Боится огня в закрытом помещении",
+          "audience": "family",
+          "relatedTags": [
+            "fire"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится огня в закрытом помещении.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-59",
+          "categoryId": "phobia",
+          "text": "Боится неожиданного отключения света",
+          "audience": "family",
+          "relatedTags": [
+            "darkness"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится неожиданного отключения света.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-family-60",
+          "categoryId": "phobia",
+          "text": "Боится объявлений без понятного объяснения",
+          "audience": "family",
+          "relatedTags": [
+            "uncertainty"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится объявлений без понятного объяснения.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-01",
+          "categoryId": "phobia",
+          "text": "Боится больших собраний с фразой «Нужно поговорить»",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится больших собраний с фразой «Нужно поговорить».",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-02",
+          "categoryId": "phobia",
+          "text": "Боится незнакомых людей с папкой документов",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится незнакомых людей с папкой документов.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-03",
+          "categoryId": "phobia",
+          "text": "Боится проверки инвентаризации, когда никто не знает, что пропало",
+          "audience": "adult",
+          "relatedTags": [
+            "uncertainty"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится проверки инвентаризации, когда никто не знает, что пропало.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-04",
+          "categoryId": "phobia",
+          "text": "Боится пустого холодильника после смены",
+          "audience": "adult",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится пустого холодильника после смены.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-05",
+          "categoryId": "phobia",
+          "text": "Боится обнаружить лишнюю тарелку после ужина и не знать, чья она",
+          "audience": "adult",
+          "relatedTags": [
+            "uncertainty"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится обнаружить лишнюю тарелку после ужина и не знать, чья она.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-06",
+          "categoryId": "phobia",
+          "text": "Боится просроченных консервов с вздутой крышкой",
+          "audience": "adult",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится просроченных консервов с вздутой крышкой.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-07",
+          "categoryId": "phobia",
+          "text": "Боится получить должность начальника без инструкции",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится получить должность начальника без инструкции.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-08",
+          "categoryId": "phobia",
+          "text": "Боится дежурств рядом со старой гудящей вентиляцией",
+          "audience": "adult",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится дежурств рядом со старой гудящей вентиляцией.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-09",
+          "categoryId": "phobia",
+          "text": "Боится подписывать незнакомый договор",
+          "audience": "adult",
+          "relatedTags": [
+            "uncertainty"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится подписывать незнакомый договор.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-10",
+          "categoryId": "phobia",
+          "text": "Боится тишины после фразы «Есть плохие новости»",
+          "audience": "adult",
+          "relatedTags": [
+            "uncertainty"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится тишины после фразы «Есть плохие новости».",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-11",
+          "categoryId": "phobia",
+          "text": "Боится тесного общего душа с очередью у двери",
+          "audience": "adult",
+          "relatedTags": [
+            "space"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится тесного общего душа с очередью у двери.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-12",
+          "categoryId": "phobia",
+          "text": "Боится проснуться в незнакомой комнате",
+          "audience": "adult",
+          "relatedTags": [
+            "orientation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится проснуться в незнакомой комнате.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-13",
+          "categoryId": "phobia",
+          "text": "Боится ночёвки в компании, которая громко храпит",
+          "audience": "adult",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится ночёвки в компании, которая громко храпит.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-14",
+          "categoryId": "phobia",
+          "text": "Боится резкого стука в дверь посреди ночи",
+          "audience": "adult",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится резкого стука в дверь посреди ночи.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-15",
+          "categoryId": "phobia",
+          "text": "Боится салата из продуктов без этикеток",
+          "audience": "adult",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится салата из продуктов без этикеток.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-16",
+          "categoryId": "phobia",
+          "text": "Боится приглашений выступить с тостом без подготовки",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится приглашений выступить с тостом без подготовки.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-17",
+          "categoryId": "phobia",
+          "text": "Боится неудачной стрижки перед важным знакомством",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится неудачной стрижки перед важным знакомством.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-18",
+          "categoryId": "phobia",
+          "text": "Боится увидеть на стене тень, не похожую на собственную",
+          "audience": "adult",
+          "relatedTags": [
+            "darkness"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится увидеть на стене тень, не похожую на собственную.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-19",
+          "categoryId": "phobia",
+          "text": "Боится споров, где всем велено говорить по очереди, но никто не слушает",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится споров, где всем велено говорить по очереди, но никто не слушает.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-20",
+          "categoryId": "phobia",
+          "text": "Боится чужого будильника, который невозможно выключить",
+          "audience": "adult",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится чужого будильника, который невозможно выключить.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-21",
+          "categoryId": "phobia",
+          "text": "Боится гулких помещений, где эхо возвращает каждый шаг",
+          "audience": "adult",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится гулких помещений, где эхо возвращает каждый шаг.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-22",
+          "categoryId": "phobia",
+          "text": "Боится найти в своём багаже совсем не то, что упаковывал",
+          "audience": "adult",
+          "relatedTags": [
+            "uncertainty"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится найти в своём багаже совсем не то, что упаковывал.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-23",
+          "categoryId": "phobia",
+          "text": "Боится оставаться без электричества во время незаконченной работы",
+          "audience": "adult",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится оставаться без электричества во время незаконченной работы.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-24",
+          "categoryId": "phobia",
+          "text": "Боится сесть на незнакомое транспортное средство без ремня",
+          "audience": "adult",
+          "relatedTags": [
+            "travel"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится сесть на незнакомое транспортное средство без ремня.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-25",
+          "categoryId": "phobia",
+          "text": "Боится приглашения на «короткое» совещание после тяжёлого дня",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится приглашения на «короткое» совещание после тяжёлого дня.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-26",
+          "categoryId": "phobia",
+          "text": "Боится воды, протекающей сквозь потолок",
+          "audience": "adult",
+          "relatedTags": [
+            "water"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится воды, протекающей сквозь потолок.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-27",
+          "categoryId": "phobia",
+          "text": "Боится пищевой аварии на общей кухне",
+          "audience": "adult",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится пищевой аварии на общей кухне.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-28",
+          "categoryId": "phobia",
+          "text": "Боится разговора о личном бюджете перед всей компанией",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится разговора о личном бюджете перед всей компанией.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-29",
+          "categoryId": "phobia",
+          "text": "Боится случайно запустить непонятный механизм",
+          "audience": "adult",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится случайно запустить непонятный механизм.",
+          "introCue": "cue-phobia"
+        },
+        {
+          "id": "phobia-adult-30",
+          "categoryId": "phobia",
+          "text": "Боится услышать собственный голос из старого магнитофона",
+          "audience": "adult",
+          "relatedTags": [
+            "noise"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится услышать собственный голос из старого магнитофона.",
+          "introCue": "cue-phobia"
+        }
+      ]
+    },
+    {
+      "id": "personality",
+      "title": "Характер",
+      "cards": [
+        {
+          "id": "personality-family-01",
+          "categoryId": "personality",
+          "text": "Сохраняет спокойствие, даже если план меняется",
+          "audience": "family",
+          "relatedTags": [
+            "calm"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Сохраняет спокойствие, даже если план меняется.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-02",
+          "categoryId": "personality",
+          "text": "Мирит спорящих, пока остальные спорят",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Мирит спорящих, пока остальные спорят.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-03",
+          "categoryId": "personality",
+          "text": "Обожает составлять списки и проверять галочки",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Обожает составлять списки и проверять галочки.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-04",
+          "categoryId": "personality",
+          "text": "Берёт на себя инициативу после первого вопроса",
+          "audience": "family",
+          "relatedTags": [
+            "leadership"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Берёт на себя инициативу после первого вопроса.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-05",
+          "categoryId": "personality",
+          "text": "Всё сначала проверяет, потом решает",
+          "audience": "family",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Всё сначала проверяет, потом решает.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-06",
+          "categoryId": "personality",
+          "text": "Всегда подозревает, что есть более простой путь",
+          "audience": "family",
+          "relatedTags": [
+            "creativity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Всегда подозревает, что есть более простой путь.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-07",
+          "categoryId": "personality",
+          "text": "Не уходит, пока общее дело не закончено",
+          "audience": "family",
+          "relatedTags": [
+            "reliability"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не уходит, пока общее дело не закончено.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-08",
+          "categoryId": "personality",
+          "text": "Держит обещания, даже если пришлось передумать",
+          "audience": "family",
+          "relatedTags": [
+            "reliability"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Держит обещания, даже если пришлось передумать.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-09",
+          "categoryId": "personality",
+          "text": "Сначала слушает всех, потом высказывается",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Сначала слушает всех, потом высказывается.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-10",
+          "categoryId": "personality",
+          "text": "Шутит, когда обстановка становится напряжённой",
+          "audience": "family",
+          "relatedTags": [
+            "humor"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Шутит, когда обстановка становится напряжённой.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-11",
+          "categoryId": "personality",
+          "text": "Может договориться с очень упрямым собеседником",
+          "audience": "family",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может договориться с очень упрямым собеседником.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-12",
+          "categoryId": "personality",
+          "text": "Всё измеряет и записывает в блокнот",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Всё измеряет и записывает в блокнот.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-13",
+          "categoryId": "personality",
+          "text": "Любит распределять обязанности по интересам",
+          "audience": "family",
+          "relatedTags": [
+            "leadership"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Любит распределять обязанности по интересам.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-14",
+          "categoryId": "personality",
+          "text": "Быстро привыкает к новым правилам",
+          "audience": "family",
+          "relatedTags": [
+            "adaptation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Быстро привыкает к новым правилам.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-15",
+          "categoryId": "personality",
+          "text": "Считает, что две головы лучше одной",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считает, что две головы лучше одной.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-16",
+          "categoryId": "personality",
+          "text": "Не любит начинать день без чёткого плана",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не любит начинать день без чёткого плана.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-17",
+          "categoryId": "personality",
+          "text": "Любопытство не даёт оставить закрытую коробку в покое",
+          "audience": "family",
+          "relatedTags": [
+            "curiosity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Любопытство не даёт оставить закрытую коробку в покое.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-18",
+          "categoryId": "personality",
+          "text": "Предпочитает найти запасной вариант заранее",
+          "audience": "family",
+          "relatedTags": [
+            "planning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Предпочитает найти запасной вариант заранее.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-19",
+          "categoryId": "personality",
+          "text": "Умеет заметить усталость другого человека",
+          "audience": "family",
+          "relatedTags": [
+            "empathy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет заметить усталость другого человека.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-20",
+          "categoryId": "personality",
+          "text": "Непременно благодарит за маленькую помощь",
+          "audience": "family",
+          "relatedTags": [
+            "empathy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Непременно благодарит за маленькую помощь.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-21",
+          "categoryId": "personality",
+          "text": "Выручает соседей, даже если это не входило в планы",
+          "audience": "family",
+          "relatedTags": [
+            "help"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Выручает соседей, даже если это не входило в планы.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-22",
+          "categoryId": "personality",
+          "text": "Молча исправляет чужие недочёты",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Молча исправляет чужие недочёты.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-23",
+          "categoryId": "personality",
+          "text": "Гордо демонстрирует удачные находки всей группе",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Гордо демонстрирует удачные находки всей группе.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-24",
+          "categoryId": "personality",
+          "text": "Проверяет новости и не верит первому слуху",
+          "audience": "family",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Проверяет новости и не верит первому слуху.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-25",
+          "categoryId": "personality",
+          "text": "Всегда просит объяснить непонятное простыми словами",
+          "audience": "family",
+          "relatedTags": [
+            "learning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Всегда просит объяснить непонятное простыми словами.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-26",
+          "categoryId": "personality",
+          "text": "С трудом принимает чужую помощь",
+          "audience": "family",
+          "relatedTags": [
+            "independence"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "С трудом принимает чужую помощь.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-27",
+          "categoryId": "personality",
+          "text": "Слишком долго выбирает между двумя хорошими вариантами",
+          "audience": "family",
+          "relatedTags": [
+            "planning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Слишком долго выбирает между двумя хорошими вариантами.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-28",
+          "categoryId": "personality",
+          "text": "Не любит поручать другим важную работу",
+          "audience": "family",
+          "relatedTags": [
+            "independence"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не любит поручать другим важную работу.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-29",
+          "categoryId": "personality",
+          "text": "В споре приводит примеры из собственных историй",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "В споре приводит примеры из собственных историй.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-30",
+          "categoryId": "personality",
+          "text": "Отвечает на вопрос новым вопросом",
+          "audience": "family",
+          "relatedTags": [
+            "curiosity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Отвечает на вопрос новым вопросом.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-31",
+          "categoryId": "personality",
+          "text": "Постоянно напоминает о правилах, даже если все уже помнят",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Постоянно напоминает о правилах, даже если все уже помнят.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-32",
+          "categoryId": "personality",
+          "text": "Любит импровизировать вместо долгих обсуждений",
+          "audience": "family",
+          "relatedTags": [
+            "adaptation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Любит импровизировать вместо долгих обсуждений.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-33",
+          "categoryId": "personality",
+          "text": "Начинает уборку, когда нервничает",
+          "audience": "family",
+          "relatedTags": [
+            "order"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Начинает уборку, когда нервничает.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-34",
+          "categoryId": "personality",
+          "text": "Очень болезненно воспринимает нарушение очереди",
+          "audience": "family",
+          "relatedTags": [
+            "fairness"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Очень болезненно воспринимает нарушение очереди.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-35",
+          "categoryId": "personality",
+          "text": "Не терпит, когда вещи лежат не на своих местах",
+          "audience": "family",
+          "relatedTags": [
+            "order"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не терпит, когда вещи лежат не на своих местах.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-36",
+          "categoryId": "personality",
+          "text": "Забывает детали, но помнит, кто кому помог",
+          "audience": "family",
+          "relatedTags": [
+            "empathy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Забывает детали, но помнит, кто кому помог.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-37",
+          "categoryId": "personality",
+          "text": "Охотно учится новому и обучает других",
+          "audience": "family",
+          "relatedTags": [
+            "learning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Охотно учится новому и обучает других.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-38",
+          "categoryId": "personality",
+          "text": "Считает, что любой спор можно решить за чашкой чая",
+          "audience": "family",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считает, что любой спор можно решить за чашкой чая.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-39",
+          "categoryId": "personality",
+          "text": "Старается превратить любую работу в соревнование",
+          "audience": "family",
+          "relatedTags": [
+            "competition"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Старается превратить любую работу в соревнование.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-40",
+          "categoryId": "personality",
+          "text": "Помнит обещания других лучше собственных",
+          "audience": "family",
+          "relatedTags": [
+            "memory"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Помнит обещания других лучше собственных.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-41",
+          "categoryId": "personality",
+          "text": "Любит сначала придумать название, а потом делать дело",
+          "audience": "family",
+          "relatedTags": [
+            "creativity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Любит сначала придумать название, а потом делать дело.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-42",
+          "categoryId": "personality",
+          "text": "Рассказывает длинные истории даже на короткие вопросы",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рассказывает длинные истории даже на короткие вопросы.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-43",
+          "categoryId": "personality",
+          "text": "Требует перерыва, прежде чем принять трудное решение",
+          "audience": "family",
+          "relatedTags": [
+            "calm"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Требует перерыва, прежде чем принять трудное решение.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-44",
+          "categoryId": "personality",
+          "text": "Всегда старается найти достоинство в неприятной новости",
+          "audience": "family",
+          "relatedTags": [
+            "optimism"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Всегда старается найти достоинство в неприятной новости.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-45",
+          "categoryId": "personality",
+          "text": "Пытается предугадать худший сценарий",
+          "audience": "family",
+          "relatedTags": [
+            "planning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Пытается предугадать худший сценарий.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-46",
+          "categoryId": "personality",
+          "text": "Соглашается на эксперимент, если можно всё вернуть назад",
+          "audience": "family",
+          "relatedTags": [
+            "creativity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Соглашается на эксперимент, если можно всё вернуть назад.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-47",
+          "categoryId": "personality",
+          "text": "Скрывает волнение за улыбкой",
+          "audience": "family",
+          "relatedTags": [
+            "calm"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Скрывает волнение за улыбкой.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-48",
+          "categoryId": "personality",
+          "text": "Легко делится инструментами, но не любимой кружкой",
+          "audience": "family",
+          "relatedTags": [
+            "help"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Легко делится инструментами, но не любимой кружкой.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-49",
+          "categoryId": "personality",
+          "text": "Готов объяснять одно и то же до победного конца",
+          "audience": "family",
+          "relatedTags": [
+            "patience"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Готов объяснять одно и то же до победного конца.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-50",
+          "categoryId": "personality",
+          "text": "Больше любит слушать, чем говорить",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Больше любит слушать, чем говорить.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-51",
+          "categoryId": "personality",
+          "text": "Не выносит работу в одиночку",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не выносит работу в одиночку.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-52",
+          "categoryId": "personality",
+          "text": "Обожает решать задачи самостоятельно",
+          "audience": "family",
+          "relatedTags": [
+            "independence"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Обожает решать задачи самостоятельно.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-53",
+          "categoryId": "personality",
+          "text": "Внимателен к мелочам, которые пропускают остальные",
+          "audience": "family",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Внимателен к мелочам, которые пропускают остальные.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-54",
+          "categoryId": "personality",
+          "text": "Сначала делает пробную версию, потом настоящую",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Сначала делает пробную версию, потом настоящую.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-55",
+          "categoryId": "personality",
+          "text": "Вместо жалоб придумывает маленькое улучшение",
+          "audience": "family",
+          "relatedTags": [
+            "creativity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Вместо жалоб придумывает маленькое улучшение.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-56",
+          "categoryId": "personality",
+          "text": "Не любит сюрпризов, но умеет с ними справляться",
+          "audience": "family",
+          "relatedTags": [
+            "adaptation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не любит сюрпризов, но умеет с ними справляться.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-57",
+          "categoryId": "personality",
+          "text": "В любой компании ищет повод устроить праздник",
+          "audience": "family",
+          "relatedTags": [
+            "humor"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "В любой компании ищет повод устроить праздник.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-58",
+          "categoryId": "personality",
+          "text": "Раздаёт всем добрые прозвища",
+          "audience": "family",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Раздаёт всем добрые прозвища.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-59",
+          "categoryId": "personality",
+          "text": "Всегда напоминает, зачем началось общее дело",
+          "audience": "family",
+          "relatedTags": [
+            "leadership"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Всегда напоминает, зачем началось общее дело.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-family-60",
+          "categoryId": "personality",
+          "text": "Считает, что незнакомое слово — повод чему-то научиться",
+          "audience": "family",
+          "relatedTags": [
+            "learning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считает, что незнакомое слово — повод чему-то научиться.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-01",
+          "categoryId": "personality",
+          "text": "Начинает совещание со слов «Это на пять минут», а заканчивает через час",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Начинает совещание со слов «Это на пять минут», а заканчивает через час.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-02",
+          "categoryId": "personality",
+          "text": "Просит пустить ремонт под свою подпись, но сам отдаёт лучший инструмент",
+          "audience": "adult",
+          "relatedTags": [
+            "leadership"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Просит пустить ремонт под свою подпись, но сам отдаёт лучший инструмент.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-03",
+          "categoryId": "personality",
+          "text": "Выдаёт сарказм за официальный протокол",
+          "audience": "adult",
+          "relatedTags": [
+            "humor"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Выдаёт сарказм за официальный протокол.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-04",
+          "categoryId": "personality",
+          "text": "Считает порядок в чужой комнате личным вызовом",
+          "audience": "adult",
+          "relatedTags": [
+            "order"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считает порядок в чужой комнате личным вызовом.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-05",
+          "categoryId": "personality",
+          "text": "Даже общий запас печенья требует внести в реестр",
+          "audience": "adult",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Даже общий запас печенья требует внести в реестр.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-06",
+          "categoryId": "personality",
+          "text": "При неудаче громко ругается, а потом спокойно чинит",
+          "audience": "adult",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "При неудаче громко ругается, а потом спокойно чинит.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-07",
+          "categoryId": "personality",
+          "text": "Пытается превратить бытовые споры в круглый стол",
+          "audience": "adult",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Пытается превратить бытовые споры в круглый стол.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-08",
+          "categoryId": "personality",
+          "text": "Не сдаётся, пока не выяснит, кто увёл его кружку",
+          "audience": "adult",
+          "relatedTags": [
+            "reliability"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не сдаётся, пока не выяснит, кто увёл его кружку.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-09",
+          "categoryId": "personality",
+          "text": "Проводит переговоры так, словно торгуется на барахолке",
+          "audience": "adult",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Проводит переговоры так, словно торгуется на барахолке.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-10",
+          "categoryId": "personality",
+          "text": "Не верит обещаниям без свидетелей",
+          "audience": "adult",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не верит обещаниям без свидетелей.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-11",
+          "categoryId": "personality",
+          "text": "Организует корпоратив даже в кладовой",
+          "audience": "adult",
+          "relatedTags": [
+            "humor"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Организует корпоратив даже в кладовой.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-12",
+          "categoryId": "personality",
+          "text": "Назначает себя ответственным за качество общего ужина",
+          "audience": "adult",
+          "relatedTags": [
+            "leadership"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Назначает себя ответственным за качество общего ужина.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-13",
+          "categoryId": "personality",
+          "text": "Доказывает очевидное до самого отбоя",
+          "audience": "adult",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Доказывает очевидное до самого отбоя.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-14",
+          "categoryId": "personality",
+          "text": "Сначала жалуется на правила, потом сам их защищает",
+          "audience": "adult",
+          "relatedTags": [
+            "fairness"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Сначала жалуется на правила, потом сам их защищает.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-15",
+          "categoryId": "personality",
+          "text": "Умеет превращать любую команду в мем",
+          "audience": "adult",
+          "relatedTags": [
+            "humor"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет превращать любую команду в мем.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-16",
+          "categoryId": "personality",
+          "text": "Составляет план Б, план В и план эвакуации с плана В",
+          "audience": "adult",
+          "relatedTags": [
+            "planning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Составляет план Б, план В и план эвакуации с плана В.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-17",
+          "categoryId": "personality",
+          "text": "Считает, что главная угроза человечеству — собрания без повестки",
+          "audience": "adult",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считает, что главная угроза человечеству — собрания без повестки.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-18",
+          "categoryId": "personality",
+          "text": "Не спит, пока не найдёт причину странного звука",
+          "audience": "adult",
+          "relatedTags": [
+            "curiosity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Не спит, пока не найдёт причину странного звука.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-19",
+          "categoryId": "personality",
+          "text": "После провала раздаёт советы так убедительно, будто всё получилось",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "После провала раздаёт советы так убедительно, будто всё получилось.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-20",
+          "categoryId": "personality",
+          "text": "Резко спорит, но первым приносит мирный чай",
+          "audience": "adult",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Резко спорит, но первым приносит мирный чай.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-21",
+          "categoryId": "personality",
+          "text": "Любит обещать по минимуму, а потом делать сверх плана",
+          "audience": "adult",
+          "relatedTags": [
+            "reliability"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Любит обещать по минимуму, а потом делать сверх плана.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-22",
+          "categoryId": "personality",
+          "text": "Делает вид, что всё под контролем, и тихо ищет запасной вариант",
+          "audience": "adult",
+          "relatedTags": [
+            "planning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Делает вид, что всё под контролем, и тихо ищет запасной вариант.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-23",
+          "categoryId": "personality",
+          "text": "Ставит чужую халтуру на вид, собственную исправляет тайком",
+          "audience": "adult",
+          "relatedTags": [
+            "fairness"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Ставит чужую халтуру на вид, собственную исправляет тайком.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-24",
+          "categoryId": "personality",
+          "text": "Всегда спрашивает, кто в итоге будет это убирать",
+          "audience": "adult",
+          "relatedTags": [
+            "order"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Всегда спрашивает, кто в итоге будет это убирать.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-25",
+          "categoryId": "personality",
+          "text": "Боится выглядеть смешно, поэтому заранее шутит над собой",
+          "audience": "adult",
+          "relatedTags": [
+            "humor"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Боится выглядеть смешно, поэтому заранее шутит над собой.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-26",
+          "categoryId": "personality",
+          "text": "Пишет инструкции даже для использования табуретки",
+          "audience": "adult",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Пишет инструкции даже для использования табуретки.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-27",
+          "categoryId": "personality",
+          "text": "Принимает решения быстро, а объясняет их с удивительным запозданием",
+          "audience": "adult",
+          "relatedTags": [
+            "adaptation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Принимает решения быстро, а объясняет их с удивительным запозданием.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-28",
+          "categoryId": "personality",
+          "text": "Отдаёт последний кусок пирога, но напоминает об этом неделю",
+          "audience": "adult",
+          "relatedTags": [
+            "help"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Отдаёт последний кусок пирога, но напоминает об этом неделю.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-29",
+          "categoryId": "personality",
+          "text": "Считает, что без перекура разговор слишком официальный",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считает, что без перекура разговор слишком официальный.",
+          "introCue": "cue-personality"
+        },
+        {
+          "id": "personality-adult-30",
+          "categoryId": "personality",
+          "text": "Готов смеяться над собой, но не над чужой бедой",
+          "audience": "adult",
+          "relatedTags": [
+            "empathy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Готов смеяться над собой, но не над чужой бедой.",
+          "introCue": "cue-personality"
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "title": "Дополнительный навык",
+      "cards": [
+        {
+          "id": "skill-family-01",
+          "categoryId": "skill",
+          "text": "Умеет вручную открыть заклинивший кран",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет вручную открыть заклинивший кран.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-02",
+          "categoryId": "skill",
+          "text": "На слух определяет, какая деталь дребезжит",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "На слух определяет, какая деталь дребезжит.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-03",
+          "categoryId": "skill",
+          "text": "Может восстановить пуговицу и разошедшийся шов",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может восстановить пуговицу и разошедшийся шов.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-04",
+          "categoryId": "skill",
+          "text": "Вяжет прочные бытовые узлы",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Вяжет прочные бытовые узлы.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-05",
+          "categoryId": "skill",
+          "text": "Умеет быстро сушить промокшую одежду безопасным способом",
+          "audience": "family",
+          "relatedTags": [
+            "household"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет быстро сушить промокшую одежду безопасным способом.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-06",
+          "categoryId": "skill",
+          "text": "Составляет понятную схему дежурств",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Составляет понятную схему дежурств.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-07",
+          "categoryId": "skill",
+          "text": "Рассчитывает количество продуктов на общую кухню",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Рассчитывает количество продуктов на общую кухню.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-08",
+          "categoryId": "skill",
+          "text": "Умеет не портить продукты при длительном хранении",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет не портить продукты при длительном хранении.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-09",
+          "categoryId": "skill",
+          "text": "Различает распространённые съедобные растения по справочнику",
+          "audience": "family",
+          "relatedTags": [
+            "plants"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Различает распространённые съедобные растения по справочнику.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-10",
+          "categoryId": "skill",
+          "text": "Выращивает зелень в помещении при недостатке света",
+          "audience": "family",
+          "relatedTags": [
+            "plants"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Выращивает зелень в помещении при недостатке света.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-11",
+          "categoryId": "skill",
+          "text": "Умеет пересаживать рассаду без повреждения корней",
+          "audience": "family",
+          "relatedTags": [
+            "plants"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет пересаживать рассаду без повреждения корней.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-12",
+          "categoryId": "skill",
+          "text": "Поддерживает чистоту базового фильтра для воды по инструкции",
+          "audience": "family",
+          "relatedTags": [
+            "water"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Поддерживает чистоту базового фильтра для воды по инструкции.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-13",
+          "categoryId": "skill",
+          "text": "Собирает конденсат и умеет хранить техническую воду",
+          "audience": "family",
+          "relatedTags": [
+            "water"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Собирает конденсат и умеет хранить техническую воду.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-14",
+          "categoryId": "skill",
+          "text": "Проверяет герметичность бытовых ёмкостей",
+          "audience": "family",
+          "relatedTags": [
+            "water"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Проверяет герметичность бытовых ёмкостей.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-15",
+          "categoryId": "skill",
+          "text": "Считывает шкалу манометра и термометра",
+          "audience": "family",
+          "relatedTags": [
+            "machines"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считывает шкалу манометра и термометра.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-16",
+          "categoryId": "skill",
+          "text": "Читает простые электрические схемы",
+          "audience": "family",
+          "relatedTags": [
+            "energy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Читает простые электрические схемы.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-17",
+          "categoryId": "skill",
+          "text": "Проверяет целостность проводов с отключённым питанием",
+          "audience": "family",
+          "relatedTags": [
+            "energy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Проверяет целостность проводов с отключённым питанием.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-18",
+          "categoryId": "skill",
+          "text": "Умеет восстановить работоспособность механического будильника",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет восстановить работоспособность механического будильника.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-19",
+          "categoryId": "skill",
+          "text": "Пользуется ручным инструментом и измеряет детали",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Пользуется ручным инструментом и измеряет детали.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-20",
+          "categoryId": "skill",
+          "text": "Затачивает бытовые ножницы и садовые инструменты",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Затачивает бытовые ножницы и садовые инструменты.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-21",
+          "categoryId": "skill",
+          "text": "Может изготовить простую полку по размеру",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может изготовить простую полку по размеру.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-22",
+          "categoryId": "skill",
+          "text": "Умеет выравнивать шатающуюся мебель",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет выравнивать шатающуюся мебель.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-23",
+          "categoryId": "skill",
+          "text": "Читает инструкцию и превращает её в короткую памятку",
+          "audience": "family",
+          "relatedTags": [
+            "learning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Читает инструкцию и превращает её в короткую памятку.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-24",
+          "categoryId": "skill",
+          "text": "Объясняет правила группы без канцелярита",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Объясняет правила группы без канцелярита.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-25",
+          "categoryId": "skill",
+          "text": "Оказывает базовую первую помощь и вызывает помощь",
+          "audience": "family",
+          "relatedTags": [
+            "first-aid"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Оказывает базовую первую помощь и вызывает помощь.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-26",
+          "categoryId": "skill",
+          "text": "Умеет накладывать простую повязку на учебном манекене",
+          "audience": "family",
+          "relatedTags": [
+            "first-aid"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет накладывать простую повязку на учебном манекене.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-27",
+          "categoryId": "skill",
+          "text": "Способен помочь человеку при внезапной тревоге спокойным разговором",
+          "audience": "family",
+          "relatedTags": [
+            "empathy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Способен помочь человеку при внезапной тревоге спокойным разговором.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-28",
+          "categoryId": "skill",
+          "text": "Может рассортировать аптечку по этикеткам и срокам",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может рассортировать аптечку по этикеткам и срокам.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-29",
+          "categoryId": "skill",
+          "text": "Читает карту местности и ориентирует её по сторонам света",
+          "audience": "family",
+          "relatedTags": [
+            "orientation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Читает карту местности и ориентирует её по сторонам света.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-30",
+          "categoryId": "skill",
+          "text": "Умеет найти обратный путь по заметным ориентирам",
+          "audience": "family",
+          "relatedTags": [
+            "orientation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет найти обратный путь по заметным ориентирам.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-31",
+          "categoryId": "skill",
+          "text": "Может набросать понятный план помещения",
+          "audience": "family",
+          "relatedTags": [
+            "orientation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может набросать понятный план помещения.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-32",
+          "categoryId": "skill",
+          "text": "Разбирает и сортирует мелкие детали по назначению",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Разбирает и сортирует мелкие детали по назначению.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-33",
+          "categoryId": "skill",
+          "text": "Помнит базовые сигналы для связи на расстоянии",
+          "audience": "family",
+          "relatedTags": [
+            "communication"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Помнит базовые сигналы для связи на расстоянии.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-34",
+          "categoryId": "skill",
+          "text": "Умеет пользоваться аналоговой рацией по инструкции",
+          "audience": "family",
+          "relatedTags": [
+            "communication"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет пользоваться аналоговой рацией по инструкции.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-35",
+          "categoryId": "skill",
+          "text": "Составляет понятное сообщение из коротких слов",
+          "audience": "family",
+          "relatedTags": [
+            "communication"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Составляет понятное сообщение из коротких слов.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-36",
+          "categoryId": "skill",
+          "text": "Слышит, когда собеседник неправильно понял указание",
+          "audience": "family",
+          "relatedTags": [
+            "communication"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Слышит, когда собеседник неправильно понял указание.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-37",
+          "categoryId": "skill",
+          "text": "Ведёт аккуратный журнал измерений",
+          "audience": "family",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Ведёт аккуратный журнал измерений.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-38",
+          "categoryId": "skill",
+          "text": "Считает в уме небольшие суммы и пропорции",
+          "audience": "family",
+          "relatedTags": [
+            "math"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Считает в уме небольшие суммы и пропорции.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-39",
+          "categoryId": "skill",
+          "text": "Может перевести бытовые единицы измерения без калькулятора",
+          "audience": "family",
+          "relatedTags": [
+            "math"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может перевести бытовые единицы измерения без калькулятора.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-40",
+          "categoryId": "skill",
+          "text": "Умеет распределять работу по очереди при нехватке людей",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет распределять работу по очереди при нехватке людей.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-41",
+          "categoryId": "skill",
+          "text": "Сверяет фактические запасы со списком",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Сверяет фактические запасы со списком.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-42",
+          "categoryId": "skill",
+          "text": "Распознаёт очевидные признаки пищевой порчи",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Распознаёт очевидные признаки пищевой порчи.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-43",
+          "categoryId": "skill",
+          "text": "Печёт хлеб на обычной сковороде по рецепту",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Печёт хлеб на обычной сковороде по рецепту.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-44",
+          "categoryId": "skill",
+          "text": "Готовит несколько разных блюд из одинакового набора продуктов",
+          "audience": "family",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Готовит несколько разных блюд из одинакового набора продуктов.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-45",
+          "categoryId": "skill",
+          "text": "Умеет исправить затянутую молнию на куртке",
+          "audience": "family",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет исправить затянутую молнию на куртке.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-46",
+          "categoryId": "skill",
+          "text": "Упаковывает хрупкие предметы из подручных материалов",
+          "audience": "family",
+          "relatedTags": [
+            "household"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Упаковывает хрупкие предметы из подручных материалов.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-47",
+          "categoryId": "skill",
+          "text": "Умеет аккуратно обращаться с тяжёлыми коробками вдвоём",
+          "audience": "family",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет аккуратно обращаться с тяжёлыми коробками вдвоём.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-48",
+          "categoryId": "skill",
+          "text": "Собирает макет из картона и проверяет, помещается ли он в нужном месте",
+          "audience": "family",
+          "relatedTags": [
+            "creativity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Собирает макет из картона и проверяет, помещается ли он в нужном месте.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-49",
+          "categoryId": "skill",
+          "text": "Пишет крупные читаемые таблички и указатели",
+          "audience": "family",
+          "relatedTags": [
+            "communication"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Пишет крупные читаемые таблички и указатели.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-50",
+          "categoryId": "skill",
+          "text": "Отделяет факты от догадок в споре",
+          "audience": "family",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Отделяет факты от догадок в споре.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-51",
+          "categoryId": "skill",
+          "text": "Может пересказать длинную историю несколькими предложениями",
+          "audience": "family",
+          "relatedTags": [
+            "memory"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может пересказать длинную историю несколькими предложениями.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-52",
+          "categoryId": "skill",
+          "text": "Запоминает расположение предметов после короткого осмотра",
+          "audience": "family",
+          "relatedTags": [
+            "memory"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Запоминает расположение предметов после короткого осмотра.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-53",
+          "categoryId": "skill",
+          "text": "Умеет разобрать простую мелодию на слух",
+          "audience": "family",
+          "relatedTags": [
+            "morale"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет разобрать простую мелодию на слух.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-54",
+          "categoryId": "skill",
+          "text": "Обучает новичка несложной работе с помощью показа",
+          "audience": "family",
+          "relatedTags": [
+            "learning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Обучает новичка несложной работе с помощью показа.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-55",
+          "categoryId": "skill",
+          "text": "Организует настольную игру без готового набора",
+          "audience": "family",
+          "relatedTags": [
+            "morale"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Организует настольную игру без готового набора.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-56",
+          "categoryId": "skill",
+          "text": "Может придумать несколько способов использования пустой коробки",
+          "audience": "family",
+          "relatedTags": [
+            "creativity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может придумать несколько способов использования пустой коробки.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-57",
+          "categoryId": "skill",
+          "text": "Сравнивает альтернативные планы по простым критериям",
+          "audience": "family",
+          "relatedTags": [
+            "planning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Сравнивает альтернативные планы по простым критериям.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-58",
+          "categoryId": "skill",
+          "text": "Собирает и проверяет пазлы, видя общую картину",
+          "audience": "family",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Собирает и проверяет пазлы, видя общую картину.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-59",
+          "categoryId": "skill",
+          "text": "Быстро распознаёт повторяющиеся ошибки в таблице",
+          "audience": "family",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Быстро распознаёт повторяющиеся ошибки в таблице.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-family-60",
+          "categoryId": "skill",
+          "text": "Может составить распорядок дня без лишних будильников",
+          "audience": "family",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может составить распорядок дня без лишних будильников.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-01",
+          "categoryId": "skill",
+          "text": "Умеет провести скучное собрание так, чтобы никто не уснул",
+          "audience": "adult",
+          "relatedTags": [
+            "social"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет провести скучное собрание так, чтобы никто не уснул.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-02",
+          "categoryId": "skill",
+          "text": "Находит потерянный винтик быстрее, чем коллега придумывает оправдание",
+          "audience": "adult",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Находит потерянный винтик быстрее, чем коллега придумывает оправдание.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-03",
+          "categoryId": "skill",
+          "text": "Может узнать общий расход по чужим мятым чекам",
+          "audience": "adult",
+          "relatedTags": [
+            "math"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может узнать общий расход по чужим мятым чекам.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-04",
+          "categoryId": "skill",
+          "text": "Разруливает спор о том, чей сегодня черёд мыть посуду",
+          "audience": "adult",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Разруливает спор о том, чей сегодня черёд мыть посуду.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-05",
+          "categoryId": "skill",
+          "text": "Организует общую кухню после большого застолья",
+          "audience": "adult",
+          "relatedTags": [
+            "household"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Организует общую кухню после большого застолья.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-06",
+          "categoryId": "skill",
+          "text": "Может объяснить инструкцию так, что даже самый упрямый сосед дочитает",
+          "audience": "adult",
+          "relatedTags": [
+            "learning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может объяснить инструкцию так, что даже самый упрямый сосед дочитает.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-07",
+          "categoryId": "skill",
+          "text": "Ставит сломанному инструменту диагноз без угроз и ритуалов",
+          "audience": "adult",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Ставит сломанному инструменту диагноз без угроз и ритуалов.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-08",
+          "categoryId": "skill",
+          "text": "Умеет провести «корпоратив» без алкоголя, но с нормальным весельем",
+          "audience": "adult",
+          "relatedTags": [
+            "morale"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет провести «корпоратив» без алкоголя, но с нормальным весельем.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-09",
+          "categoryId": "skill",
+          "text": "Различает, когда человек согласен, а когда просто перестал спорить",
+          "audience": "adult",
+          "relatedTags": [
+            "empathy"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Различает, когда человек согласен, а когда просто перестал спорить.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-10",
+          "categoryId": "skill",
+          "text": "Находит ошибки в смете ещё до коллективного возмущения",
+          "audience": "adult",
+          "relatedTags": [
+            "math"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Находит ошибки в смете ещё до коллективного возмущения.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-11",
+          "categoryId": "skill",
+          "text": "Восстанавливает испорченную этикетку по уцелевшим символам",
+          "audience": "adult",
+          "relatedTags": [
+            "memory"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Восстанавливает испорченную этикетку по уцелевшим символам.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-12",
+          "categoryId": "skill",
+          "text": "Умеет оттереть пятно от одежды, не испортив ткань",
+          "audience": "adult",
+          "relatedTags": [
+            "household"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет оттереть пятно от одежды, не испортив ткань.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-13",
+          "categoryId": "skill",
+          "text": "Умеет убрать запах подгоревшего ужина без парфюмерной атаки",
+          "audience": "adult",
+          "relatedTags": [
+            "household"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет убрать запах подгоревшего ужина без парфюмерной атаки.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-14",
+          "categoryId": "skill",
+          "text": "Подбирает подходящую музыку к настроению компании",
+          "audience": "adult",
+          "relatedTags": [
+            "morale"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Подбирает подходящую музыку к настроению компании.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-15",
+          "categoryId": "skill",
+          "text": "Может сделать простой реквизит для домашнего праздника",
+          "audience": "adult",
+          "relatedTags": [
+            "creativity"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может сделать простой реквизит для домашнего праздника.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-16",
+          "categoryId": "skill",
+          "text": "Умеет вежливо отказать навязчивому продавцу",
+          "audience": "adult",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет вежливо отказать навязчивому продавцу.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-17",
+          "categoryId": "skill",
+          "text": "Составляет список закупок без десятка одинаковых товаров",
+          "audience": "adult",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Составляет список закупок без десятка одинаковых товаров.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-18",
+          "categoryId": "skill",
+          "text": "Умеет подобрать порции еды так, чтобы гости не остались голодными",
+          "audience": "adult",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет подобрать порции еды так, чтобы гости не остались голодными.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-19",
+          "categoryId": "skill",
+          "text": "Ведёт дневник неудачных решений и извлекает из него уроки",
+          "audience": "adult",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Ведёт дневник неудачных решений и извлекает из него уроки.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-20",
+          "categoryId": "skill",
+          "text": "Способен разобрать захламлённую кладовую по зонам использования",
+          "audience": "adult",
+          "relatedTags": [
+            "organization"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Способен разобрать захламлённую кладовую по зонам использования.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-21",
+          "categoryId": "skill",
+          "text": "Умеет восстановить читаемость записи на старой бумаге с помощью света",
+          "audience": "adult",
+          "relatedTags": [
+            "repair"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет восстановить читаемость записи на старой бумаге с помощью света.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-22",
+          "categoryId": "skill",
+          "text": "Хорошо распознаёт плохие аргументы в громкой рекламе",
+          "audience": "adult",
+          "relatedTags": [
+            "analysis"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Хорошо распознаёт плохие аргументы в громкой рекламе.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-23",
+          "categoryId": "skill",
+          "text": "Может убедительно провести репетицию аварийной эвакуации",
+          "audience": "adult",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может убедительно провести репетицию аварийной эвакуации.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-24",
+          "categoryId": "skill",
+          "text": "Спокойно объясняет, почему «и так сойдёт» иногда не работает",
+          "audience": "adult",
+          "relatedTags": [
+            "learning"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Спокойно объясняет, почему «и так сойдёт» иногда не работает.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-25",
+          "categoryId": "skill",
+          "text": "Может восстановить ход спора по записанным тезисам",
+          "audience": "adult",
+          "relatedTags": [
+            "memory"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может восстановить ход спора по записанным тезисам.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-26",
+          "categoryId": "skill",
+          "text": "Умеет составлять понятные правила общей тишины",
+          "audience": "adult",
+          "relatedTags": [
+            "teamwork"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет составлять понятные правила общей тишины.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-27",
+          "categoryId": "skill",
+          "text": "Находит варианты взаимного обмена, когда денег нет",
+          "audience": "adult",
+          "relatedTags": [
+            "negotiation"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Находит варианты взаимного обмена, когда денег нет.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-28",
+          "categoryId": "skill",
+          "text": "Может заменить сложную электронную таблицу листом бумаги и расчётами",
+          "audience": "adult",
+          "relatedTags": [
+            "math"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Может заменить сложную электронную таблицу листом бумаги и расчётами.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-29",
+          "categoryId": "skill",
+          "text": "Умеет делать безалкогольные коктейли из обычных ингредиентов",
+          "audience": "adult",
+          "relatedTags": [
+            "food"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Умеет делать безалкогольные коктейли из обычных ингредиентов.",
+          "introCue": "cue-skill"
+        },
+        {
+          "id": "skill-adult-30",
+          "categoryId": "skill",
+          "text": "Составляет понятную заявку на ремонт без фразы «Там какая-то штука»",
+          "audience": "adult",
+          "relatedTags": [
+            "communication"
+          ],
+          "illustration": "art-dossier",
+          "spokenText": "Составляет понятную заявку на ремонт без фразы «Там какая-то штука».",
+          "introCue": "cue-skill"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: Publish Shlyuz download page
+on:
+  push:
+    branches: [main]
+    paths: ['site/**','.github/workflows/shlyuz-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy clean public site only
+        id: deployment
+        uses: actions/deploy-pages@v4

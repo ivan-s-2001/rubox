@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "decks": {
+    "classic": {
+      "count": 240,
+      "sha256": "bcfb73a2ca95981a6ea711889a21619d694ac28e0051d42b50bef9932d31305d"
+    },
+    "family": {
+      "count": 237,
+      "sha256": "3829f6592cbf5ec6f91d055513ae145231e568e47a5f8c12c34c6f6a851124ac"
+    },
+    "adult": {
+      "count": 362,
+      "sha256": "1577d300864cb2f912e868e901f9ee27b34c6c9385497f42f16b610b6f4b9c45"
+    }
+  },
+  "voice": {
+    "count": 1909,
+    "sha256": "2e6de81469f32b1821779965481db3e72a9aaf5a42c2facd714b76e517719492"
+  }
+}

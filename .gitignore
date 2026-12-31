@@ -1,4 +1,24 @@
 node_modules/
 dist/
+data/
+desktop/web/
+desktop/defaults.json
+desktop/server.cjs
+desktop/out/
 __pycache__/
 test-artifacts/
+
+qa/screens/
+
+# Generated desktop staging and QA artifacts
+desktop/voicebank/
+desktop/voice-runtime/
+desktop/voice-stage/
+voice-payload/
+browser-shots/
+windows-shots/
+p0-live-proof/
+native-wizard-proof/
+installer-digest.json
+
+desktop/studio/

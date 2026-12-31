@@ -1,0 +1,27 @@
+{
+  "id": "spray",
+  "source": "approved-static",
+  "componentId": "spray",
+  "title": "Протечка",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Труба с анимированной струёй и каплями.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/spray.js",
+      "symbol": "spray"
+    }
+  ],
+  "animations": [
+    "bob",
+    "fire"
+  ],
+  "fallback": false,
+  "mapping": {
+    "roundMatches": [
+      "затоп",
+      "протеч",
+      "потоп"
+    ]
+  }
+}

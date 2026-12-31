@@ -1,0 +1,1603 @@
+{
+  "id": "23",
+  "title": "Сверхэволюция экосистемы",
+  "shelters": [
+    {
+      "id": "botanic-archive",
+      "title": "Ботанический архив",
+      "initialTags": [
+        "archive",
+        "air-filter",
+        "food-stock",
+        "water-stock",
+        "manual-tools",
+        "access-hatch",
+        "field-notes",
+        "greenhouse",
+        "seedbank",
+        "service-duct"
+      ],
+      "rooms": [
+        {
+          "id": "greenhouse",
+          "title": "Теплица",
+          "description": "Закрытая рабочая теплица с культурными растениями."
+        },
+        {
+          "id": "seedbank",
+          "title": "Банк семян",
+          "description": "Защищённое хранилище семян и справочников."
+        },
+        {
+          "id": "service-duct",
+          "title": "Сервисная галерея",
+          "description": "Доступ к воздушным фильтрам и вентиляционным заслонкам."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "symbiont",
+          "title": "Герметичный террариум",
+          "description": "Обнаружен опытный безвредный организм, улавливающий споры, но требующий света.",
+          "tags": [
+            "symbiont-found"
+          ]
+        },
+        {
+          "id": "field-archive",
+          "title": "Зал опытных образцов",
+          "description": "Карточки наблюдений за растениями, часть записей утрачена.",
+          "tags": [
+            "samples-found"
+          ]
+        },
+        {
+          "id": "dark-greenhouse",
+          "title": "Теневая оранжерея",
+          "description": "Набор культур, которым не нужен яркий свет.",
+          "tags": [
+            "shade-crops-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather-station",
+      "title": "Метеостанция под скалой",
+      "initialTags": [
+        "station",
+        "air-filter",
+        "food-stock",
+        "water-stock",
+        "manual-tools",
+        "access-hatch",
+        "field-notes",
+        "radio-mast",
+        "water-filter",
+        "lookout"
+      ],
+      "rooms": [
+        {
+          "id": "radio-mast",
+          "title": "Радиорубка",
+          "description": "Связь с уцелевшими наблюдательными постами."
+        },
+        {
+          "id": "water-filter",
+          "title": "Лаборатория воды",
+          "description": "Проверка и подготовка закрытых запасов."
+        },
+        {
+          "id": "lookout",
+          "title": "Наблюдательная площадка",
+          "description": "Пункт наблюдений над склоном."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "herbarium",
+          "title": "Гербарий",
+          "description": "Старые сведения о распространении растений и карта местности.",
+          "tags": [
+            "herbarium-found"
+          ]
+        },
+        {
+          "id": "weather-reel",
+          "title": "Архив наблюдений",
+          "description": "Записи о ветре и погоде на ближайшие дни.",
+          "tags": [
+            "forecast-found"
+          ]
+        },
+        {
+          "id": "mast-gear",
+          "title": "Кладовая механиков",
+          "description": "Крепёж и инструменты для обслуживания площадки.",
+          "tags": [
+            "mast-spares-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegetable-depot",
+      "title": "Подземный овощной склад",
+      "initialTags": [
+        "depot",
+        "air-filter",
+        "food-stock",
+        "water-stock",
+        "manual-tools",
+        "access-hatch",
+        "field-notes",
+        "cold-store",
+        "loading-tunnel",
+        "pump-room"
+      ],
+      "rooms": [
+        {
+          "id": "cold-store",
+          "title": "Холодильный отсек",
+          "description": "Охлаждаемые запасы продовольствия."
+        },
+        {
+          "id": "loading-tunnel",
+          "title": "Погрузочный тоннель",
+          "description": "Проход к складам и погрузочному выходу."
+        },
+        {
+          "id": "pump-room",
+          "title": "Насосная",
+          "description": "Оборудование для обслуживания воды."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "compressor",
+          "title": "Старый компрессор",
+          "description": "Исправный резервный агрегат с отдельным отсеком.",
+          "tags": [
+            "compressor-found"
+          ]
+        },
+        {
+          "id": "cultures",
+          "title": "Кладовая культур",
+          "description": "Запечатанные пищевые культуры.",
+          "tags": [
+            "food-cultures-found"
+          ]
+        },
+        {
+          "id": "supply-plans",
+          "title": "Комната кладовщика",
+          "description": "Поэтажные схемы склада и журналы сроков годности.",
+          "tags": [
+            "stock-records-found"
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "archive-root-channel",
+      "title": "Корни у воздухозабора",
+      "description": "Растения добрались до сервисного канала. Нужно решить, какую часть укрытия сохранить рабочей.",
+      "stage": "early",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "air-filter",
+        "greenhouse",
+        "service-duct"
+      ],
+      "excludes": [
+        "archive-channel-choice"
+      ],
+      "options": [
+        {
+          "label": "Изолировать оранжерею",
+          "cost": "Теплица временно недоступна.",
+          "consequence": "Воздухозабор защищён. Пищевые культуры сохраняются в банке семян.",
+          "adds": [
+            "archive-channel-choice",
+            "greenhouse-isolated",
+            "intake-protected"
+          ],
+          "removes": [
+            "greenhouse"
+          ]
+        },
+        {
+          "label": "Сохранить теплицу",
+          "cost": "Сервисная галерея становится зоной постоянного наблюдения.",
+          "consequence": "Теплица работает, но каналу нужен ответственный.",
+          "adds": [
+            "archive-channel-choice",
+            "greenhouse-kept",
+            "duct-watch"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "archive-seed-transfer",
+      "title": "Банк семян требует места",
+      "description": "Стеллажи начинают деформироваться. Ценные семена нужно разместить в одном из двух защищённых мест.",
+      "stage": "early",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "seedbank",
+        "field-notes"
+      ],
+      "excludes": [
+        "seedbank-relocated"
+      ],
+      "options": [
+        {
+          "label": "В общий архив",
+          "cost": "Меньше пространства для общих обсуждений.",
+          "consequence": "Семена рядом с картотекой, их легче учитывать.",
+          "adds": [
+            "seedbank-relocated",
+            "seeds-in-archive"
+          ],
+          "removes": []
+        },
+        {
+          "label": "В технический шкаф",
+          "cost": "Меньше места под служебные принадлежности.",
+          "consequence": "Семена остаются в служебном секторе, нужен чёткий порядок доступа.",
+          "adds": [
+            "seedbank-relocated",
+            "seeds-in-cabinet"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "archive-shade-food",
+      "title": "Без света",
+      "description": "После изоляции оранжереи группа ищет новый способ сохранить продовольствие.",
+      "stage": "mid",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "greenhouse-isolated",
+        "food-stock"
+      ],
+      "excludes": [
+        "food-strategy"
+      ],
+      "options": [
+        {
+          "label": "Искать культуры для слабого света",
+          "cost": "Часть запасов придётся выделить на опыт.",
+          "consequence": "В финальном плане можно предусмотреть отдельное выращивание в тени.",
+          "adds": [
+            "food-strategy",
+            "shade-experiment"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сберечь семена до лучших условий",
+          "cost": "Отложить выращивание до восстановления помещения.",
+          "consequence": "Текущая еда сохранена, но будущие культуры остаются вопросом.",
+          "adds": [
+            "food-strategy",
+            "seed-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "archive-duct-shift",
+      "title": "Кто присмотрит за каналом?",
+      "description": "Сохранённая теплица занимает внимание. Вариант работ должен оставить время для остального бункера.",
+      "stage": "mid",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "greenhouse-kept",
+        "duct-watch"
+      ],
+      "excludes": [
+        "duct-strategy"
+      ],
+      "options": [
+        {
+          "label": "Дежурства по очереди",
+          "cost": "Меньше непрерывного свободного времени.",
+          "consequence": "У всех есть смена; обсуждаем справедливый график.",
+          "adds": [
+            "duct-strategy",
+            "shared-shifts"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Закрепить обслуживание за добровольцами",
+          "cost": "Меньше рук у остальных задач.",
+          "consequence": "В бункере сформировалась работающая бригада; помощь можно предлагать своими картами.",
+          "adds": [
+            "duct-strategy",
+            "volunteer-crew"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "archive-old-observations",
+      "title": "Неполный журнал",
+      "description": "Старые описания роста растений противоречат друг другу. Перед выходом нужно выбрать способ подготовки.",
+      "stage": "late",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "seeds-in-archive",
+        "field-notes"
+      ],
+      "excludes": [
+        "archive-exit-prepared"
+      ],
+      "options": [
+        {
+          "label": "Составить короткую памятку",
+          "cost": "Не все образцы будут подробно описаны.",
+          "consequence": "Лагерь получает понятные наблюдения и предупреждения.",
+          "adds": [
+            "archive-exit-prepared",
+            "common-guide"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Собрать подробную картотеку",
+          "cost": "На ознакомление уйдёт больше времени.",
+          "consequence": "В бункере остаётся долгосрочный научный архив.",
+          "adds": [
+            "archive-exit-prepared",
+            "research-archive"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить понятную памятку и картотеку",
+          "cost": "Открытый участник с опытом выращивания разбирает записи и проводит учебную смену. Остальные получают обязанности по подготовке.",
+          "consequence": "Общий инструктаж для обеих групп и полный архив сохранены вместе. В финале известна не только документация, но и порядок передачи опыта.",
+          "adds": [
+            "archive-exit-prepared",
+            "common-guide",
+            "research-archive",
+            "c23-field-manual"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "cultivation"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "archive-cabinet-access",
+      "title": "Ключ от шкафа",
+      "description": "Семена в техническом секторе. Доступ ограничен, а планы на расселение уже нужны всем.",
+      "stage": "late",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "seeds-in-cabinet",
+        "manual-tools"
+      ],
+      "excludes": [
+        "archive-access-plan"
+      ],
+      "options": [
+        {
+          "label": "Открыть доступ по журналу",
+          "cost": "Учитывать выдачу каждой партии семян.",
+          "consequence": "Обе группы получат прозрачный порядок доступа.",
+          "adds": [
+            "archive-access-plan",
+            "shared-seed-register"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Передать фонд группе выращивания",
+          "cost": "Остальные зависят от её отчётов.",
+          "consequence": "Добровольцы отвечают за сохранность общего резерва.",
+          "adds": [
+            "archive-access-plan",
+            "seed-custodians"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "station-mast-vines",
+      "title": "Лианы у мачты",
+      "description": "Побеги мешают доступу к радиомачте. Есть выбор между сохранением связи и спокойным обслуживанием укрытия.",
+      "stage": "early",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "radio-mast",
+        "access-hatch"
+      ],
+      "excludes": [
+        "mast-choice"
+      ],
+      "options": [
+        {
+          "label": "Сохранить связь",
+          "cost": "Выделить обслуживание мачты отдельной задачей.",
+          "consequence": "Связь пока работает, нужна наблюдательная смена.",
+          "adds": [
+            "mast-choice",
+            "radio-available",
+            "mast-watch"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Закрыть внешний доступ",
+          "cost": "Радиомачта временно недоступна.",
+          "consequence": "Внутри легче организовать безопасный быт; используем бумажные сведения.",
+          "adds": [
+            "mast-choice",
+            "radio-unavailable"
+          ],
+          "removes": [
+            "radio-mast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "station-cloudy-reserve",
+      "title": "Мутный резерв",
+      "description": "Новая растительность изменила доступность внешней воды, и станции приходится беречь закрытый запас.",
+      "stage": "early",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "water-stock",
+        "water-filter"
+      ],
+      "excludes": [
+        "station-water-choice"
+      ],
+      "options": [
+        {
+          "label": "Пользоваться закрытым запасом",
+          "cost": "Экономить воду до следующего решения.",
+          "consequence": "Есть предсказуемый резерв для быта.",
+          "adds": [
+            "station-water-choice",
+            "sealed-water"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Отдать лабораторию исследованию",
+          "cost": "Часть оборудования занята проверкой образцов.",
+          "consequence": "Данные о новых источниках воды станут аргументом позже.",
+          "adds": [
+            "station-water-choice",
+            "water-study"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "station-contact-window",
+      "title": "Окно связи",
+      "description": "Пока мачта доступна, появился шанс передать одно короткое сообщение наружу.",
+      "stage": "mid",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "radio-available"
+      ],
+      "excludes": [
+        "station-contact"
+      ],
+      "options": [
+        {
+          "label": "Запросить путь к соседям",
+          "cost": "Оставить просьбу о припасах на будущее.",
+          "consequence": "Получена условная точка встречи для лагеря.",
+          "adds": [
+            "station-contact",
+            "meeting-point"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сообщить о нехватке материалов",
+          "cost": "Маршруты пока остаются неизвестными.",
+          "consequence": "Лагерь подготовит предложение по обмену.",
+          "adds": [
+            "station-contact",
+            "material-request"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "station-paper-maps",
+      "title": "Связь оборвалась",
+      "description": "Без мачты остаются бумажные карты и наблюдения с площадки.",
+      "stage": "mid",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "radio-unavailable",
+        "field-notes",
+        "lookout"
+      ],
+      "excludes": [
+        "station-route"
+      ],
+      "options": [
+        {
+          "label": "Сосредоточиться на близких тропах",
+          "cost": "Не охватить отдалённые маршруты.",
+          "consequence": "Составлена короткая карта ближайшего района.",
+          "adds": [
+            "station-route",
+            "near-route"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Собрать сведения о дальних тропах",
+          "cost": "Ближайшие маршруты изучены не полностью.",
+          "consequence": "Финальный план может ориентироваться на дальнюю безопасную точку.",
+          "adds": [
+            "station-route",
+            "distant-route"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Собрать и проверить общий маршрутный справочник",
+          "cost": "Открытый участник с навыком ориентирования выделяет смену на сверку бумажных карт и наблюдений.",
+          "consequence": "Группы получают согласованный справочник с ближайшими и запасными путями; отсутствие радиоканала остаётся ограничением, но альтернативы известны.",
+          "adds": [
+            "station-route",
+            "near-route",
+            "distant-route",
+            "c23-paper-route-guide"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "routes"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-water-rules",
+      "title": "Вода для обеих групп",
+      "description": "Предсказуемый запас известен, но после выхода его нужно разделить между лагерем и убежищем.",
+      "stage": "late",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "sealed-water"
+      ],
+      "excludes": [
+        "station-water-plan"
+      ],
+      "options": [
+        {
+          "label": "Организовать общую раздачу",
+          "cost": "Нужно согласовать единый порядок.",
+          "consequence": "Обе группы делят один резерв по правилам.",
+          "adds": [
+            "station-water-plan",
+            "communal-water"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Выдать заранее отдельные резервы",
+          "cost": "Меньше гибкости при новых потребностях.",
+          "consequence": "Лагерь и убежище получают самостоятельные запасы.",
+          "adds": [
+            "station-water-plan",
+            "separate-water"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Закрепить открытый предмет за раздельной выдачей воды",
+          "cost": "Владелец передаёт предмет водоснабжения в общий комплект выдачи. Предмет закрепляется за этой операцией, а не возвращается в сюжетный запас.",
+          "consequence": "Обе группы имеют отдельные резервы, а за выдачей закреплён конкретный предмет. Финальная задача строится на его контролируемом применении.",
+          "adds": [
+            "station-water-plan",
+            "separate-water",
+            "c23-water-transfer-kit"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "water"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "inventory"
+            ],
+            "consumeInventory": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-water-findings",
+      "title": "Что говорят образцы",
+      "description": "Собраны новые сведения о состоянии водных источников. Нужно определиться, кому передать результаты.",
+      "stage": "late",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "water-study"
+      ],
+      "excludes": [
+        "station-study-plan"
+      ],
+      "options": [
+        {
+          "label": "Обучить обе группы",
+          "cost": "Нужны время и общая встреча.",
+          "consequence": "У лагеря и бункера одинаковые сведения.",
+          "adds": [
+            "station-study-plan",
+            "shared-water-knowledge"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить одну контрольную группу",
+          "cost": "Остальные будут обращаться за консультацией.",
+          "consequence": "Появились ответственные за проверку источников.",
+          "adds": [
+            "station-study-plan",
+            "water-team"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "depot-cold-air",
+      "title": "Холодный отсек",
+      "description": "Возле вентиляции обнаружены новые побеги. Для фильтров требуется отдельное защищённое место.",
+      "stage": "early",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "air-filter",
+        "cold-store"
+      ],
+      "excludes": [
+        "depot-air-choice"
+      ],
+      "options": [
+        {
+          "label": "Выделить холодильник",
+          "cost": "Меньше охлаждаемого места для еды.",
+          "consequence": "Фильтры доступны для обслуживания, холодное хранение ограничено.",
+          "adds": [
+            "depot-air-choice",
+            "filter-in-cold-room",
+            "cold-storage-limited"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить холодильник еде",
+          "cost": "Отдельное место для фильтров приходится выбирать в складе.",
+          "consequence": "Запасы остаются охлаждёнными, склад требует удобного графика.",
+          "adds": [
+            "depot-air-choice",
+            "food-cold",
+            "storage-service"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "depot-route-block",
+      "title": "Рост в тоннеле",
+      "description": "Погрузочный тоннель начал зарастать. Надо сохранить путь либо перестроить способ выдачи припасов.",
+      "stage": "early",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "loading-tunnel",
+        "access-hatch"
+      ],
+      "excludes": [
+        "depot-route-choice"
+      ],
+      "options": [
+        {
+          "label": "Отдать тоннель обслуживанию",
+          "cost": "Погрузка временно неудобна.",
+          "consequence": "У группы есть контролируемый путь для дальнейшего выхода.",
+          "adds": [
+            "depot-route-choice",
+            "tunnel-service"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Перенести выдачу к люку",
+          "cost": "Складской проход закрыт.",
+          "consequence": "Группа выносит запасы через основной люк.",
+          "adds": [
+            "depot-route-choice",
+            "hatch-distribution"
+          ],
+          "removes": [
+            "loading-tunnel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depot-priority-food",
+      "title": "Какую пищу сохранить?",
+      "description": "Охлаждаемого места меньше. Нужно решить порядок употребления запасов.",
+      "stage": "mid",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "cold-storage-limited",
+        "food-stock"
+      ],
+      "excludes": [
+        "depot-food-plan"
+      ],
+      "options": [
+        {
+          "label": "Сначала скоропортящееся",
+          "cost": "Часть меню будет повторяться.",
+          "consequence": "Долговечные припасы оставлены на дальнейший срок.",
+          "adds": [
+            "depot-food-plan",
+            "long-life-reserve"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Упростить рацион",
+          "cost": "Меньше разнообразия сразу.",
+          "consequence": "Группа заранее знает остаток разнообразных продуктов.",
+          "adds": [
+            "depot-food-plan",
+            "simple-ration"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "depot-service-corridor",
+      "title": "Кто в складе?",
+      "description": "Фильтры теперь обслуживаются рядом с пищевыми запасами. Нужен разумный порядок посещения.",
+      "stage": "mid",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "storage-service",
+        "food-cold"
+      ],
+      "excludes": [
+        "depot-service-plan"
+      ],
+      "options": [
+        {
+          "label": "Развести время работы",
+          "cost": "Работы возможны только по очереди.",
+          "consequence": "Пищевой склад и обслуживание не мешают друг другу.",
+          "adds": [
+            "depot-service-plan",
+            "separate-shifts"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Выделить помощника",
+          "cost": "На остальные задачи будет меньше рук.",
+          "consequence": "У склада появился доброволец, который координирует очередь.",
+          "adds": [
+            "depot-service-plan",
+            "stock-coordinator"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "depot-return-route",
+      "title": "Погрузка в пути",
+      "description": "Тоннель обслуживается. Теперь нужно решить, как распределённые припасы встретят внешний лагерь.",
+      "stage": "late",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "tunnel-service",
+        "manual-tools"
+      ],
+      "excludes": [
+        "depot-distribution"
+      ],
+      "options": [
+        {
+          "label": "Выбрать одну точку выдачи",
+          "cost": "Лагерь должен прийти к условленному месту.",
+          "consequence": "У обеих групп есть общий план встречи.",
+          "adds": [
+            "depot-distribution",
+            "one-drop-point"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Организовать несколько точек",
+          "cost": "Потребуется больше добровольцев.",
+          "consequence": "Группы имеют несколько согласованных маршрутов.",
+          "adds": [
+            "depot-distribution",
+            "many-drop-points"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить несколько маршрутов с порядком проверки",
+          "cost": "Открытый специалист по ориентированию собирает проверяемые схемы, а группа выделяет смену подготовки.",
+          "consequence": "Тоннель остаётся в работе, но маршруты выдачи теперь имеют запасной порядок проверки. Это меняет дальнейший план распределения припасов.",
+          "adds": [
+            "depot-distribution",
+            "many-drop-points",
+            "c23-verified-routes"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "routes"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "depot-hatch-queue",
+      "title": "Выдача у люка",
+      "description": "Погрузочный проход закрыт. Все припасы проходят через основной люк.",
+      "stage": "late",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "hatch-distribution"
+      ],
+      "excludes": [
+        "depot-distribution"
+      ],
+      "options": [
+        {
+          "label": "Выдавать в один общий день",
+          "cost": "Остаток времени все готовят свои списки.",
+          "consequence": "У двух групп общий порядок выдачи.",
+          "adds": [
+            "depot-distribution",
+            "scheduled-distribution"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Выдавать небольшими партиями",
+          "cost": "Нужны постоянные ответственные.",
+          "consequence": "Создана очередь для постепенной передачи.",
+          "adds": [
+            "depot-distribution",
+            "gradual-distribution"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "eco-spore-markers",
+      "title": "Новые пятна",
+      "description": "На вещах рядом со входом обнаружены неизвестные следы. Группа не знает, как быстро они распространяются.",
+      "stage": "early",
+      "shelterIds": [
+        "botanic-archive",
+        "weather-station",
+        "vegetable-depot"
+      ],
+      "requires": [
+        "access-hatch",
+        "field-notes"
+      ],
+      "excludes": [
+        "eco-entry-choice"
+      ],
+      "options": [
+        {
+          "label": "Отвести отдельное место у входа",
+          "cost": "Сокращается полезная площадь.",
+          "consequence": "Создан наблюдаемый переходный участок.",
+          "adds": [
+            "eco-entry-choice",
+            "entry-zone"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Вести журнал переносимых вещей",
+          "cost": "Понадобится дисциплина учёта.",
+          "consequence": "Каждый может объяснить, что перемещалось и когда.",
+          "adds": [
+            "eco-entry-choice",
+            "transfer-log"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "eco-food-dispute",
+      "title": "Знакомая еда",
+      "description": "Новые виды приучают бережнее относиться к закрытым запасам. Участники спорят, стоит ли менять рацион уже сейчас.",
+      "stage": "early",
+      "shelterIds": [
+        "botanic-archive",
+        "weather-station",
+        "vegetable-depot"
+      ],
+      "requires": [
+        "food-stock"
+      ],
+      "excludes": [
+        "eco-ration-choice"
+      ],
+      "options": [
+        {
+          "label": "Оставить привычный рацион",
+          "cost": "Меньше резерва на будущие неожиданности.",
+          "consequence": "Быт предсказуем, но поиск новых решений остаётся.",
+          "adds": [
+            "eco-ration-choice",
+            "familiar-menu"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Планировать общий резерв",
+          "cost": "Меню временно становится скромнее.",
+          "consequence": "У обеих групп будет предмет для обсуждения на будущее.",
+          "adds": [
+            "eco-ration-choice",
+            "common-food-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "eco-observation-station",
+      "title": "Карта изменения местности",
+      "description": "После первых тревог группа должна понять, где теперь легче перемещаться.",
+      "stage": "mid",
+      "shelterIds": [
+        "botanic-archive",
+        "weather-station",
+        "vegetable-depot"
+      ],
+      "requires": [
+        "field-notes"
+      ],
+      "excludes": [
+        "eco-map-choice"
+      ],
+      "options": [
+        {
+          "label": "Рисовать одну общую карту",
+          "cost": "Нужно согласовывать разные сведения.",
+          "consequence": "Есть единая схема вокруг убежища.",
+          "adds": [
+            "eco-map-choice",
+            "common-map"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Вести отдельные карты участков",
+          "cost": "В конце их надо сравнить.",
+          "consequence": "Сохранились разные точки зрения на местность.",
+          "adds": [
+            "eco-map-choice",
+            "sector-maps"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "eco-neighbour-call",
+      "title": "Соседи просят помощи",
+      "description": "Снаружи есть другая группа, но её сведения о новой природе неполные.",
+      "stage": "mid",
+      "shelterIds": [
+        "botanic-archive",
+        "weather-station",
+        "vegetable-depot"
+      ],
+      "requires": [
+        "food-stock",
+        "manual-tools"
+      ],
+      "excludes": [
+        "eco-neighbour-choice"
+      ],
+      "options": [
+        {
+          "label": "Поделиться частью припасов",
+          "cost": "Свой резерв придётся планировать внимательнее.",
+          "consequence": "Лагерь может предложить ответный обмен в финале.",
+          "adds": [
+            "eco-neighbour-choice",
+            "aid-given"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Предложить инструменты и знания",
+          "cost": "Снаружи понадобятся люди, умеющие ими пользоваться.",
+          "consequence": "Соседи получают не пищу, а возможность организоваться.",
+          "adds": [
+            "eco-neighbour-choice",
+            "knowledge-aid"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "eco-trail-crossing",
+      "title": "Тропы меняются",
+      "description": "По мере роста растений маршрут, известный вчера, требует пересмотра.",
+      "stage": "late",
+      "shelterIds": [
+        "botanic-archive",
+        "weather-station",
+        "vegetable-depot"
+      ],
+      "requires": [
+        "field-notes"
+      ],
+      "excludes": [
+        "eco-exit-route"
+      ],
+      "options": [
+        {
+          "label": "Сохранить ближайший маршрут",
+          "cost": "Потребуется чаще обновлять сведения.",
+          "consequence": "Ближайшая точка встречи становится общей задачей.",
+          "adds": [
+            "eco-exit-route",
+            "local-meeting-route"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить запасной маршрут",
+          "cost": "План усложняется, нужно договориться о сигналах.",
+          "consequence": "Лагерь и убежище согласуют альтернативный путь.",
+          "adds": [
+            "eco-exit-route",
+            "backup-route"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "eco-last-lesson",
+      "title": "Последний урок",
+      "description": "Перед разделением групп нужно передать опыт первых дней.",
+      "stage": "late",
+      "shelterIds": [
+        "botanic-archive",
+        "weather-station",
+        "vegetable-depot"
+      ],
+      "requires": [
+        "field-notes"
+      ],
+      "excludes": [
+        "eco-knowledge-plan"
+      ],
+      "options": [
+        {
+          "label": "Собрать общий справочник",
+          "cost": "Меньше времени на частные подробности.",
+          "consequence": "Обе группы имеют одинаковый набор правил.",
+          "adds": [
+            "eco-knowledge-plan",
+            "common-handbook"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Назначить связных",
+          "cost": "Каждой группе нужен человек, готовый делиться знаниями.",
+          "consequence": "Обмен опытом становится обязанностью добровольцев.",
+          "adds": [
+            "eco-knowledge-plan",
+            "knowledge-liaisons"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-symbiont",
+      "title": "Террариум и воздух",
+      "description": "Найденный организм может уменьшать количество спор в воздухе, но ему нужен отдельный контролируемый свет.",
+      "stage": "mid",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "symbiont-found",
+        "air-filter",
+        "service-duct"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Оставить под наблюдением",
+          "cost": "смена и дополнительный свет",
+          "consequence": "исследование работает рядом с фильтром, есть материал для сравнения",
+          "adds": [
+            "c23-symbiont-observed"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить террариум закрытым",
+          "cost": "пока без исследования",
+          "consequence": "образец сохранён изолированным как резерв",
+          "adds": [
+            "c23-symbiont-reserved"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-samples",
+      "title": "Карточки образцов",
+      "description": "Сведения из скрытого зала можно сопоставить с банком семян и наблюдениями.",
+      "stage": "mid",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "samples-found",
+        "seedbank",
+        "field-notes"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Собрать справочник",
+          "cost": "требуется время на сверку",
+          "consequence": "составлена общая памятка о наблюдениях",
+          "adds": [
+            "c23-sample-guide"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить архив специалистам",
+          "cost": "остальным меньше информации",
+          "consequence": "неполные записи остаются в закрытом фонде",
+          "adds": [
+            "c23-sample-archive"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-shade",
+      "title": "Теневая культура",
+      "description": "Оранжерея в глубине укрытия защищена от яркого света. Можно испытать найденные пищевые культуры.",
+      "stage": "mid",
+      "shelterIds": [
+        "botanic-archive"
+      ],
+      "requires": [
+        "shade-crops-found",
+        "food-stock"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Выделить отдельную смену",
+          "cost": "меньше времени на обычный уход",
+          "consequence": "введена дополнительная резервная линия выращивания",
+          "adds": [
+            "c23-shade-active"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить образцы",
+          "cost": "пока только основной пищевой резерв",
+          "consequence": "теневая культура остаётся в закрытом запасе",
+          "adds": [
+            "c23-shade-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-herbarium",
+      "title": "Неизвестный лист",
+      "description": "Скрытый гербарий хранит карту местности и старые примеры растений. Их можно сверить с наблюдениями.",
+      "stage": "mid",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "herbarium-found",
+        "field-notes",
+        "lookout"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Собрать карту наблюдений",
+          "cost": "работа с записями",
+          "consequence": "составлена сверяемая карта растительности",
+          "adds": [
+            "c23-plant-map"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить гербарий для будущей группы",
+          "cost": "нынешние сведения останутся ограниченными",
+          "consequence": "коллекция не разделена и доступна позже",
+          "adds": [
+            "c23-herbarium-reserved"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-forecast",
+      "title": "Архив наблюдений",
+      "description": "Записи из скрытой комнаты позволяют сравнить местную погоду с текущими наблюдениями.",
+      "stage": "mid",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "forecast-found",
+        "lookout",
+        "field-notes"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Вести общий журнал",
+          "cost": "постоянная смена",
+          "consequence": "обе группы получают согласованные наблюдения",
+          "adds": [
+            "c23-forecast-watch"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить краткую сводку",
+          "cost": "меньше подробностей",
+          "consequence": "есть понятный предварительный прогноз",
+          "adds": [
+            "c23-forecast-summary"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-mast-spares",
+      "title": "Кладовая механиков",
+      "description": "Найденные принадлежности позволяют выделить резерв на поддержание радиоканала.",
+      "stage": "mid",
+      "shelterIds": [
+        "weather-station"
+      ],
+      "requires": [
+        "mast-spares-found",
+        "manual-tools",
+        "access-hatch"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Вернуть доступ к радиорубке",
+          "cost": "требуется смена обслуживания",
+          "consequence": "радиоканал снова доступен для текущего плана",
+          "adds": [
+            "c23-mast-restored",
+            "radio-mast",
+            "radio-available"
+          ],
+          "removes": [
+            "radio-unavailable"
+          ]
+        },
+        {
+          "label": "Сохранить ремонтный резерв",
+          "cost": "пока действуем по прежнему маршруту",
+          "consequence": "детали отложены на другой перебой",
+          "adds": [
+            "c23-mast-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-compressor",
+      "title": "Отдельный компрессор",
+      "description": "В резервном отсеке найден агрегат, способный поддержать холодный склад в рамках доступного питания.",
+      "stage": "mid",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "compressor-found",
+        "cold-store",
+        "air-filter"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Поддержать температурный режим",
+          "cost": "дополнительный надзор",
+          "consequence": "холодный склад восстановил запланированную функцию",
+          "adds": [
+            "c23-compressor-active",
+            "food-cold"
+          ],
+          "removes": [
+            "cold-storage-limited"
+          ]
+        },
+        {
+          "label": "Сохранить агрегат как резерв",
+          "cost": "холод только по действующему графику",
+          "consequence": "отдельный компрессор ждёт следующего сбоя",
+          "adds": [
+            "c23-compressor-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-cultures",
+      "title": "Скрытые пищевые культуры",
+      "description": "Образцы в отдельной кладовой остались запечатаны. Склад должен выбрать порядок работы с ними.",
+      "stage": "mid",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "food-cultures-found",
+        "food-stock",
+        "cold-store"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Изучить возможность дополнительного питания",
+          "cost": "время смены",
+          "consequence": "выделена отдельная закрытая зона исследования",
+          "adds": [
+            "c23-culture-study"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сберечь запечатанные образцы",
+          "cost": "пока без дополнительного питания",
+          "consequence": "сохранён независимый резерв",
+          "adds": [
+            "c23-culture-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c23-secret-records",
+      "title": "Журнал кладовщика",
+      "description": "Поэтажные схемы и сроки хранения найдены в секретной комнате.",
+      "stage": "mid",
+      "shelterIds": [
+        "vegetable-depot"
+      ],
+      "requires": [
+        "stock-records-found",
+        "cold-store",
+        "food-stock"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сверить фактический запас",
+          "cost": "время на ревизию",
+          "consequence": "известны приоритеты выдачи и срок хранения",
+          "adds": [
+            "c23-stock-verified"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Перенести сведения в аварийную памятку",
+          "cost": "полная ревизия отложена",
+          "consequence": "обе группы могут пользоваться кратким списком",
+          "adds": [
+            "c23-stock-brief"
+          ],
+          "removes": []
+        }
+      ]
+    }
+  ],
+  "finales": [
+    {
+      "id": "archive-food-future",
+      "requires": [
+        "archive"
+      ],
+      "question": "Как обеспечить питание и исследовать растения, чтобы общий опыт сохранился после выхода?"
+    },
+    {
+      "id": "archive-no-greenhouse",
+      "requires": [
+        "greenhouse-isolated"
+      ],
+      "question": "Как заменить изолированную теплицу и организовать питание обеих групп?"
+    },
+    {
+      "id": "station-route-future",
+      "requires": [
+        "station"
+      ],
+      "question": "Как выбрать безопасный маршрут и наладить обмен сведениями между лагерем и убежищем?"
+    },
+    {
+      "id": "station-no-radio",
+      "requires": [
+        "radio-unavailable"
+      ],
+      "question": "Как договориться о встрече и передать результаты наблюдений без радиосвязи?"
+    },
+    {
+      "id": "depot-distribution-future",
+      "requires": [
+        "depot"
+      ],
+      "question": "Как сохранить пищу и обеспечить справедливую передачу запасов?"
+    },
+    {
+      "id": "depot-limited-cold",
+      "requires": [
+        "cold-storage-limited"
+      ],
+      "question": "Как организовать питание, если холодное хранение ограничено, не забыв о лагере?"
+    },
+    {
+      "id": "archive-field-manual-future",
+      "requires": [
+        "archive-exit-prepared",
+        "c23-field-manual"
+      ],
+      "question": "Памятка и подробная картотека готовы. Как обучить людей обеих групп наблюдению за незнакомыми растениями и проверке сведений?"
+    },
+    {
+      "id": "station-water-transfer-future",
+      "requires": [
+        "station-water-plan",
+        "c23-water-transfer-kit"
+      ],
+      "question": "Запасы разделены, средство выдачи закреплено. Кто следит за его исправностью и согласует пополнение так, чтобы обе группы сохранили воду?"
+    },
+    {
+      "id": "depot-verified-routes-future",
+      "requires": [
+        "depot-distribution",
+        "c23-verified-routes"
+      ],
+      "question": "Подготовлено несколько проверяемых маршрутов выдачи. Как сообщать об изменении проходов и сохранить снабжение обеих групп, если один маршрут перестанет быть доступен?"
+    },
+    {
+      "id": "station-paper-route-guide-future",
+      "requires": [
+        "radio-unavailable",
+        "c23-paper-route-guide"
+      ],
+      "question": "Радиоканал недоступен, но согласованный справочник путей готов. Как обновлять сведения для обеих групп и сообщать о перекрытом маршруте?"
+    }
+  ]
+}

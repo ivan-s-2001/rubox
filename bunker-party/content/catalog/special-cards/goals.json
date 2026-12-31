@@ -1,0 +1,53 @@
+{
+  "format": "shlyuz-special-card-list",
+  "version": 1,
+  "kind": "goals",
+  "mode": "mixed",
+  "records": [
+    {
+      "id": "together",
+      "effectId": "together",
+      "audience": "both",
+      "enabled": true,
+      "title": "По одну сторону двери",
+      "descriptionTemplate": "Вы и «{targetName}» должны попасть в убежище.",
+      "spokenTitle": "По одну сторону двери",
+      "effect": {
+        "kind": "together",
+        "target": "other-player",
+        "timing": "final",
+        "visibility": "owner-private-until-final"
+      }
+    },
+    {
+      "id": "outlast",
+      "effectId": "outlast",
+      "audience": "both",
+      "enabled": true,
+      "title": "Пропуск на одного",
+      "descriptionTemplate": "Попадите в убежище, а «{targetName}» не должен туда попасть.",
+      "spokenTitle": "Пропуск на одного",
+      "effect": {
+        "kind": "outlast",
+        "target": "other-player",
+        "timing": "final",
+        "visibility": "owner-private-until-final"
+      }
+    },
+    {
+      "id": "sponsor",
+      "effectId": "sponsor",
+      "audience": "both",
+      "enabled": true,
+      "title": "Обещание",
+      "descriptionTemplate": "Помогите «{targetName}» попасть в убежище. Ваша собственная судьба не влияет на выполнение цели.",
+      "spokenTitle": "Обещание",
+      "effect": {
+        "kind": "sponsor",
+        "target": "other-player",
+        "timing": "final",
+        "visibility": "owner-private-until-final"
+      }
+    }
+  ]
+}

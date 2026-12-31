@@ -1,0 +1,23 @@
+{
+  "id": "mute",
+  "source": "approved-static",
+  "componentId": "mute",
+  "title": "Звук выключен",
+  "kind": "symbol",
+  "style": "approved-ink-css",
+  "description": "Крест на красном знаке.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/icons.js",
+      "symbol": "approvedIconDrawing"
+    }
+  ],
+  "animations": [],
+  "variants": [],
+  "mapping": {
+    "legacyIconAliases": [
+      "sys02",
+      "mute"
+    ]
+  }
+}

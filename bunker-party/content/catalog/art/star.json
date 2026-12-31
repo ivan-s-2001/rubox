@@ -1,0 +1,24 @@
+{
+  "id": "star",
+  "source": "approved-static",
+  "componentId": "star",
+  "title": "Ведущий",
+  "kind": "symbol",
+  "style": "approved-ink-css",
+  "description": "Жёлтая звезда.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/icons.js",
+      "symbol": "approvedIconDrawing"
+    }
+  ],
+  "animations": [],
+  "variants": [],
+  "mapping": {
+    "legacyIconAliases": [
+      "host",
+      "badge01",
+      "sys11"
+    ]
+  }
+}
