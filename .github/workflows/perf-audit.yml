@@ -43,6 +43,30 @@ jobs:
           assert prev in s
           s=s.replace(prev,'@keyframes snap{0%,30%{opacity:0}30%{animation-timing-function:cubic-bezier(.22,.62,.3,1)}56%,100%{opacity:1}}')
           p.write_text(s)
+          root=Path('bunker-party/approved-source')
+          p=root/'assets/avatars/nameplate.js'
+          s=p.read_text()
+          s=s.replace('face(i,v),x,y','face(i,v===\'main\'&&s<=.75?\'compact\':v),x,y')
+          p.write_text(s)
+          p=root/'assets/avatars/portraits.js'
+          s=p.read_text().replace("const motion=sequence=>simp?'':anim(sequence)","const motion=sequence=>simp||view==='compact'?'':anim(sequence)").replace("(simp?' sl-mini':'')","(simp?' sl-mini':view==='compact'?' sl-compact':'')")
+          p.write_text(s)
+          p=root/'styles/animations/facial.css'
+          s=p.read_text()+"""
+          /* Compact portraits retain their exact ink art and one-shot mood changes. */
+          .sl-actor.sl-compact :is(.sl-ear-0,.sl-ear-1,.sl-flower,.sl-beacon,.sl-pupil){animation:none!important}
+          .sl-actor.sl-compact:not([data-mood=surprised]):not([data-mood=eliminated]) .sl-gear{animation:none!important}
+          .sl-actor.sl-compact[data-mood=thinking] :is(.sl-expression,.sl-brow-0){animation:none!important}
+          """
+          p.write_text(s)
+          p=root/'assets/world/skyline.js'
+          s=p.read_text().replace("anim('fan 132s linear infinite')","''").replace("motes(38),anim('breathe 6s ease infinite alternate')","motes(38,12),'')")
+          # Preserve the final closing parenthesis in the surrounding return.
+          s=s.replace("motes(38,12),''))}","motes(38,12),'')}")
+          p.write_text(s)
+          p=root/'assets/world/interior.js'
+          s=p.read_text().replace('function motes(n=29){','function motes(n=29,lively=12){').replace("anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`)","i<lively?anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`):'opacity:.35;'")
+          p.write_text(s)
           PY
           # Build only the approved CSS asset; build needs repository devDependency.
           npm ci
