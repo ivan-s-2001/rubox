@@ -8,6 +8,12 @@ REPO=pathlib.Path(__file__).resolve().parents[2];ROOT=REPO/'bunker-party'
 CLIP=os.environ.get('CLIP','reveal')
 OUT=REPO/('reel120-'+CLIP);OUT.mkdir(exist_ok=True)
 FRAMES=json.loads(subprocess.check_output(['node',str(REPO/'.github/scripts/reel-fixtures.mjs')],cwd=REPO,text=True))
+if CLIP=='ability':
+ fixture=(ROOT/'rebrand-fixtures.mjs').read_text()
+ fixture=fixture[:fixture.index('const names=')]+ "const names=['Лёша','Ника','Дима','Соня','Миша','Лена','Влад','Ира','Саша','Полина','Наташа','Катя','Миша','Сергей','Варя','Гена'];\n"+fixture[fixture.index('function table('):]
+ parties=json.loads(subprocess.check_output(['node','--input-type=module','-e',fixture],cwd=ROOT,text=True))
+ party=next(p for p in parties if p['n']==5 and p['audience']=='family')
+ FRAMES={x['tag']:{'tv':x['tv'],'phone':x['phone']} for x in party['states']}
 FPS=120
 clips={
  'lobby':(['tv','phone'],None,[('lobby-join',240),('lobby-wait',216),('lobby-ready',264)]),
@@ -15,7 +21,8 @@ clips={
  'reveal':(['tv','phone'],'round-1',[('reveal-choose',240),('reveal-announce',360),('reveal-speak',240)]),
  'story':(['tv'],'reveal-speak',[('discussion',240),('story-ballot',360),('story-results',360)]),
  'vote':(['tv','phone'],'discussion',[('vote-start',240),('vote-mid',240),('vote-near',120),('elimination',360)]),
- 'final':(['tv'],'elimination-last',[('final',720)])
+ 'final':(['tv'],'elimination-last',[('final',720)]),
+ 'ability':(['tv'],'discussion-1',[('ability-used',480)])
 }
 roles,pre,seq=clips[CLIP];assert all(k in FRAMES for k,_ in seq)
 class Handler(SimpleHTTPRequestHandler):
@@ -47,7 +54,7 @@ try:
   for role in roles:
    w,h=(1280,720) if role=='tv' else (390,844)
    page=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1,reduced_motion='no-preference')
-   page.add_init_script("""(()=>{const si=window.setInterval,st=window.setTimeout;window.setInterval=function(f,ms,...a){return [150,250,550].includes(ms)?0:si.call(this,f,ms,...a)};window.setTimeout=function(f,ms,...a){return ms===900&&String(f).includes('fx.remove')?0:st.call(this,f,ms,...a)}})()""")
+   page.add_init_script("""(()=>{const si=window.setInterval,st=window.setTimeout;window.setInterval=function(f,ms,...a){return [150,250,550].includes(ms)?0:si.call(this,f,ms,...a)};window.setTimeout=function(f,ms,...a){return (ms===900&&String(f).includes('fx.remove'))||f.name==='expire'||f.name==='nextBeat'?0:st.call(this,f,ms,...a)}})()""")
    page.route('**/api*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps(state,ensure_ascii=False)) if route.request.method=='GET' else route.fulfill(status=403))
    page.on('pageerror',lambda e:errors.append(str(e)))
    feed(pre or seq[0][0],role,0);page.goto(URL+('/tv?motion=light' if role=='tv' else '/'));page.wait_for_function("()=>typeof v!=='undefined'&&v?.stamp");page.evaluate('()=>document.fonts.ready')
