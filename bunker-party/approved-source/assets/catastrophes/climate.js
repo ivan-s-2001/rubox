@@ -1,1 +1,0 @@
-const approvedCataClimate=()=>approvedCataMany(10,i=>'<i class="acx-ripple" style="--x:'+(820+i*93%720)+'px;--y:'+(670+i*53%190)+'px;--w:'+(100+i%5*32)+'px;--r:'+(-5+i%4*4)+'deg;--d:-'+i*.4+'s"></i>');

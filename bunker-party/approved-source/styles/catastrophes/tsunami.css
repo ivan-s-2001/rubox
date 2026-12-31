@@ -1,8 +1,0 @@
-.acx-wave-crash{position:absolute;left:900px;top:125px;width:825px;height:750px;animation:acx-wave-rise 4s ease-in-out infinite alternate;transform-origin:90% 95%}
-.acx-wave-crash .acx-curl{position:absolute;width:670px;height:740px;top:10px;right:-15px;border:11px solid var(--ink);background:#1b859c;border-radius:57% 43% 5% 0;transform:rotate(-26deg);box-shadow:inset 65px 30px #66daca,inset -63px -20px #14516f}
-.acx-wave-crash .acx-curl::before{content:'';position:absolute;left:30px;top:40px;width:410px;height:390px;border:14px solid var(--ink);border-radius:50%;background:#a2e8d2;box-shadow:inset 45px 10px #cff2c9,inset -30px -40px #238da0}
-.acx-wave-crash .acx-curl::after{content:'';position:absolute;left:-66px;top:122px;width:313px;height:145px;border:12px solid var(--ink);border-radius:50% 20% 80% 10%;background:#d1f2c8;transform:rotate(-13deg);box-shadow:inset 6px -20px #8cd8c5}
-.acx-wave-crash .acx-foam{position:absolute;top:var(--y);left:var(--x);width:var(--w);height:var(--h);border:7px solid var(--ink);border-radius:47%;background:#e2f4d0;transform:rotate(var(--r));animation:acx-foam-pop 2.6s ease infinite;animation-delay:var(--d)}
-@keyframes acx-wave-rise{from{transform:translateX(19px) rotate(3deg)}to{transform:translateX(-55px) rotate(-3deg) scale(1.03)}}
-@keyframes acx-foam-pop{0%,100%{translate:0 12px}50%{translate:-24px -11px;scale:.96}}
-.acx-quake{position:absolute;bottom:65px;right:12px;width:780px;height:220px;background:#1a435a;border:10px solid var(--ink);clip-path:polygon(0 61%,25% 35%,39% 51%,48% 17%,59% 52%,78% 30%,100% 44%,100% 100%,0 100%);opacity:.85}
