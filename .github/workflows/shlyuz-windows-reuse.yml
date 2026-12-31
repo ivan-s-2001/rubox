@@ -26,6 +26,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: 52859840093
+      # Release 0.8.2: stable, manually selectable LAN invitation.
       # The bundled smoke acknowledges the measured accelerated voice duration.
       - name: Verify the exact catalog and reuse the original dry recordings
         shell: pwsh

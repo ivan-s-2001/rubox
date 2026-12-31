@@ -683,6 +683,7 @@ bunker-party/
 ├── narration-http.test.mjs
 ├── narrator-tv-browser.test.py
 ├── natural.test.mjs
+├── network-qr-browser.test.py
 ├── network-refresh.test.mjs
 ├── new-cards-manifest.json
 ├── onboard-browser.test.py

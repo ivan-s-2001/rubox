@@ -20,8 +20,10 @@ test('new LAN interface appears in TV URLs and QR without restarting or resettin
  let v=await get();assert.deepEqual(v.urls,[base]);assert((await qr()).includes('d="'+pathFor(base)+'"'));
  const previous=v;interfaces={...interfaces,wlan:[mock('192.168.77.11'),mock('192.168.77.11')],vpn:[mock('10.2.3.4')]};
  const wlan='http://192.168.77.11:'+srv.port, vpn='http://10.2.3.4:'+srv.port;
- v=await until(get,s=>s.urls.includes(wlan));assert.deepEqual(v.urls,[wlan,vpn]);assert.equal(v.phaseId,previous.phaseId);assert(v.revision>previous.revision);
+ v=await until(get,s=>s.urls.includes(wlan));assert.deepEqual(v.urls,[wlan]);assert.equal(v.phaseId,previous.phaseId);assert(v.revision>previous.revision);
  assert((await qr()).includes('d="'+pathFor(wlan)+'"'));
+ assert.equal((await fetch(base+'/qr1')).status,404);
+ assert.equal((await fetch(base+'/lan-health')).status,204);
  const requestVia=url=>new Promise((resolve,reject)=>{const req=http.get(base+'/api',{headers:{'X-Screen':'mobile',Host:new URL(url).host}},r=>{r.resume();r.on('end',()=>resolve({status:r.statusCode}));});req.on('error',reject);});
  assert.equal((await requestVia(wlan)).status,200);assert.equal((await requestVia('http://8.8.8.8:'+srv.port)).status,403);
  // Interface enumeration order is not a state change.

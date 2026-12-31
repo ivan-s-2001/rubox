@@ -67,6 +67,11 @@ async function resetStudio(){
  if(fs.existsSync(activeFile()))fs.rmSync(activeFile());
  restart();
 }
+async function showNetworkHelp(){
+ const urls=(server?.urls||[]).filter(url=>!url.startsWith('http://127.'));
+ await dialog.showMessageBox(window,{type:'info',title:'Подключение телефонов',message:'Откройте QR или один из адресов в браузере телефона',detail:
+   (urls.length?urls.join('\n'):'IP-адрес локальной сети не найден. Подключите ПК к Wi-Fi или Ethernet.')+'\n\nТелефон и компьютер должны быть в одной обычной сети, не гостевой. Адрес должен начинаться с http://. Если не открывается, в параметрах Windows разрешите «Шлюз» через брандмауэр только для частной сети. Не отключайте брандмауэр. Если включён VPN, временно отсоедините его.',buttons:['Понятно'],defaultId:0});
+}
 function menuAction(action){return ()=>Promise.resolve().then(action).catch(e=>dialog.showErrorBox('Мастерская контента',String(e?.message||e)));}
 const lock=app.requestSingleInstanceLock();
 if(!lock){app.quit()}else{
@@ -83,7 +88,7 @@ if(!lock){app.quit()}else{
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);
-   Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Игра',submenu:[{label:'Мастерская контента',click:menuAction(openStudio)},{label:'Импортировать и применить каталог…',click:menuAction(importStudio)},{label:'Экспорт активного каталога…',click:menuAction(exportStudio)},{type:'separator'},{label:'Вернуть базовый каталог…',click:menuAction(resetStudio)},{type:'separator'},{label:'Выход',role:'quit'}]},{label:'Вид',submenu:[{label:'Полноэкранный режим',accelerator:'F11',role:'togglefullscreen'}]}]));
+   Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Игра',submenu:[{label:'Подключение телефонов',click:menuAction(showNetworkHelp)},{type:'separator'},{label:'Мастерская контента',click:menuAction(openStudio)},{label:'Импортировать и применить каталог…',click:menuAction(importStudio)},{label:'Экспорт активного каталога…',click:menuAction(exportStudio)},{type:'separator'},{label:'Вернуть базовый каталог…',click:menuAction(resetStudio)},{type:'separator'},{label:'Выход',role:'quit'}]},{label:'Вид',submenu:[{label:'Полноэкранный режим',accelerator:'F11',role:'togglefullscreen'}]}]));
    window=new BrowserWindow({title:'Шлюз · локальная игра',icon:path.join(process.resourcesPath,'icon.ico'),width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{autoplayPolicy:"no-user-gesture-required",contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
    const allowed=url=>{try{return new URL(url).origin===origin}catch{return false}};
    window.webContents.setWindowOpenHandler(()=>({action:'deny'}));

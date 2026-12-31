@@ -190,6 +190,7 @@ let v,
   offset = 0,
   toastTimer,
   network = 0,
+  networkAddress = "",
   draft = "",
   seq = 0;
 function note(t) {
@@ -884,7 +885,10 @@ function renderApprovedTV(){
   const fk=v.phase==="final"?(v.gameId||v.phaseId):"";
   if(approvedFinalKey!==fk){clearTimeout(approvedFinalTimer);approvedFinalTimer=0;approvedFinalKey=fk;approvedFinalBeat="";approvedFinalPage=0;}
   const usable=(v.urls||[]).map((url,i)=>({url,i})).filter(x=>!/^http:\/\/127\./.test(x.url));
-  if(usable.length&&!usable.some(x=>x.i===network))network=usable[0].i;
+  // Do not rotate invitation URLs while someone is scanning one.
+  const selected=usable.find(x=>x.url===networkAddress)||usable[0];
+  network=selected?.i??0;
+  networkAddress=selected?.url??"";
   const urls=[v.urls?.[network],...(v.urls||[]).filter((_,i)=>i!==network)].filter(Boolean);
   const connect=urls[0]||"";
   const qr=connect&&!/^http:\/\/127\./.test(connect)?'<img alt="QR-код подключения" style="width:100%;height:100%;object-fit:contain" src="/qr'+network+'?v='+encodeURIComponent(connect)+'">':'<span style="font:21px approved-bold;color:#17121b;text-align:center;padding:12px">Подключите компьютер к Wi-Fi</span>';
@@ -1041,15 +1045,6 @@ function clock() {
   if (!v) return;
   const now = Date.now() + offset;
   if(!v.tv)refreshPreviewControl();
-  if (v.tv && ph === "lobby" && v.urls?.length > 1) {
-    const available=v.urls.map((url,i)=>({url,i})).filter(x=>!/^http:\/\/127\./.test(x.url));
-    let i = available.length?available[Math.floor(now / 15000)%available.length].i:0;
-    if (i !== network) {
-      network = i;
-      render();
-      return;
-    }
-  }
   const timer=$("#timer");
   if(timer){
     const ballot=v.deadline&&["vote","runoff","story-vote"].includes(ph);
@@ -1099,6 +1094,10 @@ async function request(action) {
         body: action ? JSON.stringify(action) : undefined,
       });
       if (n !== seq) return;
+      if(res.status===403) {
+        $("#connection").textContent="Адрес подключения отклонён. Откройте актуальный QR-код на ТВ.";
+        return;
+      }
       $("#connection").textContent = "";
       if (res.status === 204) return;
       data = await res.json();

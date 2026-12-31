@@ -13,7 +13,7 @@ import {ACTIVE_EXTENSION} from "./content/active-catalog.mjs";
 export {createActiveStudioRecord,validateActiveStudioRecord};
 export {loadVerifiedDutyBank,inspectVerifiedDutyBank} from "./duty-bank-loader.mjs";
 import {serveStaticHttp} from "./runtime/static-http.mjs";
-import {isLocalAddress,createLanAddresses} from "./runtime/network.mjs";
+import {isLocalAddress,createLanAddresses,routeSourceAddress,chooseHealthyLan,localHttpProbe} from "./runtime/network.mjs";
 import { createNarrator } from "./ai-host.mjs";
 import { createLocalTTS } from "./local-tts.mjs";
 import { createBankTTS, readPCM16 } from "./voice-bank.mjs";
@@ -55,7 +55,22 @@ function touchGuest(token){
     if(staleId)seen.delete(staleId);
   }
 }
-const {urls,refresh:refreshUrls}=createLanAddresses({ip,networkInterfaces,getPort:()=>port});
+const productionNetwork=networkInterfaces===os.networkInterfaces&&!ip;
+const preferredAddress=productionNetwork?await routeSourceAddress():null;
+const {urls,physicalUrls,refresh:refreshUrls}=createLanAddresses({ip,networkInterfaces,getPort:()=>port,preferredAddress});
+const inviteUrls=[];let inviteRevision=0;
+async function refreshInvite(){
+  const revision=++inviteRevision;
+  // Do not change the invitation while its address remains available.
+  if(inviteUrls[0]&&physicalUrls.includes(inviteUrls[0]))return false;
+  const candidates=[...physicalUrls];
+  const selected=productionNetwork?await chooseHealthyLan(candidates,localHttpProbe):candidates[0];
+  if(revision!==inviteRevision)return false;
+  const next=selected||"http://127.0.0.1:"+port;
+  if(inviteUrls[0]===next)return false;
+  inviteUrls.splice(0,inviteUrls.length,next);
+  return true;
+}
 let s = lobby(undefined,undefined,studio),
   leader = null;
 let audioSettings={...DEFAULT_AUDIO},audioPreviewRevision=0,audioPreviewUntil=0;
@@ -163,7 +178,7 @@ const stampFor=(tv,isLeader,mine)=>s.id+"-viewer"+(tv?"tv":mine??"guest")+"-gate
 
 const leaderTimer = setInterval(() => {
   const now = Date.now();
-  if(!ip&&refreshUrls())s.revision++;
+  if(!ip&&refreshUrls()){s.revision++;void refreshInvite().then(changed=>{if(changed)s.revision++;});}
   let onlineChanged = false;
   s.roster = s.roster.map((p) => {
     const online = p.bot===true || now - (seen.get(p.id) ?? 0) < 10000;
@@ -228,6 +243,7 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     try {
+      if(path==="/lan-health"&&req.method==="GET"){res.writeHead(204,{"Cache-Control":"no-store"});return res.end();}
       if(path==="/tts-playback"){
         // Passive TV may report only exact local audio playback, not command the game.
         if(req.method!=="POST"||!tv||req.headers.origin!=="http://"+req.headers.host){res.writeHead(403);return res.end();}
@@ -432,11 +448,11 @@ const server = http.createServer(async (req, res) => {
             ...(mine&&mine===leader?{botSettings:{fast:botFast,count:s.roster.filter(p=>p.bot===true).length}}:{}),
             ...(tv||(mine&&mine===leader)?{audioSettings:{...audioSettings},audioPreviewRevision,audioPreviewUntil,audioPreviewAvailable,audioChannels:{music:audioManifest.enabled===true,ambience:audioManifest.ambienceEnabled===true,sfx:audioManifest.sfxEnabled===true,voice:tts.status().available,voiceSpace:tts.status().available}}:{}),
             clock: Date.now(),
-            urls: tv ? urls : [],
+            urls: tv ? inviteUrls : [],
           }),
         );
       }
-      return serveStaticHttp(req,res,{path,root,tv,urls,studio,audioManifest});
+      return serveStaticHttp(req,res,{path,root,tv,urls:inviteUrls,studio,audioManifest});
     } catch (e) {
       res.writeHead(400);
       res.end(JSON.stringify({ error: e.message }));
@@ -467,6 +483,7 @@ const server = http.createServer(async (req, res) => {
     clearInterval(phaseTimer);
     throw error;
   }
+  await refreshInvite();
   return { port, urls, close };
 }
 
