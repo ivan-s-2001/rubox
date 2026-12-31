@@ -43,7 +43,7 @@ export function createTVNarration({ fetchAudio=fetch,createAudio=()=>new Audio()
       // with the short tail of a superseded optional cue (also reduced motion).
       if(retiring)await retiring.promise;
       if(token!==serial||ac.signal.aborted)return;
-      url=urls.createObjectURL(blob);audio=createAudio();audio.src=url;
+      url=urls.createObjectURL(blob);audio=createAudio();audio.src=url;if(Number.isFinite(status.playbackRate)&&status.playbackRate>=1&&status.playbackRate<=1.24)audio.shlyuzPlaybackRate=status.playbackRate;
       const a=audio;
       a.addEventListener('playing',()=>publish('started'),{once:true});
       a.addEventListener('ended',()=>{

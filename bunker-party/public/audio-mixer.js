@@ -1,5 +1,7 @@
+import {wireEnergeticVoice,voicePlaybackRate} from './voice-energetic.js';
+export {voicePlaybackRate};
 // Passive TV only: local assets/voice, one shared Web Audio output. No OS/browser/cloud synthesis.
-export const DEFAULT_AUDIO=Object.freeze({muted:false,master:95,music:80,ambience:0,sfx:100,voice:100,voiceSpace:66,voiceMetal:45,voicePresence:40});
+export const DEFAULT_AUDIO=Object.freeze({muted:false,master:95,music:80,ambience:0,sfx:100,voice:100,voiceSpace:66,voiceMetal:45,voicePresence:40,voiceTempo:100});
 export const BUS_MAX=Object.freeze({music:.42,ambience:.18,sfx:.65,voice:.95});
 export const DUCK=Object.freeze({music:.20,ambience:.12,sfx:.24,voice:1});
 export const VOICE_CORE_GAIN=.88;
@@ -344,7 +346,8 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const values=levels(),t=ctx.currentTime;
     ramp(master.gain,values.master,t,duration);
     for(const b of buses)ramp(nodes[b].gain,values[b],t,duration);
-    if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace,voiceProfile,settings.voiceMetal):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);if(voiceMix.presence)ramp(voiceMix.presence.gain,2.5*settings.voicePresence/100,t,duration);}
+    if(voiceMix?.energetic&&!voiceMix.fading)voiceMix.energetic.set(settings,t,duration);
+    else if(voiceMix&&!voiceMix.fading){const m=voiceMix.wet?voiceRoomMix(settings.voiceSpace,voiceProfile,settings.voiceMetal):{dry:1,band:0,wet:0,reflection:0};ramp(voiceMix.dry.gain,m.dry,t,duration);if(voiceMix.band)ramp(voiceMix.band.gain,m.band,t,duration);if(voiceMix.wet)ramp(voiceMix.wet.gain,m.wet,t,duration);if(voiceMix.reflection)ramp(voiceMix.reflection.gain,m.reflection,t,duration);if(voiceMix.presence)ramp(voiceMix.presence.gain,2.5*settings.voicePresence/100,t,duration);}
   }
   async function load(path){
     if(!path||!allowedPath.test(path)||!ctx||closed)return null;
@@ -546,7 +549,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     const a=makeAudio(),originalPlay=a.play.bind(a),originalPause=a.pause.bind(a);
     const owner=++voiceSeq;let source=null,active=false,serial=0,chain=[],tailTimer=0,fadeTimer=0;
     function wire(){
-      source??=ctx.createMediaElementSource(a);const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=voiceProfile==='legacy'?1:VOICE_CORE_GAIN;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null,presence=null;
+      source??=ctx.createMediaElementSource(a);if(!manifest.voiceProfile&&ctx.createOscillator&&ctx.createWaveShaper&&ctx.createDelay){const energetic=wireEnergeticVoice(ctx,source,nodes.voice);voiceMix={owner,energetic};return;}const dry=ctx.createGain(),sum=ctx.createGain();sum.gain.value=voiceProfile==='legacy'?1:VOICE_CORE_GAIN;source.connect(dry);dry.connect(sum);sum.connect(nodes.voice);chain=[dry,sum];let wet=null,band=null,reflection=null,presence=null;
       try{if(ctx.createConvolver&&ctx.createBuffer&&ctx.createBiquadFilter){
         const filter=(type,hz)=>{const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=hz;chain.push(f);return f;};
         const bh=filter('highpass',serviceVoice?175:250),bl=filter('lowpass',serviceVoice?5300:3500),peak=filter('peaking',serviceVoice?2100:1600);peak.gain.value=serviceVoice?1.8:2.4;peak.Q.value=1;band=ctx.createGain();chain.push(band);source.connect(bh);bh.connect(bl);bl.connect(peak);peak.connect(band);band.connect(sum);
@@ -557,11 +560,12 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       }}catch{for(const n of chain.slice(2))try{n.disconnect();}catch{}chain=chain.slice(0,2);wet=null;band=null;reflection=null;presence=null;if(serviceVoice){try{sum.disconnect();sum.connect(nodes.voice);}catch{}}}
       voiceMix={owner,dry,band,wet,reflection,presence};
     }
-    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}if(chain.length){try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];}if(activeVoice?.owner===owner)activeVoice=null;if(previewAudio===a)previewAudio=null;releaseVoice(owner);};
+    const cleanup=()=>{clearTimeout(tailTimer);clearTimeout(fadeTimer);tailTimer=fadeTimer=0;serial++;active=false;if(voiceMix?.owner===owner){voiceMix.energetic?.stop();for(const k of ['dry','band','wet','reflection'])try{if(voiceMix[k])voiceMix[k].gain.value=0;}catch{}voiceMix=null;}if(chain.length){try{source?.disconnect();}catch{}for(const n of chain)try{n.disconnect();}catch{}chain=[];}if(activeVoice?.owner===owner)activeVoice=null;if(previewAudio===a)previewAudio=null;releaseVoice(owner);};
     // Natural speech ending leaves the room response time to decay. Any explicit
     // pause/cancel still disconnects every node immediately, including tail.
     a.addEventListener('ended',()=>{
       if(activeVoice?.owner===owner)activeVoice.inTail=true;
+      if(voiceMix?.owner===owner&&voiceMix.energetic){tailTimer=setTimeout(cleanup,100);return;}
       if(!active||voiceMix?.owner!==owner||!voiceMix?.wet||(settings.voiceSpace<=0&&(!serviceVoice||settings.voiceMetal<=0))){cleanup();return;}
       fadeTimer=setTimeout(()=>{
         if(voiceMix?.owner!==owner)return;
@@ -581,7 +585,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       activeVoice={owner,preview,retire:()=>{cleanup();try{originalPause();}catch{}}};active=true;applyLevels(ATTACK_MS/1000); // current event tail ducks; never start new SFX during speech
       await wait(ATTACK_MS+15);
       if(closed||generation!==serial||!active||voiceOwner!==owner)throw Error('Реплика отменена');
-      try{return await originalPlay();}catch(e){if(generation===serial)cleanup();throw e;}
+      try{a.preservesPitch=true;const frozen=a.shlyuzPlaybackRate; a.playbackRate=Number.isFinite(frozen)&&frozen>=1&&frozen<=1.24?frozen:voicePlaybackRate(settings);return await originalPlay();}catch(e){if(generation===serial)cleanup();throw e;}
     };
     a.pause=()=>{cleanup();return originalPause();};
     // A public vote may finish before its optional announcement. Fade that
@@ -589,7 +593,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     a.fadeOut=async(ms=120)=>{
       if(!active||a.paused||a.ended||voiceMix?.owner!==owner)return;
       const mix=voiceMix,duration=Math.max(.06,Math.min(.18,ms/1000)),t=ctx.currentTime;
-      mix.fading=true;
+      mix.fading=true;mix.energetic?.fade(t,duration);
       for(const k of ['dry','band','wet','reflection'])if(mix[k])ramp(mix[k].gain,0,t,duration);
       await wait(duration*1000+12);
     };

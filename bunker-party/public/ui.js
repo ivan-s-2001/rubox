@@ -340,9 +340,9 @@ function narrationControl() {
   return btn("narration",art(n.enabled?"w02":"w03")+(n.enabled?"Выключить диктора":"Включить диктора"),"wide")+
     '<p class="hint voice-status" role="status">'+esc(narrationStatusText(n))+'</p>'+(ph==="lobby"?btn("narration-nicknames",art(n.nicknames?"w02":"w03")+(n.nicknames?"Озвучивать игровые имена: да":"Озвучивать игровые имена: нет"),"wide",n.nicknamesSupported===false)+"<p class=\"hint\">"+(n.nicknamesSupported===false?"В готовых записях нет игровых имён. Имена видны на экране.":"Произносятся короткие русские игровые имена; никакой передачи во внешние сервисы.")+"</p>":"");
 }
-const voiceFxDefaults={voiceSpace:66,voiceMetal:45,voicePresence:40};
-const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Громкость диктора",voiceSpace:"Пространство",voiceMetal:"Радио и металл",voicePresence:"Чёткость голоса"};
-const audioDescriptions={voiceSpace:"Гул и отражения бетонного убежища",voiceMetal:"Окрас старого громкоговорителя",voicePresence:"Подчёркивает разборчивость речи"};
+const voiceFxDefaults={voiceTempo:100,voicePresence:40,voiceMetal:45,voiceSpace:66};
+const audioLabels={master:"Общая громкость",music:"Музыка",ambience:"Окружение",sfx:"Эффекты",voice:"Громкость диктора",voiceTempo:"Темп речи",voicePresence:"Глубина",voiceMetal:"Металлический тембр",voiceSpace:"Пространство"};
+const audioDescriptions={voiceTempo:"От исходного темпа до ускорения на 24%",voicePresence:"Понижает тембр голоса, не меняя темп",voiceMetal:"Роботизированный окрас громкоговорителя",voiceSpace:"Короткие отражения и объём"};
 let audioPending={},audioSendTimer=0;
 function audioValue(id){return audioPending[id]??v.audioSettings?.[id]??voiceFxDefaults[id]??100;}
 function audioSlider(id){const label=audioLabels[id],value=audioValue(id),fx=Object.hasOwn(voiceFxDefaults,id);
@@ -374,7 +374,7 @@ function audioControl(){
   const fxAvailable=v.audioChannels?.voice===true,p=previewState();
   return '<section class="audio-controls"><h3>Звук телевизора</h3>'+btn("audio-mute",art(a.muted?"sys02":"sys01")+(a.muted?"Включить звук":"Выключить звук"),"wide")+
     Object.keys(audioLabels).filter(id=>!Object.hasOwn(voiceFxDefaults,id)&&(id==="master"||v.audioChannels?.[id])).map(audioSlider).join("")+
-    (fxAvailable?'<section class="voice-fx"><h3>Обработка голоса</h3><p class="hint">Настройте голос Дежурного без изменения записи.</p>'+
+    (fxAvailable?'<section class="voice-fx"><h3>Обработка голоса</h3><p class="hint">Настройте темп и обработку Дежурного без изменения исходной записи.</p>'+
       Object.keys(voiceFxDefaults).map(audioSlider).join("")+
       '<div class="voice-fx-presets">'+btn("audio-fx:dry","Чистый голос","wide")+btn("audio-fx:default","По умолчанию","wide")+'</div>'+
       (ph==="lobby"?btn("audio-preview",p.label,"wide",p.disabled)+'<p class="hint audio-preview-hint" role="status">'+p.hint+'</p>':'<p class="hint">Изменения действуют сразу. Проба голоса доступна в лобби.</p>')+'</section>':'')+
@@ -1364,7 +1364,7 @@ document.onclick = (e) => {
     case "audio-fx":
       if(!boss||!v.audioSettings||!v.audioChannels?.voice)return;
       if(x!=="dry"&&x!=="default")return;
-      Object.assign(audioPending,x==="dry"?{voiceSpace:0,voiceMetal:0,voicePresence:0}:voiceFxDefaults);
+      Object.assign(audioPending,x==="dry"?Object.fromEntries(Object.keys(voiceFxDefaults).map(id=>[id,0])):voiceFxDefaults);
       for(const el of modal.querySelectorAll('input[data-audio-level]'))if(Object.hasOwn(voiceFxDefaults,el.dataset.audioLevel)){el.value=audioPending[el.dataset.audioLevel];const out=el.closest("label")?.querySelector("output");if(out)out.value=el.value+"%";}
       queueAudioSettings({},true);return;
     case "audio-preview":

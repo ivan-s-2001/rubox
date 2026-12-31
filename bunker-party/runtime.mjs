@@ -20,7 +20,7 @@ import { createBankTTS, readPCM16 } from "./voice-bank.mjs";
 import { createHybridTTS } from "./hybrid-tts.mjs";
 import { createVoiceGate } from "./voice-gate.mjs";
 import {DUTY_PREVIEW_TEXT} from "./duty-preview-text.mjs";
-import {DEFAULT_AUDIO,validatedAudioPatch} from "./public/audio-mixer.js";
+import {DEFAULT_AUDIO,validatedAudioPatch,voicePlaybackRate} from "./public/audio-mixer.js";
 import {AUDIO_MANIFEST} from "./public/audio-manifest.js";
 
 // The CLI, packaged desktop and transport tests all use this exact server.
@@ -65,6 +65,9 @@ const audioPreviewAvailable=Boolean(bank?.split?.(DUTY_PREVIEW_TEXT));
 const autoHost=autoVoice||(!liveVoice&&Boolean(studio));
 if(autoVoice)tts.setEnabled(true,true);
 const voiceGate=createVoiceGate(voiceGateOptions);
+// The receipt gate uses the same server-selected speed as the TV. Freeze per
+// cue, independent of slider changes and untrusted receipt payloads.
+let playbackCueId=null,playbackRate=1;
 const narrator=createNarrator({enabled:autoHost,natural:true,completionDriven:true,selector,studioCatalog:studio,onCue:c=>{
   const v=view(s,null);
   const outdated=(c.cueKey==="bunker.ability.used"&&!v.abilityEvents?.some(e=>e.id===c.publicEventId&&e.round===v.round))||(c.cueKey==="bunker.discussion.ready"&&!(v.eligible>0&&v.submitted===v.eligible));
@@ -72,6 +75,7 @@ const narrator=createNarrator({enabled:autoHost,natural:true,completionDriven:tr
   const fallbackText=c.fallbackText;
   const text=bank?.line?.(c.cueKey,v,naturalText,fallbackText,c.cardVoice,c.fallbackText) ??
     (bank&&!liveVoice&&!bank.split(naturalText)?fallbackText||naturalText:naturalText);
+  playbackCueId=c.id;playbackRate=voicePlaybackRate(audioSettings);
   const offered=!outdated&&tts.offer({...c,text,fallbackText});voiceGate.begin(c,offered);
   // No stuck queue if bank/worker refuses a cue or an old discussion event is no longer visible.
   if(!offered)queueMicrotask(()=>{if(narrator.snapshot().cue?.id===c.id)finishVoice({id:c.id,phaseId:c.phaseId,key:c.cueKey,reason:outdated?"outdated":"unavailable"});});
@@ -89,14 +93,14 @@ const tvVoiceProjection=()=>{
   const truncated=full.length>340?full.slice(0,337).replace(/\s+\S*$/u,"")+"…":full;
   model.cue={...c,text:truncated,spokenText:full,...(full!==c.spokenText?{commentText:undefined}:{})};
  }
- return {narrator:model,narration:audio};
+ return {narrator:model,narration:c&&c.id===playbackCueId?{...audio,playbackRate}:audio};
 };
 let durationId=null,durationMs=null,announcementPhase=null,announcementAt=0;
 function durationOf(status){
   if(!status?.mediaId)return null;
   if(durationId===status.mediaId)return durationMs;
   durationId=status.mediaId;durationMs=null;
-  try{const wav=tts.media(status.mediaId,{tv:true}),pcm=readPCM16(wav);durationMs=1000*pcm.pcm.length/(2*pcm.rate);}catch{}
+  try{const wav=tts.media(status.mediaId,{tv:true}),pcm=readPCM16(wav);durationMs=1000*pcm.pcm.length/(2*pcm.rate*(status.cueId===playbackCueId?playbackRate:1));}catch{}
   return durationMs;
 }
 function releaseAnnouncement(){
