@@ -1,0 +1,23 @@
+name: Download page browser QA
+on:
+  push:
+    branches: [gh-pages]
+    paths: ['index.html','art/**','.github/workflows/landing-qa.yml','qa-landing.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-audit --no-fund playwright
+      - run: npx playwright install chromium --with-deps
+      - run: |
+          python3 -m http.server 9876 >/tmp/shlyuz-pages.log 2>&1 &
+          node qa-landing.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Download-page-visual-QA
+          path: qa-output/
