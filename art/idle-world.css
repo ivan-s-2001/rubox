@@ -1,0 +1,9 @@
+@keyframes rock{0%,100%{rotate:-2deg}50%{rotate:2.5deg}}
+@keyframes wig{0%,100%{rotate:-6deg}50%{rotate:7deg}}
+@keyframes tic{0%,100%{rotate:-15deg}50%{rotate:16deg}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@keyframes swing{0%,100%{rotate:-5deg}50%{rotate:6deg}}
+@keyframes fan{to{rotate:360deg}}
+@keyframes lamp{0%,100%{opacity:.45}50%{opacity:.98}}
+@keyframes drift{from{translate:0 34px;opacity:0}20%,85%{opacity:.68}to{translate:72px -185px;opacity:0}}
+@keyframes rays{from{rotate:-1.6deg}to{rotate:1.6deg}}
