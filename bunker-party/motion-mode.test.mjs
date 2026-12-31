@@ -28,8 +28,21 @@ test('explicit URL and local preference override native fallback; auto honors re
   const h=harness(opts);h.api.observe(h.stage,'vote');assert.equal(h.stage.dataset.motion,result);
  }
 });
-test('monitor pauses outside heavy TV phases and hidden windows; phone never runs monitor',()=>{
- const h=harness();h.api.observe(h.stage,'lobby');assert.equal(h.pending(),0);
- h.api.observe(h.stage,'vote');assert.equal(h.pending(),1);h.document.hidden=true;h.visibility();assert.equal(h.pending(),0);h.document.hidden=false;h.visibility();assert.equal(h.pending(),1);h.api.observe(h.stage,'reveal');assert.equal(h.pending(),0);
+test('monitor calibrates light scenes, pauses hidden windows; phone never runs monitor',()=>{
+ const h=harness();h.api.observe(h.stage,'lobby');assert.equal(h.pending(),1);
+ h.api.observe(h.stage,'vote');assert.equal(h.pending(),1);h.document.hidden=true;h.visibility();assert.equal(h.pending(),0);h.document.hidden=false;h.visibility();assert.equal(h.pending(),1);h.api.observe(h.stage,'reveal');assert.equal(h.pending(),1);
  assert.equal(harness({url:'http://127.0.0.1/'}).api,undefined);
+});
+
+test('120Hz observed cadence detects sustained fallback to 60Hz without forcing a frame rate',()=>{
+ const h=harness();h.api.observe(h.stage,'lobby');h.tick(8.33,190);
+ assert.ok(h.api.observedPeriodMs>=8&&h.api.observedPeriodMs<9);
+ h.api.observe(h.stage,'discussion');h.tick(16.7,210);
+ assert.equal(h.stage.dataset.motion,'light');
+});
+test('a normal 60Hz display is not penalized for stable 60Hz callbacks',()=>{
+ const h=harness();h.api.observe(h.stage,'lobby');h.tick(16.7,350);
+ assert.ok(h.api.observedPeriodMs>16&&h.api.observedPeriodMs<18);
+ h.api.observe(h.stage,'discussion');h.tick(16.7,210);
+ assert.equal(h.stage.dataset.motion,'full');
 });

@@ -2,7 +2,7 @@ name: Shlyuz live frame-budget benchmark
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/shlyuz-motion-budget.yml']
+    paths: ['.github/workflows/shlyuz-motion-budget.yml','bunker-party/public/motion-mode.js','bunker-party/public/ui.js','bunker-party/public/approved-prototype.css']
   workflow_dispatch:
 permissions:
   contents: read

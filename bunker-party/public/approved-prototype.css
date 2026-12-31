@@ -169,6 +169,13 @@ body.tv.approved-ui main{display:block!important;position:absolute!important;ins
 .approved-stage[data-motion=light]:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot *:not(.title,.approved-slip,.approved-tally-fill,.in-flight):not(.sl-actor:not(.sl-compact)):not(.sl-actor:not(.sl-compact) *){animation:none!important}
 .approved-stage[data-motion=light]:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot .shade:after{mask-image:none!important;opacity:.1}
 .approved-stage[data-motion=light]:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot .sl-actor[data-mood=offline]{filter:none}
+
+/* Keep room artwork in a bounded paint area. The fast tier retains lighting,
+   silhouette and particles but avoids a full-canvas mask and moving light cone. */
+.approved-stage .approved-room-backdrop{contain:paint}
+.approved-stage[data-motion=light] .approved-room-backdrop [data-art^="wall-"] .dot{mask-image:none!important;opacity:.13!important}
+.approved-stage[data-motion=light] .approved-room-backdrop .approved-room-rays{animation:none!important}
+.approved-stage[data-motion=light] .approved-room-backdrop .ambient-extra{animation:none!important;opacity:.35!important}
 .approved-stage .approved-transition{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none}
 .approved-stage #emoji.scene-reactions{
  position:absolute!important;left:1252px!important;top:211px!important;width:300px!important;height:443px!important;

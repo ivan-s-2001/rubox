@@ -159,7 +159,7 @@ return place(art('microphone',130,232,box(57,130,17,97,bg(I))+box(4,67,122,108,'
 
 
 
-function motes(n=29,lively=12){return many(n,i=>disc(i*97%1600,140+i*241%934,3+i%5,3+i%5,'#ffecb3',i<lively?anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`):'opacity:.35;'))}
+function motes(n=29,lively=12){return many(n,i=>disc(i*97%1600,140+i*241%934,3+i%5,3+i%5,'#ffecb3',i<lively?anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`):'opacity:.35;','',i<6?'ambient-mote':'ambient-mote ambient-extra'))}
 function room(color='blue'){
 let red=color=='red',teal=color=='green',gol=color=='gold'
 let hi=red?'#ff4331':teal?'#5affc2':gol?'#ffba43':'#85e7f7',low=red?'#671626':teal?'#123e3c':gol?'#743922':'#213950',deep=red?'#230f1b':'#101320'
@@ -175,9 +175,9 @@ box(12,75,56,781,'background:linear-gradient(90deg,#090b12,#343043 48%,#151826 7
 box(-124,520,287,389,'transform:skewY(9deg);border:10px solid #0a0a13;background:#151725;border-radius:20px;',many(5,j=>box(130,24+j*39,115,22,'background:#0b0c13;',many(4,k=>disc(13+k*26,11,11,11,j+k==3?hi:'#454352')))))+
 box(102,131,84,55,'',alarm(hi)) ))
 let light=all('',`background:radial-gradient(ellipse at 50% 0%,${hi}29,transparent 68%);`)+
-box(195,-8,1210,942,'transform-origin:50% 0;animation:rays 4.1s alternate ease-in-out infinite;',all('',`background:linear-gradient(${hi}40,${hi}09 85%,transparent);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);`))+
+box(195,-8,1210,942,'transform-origin:50% 0;animation:rays 4.1s alternate ease-in-out infinite;',all('',`background:linear-gradient(${hi}40,${hi}09 85%,transparent);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);`),'approved-room-rays')+
 box(694,-46,212,90,'border-radius:0 0 18px 18px;background:#151520;'+bk,disc(101,85,195,27,P,'box-shadow:0 12px 88px 23px '+hi+'55;'))
-return all(fullArt('wall-'+color,wall)+fullArt('pipes',pipes)+fullArt('beam',light)+motes(),bg(deep))}
+return div('full approved-room-backdrop',fullArt('wall-'+color,wall)+fullArt('pipes',pipes)+fullArt('beam',light)+motes(),bg(deep),'data-approved-room="'+esc(color)+'"')}
 function alarm(hi=R){
 return box(0,0,84,52,bk+'border-radius:39px 39px 4px 4px;background:linear-gradient(85deg,#c0321e,#ff8055 52%,#e03a1c);',
 box(11,7,17,26,'background:#ffe5a9;border-radius:43%;')+box(-14,38,100,21,bk+bg('#575264'))+disc(38,23,58,51,hi,'box-shadow:0 0 45px 19px '+hi+';'+anim('lamp .72s infinite')))}

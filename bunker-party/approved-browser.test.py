@@ -43,6 +43,14 @@ try:
       if role=='tv':
        assert not m['private'],(key,'private marker leaked');assert m['boxW']>0 and m['boxH']>0,(key,'empty stage',m)
        assert m['scrollH']<=h+2,(key,'TV overflows',m)
+       if st['tag']=='reveal-choose-1':
+        page.evaluate("()=>{window.roomRetentionProbe=document.querySelector('.approved-room-backdrop');}")
+        assert page.evaluate("()=>!!window.roomRetentionProbe"),key
+       if st['tag'] in ('reveal-announce-1','reveal-speak-1'):
+        assert page.evaluate("()=>window.roomRetentionProbe===document.querySelector('.approved-room-backdrop')"),(key,'same-room backdrop replaced')
+       if st['tag']=='reveal-speak-1':
+        assert page.evaluate("""()=>{const stage=document.querySelector('.approved-stage'),body=document.body;const observer=new MutationObserver(()=>{});observer.observe(body,{attributes:true});observer.observe(stage,{attributes:true});render(false);const count=observer.takeRecords().length;observer.disconnect();return count===0}"""),(key,'identical public view invalidated body/stage')
+
       checks.append({'key':key,'metrics':m})
       if party['audience']=='family' and not party['winter'] and w in (1280,390) and actual==role and st['tag'] in ('lobby-ready','intro-catastrophe','intro-shelter','round-1','reveal-choose-1','reveal-announce-1','discussion-1','vote-3','final'):
        page.screenshot(path=str(SHOTS/f'{role}-{party["n"]}-{st["tag"]}.jpg'),type='jpeg',quality=84,full_page=role=='phone')

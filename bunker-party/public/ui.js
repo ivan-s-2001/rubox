@@ -854,9 +854,36 @@ function patchTV(parent, incoming) {
    The original phone controls, sessions, voice gates and server remain authoritative. */
 let approvedShotKey="",approvedShotMarkup="",approvedFinalKey="",approvedFinalBeat="",approvedFinalPage=0,
     approvedFinalTimer=0,approvedTransitionTimer=0;
-function approvedFit(){
-  const stage=main.querySelector(".approved-stage");
-  if(stage)stage.style.setProperty("--approved-tv-scale",String(Math.min(innerWidth/1600,innerHeight/900)));
+function approvedFit(stage=main.querySelector(".approved-stage")){
+  if(!stage)return;
+  const scale=String(Math.min(innerWidth/1600,innerHeight/900));
+  if(stage.style.getPropertyValue("--approved-tv-scale")!==scale)stage.style.setProperty("--approved-tv-scale",scale);
+}
+// The room artwork is deterministic and independent of public game facts.
+// Reuse it across cuts only if its full drawing matches, preserving ambient
+// animation phase and avoiding another large background rasterization.
+function approvedSwapShot(stage,content){
+  const old=stage.querySelector(":scope > .approved-shot");
+  if(!old){stage.innerHTML=content;return;}
+  const temp=document.createElement("template");temp.innerHTML=content;
+  const next=temp.content.firstElementChild;
+  const oldScene=old.querySelector(":scope > .approved-narrator-scene")||old;
+  const nextScene=next.querySelector(":scope > .approved-narrator-scene")||next;
+  const room=oldScene.firstElementChild,fresh=nextScene.firstElementChild;
+  if((oldScene===old)!==(nextScene===next)||!room?.dataset.approvedRoom||
+    room.dataset.approvedRoom!==fresh?.dataset.approvedRoom||room.outerHTML!==fresh.outerHTML){
+    stage.replaceChildren(temp.content);return;
+  }
+  for(const node of [...oldScene.childNodes])if(node!==room)node.remove();
+  for(const node of [...nextScene.childNodes])if(node!==fresh)oldScene.append(node);
+  if(oldScene!==old){
+    for(const node of [...old.childNodes])if(node!==oldScene)node.remove();
+    for(const node of [...next.childNodes])if(node!==nextScene)old.append(node);
+  }
+  for(const node of [...stage.childNodes])if(node!==old)node.remove();
+  for(const node of [...temp.content.childNodes])if(node!==next)stage.append(node);
+  // Only the shot entrance restarts; art/ambient timelines remain untouched.
+  if(old.style.animation){old.style.removeProperty("animation");void old.offsetWidth;}
 }
 function approvedTransitionKind(oldKey){
   if(tvCurrentAbility())return "bang";
@@ -909,19 +936,21 @@ function renderApprovedTV(){
     voteConstraintText:voteConstraintText(),ability:tvCurrentAbility(),finalBeat:approvedFinalBeat,finalPage:approvedFinalPage};
   const html=api.render(v,ctx);
   if(html==null)return false;
-  document.body.classList.add("approved-ui");
+  if(!document.body.classList.contains("approved-ui"))document.body.classList.add("approved-ui");
   const key=[v.gameId||"lobby",v.phaseId,v.phase,v.introBeat,v.rulesGuide?.page,v.activeId,v.speakerStage,ctx.ability?.id,approvedFinalBeat,approvedFinalPage].join("|");
   const changed=approvedShotKey!==key;
   let stage=main.querySelector(".approved-stage");
   if(!stage){main.innerHTML='<section id="approved-stage" class="approved-stage" data-approved-stage role="img"></section>';stage=main.firstElementChild;}
-  stage.setAttribute("aria-label",labels[v.introBeat||ph]||"Шлюз");
-  stage.dataset.phase=v.phase;
+  const stageLabel=labels[v.introBeat||ph]||"Шлюз";
+  if(stage.getAttribute("aria-label")!==stageLabel)stage.setAttribute("aria-label",stageLabel);
+  if(stage.dataset.phase!==v.phase)stage.dataset.phase=v.phase;
+  approvedFit(stage);
   window.ShlyuzMotion?.observe(stage,v.phase);
   const content='<div class="approved-shot">'+html+'</div><span class="broadcast-instruction approved-stage-caption" data-base-text=""></span>';
   if(changed||!stage.firstElementChild){
     clearTimeout(approvedTransitionTimer);
     const prev=approvedShotKey;
-    stage.innerHTML=content;
+    approvedSwapShot(stage,content);
     tvShotOpened=performance.now();
     approvedShotKey=key;approvedShotMarkup=html;
     if(prev&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -937,13 +966,14 @@ function renderApprovedTV(){
     const shot=stage.querySelector(".approved-shot");patchTV(shot,temp.content.firstElementChild);
     // Only sync the live caption via syncNarration; do not restart audio on every poll.
   }
-  approvedFit();scheduleApprovedFinal();
-  $("#announce").textContent=labels[v.introBeat||ph]||"Шлюз";
+  scheduleApprovedFinal();
+  const announce=$("#announce");if(announce.textContent!==stageLabel)announce.textContent=stageLabel;
   clock();
   return true;
 }
 function render(keep = false) {
-  window.ShlyuzApproved?.setContentArt?.(v.contentArt,v.scenarioCatalog,v.contentAvatars,v.players||v.roster);
+  // The TV bridge already installs these registries once for every view.
+  if(!v.tv)window.ShlyuzApproved?.setContentArt?.(v.contentArt,v.scenarioCatalog,v.contentAvatars,v.players||v.roster);
   if(v.tv&&network>=v.urls.length)network=0;
   ph = v.phase;
   ps = v.players || v.roster;
@@ -951,8 +981,9 @@ function render(keep = false) {
   boss = v.mine && v.mine === v.leader;
   sc = v.scenario;
   if(v.tv)syncTVAbilityQueue();
-  document.body.className = (v.tv ? "tv" : "phone") + " " + ph;
-  if(v.tv){if(renderApprovedTV())return;main.innerHTML="<h1>Шлюз</h1><p>Ожидание обновления игрового состояния.</p>";return;}
+  const layoutClass=(v.tv?"tv":"phone")+" "+ph+(v.tv&&document.body.classList.contains("approved-ui")?" approved-ui":"");
+  if(document.body.className!==layoutClass)document.body.className=layoutClass;
+  if(v.tv){if(renderApprovedTV())return;document.body.classList.remove("approved-ui");main.innerHTML="<h1>Шлюз</h1><p>Ожидание обновления игрового состояния.</p>";return;}
   // The CSS scene owns its backdrop; no raster preload or background image.
   $("#scene").style.backgroundImage = "";
   $("#scene").dataset.id="approved-css";
