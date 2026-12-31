@@ -15,6 +15,9 @@ class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=srv.serve_forever,daemon=True).start();URL=f'http://127.0.0.1:{srv.server_port}'
 out=[];errors=[]
+report=ROOT.parent/f'motion-budget-{N}-{W}.json'
+def save(complete=False):
+ report.write_text(json.dumps({'method':'actual headless Chromium, SwiftShader, normal rAF or diagnostic uncapped; NOT physical 120 Hz FPS; 8.33ms is a target budget only','rows':out,'errors':errors,'complete':complete},indent=2))
 args=['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
 scenes=['story-ballot','story-results','expulsion-ballot','elimination','final']
 def summarize(js):
@@ -47,9 +50,10 @@ try:
      after=metrics();deltas={k:round((after[k]-before.get(k,0))*1000 if k.endswith('Duration') else after[k]-before.get(k,0),3) for k in ['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','LayoutCount','RecalcStyleCount'] if k in after}
      repeat=page.evaluate("""()=>{let t=[],m=0;const node=document.querySelector('.approved-shot'),w=new MutationObserver(()=>{});w.observe(node,{subtree:true,attributes:true,childList:true,characterData:true});for(let i=0;i<8;i++){const start=performance.now();render(false);t.push(performance.now()-start);m+=w.takeRecords().length;}w.disconnect();t.sort((a,b)=>a-b);return{median:t[4],max:t[7],mutations:m,retained:document.querySelector('.approved-shot')===node}}""")
      row={'players':N,'viewport':[W,H],'cadence':cadence,'tier':tier,'scene':scene,'coldReadyMs':coldMs if scene=='story-ballot' else None,'raf':result,'browserMetrics':deltas,'sameSnapshotRender':repeat}
-     out.append(row);print(json.dumps(row),flush=True)
+     out.append(row);save();print(json.dumps(row),flush=True)
     page.close()
    browser.close()
 finally:
- srv.shutdown();(ROOT.parent/f'motion-budget-{N}-{W}.json').write_text(json.dumps({'method':'actual headless Chromium, SwiftShader, normal rAF or diagnostic uncapped; NOT physical 120 Hz FPS; 8.33ms is a target budget only','rows':out,'errors':errors},indent=2))
+ srv.shutdown();save(len(out)==20 and not errors)
 assert not errors,errors[:5]
+assert len(out)==20, f'Incomplete benchmark: {len(out)}/20 measurements'

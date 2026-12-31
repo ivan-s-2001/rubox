@@ -891,8 +891,23 @@ function approvedSwapShot(stage,content){
     room.dataset.approvedRoom!==fresh?.dataset.approvedRoom||!room.isEqualNode(fresh)){
     stage.replaceChildren(temp.content);return false;
   }
-  for(const node of [...oldScene.childNodes])if(node!==room)node.remove();
-  for(const node of [...nextScene.childNodes])if(node!==fresh)oldScene.append(node);
+  // The bunker plan and decision cards are the same physical objects during
+  // preparation and voting. Retain only byte-equivalent, explicitly keyed
+  // public artwork, in its existing order; never preserve changed effects.
+  const storyKey=node=>node.nodeType===Node.ELEMENT_NODE?
+    (node.hasAttribute('data-story-field')?'field':node.hasAttribute('data-story-option')?'option:'+node.dataset.storyOption:''):'';
+  const previous=new Map([...oldScene.children].map(node=>[storyKey(node),node]).filter(([key])=>key));
+  const stable=new Map([...nextScene.children].map(node=>[storyKey(node),node]).filter(([key,node])=>key&&previous.get(key)?.isEqualNode(node)));
+  const before=[...previous.keys()].filter(key=>stable.has(key));
+  if(before.join('\0')!==[...stable.keys()].join('\0'))stable.clear();
+  const retained=new Set([...stable.keys()].map(key=>previous.get(key)));
+  for(const node of [...oldScene.childNodes])if(node!==room&&!retained.has(node))node.remove();
+  let anchor=room.nextSibling;
+  for(const node of [...nextScene.childNodes])if(node!==fresh){
+    const key=storyKey(node);
+    if(stable.has(key)){anchor=previous.get(key).nextSibling;continue;}
+    oldScene.insertBefore(node,anchor);
+  }
   if(oldScene!==old){
     // Keep an unchanged radio cue attached while foreground props change.
     // Replacing its bubble would replay the entrance during the same sentence.

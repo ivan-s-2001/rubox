@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent
 PARTIES=json.loads(subprocess.check_output(['node','rebrand-fixtures.mjs'],cwd=ROOT,text=True))
 BALLOTS=json.loads(subprocess.check_output(['node','scene-ballot-fixtures.mjs'],cwd=ROOT,text=True))
+CONTRIBUTION=json.loads(subprocess.check_output(['node','asset-perf-fixtures.mjs','--contribution'],cwd=ROOT,text=True))
 class H(SimpleHTTPRequestHandler):
  def __init__(self,*x,**k):super().__init__(*x,directory=str(ROOT/'public'),**k)
  def do_GET(self):
@@ -92,6 +93,14 @@ try:
    page.wait_for_function("()=>document.querySelectorAll('.approved-slip.in-flight').length===0",timeout=5000)
    assert page.evaluate("()=>firstSlip.isConnected&&document.querySelectorAll('.approved-slip').length===v.submitted"),party['n']
    checks.append({'key':['continuous-ballot',party['n']],'metrics':{'stableLaunch':True,'settled':True}})
+   if party['n']==16:
+    # The genuine deterministic engine route offers an opened inventory
+    # card, then enters the vote. The map and alternatives stay on-screen.
+    feed(CONTRIBUTION['story-prepare']);page.evaluate('d=>{v=d;render(false)}',state)
+    assert page.evaluate("""()=>{window.storyPlan=document.querySelector('[data-story-field]');window.storyOptions=[...document.querySelectorAll('[data-story-option]')];return !!storyPlan&&storyOptions.length>1&&v.phase==='story-prepare'}""")
+    feed(CONTRIBUTION['story-prepared-vote']);page.evaluate('d=>{v=d;render(false)}',state)
+    assert page.evaluate("""()=>{const options=[...document.querySelectorAll('[data-story-option]')];return v.phase==='story-vote'&&storyPlan===document.querySelector('[data-story-field]')&&options.length===storyOptions.length&&options.every((e,i)=>e===storyOptions[i])&&document.querySelectorAll('[data-story-voter]').length===16}"""),'map/options recreated on entering a live story ballot'
+    checks.append({'key':['continuous-story',party['n']],'metrics':{'stablePlan':True,'stableOptions':True}})
    page.close()
   # Inspect every native drawing at once, with animation frozen at its
   # resting pose. Use the same shipped script and styles as the controller.

@@ -9,24 +9,32 @@
   if(!modes.includes(chosen))chosen='auto';
   const lowHint=params.get('motionGpu')==='software';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let mode='full',stage=null,phase='',frame=0,last=0,start=0,windowStart=0,slowWindows=0,samples=[],cadence=0;
+  let mode='full',stage=null,phase='',frame=0,last=0,start=0,windowStart=0,slowWindows=0,samples=[],cadence=0,lastCallback=0,stallCount=0,lastStall=-Infinity;
   function cancel(resetSlow=true){if(frame)cancelAnimationFrame(frame);frame=0;last=0;samples=[];if(resetSlow)slowWindows=0;}
   function apply(value){mode=value;if(stage&&stage.dataset.motion!==value)stage.dataset.motion=value;cancel();}
   function reset(){
     // Auto is latched once genuine sustained slowness is detected.
     // Re-entering auto explicitly is the only reset within the session.
-    cadence=0;
+    cadence=0;stallCount=0;lastStall=-Infinity;
     apply(chosen==='auto'?(lowHint||reduced.matches?'light':'full'):chosen);
     begin();
   }
   function begin(){
     if(frame||!stage||document.hidden||chosen!=='auto'||mode!=='full'||!monitored.has(phase))return;
-    start=performance.now();last=0;windowStart=start+400;samples=[];
+    start=performance.now();last=0;lastCallback=start;windowStart=start+400;samples=[];
     frame=requestAnimationFrame(tick);
   }
   function tick(now){
     frame=0;
     if(document.hidden||chosen!=='auto'||mode!=='full'||!monitored.has(phase))return;
+    const wall=performance.now(),gap=wall-lastCallback;lastCallback=wall;
+    // Cold shader/raster work can block the very first callback. A single
+    // expensive cut is tolerated; two severe visible stalls in a short span
+    // mean full motion is unsuitable even if steady-state frames recover.
+    if(gap>=400){
+      stallCount=wall-lastStall<=45000?stallCount+1:1;lastStall=wall;
+      if(stallCount>=2){apply('light');return;}
+    }
     const delta=last?now-last:0;last=now;
     // Ignore the first transition paint. Use repeated slow windows, not a single stall.
     if(now>start+400&&delta>0&&now-delta>=start+400){
@@ -61,7 +69,7 @@
     try{const u=new URL(location.href);u.searchParams.delete('motion');history.replaceState(null,'',u)}catch{}
     reset();
   }
-  document.addEventListener('visibilitychange',()=>{cancel();begin();});
+  document.addEventListener('visibilitychange',()=>{stallCount=0;lastStall=-Infinity;cancel();begin();});
   reduced.addEventListener('change',()=>{if(chosen==='auto'&&reduced.matches)apply('light');});
   window.ShlyuzMotion=Object.freeze({observe,select,get preference(){return chosen},get effective(){return mode},get observedPeriodMs(){return cadence||null}});
   reset();

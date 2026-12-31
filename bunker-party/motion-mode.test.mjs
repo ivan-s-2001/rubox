@@ -46,3 +46,18 @@ test('a normal 60Hz display is not penalized for stable 60Hz callbacks',()=>{
  h.api.observe(h.stage,'discussion');h.tick(16.7,210);
  assert.equal(h.stage.dataset.motion,'full');
 });
+
+
+test('auto tolerates one costly cut but reduces motion after repeated visible stalls',()=>{
+ const h=harness();h.api.observe(h.stage,'story-vote');h.tick(1100);h.tick(16.7,100);
+ assert.equal(h.stage.dataset.motion,'full');
+ h.api.observe(h.stage,'vote');h.tick(650);
+ assert.equal(h.stage.dataset.motion,'light');assert.equal(h.pending(),0);
+ h.api.select('full');h.tick(1000,4);assert.equal(h.stage.dataset.motion,'full');
+});
+test('background time and old isolated stalls do not trigger light motion',()=>{
+ const h=harness();h.api.observe(h.stage,'lobby');h.tick(1100);h.document.hidden=true;h.visibility();h.tick(60000);
+ h.document.hidden=false;h.visibility();h.tick(800);h.tick(16.7,100);
+ assert.equal(h.stage.dataset.motion,'full');
+ h.tick(16.7,2800);h.api.observe(h.stage,'vote');h.tick(700);assert.equal(h.stage.dataset.motion,'full');
+});
