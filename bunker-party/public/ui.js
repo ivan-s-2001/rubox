@@ -916,6 +916,7 @@ function renderApprovedTV(){
   if(!stage){main.innerHTML='<section id="approved-stage" class="approved-stage" data-approved-stage role="img"></section>';stage=main.firstElementChild;}
   stage.setAttribute("aria-label",labels[v.introBeat||ph]||"Шлюз");
   stage.dataset.phase=v.phase;
+  window.ShlyuzMotion?.observe(stage,v.phase);
   const content='<div class="approved-shot">'+html+'</div><span class="broadcast-instruction approved-stage-caption" data-base-text=""></span>';
   if(changed||!stage.firstElementChild){
     clearTimeout(approvedTransitionTimer);

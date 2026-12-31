@@ -18,7 +18,7 @@ function face(idx,view='main',mood=approvedMoods[idx]||'idle'){
  if(i>=16){const custom=approvedCustomAvatar(i+1,view);if(custom)return custom;i=i%16}
  const variant=approvedAvatarSlots[i],t=variant.tone,j=variant.family,m=j%2==0?1:-1,simp=view==='mini',glass=j===1||j===4,angry=j===2||j===6
  const pair=fn=>many(2,k=>fn(k?1:-1,k))
- const motion=sequence=>simp?'':anim(sequence)
+ const motion=sequence=>simp||view==='compact'?'':anim(sequence)
  const beat=(name,c,x=100,y=92)=>all(c,`transform-origin:${x}px ${y}px;`+
    (name==='blink'&&mood!=='offline'&&mood!=='surprised'?motion('blink var(--sl-blink) var(--sl-delay) infinite'):''),'sl-'+name)
  const ear=(x,r,h=54,w=51,y=57)=>center(x,y,w,h,bg(t)+bk+rot(r)+'border-radius:65% 35% 45% 28%;box-shadow:inset 0 0 0 9px '+t+',inset 0 0 0 30px #4c263a;')
@@ -64,7 +64,7 @@ function face(idx,view='main',mood=approvedMoods[idx]||'idle'){
   beat('respirator',disc(100,142,77,69,'#343343',bk,disc(32,28,46,45,'repeating-linear-gradient(0deg,#96959c 0 4px,#26202d 5px 10px)',bk,'','sl-grill'))+many(2,k=>disc(49+k*102,146,40,39,t,bk,disc(14,14,16,16,I))),100,142)
  const mask=beat('expression',ears+cheeks+phones+band+eyes+brows+hat+mouth,100,141)
  const key='head-'+String(i+1).padStart(2,'0')+(simp?'-mini':'')
- return div('full sl-actor'+(simp?' sl-mini':''),fullArt(key,mask),
+ return div('full sl-actor'+(simp?' sl-mini':view==='compact'?' sl-compact':''),fullArt(key,mask),
   motion('headbob var(--sl-bob) ease-in-out var(--sl-delay) infinite alternate')+`--sl-delay:${-i*.29}s;--sl-gaze:${-i*.3}s;--sl-blink:${3.4+i*.18}s;--sl-bob:${.81+i*.039}s;--sl-pace:${2.78+(i*7%13)*.11}s;`,
   'data-actor="'+(i+1)+'" data-mood="'+(simp?'mini':esc(mood))+'"')
 }

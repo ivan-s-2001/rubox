@@ -1,5 +1,5 @@
 function head(i,x,y,s=1,r=0,cl='up',d=.2,v='main',st=''){
-return place(face(i,v),x,y,200,184,s,r,cl,d,st)}
+return place(face(i,v==='main'&&s<=.75?'compact':v),x,y,200,184,s,r,cl,d,st)}
 function nam(i,x,y,sz=35,r=0,t=.25,col=P,w=0,cl='in'){
 const value=String(ppl[i]??'Участник'),width=w||Math.max(135,value.length*sz*.59+32)
 const one=approvedTypeSize(value,width-22,sz*1.4,sz,1,1)

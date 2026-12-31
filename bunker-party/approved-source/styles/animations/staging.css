@@ -14,7 +14,7 @@
 @keyframes door{0%,100%{translate:var(--off) 0}37%,52%{translate:0 0}}
 @keyframes spread{0%{clip-path:circle(0%)}100%{clip-path:circle(79%)}}
 @keyframes shaft{0%{translate:1800px 0}100%{translate:-800px 0}}
-@keyframes snap{0%,40%{opacity:0}41%,100%{opacity:1}}
+@keyframes snap{0%,30%{opacity:0}30%{animation-timing-function:cubic-bezier(.22,.62,.3,1)}56%,100%{opacity:1}}
 @keyframes movein{0%{translate:var(--dx) var(--dy);scale:var(--ds)}100%{translate:0 0;scale:1}}
 @keyframes sweep{0%{translate:-280px 0}100%{translate:500px 0}}
 @keyframes flip{0%{transform:perspective(1000px) rotateY(-180deg) scale(1)}55%{transform:perspective(1000px) rotateY(-86deg) scale(1.19)}85%{transform:perspective(1000px) rotateY(8deg) scale(1.01)}100%{transform:perspective(1000px) rotateY(0deg) scale(1)}}
@@ -45,3 +45,10 @@
 @keyframes arc{0%{translate:-350px 590px;rotate:-90deg;scale:.4}54%{translate:-65px -34px;rotate:13deg;scale:1.1}100%{translate:0 0;rotate:0deg;scale:1}}
 @keyframes run{to{background-position:94px 0}}
 @keyframes thump{0%,100%{scale:1;rotate:0deg}26%{scale:1.43;rotate:13deg}55%{scale:.93;rotate:-5deg}81%{scale:1.04;rotate:1deg}}
+
+/* Software-compositor tier: keep the complete scene and meaningful accents.
+   Only ambient and crowd entrance motion is bounded. */
+.approved-stage[data-motion=light]:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot{animation:none!important}
+.approved-stage[data-motion=light]:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot *:not(.title,.approved-slip,.approved-tally-fill,.in-flight):not(.sl-actor:not(.sl-compact)):not(.sl-actor:not(.sl-compact) *){animation:none!important}
+.approved-stage[data-motion=light]:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot .shade:after{mask-image:none!important;opacity:.1}
+.approved-stage[data-motion=light]:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot .sl-actor[data-mood=offline]{filter:none}

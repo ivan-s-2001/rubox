@@ -1,5 +1,5 @@
 
-function motes(n=29){return many(n,i=>disc(i*97%1600,140+i*241%934,3+i%5,3+i%5,'#ffecb3',anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`)))}
+function motes(n=29,lively=12){return many(n,i=>disc(i*97%1600,140+i*241%934,3+i%5,3+i%5,'#ffecb3',i<lively?anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`):'opacity:.35;'))}
 function room(color='blue'){
 let red=color=='red',teal=color=='green',gol=color=='gold'
 let hi=red?'#ff4331':teal?'#5affc2':gol?'#ffba43':'#85e7f7',low=red?'#671626':teal?'#123e3c':gol?'#743922':'#213950',deep=red?'#230f1b':'#101320'

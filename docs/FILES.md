@@ -537,6 +537,7 @@ bunker-party/
 │   ├── font.css
 │   ├── index.html
 │   ├── local-tts-tv.js
+│   ├── motion-mode.js
 │   ├── phone.js
 │   ├── titles.js
 │   ├── ui.js
@@ -682,6 +683,7 @@ bunker-party/
 ├── local-tts.mjs
 ├── local-tts.test.mjs
 ├── loudness.test.mjs
+├── motion-mode.test.mjs
 ├── narration-http.test.mjs
 ├── narrator-tv-browser.test.py
 ├── natural.test.mjs

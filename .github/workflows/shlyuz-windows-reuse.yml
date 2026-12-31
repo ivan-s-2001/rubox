@@ -26,7 +26,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: 52859840093
-      # Release 0.8.4: verify native IShellLinkW shortcut targets and Windows branding.
+      # Release 0.8.5: verify native IShellLinkW shortcut targets and Windows branding.
       # The bundled smoke acknowledges the measured accelerated voice duration.
       - name: Verify the exact catalog and reuse the original dry recordings
         shell: pwsh
@@ -53,7 +53,7 @@ jobs:
           $files = @(Get-ChildItem desktop/out -Filter '*Setup.exe')
           if ($files.Count -ne 1) { throw 'Expected a single installer' }
           Get-FileHash $files[0].FullName -Algorithm SHA256 | Format-List | Out-File desktop/out/SHA256.txt
-          & ./desktop/build/verify-branding.ps1 -Installer $files[0].FullName -ExpectedVersion '0.8.4'
+          & ./desktop/build/verify-branding.ps1 -Installer $files[0].FullName -ExpectedVersion '0.8.5'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:

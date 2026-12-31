@@ -47,3 +47,8 @@
 @keyframes sl-celebrate{0%,50%,100%{translate:0}15%,39%{translate:0 -12px;rotate:-4deg}27%{scale:1.05 .94;rotate:3deg}}
 @keyframes sl-deflate{28%{scale:1.09 .8}to{scale:1.03 .94;rotate:4deg}}
 @keyframes sl-sink{55%{translate:0 -6px}to{translate:0 6px;rotate:6deg}}
+
+/* Preserve ink art and one-shot mood changes in compact crowd portraits. */
+.sl-actor.sl-compact :is(.sl-ear-0,.sl-ear-1,.sl-flower,.sl-beacon,.sl-pupil){animation:none!important}
+.sl-actor.sl-compact:not([data-mood=surprised]):not([data-mood=eliminated]) .sl-gear{animation:none!important}
+.sl-actor.sl-compact[data-mood=thinking] :is(.sl-expression,.sl-brow-0){animation:none!important}

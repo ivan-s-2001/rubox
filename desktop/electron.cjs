@@ -77,6 +77,7 @@ async function showNetworkHelp(){
  await dialog.showMessageBox(window,{type:'info',title:'Подключение телефонов',message:'Откройте QR или один из адресов в браузере телефона',detail:
    (urls.length?urls.join('\n'):'IP-адрес локальной сети не найден. Подключите ПК к Wi-Fi или Ethernet.')+'\n\nТелефон и компьютер должны быть в одной обычной сети, не гостевой. Адрес должен начинаться с http://. Если не открывается, в параметрах Windows разрешите «Шлюз» через брандмауэр только для частной сети. Не отключайте брандмауэр. Если включён VPN, временно отсоедините его.',buttons:['Понятно'],defaultId:0});
 }
+function setMotion(mode){return ()=>{if(window&&!window.isDestroyed())void window.webContents.executeJavaScript('window.ShlyuzMotion?.select('+JSON.stringify(mode)+')').catch(()=>{});};}
 function menuAction(action){return ()=>Promise.resolve().then(action).catch(e=>dialog.showErrorBox('Мастерская контента',String(e?.message||e)));}
 const lock=app.requestSingleInstanceLock();
 if(!lock){app.quit()}else{
@@ -93,7 +94,7 @@ if(!lock){app.quit()}else{
    const origin='http://127.0.0.1:'+server.port;
    session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
    session.defaultSession.setPermissionCheckHandler(()=>false);
-   Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Игра',submenu:[{label:'Подключение телефонов',click:menuAction(showNetworkHelp)},{type:'separator'},{label:'Мастерская контента',click:menuAction(openStudio)},{label:'Импортировать и применить каталог…',click:menuAction(importStudio)},{label:'Экспорт активного каталога…',click:menuAction(exportStudio)},{type:'separator'},{label:'Вернуть базовый каталог…',click:menuAction(resetStudio)},{type:'separator'},{label:'Выход',role:'quit'}]},{label:'Вид',submenu:[{label:'Полноэкранный режим',accelerator:'F11',role:'togglefullscreen'}]}]));
+   Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Игра',submenu:[{label:'Подключение телефонов',click:menuAction(showNetworkHelp)},{type:'separator'},{label:'Мастерская контента',click:menuAction(openStudio)},{label:'Импортировать и применить каталог…',click:menuAction(importStudio)},{label:'Экспорт активного каталога…',click:menuAction(exportStudio)},{type:'separator'},{label:'Вернуть базовый каталог…',click:menuAction(resetStudio)},{type:'separator'},{label:'Выход',role:'quit'}]},{label:'Вид',submenu:[{label:'Полноэкранный режим',accelerator:'F11',role:'togglefullscreen'},{type:'separator'},{label:'Анимации ТВ',submenu:[{label:'Автоматически',click:setMotion('auto')},{label:'Облегчённые',click:setMotion('light')},{label:'Полные',click:setMotion('full')}]}]}]));
    window=new BrowserWindow({title:'Шлюз · локальная игра',icon:appIcon(),width:1440,height:900,minWidth:800,minHeight:600,autoHideMenuBar:true,backgroundColor:'#071b25',show:false,webPreferences:{autoplayPolicy:"no-user-gesture-required",contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}});
    const allowed=url=>{try{return new URL(url).origin===origin}catch{return false}};
    window.on('page-title-updated',e=>{e.preventDefault();window.setTitle('Шлюз');});
@@ -101,7 +102,9 @@ if(!lock){app.quit()}else{
    for(const event of ['will-navigate','will-redirect'])window.webContents.on(event,(e,url)=>{if(!allowed(url))e.preventDefault()});
    window.webContents.on('before-input-event',(e,input)=>{if(input.type==='keyDown'&&input.key==='F11'){e.preventDefault();window.setFullScreen(!window.isFullScreen())}else if(input.type==='keyDown'&&input.key==='Escape'&&window.isFullScreen()){e.preventDefault();window.setFullScreen(false)}});
    window.once('ready-to-show',()=>{window.maximize();window.show()});
-   await window.loadURL(origin+'/tv');
+   const gpu=app.getGPUFeatureStatus();
+   const software=/disabled|software|unavailable/.test(gpu.gpu_compositing||'');
+   await window.loadURL(origin+'/tv'+(software?'?motionGpu=software':''));
   }catch(e){dialog.showErrorBox('Шлюз не запустился',e?.code==='EADDRINUSE'?'Порт 8787 уже занят. Закройте другую копию игры или приложение, использующее этот порт.':String(e?.message||e));app.quit()}
  });
  app.on('window-all-closed',()=>app.quit());
