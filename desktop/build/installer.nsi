@@ -84,8 +84,8 @@ Section "Шлюз"
     ${If} $0 == ""
     ${OrIf} $0 == "0.0.0.0"
       MessageBox MB_OK|MB_ICONSTOP "Не удалось установить Microsoft WebView2. Код $1." /SD IDOK
-      SetErrorLevel 1
-      Abort
+      SetErrorLevel 21
+      Quit
     ${EndIf}
   ${EndIf}
 
@@ -106,19 +106,30 @@ Section "Шлюз"
   IfFileExists "${OLD}\resources\app.asar" 0 register
   IfFileExists "${OLD}\Шлюз.exe" 0 register
   IfFileExists "${OLD}\Uninstall Шлюз.exe" 0 oldError
+  ; This legacy updater renames every file before removing its directory.
+  ; Run the per-user uninstaller from a private temporary directory so the
+  ; executable it is moving is not itself locked by Windows.
+  InitPluginsDir
   ClearErrors
-  ExecWait '"${OLD}\Uninstall Шлюз.exe" /S --updated _?=${OLD}' $0
+  CopyFiles /SILENT "${OLD}\Uninstall Шлюз.exe" "$PLUGINSDIR\shlyuz-previous.exe"
   IfErrors oldError
-  IntCmp $0 0 oldDone oldError oldError
-  oldDone:
+  StrCpy $2 0
+  retryOld:
+    IntOp $2 $2 + 1
+    ClearErrors
+    ExecWait '"$PLUGINSDIR\shlyuz-previous.exe" /S /KEEP_APP_DATA /currentuser --updated _?=${OLD}' $0
+    IfErrors oldError
+    ${If} $0 != 0
+      IntCmp $2 3 oldError 0 oldError
+      Sleep 1000
+      Goto retryOld
+    ${EndIf}
     IfFileExists "${OLD}\resources\app.asar" oldError
-    Delete "${OLD}\Uninstall Шлюз.exe"
-    RMDir "${OLD}"
     Goto register
   oldError:
     MessageBox MB_OK|MB_ICONSTOP "Закройте предыдущую версию «Шлюза» и удалите её через приложения Windows. Затем запустите установку ещё раз." /SD IDOK
-    SetErrorLevel 1
-    Abort
+    SetErrorLevel 31
+    Quit
 
   register:
   SetRegView 64

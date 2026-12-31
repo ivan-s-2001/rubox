@@ -46,7 +46,13 @@ $expected=[Drawing.Icon]::new((Join-Path $PSScriptRoot 'icon.ico'),32,32)
 $setup=(Resolve-Path $Installer).Path
 Check-Icon ([Drawing.Icon]::ExtractAssociatedIcon($setup)) $expected 'Setup EXE'
 $process=Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
-if($process.ExitCode -ne 0){throw "Installer exit $($process.ExitCode)"}
+if($process.ExitCode -ne 0){
+  foreach($dir in @('Programs/Shlyuz','Programs/shlyuz-desktop')){
+    $folder=Join-Path $env:LOCALAPPDATA $dir
+    if(Test-Path $folder) {Write-Host "Files in $dir : $((Get-ChildItem $folder -Force).Name -join ', ')"}
+  }
+  throw "Installer exit $($process.ExitCode) (21: WebView2, 31: previous package)"
+}
 $desktop=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Шлюз.lnk'
 $start=Join-Path ([Environment]::GetFolderPath('Programs')) 'Шлюз.lnk'
 foreach($shortcut in @($desktop,$start)){

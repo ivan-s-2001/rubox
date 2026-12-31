@@ -48,7 +48,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright==1.62.0 opencv-python-headless==4.12.0.88
-      - run: python -m playwright install --with-deps chromium
+      - name: Install Chromium and check the runner libraries
+        run: |
+          python -m playwright install chromium
+          if ! python -c "from playwright.sync_api import sync_playwright; pw=sync_playwright().start(); browser=pw.chromium.launch(); browser.close(); pw.stop()"; then
+            python -m playwright install-deps chromium
+          fi
       - name: Phone layouts, long names and 200% text across phases
         run: python bunker-party/phone-phase-layout.test.py
       - name: Single stable invitation QR

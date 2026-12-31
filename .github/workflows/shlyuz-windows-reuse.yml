@@ -67,7 +67,7 @@ jobs:
           if ($old.ExitCode -ne 0) { throw 'Previous installation failed.' }
           $previous = Join-Path $env:LOCALAPPDATA 'Programs/shlyuz-desktop'
           if (!(Test-Path "$previous/resources/app.asar")) { throw 'Previous application was not installed.' }
-          Get-ChildItem -LiteralPath $previous -Filter '*.exe' | Select-Object Name
+          Write-Host "Previous executables: $((Get-ChildItem -LiteralPath $previous -Filter '*.exe' -Force).Name -join ', ')"
           $dataDir = New-Item -ItemType Directory -Force -Path (Join-Path $env:APPDATA 'Шлюз')
           $active = Join-Path $dataDir 'catalog-active.json'
           Copy-Item 'bunker-party/content/studio/active.json' $active
