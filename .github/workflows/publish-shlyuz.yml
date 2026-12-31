@@ -62,7 +62,7 @@ jobs:
           else
             gh release create "$tag" --target "$GITHUB_SHA" --title "Шлюз $version" --notes-file "$RUNNER_TEMP/notes.md" "$exe" SHA256SUMS.txt
           fi
-          gh api "repos/$GH_REPO/contents/release-manifest.json?ref=$tag" --jq .content | base64 --decode | cmp - release-manifest.json
+          gh api "repos/$GH_REPO/contents/release-manifest.json?ref=$tag" --jq .content | base64 --decode | cmp - "$GITHUB_WORKSPACE/release-manifest.json"
           mkdir -p "$RUNNER_TEMP/release-check"
           gh release download "$tag" --dir "$RUNNER_TEMP/release-check" --pattern "$exe" --pattern SHA256SUMS.txt
           cmp SHA256SUMS.txt "$RUNNER_TEMP/release-check/SHA256SUMS.txt"
