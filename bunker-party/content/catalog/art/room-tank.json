@@ -1,0 +1,29 @@
+{
+  "id": "room-tank",
+  "source": "approved-static",
+  "componentId": "room-tank",
+  "title": "Резервуары",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Парные резервуары воды.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/rooms/tank.js",
+      "symbol": "approvedStoryTank"
+    },
+    {
+      "file": "approved-source/assets/rooms/room-drawing.js",
+      "symbol": "approvedStoryRoomArt"
+    }
+  ],
+  "animations": [],
+  "mapping": {
+    "roomMatches": [
+      "резервуар",
+      "водонакоп",
+      "цистерн",
+      "water-tanks",
+      "water_tank"
+    ]
+  }
+}

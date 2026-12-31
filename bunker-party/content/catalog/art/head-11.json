@@ -1,0 +1,51 @@
+{
+  "id": "head-11",
+  "source": "approved-static",
+  "componentId": "head-11",
+  "title": "Мятная каска",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: каска с выступом и козырьком, круглые уши, респиратор, нахмуренные брови, красная повязка с жёлтой звездой.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 11,
+      "dataArt": "head-11",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-11.js",
+      "symbol": "approvedAvatar11"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/cap.js",
+      "symbol": "approvedAvatarHat3"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#66ddb4",
+  "accessories": [
+    "Каска с выступом и козырьком",
+    "Круглые уши",
+    "Респиратор",
+    "Нахмуренные брови",
+    "Красная повязка с жёлтой звездой"
+  ]
+}

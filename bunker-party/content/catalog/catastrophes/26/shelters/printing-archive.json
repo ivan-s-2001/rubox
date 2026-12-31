@@ -1,0 +1,60 @@
+{
+  "id": "printing-archive",
+  "title": "Подземная печатня",
+  "initialTags": [
+    "press-site",
+    "manual-tools",
+    "paper-maps",
+    "food-stock",
+    "water-stock",
+    "access-hatch",
+    "light-reserve",
+    "power-reserve",
+    "printing-room",
+    "reference-library",
+    "supply-room"
+  ],
+  "rooms": [
+    {
+      "id": "printing-room",
+      "title": "Печатный зал",
+      "description": "Бумажные формы и остаток питания для производства материалов."
+    },
+    {
+      "id": "reference-library",
+      "title": "Справочный архив",
+      "description": "Руководства, схемы и инструкции на бумаге."
+    },
+    {
+      "id": "supply-room",
+      "title": "Кладовая",
+      "description": "Расходные принадлежности и бытовые припасы."
+    }
+  ],
+  "secretRooms": [
+    {
+      "id": "signal-dictionary",
+      "title": "Словарь условных сигналов",
+      "description": "Подборка простых символов и памяток.",
+      "tags": [
+        "dictionary-found"
+      ]
+    },
+    {
+      "id": "hand-press",
+      "title": "Ручной пресс",
+      "description": "Механическое устройство для ограниченной печати.",
+      "tags": [
+        "hand-press-found"
+      ]
+    },
+    {
+      "id": "archive-map",
+      "title": "Архив карт",
+      "description": "Уцелевшие планы местности и нумерация ориентиров.",
+      "tags": [
+        "archive-map-found"
+      ]
+    }
+  ]
+}

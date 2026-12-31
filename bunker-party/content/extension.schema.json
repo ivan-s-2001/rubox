@@ -1,0 +1,1095 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shlyuz.local/schema/extension-v1.json",
+  "title": "Шлюз — редактируемое расширение контента (черновой формат)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "enum": [
+        "shlyuz-extension"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tag"
+      },
+      "minItems": 0,
+      "maxItems": 200,
+      "uniqueItems": true
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/category"
+      },
+      "minItems": 0,
+      "maxItems": 40,
+      "uniqueItems": true
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room"
+      },
+      "minItems": 0,
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "hazards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hazard"
+      },
+      "minItems": 0,
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "shelters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shelter"
+      },
+      "minItems": 0,
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "catastrophes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/catastrophe"
+      },
+      "minItems": 0,
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      },
+      "minItems": 0,
+      "maxItems": 10000,
+      "uniqueItems": true
+    },
+    "avatars": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/avatar"
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "minItems": 0,
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "narrator": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/narrator"
+      },
+      "minItems": 0,
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "art": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/art"
+      },
+      "minItems": 0,
+      "maxItems": 2000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "title",
+    "tags",
+    "categories",
+    "rooms",
+    "hazards",
+    "shelters",
+    "catastrophes",
+    "cards",
+    "avatars",
+    "events",
+    "narrator",
+    "art"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "minLength": 1,
+      "maxLength": 63
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 0,
+      "maxItems": 20,
+      "uniqueItems": true
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "family",
+        "adult",
+        "both"
+      ]
+    },
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "adult": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        }
+      },
+      "required": [
+        "family",
+        "adult"
+      ]
+    },
+    "tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ]
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/categoryId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "cardsPerPlayer": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "revealPolicy": {
+          "type": "string",
+          "enum": [
+            "first",
+            "choice"
+          ]
+        },
+        "illustration": {
+          "$ref": "#/$defs/id"
+        },
+        "voiceCue": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "cardsPerPlayer",
+        "revealPolicy",
+        "illustration",
+        "voiceCue"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localized"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        },
+        "audience": {
+          "$ref": "#/$defs/audience"
+        },
+        "illustration": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "descriptions",
+        "tags",
+        "audience",
+        "illustration"
+      ]
+    },
+    "hazard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localized"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        },
+        "audience": {
+          "$ref": "#/$defs/audience"
+        },
+        "illustration": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "descriptions",
+        "tags",
+        "audience",
+        "illustration"
+      ]
+    },
+    "shelter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localized"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        },
+        "roomIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 40,
+          "uniqueItems": true
+        },
+        "hazardIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 30,
+          "uniqueItems": true
+        },
+        "illustration": {
+          "$ref": "#/$defs/id"
+        },
+        "voiceCue": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "descriptions",
+        "tags",
+        "roomIds",
+        "hazardIds",
+        "illustration",
+        "voiceCue"
+      ]
+    },
+    "catastrophe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localized"
+        },
+        "isolationMonths": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1200
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1200
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ]
+        },
+        "compatibleShelterTags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "incompatibleShelterTags": {
+          "$ref": "#/$defs/tags"
+        },
+        "roomIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 30,
+          "uniqueItems": true
+        },
+        "hazardIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 30,
+          "uniqueItems": true
+        },
+        "relatedTags": {
+          "$ref": "#/$defs/tags"
+        },
+        "scene": {
+          "$ref": "#/$defs/id"
+        },
+        "mood": {
+          "type": "string",
+          "enum": [
+            "climate",
+            "conflict",
+            "mystery",
+            "cosmic",
+            "technology",
+            "anomaly",
+            "final"
+          ]
+        },
+        "voiceCue": {
+          "$ref": "#/$defs/id"
+        },
+        "finalQuestion": {
+          "$ref": "#/$defs/localized"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "descriptions",
+        "isolationMonths",
+        "compatibleShelterTags",
+        "incompatibleShelterTags",
+        "roomIds",
+        "hazardIds",
+        "relatedTags",
+        "scene",
+        "mood",
+        "voiceCue",
+        "finalQuestion"
+      ]
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "categoryId": {
+          "$ref": "#/$defs/categoryId"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "audience": {
+          "$ref": "#/$defs/audience"
+        },
+        "relatedTags": {
+          "$ref": "#/$defs/tags"
+        },
+        "illustration": {
+          "$ref": "#/$defs/id"
+        },
+        "spokenText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "introCue": {
+          "$ref": "#/$defs/id"
+        },
+        "details": {
+          "$ref": "#/$defs/cardDetails"
+        }
+      },
+      "required": [
+        "id",
+        "categoryId",
+        "text",
+        "audience",
+        "relatedTags",
+        "illustration",
+        "spokenText",
+        "introCue"
+      ]
+    },
+    "avatarState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "thinking",
+            "ready",
+            "speaking",
+            "voted",
+            "survived",
+            "eliminated",
+            "happy",
+            "worried",
+            "surprised",
+            "mini"
+          ]
+        },
+        "art": {
+          "$ref": "#/$defs/id"
+        },
+        "animation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "headbob",
+            "blink",
+            "pop",
+            "land",
+            "punch",
+            "up",
+            "zip",
+            "woosh",
+            "flip",
+            "stamp",
+            "fly",
+            "bubble"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "art",
+        "animation"
+      ]
+    },
+    "avatar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/avatarState"
+          },
+          "minItems": 4,
+          "maxItems": 11,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "componentId",
+        "states"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "lobby",
+            "rules",
+            "catastrophe",
+            "shelter",
+            "briefing",
+            "round",
+            "reveal",
+            "discussion",
+            "ability",
+            "vote",
+            "runoff",
+            "elimination",
+            "threat",
+            "final"
+          ]
+        },
+        "roundMin": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "roundMax": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "audience": {
+          "$ref": "#/$defs/audience"
+        },
+        "descriptions": {
+          "$ref": "#/$defs/localized"
+        },
+        "requiresTags": {
+          "$ref": "#/$defs/tags"
+        },
+        "excludesTags": {
+          "$ref": "#/$defs/tags"
+        },
+        "scene": {
+          "$ref": "#/$defs/id"
+        },
+        "voiceCue": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "trigger",
+        "roundMin",
+        "roundMax",
+        "audience",
+        "descriptions",
+        "requiresTags",
+        "excludesTags",
+        "scene",
+        "voiceCue"
+      ]
+    },
+    "narrator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "prompt": {
+          "$ref": "#/$defs/localized"
+        },
+        "allowedSlots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "playerName",
+              "category",
+              "cardText",
+              "round",
+              "capacity",
+              "title",
+              "discovery",
+              "result"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "phrases": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "adult": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "family",
+            "adult"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "prompt",
+        "allowedSlots",
+        "phrases"
+      ]
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "ink",
+        "cream",
+        "yellow",
+        "coral",
+        "mint",
+        "violet",
+        "orange",
+        "teal",
+        "pink",
+        "lavender",
+        "paper",
+        "none"
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "rect",
+            "ellipse",
+            "ring",
+            "burst",
+            "tape"
+          ]
+        },
+        "x": {
+          "type": "integer",
+          "minimum": -300,
+          "maximum": 1600
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -300,
+          "maximum": 900
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1700
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "fill": {
+          "$ref": "#/$defs/color"
+        },
+        "stroke": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "rotation": {
+          "type": "integer",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "shadow": {
+          "type": "string",
+          "enum": [
+            "none",
+            "ink-offset",
+            "two-tone"
+          ]
+        },
+        "texture": {
+          "type": "string",
+          "enum": [
+            "none",
+            "halftone"
+          ]
+        },
+        "animation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "headbob",
+            "blink",
+            "pop",
+            "land",
+            "punch",
+            "up",
+            "zip",
+            "woosh",
+            "flip",
+            "stamp",
+            "fly",
+            "bubble"
+          ]
+        },
+        "delayMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "id",
+        "shape",
+        "x",
+        "y",
+        "w",
+        "h",
+        "fill",
+        "stroke",
+        "rotation",
+        "shadow",
+        "texture",
+        "animation",
+        "delayMs",
+        "durationMs"
+      ]
+    },
+    "art": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "prop",
+            "portrait",
+            "scene",
+            "symbol"
+          ]
+        },
+        "componentId": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1600
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "minItems": 1,
+          "maxItems": 120,
+          "uniqueItems": true
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "approved-ink-css"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "componentId",
+        "description",
+        "width",
+        "height",
+        "layers",
+        "style"
+      ]
+    },
+    "categoryId": {
+      "type": "string",
+      "enum": [
+        "profession",
+        "biology",
+        "body",
+        "health",
+        "hobby",
+        "phobia",
+        "personality",
+        "fact",
+        "inventory",
+        "skill"
+      ]
+    },
+    "cardDetails": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "occupation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "experienceYears": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 110
+        },
+        "reproductiveStatus": {
+          "type": "string",
+          "enum": [
+            "fertile",
+            "infertile",
+            "unknown"
+          ]
+        },
+        "heightCm": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 250
+        },
+        "weightKg": {
+          "type": "integer",
+          "minimum": 25,
+          "maximum": 300
+        },
+        "bodyType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "hobby": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "fear": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "trait": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "circumstance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "item": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "skill": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^<>\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]+$"
+        },
+        "healthKind": {
+          "type": "string",
+          "enum": [
+            "healthy",
+            "condition",
+            "injury",
+            "dependence"
+          ]
+        }
+      }
+    }
+  }
+}

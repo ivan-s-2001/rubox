@@ -1,0 +1,970 @@
+{
+  "categoryId": "inventory",
+  "title": "Багаж",
+  "cards": [
+    {
+      "id": "inventory-classic-01",
+      "text": "Аптечка с перевязочными материалами",
+      "spokenText": "Аптечка с перевязочными материалами.",
+      "details": {
+        "item": "Аптечка с перевязочными материалами"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "medical"
+      ]
+    },
+    {
+      "id": "inventory-classic-02",
+      "text": "Набор отвёрток и пассатижей",
+      "spokenText": "Набор отвёрток и пассатижей.",
+      "details": {
+        "item": "Набор отвёрток и пассатижей"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "repair"
+      ]
+    },
+    {
+      "id": "inventory-classic-03",
+      "text": "Семена овощей в нескольких упаковках",
+      "spokenText": "Семена овощей в нескольких упаковках.",
+      "details": {
+        "item": "Семена овощей в нескольких упаковках"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "cultivation"
+      ]
+    },
+    {
+      "id": "inventory-classic-04",
+      "text": "Пять килограммов риса",
+      "spokenText": "Пять килограммов риса.",
+      "details": {
+        "item": "Пять килограммов риса"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "food"
+      ]
+    },
+    {
+      "id": "inventory-classic-05",
+      "text": "Два налобных фонаря и батарейки",
+      "spokenText": "Два налобных фонаря и батарейки.",
+      "details": {
+        "item": "Два налобных фонаря и батарейки"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "power"
+      ]
+    },
+    {
+      "id": "inventory-classic-06",
+      "text": "Радиоприёмник на батарейках",
+      "spokenText": "Радиоприёмник на батарейках.",
+      "details": {
+        "item": "Радиоприёмник на батарейках"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "communications"
+      ]
+    },
+    {
+      "id": "inventory-classic-07",
+      "text": "Тёплый спальный мешок",
+      "spokenText": "Тёплый спальный мешок.",
+      "details": {
+        "item": "Тёплый спальный мешок"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-08",
+      "text": "Бинокль",
+      "spokenText": "Бинокль.",
+      "details": {
+        "item": "Бинокль"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "routes"
+      ]
+    },
+    {
+      "id": "inventory-classic-09",
+      "text": "Набор прочных иголок и ниток",
+      "spokenText": "Набор прочных иголок и ниток.",
+      "details": {
+        "item": "Набор прочных иголок и ниток"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-10",
+      "text": "Тетрадь семейных рецептов",
+      "spokenText": "Тетрадь семейных рецептов.",
+      "details": {
+        "item": "Тетрадь семейных рецептов"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-11",
+      "text": "Ручная кофемолка и кофе",
+      "spokenText": "Ручная кофемолка и кофе.",
+      "details": {
+        "item": "Ручная кофемолка и кофе"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-12",
+      "text": "Механический будильник",
+      "spokenText": "Механический будильник.",
+      "details": {
+        "item": "Механический будильник"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-13",
+      "text": "Одеяло и две простыни",
+      "spokenText": "Одеяло и две простыни.",
+      "details": {
+        "item": "Одеяло и две простыни"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-14",
+      "text": "Портативная колонка",
+      "spokenText": "Портативная колонка.",
+      "details": {
+        "item": "Портативная колонка"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-15",
+      "text": "Мыло и запас зубных щёток",
+      "spokenText": "Мыло и запас зубных щёток.",
+      "details": {
+        "item": "Мыло и запас зубных щёток"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-16",
+      "text": "Швейная машинка с ручным приводом",
+      "spokenText": "Швейная машинка с ручным приводом.",
+      "details": {
+        "item": "Швейная машинка с ручным приводом"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-17",
+      "text": "Пять метров плотной ткани",
+      "spokenText": "Пять метров плотной ткани.",
+      "details": {
+        "item": "Пять метров плотной ткани"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "materials"
+      ]
+    },
+    {
+      "id": "inventory-classic-18",
+      "text": "Солнечная панель и совместимый аккумулятор",
+      "spokenText": "Солнечная панель и совместимый аккумулятор.",
+      "details": {
+        "item": "Солнечная панель и совместимый аккумулятор"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "power"
+      ]
+    },
+    {
+      "id": "inventory-classic-19",
+      "text": "Ручной насос",
+      "spokenText": "Ручной насос.",
+      "details": {
+        "item": "Ручной насос"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "water"
+      ]
+    },
+    {
+      "id": "inventory-classic-20",
+      "text": "Коробка гаечных ключей",
+      "spokenText": "Коробка гаечных ключей.",
+      "details": {
+        "item": "Коробка гаечных ключей"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "repair"
+      ]
+    },
+    {
+      "id": "inventory-classic-21",
+      "text": "Складная сушилка для белья",
+      "spokenText": "Складная сушилка для белья.",
+      "details": {
+        "item": "Складная сушилка для белья"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-22",
+      "text": "Полевой атлас с картами",
+      "spokenText": "Полевой атлас с картами.",
+      "details": {
+        "item": "Полевой атлас с картами"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "routes"
+      ]
+    },
+    {
+      "id": "inventory-classic-23",
+      "text": "Два термоса",
+      "spokenText": "Два термоса.",
+      "details": {
+        "item": "Два термоса"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-24",
+      "text": "Набор кухонной посуды",
+      "spokenText": "Набор кухонной посуды.",
+      "details": {
+        "item": "Набор кухонной посуды"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-25",
+      "text": "Десять упаковок сухих специй",
+      "spokenText": "Десять упаковок сухих специй.",
+      "details": {
+        "item": "Десять упаковок сухих специй"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-26",
+      "text": "Мешок сухого гороха",
+      "spokenText": "Мешок сухого гороха.",
+      "details": {
+        "item": "Мешок сухого гороха"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "food"
+      ]
+    },
+    {
+      "id": "inventory-classic-27",
+      "text": "Запас прочных перчаток",
+      "spokenText": "Запас прочных перчаток.",
+      "details": {
+        "item": "Запас прочных перчаток"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "materials"
+      ]
+    },
+    {
+      "id": "inventory-classic-28",
+      "text": "Книги по естествознанию",
+      "spokenText": "Книги по естествознанию.",
+      "details": {
+        "item": "Книги по естествознанию"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-29",
+      "text": "Сборник настольных головоломок",
+      "spokenText": "Сборник настольных головоломок.",
+      "details": {
+        "item": "Сборник настольных головоломок"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-30",
+      "text": "Два набора игральных карт",
+      "spokenText": "Два набора игральных карт.",
+      "details": {
+        "item": "Два набора игральных карт"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-31",
+      "text": "Коробка цветных мелков",
+      "spokenText": "Коробка цветных мелков.",
+      "details": {
+        "item": "Коробка цветных мелков"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-32",
+      "text": "Большое зеркало",
+      "spokenText": "Большое зеркало.",
+      "details": {
+        "item": "Большое зеркало"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-33",
+      "text": "Гитара",
+      "spokenText": "Гитара.",
+      "details": {
+        "item": "Гитара"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-34",
+      "text": "Катушка прочной верёвки",
+      "spokenText": "Катушка прочной верёвки.",
+      "details": {
+        "item": "Катушка прочной верёвки"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "routes"
+      ]
+    },
+    {
+      "id": "inventory-classic-35",
+      "text": "Холодильная сумка без источника холода",
+      "spokenText": "Холодильная сумка без источника холода.",
+      "details": {
+        "item": "Холодильная сумка без источника холода"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-36",
+      "text": "Коробка из 48 одинаковых кружек",
+      "spokenText": "Коробка из сорок восемь одинаковых кружек.",
+      "details": {
+        "item": "Коробка из 48 одинаковых кружек"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-37",
+      "text": "Сумка театральных костюмов",
+      "spokenText": "Сумка театральных костюмов.",
+      "details": {
+        "item": "Сумка театральных костюмов"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-38",
+      "text": "Пять пустых пластиковых канистр",
+      "spokenText": "Пять пустых пластиковых канистр.",
+      "details": {
+        "item": "Пять пустых пластиковых канистр"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "water"
+      ]
+    },
+    {
+      "id": "inventory-classic-39",
+      "text": "Большая стопка чистой бумаги",
+      "spokenText": "Большая стопка чистой бумаги.",
+      "details": {
+        "item": "Большая стопка чистой бумаги"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-40",
+      "text": "Мешок разноцветных пуговиц",
+      "spokenText": "Мешок разноцветных пуговиц.",
+      "details": {
+        "item": "Мешок разноцветных пуговиц"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-41",
+      "text": "Набор кухонных формочек",
+      "spokenText": "Набор кухонных формочек.",
+      "details": {
+        "item": "Набор кухонных формочек"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-classic-42",
+      "text": "Пачка одноразовых стаканчиков",
+      "spokenText": "Пачка одноразовых стаканчиков.",
+      "details": {
+        "item": "Пачка одноразовых стаканчиков"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-01",
+      "text": "Ручная мясорубка",
+      "spokenText": "Ручная мясорубка.",
+      "details": {
+        "item": "Ручная мясорубка"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-02",
+      "text": "Два рулона мешковины",
+      "spokenText": "Два рулона мешковины.",
+      "details": {
+        "item": "Два рулона мешковины"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-03",
+      "text": "Складной таз",
+      "spokenText": "Складной таз.",
+      "details": {
+        "item": "Складной таз"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-04",
+      "text": "Кухонные весы",
+      "spokenText": "Кухонные весы.",
+      "details": {
+        "item": "Кухонные весы"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-05",
+      "text": "Набор контейнеров с крышками",
+      "spokenText": "Набор контейнеров с крышками.",
+      "details": {
+        "item": "Набор контейнеров с крышками"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "food"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-06",
+      "text": "Металлическая лейка",
+      "spokenText": "Металлическая лейка.",
+      "details": {
+        "item": "Металлическая лейка"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "cultivation"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-07",
+      "text": "Механический термометр",
+      "spokenText": "Механический термометр.",
+      "details": {
+        "item": "Механический термометр"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "planning"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-08",
+      "text": "Десять мотков шпагата",
+      "spokenText": "Десять мотков шпагата.",
+      "details": {
+        "item": "Десять мотков шпагата"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "materials"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-09",
+      "text": "Набор наждачной бумаги",
+      "spokenText": "Набор наждачной бумаги.",
+      "details": {
+        "item": "Набор наждачной бумаги"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "materials"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-10",
+      "text": "Коврик для сна",
+      "spokenText": "Коврик для сна.",
+      "details": {
+        "item": "Коврик для сна"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-11",
+      "text": "Коробка застёжек для сумок",
+      "spokenText": "Коробка застёжек для сумок.",
+      "details": {
+        "item": "Коробка застёжек для сумок"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-12",
+      "text": "Пять пачек сухих дрожжей",
+      "spokenText": "Пять пачек сухих дрожжей.",
+      "details": {
+        "item": "Пять пачек сухих дрожжей"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "food"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-13",
+      "text": "Складной табурет",
+      "spokenText": "Складной табурет.",
+      "details": {
+        "item": "Складной табурет"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-family-v3-14",
+      "text": "Магнитная доска и маркеры",
+      "spokenText": "Магнитная доска и маркеры.",
+      "details": {
+        "item": "Магнитная доска и маркеры"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "planning"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-15",
+      "text": "Набор кистей для ремонта",
+      "spokenText": "Набор кистей для ремонта.",
+      "details": {
+        "item": "Набор кистей для ремонта"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "materials"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-16",
+      "text": "Ручной фонарик с динамо",
+      "spokenText": "Ручной фонарик с динамо.",
+      "details": {
+        "item": "Ручной фонарик с динамо"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "power"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-17",
+      "text": "Герметичная коробка для документов",
+      "spokenText": "Герметичная коробка для документов.",
+      "details": {
+        "item": "Герметичная коробка для документов"
+      },
+      "audience": "both",
+      "relatedTags": [
+        "planning"
+      ]
+    },
+    {
+      "id": "inventory-family-v3-18",
+      "text": "Набор форм для отливки мыла",
+      "spokenText": "Набор форм для отливки мыла.",
+      "details": {
+        "item": "Набор форм для отливки мыла"
+      },
+      "audience": "both",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-01",
+      "text": "Ящик презервативов разных размеров",
+      "spokenText": "Ящик презервативов разных размеров.",
+      "details": {
+        "item": "Ящик презервативов разных размеров"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-01",
+      "text": "Канистра бутафорской крови",
+      "spokenText": "Канистра бутафорской крови.",
+      "details": {
+        "item": "Канистра бутафорской крови"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-02",
+      "text": "Кукла из секс-шопа, без аккумулятора",
+      "spokenText": "Кукла из секс-шопа, без аккумулятора.",
+      "details": {
+        "item": "Кукла из секс-шопа, без аккумулятора"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-03",
+      "text": "Пакет одноразовых перчаток из морга",
+      "spokenText": "Пакет одноразовых перчаток из морга.",
+      "details": {
+        "item": "Пакет одноразовых перчаток из морга"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-04",
+      "text": "Рулон армированного скотча и идиотское завещание",
+      "spokenText": "Рулон армированного скотча и идиотское завещание.",
+      "details": {
+        "item": "Рулон армированного скотча и идиотское завещание"
+      },
+      "audience": "adult",
+      "relatedTags": [
+        "repair"
+      ]
+    },
+    {
+      "id": "inventory-adult-v2-05",
+      "text": "Коробка тестов на беременность",
+      "spokenText": "Коробка тестов на беременность.",
+      "details": {
+        "item": "Коробка тестов на беременность"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-06",
+      "text": "Шесть пар чистых трусов",
+      "spokenText": "Шесть пар чистых трусов.",
+      "details": {
+        "item": "Шесть пар чистых трусов"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-07",
+      "text": "Пять банок огурцов и бутылка рассола",
+      "spokenText": "Пять банок огурцов и бутылка рассола.",
+      "details": {
+        "item": "Пять банок огурцов и бутылка рассола"
+      },
+      "audience": "adult",
+      "relatedTags": [
+        "food"
+      ]
+    },
+    {
+      "id": "inventory-adult-v2-08",
+      "text": "Мешок до смешного острых сухариков",
+      "spokenText": "Мешок до смешного острых сухариков.",
+      "details": {
+        "item": "Мешок до смешного острых сухариков"
+      },
+      "audience": "adult",
+      "relatedTags": [
+        "food"
+      ]
+    },
+    {
+      "id": "inventory-adult-v2-09",
+      "text": "Пачка гигиенических прокладок",
+      "spokenText": "Пачка гигиенических прокладок.",
+      "details": {
+        "item": "Пачка гигиенических прокладок"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-10",
+      "text": "Набор антикварных зубных протезов",
+      "spokenText": "Набор антикварных зубных протезов.",
+      "details": {
+        "item": "Набор антикварных зубных протезов"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-11",
+      "text": "Дырявый костюм Деда Мороза",
+      "spokenText": "Дырявый костюм Деда Мороза.",
+      "details": {
+        "item": "Дырявый костюм Деда Мороза"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-12",
+      "text": "Картонная голова знаменитости без имени",
+      "spokenText": "Картонная голова знаменитости без имени.",
+      "details": {
+        "item": "Картонная голова знаменитости без имени"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-13",
+      "text": "Аптечный набор для взрослого ухода",
+      "spokenText": "Аптечный набор для взрослого ухода.",
+      "details": {
+        "item": "Аптечный набор для взрослого ухода"
+      },
+      "audience": "adult",
+      "relatedTags": [
+        "medical"
+      ]
+    },
+    {
+      "id": "inventory-adult-v2-14",
+      "text": "Копилка с мелочью из стрип-клуба",
+      "spokenText": "Копилка с мелочью из стрип-клуба.",
+      "details": {
+        "item": "Копилка с мелочью из стрип-клуба"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-15",
+      "text": "Коробка театральных париков",
+      "spokenText": "Коробка театральных париков.",
+      "details": {
+        "item": "Коробка театральных париков"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-16",
+      "text": "Пустые бутылочки от духов и пипетка",
+      "spokenText": "Пустые бутылочки от духов и пипетка.",
+      "details": {
+        "item": "Пустые бутылочки от духов и пипетка"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-17",
+      "text": "Бытовой паяльник с комплектом насадок",
+      "spokenText": "Бытовой паяльник с комплектом насадок.",
+      "details": {
+        "item": "Бытовой паяльник с комплектом насадок"
+      },
+      "audience": "adult",
+      "relatedTags": [
+        "repair"
+      ]
+    },
+    {
+      "id": "inventory-adult-v2-18",
+      "text": "Пара наручников от дешёвого фокуса",
+      "spokenText": "Пара наручников от дешёвого фокуса.",
+      "details": {
+        "item": "Пара наручников от дешёвого фокуса"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-19",
+      "text": "Три тюбика водного лубриканта",
+      "spokenText": "Три тюбика водного лубриканта.",
+      "details": {
+        "item": "Три тюбика водного лубриканта"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v2-20",
+      "text": "Запас туалетной бумаги, целый чемодан",
+      "spokenText": "Запас туалетной бумаги, целый чемодан.",
+      "details": {
+        "item": "Запас туалетной бумаги, целый чемодан"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-01",
+      "text": "Набор повязок для карнавала",
+      "spokenText": "Набор повязок для карнавала.",
+      "details": {
+        "item": "Набор повязок для карнавала"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-02",
+      "text": "Резиновая утка с надписью «Пиздец»",
+      "spokenText": "Резиновая утка с надписью «Пиздец».",
+      "details": {
+        "item": "Резиновая утка с надписью «Пиздец»"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-03",
+      "text": "Набор клоунских носов и пищалок",
+      "spokenText": "Набор клоунских носов и пищалок.",
+      "details": {
+        "item": "Набор клоунских носов и пищалок"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-04",
+      "text": "Блокнот для жалоб с уже заполненными страницами",
+      "spokenText": "Блокнот для жалоб с уже заполненными страницами.",
+      "details": {
+        "item": "Блокнот для жалоб с уже заполненными страницами"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-05",
+      "text": "Механический будильник из дешёвого мотеля",
+      "spokenText": "Механический будильник из дешёвого мотеля.",
+      "details": {
+        "item": "Механический будильник из дешёвого мотеля"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-06",
+      "text": "Две коробки контейнеров для анализов",
+      "spokenText": "Две коробки контейнеров для анализов.",
+      "details": {
+        "item": "Две коробки контейнеров для анализов"
+      },
+      "audience": "adult",
+      "relatedTags": [
+        "materials"
+      ]
+    },
+    {
+      "id": "inventory-adult-v3-07",
+      "text": "Запечатанный чемодан с реквизитом морга",
+      "spokenText": "Запечатанный чемодан с реквизитом морга.",
+      "details": {
+        "item": "Запечатанный чемодан с реквизитом морга"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-08",
+      "text": "Бутылка фабричного острого соуса",
+      "spokenText": "Бутылка фабричного острого соуса.",
+      "details": {
+        "item": "Бутылка фабричного острого соуса"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    },
+    {
+      "id": "inventory-adult-v3-09",
+      "text": "Старинный проигрыватель с пластинками и щёткой",
+      "spokenText": "Старинный проигрыватель с пластинками и щёткой.",
+      "details": {
+        "item": "Старинный проигрыватель с пластинками и щёткой"
+      },
+      "audience": "adult",
+      "relatedTags": []
+    }
+  ]
+}

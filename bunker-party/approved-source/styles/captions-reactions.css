@@ -1,0 +1,62 @@
+.approved-stage #emoji.scene-reactions{
+ position:absolute!important;left:1252px!important;top:211px!important;width:300px!important;height:443px!important;
+ display:flex!important;align-content:center!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:wrap!important;gap:8px!important;z-index:7!important;transform:none!important;padding:0!important;overflow:visible!important
+}
+.approved-stage #emoji .broadcast-reaction-group{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ position:relative;min-width:76px;min-height:76px;transform:rotate(-7deg);color:var(--p);
+ background:none!important;box-shadow:none!important;border:0!important;padding:0!important
+}
+.approved-stage #emoji .broadcast-reaction-group:nth-child(even){rotate:9deg}
+.approved-stage #emoji .broadcast-reaction-group .approved-icon.reaction{width:83px!important;height:83px!important;--approved-icon-scale:.415!important}
+.approved-stage #emoji .broadcast-reaction-group:only-child .approved-icon.reaction{width:175px!important;height:175px!important;--approved-icon-scale:.875!important}
+.approved-stage #emoji .broadcast-reaction-count:not(:empty){position:absolute;bottom:-3px;right:-5px;padding:2px 6px;color:var(--p);background:var(--i);font:26px/1 approved-head,sans-serif;rotate:-4deg}
+.approved-stage #emoji .broadcast-reaction-more{font:43px/1 approved-head,sans-serif;color:var(--y)}
+.approved-stage .approved-name-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.04;font-family:approved-head,Impact,sans-serif;text-transform:uppercase;max-width:100%}
+.approved-stage .approved-stage-caption{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;left:0;top:0;right:auto;bottom:auto}
+.approved-stage .approved-dossier-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.04;max-width:100%}
+
+
+.approved-stage .title.approved-type{white-space:normal;overflow-wrap:anywhere;line-height:1.06;text-wrap:balance}
+.approved-stage .approved-name-text,.approved-stage .approved-dossier-text{text-wrap:balance}
+.approved-stage .approved-open{overflow:hidden}
+.approved-stage .approved-open+.approved-open{border-top:2px dashed #100f1860}
+.approved-stage .approved-open[data-current=true]::before{content:'';position:absolute;top:13%;bottom:13%;width:5px;left:-1px;background:#269780}
+.approved-stage .approved-open[data-current=true] .approved-dossier-text{padding-inline:6px}
+.approved-stage .approved-slip{rotate:var(--tilt);scale:var(--land);z-index:4}
+.approved-stage .ballot-received-heads{z-index:3;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .approved-stage .approved-slip.in-flight{animation:sl-vote-flight .58s cubic-bezier(.21,.7,.27,1) both}
+ .approved-stage #timer.broadcast-urgent{animation:sl-urgent 1s ease-out infinite}
+ .approved-stage .approved-slip{transition:left .2s ease-out,top .2s ease-out,scale .2s ease-out,rotate .2s ease-out}
+}
+@keyframes sl-vote-flight{
+ 0%{translate:var(--from-x) var(--from-y);scale:.43;rotate:-12deg}
+ 40%{translate:calc(var(--from-x)*.54) calc(var(--from-y)*.54 - 98px);scale:.56;rotate:22deg}
+ 79%{translate:0 3px;scale:var(--land);rotate:-5deg}
+ 90%{translate:0 -8px;scale:calc(var(--land)*1.12)}
+ 100%{translate:0 0;scale:var(--land);rotate:var(--tilt)}
+}
+@keyframes sl-urgent{12%{scale:1.11;rotate:2deg}40%,100%{scale:1}}
+
+.approved-stage .approved-tally-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.04;text-wrap:balance;max-width:100%}
+
+/* Metal strip bolted to the hazard line. Only a newly lit slot moves. */
+.approved-stage .approved-lamp-rack{background:#39384a;border:4px solid var(--i);box-shadow:inset 0 3px #626171,0 4px var(--i);border-radius:8px}
+.approved-stage .lamp-slots{position:absolute;inset:4px 24px;display:flex;gap:3px}
+.approved-stage .lamp-cell{flex:1;background:#242131;border:3px solid var(--i);border-radius:4px;box-shadow:inset 0 3px #16131d,inset 0 -3px #484355}
+.approved-stage .lamp-cell.is-lit{background:var(--m);box-shadow:inset 0 4px #c7ffe6,inset 0 -4px #2fa398,0 0 7px #66edce77}
+.approved-stage .approved-tally-track{background:#ddc8a4;border:2px solid var(--i);box-shadow:0 2px #ad916d}
+.approved-stage .approved-tally-fill{height:100%;min-width:3px;background:#35796e;box-shadow:inset 0 3px #ffffff42;transform-origin:left}
+.approved-stage .approved-tally-fill.is-out{background:repeating-linear-gradient(-48deg,var(--a) 0 12px,#ba321c 12px 18px)}
+@media(prefers-reduced-motion:no-preference){
+ .approved-stage .lamp-cell.is-lit{animation:sl-lamp-contact .29s ease-out}
+ .approved-stage .approved-lamp-rack.is-locked{animation:sl-interlock .48s ease-out}
+ .approved-stage .approved-lock-label{animation:sl-lock-label .32s .22s cubic-bezier(.16,.76,.25,1.3) backwards}
+ .approved-stage .approved-tally-fill{animation:sl-tally .38s var(--hit) cubic-bezier(.2,.8,.18,1) backwards}
+}
+@keyframes sl-lamp-contact{0%{background:#fffadf;transform:scaleY(.5)}42%{background:#fffadf;transform:scaleY(1.13)}}
+@keyframes sl-interlock{44%{transform:translateY(-3px)}54%{transform:translateY(4px)}66%{transform:translateY(-2px)}}
+@keyframes sl-lock-label{0%{transform:rotate(-7deg) scale(1.3);opacity:0}55%{transform:rotate(5deg) scale(.93);opacity:1}}
+@keyframes sl-tally{from{transform:scaleX(0)}}

@@ -1,0 +1,9 @@
+.acx-storm{position:absolute;top:-40px;left:690px;width:940px;height:440px;transform:rotate(-8deg)}
+.acx-cloud{position:absolute;background:#292d40;border:8px solid var(--ink);border-radius:46%;box-shadow:inset -18px -18px #131825,inset 8px 8px #566276;animation:acx-cloud-drift 9s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes acx-cloud-drift{from{translate:-16px 0}to{translate:42px 12px}}
+.acx-cloud.acx-cl1{width:790px;height:190px;top:118px;left:15px}.acx-cloud.acx-cl2{width:330px;height:184px;top:45px;left:120px}.acx-cloud.acx-cl3{width:410px;height:220px;top:5px;left:355px}.acx-cloud.acx-cl4{width:260px;height:165px;top:92px;left:680px}.acx-cloud.acx-cl5{width:760px;height:90px;top:226px;left:53px;background:#1a2535;box-shadow:inset 12px 8px #20273d}
+.acx-lightning{position:absolute;z-index:3;top:228px;left:1170px;width:154px;height:310px;clip-path:polygon(47% 0,93% 0,61% 36%,90% 36%,11% 100%,34% 50%,0% 50%);background:var(--ink);transform:rotate(7deg);animation:acx-bolt 6s ease infinite}
+.acx-lightning::before{content:'';position:absolute;inset:13px 15px 25px 13px;background:#fff0a5;clip-path:polygon(47% 0,93% 0,61% 36%,90% 36%,11% 100%,34% 50%,0% 50%)}
+@keyframes acx-bolt{0%,13%,18%,100%{opacity:.08}15%{opacity:1}16%{opacity:.55}}
+.acx-wind{position:absolute;right:-170px;top:265px;width:700px;height:230px;transform:rotate(-16deg);opacity:.7}.acx-wind i{position:absolute;width:420px;height:14px;background:#b8d2bb;border:4px solid #22273a;border-radius:20px;animation:acx-gust 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes acx-gust{0%{translate:180px 0;opacity:0}20%,70%{opacity:.75}100%{translate:-380px 0;opacity:0}}

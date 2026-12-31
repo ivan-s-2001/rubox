@@ -1,0 +1,13 @@
+:is(.approved-stage,.approved-portrait,.approved-icon,.approved-scenario) .in{animation:pop .46s var(--back) var(--d,0s) both}
+@keyframes pop{0%{scale:.06;opacity:0;rotate:-13deg}20%{opacity:1}100%{scale:1;rotate:0deg;opacity:1}}
+@keyframes land{0%{translate:0 -960px;rotate:-14deg}64%{translate:0 20px;rotate:4deg;scale:1.09 .87}79%{translate:0 -9px;scale:.98 1.04;rotate:-1deg}100%{translate:0 0}}
+:is(.approved-stage,.approved-portrait,.approved-icon,.approved-scenario) .land{animation:land .57s ease-out var(--d,0s) both}
+@keyframes punch{0%{scale:3.3;rotate:-18deg;opacity:0}55%{opacity:1;scale:.93;rotate:1deg}77%{scale:1.04}100%{scale:1;rotate:0deg}}
+:is(.approved-stage,.approved-portrait,.approved-icon,.approved-scenario) .punch{animation:punch .37s ease-out var(--d,0s) both}
+@keyframes up{from{translate:0 975px;rotate:11deg}to{translate:0 0;rotate:0deg}}
+:is(.approved-stage,.approved-portrait,.approved-icon,.approved-scenario) .up{animation:up .5s var(--e) var(--d,0s) both}
+@keyframes zip{from{translate:var(--dir,-1800px) 35px;rotate:-7deg}to{translate:0 0;rotate:0deg}}
+:is(.approved-stage,.approved-portrait,.approved-icon,.approved-scenario) .zip{animation:zip .53s var(--e) var(--d,0s) both}
+:is(.approved-stage,.approved-portrait,.approved-icon,.approved-scenario) .right{--dir:1800px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+:is(.approved-stage,.approved-portrait,.approved-icon,.approved-scenario) .fade{animation:fade .4s ease var(--d,0s) both}

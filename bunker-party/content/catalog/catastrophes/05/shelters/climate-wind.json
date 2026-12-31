@@ -1,0 +1,63 @@
+{
+  "id": "climate-wind",
+  "title": "Ветряная станция",
+  "initialTags": [
+    "c05-wind-station",
+    "c05-battery-bank",
+    "c05-grain-store",
+    "c05-radio-room",
+    "c05-energy-limited",
+    "energy",
+    "food",
+    "storage",
+    "communications"
+  ],
+  "rooms": [
+    {
+      "id": "c05-power-panel",
+      "title": "Силовой шкаф",
+      "description": "Управление распределением доступной энергии."
+    },
+    {
+      "id": "c05-battery-bank",
+      "title": "Аккумуляторный резерв",
+      "description": "Запас энергии на перебои."
+    },
+    {
+      "id": "c05-grain-store",
+      "title": "Зерновой склад",
+      "description": "Хранилище пищевого резерва."
+    },
+    {
+      "id": "c05-radio-room",
+      "title": "Комната связи",
+      "description": "Приём и передача сводок."
+    }
+  ],
+  "secretRooms": [
+    {
+      "id": "c05-weather-archive",
+      "title": "Архив метеонаблюдения и резервные датчики",
+      "description": "Материалы для сравнения местной погоды.",
+      "tags": [
+        "c05-weather-archive"
+      ]
+    },
+    {
+      "id": "c05-manual-radio",
+      "title": "Склад автономных радиоприёмников",
+      "description": "Отдельный резерв связи.",
+      "tags": [
+        "c05-manual-radio"
+      ]
+    },
+    {
+      "id": "c05-spare-batteries",
+      "title": "Резервный аккумуляторный отсек",
+      "description": "Дополнительный запас энергии.",
+      "tags": [
+        "c05-spare-batteries"
+      ]
+    }
+  ]
+}

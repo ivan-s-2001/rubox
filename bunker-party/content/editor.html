@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шлюз · Редактор контента</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="bar">
+ <div class="brand"><strong>ШЛЮЗ</strong><span>Редактор контента</span></div>
+ <div class="actions">
+  <button type="button" id="new-pack">Новый каталог</button>
+  <button type="button" id="example">Открыть пример</button>
+  <button type="button" id="import">Импорт JSON</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <button type="button" id="export" class="primary">Экспорт JSON</button>
+ </div>
+</header>
+<section class="pack-bar">
+ <div><h1 id="pack-title">Каталог расширений</h1><p id="pack-info">Локальный редактор. Изменения не влияют на текущую игру.</p></div>
+ <div class="actions"><button type="button" id="metadata">Настройки каталога</button><button type="button" id="raw-pack">JSON каталога</button></div>
+</section>
+<nav id="groups" aria-label="Разделы каталога"></nav>
+<main class="workspace">
+ <section class="library" aria-label="Записи раздела">
+  <div class="library-toolbar"><div><h2 id="group-title">Записи</h2><small id="count"></small></div><button type="button" id="add" class="primary">+ Добавить</button></div>
+  <label for="query">Поиск по названию, идентификатору и тегам</label>
+  <input type="search" id="query" placeholder="Найти запись…">
+  <div id="records" class="records" aria-label="Список записей"></div>
+ </section>
+ <section class="detail" aria-label="Редактирование записи">
+  <div class="detail-toolbar"><div><p class="eyebrow">СОДЕРЖАНИЕ ЗАПИСИ</p><h2 id="record-title">Выберите запись</h2></div>
+   <div class="record-actions"><button type="button" id="duplicate" disabled>Копировать</button><button type="button" id="delete" class="danger" disabled>Удалить</button></div>
+  </div>
+  <form id="form" novalidate>
+   <div id="fields"><p class="empty">Выберите запись слева или создайте новую.</p></div>
+   <div class="form-actions"><button type="submit" class="primary" id="save" disabled>Сохранить запись</button><button type="button" id="cancel" disabled>Отменить правки</button><button type="button" id="raw" disabled>Редактировать JSON</button></div>
+  </form>
+  <section class="validation" aria-label="Проверка каталога"><div class="validation-head"><h3>Проверка</h3><button type="button" id="check">Проверить каталог</button></div><p id="status" role="status" aria-live="polite"></p><ul id="errors"></ul></section>
+ </section>
+</main>
+<footer><span>Все данные остаются на вашем устройстве.</span><span id="save-status" role="status">Изменения хранятся в памяти до экспорта.</span></footer>
+<dialog id="dialog" aria-labelledby="modal-title"><article><h2 id="modal-title"></h2><div id="modal-body"></div><div class="dialog-actions"><button type="button" id="modal-close">Отмена</button><button type="button" id="modal-save" class="primary">Применить</button></div><p id="modal-error" role="alert"></p></article></dialog>
+<script src="editor-data.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+function folder(x,y,s=1,r=-7,c='in',t=.1){
+return place(art('folder',320,264,box(5,2,310,256,bk+bg('#db8627')+'border-radius:16px;box-shadow:6px 6px var(--i);',box(12,7,274,209,bk+bg(P)+rot(5))+box(-8,34,322,211,bk+bg(Y)+'border-radius:14px;transform:skewX(-5deg);box-shadow:inset 1px 8px #ffe08c;',box(0,139,308,32,'','','haz')+disc(153,63,86,86,I,'',zig(44,45,49,60)),'shade'))),x,y,320,264,s,r,c,t)}

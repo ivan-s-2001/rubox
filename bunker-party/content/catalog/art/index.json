@@ -1,0 +1,263 @@
+{
+  "format": "shlyuz-catalog-section",
+  "version": 1,
+  "section": "art",
+  "records": [
+    {
+      "id": "alarm",
+      "file": "art/alarm.json"
+    },
+    {
+      "id": "arrow",
+      "file": "art/arrow.json"
+    },
+    {
+      "id": "biology-f",
+      "file": "art/biology-f.json"
+    },
+    {
+      "id": "biology-m",
+      "file": "art/biology-m.json"
+    },
+    {
+      "id": "body",
+      "file": "art/body.json"
+    },
+    {
+      "id": "card-back",
+      "file": "art/card-back.json"
+    },
+    {
+      "id": "catastrophe-05",
+      "file": "art/catastrophe-05.json"
+    },
+    {
+      "id": "catastrophe-13",
+      "file": "art/catastrophe-13.json"
+    },
+    {
+      "id": "catastrophe-23",
+      "file": "art/catastrophe-23.json"
+    },
+    {
+      "id": "catastrophe-26",
+      "file": "art/catastrophe-26.json"
+    },
+    {
+      "id": "catastrophe-28",
+      "file": "art/catastrophe-28.json"
+    },
+    {
+      "id": "clock",
+      "file": "art/clock.json"
+    },
+    {
+      "id": "cross",
+      "file": "art/cross.json"
+    },
+    {
+      "id": "dispatcher",
+      "file": "art/dispatcher.json"
+    },
+    {
+      "id": "dossier",
+      "file": "art/dossier.json"
+    },
+    {
+      "id": "fan",
+      "file": "art/fan.json"
+    },
+    {
+      "id": "head-01",
+      "file": "art/head-01.json"
+    },
+    {
+      "id": "head-02",
+      "file": "art/head-02.json"
+    },
+    {
+      "id": "head-03",
+      "file": "art/head-03.json"
+    },
+    {
+      "id": "head-04",
+      "file": "art/head-04.json"
+    },
+    {
+      "id": "head-05",
+      "file": "art/head-05.json"
+    },
+    {
+      "id": "head-06",
+      "file": "art/head-06.json"
+    },
+    {
+      "id": "head-07",
+      "file": "art/head-07.json"
+    },
+    {
+      "id": "head-08",
+      "file": "art/head-08.json"
+    },
+    {
+      "id": "head-09",
+      "file": "art/head-09.json"
+    },
+    {
+      "id": "head-10",
+      "file": "art/head-10.json"
+    },
+    {
+      "id": "head-11",
+      "file": "art/head-11.json"
+    },
+    {
+      "id": "head-12",
+      "file": "art/head-12.json"
+    },
+    {
+      "id": "head-13",
+      "file": "art/head-13.json"
+    },
+    {
+      "id": "head-14",
+      "file": "art/head-14.json"
+    },
+    {
+      "id": "head-15",
+      "file": "art/head-15.json"
+    },
+    {
+      "id": "head-16",
+      "file": "art/head-16.json"
+    },
+    {
+      "id": "height-tape",
+      "file": "art/height-tape.json"
+    },
+    {
+      "id": "lock",
+      "file": "art/lock.json"
+    },
+    {
+      "id": "microphone",
+      "file": "art/microphone.json"
+    },
+    {
+      "id": "mute",
+      "file": "art/mute.json"
+    },
+    {
+      "id": "personality",
+      "file": "art/personality.json"
+    },
+    {
+      "id": "phobia",
+      "file": "art/phobia.json"
+    },
+    {
+      "id": "plunger",
+      "file": "art/plunger.json"
+    },
+    {
+      "id": "prop-bunk",
+      "file": "art/prop-bunk.json"
+    },
+    {
+      "id": "prop-food",
+      "file": "art/prop-food.json"
+    },
+    {
+      "id": "prop-med",
+      "file": "art/prop-med.json"
+    },
+    {
+      "id": "reaction",
+      "file": "art/reaction.json"
+    },
+    {
+      "id": "ready",
+      "file": "art/ready.json"
+    },
+    {
+      "id": "room",
+      "file": "art/room.json"
+    },
+    {
+      "id": "room-plants",
+      "file": "art/room-plants.json"
+    },
+    {
+      "id": "room-power",
+      "file": "art/room-power.json"
+    },
+    {
+      "id": "room-radio",
+      "file": "art/room-radio.json"
+    },
+    {
+      "id": "room-seed-store",
+      "file": "art/room-seed-store.json"
+    },
+    {
+      "id": "room-service",
+      "file": "art/room-service.json"
+    },
+    {
+      "id": "room-store",
+      "file": "art/room-store.json"
+    },
+    {
+      "id": "room-tank",
+      "file": "art/room-tank.json"
+    },
+    {
+      "id": "room-terrarium",
+      "file": "art/room-terrarium.json"
+    },
+    {
+      "id": "skill",
+      "file": "art/skill.json"
+    },
+    {
+      "id": "skyline",
+      "file": "art/skyline.json"
+    },
+    {
+      "id": "sound",
+      "file": "art/sound.json"
+    },
+    {
+      "id": "spider-fear",
+      "file": "art/spider-fear.json"
+    },
+    {
+      "id": "spray",
+      "file": "art/spray.json"
+    },
+    {
+      "id": "star",
+      "file": "art/star.json"
+    },
+    {
+      "id": "unlock",
+      "file": "art/unlock.json"
+    },
+    {
+      "id": "valve",
+      "file": "art/valve.json"
+    },
+    {
+      "id": "vault",
+      "file": "art/vault.json"
+    },
+    {
+      "id": "wait",
+      "file": "art/wait.json"
+    },
+    {
+      "id": "welding",
+      "file": "art/welding.json"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "head-14",
+  "source": "approved-static",
+  "componentId": "head-14",
+  "title": "Янтарный хохолок",
+  "kind": "portrait",
+  "style": "approved-ink-css",
+  "description": "Оригинальная CSS-голова: звездообразный хохолок, круглые уши, респиратор, красная повязка с жёлтой звездой.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 14,
+      "dataArt": "head-14",
+      "views": [
+        "main",
+        "mini"
+      ]
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-14.js",
+      "symbol": "approvedAvatar14"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/crown.js",
+      "symbol": "approvedAvatarHat6"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "animations": [
+    "headbob",
+    "blink",
+    "gaze"
+  ],
+  "miniAnimations": [],
+  "tone": "#e89d54",
+  "accessories": [
+    "Звездообразный хохолок",
+    "Круглые уши",
+    "Респиратор",
+    "Красная повязка с жёлтой звездой"
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "provenanceDocs": [
+    "audio-source/manifest.json",
+    "audio-source/score-manifest.json",
+    "audio-source/effects-manifest.json",
+    "audio-source/foley-variants.json",
+    "audio-source/hybrid-D-manifest.json",
+    "audio-source/physical-v3/hybrid/source-manifest.json"
+  ],
+  "assets": {
+    "music-anomaly.ogg": {
+      "sourceRef": "audio-source/manifest.json",
+      "sourceId": "vgma-challenge-30",
+      "license": "CC0-1.0",
+      "author": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "documentedSha256": "1da3d4ef1baaee5d67c7e84ceb163d22db361a7d52bc2178a364488a6709fdbd"
+    },
+    "music-climate.ogg": {
+      "sourceRef": "audio-source/manifest.json",
+      "sourceId": "sketchbook-2024-12-18",
+      "license": "CC0-1.0",
+      "author": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "documentedSha256": "11991c62dbeb0a5192cbf765c587fad85782e576a77bdfa99f0da50061b0f32b"
+    },
+    "music-conflict.ogg": {
+      "sourceRef": "audio-source/manifest.json",
+      "sourceId": "sketchbook-2024-10-13",
+      "license": "CC0-1.0",
+      "author": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "documentedSha256": "ebebc26fe744cf3f92bbee71cb7f9ff92b79a23cbd089c6d232b4be9c6a60244"
+    },
+    "music-cosmic.ogg": {
+      "sourceRef": "audio-source/manifest.json",
+      "sourceId": "sketchbook-2024-11-13",
+      "license": "CC0-1.0",
+      "author": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "documentedSha256": "026c102fe00b0e66936b4eb76f6ed6f92a6b1b0139ed5e7207516a8e7b6ce3ca"
+    },
+    "music-discussion-watch.ogg": {
+      "sourceRef": "audio-source/score-manifest.json",
+      "sourceId": "discussion-watch",
+      "license": "Original project assets; source generator accompanies score. No third-party recordings.",
+      "documentedSha256": "a062286a04d58ddf60eea89c1c487a95a8f48e8f0125a60acb98ff183920aafd"
+    },
+    "music-lobby-airlock.ogg": {
+      "sourceRef": "audio-source/score-manifest.json",
+      "sourceId": "lobby-airlock",
+      "license": "Original project assets; source generator accompanies score. No third-party recordings.",
+      "documentedSha256": "1da317744154d4458050b0633315177d44560a6588a80aadd607da1217974369"
+    },
+    "music-mystery.ogg": {
+      "sourceRef": "audio-source/manifest.json",
+      "sourceId": "sketchbook-2024-03-30_02",
+      "license": "CC0-1.0",
+      "author": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "documentedSha256": "41644d194b08fb0aa1b2b70d2c7b536c9e5dc6f3bac6c097d2c947bb5ba9c26c"
+    },
+    "music-shelter-roster.ogg": {
+      "sourceRef": "audio-source/score-manifest.json",
+      "sourceId": "shelter-roster",
+      "license": "Original project assets; source generator accompanies score. No third-party recordings.",
+      "documentedSha256": "b79cf1eaf46d8d129aee37234f27c7458652c72f83d0b547bf46cc9613768ef2"
+    },
+    "music-technology.ogg": {
+      "sourceRef": "audio-source/manifest.json",
+      "sourceId": "week-2---ruined-lands-hope",
+      "license": "CC0-1.0",
+      "author": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "documentedSha256": "a5b72bc7ad328982439b9e72e5352d5443d355e2f941f2ecf6025b8fd326510c"
+    },
+    "music-tension.ogg": {
+      "sourceRef": "audio-source/manifest.json",
+      "sourceId": "dani-maccari-asset-pack---shadow-lurking",
+      "license": "CC0-1.0",
+      "author": "Abstraction (Benjamin Burnes) / Tallbeard Studios; source title retained",
+      "documentedSha256": "196e6e375f9e3389ea96bcc82d5db31d010dedc5a69ccf783f50d2d71687def6"
+    },
+    "music-vote-countdown.ogg": {
+      "sourceRef": "audio-source/score-manifest.json",
+      "sourceId": "vote-countdown",
+      "license": "Original project assets; source generator accompanies score. No third-party recordings.",
+      "documentedSha256": "0e727fc0886d5342f3ea206d24a5c756dcb381e82df3cf3e4e63a41b8c1b1596"
+    },
+    "sfx-ability-change-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-change-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "ca3cbe2fea14c2901e1e0d62e297bca74d25dfabcbd4e8c58f1e12725ae7ad25"
+    },
+    "sfx-ability-change-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-change-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "bc5ca5a39d8f3192970b02782ec6d3cf4389ad76c69740684913e9ea430b5917"
+    },
+    "sfx-ability-change-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-change-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "02537e2123e66c5197b624d740b1120a3c8cc3ed24d1a3ed32df16ba005875bc"
+    },
+    "sfx-ability-change-v4.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-ability-change-v4.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "e0aea06aa8972bacf92d01229005e8647bb7a301591cb940586b44351102c73b"
+    },
+    "sfx-ability-change-v5.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-ability-change-v5.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "59c015592cf89cd48230bd246c8d76ee978a901d068761144099850e27168902"
+    },
+    "sfx-ability-change-v6.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-ability-change-v6.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "6f376fb8e1be2ebc26414a4960c8d3aa7e3fc293a8a7b2e76dd0eaa018bd27d4"
+    },
+    "sfx-ability-change.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "ability-change",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "9b6f1e75b7883022b6bfd88886e085082c2d0e5a1065b15ab900de94b9f1ea1a"
+    },
+    "sfx-ability-private-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-private-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "b8756e477281a82b880003add74dc66518735cc1370e9c3fa272940a2eff4a3c"
+    },
+    "sfx-ability-private-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-private-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "aeb8725bee13cb2b8bae87a45945e00962c4dd24a364ae8cb771f13651d21504"
+    },
+    "sfx-ability-private-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-private-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "de423372d75240a034bb51e305ed2c0bbe4e75d724c293e00cbee23d46441a40"
+    },
+    "sfx-ability-private.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "ability-private",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "9c95cff2bb0acbac76f77e35a4bde39b7aef83ed37393c6ba8ed8e3b0cf48253"
+    },
+    "sfx-ability-reveal-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-reveal-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "14de0942f2749b860b6099342180dd3930365dae945c2f41e0ad61376df6a420"
+    },
+    "sfx-ability-reveal-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-reveal-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "c6fe5d67ede67105d8dc9c3f103b0097a905dc1b252c95fd78a9c1d247589b34"
+    },
+    "sfx-ability-reveal-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-reveal-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "af3554ce669ac113e161e0fa0f5a776718a8a76c61834bf694041608aee496aa"
+    },
+    "sfx-ability-reveal-v4.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-ability-reveal-v4.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "ab0fdc3585c6bcf40dbe023870fe38ccd4bdee2d3bf3a91607602cd8a04af700"
+    },
+    "sfx-ability-reveal-v5.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-ability-reveal-v5.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "4b21f2d39ac2f057cc5bce3d450dc8daa1b6cb77e8784ca9504667790d062ba7"
+    },
+    "sfx-ability-reveal-v6.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-ability-reveal-v6.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "40452773ff9d9ea5ce915bdd95f7bfbf1b229ce05f764c6dc06ebec22267d896"
+    },
+    "sfx-ability-reveal.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "ability-reveal",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "e6a153801ea957f4834434fea16da3f16dc1475ebfc6e41b4e39d9692b7a1675"
+    },
+    "sfx-ability-vote-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-vote-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "74d59534a261b4a323aeb9bfe83932c37a6a7cebaff5fdb8a712e29d20fe8759"
+    },
+    "sfx-ability-vote-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-vote-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "544556bed6fa64eb7e5c3bdf8707156f5c8ba116e4617481b70b8c55a5747456"
+    },
+    "sfx-ability-vote-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ability-vote-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "45a2a68b4b3c413128af3e3bc03543406acf3968356163713011bd6487fab52f"
+    },
+    "sfx-ability-vote.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "ability-vote",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "1f98a9e528ef4a352b847ee32d40a9a007282e7f1b1889b63a2038c4e1cbe906"
+    },
+    "sfx-ballot-close-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ballot-close-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "b8fb15758a7b932e2bbcbf09e79d8b0c1f8fdfe37431781dc4ec5f20b6356a56"
+    },
+    "sfx-ballot-close-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ballot-close-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "55f90043600aa8847c85dd2a985f6f1dfd21125e21c83bbeb1b97903260faba2"
+    },
+    "sfx-ballot-close-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ballot-close-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "efd1fac598bff963547b36b7dd3dceb79d2ef1f21b04c1629bc11c289dab609f"
+    },
+    "sfx-ballot-close.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "ballot-close",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "c73376ebf280e0f144f407979216eb39a510d9b7ad4ba995158531de2748bb14"
+    },
+    "sfx-biology-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-biology-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "4442231a9bb3297f6bbbe56a6aacfd3cc46a64b0034afa3e02164ac74a77fbc7"
+    },
+    "sfx-biology-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-biology-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "054904330f50ca0810d261c3703669f2ef1958c06b14eb377d307df04fc556b0"
+    },
+    "sfx-biology-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-biology-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "6366c653b0f495daedcd342361c7d030a2ad16cec4217b9ea4904fda1a8ff644"
+    },
+    "sfx-biology.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "biology",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "e31e376656136604336d407447673d72b25b97d98766d13d1763666eac56fd1b"
+    },
+    "sfx-discussion-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-discussion-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "abfa2320612ef753d11336953ebb6bb5e7591b5d84139cc11169b0458f8ac8e4"
+    },
+    "sfx-discussion-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-discussion-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "f15cad2180434e0fc22af709fce142b8fc79d57d603da289dbf7952e906d05c7"
+    },
+    "sfx-discussion-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-discussion-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "f3a81b25ae9eb1f3f47704bae790fca6d5e3f7f0ee95208d5ce9069c3b5d1619"
+    },
+    "sfx-door-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-door-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "a10bf537c23d538fa0352cdf3c41f4bebb4f1943319096a7f786f2b735070bb5"
+    },
+    "sfx-door-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-door-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "9826717dfd90b335608cb27694687eb49f786235dd18b57a6a83200fcdf51fe6"
+    },
+    "sfx-door-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-door-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "1a1c8f6a3acb99de9acb188dbc242acfdc4b0fe1eca10303dbfe9f87f945c03e"
+    },
+    "sfx-door.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "door",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "6e04d62232e99ffd3987f45bd3315ecd59232e19226767bba426952f84fc5c63"
+    },
+    "sfx-dossier-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-dossier-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "6cc927abc985c79699f2f1f6b8563fcc03a51f70c2a44d5a66a6a296c172605c"
+    },
+    "sfx-dossier-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-dossier-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "74b7833208b5fec9ffeb43f0e9b898dc38e10b912b59dcdebfbed786f6dd4e1e"
+    },
+    "sfx-dossier-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-dossier-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "4ce7dbb40c0027da70b39f7d5f57c4b38643b1b437737d17458bdead80b09755"
+    },
+    "sfx-dossier.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "dossier",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "fec6520e30a569ea9c432c6179eabf01316d8ac6de86795d12d778e694300029"
+    },
+    "sfx-eliminated-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-eliminated-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "ce3e3515a45cf8173f14feb75b970e8a1ff2159531c8b9d1675f888a8f111a2e"
+    },
+    "sfx-eliminated-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-eliminated-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "17c37307b7828c106017302a5847936cf9f0fb3ff5f6fd97fa22fef3595c6e5f"
+    },
+    "sfx-eliminated-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-eliminated-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "e7968a7b92b09fa00ee8e39332b8bac793f09f08d23599250f58aa15dd317976"
+    },
+    "sfx-eliminated-v4.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-eliminated-v4.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "72b0098eab697bc1dede0be9c8d5f9eaa2caa160939c6d04d2a582b1f9ad7151"
+    },
+    "sfx-eliminated-v5.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-eliminated-v5.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "d7a5b5e04f22311c628965a59b7fbc5fdcab82c93f5832cabdfd366e37076063"
+    },
+    "sfx-eliminated-v6.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-eliminated-v6.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "dba7995a415af8d7364dc6dd89a990315ae97abb8ef70566c7c3e01f02c79f54"
+    },
+    "sfx-eliminated.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "eliminated",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "8eb2b7091f50492c406ff6be8495c162cfe30f74d2bb177f3833c11c247eaafc"
+    },
+    "sfx-fact-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-fact-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "27c003aebc93291e9087160c9e449a2285192a7f0280d1ac45a336f976cc7d14"
+    },
+    "sfx-fact-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-fact-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "c9e5fc860e56b139387fa8db4727bcf5605279e991d16a6f702fb6e6c4c787f0"
+    },
+    "sfx-fact-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-fact-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "af1c7401fcf3f318b6394919f7ad50ea8c4b72b521d5c881c23a8b42323d5907"
+    },
+    "sfx-fact.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "fact",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "accd40e99b3e676611de73434140e598dd557d442683115f710bef917782c111"
+    },
+    "sfx-finale-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-finale-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "20fe825d1d2fdf444678dd06e08c798a500a110a68a1812681c3c65b5fb2337b"
+    },
+    "sfx-finale-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-finale-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "88fabd049e3975af5c82a3857bdfe5b38370e63d5e5d35af92092fa2dbaaa8e3"
+    },
+    "sfx-finale-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-finale-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "9e2f5c0a84295d6915fe00573d1c0ad50096f7c948562d07646a059ca2306256"
+    },
+    "sfx-finale.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "finale",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "023abfc6fbb9f216bfb20f1155097cc0f96b8541b4d777b2776ec0580ed2e597"
+    },
+    "sfx-health-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-health-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "dcc720f19c2de6f802efd104284fb1be9b713d975ac9663232df08f25745b499"
+    },
+    "sfx-health-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-health-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "5deed72aa1af376ed1c78628007977acad0be9169d9e045f5198f9c377047511"
+    },
+    "sfx-health-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-health-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "230b36aed59985375ad69569b2d13c000edf258efab9e1a15554396c2fe8aaf5"
+    },
+    "sfx-health.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "health",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "05fc0c4a588fcafb892cae29f940efedff23db29e1fdb3ab63ab27f10a59f2d6"
+    },
+    "sfx-hobby-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-hobby-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "8f7fa3473fc0508ad13a9a9e756bf352563cbeb41a8aecc92ebb7b2ac8e623a9"
+    },
+    "sfx-hobby-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-hobby-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "4f707d32c545a6a27d8e50dca16eec1a55a84c32396dbacdaaa82cb2fe1aa6a4"
+    },
+    "sfx-hobby-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-hobby-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "fd2d2e62fc7b2f1d019fccb3381680547099673913c7cda5464729fb267787da"
+    },
+    "sfx-hobby.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "hobby",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "d40d32cd96d5b567a6ee2cd375ba0370d463b758abefbc6ea52473f7aa6b30c4"
+    },
+    "sfx-inventory-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-inventory-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "09ec477fb812c8b4187060dc27ca5635a64ce686eed80e0cb62687be78af72f3"
+    },
+    "sfx-inventory-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-inventory-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "0c702f89d9a0b90cec263f23ce5d60c07259453e36c112e682785bfc50bebf1a"
+    },
+    "sfx-inventory-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-inventory-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "e6dfc5cd43ef490d5482b4f5c127aa2710d09c7b1540f433808474c34548e260"
+    },
+    "sfx-inventory.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "inventory",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "279189b032ad0f6b8b00bd4503b4f98a2b906897dbf7aa2f4248b9ffd2adf1fa"
+    },
+    "sfx-profession-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-profession-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "b924e47ffecff07da862ea7f9c207d9111c1f6c7c7a743e90813efa56da5e213"
+    },
+    "sfx-profession-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-profession-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "24f0768bddfbe5c190e3e884e46765536df46de6927dcab81edb5ca2c521e072"
+    },
+    "sfx-profession-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-profession-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "3335e13cf4a65640a1a238a553ee871a6d1acc7fd138a82504ccb5ad905dff5e"
+    },
+    "sfx-profession-v4.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-profession-v4.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "7e0efd4daf1d37c8e3497634fea281a8784f0788d0301688dce5988b17560758"
+    },
+    "sfx-profession-v5.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-profession-v5.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "1a405a7cc82ea007ed631e1bc62fb1580f2e719b209490c581974fe251bb08f6"
+    },
+    "sfx-profession-v6.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-profession-v6.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "4f8f5e758e5ff6ed0adcfd7a3a90e6706cfd7b022b32a4b0f71c86d48dece310"
+    },
+    "sfx-profession.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "profession",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "013be0a8bca453a31936f56eda228d70e205e27dba7e0eaf5d92c54212f8d2fb"
+    },
+    "sfx-ready-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ready-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "d8baf29ac778aa7a36176d961b0f7ee42a4d354bbe04cc8b3c22bf6fdd8923b0"
+    },
+    "sfx-ready-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ready-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "6252706ca2b8b92417b1403262c5bf405d968b712c8c5289f2f73820ea79bbbc"
+    },
+    "sfx-ready-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-ready-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "059ba5f54a3f49ee5c0c4d3e5138c894948cbe0b55d9972b11dd3631e451d92d"
+    },
+    "sfx-ready.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "ready",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "4482cb15c7289fe3a2f1faa3c582a9587612465507fd2b424a50132f3a111e2b"
+    },
+    "sfx-round-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-round-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "0f0ec19a81fb0de232b5fc70cf19a6aeb1c4fe660b30d7eeba7797db2b3d8cf3"
+    },
+    "sfx-round-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-round-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "8a0a260ef17a25a9d105901ff8f03cffc3da9d55fe8132256e8b74b21b6b86fb"
+    },
+    "sfx-round-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-round-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "c66b74e3b851ed62ad1cab941b03ffbf93fc451b7e93b2a64cf5d718499454c7"
+    },
+    "sfx-rules-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-rules-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "068300c7a3e5ffc0a3bda897779c94415d055e856d4bc74285bc28ed7c35cf04"
+    },
+    "sfx-rules-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-rules-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "b6f2215437424ec093454c749e78e921edabc0b01edef0cb906f5fa5544ddb69"
+    },
+    "sfx-rules-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-rules-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "d4960c8e32dff06c1770fc518e33ea742bc1b26e997ae82907635bbd84c59a8a"
+    },
+    "sfx-shelter-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-shelter-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "335e0ee761c8847731533693d075678d5e46c35175b76532973841621608588f"
+    },
+    "sfx-shelter-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-shelter-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "6b441b9a43fcbc4ab90fc54d988ee53f737ed5ea14b5efdf0797ee7a9a24ec97"
+    },
+    "sfx-shelter-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-shelter-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "121b7eeb49f1016c44a5ba598e970d17304ead7230d009a52556350616c8a927"
+    },
+    "sfx-tally-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-tally-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "0bc762142f74e15d6b4223cbce5bf1748fdc1974e1d248e290d6ddc110d3c27d"
+    },
+    "sfx-tally-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-tally-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "5b381eb47a4c7d1e14e0b9add7f0d442b248d79993994c444a91659e2ef7e768"
+    },
+    "sfx-tally-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-tally-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "c876e330167a926e20f1a6077439afcbd3b97b6e9f8ffbd542c3e8be79e8399c"
+    },
+    "sfx-tally.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "tally",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "3cdf3580b2f38b81a4218383d8e0b0445b9a42c8e594fe1ed5db4ee9e0986f6c"
+    },
+    "sfx-vote-v1.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-vote-v1.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "cbb44d2a5de4106ad8a2b7df75fd991266732e4a32b500458af9662e8c3ab32c"
+    },
+    "sfx-vote-v2.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-vote-v2.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "489d09c4dba57ed08949e7672595d0d2fb28bd4712bce8085220512543be6056"
+    },
+    "sfx-vote-v3.ogg": {
+      "sourceRef": "audio-source/foley-variants.json",
+      "sourceId": "sfx-vote-v3.ogg",
+      "license": "Original project asset (no third-party recordings; follows repository license)",
+      "documentedSha256": "1b86caa8b2df68248b6d912bfbd3edc7689c66674ab428fcc461a518b604fae4"
+    },
+    "sfx-vote-v4.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-vote-v4.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "74a4d62cfe2d21c41d9369299aa0744399e6a34693ba07ad730b901a66fa991a"
+    },
+    "sfx-vote-v5.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-vote-v5.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "3b29bd94c23468e6b3213c7a9bb79f7748c173dfc938aba25cc53141d3085e2e"
+    },
+    "sfx-vote-v6.ogg": {
+      "sourceRef": "audio-source/hybrid-D-manifest.json",
+      "sourceId": "sfx-vote-v6.ogg",
+      "license": "CC0 source ingredients explicitly credited to Kenney / Kenney.nl; edited game assets follow repository license.",
+      "documentedSha256": "6fe11b155f5a50305736c015132876c134f85d285e8f4284389f16acd379d83d"
+    },
+    "sfx-vote.ogg": {
+      "sourceRef": "audio-source/effects-manifest.json",
+      "sourceId": "vote",
+      "license": "Original project stinger; documented CC0 layer where applicable",
+      "documentedSha256": "dd6daceb219f5c2ec1264d8b15fe668ae9ef040d0e9372361a7e69fe7b8e4896"
+    }
+  }
+}

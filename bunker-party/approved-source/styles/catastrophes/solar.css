@@ -1,0 +1,12 @@
+.acx-sun-core{position:absolute;right:105px;top:40px;width:530px;height:530px;border:13px solid var(--ink);border-radius:50%;background:#ffd264;box-shadow:inset -32px -25px #f16a32,0 0 0 20px #f79439,0 0 0 30px var(--ink),0 0 0 62px #f16a3255;animation:acx-sun-breathe 5s ease-in-out infinite alternate}
+.acx-sun-core::before{content:'';position:absolute;inset:38px;border-radius:50%;background:radial-gradient(circle,#9c2935 1.6px,transparent 2.2px) 0 0/12px 12px;opacity:.25;mask-image:linear-gradient(140deg,transparent 24%,black)}
+.acx-flare{position:absolute;right:40px;top:-35px;width:670px;height:670px;border-radius:50%;border:24px dashed #ffcc46;border-left-color:#f4582e;border-bottom-color:#f4582e;animation:acx-orbit 35s linear infinite;box-shadow:0 0 0 8px #31182e}
+.acx-aurora{position:absolute;right:-55px;top:0;width:1020px;height:230px;border:32px solid #66edce7d;border-color:#66edce7d transparent transparent;border-radius:50%;transform:rotate(17deg);filter:drop-shadow(0 0 8px #66edce);animation:acx-wave-rise 5s ease-in-out infinite alternate}
+.acx-aurora.acx-second{top:20px;border-color:#d6e87a55 transparent transparent;transform:rotate(-11deg)}
+@keyframes acx-orbit{to{rotate:360deg}}@keyframes acx-sun-breathe{to{scale:1.035}}
+.acx-powerline{position:absolute;bottom:90px;right:160px;width:160px;height:455px;transform:rotate(-4deg);filter:drop-shadow(9px 10px var(--ink))}
+.acx-powerline::before{content:'';position:absolute;inset:0;background:#222839;clip-path:polygon(20% 100%,45% 0,55% 0,80% 100%,65% 100%,52% 30%,48% 30%,35% 100%)}
+.acx-powerline i{position:absolute;left:0;top:var(--y);height:18px;width:160px;background:#343947;border:5px solid var(--ink)}
+.acx-powerwire{position:absolute;bottom:415px;right:-80px;width:730px;height:110px;border:7px solid var(--ink);border-radius:50%;border-color:transparent transparent var(--ink);transform:rotate(-4deg)}
+.acx-spark{position:absolute;left:var(--x);top:var(--y);width:22px;height:60px;background:#ffe66c;border:5px solid var(--ink);clip-path:polygon(45% 0,100% 40%,60% 51%,100% 100%,0 58%,39% 48%,0 0);animation:acx-spark 3.2s ease-out infinite;animation-delay:var(--d)}
+@keyframes acx-spark{0%,70%,100%{opacity:0}72%,78%{opacity:1;translate:0 -16px}}

@@ -1,0 +1,1599 @@
+{
+  "id": "26",
+  "title": "Солнечный супершторм",
+  "shelters": [
+    {
+      "id": "civil-radio",
+      "title": "Радиоузел гражданской обороны",
+      "initialTags": [
+        "radio-site",
+        "manual-tools",
+        "paper-maps",
+        "food-stock",
+        "water-stock",
+        "access-hatch",
+        "light-reserve",
+        "power-reserve",
+        "radio-room",
+        "hand-charger",
+        "ventilation"
+      ],
+      "rooms": [
+        {
+          "id": "radio-room",
+          "title": "Радиорубка",
+          "description": "Ограниченный аналоговый узел связи."
+        },
+        {
+          "id": "hand-charger",
+          "title": "Комната ручной зарядки",
+          "description": "Механический источник ограниченного питания."
+        },
+        {
+          "id": "ventilation",
+          "title": "Вентиляционный сектор",
+          "description": "Управление бытовыми условиями укрытия."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "backup-receiver",
+          "title": "Запасной приёмник",
+          "description": "Устройство и адреса соседних укрытий.",
+          "tags": [
+            "receiver-found"
+          ]
+        },
+        {
+          "id": "directory",
+          "title": "Закрытый архив вызовов",
+          "description": "Бумажный список условных позывных и точек связи.",
+          "tags": [
+            "callbook-found"
+          ]
+        },
+        {
+          "id": "signal-sheets",
+          "title": "Печатные карточки сигналов",
+          "description": "Памятки и схемы организации связи.",
+          "tags": [
+            "signal-sheets-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old-metro",
+      "title": "Старое метро",
+      "initialTags": [
+        "metro",
+        "manual-tools",
+        "paper-maps",
+        "food-stock",
+        "water-stock",
+        "access-hatch",
+        "light-reserve",
+        "power-reserve",
+        "rail-trolley",
+        "service-tunnel",
+        "workshop"
+      ],
+      "rooms": [
+        {
+          "id": "rail-trolley",
+          "title": "Техническая дрезина",
+          "description": "Ручная техника для перемещения внутри условного доступного участка."
+        },
+        {
+          "id": "service-tunnel",
+          "title": "Сервисный тоннель",
+          "description": "Путь между секциями убежища."
+        },
+        {
+          "id": "workshop",
+          "title": "Мастерская",
+          "description": "Механические инструменты и материалы."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "mechanical-map",
+          "title": "Комната схем",
+          "description": "Механические карты разрешённых маршрутов.",
+          "tags": [
+            "metro-map-found"
+          ]
+        },
+        {
+          "id": "spare-coupling",
+          "title": "Кладовая запасных деталей",
+          "description": "Отдельный ящик совместимых принадлежностей.",
+          "tags": [
+            "fitting-found"
+          ]
+        },
+        {
+          "id": "old-control",
+          "title": "Старая диспетчерская",
+          "description": "Бумажные журналы движения и дежурств.",
+          "tags": [
+            "metro-records-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "printing-archive",
+      "title": "Подземная печатня",
+      "initialTags": [
+        "press-site",
+        "manual-tools",
+        "paper-maps",
+        "food-stock",
+        "water-stock",
+        "access-hatch",
+        "light-reserve",
+        "power-reserve",
+        "printing-room",
+        "reference-library",
+        "supply-room"
+      ],
+      "rooms": [
+        {
+          "id": "printing-room",
+          "title": "Печатный зал",
+          "description": "Бумажные формы и остаток питания для производства материалов."
+        },
+        {
+          "id": "reference-library",
+          "title": "Справочный архив",
+          "description": "Руководства, схемы и инструкции на бумаге."
+        },
+        {
+          "id": "supply-room",
+          "title": "Кладовая",
+          "description": "Расходные принадлежности и бытовые припасы."
+        }
+      ],
+      "secretRooms": [
+        {
+          "id": "signal-dictionary",
+          "title": "Словарь условных сигналов",
+          "description": "Подборка простых символов и памяток.",
+          "tags": [
+            "dictionary-found"
+          ]
+        },
+        {
+          "id": "hand-press",
+          "title": "Ручной пресс",
+          "description": "Механическое устройство для ограниченной печати.",
+          "tags": [
+            "hand-press-found"
+          ]
+        },
+        {
+          "id": "archive-map",
+          "title": "Архив карт",
+          "description": "Уцелевшие планы местности и нумерация ориентиров.",
+          "tags": [
+            "archive-map-found"
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "radio-last-reserve",
+      "title": "Последний запас питания",
+      "description": "После нового всплеска связь и комфорт конкурируют за один условный резерв энергии.",
+      "stage": "early",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "power-reserve",
+        "radio-room",
+        "light-reserve"
+      ],
+      "excludes": [
+        "radio-power-choice"
+      ],
+      "options": [
+        {
+          "label": "Отправить аварийное сообщение",
+          "cost": "Меньше резерва для освещения.",
+          "consequence": "Внешние группы услышат сообщение, внутри нужен план ручных работ.",
+          "adds": [
+            "radio-power-choice",
+            "emergency-signal",
+            "limited-light"
+          ],
+          "removes": [
+            "light-reserve"
+          ]
+        },
+        {
+          "label": "Сберечь питание для быта",
+          "cost": "Сообщение наружу пока не отправлено.",
+          "consequence": "В бункере сохраняется спокойный световой режим.",
+          "adds": [
+            "radio-power-choice",
+            "shelter-light",
+            "signal-pending"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "radio-hand-charger",
+      "title": "Кто у зарядки?",
+      "description": "У команды есть ручной источник питания, но постоянное использование отвлекает от остальных дел.",
+      "stage": "early",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "hand-charger",
+        "manual-tools"
+      ],
+      "excludes": [
+        "charger-choice"
+      ],
+      "options": [
+        {
+          "label": "Общие короткие смены",
+          "cost": "Работу нужно встроить в график команды.",
+          "consequence": "Каждый может принять участие по своим возможностям.",
+          "adds": [
+            "charger-choice",
+            "shared-charging"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Добровольная сменная группа",
+          "cost": "Остальные задачи распределяются между меньшим числом людей.",
+          "consequence": "Появились ответственные за ограниченный резерв.",
+          "adds": [
+            "charger-choice",
+            "charge-volunteers"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "radio-contact-point",
+      "title": "Ответ из эфира",
+      "description": "После аварийного сообщения пришёл короткий ответ. Канал не позволяет обсуждать всё сразу.",
+      "stage": "mid",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "emergency-signal"
+      ],
+      "excludes": [
+        "radio-contact"
+      ],
+      "options": [
+        {
+          "label": "Уточнить место встречи",
+          "cost": "Попросить материалы можно позже.",
+          "consequence": "У внешней группы есть общий ориентир.",
+          "adds": [
+            "radio-contact",
+            "common-rendezvous"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Уточнить доступную помощь",
+          "cost": "Путь до соседей остаётся неясным.",
+          "consequence": "Лагерь готовит обмен доступными предметами.",
+          "adds": [
+            "radio-contact",
+            "aid-offer"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "radio-dark-lobby",
+      "title": "Питание осталось внутри",
+      "description": "Связь отложена, зато есть освещение. Теперь нужно решить, как передать сведения без эфира.",
+      "stage": "mid",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "signal-pending",
+        "paper-maps"
+      ],
+      "excludes": [
+        "radio-offline-plan"
+      ],
+      "options": [
+        {
+          "label": "Вести бумажную доску сообщений",
+          "cost": "Обмен происходит только в условленном месте.",
+          "consequence": "У лагеря и бункера есть общий пункт записок.",
+          "adds": [
+            "radio-offline-plan",
+            "message-board"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить условные ориентиры",
+          "cost": "Нужно заранее объяснить знаки обеим группам.",
+          "consequence": "Появилась простая система условных встреч.",
+          "adds": [
+            "radio-offline-plan",
+            "signal-markers"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "radio-shared-shifts",
+      "title": "Необходимое расписание",
+      "description": "При общей зарядке не хватает непрерывного времени. Кто-то должен согласовывать обязанности.",
+      "stage": "late",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "shared-charging"
+      ],
+      "excludes": [
+        "radio-work-plan"
+      ],
+      "options": [
+        {
+          "label": "Принять общий график",
+          "cost": "Придётся сообща учитывать ограничения каждого.",
+          "consequence": "Все обязанности распределены по договорённости.",
+          "adds": [
+            "radio-work-plan",
+            "shared-duty-chart"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Собрать группы по задачам",
+          "cost": "Координация между группами важнее личного графика.",
+          "consequence": "У каждой задачи есть своя добровольная команда.",
+          "adds": [
+            "radio-work-plan",
+            "duty-groups"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Настроить совместное расписание зарядки",
+          "cost": "Открытый специалист по питанию оборудования берёт проверку периода работ, остальные договариваются о сменах.",
+          "consequence": "У общей зарядки появляется проверяемый график, обеспечивающий резерв вместо случайной нагрузки. Финал учитывает ответственность за него.",
+          "adds": [
+            "radio-work-plan",
+            "shared-duty-chart",
+            "c26-charge-schedule"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "power"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "radio-volunteer-reserve",
+      "title": "Резерв бригады",
+      "description": "Пока зарядку ведут добровольцы, им нужна поддержка других участников.",
+      "stage": "late",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "charge-volunteers"
+      ],
+      "excludes": [
+        "radio-work-plan"
+      ],
+      "options": [
+        {
+          "label": "Договориться о замене по просьбе",
+          "cost": "Нужно сохранить свободных помощников.",
+          "consequence": "Есть ясный порядок передачи смены.",
+          "adds": [
+            "radio-work-plan",
+            "reserve-volunteers"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Освободить их от других обязанностей",
+          "cost": "Остальные возьмут больше бытовых задач.",
+          "consequence": "Бригада отвечает только за резерв, быт перераспределён.",
+          "adds": [
+            "radio-work-plan",
+            "dedicated-crew"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "metro-blocked-section",
+      "title": "Дверь застыла",
+      "description": "Один внутренний проход недоступен. Команда решает, направить материалы на восстановление условного доступа или готовить обход.",
+      "stage": "early",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "service-tunnel",
+        "workshop",
+        "manual-tools"
+      ],
+      "excludes": [
+        "metro-door-choice"
+      ],
+      "options": [
+        {
+          "label": "План восстановления прохода",
+          "cost": "Часть материалов мастерской резервируется.",
+          "consequence": "Мастерская занята, но сохранён прямой маршрут как цель.",
+          "adds": [
+            "metro-door-choice",
+            "workshop-allocated",
+            "direct-route-plan"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Выбрать обходной путь",
+          "cost": "Нужно больше времени на перемещения.",
+          "consequence": "Материалы остаются свободны, путь длиннее.",
+          "adds": [
+            "metro-door-choice",
+            "bypass-route"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "metro-trolley-choice",
+      "title": "Дрезина на путях",
+      "description": "Ручная техника может перевозить припасы или помогать ориентироваться по доступному участку.",
+      "stage": "early",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "rail-trolley"
+      ],
+      "excludes": [
+        "metro-trolley-role"
+      ],
+      "options": [
+        {
+          "label": "Перевозить запас",
+          "cost": "Меньше возможностей для наблюдательных поездок.",
+          "consequence": "Припасы распределяются по доступной секции.",
+          "adds": [
+            "metro-trolley-role",
+            "cargo-trolley"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Отдать группе маршрутов",
+          "cost": "Запасы придётся носить обычным способом.",
+          "consequence": "Группа уточнит внутреннюю схему доступных путей.",
+          "adds": [
+            "metro-trolley-role",
+            "map-trolley"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "metro-allocated-workshop",
+      "title": "Мастерская занята",
+      "description": "Прямой маршрут потребовал зарезервировать инструменты. Остальные бытовые задачи ждут.",
+      "stage": "mid",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "workshop-allocated"
+      ],
+      "excludes": [
+        "metro-tool-plan"
+      ],
+      "options": [
+        {
+          "label": "Выделить очереди на инструменты",
+          "cost": "Каждой задаче придётся ждать своего времени.",
+          "consequence": "Сохраняются обе цели без постоянного конфликта за вещи.",
+          "adds": [
+            "metro-tool-plan",
+            "tool-queue"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Передать ряд задач лагерю",
+          "cost": "Внешняя группа получит отдельное поручение по плану.",
+          "consequence": "В бункере освобождается время, лагерь участвует в общем решении.",
+          "adds": [
+            "metro-tool-plan",
+            "camp-task"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Провести мастерскую смену с открытым специалистом",
+          "cost": "Открытый ремонтный специалист принимает часть бытовых работ; доступ к общим инструментам строго по договорённости.",
+          "consequence": "Мастерская возвращается к совместной работе по понятному порядку. Прежняя отметка о её отдельном резервировании снята, прямой маршрут сохраняется.",
+          "adds": [
+            "metro-tool-plan",
+            "tool-queue",
+            "c26-workshop-shared"
+          ],
+          "removes": [
+            "workshop-allocated"
+          ],
+          "contribution": {
+            "cardTags": [
+              "repair"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "metro-bypass-markers",
+      "title": "Путь стал длиннее",
+      "description": "Обходной маршрут нужно как-то объяснить всем, включая выбывших.",
+      "stage": "mid",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "bypass-route",
+        "paper-maps"
+      ],
+      "excludes": [
+        "metro-route-plan"
+      ],
+      "options": [
+        {
+          "label": "Сделать одну подробную схему",
+          "cost": "Нужно сверить участок со всеми добровольцами.",
+          "consequence": "Есть единый порядок движения и точка встречи.",
+          "adds": [
+            "metro-route-plan",
+            "bypass-map"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Организовать сопровождающих",
+          "cost": "Свободных рук на остальные задачи меньше.",
+          "consequence": "У обеих групп есть проводники и договорённость.",
+          "adds": [
+            "metro-route-plan",
+            "route-guides"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "metro-cargo-priority",
+      "title": "Что перевезти первым?",
+      "description": "Дрезина уже выделена под припасы. На ней можно организовать одну приоритетную перевозку.",
+      "stage": "late",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "cargo-trolley",
+        "food-stock"
+      ],
+      "excludes": [
+        "metro-cargo-plan"
+      ],
+      "options": [
+        {
+          "label": "Подвезти пищу к общей точке",
+          "cost": "Инструменты остаются в мастерской.",
+          "consequence": "Обе группы начинают с понятного продовольственного запаса.",
+          "adds": [
+            "metro-cargo-plan",
+            "food-destination"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подвезти принадлежности к выходу",
+          "cost": "Пищу удобнее выдавать позже.",
+          "consequence": "Внешняя группа получает рабочие материалы.",
+          "adds": [
+            "metro-cargo-plan",
+            "tool-destination"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "metro-map-record",
+      "title": "Карта на всех",
+      "description": "Наблюдательная группа подготовила внутреннюю карту. Теперь нужно решить, как её использовать в финальном плане.",
+      "stage": "late",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "map-trolley",
+        "paper-maps"
+      ],
+      "excludes": [
+        "metro-map-plan"
+      ],
+      "options": [
+        {
+          "label": "Сделать копии для обеих групп",
+          "cost": "Придётся ограничить детализацию.",
+          "consequence": "Ни одна группа не зависит от чужого экземпляра.",
+          "adds": [
+            "metro-map-plan",
+            "duplicated-map"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить оригинал связным",
+          "cost": "Группы должны встречаться и обмениваться сведениями.",
+          "consequence": "Карта остаётся целой, назначены ответственные.",
+          "adds": [
+            "metro-map-plan",
+            "map-custodians"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить проверяемые копии с запасным маршрутом",
+          "cost": "Открытый участник с навыком ориентирования проверяет обозначения на бумажной карте; требуется общая учебная смена.",
+          "consequence": "Обе группы получают копии с подтверждённой схемой ориентиров и запасным вариантом. Финальный план учитывает ручную проверку маршрутов.",
+          "adds": [
+            "metro-map-plan",
+            "duplicated-map",
+            "c26-mapped-fallback"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "routes"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "press-energy-last",
+      "title": "Последний тираж",
+      "description": "Остаток питания печатни позволяет либо сохранить часть светового резерва, либо подготовить общий материал для всех.",
+      "stage": "early",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "printing-room",
+        "power-reserve",
+        "light-reserve"
+      ],
+      "excludes": [
+        "press-power-choice"
+      ],
+      "options": [
+        {
+          "label": "Сохранить световой резерв",
+          "cost": "Памятки придётся делать вручную.",
+          "consequence": "Бункер остаётся освещённым; важны умения писать и рисовать.",
+          "adds": [
+            "press-power-choice",
+            "light-preserved",
+            "manual-notices"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Напечатать общий комплект",
+          "cost": "Освещение после работы будет ограничено.",
+          "consequence": "Обе группы получат одинаковые инструкции и схемы.",
+          "adds": [
+            "press-power-choice",
+            "printed-kit",
+            "limited-light"
+          ],
+          "removes": [
+            "light-reserve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "press-paper-use",
+      "title": "Бумаги не бесконечно",
+      "description": "Запас листов нужно распределить между картами и бытовым учётом.",
+      "stage": "early",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "reference-library",
+        "supply-room",
+        "paper-maps"
+      ],
+      "excludes": [
+        "press-paper-choice"
+      ],
+      "options": [
+        {
+          "label": "В приоритет карты",
+          "cost": "Для внутреннего учёта остаётся меньше листов.",
+          "consequence": "Группы смогут сверяться с общей картой.",
+          "adds": [
+            "press-paper-choice",
+            "maps-priority"
+          ],
+          "removes": []
+        },
+        {
+          "label": "В приоритет журналы",
+          "cost": "Карту придётся составить в более простом виде.",
+          "consequence": "Бытовые задачи учтены, легче договариваться о порядке.",
+          "adds": [
+            "press-paper-choice",
+            "logs-priority"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "press-hand-notices",
+      "title": "Дежурства без печати",
+      "description": "Питание сохранено, поэтому сообщения нужно создавать вручную и передавать в установленном порядке.",
+      "stage": "mid",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "manual-notices"
+      ],
+      "excludes": [
+        "press-notice-plan"
+      ],
+      "options": [
+        {
+          "label": "Одна доска объявлений",
+          "cost": "Нужно поддерживать общий порядок записей.",
+          "consequence": "Вся публичная информация находится в одном месте.",
+          "adds": [
+            "press-notice-plan",
+            "common-board"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Памятки по группам",
+          "cost": "Нужно проверить, что сведения не расходятся.",
+          "consequence": "Каждая группа хранит подходящие ей инструкции.",
+          "adds": [
+            "press-notice-plan",
+            "group-notices"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "press-printed-kit",
+      "title": "Кому комплект?",
+      "description": "Готовый общий комплект нужен и убежищу, и лагерю. Необходимо определить способ распространения.",
+      "stage": "mid",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "printed-kit"
+      ],
+      "excludes": [
+        "press-kit-plan"
+      ],
+      "options": [
+        {
+          "label": "Раздать по одному краткому набору",
+          "cost": "Редкие подробности остаются в бункере.",
+          "consequence": "Все получают основные одинаковые сведения.",
+          "adds": [
+            "press-kit-plan",
+            "shared-brief-kit"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить большой набор в общем пункте",
+          "cost": "Понадобится условленное место доступа.",
+          "consequence": "Полезные подробности сохраняются в едином архиве.",
+          "adds": [
+            "press-kit-plan",
+            "common-reference-point"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "press-map-destination",
+      "title": "Ориентиры на бумаге",
+      "description": "Карты получили приоритет. Нужен единый план их обозначений, понятный обеим группам.",
+      "stage": "late",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "maps-priority"
+      ],
+      "excludes": [
+        "press-map-plan"
+      ],
+      "options": [
+        {
+          "label": "Одна подробная карта ближайшей зоны",
+          "cost": "Меньше информации о дальних маршрутах.",
+          "consequence": "Группы уверенно объясняют ближайшие точки встречи.",
+          "adds": [
+            "press-map-plan",
+            "local-map"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Несколько упрощённых маршрутов",
+          "cost": "Детализация меньше, нужно объяснить условные знаки.",
+          "consequence": "Есть альтернативные линии движения.",
+          "adds": [
+            "press-map-plan",
+            "route-sheets"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сделать подробную карту и индекс запасных путей",
+          "cost": "Открытый специалист по ориентированию согласует обозначения с обеими группами. Часть смены уйдёт на подготовку понятных листов.",
+          "consequence": "В бумажном комплекте есть ближайшая зона и альтернативные направления, связанные единым указателем. Финал основывается на совместном чтении этого комплекта.",
+          "adds": [
+            "press-map-plan",
+            "local-map",
+            "route-sheets",
+            "c26-route-index"
+          ],
+          "removes": [],
+          "contribution": {
+            "cardTags": [
+              "routes"
+            ],
+            "resourceTags": [],
+            "categories": [
+              "profession",
+              "hobby",
+              "skill"
+            ],
+            "consumeInventory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "press-ledger-handover",
+      "title": "Журнал в дорогу",
+      "description": "Бытовой учёт получил приоритет. Нужно решить, какой вид учёта будет общим после разделения.",
+      "stage": "late",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "logs-priority"
+      ],
+      "excludes": [
+        "press-ledger-plan"
+      ],
+      "options": [
+        {
+          "label": "Общий журнал с условленным доступом",
+          "cost": "Группы зависят от общей встречи.",
+          "consequence": "Обе стороны видят согласованные обязательства.",
+          "adds": [
+            "press-ledger-plan",
+            "shared-ledger"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Отдельные журналы с обменом сводками",
+          "cost": "Нужно регулярно сверять записи.",
+          "consequence": "У каждой группы самостоятельный список задач.",
+          "adds": [
+            "press-ledger-plan",
+            "separate-ledgers"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "solar-room-light",
+      "title": "Дежурный свет",
+      "description": "Укрытие перешло на ограниченное освещение. Команда должна выбрать удобный бытовой режим.",
+      "stage": "early",
+      "shelterIds": [
+        "civil-radio",
+        "old-metro",
+        "printing-archive"
+      ],
+      "requires": [
+        "access-hatch"
+      ],
+      "excludes": [
+        "solar-light-policy"
+      ],
+      "options": [
+        {
+          "label": "Освещать общую зону по расписанию",
+          "cost": "Меньше гибкости у индивидуальных дел.",
+          "consequence": "Общий распорядок предсказуем.",
+          "adds": [
+            "solar-light-policy",
+            "shared-light-hours"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Освещать места текущей работы",
+          "cost": "Нужно постоянно согласовывать, где ведутся дела.",
+          "consequence": "Свет следует за приоритетной задачей.",
+          "adds": [
+            "solar-light-policy",
+            "task-light"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "solar-analog-order",
+      "title": "Быт без сети",
+      "description": "Привычные цифровые списки недоступны. Нужно выбрать простой способ хранения общих договорённостей.",
+      "stage": "early",
+      "shelterIds": [
+        "civil-radio",
+        "old-metro",
+        "printing-archive"
+      ],
+      "requires": [
+        "paper-maps"
+      ],
+      "excludes": [
+        "solar-record-choice"
+      ],
+      "options": [
+        {
+          "label": "Один список обязанностей",
+          "cost": "Индивидуальные записи придётся сверять с ним.",
+          "consequence": "Обязанности видны всем.",
+          "adds": [
+            "solar-record-choice",
+            "duty-board"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Списки отдельных задач",
+          "cost": "Нужно назначить время общей сверки.",
+          "consequence": "Каждая группа видит собственную работу.",
+          "adds": [
+            "solar-record-choice",
+            "task-lists"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "solar-neighbour-plan",
+      "title": "Новые соседи",
+      "description": "Внешняя группа предлагает встретиться, но привычные электронные способы общения отсутствуют.",
+      "stage": "mid",
+      "shelterIds": [
+        "civil-radio",
+        "old-metro",
+        "printing-archive"
+      ],
+      "requires": [
+        "paper-maps"
+      ],
+      "excludes": [
+        "solar-meeting-choice"
+      ],
+      "options": [
+        {
+          "label": "Договориться о месте встречи",
+          "cost": "Место единое, при изменениях нужна новая договорённость.",
+          "consequence": "У каждой группы есть общий ориентир.",
+          "adds": [
+            "solar-meeting-choice",
+            "fixed-meeting"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Составить список условных ориентиров",
+          "cost": "Нужно объяснить обозначения заранее.",
+          "consequence": "Стороны могут выбрать альтернативный ориентир.",
+          "adds": [
+            "solar-meeting-choice",
+            "flexible-meeting"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "solar-tool-sharing",
+      "title": "Один комплект",
+      "description": "Механические инструменты пригодятся нескольким группам одновременно. Нужен порядок, а не соревнование за предметы.",
+      "stage": "mid",
+      "shelterIds": [
+        "civil-radio",
+        "old-metro",
+        "printing-archive"
+      ],
+      "requires": [
+        "manual-tools"
+      ],
+      "excludes": [
+        "solar-tool-choice"
+      ],
+      "options": [
+        {
+          "label": "Выдавать по очереди",
+          "cost": "Некоторые задачи выполняются позже.",
+          "consequence": "Все знают, когда им доступен комплект.",
+          "adds": [
+            "solar-tool-choice",
+            "shared-tool-queue"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Передавать вместе с задачей",
+          "cost": "Вещи переходят между ответственными.",
+          "consequence": "Инструменты находятся у текущих исполнителей по договорённости.",
+          "adds": [
+            "solar-tool-choice",
+            "task-tool-kit"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "solar-signal-guide",
+      "title": "Последняя памятка",
+      "description": "Перед распределением людей важно передать людям правила общения и ориентирования без сети.",
+      "stage": "late",
+      "shelterIds": [
+        "civil-radio",
+        "old-metro",
+        "printing-archive"
+      ],
+      "requires": [
+        "paper-maps"
+      ],
+      "excludes": [
+        "solar-guide-choice"
+      ],
+      "options": [
+        {
+          "label": "Короткая единая памятка",
+          "cost": "Детали придётся обсуждать отдельно.",
+          "consequence": "Обе группы знают одинаковые простые правила.",
+          "adds": [
+            "solar-guide-choice",
+            "signal-handbook"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подробные местные памятки",
+          "cost": "Нужно согласовать их между группами.",
+          "consequence": "Есть инструкция для каждой зоны.",
+          "adds": [
+            "solar-guide-choice",
+            "area-handbooks"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "solar-first-day",
+      "title": "Первый день после разделения",
+      "description": "Обе группы готовятся жить без привычной автоматики. Какую цель поставить на первый день?",
+      "stage": "late",
+      "shelterIds": [
+        "civil-radio",
+        "old-metro",
+        "printing-archive"
+      ],
+      "requires": [
+        "food-stock",
+        "water-stock"
+      ],
+      "excludes": [
+        "solar-first-day-plan"
+      ],
+      "options": [
+        {
+          "label": "Порядок быта и запасов",
+          "cost": "Восстановление связи может подождать.",
+          "consequence": "У обеих групп есть согласованный порядок использования запасов.",
+          "adds": [
+            "solar-first-day-plan",
+            "stable-routine"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Организовать встречу и обмен",
+          "cost": "Потребуется отдельно договориться о бытовых задачах.",
+          "consequence": "Стороны начинают с согласованного взаимодействия.",
+          "adds": [
+            "solar-first-day-plan",
+            "exchange-first"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-receiver",
+      "title": "Резервный приёмник",
+      "description": "Запасное устройство и адреса соседних укрытий нашли в секретной комнате радиорубки.",
+      "stage": "mid",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "receiver-found",
+        "radio-room",
+        "manual-tools"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Выделить дежурного",
+          "cost": "меньше времени на зарядку других устройств",
+          "consequence": "есть второй канал получения сведений",
+          "adds": [
+            "c26-receiver-active",
+            "communications"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сберечь устройство",
+          "cost": "сейчас связь остаётся основной",
+          "consequence": "резервный приёмник закрыт до аварии",
+          "adds": [
+            "c26-receiver-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-callbook",
+      "title": "Бумажные позывные",
+      "description": "Скрытый список условных позывных можно использовать для общего журнала связи.",
+      "stage": "mid",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "callbook-found",
+        "radio-room",
+        "paper-maps"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сверить и переписать рабочие записи",
+          "cost": "время на проверку",
+          "consequence": "есть единый список контактов",
+          "adds": [
+            "c26-contacts-verified"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Подготовить резервную копию",
+          "cost": "актуализация отложена",
+          "consequence": "список доступен обеим группам позже",
+          "adds": [
+            "c26-callbook-reserved"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-sheets",
+      "title": "Памятки сигнала",
+      "description": "В секретной комнате сохранились печатные карточки условных сигналов.",
+      "stage": "mid",
+      "shelterIds": [
+        "civil-radio"
+      ],
+      "requires": [
+        "signal-sheets-found",
+        "hand-charger",
+        "paper-maps"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Обучить общему обозначению",
+          "cost": "время на инструктаж",
+          "consequence": "группы используют понятные одинаковые знаки",
+          "adds": [
+            "c26-signals-learned"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить карточки дежурным",
+          "cost": "меньше людей знает обозначения",
+          "consequence": "памятки доступны основной смене",
+          "adds": [
+            "c26-signals-reserved"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-metro-map",
+      "title": "Механическая схема",
+      "description": "Карты из найденного архива помогают различать разрешённые переходы и закрытые секции.",
+      "stage": "mid",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "metro-map-found",
+        "service-tunnel",
+        "paper-maps"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сверить маршрут",
+          "cost": "время наблюдателей",
+          "consequence": "есть проверенная схема допустимых проходов",
+          "adds": [
+            "c26-metro-route-verified"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить отдельный маршрутный архив",
+          "cost": "выходы не меняются сейчас",
+          "consequence": "карты доступны на следующий этап",
+          "adds": [
+            "c26-metro-map-reserved"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-coupling",
+      "title": "Ящик принадлежностей",
+      "description": "Запасные детали из кладовой можно выделить для обслуживания дрезины либо сохранить отдельно.",
+      "stage": "mid",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "fitting-found",
+        "workshop",
+        "rail-trolley"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Выделить резерв на дрезину",
+          "cost": "меньше универсальных деталей",
+          "consequence": "дрезина остаётся доступной для выбранной задачи",
+          "adds": [
+            "c26-trolley-maintained"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить детали в мастерской",
+          "cost": "дрезина работает по ограниченному графику",
+          "consequence": "появился общий ремонтный резерв",
+          "adds": [
+            "c26-fitting-reserved"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-control",
+      "title": "Бумажная диспетчерская",
+      "description": "Скрытые журналы движения содержат старый порядок дежурств и записи о переходах.",
+      "stage": "mid",
+      "shelterIds": [
+        "old-metro"
+      ],
+      "requires": [
+        "metro-records-found",
+        "service-tunnel",
+        "paper-maps"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Составить короткую рабочую сводку",
+          "cost": "требуется сверка",
+          "consequence": "смены понимают порядок доступа",
+          "adds": [
+            "c26-control-chart"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить архив ответственным",
+          "cost": "данные доступны не всем одновременно",
+          "consequence": "журналы сохранены для восстановления",
+          "adds": [
+            "c26-control-archive"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-dictionary",
+      "title": "Словарь знаков",
+      "description": "В найденном словаре есть условные символы для коротких сообщений между группами.",
+      "stage": "mid",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "dictionary-found",
+        "reference-library",
+        "supply-room"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Подготовить общую памятку",
+          "cost": "часть бумажного запаса",
+          "consequence": "появились одинаковые понятные обозначения",
+          "adds": [
+            "c26-dictionary-used"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить словарь в справочном фонде",
+          "cost": "памятка пока не готова",
+          "consequence": "знания сохранены для следующего этапа",
+          "adds": [
+            "c26-dictionary-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-hand-press",
+      "title": "Ручная печать",
+      "description": "Механический пресс из скрытой комнаты позволяет подготовить несколько печатных памяток без основного электропитания.",
+      "stage": "mid",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "hand-press-found",
+        "printing-room",
+        "manual-tools"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Печатать короткую памятку",
+          "cost": "время операторов и бумага",
+          "consequence": "есть набор объявлений для обеих групп",
+          "adds": [
+            "c26-hand-kit",
+            "manual-notices"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Оставить пресс резервом",
+          "cost": "пока сообщения рукописные",
+          "consequence": "автономная печать отложена",
+          "adds": [
+            "c26-hand-press-reserve"
+          ],
+          "removes": []
+        }
+      ]
+    },
+    {
+      "id": "c26-secret-archive-map",
+      "title": "Нумерация ориентиров",
+      "description": "В секретном архиве сохранились карты с обозначениями местности.",
+      "stage": "mid",
+      "shelterIds": [
+        "printing-archive"
+      ],
+      "requires": [
+        "archive-map-found",
+        "reference-library",
+        "paper-maps"
+      ],
+      "excludes": [],
+      "options": [
+        {
+          "label": "Сделать понятные копии",
+          "cost": "часть времени и бумаги",
+          "consequence": "у обеих групп есть общий план местности",
+          "adds": [
+            "c26-maps-shared"
+          ],
+          "removes": []
+        },
+        {
+          "label": "Сохранить оригиналы централизованно",
+          "cost": "пока меньше копий",
+          "consequence": "планы не расходятся между группами",
+          "adds": [
+            "c26-map-archive"
+          ],
+          "removes": []
+        }
+      ]
+    }
+  ],
+  "finales": [
+    {
+      "id": "radio-future",
+      "requires": [
+        "radio-site"
+      ],
+      "question": "Как организовать связь и восстановление быта без сети и автоматических систем?"
+    },
+    {
+      "id": "radio-no-signal",
+      "requires": [
+        "signal-pending"
+      ],
+      "question": "Как согласовать помощь и место встречи с лагерем, если аварийное сообщение не отправлено?"
+    },
+    {
+      "id": "metro-future",
+      "requires": [
+        "metro"
+      ],
+      "question": "Как вывести обе группы к согласованной станции без электронной навигации?"
+    },
+    {
+      "id": "metro-bypass-future",
+      "requires": [
+        "bypass-route"
+      ],
+      "question": "Как распределить людей и припасы по обходному маршруту, чтобы не потерять связь?"
+    },
+    {
+      "id": "press-future",
+      "requires": [
+        "press-site"
+      ],
+      "question": "Как использовать бумажные знания, чтобы укрытие и лагерь смогли восстановить быт?"
+    },
+    {
+      "id": "press-kit-future",
+      "requires": [
+        "printed-kit"
+      ],
+      "question": "Как применить готовый комплект инструкций для распределения задач между обеими группами?"
+    },
+    {
+      "id": "radio-charge-schedule-future",
+      "requires": [
+        "radio-work-plan",
+        "c26-charge-schedule"
+      ],
+      "question": "График ручной зарядки согласован. Как поддерживать резерв и обмен сообщениями, если одному из дежурных понадобится отдых?"
+    },
+    {
+      "id": "metro-mapped-fallback-future",
+      "requires": [
+        "metro-map-plan",
+        "c26-mapped-fallback"
+      ],
+      "question": "Копии карт с запасным маршрутом готовы. Как две группы будут согласовывать изменения маршрута без электронной навигации?"
+    },
+    {
+      "id": "press-route-index-future",
+      "requires": [
+        "press-map-plan",
+        "c26-route-index"
+      ],
+      "question": "Единый бумажный указатель направлений подготовлен. Как поддерживать его актуальность и объяснять изменения другой группе при отсутствии сети?"
+    },
+    {
+      "id": "metro-workshop-shared-future",
+      "requires": [
+        "metro-tool-plan",
+        "c26-workshop-shared"
+      ],
+      "question": "Мастерская снова работает на обе группы. Как распределить ручной ремонт и сохранить доступ к инструментам, если потребуется обслуживать маршрут?"
+    }
+  ]
+}

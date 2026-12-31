@@ -1,0 +1,20 @@
+{
+  "name": "shlyuz",
+  "version": "0.9.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node bunker-party/server.mjs",
+    "dev": "node bunker-party/server.mjs",
+    "build": "node bunker-party/approved-source/build.mjs",
+    "test": "node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/content/studio/*.test.mjs bunker-party/story-design/*.test.mjs bunker-party/runtime/*.test.mjs",
+    "test:lan": "node --test bunker-party/*.test.mjs bunker-party/content/*.test.mjs bunker-party/content/studio/*.test.mjs bunker-party/story-design/*.test.mjs bunker-party/runtime/*.test.mjs",
+    "docs:files": "node scripts/update-file-map.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "room-power",
+  "source": "approved-static",
+  "componentId": "room-power",
+  "title": "Электроснабжение",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Силовой блок с индикатором.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/rooms/power.js",
+      "symbol": "approvedStoryPower"
+    },
+    {
+      "file": "approved-source/assets/rooms/room-drawing.js",
+      "symbol": "approvedStoryRoomArt"
+    }
+  ],
+  "animations": [
+    "lamp"
+  ],
+  "mapping": {
+    "roomMatches": [
+      "генератор",
+      "электро",
+      "аккумулятор",
+      "силовой шкаф",
+      "battery",
+      "power-panel",
+      "generator"
+    ]
+  }
+}

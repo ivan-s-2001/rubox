@@ -1,0 +1,71 @@
+{
+  "format": "shlyuz-catalog-section",
+  "version": 1,
+  "section": "avatars",
+  "records": [
+    {
+      "id": "avatar-01",
+      "file": "avatars/avatar-01.json"
+    },
+    {
+      "id": "avatar-02",
+      "file": "avatars/avatar-02.json"
+    },
+    {
+      "id": "avatar-03",
+      "file": "avatars/avatar-03.json"
+    },
+    {
+      "id": "avatar-04",
+      "file": "avatars/avatar-04.json"
+    },
+    {
+      "id": "avatar-05",
+      "file": "avatars/avatar-05.json"
+    },
+    {
+      "id": "avatar-06",
+      "file": "avatars/avatar-06.json"
+    },
+    {
+      "id": "avatar-07",
+      "file": "avatars/avatar-07.json"
+    },
+    {
+      "id": "avatar-08",
+      "file": "avatars/avatar-08.json"
+    },
+    {
+      "id": "avatar-09",
+      "file": "avatars/avatar-09.json"
+    },
+    {
+      "id": "avatar-10",
+      "file": "avatars/avatar-10.json"
+    },
+    {
+      "id": "avatar-11",
+      "file": "avatars/avatar-11.json"
+    },
+    {
+      "id": "avatar-12",
+      "file": "avatars/avatar-12.json"
+    },
+    {
+      "id": "avatar-13",
+      "file": "avatars/avatar-13.json"
+    },
+    {
+      "id": "avatar-14",
+      "file": "avatars/avatar-14.json"
+    },
+    {
+      "id": "avatar-15",
+      "file": "avatars/avatar-15.json"
+    },
+    {
+      "id": "avatar-16",
+      "file": "avatars/avatar-16.json"
+    }
+  ]
+}

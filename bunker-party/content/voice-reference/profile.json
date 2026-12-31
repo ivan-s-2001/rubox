@@ -1,0 +1,13 @@
+{
+  "format": "shlyuz-duty-reference",
+  "version": 1,
+  "voice": "a-dmitri-reference",
+  "profile": "A-dry-slower",
+  "referenceFile": "duty-a.wav",
+  "referenceSha256": "c930da3f71bb871d23f20474c81f8a636100b0bf4bc258bc38e5dd5ecac6271a",
+  "referenceText": "Внимание! Шлюз открыт. Вижу новую компанию! Подключайтесь и приготовьтесь.",
+  "modelId": "siriusfreak/qwen3-tts-12hz-1.7b-ru-stress-cf",
+  "modelRevision": "c16b3af3db3095120efc1ebb73f6522442bcb3b1",
+  "sampleRate": 24000,
+  "effects": "none"
+}

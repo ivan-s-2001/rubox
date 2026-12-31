@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "d2db4311446d7c41e5ae074cd2ef0b62cd114540",
+  "sourceBranch": "shlyuz-live-voice-win-ci",
+  "workflowRun": 52500873705,
+  "artifactId": 18135574784,
+  "artifactArchiveSHA256": "5070011e15c8a1fd21fe1123d21048ac78d45314475de144ee045dbd96ad8af3",
+  "payloadArchiveSHA256": "fe420d0e28dd0c21ae1e90216630eda291aa65bb0e1fcb956ba368cac05cf9a9",
+  "payloadArchiveBytes": 397577966,
+  "voiceId": "silero-cis-alexandr-deep-dry-v1",
+  "modelSHA256": "ba41b18f6a707ad93605a162998865e7c087153d2e010a26dd02229dab0e672a",
+  "runtimeTest": "Actual Windows CPU synthesis of four previously unknown phrases with outgoing network blocked for that interpreter, eight request replacements and stale media clear."
+}

@@ -1,0 +1,94 @@
+{
+  "pass": true,
+  "method": "FFmpeg decoded f32le, sample counts, SHA256, FFT band energy, stereo corr, exact loop seam, 25ms RMS window dynamics, LUFS-I/true peak from loudnorm. No subjective human audition claimed.",
+  "tracks": [
+    {
+      "file": "music-lobby-airlock.ogg",
+      "encodedSha256": "1da317744154d4458050b0633315177d44560a6588a80aadd607da1217974369",
+      "decodedFloat32PcmSHA256": "da20a18e14a1f761ec8c4bdc2789c063ce4e50d69fa9c97761c1c9987825b8d4",
+      "frames": 2363077,
+      "durationSec": 73.84615625,
+      "stereoCorrelation": 0.96171,
+      "bandEnergyPct": {
+        "below120Hz": 11.8682,
+        "120HzTo1kHz": 87.7676,
+        "1kHzTo4kHz": 0.3621,
+        "above4kHz": 0.0021
+      },
+      "samplesAtHardClip": 0,
+      "window25msDeltaP95dB": 1.595,
+      "window25msDeltaMaxdB": 14.455,
+      "window25msSeamDeltaDB": 3.689,
+      "seamStepDBFS": -55.031,
+      "ordinaryStepP95DBFS": -41.022,
+      "lufs": -19.96,
+      "truePeakdBTP": -6.98
+    },
+    {
+      "file": "music-shelter-roster.ogg",
+      "encodedSha256": "b79cf1eaf46d8d129aee37234f27c7458652c72f83d0b547bf46cc9613768ef2",
+      "decodedFloat32PcmSHA256": "a0692579b0ec379e3a58318fbbc22d54662451d5cb594ffc584b201b278ff53a",
+      "frames": 2633143,
+      "durationSec": 82.28571875,
+      "stereoCorrelation": 0.9392,
+      "bandEnergyPct": {
+        "below120Hz": 10.3813,
+        "120HzTo1kHz": 89.3136,
+        "1kHzTo4kHz": 0.3029,
+        "above4kHz": 0.0022
+      },
+      "samplesAtHardClip": 0,
+      "window25msDeltaP95dB": 2.307,
+      "window25msDeltaMaxdB": 13.692,
+      "window25msSeamDeltaDB": 4.684,
+      "seamStepDBFS": -61.777,
+      "ordinaryStepP95DBFS": -42.412,
+      "lufs": -19.96,
+      "truePeakdBTP": -8.54
+    },
+    {
+      "file": "music-discussion-watch.ogg",
+      "encodedSha256": "a062286a04d58ddf60eea89c1c487a95a8f48e8f0125a60acb98ff183920aafd",
+      "decodedFloat32PcmSHA256": "b8249fb7f08917b5b30be04e105bd27ec4286f4838b7b6bdad16d1cb9f0942ba",
+      "frames": 3321081,
+      "durationSec": 103.78378125,
+      "stereoCorrelation": 0.94748,
+      "bandEnergyPct": {
+        "below120Hz": 11.1164,
+        "120HzTo1kHz": 88.6544,
+        "1kHzTo4kHz": 0.2271,
+        "above4kHz": 0.002
+      },
+      "samplesAtHardClip": 0,
+      "window25msDeltaP95dB": 1.806,
+      "window25msDeltaMaxdB": 14.127,
+      "window25msSeamDeltaDB": 10.885,
+      "seamStepDBFS": -63.424,
+      "ordinaryStepP95DBFS": -42.426,
+      "lufs": -19.96,
+      "truePeakdBTP": -7.43
+    },
+    {
+      "file": "music-vote-countdown.ogg",
+      "encodedSha256": "0e727fc0886d5342f3ea206d24a5c756dcb381e82df3cf3e4e63a41b8c1b1596",
+      "decodedFloat32PcmSHA256": "4c0494a7972845e9482d996606f65abc14d58284c1f32be5ce38da5466c68374",
+      "frames": 1380674,
+      "durationSec": 43.1460625,
+      "stereoCorrelation": 0.95105,
+      "bandEnergyPct": {
+        "below120Hz": 21.045,
+        "120HzTo1kHz": 78.6821,
+        "1kHzTo4kHz": 0.2707,
+        "above4kHz": 0.0022
+      },
+      "samplesAtHardClip": 0,
+      "window25msDeltaP95dB": 2.685,
+      "window25msDeltaMaxdB": 10.937,
+      "window25msSeamDeltaDB": 8.614,
+      "seamStepDBFS": -51.489,
+      "ordinaryStepP95DBFS": -42.159,
+      "lufs": -19.96,
+      "truePeakdBTP": -8.65
+    }
+  ]
+}

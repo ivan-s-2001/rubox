@@ -1,0 +1,27 @@
+{
+  "id": "arrow",
+  "source": "approved-static",
+  "componentId": "arrow",
+  "title": "Стрелка",
+  "kind": "symbol",
+  "style": "approved-ink-css",
+  "description": "Направление движения.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/icons.js",
+      "symbol": "approvedIconDrawing"
+    }
+  ],
+  "animations": [],
+  "variants": [],
+  "mapping": {
+    "legacyIconAliases": [
+      "arrow",
+      "w06",
+      "w07",
+      "w08",
+      "sys12",
+      "sys13"
+    ]
+  }
+}

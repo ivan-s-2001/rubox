@@ -1,0 +1,229 @@
+name: Shlyuz Duty — Qwen RU-Stress dry
+on:
+  # Full 6300-clip rendering is explicit; normal builds reuse the verified bank.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shlyuz-duty-qwen-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '4'
+  MKL_NUM_THREADS: '4'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  DUTY_DEPS: torch==2.8.0+cpu torchaudio==2.8.0+cpu qwen-tts==0.1.1 transformers==4.57.3 accelerate==1.12.0 numpy==2.5.5 soundfile==0.14.0 huggingface-hub==0.36.2 ruaccent==2.0.0
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      digest: ${{ steps.digest.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static synthetic narration plan and checked stress
+        run: |
+          node bunker-party/content/studio/catalog.mjs compile >/tmp/duty-catalog-check.log 2>&1 || { echo "Catalog validation failed"; exit 1; }
+          git diff --exit-code -- bunker-party/content/studio/compiled.json >/dev/null
+          mkdir -p duty-plan
+          node --experimental-strip-types bunker-party/studio-voice-plan.mjs bunker-party /tmp/raw-plan.json >/tmp/duty-plan-check.log 2>&1 || { echo "Narration plan failed"; exit 1; }
+          python -m pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install ruaccent==2.0.0 numpy==2.5.5 huggingface-hub==0.36.2
+          python bunker-party/prepare-duty-stress.py --plan /tmp/raw-plan.json --out duty-plan/segments.json
+          node -e 'const p=require("./duty-plan/segments.json"); console.log({segments:p.segments.length,renders:p.renders.length})'
+      - id: digest
+        run: echo "sha=$(sha256sum duty-plan/segments.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duty-plan
+          path: duty-plan/segments.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+  smoke:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      dtype: ${{ steps.cpu.outputs.dtype }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: duty-plan
+          path: duty-plan
+      - id: cpu
+        name: Select native CPU precision (same for every shard)
+        run: |
+          if grep -qw avx512_bf16 /proc/cpuinfo; then dtype=bf16; else dtype=fp32; fi
+          echo "dtype=$dtype" >> "$GITHUB_OUTPUT"
+          echo "CPU precision: $dtype; cores: $(nproc)"
+          free -h
+      - uses: actions/cache@v4
+        with:
+          path: duty-model
+          key: qwen-model-c16b3af3db3095120efc1ebb73f6522442bcb3b1
+      - name: Pinned CPU dependencies and official model
+        run: |
+          python -m pip install torch==2.8.0+cpu torchaudio==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install qwen-tts==0.1.1 transformers==4.57.3 accelerate==1.12.0 numpy==2.5.5 soundfile==0.14.0 huggingface-hub==0.36.2
+          python bunker-party/download-qwen-duty.py --out duty-model
+      - name: Real Qwen stress smoke (3 actual clips, dry PCM)
+        run: |
+          echo '${{ needs.plan.outputs.digest }}  duty-plan/segments.json' | sha256sum -c -
+          python bunker-party/render-duty-bank.test.py
+          python bunker-party/qwen-duty-smoke-plan.py duty-plan/segments.json smoke-plan.json
+          time python bunker-party/render-duty-bank.py render --plan smoke-plan.json --models duty-model --out duty-smoke --deps "$DUTY_DEPS" --dtype '${{ steps.cpu.outputs.dtype }}' --shard 0 --shards 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shlyuz-duty-qwen-smoke
+          path: |
+            duty-smoke/*.wav
+            duty-smoke/shard.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+  render:
+    needs: [plan, smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: duty-plan
+          path: duty-plan
+      - uses: actions/cache/restore@v4
+        with:
+          path: duty-model
+          key: qwen-model-c16b3af3db3095120efc1ebb73f6522442bcb3b1
+      - name: Verify identical plan and native CPU precision
+        run: |
+          echo '${{ needs.plan.outputs.digest }}  duty-plan/segments.json' | sha256sum -c -
+          if [ '${{ needs.smoke.outputs.dtype }}' = bf16 ] && ! grep -qw avx512_bf16 /proc/cpuinfo; then echo 'Runner lacks smoke-tested BF16; rerun failed shard'; exit 1; fi
+          python -m pip install torch==2.8.0+cpu torchaudio==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install qwen-tts==0.1.1 transformers==4.57.3 accelerate==1.12.0 numpy==2.5.5 soundfile==0.14.0 huggingface-hub==0.36.2
+          python bunker-party/download-qwen-duty.py --out duty-model
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: duty-wavs
+          key: duty-qwen-dry-v1-${{ hashFiles('bunker-party/qwen-duty-worker.py','bunker-party/render-duty-bank.py','bunker-party/prepare-duty-stress.py','bunker-party/voice-accent.py','bunker-party/content/voice-reference/profile.json') }}-${{ needs.plan.outputs.digest }}-${{ needs.smoke.outputs.dtype }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            duty-qwen-dry-v1-${{ hashFiles('bunker-party/qwen-duty-worker.py','bunker-party/render-duty-bank.py','bunker-party/prepare-duty-stress.py','bunker-party/voice-accent.py','bunker-party/content/voice-reference/profile.json') }}-${{ needs.plan.outputs.digest }}-${{ needs.smoke.outputs.dtype }}-${{ matrix.shard }}-
+      - name: Render exact shard (only counts and times logged)
+        timeout-minutes: 295
+        run: |
+          python bunker-party/render-duty-bank.py render --plan duty-plan/segments.json --models duty-model --out duty-wavs --deps "$DUTY_DEPS" --dtype '${{ needs.smoke.outputs.dtype }}' --shard '${{ matrix.shard }}' --shards 32
+      - uses: actions/cache/save@v4
+        if: ${{ always() }}
+        continue-on-error: true
+        with:
+          path: duty-wavs
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen-shard-${{ matrix.shard }}
+          path: |
+            duty-wavs/*.wav
+            duty-wavs/shard.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+  pack:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: duty-plan
+          path: duty-plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qwen-shard-*
+          path: duty-parts
+      - name: Verify every WAV and production playback
+        run: |
+          echo '${{ needs.plan.outputs.digest }}  duty-plan/segments.json' | sha256sum -c -
+          mkdir -p duty-bank
+          python bunker-party/render-duty-bank.py merge --plan duty-plan/segments.json --input duty-parts --out duty-merged --shards 32
+          node bunker-party/pack-voice-bank.mjs duty-plan/segments.json duty-merged duty-bank
+          cp duty-merged/render-report.json duty-bank/
+          node bunker-party/verify-duty-bank.mjs duty-plan/segments.json duty-bank bunker-party/content/studio/compiled.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shlyuz-duty-qwen-runtime
+          path: duty-bank
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+          compression-level: 0
+  windows:
+    needs: pack
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: shlyuz-duty-qwen-runtime
+          path: duty-bank
+      - name: Prepare and verify production bundle
+        shell: pwsh
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix desktop ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:SHLYUZ_DUTY_BANK_DIR = Join-Path $env:GITHUB_WORKSPACE 'duty-bank'
+          node desktop/prepare.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node bunker-party/verify-duty-desktop.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install pillow playwright
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python desktop/build/generate-app-icon.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix desktop run dist:win
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $files = @(Get-ChildItem desktop/out -Filter '*Setup.exe')
+          if ($files.Count -ne 1) { throw 'Expected a single installer' }
+          Get-FileHash $files[0].FullName -Algorithm SHA256 | Format-List | Out-File desktop/out/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shlyuz-Windows
+          path: |
+            desktop/out/*Setup.exe
+            desktop/out/SHA256.txt
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+          compression-level: 0

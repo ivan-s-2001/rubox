@@ -1,0 +1,24 @@
+{
+  "id": "spider-fear",
+  "source": "approved-static",
+  "componentId": "spider-fear",
+  "title": "Паук",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Паук с восемью слегка движущимися ногами.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/spider-fear.js",
+      "symbol": "spiderFear"
+    }
+  ],
+  "animations": [
+    "spider-leg"
+  ],
+  "fallback": false,
+  "mapping": {
+    "cardMatches": [
+      "Фобия: упоминание паука, пауков или пауков/пауки"
+    ]
+  }
+}

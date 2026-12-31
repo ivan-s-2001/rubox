@@ -1,0 +1,32 @@
+{
+  "id": "prop-food",
+  "source": "approved-static",
+  "componentId": "prop-food",
+  "title": "Консервы",
+  "kind": "prop",
+  "style": "approved-ink-css",
+  "description": "Три консервных банки.",
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/props/supplies.js",
+      "symbol": "deco",
+      "variant": "food"
+    },
+    {
+      "file": "approved-source/assets/props/card-drawing.js",
+      "symbol": "approvedCardKind"
+    }
+  ],
+  "animations": [],
+  "fallback": false,
+  "mapping": {
+    "cardMatches": [
+      "Багаж: начинается с консерв или банки консерв"
+    ],
+    "legacyIconAliases": [
+      "prop-food",
+      "food",
+      "b09"
+    ]
+  }
+}

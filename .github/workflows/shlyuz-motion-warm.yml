@@ -1,0 +1,38 @@
+name: Shlyuz warm route performance
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shlyuz-motion-warm.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        players: [5, 16]
+        viewport: ['1280x720', '1920x1080']
+    env:
+      PLAYERS: ${{ matrix.players }}
+      VIEWPORT: ${{ matrix.viewport }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -u .github/scripts/motion-warm.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Motion-warm-${{ matrix.players }}-${{ matrix.viewport }}
+          path: motion-warm-*.json
+          if-no-files-found: warn
+          retention-days: 7

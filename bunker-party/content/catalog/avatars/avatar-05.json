@@ -1,0 +1,137 @@
+{
+  "id": "avatar-05",
+  "source": "approved-static",
+  "componentId": "head-05",
+  "title": "Цилиндр",
+  "slot": 5,
+  "art": "head-05",
+  "style": "approved-ink-css",
+  "tone": "#adb1ff",
+  "silhouetteFamily": 5,
+  "accessories": [
+    "Фиолетовый цилиндр",
+    "Боковые уши",
+    "Тёмная маска с глазами",
+    "Улыбка с полосками зубов"
+  ],
+  "states": [
+    {
+      "id": "idle",
+      "art": "head-05",
+      "view": "main",
+      "animations": [
+        "headbob",
+        "blink",
+        "gaze"
+      ]
+    },
+    {
+      "id": "mini",
+      "art": "head-05",
+      "view": "mini",
+      "animations": []
+    },
+    {
+      "id": "ready",
+      "art": "head-05",
+      "view": "main",
+      "animations": [
+        "headbob",
+        "blink",
+        "gaze"
+      ],
+      "stageEffect": "ready-mark"
+    },
+    {
+      "id": "speaking",
+      "art": "head-05",
+      "view": "main",
+      "animations": [
+        "headbob",
+        "blink",
+        "gaze"
+      ],
+      "stageEffect": "microphone"
+    },
+    {
+      "id": "thinking",
+      "art": "head-05",
+      "view": "main",
+      "animations": [
+        "headbob",
+        "blink",
+        "gaze"
+      ],
+      "stageEffect": "closed-card"
+    },
+    {
+      "id": "voted",
+      "art": "head-05",
+      "view": "main",
+      "animations": [
+        "headbob",
+        "blink",
+        "gaze"
+      ],
+      "stageEffect": "ballot-mark"
+    },
+    {
+      "id": "survived",
+      "art": "head-05",
+      "view": "main",
+      "animations": [
+        "headbob",
+        "blink",
+        "gaze"
+      ],
+      "stageEffect": "final-group"
+    },
+    {
+      "id": "eliminated",
+      "art": "head-05",
+      "view": "main",
+      "animations": [
+        "headbob",
+        "blink",
+        "gaze"
+      ],
+      "stageEffect": "elimination-scene"
+    }
+  ],
+  "sourceRefs": [
+    {
+      "file": "approved-source/assets/avatars/portraits.js",
+      "symbol": "face",
+      "slot": 5
+    },
+    {
+      "file": "approved-source/assets/avatars/nameplate.js",
+      "symbol": "head"
+    },
+    {
+      "file": "approved-source/assets/avatars/nameplate.js",
+      "symbol": "talent"
+    },
+    {
+      "file": "approved-source/approved-play-part.js",
+      "symbol": "approvedPlay"
+    },
+    {
+      "file": "approved-source/assets/avatars/slots/head-05.js",
+      "symbol": "approvedAvatar05"
+    },
+    {
+      "file": "approved-source/assets/avatars/silhouettes/top-hat.js",
+      "symbol": "approvedAvatarHat5"
+    },
+    {
+      "file": "approved-source/styles/animations/facial.css",
+      "symbol": "blink"
+    },
+    {
+      "file": "approved-source/styles/animations/staging.css",
+      "symbol": "headbob"
+    }
+  ],
+  "note": "Состояния сцены используют общий исходный портрет. Отдельные эмоции happy/worried/surprised не нарисованы; не объявляются уникальными кадрами."
+}
