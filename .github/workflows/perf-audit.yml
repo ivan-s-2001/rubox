@@ -1,13 +1,17 @@
-name: Shlyuz motion audit
+name: Shlyuz low-tier motion audit
 on:
   push:
     branches: [perf-audit-20261231]
 permissions:
   contents: read
 jobs:
-  perf:
+  compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        players: [5,16]
+      fail-fast: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,23 +22,24 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
-      - name: Actual TV renderer idle and transition frame time
+      - name: Measure actual games in normal and lightweight modes
         env:
-          QA_REPORT: motion-tv.json
-          QA_SAMPLE_MS: '1500'
-          QA_SCENES: catastrophe,shelter-map,card-reveal,story-ballot,story-results,expulsion-ballot,elimination,final
+          QA_SCENES: story-ballot,story-results,expulsion-ballot,elimination,final
           QA_SIZES: 1280x720,1920x1080
+          QA_SAMPLE_MS: '1000'
+          N: ${{ matrix.players }}
         run: |
-          python bunker-party/asset-perf.test.py
           python - <<'PY'
           from pathlib import Path
+          import os
+          p=Path('bunker-party/asset-perf-fixtures.mjs')
+          s=p.read_text().replace('Array.from({length:16}', 'Array.from({length:'+os.environ['N']+'}')
+          p.write_text(s)
           p=Path('bunker-party/asset-perf.test.py')
           s=p.read_text().replace('page.wait_for_timeout(1750)','page.wait_for_timeout(50)')
           p.write_text(s)
           PY
-          QA_REPORT=motion-transitions.json QA_SAMPLE_MS=1000 python bunker-party/asset-perf.test.py
-      - name: Candidate smoothing versus baseline
-        run: |
+          QA_REPORT=normal-${N}.json python bunker-party/asset-perf.test.py
           python - <<'PY'
           from pathlib import Path
           p=Path('bunker-party/approved-source/styles/animations/staging.css')
@@ -68,32 +73,31 @@ jobs:
           s=p.read_text().replace('function motes(n=29){','function motes(n=29,lively=12){').replace("anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`)","i<lively?anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`):'opacity:.35;'")
           p.write_text(s)
           PY
-          # Build only the approved CSS asset; build needs repository devDependency.
           npm ci
-          node bunker-party/approved-source/build.mjs
-          QA_REPORT=motion-candidate.json QA_SCENES=catastrophe,shelter-map,card-reveal,story-ballot,story-results,expulsion-ballot,elimination,final QA_SIZES=1280x720,1920x1080 QA_SAMPLE_MS=1000 python bunker-party/asset-perf.test.py
-      - name: Actual mobile renderer with motion enabled
-        run: |
           python - <<'PY'
           from pathlib import Path
-          p=Path('bunker-party/motion-phone-audit.py')
-          s=Path('bunker-party/phone-phase-layout.test.py').read_text()
-          s=s.replace("reduced_motion='reduce'","reduced_motion='no-preference'").replace("for party in PARTIES:","for party in PARTIES[-1:]:")
-          a=s.index('     for scale in [1,2]:')
-          z=s.index('   p.close()',a)
-          s=s[:a]+'''     r=p.evaluate("""()=>new Promise(resolve=>{let start=performance.now(),last=start,d=[];function f(now){d.push(now-last);last=now;if(now-start<1200)requestAnimationFrame(f);else{d.shift();d.sort((a,b)=>a-b);resolve({frames:d.length,median:d[Math.floor(d.length/2)],p95:d[Math.floor(d.length*.95)],max:d.at(-1),long:d.filter(t=>t>33.4).length})}}requestAnimationFrame(f)})""")
-               print(json.dumps({'width':w,'phase':stage,**r}),flush=True)
-          '''.replace('               print','     print')+s[z:]
-          s=s.replace("b.close();print('Phase layout checks:',count,'issues:',len(issues),'JS errors:',len(errors));print(json.dumps(issues[:20],ensure_ascii=False,indent=2));assert not errors;assert not issues","b.close();print('JS errors:',len(errors));assert not errors")
+          p=Path('bunker-party/approved-source/styles/animations/staging.css')
+          s=p.read_text()+"""
+          /* Software renderer mode: preserve every card, label and art shape. Avoid moving
+             many independent composited layers during crowd scenes. */
+          .approved-stage[data-phase=story-vote] .approved-shot,
+          .approved-stage[data-phase=story-result] .approved-shot,
+          .approved-stage[data-phase=vote] .approved-shot,
+          .approved-stage[data-phase=runoff] .approved-shot,
+          .approved-stage[data-phase=elimination] .approved-shot,
+          .approved-stage[data-phase=final] .approved-shot{animation:none!important}
+          .approved-stage:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot *:not(.title,.approved-slip,.approved-tally-fill,.in-flight):not(.sl-actor:not(.sl-compact)):not(.sl-actor:not(.sl-compact) *){animation:none!important}
+          .approved-stage:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot .shade:after{mask-image:none!important;opacity:.1}
+          .approved-stage:is([data-phase=story-vote],[data-phase=story-result],[data-phase=vote],[data-phase=runoff],[data-phase=elimination],[data-phase=final]) .approved-shot .sl-actor[data-mood=offline]{filter:none}
+          """
           p.write_text(s)
           PY
-          python bunker-party/motion-phone-audit.py | tee motion-phone.jsonl
+          node bunker-party/approved-source/build.mjs
+          QA_REPORT=light-${N}.json python bunker-party/asset-perf.test.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: motion-metrics
+          name: motion-metrics-${{ matrix.players }}
           path: |
-            motion-tv.json
-            motion-transitions.json
-            motion-phone.jsonl
-            motion-candidate.json
+            normal-*.json
+            light-*.json
