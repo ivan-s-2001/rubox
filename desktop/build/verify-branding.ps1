@@ -4,6 +4,26 @@ Add-Type -AssemblyName System.Drawing
 Add-Type @'
 using System;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
+[ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown), Guid("000214F9-0000-0000-C000-000000000046")]
+internal interface IShlyuzShellLinkW {
+ [PreserveSig] int GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder path, int length, IntPtr findData, uint flags);
+}
+public static class ShlyuzShortcut {
+ public static string ReadTarget(string shortcut) {
+  var clsid = new Guid("00021401-0000-0000-C000-000000000046");
+  object link = Activator.CreateInstance(Type.GetTypeFromCLSID(clsid));
+  try {
+   ((IPersistFile)link).Load(shortcut,0);
+   var result = new StringBuilder(32768);
+   int hr = ((IShlyuzShellLinkW)link).GetPath(result,result.Capacity,IntPtr.Zero,0);
+   if(hr<0)Marshal.ThrowExceptionForHR(hr);
+   if(result.Length==0) throw new InvalidOperationException("Windows IShellLink returned an empty target: "+shortcut+" HRESULT="+hr);
+   return result.ToString();
+  } finally { Marshal.FinalReleaseComObject(link); }
+ }
+}
 public static class ShlyuzNativeIcon {
 [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
 [DllImport("user32.dll", EntryPoint="GetClassLongPtrW")] public static extern IntPtr GetClassLongPtr(IntPtr h,int idx);
@@ -29,14 +49,13 @@ $process=Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
 if($process.ExitCode -ne 0){throw "Installer exit $($process.ExitCode)"}
 $desktop=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Шлюз.lnk'
 $start=Join-Path ([Environment]::GetFolderPath('Programs')) 'Шлюз.lnk'
-$wsh=New-Object -ComObject WScript.Shell
 foreach($shortcut in @($desktop,$start)){
   if(-not(Test-Path -LiteralPath $shortcut)){throw "Missing shortcut: $shortcut"}
-  $link=$wsh.CreateShortcut($shortcut)
-  if([IO.Path]::GetFileName($link.TargetPath) -ne 'Шлюз.exe' -or -not(Test-Path -LiteralPath $link.TargetPath)){throw "Incorrect shortcut target: $($link.TargetPath)"}
-  Write-Host "Shortcut target $($link.TargetPath)"
+  $target=[ShlyuzShortcut]::ReadTarget($shortcut)
+  if([IO.Path]::GetFileName($target) -ne 'Шлюз.exe' -or -not(Test-Path -LiteralPath $target)){throw "Incorrect shortcut target $shortcut -> $target"}
+  Write-Host "Shortcut target $shortcut -> $target"
 }
-$exe=$wsh.CreateShortcut($desktop).TargetPath
+$exe=[ShlyuzShortcut]::ReadTarget($desktop)
 $info=(Get-Item -LiteralPath $exe).VersionInfo
 if($info.ProductName -ne 'Шлюз' -or $info.FileDescription -notmatch 'Шлюз' -or $info.ProductVersion -notlike "$ExpectedVersion*"){throw "Incorrect EXE version resource: $($info.ProductName), $($info.FileDescription), $($info.ProductVersion)"}
 Check-Icon ([Drawing.Icon]::ExtractAssociatedIcon($exe)) $expected 'Installed EXE'

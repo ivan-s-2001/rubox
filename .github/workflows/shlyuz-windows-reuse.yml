@@ -26,7 +26,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: 52859840093
-      # Release 0.8.4: original CSS vault icon and native Windows branding.
+      # Release 0.8.4: verify native IShellLinkW shortcut targets and Windows branding.
       # The bundled smoke acknowledges the measured accelerated voice duration.
       - name: Verify the exact catalog and reuse the original dry recordings
         shell: pwsh
@@ -52,9 +52,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $files = @(Get-ChildItem desktop/out -Filter '*Setup.exe')
           if ($files.Count -ne 1) { throw 'Expected a single installer' }
+          Get-FileHash $files[0].FullName -Algorithm SHA256 | Format-List | Out-File desktop/out/SHA256.txt
           & ./desktop/build/verify-branding.ps1 -Installer $files[0].FullName -ExpectedVersion '0.8.4'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-FileHash $files[0].FullName -Algorithm SHA256 | Format-List | Out-File desktop/out/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Shlyuz-Windows
@@ -66,6 +66,7 @@ jobs:
           retention-days: 30
           compression-level: 0
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Shlyuz-Windows-branding-proof
           path: |
@@ -73,3 +74,13 @@ jobs:
             desktop/build/icon.ico
           if-no-files-found: error
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Shlyuz-Windows-unverified-candidate
+          path: |
+            desktop/out/*Setup.exe
+            desktop/out/SHA256.txt
+          if-no-files-found: ignore
+          retention-days: 7
+          compression-level: 0
