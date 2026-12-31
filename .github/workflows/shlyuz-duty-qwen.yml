@@ -208,6 +208,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node bunker-party/verify-duty-desktop.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install pillow playwright
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python desktop/build/generate-app-icon.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm --prefix desktop run dist:win
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $files = @(Get-ChildItem desktop/out -Filter '*Setup.exe')

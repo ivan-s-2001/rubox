@@ -22,3 +22,6 @@ native-wizard-proof/
 installer-digest.json
 
 desktop/studio/
+
+desktop/bin/
+desktop/obj/

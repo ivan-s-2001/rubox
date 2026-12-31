@@ -763,15 +763,20 @@ desktop/
 │   ├── generate-app-icon.py
 │   ├── INSTALLER-ART.md
 │   ├── installer.nsh
+│   ├── installer.nsi
+│   ├── package.ps1
 │   └── verify-branding.ps1
 ├── approved-web.mjs
-├── electron.cjs
+├── host.cjs
 ├── launch-port.cjs
+├── LocalServer.cs
 ├── nsis-wizard.test.ps1
 ├── package-lock.json
 ├── package.json
 ├── prepare.mjs
-└── voice-runtime.lock.json
+├── Shlyuz.csproj
+├── voice-runtime.lock.json
+└── Window.cs
 scripts/
 ├── site-qa.cjs
 └── update-file-map.mjs

@@ -1,86 +1,10 @@
 {
   "name": "shlyuz-desktop",
   "productName": "Шлюз",
-  "version": "0.8.7",
+  "version": "0.9.0",
   "private": true,
-  "main": "electron.cjs",
-  "description": "Шлюз: локальная ролевая игра на 4–16 участников",
-  "author": "Шлюз",
+  "description": "Шлюз · локальная ролевая игра на 4–16 участников",
   "scripts": {
-    "dist:win": "electron-builder --win nsis --x64"
-  },
-  "devDependencies": {
-    "electron": "45.8.2",
-    "electron-builder": "26.0.12"
-  },
-  "build": {
-    "appId": "ru.rubox.bunker.lan",
-    "productName": "Шлюз",
-    "artifactName": "Shlyuz-${version}-Setup.${ext}",
-    "electronVersion": "45.8.2",
-    "asar": true,
-    "files": [
-      "electron.cjs",
-      "launch-port.cjs",
-      "server.cjs",
-      "web/**/*",
-      "studio/**/*",
-      "package.json"
-    ],
-    "directories": {
-      "output": "out"
-    },
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "signAndEditExecutable": true,
-      "icon": "build/icon.ico",
-      "executableName": "Шлюз"
-    },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": false,
-      "allowElevation": false,
-      "runAfterFinish": false,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "deleteAppDataOnUninstall": false,
-      "allowToChangeInstallationDirectory": false,
-      "selectPerMachineByDefault": false,
-      "displayLanguageSelector": false,
-      "installerLanguages": [
-        "ru_RU"
-      ],
-      "installerSidebar": "build/installerSidebar.bmp",
-      "installerHeader": "build/installerHeader.bmp",
-      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
-      "include": "build/installer.nsh",
-      "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico",
-      "shortcutName": "Шлюз"
-    },
-    "extraResources": [
-      {
-        "from": "build/icon.ico",
-        "to": "icon.ico"
-      },
-      {
-        "from": "build/icon.png",
-        "to": "icon.png"
-      },
-      {
-        "from": "voicebank",
-        "to": "voicebank",
-        "filter": [
-          "**/*"
-        ]
-      }
-    ]
+    "dist:win": "pwsh -NoProfile -File build/package.ps1"
   }
 }

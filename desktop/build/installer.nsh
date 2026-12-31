@@ -1,5 +1,3 @@
-; Shlyuz native NSIS skin. electron-builder retains all real installation,
-; update, silent mode, registry, shortcuts, archive extraction and removal sections.
 !define MUI_BGCOLOR "20282A"
 !define MUI_TEXTCOLOR "EDE0C6"
 !define MUI_HEADERIMAGE_BITMAP_STRETCH "AspectFitHeight"
@@ -10,23 +8,15 @@
 !define MUI_ABORTWARNING
 !define MUI_UNABORTWARNING
 
-; Match the original installer: per-user deployment, no elevation or mode prompt.
-; Uninstaller still respects the installation scope recorded in the registry.
-!macro customInstallMode
-  !ifndef BUILD_UNINSTALLER
-    StrCpy $isForceCurrentInstall "1"
-  !endif
-!macroend
-
 !macro customWelcomePage
   !define MUI_WELCOMEPAGE_TITLE "ШЛЮЗ — вход в убежище"
   !define MUI_WELCOMEPAGE_TITLE_3LINES
-  !define MUI_WELCOMEPAGE_TEXT "Локальная настольная игра для 4–16 участников.$\r$\n$\r$\nУстановятся игра, иллюстрации и автономный голос диктора. Интернет для игры и озвучки не нужен.$\r$\n$\r$\nУстановка в папку текущего пользователя. На распаковку большого комплекта потребуется несколько минут."
+  !define MUI_WELCOMEPAGE_TEXT "Локальная настольная игра для 4–16 участников.$\r$\n$\r$\nИгра и голос Дежурного работают без интернета. Если в Windows нет Microsoft WebView2, он установится из комплекта.$\r$\n$\r$\nУстановка в папку текущего пользователя. На распаковку большого комплекта потребуется несколько минут."
   !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShlyuzWelcomeShown
   !insertmacro MUI_PAGE_WELCOME
 !macroend
 
-; This hook runs immediately before the stock real extraction/progress page.
+; The native progress page shows real extraction.
 !macro customPageAfterChangeDir
   !define MUI_PAGE_HEADER_TEXT "Подготовка убежища"
   !define MUI_PAGE_HEADER_SUBTEXT "Распаковка игры и локального голоса. Не закрывайте окно."
@@ -37,7 +27,7 @@
 
 !macro customFinishPage
   !define MUI_FINISHPAGE_TITLE "ШЛЮЗ готов"
-  !define MUI_FINISHPAGE_TEXT "Установка завершена.$\r$\n$\r$\nЗапустите «Шлюз» с рабочего стола или из меню «Пуск». Подключите телевизор и телефоны к одной локальной сети, затем отсканируйте код на общем экране.$\r$\n$\r$\nГолосовой движок уже включён в комплект."
+  !define MUI_FINISHPAGE_TEXT "Установка завершена.$\r$\n$\r$\nЗапустите «Шлюз» с рабочего стола или из меню «Пуск». Подключите телевизор и телефоны к одной локальной сети, затем отсканируйте код на общем экране.$\r$\n$\r$\nДля полного экрана нажмите F11. Чтобы выйти из него, нажмите Esc."
   !define MUI_FINISHPAGE_BUTTON "Готово"
   !insertmacro MUI_PAGE_FINISH
 !macroend
@@ -50,15 +40,6 @@
   !insertmacro MUI_UNPAGE_WELCOME
 !macroend
 
-; The stock per-user uninstall mode page consumes the next SHOW hook even
-; when skipped; use the supported actual removal section hook instead.
-!macro customUnInstall
-  ${IfNot} ${Silent}
-    Call un.ShlyuzProgressShown
-  ${EndIf}
-!macroend
-
-; The stock assisted template inserts MUI_UNPAGE_FINISH after this hook.
 !macro customUninstallPage
   !define MUI_FINISHPAGE_TITLE "ШЛЮЗ закрыт"
   !define MUI_FINISHPAGE_TEXT "Удаление завершено. Игра и записи диктора удалены."
@@ -112,22 +93,17 @@
   Pop $0
 !macroend
 
-!macro customHeader
-  !ifndef BUILD_UNINSTALLER
-    Function ShlyuzWelcomeShown
-      GetDlgItem $0 $HWNDPARENT 1
-      SendMessage $0 ${WM_SETTEXT} 0 "STR:Установить"
-    FunctionEnd
-    Function ShlyuzProgressShown
-      !insertmacro ShlyuzProgressPalette "Подготовка локальных файлов…"
-    FunctionEnd
-  !else
-    Function un.ShlyuzWelcomeShown
-      GetDlgItem $0 $HWNDPARENT 1
-      SendMessage $0 ${WM_SETTEXT} 0 "STR:Удалить"
-    FunctionEnd
-    Function un.ShlyuzProgressShown
-      !insertmacro ShlyuzProgressPalette "Удаление локальных файлов…"
-    FunctionEnd
-  !endif
-!macroend
+Function ShlyuzWelcomeShown
+  GetDlgItem $0 $HWNDPARENT 1
+  SendMessage $0 ${WM_SETTEXT} 0 "STR:Установить"
+FunctionEnd
+Function ShlyuzProgressShown
+  !insertmacro ShlyuzProgressPalette "Подготовка локальных файлов…"
+FunctionEnd
+Function un.ShlyuzWelcomeShown
+  GetDlgItem $0 $HWNDPARENT 1
+  SendMessage $0 ${WM_SETTEXT} 0 "STR:Удалить"
+FunctionEnd
+Function un.ShlyuzProgressShown
+  !insertmacro ShlyuzProgressPalette "Удаление локальных файлов…"
+FunctionEnd

@@ -67,6 +67,12 @@ $installed=@(Get-ItemProperty -Path $roots -ErrorAction SilentlyContinue | Where
 })
 if(-not $installed.Count){throw "Missing installed Shlyuz entry for $ExpectedVersion"}
 Write-Host "Windows Installed apps: $($installed[0].DisplayName) / $($installed[0].DisplayVersion)"
+$homeDir=Split-Path -Parent $exe
+foreach ($name in @("game/node.exe","game/host.cjs","game/voicebank/runtime-profile.json","game/studio/editor.html","Microsoft.Web.WebView2.WinForms.dll","WebView2Loader.dll")) {
+  if(!(Test-Path (Join-Path $homeDir $name))) {throw "Missing $name"}
+}
+$unwanted=Get-ChildItem $homeDir -Recurse -File | Where-Object { $_.Name -match '^(electron(\..*)?|app\.asar|chrome_elf\.dll|chrome_100_percent\.pak|icudtl\.dat)$' }
+if($unwanted) { throw "Unexpected browser payload: $($unwanted.Name)" }
 $proc=Start-Process -FilePath $exe -PassThru
 try {
  $wnd=[IntPtr]::Zero
@@ -75,17 +81,33 @@ try {
   $proc.Refresh()
   if($proc.HasExited){throw "Installed game exited: $($proc.ExitCode)"}
   $wnd=$proc.MainWindowHandle
-  if($wnd -ne [IntPtr]::Zero){break}
+  if($wnd -ne [IntPtr]::Zero -and $proc.MainWindowTitle -eq 'Шлюз'){break}
+  if($i % 10 -eq 6){ Write-Host "Waiting for rendered lobby: $($proc.MainWindowTitle)" }
  }
  if($wnd -eq [IntPtr]::Zero){throw 'Installed game did not show a window'}
- if($proc.MainWindowTitle -notmatch 'Шлюз'){throw "Incorrect window title: $($proc.MainWindowTitle)"}
+ if($proc.MainWindowTitle -ne 'Шлюз'){throw "Incorrect window title: $($proc.MainWindowTitle)"}
+ $children=Get-CimInstance Win32_Process -Filter "ParentProcessId = $($proc.Id)"
+ $server=@($children | Where-Object Name -eq 'node.exe')
+ if($server.Count -ne 1 -or !($children | Where-Object Name -eq 'msedgewebview2.exe')) {throw "Incorrect native child processes: $($children.Name)"}
+ $serverId=$server[0].ProcessId
+ $listen=Get-NetTCPConnection -OwningProcess $serverId -State Listen | Where-Object LocalAddress -eq '0.0.0.0' | Select-Object -First 1
+ if(!$listen){throw 'Game server is not listening.'}
+ $addr="http://127.0.0.1:$($listen.LocalPort)"
+ $status=Invoke-RestMethod "$addr/api" -Headers @{'X-Screen'='tv'}
+ if(!$status.tv -or $status.phase -ne 'lobby' -or $status.narration.source -ne 'built-in'){throw 'Installed TV or voice bank unavailable.'}
+ $second=Start-Process -FilePath $exe -PassThru
+ if(!$second.WaitForExit(6000)){throw 'Second launch should focus the first window.'}
+ Write-Host 'Native WinForms and WebView2 rendered TV, Node server, offline voice and single instance verified.'
  $hIcon=[ShlyuzNativeIcon]::SendMessage($wnd,0x7f,[IntPtr]1,[IntPtr]0)
  if($hIcon -eq [IntPtr]::Zero){$hIcon=[ShlyuzNativeIcon]::SendMessage($wnd,0x7f,[IntPtr]0,[IntPtr]0)}
  if($hIcon -eq [IntPtr]::Zero){$hIcon=[ShlyuzNativeIcon]::GetClassLongPtr($wnd,-14)}
  if($hIcon -eq [IntPtr]::Zero){throw 'Installed game window has no native icon'}
  Check-Icon ([Drawing.Icon]::FromHandle($hIcon)) $expected 'Native window/taskbar icon'
 }finally{
- if(-not $proc.HasExited){$null=$proc.CloseMainWindow();if(-not $proc.WaitForExit(7000)){$proc.Kill()}}
+ if(-not $proc.HasExited){$null=$proc.CloseMainWindow();if(-not $proc.WaitForExit(10000)){$proc.Kill(); throw 'Window did not close normally.'}}
  $expected.Dispose()
 }
+if(Get-Process -Id $serverId -ErrorAction SilentlyContinue) {throw 'Orphan game server.'}
+if(Get-NetTCPConnection -State Listen -LocalPort $listen.LocalPort -ErrorAction SilentlyContinue) {throw 'LAN port still listening.'}
+Write-Host 'Server stopped and LAN port released.'
 Write-Host 'Windows branding verified: actual installed executable, shortcuts, window and native icons'

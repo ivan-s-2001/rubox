@@ -48,8 +48,30 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python desktop/build/generate-app-icon.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build native Windows app with offline WebView2 and NSIS
+        shell: pwsh
+        run: |
           npm --prefix desktop run dist:win
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Rehearse 0.8.6 upgrade and verify the installed native client
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $legacy = 'Shlyuz-0.8.6-Setup.exe'
+          gh release download shlyuz-v0.8.6 --pattern $legacy --pattern SHA256SUMS.txt --dir previous
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot get the previous verified release.' }
+          $hash = (Get-FileHash "previous/$legacy" -Algorithm SHA256).Hash
+          if ((Get-Content 'previous/SHA256SUMS.txt' -Raw).Trim() -ne "$hash  $legacy") { throw 'Previous installer digest mismatch.' }
+          $old = Start-Process -FilePath "previous/$legacy" -ArgumentList '/S' -Wait -PassThru
+          if ($old.ExitCode -ne 0) { throw 'Previous installation failed.' }
+          $previous = Join-Path $env:LOCALAPPDATA 'Programs/shlyuz-desktop'
+          if (!(Test-Path "$previous/resources/app.asar")) { throw 'Previous application was not installed.' }
+          Get-ChildItem -LiteralPath $previous -Filter '*.exe' | Select-Object Name
+          $dataDir = New-Item -ItemType Directory -Force -Path (Join-Path $env:APPDATA 'Шлюз')
+          $active = Join-Path $dataDir 'catalog-active.json'
+          Copy-Item 'bunker-party/content/studio/active.json' $active
+          $priorCatalog = (Get-FileHash $active).Hash
           $files = @(Get-ChildItem desktop/out -Filter '*Setup.exe')
           if ($files.Count -ne 1) { throw 'Expected a single installer' }
           Get-FileHash $files[0].FullName -Algorithm SHA256 | Format-List | Out-File desktop/out/SHA256.txt
@@ -57,6 +79,14 @@ jobs:
           if ($files[0].Name -ne "Shlyuz-$version-Setup.exe") { throw 'Unexpected installer name' }
           & ./desktop/build/verify-branding.ps1 -Installer $files[0].FullName -ExpectedVersion $version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Test-Path "$previous/resources/app.asar") { throw 'Stale package after upgrade.' }
+          if ((Get-FileHash $active).Hash -ne $priorCatalog) { throw 'Profile changed during upgrade.' }
+          Write-Host "Upgrade 0.8.6 to $version verified, user catalog preserved."
+          $dest = Join-Path $env:LOCALAPPDATA 'Programs/Shlyuz'
+          $un = Start-Process -FilePath "$dest/Uninstall.exe" -ArgumentList '/S',"_?=$dest" -Wait -PassThru
+          if ($un.ExitCode -ne 0 -or (Test-Path "$dest/Шлюз.exe") -or (Test-Path "$dest/game/node.exe") -or (Test-Path 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Uninstall/Shlyuz')) { throw 'Incomplete removal' }
+          if ((Get-FileHash $active).Hash -ne $priorCatalog) { throw 'User catalog lost after removal.' }
+          Write-Host 'Native uninstallation and profile retention verified.'
       - uses: actions/upload-artifact@v4
         with:
           name: Shlyuz-Windows
