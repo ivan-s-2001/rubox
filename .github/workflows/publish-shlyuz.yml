@@ -1,8 +1,8 @@
-name: Publish verified Shlyuz 0.8.1 installer
+name: Publish verified Windows installer
 on:
   push:
     branches: [gh-pages]
-    paths: ['.github/workflows/publish-shlyuz.yml']
+    paths: ['.github/workflows/publish-shlyuz.yml','release-manifest.json']
   workflow_dispatch:
 permissions:
   actions: read
@@ -14,20 +14,40 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Download exact approved archive
+      - uses: actions/checkout@v4
+      - name: Verify source runs, archive and publish exact release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if gh release view shlyuz-v0.8.1 -R ivan-s-2001/shlyuz --json assets --jq '.assets[].name' | grep -Fxq 'Shlyuz-0.8.1-Setup.exe'; then
-            echo "Installer already published"
-            exit 0
+          version="$(jq -er .version release-manifest.json)"
+          commit="$(jq -er .commit release-manifest.json)"
+          engine="$(jq -er .engineRun release-manifest.json)"
+          windows="$(jq -er .windowsRun release-manifest.json)"
+          artifact="$(jq -er .artifact release-manifest.json)"
+          digest="$(jq -er .zipSha256 release-manifest.json)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$engine" =~ ^[0-9]+$ && "$windows" =~ ^[0-9]+$ && "$artifact" =~ ^[0-9]+$ ]]
+          tag="shlyuz-v$version"
+          exe="Shlyuz-$version-Setup.exe"
+          for id in "$engine" "$windows"; do
+            gh api "repos/$GH_REPO/actions/runs/$id" | jq -e --arg sha "$commit" '.head_sha==$sha and .status=="completed" and .conclusion=="success"'
+          done
+          gh api "repos/$GH_REPO/actions/artifacts/$artifact" | jq -e --arg sha "$commit" --arg digest "sha256:$digest" --argjson run "$windows" '.expired==false and .digest==$digest and .workflow_run.id==$run and .workflow_run.head_sha==$sha'
+          if gh release view "$tag" --json assets,targetCommitish --jq '.targetCommitish' 2>/dev/null | grep -Fxq "$commit"; then
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$exe"; then
+              echo "Exact release already published"
+              exit 0
+            fi
           fi
-          gh api repos/ivan-s-2001/shlyuz/actions/artifacts/18319371053/zip > verified.zip
-          echo 'fe910bed146b320c6c186cc6fd593df43f1ebfd281129e4cca0fcc43c7942259  verified.zip' | sha256sum -c
+          gh api "repos/$GH_REPO/actions/artifacts/$artifact/zip" > verified.zip
+          echo "$digest  verified.zip" | sha256sum -c
           unzip -q verified.zip -d installer
-          exe="$(find installer -type f -name Shlyuz-0.8.1-Setup.exe -print -quit)"
-          test -n "$exe"
-          cd "$(dirname "$exe")"
-          sha256sum Shlyuz-0.8.1-Setup.exe > SHA256SUMS.txt
-          gh release create shlyuz-v0.8.1 -R ivan-s-2001/shlyuz --target 5924b93b2e3ddd270fd30e7d1e3f8589c294d78f --title 'Шлюз 0.8.1' --notes 'Проверенная сборка Windows. 477 автоматических тестов и Chromium успешно; физическая домашняя сеть отдельно не проверена. Сборка содержит голосовой банк. Установите на ПК, подключите телефоны по QR в той же локальной сети.' Shlyuz-0.8.1-Setup.exe SHA256SUMS.txt
+          path="$(find installer -type f -name "$exe" -print -quit)"
+          test -n "$path"
+          cd "$(dirname "$path")"
+          sha256sum "$exe" > SHA256SUMS.txt
+          gh release create "$tag" --target "$commit" --title "Шлюз $version" --notes "Проверенная сборка Windows. Тесты ядра и Chromium, а также Windows CI успешно. Установите на ПК, подключите телефоны и телевизор к одной локальной сети. Физическая домашняя сеть отдельно не проверена." "$exe" SHA256SUMS.txt
