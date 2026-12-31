@@ -25,16 +25,16 @@ function approvedOpening(v,ctx) {
     const maxW=compact?164:Math.min(236,Math.floor(1420/Math.max(1,n))-12);
     const raw=String(p.name||'Участник'), w=Math.min(maxW,Math.max(98,raw.length*(compact?13:19)+24));
     return head(a,x,y,scale,r,'up',.3+i*.062)+nam(a,x,y+87*scale,compact?23:35,-r*.63,.49+i*.05,P,w)+
-      (p.online===false?tag('×',x+71*scale,y+45*scale,compact?23:31,R,4,.65,compact?34:48):
-      p.ready!=null?check(x+78*scale,y+46*scale,scale*.88,!!p.ready,.45+i*.07):'');
+      (p.online===false?tag('×',x+78*scale,y+22*scale,compact?23:31,R,4,.65,compact?34:48):
+      p.ready!=null?check(x+78*scale,y+24*scale,scale*.88,!!p.ready,.45+i*.07):'');
   };
   const group=(list,lobby=true)=>{
-    const len=list.length, cols=Math.min(8,len), rows=Math.ceil(len/8), spacing=Math.min(282,1400/Math.max(1,cols));
-    const scale=rows>1?.59:Math.min(1.16,spacing/230);
+    const len=list.length, cols=Math.ceil(len/Math.max(1,Math.ceil(len/8))), rows=Math.ceil(len/8), spacing=Math.min(282,1400/Math.max(1,cols));
+    const scale=rows>1?.54:Math.min(1.16,spacing/230);
     return list.map((p,i)=>{
-      const row=Math.floor(i/8), count=Math.min(8,len-row*8), x=800+(i%8-(count-1)/2)*spacing;
-      const y=rows>1?(lobby?660:556)+row*134:lobby?710:640;
-      return actor(p,i,x,y+(i%2?7:-4),scale,rows>1)+(!lobby&&rows===1?folder(x+72,y+55,.29,12,'woosh',.5+i*.1):'');
+      const row=Math.floor(i/cols), count=Math.min(cols,len-row*cols), x=800+(i%cols-(count-1)/2)*spacing;
+      const y=rows>1?(lobby?651:545)+row*137:lobby?710:640;
+      return actor(p,i,x,y+(i%2?4:-3),scale,rows>1)+(!lobby&&rows===1?folder(x+72*scale,y+6,.24*scale,12,'woosh',.5+i*.1):'');
     }).join('');
   };
   if(phase==='lobby'){
@@ -69,7 +69,7 @@ function approvedOpening(v,ctx) {
         tag(config.anonymousVote===false?'Открыто':'Тайно',233,400,34,Y,-4,.71)):folder(1219,397,1.8)
     })[g.key]||(()=>folder(1219,397,1.8));
     return room('green')+tag('Как играть   '+page+' / '+total,332,184,39,Y,-5,.08,374)+
-      txt(text(title),538,308,size(title,99,2200,54),P,-4,'zip',.12,999)+
+      approvedHeadline(title,510,308,889,153,95,P,-4,'zip',.12)+
       copy(text(lead),536,425,905,105,size(lead,38,4800,25),rot(-2),'fade',.32)+
       star(1234,415,645,622,'#11212c',13,.79,-4,'in',.1)+art()+
       items.map((item,k)=>copy('<b>'+text(item.title)+'</b> · '+text(item.text),532,525+k*91,914,85,size(item.text,28,4000,21),'justify-content:flex-start;text-align:left;','fade',.58+k*.14)).join('')+
@@ -91,7 +91,7 @@ function approvedOpening(v,ctx) {
     const metricList=(ctx.metrics||[]).filter(m=>m&&m.value!=null&&m.value!=='').slice(0,4);
     const desc=s.shelterDescription||(!metricList.length?s.shelter:'')||'';
     return room('gold')+vault(1172,452,.89)+tag('Ваше убежище',334,164,37,Y,-4,.43,332)+
-      txt('Бункер'+(id?' № '+text(id):''),465,305,118,P,-4,'zip',.46,900)+
+      approvedHeadline('Бункер'+(id?' № '+id:''),458,305,842,161,118,P,-4,'zip',.46)+
       metricList.map((m,j)=>{const x=291+j%2*330,y=482+Math.floor(j/2)*180;
         return txt(text(m.value),x,y,size(m.value,87,580,35),j===3?'#ff8752':Y,[2,-3,-5,2][j],'land',.5+j*.17,388)+
           copy(text(m.label),x,y+73,310,55,31,'','fade',.81+j*.17);
@@ -111,11 +111,20 @@ function approvedOpening(v,ctx) {
       /мед|аптеч|лечени/i.test(discovery)?deco(1205,407,1.17,'med'):
       /продовольств|кухн|еда|пищ/i.test(discovery)?deco(1207,422,1.16,'food'):folder(1203,431,1.6,-7,'woosh',.27);
     const scheduled=Number(v.schedule?.[r-1]||0);
-    const title=discovery||'Новый раунд';
+    // The public discovery can be a whole inventory. Only its room name is a title.
+    const [sector,...inventory]=discovery.split(/\s+[—–-]\s+/u);
+    const title=sector||'Новый раунд';
+    const items=inventory.join(' — ');
+    const detail=[items,desc].filter((a,i,r)=>a&&r.indexOf(a)===i).join(' · ');
+    const artKey=approvedStoryRoomKind({id:'',title});
+    const prop=artKey==='dossier'||artKey==='living'?obj:
+      place(approvedStoryRoomArt({id:'',title,status:'available'}),1228,424,250,155,2.14,-6,'woosh',.27);
+    const lines=detail.length>140?5:4;
+    const descFont=Math.max(23,Math.min(41,Math.floor(166/lines),Math.floor(807*lines/(Math.max(1,detail.length)*.60))));
     return room(['blue','green','red','blue','gold'][(r-1)%5])+star(1203,431,680,654,'#110f1b9c',12,.76,-9,'in',.33)+
       tag('Раунд '+pad(r)+' / '+pad(v.rounds||5),344,205,45,Y,-6,.29,372,'land')+
-      txt(text(title),515,377,size(title,112,1500,37),P,-4,'zip',.31,968)+
-      (desc?copy(text(desc),512,538,947,162,size(desc,39,9000,23),rot(-3),'fade',.65):'')+obj+
+      approvedHeadline(title,487,detail?342:410,852,176,112,P,-4,'zip',.31)+
+      (detail?copy(text(detail),487,541,823,203,descFont,rot(-2)+'text-wrap:balance;overflow-wrap:anywhere;line-height:1.16;','fade',.62):'')+prop+
       tag(v.hasVote?'На поверхность: '+scheduled:'Без изгнания',472,696,39,v.hasVote?R:M,-4,.77,470,'punch')+
       copy(r===1?'Откройте профессию на телефоне':'Откройте ещё одну закрытую карту',800,826,1220,49,35,'','fade',1.18);
   }

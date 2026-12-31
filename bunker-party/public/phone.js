@@ -9,7 +9,7 @@ function phoneBrief() {
 }
 function phoneStatus(stat) {
   const round = ph==='intro'?'<span class="phone-round">Вступление</span>':['threat','final'].includes(ph)?'<span class="phone-round">'+(ph==='threat'?'Испытание':'Финал')+'</span>':v.round > 0 ? '<span class="phone-round">Раунд <b>'+num(v.round)+'</b></span>' : '<span class="phone-round">Вступление</span>';
-  return '<div class="status phone-status">'+round+stat+(boss ? btn('host',art('sys11')+'Ведущий','hostMenu') : '')+'</div>';
+  return '<div class="status phone-status">'+round+stat+(boss ? btn('host','<span class="menu-label">Ведущий</span>','hostMenu').replace('<button','<button aria-label="Меню ведущего"') : '')+'</div>';
 }
 function phoneOffline(id){return person(id).online===false ? '<span class="phone-offline">Нет связи</span>' : '';}
 function phoneRosterRow(p, extra='') {

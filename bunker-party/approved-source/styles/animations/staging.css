@@ -23,7 +23,14 @@
 @keyframes endless{to{background-position:0 100px}}
 @keyframes spring{0%,100%{rotate:0deg}25%{rotate:14deg}75%{rotate:-9deg}}
 @keyframes fire{0%,100%{scale:1.06 1}50%{scale:1 .88}}
-@keyframes micpass{0%{translate:-800px 0;rotate:-55deg}50%{translate:-250px -180px;rotate:20deg}100%{translate:0 0;rotate:0}}
+@keyframes micpass{
+ 0%{translate:756px 121px;scale:.39;rotate:80deg;opacity:0}
+ 12%{opacity:1}
+ 45%{translate:364px -202px;rotate:-39deg;scale:.92}
+ 78%{translate:-12px 9px;rotate:-20deg;scale:1.05}
+ 92%{translate:3px -6px;rotate:6deg}
+ 100%{translate:0;scale:1;rotate:0deg}
+}
 @keyframes clack{0%,100%{rotate:0}5%,15%{rotate:-8deg}10%,20%{rotate:9deg}}
 @keyframes stamp{0%{opacity:0;scale:3.5}40%{opacity:1;scale:.89}65%{scale:1.1}100%{scale:1}}
 @keyframes shake{from{translate:0 0}33%{translate:4px 2px}66%{translate:-4px -3px}to{translate:0 0}}

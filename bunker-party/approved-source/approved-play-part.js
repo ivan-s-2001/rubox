@@ -21,15 +21,15 @@ function approvedPlay(v,ctx){
     const custom=approvedCustomCard(card,260,220);const kind=custom?"authored":approvedCardKind(card);
     // Exact original card layout for short titles. Long values get a deliberate
     // lower text area, not clipped or shrunken to the point of illegibility.
-    const short=value.length<=13;
+    const short=value.length<=13&&approvedTypeSize(value,338,78,54,1,1)>=32;
     return fullArt('card-face',all('',bk+bg(P)+'border-radius:24px;box-shadow:8px 11px var(--i);','shade'))+
       star(180,short?198:172,short?311:285,short?280:238,Y,13,.72,5)+
       div('full',custom?center(180,short?190:166,260,220,'',custom):approvedOriginalCardProp(kind,180,short?190:166,short?1:.79),'',
         'data-css-drawing="'+kind+'" '+(kind==='dossier'?'data-art-fallback="true" ':''))+
       tag(label(title),180,51,size(title,28,17,300),I,1,0,Math.min(320,Math.max(216,title.length*18+28)),'')+
       box(5,short?350:284,350,45,'','','haz')+
-      (short?txt(label(value),180,391,size(value,54,30,385),P,-5,'',0,385):
-        copy(label(value),180,401,316,140,size(value,40,19,1000),'font-family:head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;line-height:1.03;',''));
+      (short?approvedHeadline(value,180,399,348,85,54,P,-5,'',0,1):
+        copy(label(value),180,405,317,147,approvedTypeSize(value,310,145,39,6,16),'font-family:head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;line-height:1.05;',''));
   }
   function footer(text,order=[],active=null){
     const ids=order.filter(valid), shown=ids.slice(0,16), cells=Math.max(1,shown.length), step=Math.min(125,790/cells);
@@ -99,9 +99,9 @@ function approvedPlay(v,ctx){
     const footerText=privacy?'Сведения доступны только тому, кто сыграл карту':'Карты и условия игры обновлены';
     return room('red')+all('','background:#0b0a15e3;','fade')+star(789,457,1488,888,'#ed4826',16,.66,-5,'punch',.24)+star(797,452,1364,816,'#171423',16,.67,-5,'punch',.32)+
       h(actor,434,456,1.76,-12,'woosh',.27)+n(actor,435,613,48,3,.56,P,310)+tag('Спецкарта',864,234,44,M,-5,.35,320,'land')+
-      txt(label(title),951,365,size(title,83,38,820),Y,-5,'punch',.52,850)+
+      approvedHeadline(title,990,366,820,171,83,Y,-5,'punch',.52)+
       (spec?div('full approved-ability-emblem',abilityEmblem(kind,754,574,.96)+tag(spec.lead,754,710,size(spec.lead,24,18,245),spec.color,3,.8,245,'in'),'','data-effect-kind="'+label(kind)+'"'): '')+
-      copy(abilityCaption(ability),spec?1070:994,590,spec?530:810,290,38,'overflow-wrap:anywhere;','fade',.76)+
+      copy(abilityCaption(ability),spec?1150:994,605,spec?570:810,282,Math.max(21,Math.min(37,Math.floor(2920/Math.max(1,abilityCaption(ability).length)))),'overflow-wrap:anywhere;','fade',.76)+
       copy(footerText,800,824,1250,65,35,'','fade',1.31);
   }
   switch(v.phase){
@@ -112,11 +112,11 @@ function approvedPlay(v,ctx){
       const top=tag('Ход '+(pos>=0?pos+1:'—')+' / '+order.length,254,106,38,M,-5,.11,218)+
         txt(choose?'Выбирает карту':read?'Карта открыта':blank?'Все карты открыты':'Слово игроку',911,128,85,P,-3,read?'punch':'zip',read?.55:.13,1160);
       const hero=all('','background:radial-gradient(ellipse at 447px 420px,#ffca4c33,transparent 37%)')+
-        disc(447,567,540,95,'#17202a99')+h(id,447,381,2.1,-5,choose?'up':'',.19)+n(id,447,576,58,3,choose?.5:0,Y,460,choose?'punch':'');
+        disc(447,567,540,95,'#17202a99')+h(id,427,375,2.08,-5,choose?'up':'',.19)+n(id,425,583,57,3,choose?.5:0,Y,460,choose?'punch':'');
       const front=card?cardFace(card):folder(180,249,.95), panel=choose?cardBack():blank?front:read?all(all(cardBack(),'transform:rotateY(180deg);backface-visibility:hidden;')+all(front,'backface-visibility:hidden;'),'transform-style:preserve-3d;animation:flip .83s cubic-bezier(.44,.03,.35,1) .13s both;'):front;
       const mid=place(all(panel,choose?anim('wig 1.87s ease-in-out infinite'):''),1045,440,360,496,.96,8,choose?'woosh':'',.27);
       const beat=choose?dj(1399,583,.66,-15,'zip right',.65,false)+hand('Ну, смелее!',1369,384,52,5,.88,356):
-        read?dj(1381,600,.73,-11,'up',.76):mic(655,521,1.03,20,false);
+        read?dj(1381,600,.73,-11,'up',.76):mic(671,464,.98,19,true);
       return room('blue')+hero+top+mid+beat+
         '<div id="emoji" class="scene-reactions" role="status" aria-label="Реакции игроков"></div>'+
         footer(choose?(v.round===1?'Открой профессию на телефоне':'Открой одну карту на телефоне'):read?'Дежурный у микрофона':blank?'Объясни, чем пригодишься':'Слушайте и реагируйте на телефонах',order,id)+
@@ -124,41 +124,61 @@ function approvedPlay(v,ctx){
     }
     case 'discussion':{
       const list=ps.filter(p=>p.alive||(v.campVotes&&v.hasVote)), dense=list.length>8;
-      return room('green')+tag('Раунд '+String(v.round).padStart(2,'0')+' / '+(v.hasVote?'голосование':'без изгнания'),800,85,35,Y,-3,.12,620)+
-        txt('Кого оставим?',800,200,112,P,-3,'zip',.12)+
-        grid(list,dense?330:390,dense?240:260).map(({p,x,y,scale,step})=>{
-          const cards=publicCards(p), current=new Set((v.roundCards||[]).filter(x=>x.playerId===p.id).map(x=>x.card?.id)), profession=cards.find(c=>c.categoryId==='profession'), latest=cards.filter(c=>current.has(c.id)).at(-1)||cards.at(-1), w=step*.93;
+      return room('green')+tag('Раунд '+String(v.round).padStart(2,'0')+' / '+(v.hasVote?'голосование':'без изгнания'),800,72,35,Y,-3,.12,620)+
+        txt(v.hasVote?'Кого оставим?':'Обсудите карты',800,dense?169:202,dense?91:110,P,-3,'zip',.12)+
+        grid(list,dense?304:394,239).map(({p,x,y,scale,step},i)=>{
+          const cards=publicCards(p), current=new Set((v.roundCards||[]).filter(x=>x.playerId===p.id).map(x=>x.card?.id)), profession=cards.find(c=>c.categoryId==='profession'), latest=cards.filter(c=>current.has(c.id)).at(-1)||cards.at(-1);
           const shown=[...(list.length<=6&&profession&&latest?.id!==profession.id?[profession]:[]),...(latest?[latest]:[])];
-          const other=cards.length-shown.length;
-          const contents=shown.length?shown.map((c,k)=>{
-            const value=String(c.text||''),lineH=(shown.length>1?37:80)*scale,ty=(shown.length>1?38+k*46:64)*scale;
-            return center(w/2,ty,w-14,lineH,'color:var(--i);font-family:head;font-size:'+size(value,shown.length>1?25*scale:30*scale,16,600*scale)+'px;line-height:1.04;','<span class="approved-dossier-text" title="'+label(value)+'">'+label(value)+'</span>','approved-open text','data-card="'+label(c.id)+'" data-current="'+current.has(c.id)+'" data-title="'+label(c.title)+'"');
-          }).join(''):copy('Нет открытых карт',w/2,64*scale,w-14,58*scale,22*scale,'color:var(--i);','');
-          const body=center(x,y+94*scale,w,125*scale,rot(p.seat%2?4:-4)+bg(P)+bk+sh,
-            contents+(other?tag('+'+other,w-28*scale,110*scale,18*scale,I,-2,0,45*scale):''),'up shade')+
-            h(p.id,x,y,scale,p.seat%2?5:-5,'up',.25)+n(p.id,x,y+55*scale,35*scale,p.seat%2?-4:3,.38,Y,w-6)+
-            compactStatus(p,x+step*.32,y+24*scale,.75*scale,p.ready?'ready':'pending');
+          const other=cards.length-shown.length, w=step*.91, s=dense?.62:scale, plate=y+65*s;
+          const rows=shown.length>1?2:1, rowH=dense?67:rows===1?101:78;
+          const paperH=rowH*rows+40, dir=i%2?1:-1;
+          const content=shown.map((c,k)=>{
+            const value=String(c.text||''), f=approvedTypeSize(value,w-30,rowH-4,dense?23:rows===1?33:27,dense?3:4,dense?16:18);
+            return center((w-10)/2,32+rowH*(k+.5),w-24,rowH,
+              'color:var(--i);font-family:head;font-size:'+f+'px;line-height:1.04;',
+              '<span class="approved-dossier-text" title="'+label(value)+'">'+label(value)+'</span>',
+              'approved-open text','data-card="'+label(c.id)+'" data-current="'+current.has(c.id)+'" data-title="'+label(c.title)+'"');
+          }).join('')||copy('Пока нет карт',w/2,32+rowH*.5,w-22,rowH,dense?18:24,'color:var(--i);','');
+          const body=center(x,plate+paperH*.5-5,w,paperH,rot(dir*2)+bg(P)+'border:5px solid var(--i);'+sh+dly(.1+i*.016),
+            content+(other?tag('+'+other,w-28,paperH-6,dense?16:20,I,-3,0,dense?44:49,''):''),'up shade')+
+            h(p.id,x,y,s,dir*5,'up',.18+i*.016)+n(p.id,x,plate,dense?23:31,-dir*2,.31+i*.015,Y,w-6)+
+            compactStatus(p,x+step*.31,y+8*s,.8*s,p.ready?'ready':'pending');
           return div('full approved-dossier',body,'','data-player="'+label(p.id)+'" data-more="'+other+'"');
         }).join('')+
-        hand(v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,795,47,-3,.85,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,786,38,M,3,.94,315);
+        hand(v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,808,47,-3,.67,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,802,38,M,3,.72,315);
     }
     case 'vote':case 'runoff':{
       const ids=new Set(v.candidates||[]), open=v.anonymousVote===false, dense=ps.length>8;
-      return room('red')+all('','background:linear-gradient(90deg,#ff4b331f,transparent 28% 72%,#fc42352b);'+anim('lamp .84s infinite'))+
-        tag((v.phase==='runoff'?'Повторное / ':'')+(open?'Открытое':'Тайное')+' голосование',ability?650:800,dense?58:92,34,Y,-3,.09,680)+
-        txt('Выберите, кто покинет убежище',800,dense?146:211,dense?71:85,P,-3,'punch',.17,1510)+
-        grid(ps,dense?285:401,dense?264:235).map(({p,x,y,scale,step})=>{
-          const candidate=ids.has(p.id), voters=open&&candidate?ps.filter(a=>a.ballotState==='submitted'&&a.ballotTargetId===p.id):[];
-          const shape=all(h(p.id,x,y,scale,p.seat%2?6:-6,'up',.2)+n(p.id,x,y+80*scale,38*scale,p.seat%2?-4:3,.38,candidate?P:'#aaa5ab',step*.9),candidate?'':'opacity:.42;');
-          const cell=step/8;
-          return shape+compactStatus(p,x+step*.3,y+42*scale,.8*scale,p.ballotState||'pending')+
-            (candidate&&open?voters.map((a,j)=>{const row=Math.floor(j/8),len=Math.min(8,voters.length-row*8),xx=x+(j%8-(len-1)/2)*cell;return h(a.id,xx,y+115*scale+22+row*28,.15,a.seat%2?5:-5,'in',.2+j*.02,'mini');}).join('')+
-            (voters.length?copy(String(voters.length),x,y+115*scale+22+Math.ceil(voters.length/8)*28+10,step,25,24,'font-family:head;color:'+Y,''): ''):'');
+      const seats=grid(ps,dense?267:389,245);
+      const positions=new Map(seats.map(a=>[a.p.id,a]));
+      // Stable receiving containers are patched by voter ID. The private
+      // branch never builds a path or a target-linked DOM attribute.
+      function pile(p,x,y,step,s){
+        const voters=ps.filter(a=>a.ballotState==='submitted'&&a.ballotTargetId===p.id);
+        const cols=dense?8:Math.min(8,Math.max(4,Math.floor(step/34)));
+        const cell=Math.min(43,(step-7)/cols), rise=dense?24:Math.min(43,cell);
+        const top=y+80*s+(dense?49:65);
+        return div('full ballot-received-heads',voters.map((a,j)=>{
+          const start=positions.get(a.id), row=Math.floor(j/cols), len=Math.min(cols,voters.length-row*cols);
+          const xx=x+(j%cols-(len-1)/2)*cell, yy=top+row*rise;
+          const size=Math.min(cell/192,.23);
+          return center(xx,yy,200,184,`--from-x:${start.x-xx}px;--from-y:${start.y-yy}px;--land:${size};--tilt:${j%2?5:-5}deg;`,
+            face(ix(a.id),'mini'),'approved-slip','data-voter="'+label(a.id)+'"');
+        }).join(''),'','data-candidate="'+label(p.id)+'"');
+      }
+      return room('red')+all('','background:linear-gradient(90deg,#ff4b331f,transparent 28% 72%,#fc42352b);'+anim('lamp 1.65s infinite'))+
+        tag((v.phase==='runoff'?'Повторное / ':'')+(open?'Открытое':'Тайное')+' голосование',ability?639:800,dense?54:89,dense?31:34,Y,-3,.09,680)+
+        txt('Выберите, кто покинет убежище',800,dense?141:199,dense?72:85,P,-2.4,'punch',.17,1510)+
+        seats.map(({p,x,y,scale,step},i)=>{
+          const candidate=ids.has(p.id), s=dense?.64:scale;
+          const shape=all(h(p.id,x,y,s,i%2?6:-6,'up',.15+i*.017)+n(p.id,x,y+80*s,dense?24:36,i%2?-3:2,.34+i*.017,candidate?P:'#aaa5ab',step*.9),candidate?'':'opacity:.42;');
+          return shape+compactStatus(p,x+step*.31,y+22*s,.85*s,p.ballotState||'pending')+
+            (candidate&&open?pile(p,x,y,step,s):'');
         }).join('')+
-        txt('<span id="timer" aria-label="Время голосования">'+(v.paused?'Пауза':'')+'</span>',800,788,v.paused?80:133,Y,-3,'land',.21,492)+
+        txt('<span id="timer" aria-label="Время голосования">'+(v.paused?'Пауза':'')+'</span>',800,791,v.paused?80:133,Y,-3,'land',.21,492)+
         copy('Бюллетени '+count(v.submitted)+' / '+count(v.eligible),339,793,540,54,33,'','fade',.52)+
         copy(open?'Ваш выбор виден всем':'Ваш выбор скрыт',1245,793,540,72,33,'','fade',.52)+
-        (ctx.voteConstraintText?copy(label(ctx.voteConstraintText),800,690,1200,36,26,'',''):'')+
+        (ctx.voteConstraintText?copy(label(ctx.voteConstraintText),800,683,1340,50,24,'',''):'')+
         (ability?abilityCompact(ability,1295,dense?58:92,480):'');
     }
     case 'defense':{
@@ -219,19 +239,24 @@ function approvedPlay(v,ctx){
         return room('gold')+vault(800,500,1.19)+all('','background:#130e1a95;')+
           tag('Шлюз закрыт',810,122,37,Y,-4,.17,315)+
           txt(winners.length?'Лучший план':'Нет голосов за планы',805,274,112,P,-5,'punch',.38,1430)+
-          grid(winners.map(find),440,170,1230).map(({p,x,y,scale,step})=>star(x,y,step*.95,step*.85,I,14,.67,-4,'in',.5)+h(p.id,x,y,Math.min(1.7,scale*1.32),-7,'woosh',.64)+n(p.id,x,y+100*scale,35*scale,-4,.8,P,step*.93)+tag(count(plan.counts?.[p.id])+' голосов',x,y+145*scale,26,M,-3,1,step*.85,'punch')).join('')+
+          grid(winners.map(find),winners.length>8?426:462,190,1230).map(({p,x,y,scale,step})=>star(x,y,step*.95,step*.85,I,14,.67,-4,'in',.5)+h(p.id,x,y,winners.length>8?.57:Math.min(1.42,scale*1.17),-7,'woosh',.64)+n(p.id,x,y+(winners.length>8?43:91*scale),winners.length>8?22:34*scale,-4,.8,P,step*.93)+tag(approvedVoiceCount(count(plan.counts?.[p.id])),x,y+(winners.length>8?92:161*scale),winners.length>8?20:25,M,-3,1,step*.85,'punch')).join('')+
           dj(1420,740,.54,8,'zip right',.9)+copy('В бункере: '+inside.length+' · Снаружи: '+outside.length,803,815,1130,57,38,'','fade',1.2);
       }
       const group=(arr,centerX)=>{
         const per=Math.min(4,Math.max(1,arr.length)), rows=Math.ceil(arr.length/per), s=Math.min(1.13,3/per,rows>1?.65:1.13);
-        return arr.map((p,i)=>{let row=Math.floor(i/per),len=Math.min(per,arr.length-row*per),x=centerX+(i%per-(len-1)/2)*185,y=rows>1?475+row*147:544;return h(p.id,x,y,s,i%2?7:-5,'up',.5+i*.035)+n(p.id,x,y+75*s,35*s,i%2?-4:3,.6,P,170);}).join('');
+        return arr.map((p,i)=>{let row=Math.floor(i/per),len=Math.min(per,arr.length-row*per),x=centerX+(i%per-(len-1)/2)*(rows>1?185:Math.min(281,735/per)),y=rows>1?472+row*151:544;return h(p.id,x,y,s,i%2?7:-5,'up',.5+i*.035)+n(p.id,x,y+75*s,35*s,i%2?-4:3,.6,P,170);}).join('');
       };
       return skyline()+box(0,0,814,900,'overflow:hidden',room('green'))+box(791,0,33,900,'border-left:6px solid var(--i);border-right:6px solid var(--i);','','haz')+all('','background:#070c1e54;')+
         vault(805,242,.5)+txt('Шлюз закрыт',789,205,127,Y,-4,'punch',.5)+
         tag('В бункере • '+inside.length,406,357,40,M,-3,.65,334)+tag('Снаружи • '+outside.length,1194,357,40,P,4,.72,326)+group(inside,406)+group(outside,1194)+
-        tag(plan&&plan.total>=2?(plan.closed?(plan.leaders.length?'Лучший план: '+plan.leaders.map(nm).join(' / '):'Голосов за планы нет'):'Выберите чужой план на телефоне · '+count(plan.submitted)+' / '+plan.total):'Партия завершена',800,803,36,I,-2,1.05,1250)+
+        tag(plan&&plan.total>=2?(plan.closed?(plan.leaders.length?'Лучший план: '+(plan.leaders.length>3?'ничья, лидеров — '+plan.leaders.length:plan.leaders.map(nm).join(' / ')):'Голосов за планы нет'):'Выберите чужой план на телефоне · '+count(plan.submitted)+' / '+plan.total):'Партия завершена',800,795,plan?.closed&&plan.leaders?.length>1?24:35,I,-1,1.05,1390)+
         (goals.length?copy('Личные цели: '+goals.filter(g=>g.achieved).length+' / '+goals.length+' выполнено · итоги на телефоне',800,858,1300,45,28,'',''):'');
     }
     default:return null;
   }
+}
+
+function approvedVoiceCount(n){
+ const ending=n%100>=11&&n%100<=14?'ов':n%10===1?'':n%10>=2&&n%10<=4?'а':'ов'
+ return n+' голос'+ending
 }

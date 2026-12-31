@@ -793,9 +793,17 @@ function patchTV(parent, incoming) {
     const existing=new Map([...parent.children].map(node=>[node.dataset.voter,node]));
     for(const [id,node] of existing)if(!next.has(id))node.remove();
     for(const [id,node] of next){
-      if(!existing.has(id))parent.append(node.cloneNode(true));
+      if(!existing.has(id)){
+        const added=node.cloneNode(true);
+        // Only a live arrival flies. The next poll and reconnect must leave
+        // earlier arrivals alone, even when the new row is re-centred.
+        parent.append(added);
+        if(added.classList.contains('approved-slip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+          added.classList.add('in-flight');
+      }
       else{
         const old=existing.get(id);
+        if(old.classList.contains('in-flight'))node.classList.add('in-flight');
         for(const attr of [...old.attributes])if(!node.hasAttribute(attr.name))old.removeAttribute(attr.name);
         for(const attr of [...node.attributes])if(old.getAttribute(attr.name)!==attr.value)old.setAttribute(attr.name,attr.value);
         patchTV(old,node);
@@ -816,6 +824,14 @@ function patchTV(parent, incoming) {
     }
     if(old.nodeType!==Node.ELEMENT_NODE) continue;
     if(old.id==="timer" || old.id==="emoji") continue;
+    if(next.dataset.art==='ok'&&old.dataset.art==='wait'){
+      const ready=next.cloneNode(true);
+      old.replaceWith(ready);
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ready.animate([
+        {scale:.75,rotate:'-16deg'},{scale:1.25,rotate:'7deg',offset:.45},{scale:1,rotate:'0deg'}
+      ],{duration:350,easing:'ease-out'});
+      continue;
+    }
     for (const attr of [...old.attributes]) if (!next.hasAttribute(attr.name)) old.removeAttribute(attr.name);
     for (const attr of [...next.attributes]) if(old.getAttribute(attr.name)!==attr.value) old.setAttribute(attr.name,attr.value);
     patchTV(old,next);
@@ -1034,15 +1050,22 @@ function clock() {
       return;
     }
   }
-  if ($("#timer"))
-    $("#timer").innerHTML = v.paused
-      ? (v.tv&&document.body.classList.contains("approved-ui")?"Пауза":art("sys07") + "Пауза")
-      : v.deadline && ph === "discussion" && v.eligible>0 && v.submitted===v.eligible
+  const timer=$("#timer");
+  if(timer){
+    const ballot=v.deadline&&["vote","runoff","story-vote"].includes(ph);
+    const seconds=ballot?Math.max(0,Math.ceil((v.deadline-now)/1000)):0;
+    const label=v.paused
+      ? (v.tv&&document.body.classList.contains("approved-ui")?"Пауза":art("sys07")+"Пауза")
+      : v.deadline && ph==="discussion" && v.eligible>0 && v.submitted===v.eligible
         ? "Все готовы · переход…"
-        : v.deadline && ["vote","runoff","story-vote"].includes(ph)
-        ? v.tv ? String(Math.max(0,Math.ceil((v.deadline-now)/1000))) : Math.max(0,Math.ceil((v.deadline-now)/1000))+" сек"
-        : "";
-  if(v.tv&&$("#timer"))$("#timer").classList.toggle("broadcast-urgent",!v.paused&&["vote","runoff","story-vote"].includes(ph)&&!!v.deadline&&v.deadline-now<=5000&&v.deadline>now);
+        : ballot ? String(seconds)+(v.tv?"":" сек") : "";
+    if(timer.dataset.clock!==label){timer.innerHTML=label;timer.dataset.clock=label;}
+    timer.classList.toggle("broadcast-urgent",!v.paused&&seconds>0&&seconds<=5);
+    if(v.tv&&!tvAudioSuspended&&!v.paused&&ballot&&seconds<=5){
+      const current=v;
+      void audioMixer?.then(m=>{if(v===current)m?.countdown(current,seconds);});
+    }
+  }
   if ($("#emoji")) {
     if(v.tv)tvReactions($("#emoji"),now);
     else {

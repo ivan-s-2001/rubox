@@ -223,6 +223,83 @@ export function createSfxPicker(manifest={},random=Math.random){
     h.last=h.bag.shift();return '/audio/'+h.last;
   };
 }
+
+const ballotPhases=new Set(['vote','runoff','story-vote']);
+// Compare public state. Neither the voter nor the destination, candidate
+// count or visibility of the ballot changes the sound.
+export function stageAccent(old,v){
+  if(!old||!v||old.paused||v.paused||old.gameId!==v.gameId||old.phase!==v.phase)return null;
+  if(v.phase==='reveal'&&old.speakerStage==='announcing'&&v.speakerStage==='speaking'&&
+    v.activeId===old.activeId&&v.order?.includes(v.activeId))return 'mic';
+  if(old.phaseId!==v.phaseId)return null;
+  if(v.phase==='lobby'&&old.roster&&v.roster){
+    if(v.roster.some(p=>!old.roster.some(o=>o.id===p.id)))return 'join';
+    if(v.roster.some(p=>p.ready&&old.roster.some(o=>o.id===p.id&&!o.ready)))return 'switch';
+  }
+  if(v.submitted>old.submitted){
+    if(ballotPhases.has(v.phase))return 'slip';
+    if(v.phase==='discussion'&&v.submitted<v.eligible)return 'switch';
+  }
+  return null;
+}
+
+// A tiny dry foley kit. A pair of lowpasses shapes the rubbing surface,
+// damped modes give the housing its size. Delays follow the CSS contact
+// frames (78% of .66 s for the microphone). No timers or downloaded clips.
+export function accentPCM(kind,rate,seed=1){
+  const seconds={join:.34,switch:.16,slip:.47,mic:.65,tick:.105,last:.18}[kind];
+  if(!Number.isFinite(seconds))throw RangeError('Unknown stage accent');
+  const pcm=new Float32Array(Math.ceil(seconds*rate)),tau=Math.PI*2;
+  const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2147483648-1);
+  function strike(at,hz,decay,gain){
+    const first=Math.round(at*rate),end=Math.min(pcm.length,first+Math.ceil(7*decay*rate));
+    const pitch=hz*(1+.024*noise());
+    for(let i=first;i<end;i++){
+      const t=(i-first)/rate;
+      pcm[i]+=gain*Math.min(1,t*900)*Math.exp(-t/decay)*Math.sin(tau*pitch*t);
+    }
+  }
+  function rub(at,duration,low,high,gain){
+    let a=0,b=0;
+    const k=1-Math.exp(-tau*high/rate),l=1-Math.exp(-tau*low/rate);
+    const first=Math.round(at*rate),n=Math.ceil(duration*rate);
+    for(let j=0;j<n&&first+j<pcm.length;j++){
+      a+=k*(noise()-a);b+=l*(a-b);
+      const envelope=Math.sin(Math.PI*j/n);
+      pcm[first+j]+=gain*envelope*envelope*(a-b);
+    }
+  }
+  function latch(at,weight){
+    rub(at,.014,900,5200,.28*weight);
+    strike(at,1430,.009,.16*weight);strike(at+.003,617,.016,.25*weight);
+    strike(at+.011,219,.022,.21*weight);
+  }
+  switch(kind){
+    case 'join':
+      strike(0,125,.064,.30);rub(0,.098,170,1150,.38);latch(.056,1);
+      strike(.077,906,.043,.15);strike(.077,2313,.023,.09);break;
+    case 'switch':
+      latch(0,.82);latch(.047,.44);break;
+    case 'slip':
+      rub(.015,.277,500,3700,.19);rub(.15,.16,2200,7100,.12);
+      rub(.288,.041,520,2900,.41);strike(.306,172,.029,.28);latch(.31,.53);break;
+    case 'mic':
+      rub(.048,.36,80,540,.49);rub(.21,.23,400,2210,.16);
+      strike(.497,116,.034,.36);latch(.512,.94);rub(.52,.095,940,3160,.18);break;
+    case 'tick':
+      latch(0,.53);strike(.004,2752,.012,.055);break;
+    case 'last':
+      latch(0,.71);strike(.006,134,.029,.22);strike(.025,2640,.024,.075);break;
+  }
+  // Two quiet wall reflections and a tapered release even at 32 kHz.
+  const early=Math.round(.019*rate),late=Math.round(.034*rate);
+  for(let i=0;i<pcm.length;i++){
+    const sample=pcm[i]+.115*(pcm[i-early]||0)-.071*(pcm[i-late]||0);
+    pcm[i]=.6*Math.tanh(sample/.6)*Math.min(1,(pcm.length-1-i)/(.012*rate));
+  }
+  return pcm;
+}
+
 function ramp(param,value,time,duration){
   if(typeof param.cancelAndHoldAtTime==='function')param.cancelAndHoldAtTime(time);
   else{const current=param.value;param.cancelScheduledValues(time);param.setValueAtTime(current,time);}
@@ -322,12 +399,55 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
         if(!buffer){if(l.tail)disconnect(l.tail);l.tail=l.current;l.current=null;l.currentKey=null;fadeTrack(l.tail,fadeSeconds);return;}
         if(l.tail)disconnect(l.tail);
         l.tail=l.current;l.current=startBuffer(b,buffer,0,true,null,offset);l.currentKey=desired;
-        ramp(l.current.gain.gain,sourceGains.get(buffer)??0,ctx.currentTime,fadeSeconds);
-        fadeTrack(l.tail,fadeSeconds);return;
+        const level=sourceGains.get(buffer)??0,t=ctx.currentTime;
+        if(l.tail&&b==='music'&&manifest.musicProfile==='cinematic'){
+          // Constant power for different beds. Piecewise ramps, so another
+          // cut can cancel this envelope at its current value at any time.
+          const out=l.tail.gain.gain,into=l.current.gain.gain,from=out.value;
+          if(out.cancelAndHoldAtTime)out.cancelAndHoldAtTime(t);
+          else{out.cancelScheduledValues(t);out.setValueAtTime(from,t);}
+          into.setValueAtTime?.(0,t);
+          for(let i=1;i<=16;i++){
+            const angle=i*Math.PI/32,when=t+fadeSeconds*i/16;
+            into.linearRampToValueAtTime(level*Math.sin(angle),when);
+            out.linearRampToValueAtTime(i===16?0:from*Math.cos(angle),when);
+          }
+          try{l.tail.source.stop(t+fadeSeconds+.02);}catch{}
+        }else{
+          ramp(l.current.gain.gain,level,t,fadeSeconds);
+          fadeTrack(l.tail,fadeSeconds);
+        }
+        return;
       }
     }finally{l.loading=false;}
   }
+  let accent=null,tickPhase=null,lastSecond=Infinity,accentSeed=0;
+  function stopAccent(){
+    if(accent){fadeTrack(accent,.015);accent=null;}
+  }
+  function playAccent(kind){
+    if(!kind||!ctx?.createBuffer||ctx.state!=='running'||closed||settings.muted||!settings.sfx||
+      !manifest.sfxEnabled||scene?.paused||sfxName||deferredAbilities.size||accent||
+      (voiceOwner&&!(kind==='mic'&&activeVoice?.inTail))||
+      (scene?.playerSpeaking&&kind!=='mic'))return;
+    const pcm=accentPCM(kind,ctx.sampleRate,++accentSeed);
+    const buffer=ctx.createBuffer(1,pcm.length,ctx.sampleRate);
+    buffer.copyToChannel(pcm,0);
+    const gain=kind==='mic'?1:kind==='tick'?.45:.61;
+    accent=startBuffer('sfx',buffer,gain,false,entry=>{if(accent===entry)accent=null;});
+  }
+  // Sample the TV's own corrected clock. Don't schedule a second timer,
+  // catch up missed ticks on reconnect or replay one after a clock correction.
+  function countdown(view,seconds){
+    if(!view?.tv||view.paused||!view.deadline||!ballotPhases.has(view.phase)||
+      !previous||!view.phaseId||previous.phaseId!==view.phaseId||previous.gameId!==view.gameId||!Number.isInteger(seconds))return;
+    if(tickPhase!==view.phaseId){tickPhase=view.phaseId;lastSecond=Infinity;}
+    if(seconds>=lastSecond)return;
+    lastSecond=seconds;
+    if(seconds>0&&seconds<=5)playAccent(seconds===1?'last':'tick');
+  }
   function stopSfx(){
+    stopAccent();
     const before=levels().sfx;
     sfxSeq++;sfxName=null;sfxAbilityId=null;
     if(sfxActive){sfxQuietUntil=Math.max(sfxQuietUntil,(ctx?.currentTime??0)+.04);fadeTrack(sfxActive,.018);sfxActive=null;}
@@ -398,6 +518,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       if(cue&&manifest.sfx?.includes(cue)&&manifest.sfxEnabled&&!settings.muted&&settings.sfx>0)deferredAbilities.set(visibleAbility.id,cue);
       else playedAbilities.add(visibleAbility.id);
     }
+    const beat=stageAccent(previous,v);
     const next=sceneAudio(v,manifest),effects=stagedSfx(previous,v,null,manifest);
     const changed=!scene||scene.music!==next.music||scene.ambience!==next.ambience||scene.playerSpeaking!==next.playerSpeaking||scene.conversation!==next.conversation||scene.paused!==next.paused||scene.musicMix?.idleLufs!==next.musicMix?.idleLufs||scene.musicMix?.duckDb!==next.musicMix?.duckDb||scene.musicMix?.playerDuckDb!==next.musicMix?.playerDuckDb;
     const shotChanged=!previous||previous.phaseId!==v.phaseId||previous.gameId!==v.gameId;
@@ -413,7 +534,10 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     else if(changed&&voiceOwner)applyLevels(ATTACK_MS/1000);
     void transition('music',next.music,next.musicStartSec);void transition('ambience',next.ambience);
     if(effects.length&&manifest.sfxEnabled)void playEffect(effects[0],effects.slice(1));
-    else drainAbilities();
+    else {
+      drainAbilities();
+      if(previous===v)playAccent(beat);
+    }
   }
   function releaseVoice(owner){
     if(voiceOwner!==owner)return;voiceOwner=null;applyLevels(RELEASE_MS/1000);
@@ -437,6 +561,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     // Natural speech ending leaves the room response time to decay. Any explicit
     // pause/cancel still disconnects every node immediately, including tail.
     a.addEventListener('ended',()=>{
+      if(activeVoice?.owner===owner)activeVoice.inTail=true;
       if(!active||voiceMix?.owner!==owner||!voiceMix?.wet||(settings.voiceSpace<=0&&(!serviceVoice||settings.voiceMetal<=0))){cleanup();return;}
       fadeTimer=setTimeout(()=>{
         if(voiceMix?.owner!==owner)return;
@@ -449,6 +574,7 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
       const generation=++serial;if(closed||!(await ensureRunning())||generation!==serial)throw Error('Локальный звук недоступен');
       if(preview&&(voiceOwner&&!activeVoice?.preview||scene?.playerSpeaking))throw Error('Диктор или игрок уже говорит');
       if(!preview&&previewAudio)stopVoicePreview();
+      stopAccent();
       voiceOwner=owner; // claim before cleanup of older tail, never briefly release duck
       if(activeVoice&&activeVoice.owner!==owner)activeVoice.retire();
       try{if(!chain.length)wire();}catch(e){cleanup();throw e;}
@@ -485,5 +611,5 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     cache.clear();pending.clear();deferredAbilities.clear();playedAbilities.clear();cacheBytes=0;voiceOwner=null;
     try{void ctx?.close();}catch{}
   }
-  return {sync,setSettings,createVoiceElement,previewVoice,stopVoicePreview,unlock,close,state:()=>({running:ctx?.state==='running',settings:{...settings},levels:levels(),scene:{...scene},cacheBytes})};
+  return {sync,countdown,setSettings,createVoiceElement,previewVoice,stopVoicePreview,unlock,close,state:()=>({running:ctx?.state==='running',settings:{...settings},levels:levels(),scene:{...scene},cacheBytes})};
 }

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createAudioMixer,createSfxPicker,stagedSfx,smoothLoopSeam,assetGain,MUSIC_TRIM_DB,VOICE_CORE_GAIN,voiceRoomMix,abilityPresentationMs} from './public/audio-mixer.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {accentPCM,stageAccent,createAudioMixer,createSfxPicker,stagedSfx,smoothLoopSeam,assetGain,MUSIC_TRIM_DB,VOICE_CORE_GAIN,voiceRoomMix,abilityPresentationMs} from './public/audio-mixer.js';
 import {AUDIO_MANIFEST} from './public/audio-manifest.js';
 const settle=async()=>{for(let i=0;i<8;i++)await new Promise(r=>setImmediate(r));};
 const manifest={enabled:true,phaseMusic:{lobby:'climate',discussion:'anomaly',vote:'tension',elimination:'cosmic'},sfxEnabled:true,sfx:['ballot-close','eliminated','ability-change','rules','round','discussion','shelter','door','dossier','profession'],sfxVariants:{'ballot-close':['sfx-ballot-close-v1.ogg','sfx-ballot-close-v2.ogg','sfx-ballot-close-v3.ogg'],'eliminated':['sfx-eliminated-v1.ogg'],'ability-change':['sfx-ability-change-v1.ogg'],'rules':['sfx-rules-v1.ogg'],'discussion':['sfx-discussion-v1.ogg'],'profession':['sfx-profession-v1.ogg','../../x.ogg','sfx-eliminated-v1.ogg']}};
@@ -247,3 +247,61 @@ test('catastrophe starts with one physical announcement cue, not a generic dossi
 
 test('service preview uses fixed sample and real narration always takes priority',async()=>{const f=fixture();assert.equal(await f.mixer.previewVoice(),true);assert.equal(f.audios[0].src,'/tts-preview');const voice=f.mixer.createVoiceElement();await voice.play();assert.equal(f.audios[0].paused,true);assert.equal(await f.mixer.previewVoice(),false);f.mixer.stopVoicePreview();assert.equal(voice.paused,false);voice.pause();assert.equal(await f.mixer.previewVoice(),true);const preview=f.audios.at(-1);f.mixer.stopVoicePreview();assert.equal(preview.paused,true);await f.mixer.sync({tv:true,gameId:'g',phase:'defense',phaseId:'d'});assert.equal(await f.mixer.previewVoice(),false);f.mixer.close();});
  test('service adjustments apply in live graph; dry settings disable every branch without replacing voice',async()=>{const f=fixture({m:{...manifest,phaseProfile:'v2'}}),a=f.mixer.createVoiceElement();await a.play();const i=f.nodes.indexOf(f.medias[0].n);const before=f.nodes.length;assert.equal(f.nodes[i+15].gain.value,1);f.mixer.setSettings({voiceSpace:0,voiceMetal:0,voicePresence:0});assert.equal(f.nodes[i+1].gain.value,1);for(const offset of [6,10,14,15])assert.equal(f.nodes[i+offset].gain.value,0);assert.equal(f.nodes.length,before);assert.equal(a.paused,false);f.mixer.setSettings({voiceSpace:80,voiceMetal:70,voicePresence:100});assert.equal(f.nodes[i+15].gain.value,2.5);assert.equal(f.nodes[i+6].gain.value,.18*.7);assert.equal(f.nodes[i+10].gain.value,.105*.8);f.mixer.close();});
+
+test('Stage accents use only public deltas and never identify a vote or replay an initial snapshot',()=>{
+ const lobby={phase:'lobby',phaseId:'g:lobby:0',roster:[]},first={...lobby,roster:[{id:'p',ready:false}]};
+ assert.equal(stageAccent(null,first),null);
+ assert.equal(stageAccent(lobby,first),'join');
+ assert.equal(stageAccent(first,{...first,roster:[{id:'p',ready:true}]}),'switch');
+ assert.equal(stageAccent(first,first),null);
+ const reveal={gameId:'g',phase:'reveal',order:['p'],activeId:'p',speakerStage:'announcing'};
+ assert.equal(stageAccent(reveal,{...reveal,speakerStage:'speaking'}),'mic');
+ for(const phase of ['vote','runoff','story-vote']){
+   const base={gameId:'g',phase,phaseId:'v',submitted:0};
+   const vote={...base,submitted:1};
+   assert.equal(stageAccent(base,{...vote,anonymousVote:true}),'slip');
+   assert.equal(stageAccent(base,{...vote,anonymousVote:false,players:[{ballotTargetId:'q'}]}),'slip');
+   assert.equal(stageAccent(vote,vote),null);
+   assert.equal(stageAccent({...base,paused:true},vote),null);
+   assert.equal(stageAccent(base,{...vote,phaseId:'next'}),null);
+ }
+});
+test('Mechanical sounds stay short, taper at both ends, vary, and leave peak headroom',()=>{
+ for(const rate of [32000,44100,48000])for(const kind of ['join','switch','mic','slip','tick','last']){
+   const pcm=accentPCM(kind,rate,387);
+   assert.equal(pcm[0],0);
+   assert.ok(pcm.at(-1)===0);
+   assert.ok(pcm.length<=rate*.66);
+   const peak=pcm.reduce((a,x)=>Math.max(a,Math.abs(x)),0);
+   assert.ok(peak>.08&&peak<.61,kind);
+   assert.notDeepEqual(pcm,accentPCM(kind,rate,388));
+ }
+});
+test('Clock accepts each live second once and yields to pause, mute, foreground voice and shutdown',async()=>{
+ const f=fixture(),m=f.mixer,v={tv:true,phase:'vote',phaseId:'g:1',gameId:'g',deadline:11000,submitted:0};
+ await m.sync(v);await settle();
+ const clicks=()=>f.starts.filter(s=>!s.loop).length;
+ m.countdown(v,6);m.countdown(v,5);assert.equal(clicks(),1);
+ f.sources.at(-1).finish();
+ m.countdown(v,5);m.countdown({...v,phaseId:'old'},4);m.countdown({...v,paused:true},4);
+ assert.equal(clicks(),1);
+ m.setSettings({muted:true});m.countdown(v,4);m.setSettings({muted:false});m.countdown(v,4);
+ const line=m.createVoiceElement();await line.play();m.countdown(v,3);line.emit('ended');
+ m.countdown(v,3);assert.equal(clicks(),1);
+ line.pause(); // stop the natural 280 ms room tail before the next virtual second
+ m.countdown(v,2);assert.equal(clicks(),2);
+ m.close();m.countdown(v,1);assert.equal(clicks(),2);
+});
+
+test('A handoff may start under the natural room tail, never under an unfinished line',async()=>{
+ for(const ended of [true,false]){
+   const f=fixture(),m=f.mixer,v={tv:true,phase:'reveal',phaseId:'g:1',gameId:'g',activeId:'p',order:['p'],speakerStage:'announcing'};
+   await m.sync(v);
+   const line=m.createVoiceElement();await line.play();
+   if(ended)line.emit('ended');
+   await m.sync({...v,phaseId:'g:2',speakerStage:'speaking'});
+   assert.equal(f.starts.filter(s=>!s.loop).length,Number(ended));
+   assert.equal(line.pauseCount,0);
+   m.close();
+ }
+});

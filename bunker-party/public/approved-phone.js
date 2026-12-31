@@ -34,7 +34,7 @@
     span.style.setProperty("--portrait-size",size+"px");
     span.setAttribute("aria-hidden","true");
     if (Number.isInteger(n) && n>=1 && n<=32) {
-      try {span.innerHTML=window.ShlyuzApproved.portrait(n,size);} catch {}
+      try {span.innerHTML=window.ShlyuzApproved.portrait(n,size,size>100?'idle':'mini');} catch {}
     }
     return span;
   }

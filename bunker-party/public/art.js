@@ -24,10 +24,13 @@ const rx = [
   "💡",
   "🤨",
   "💬",
+  "🤡",
+  "🤮",
 ];
+const rxNames=['Браво!','Против','Вопрос','Внимание!','Ого!','Ха-ха!','Огонь!','Мрак','Люблю','Идея!','Хм…','Слово!','Клоун','Тошнит'];
 function reaction(x) {
   let i = rx.indexOf(x);
-  return i < 0 ? esc(x) : art("rx" + num(i + 1), "reaction", x);
+  return i < 0 ? esc(x) : art("rx" + num(i + 1), "reaction", rxNames[i]);
 }
 const lookup = {
   profession: [

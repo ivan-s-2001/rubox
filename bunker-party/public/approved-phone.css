@@ -255,22 +255,49 @@ body.phone.phone .approved-phone-avatar .abs{max-width:none;max-height:none}
 body.phone.phone main{padding-bottom:90px!important}
 body.phone.phone main:has(nav){padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
 body.phone.phone main:has(.phone-status)>header{display:none!important}
-body.phone.phone main>.phone-status{
- order:-20;margin:0 -19px 2px;background:#12111c!important;border:0!important;
- border-bottom:3px solid #05070c!important;min-height:57px;padding:8px 15px;box-shadow:none!important;
- display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+/* A real grid keeps the centre counter, host control and live clock in
+   separate tracks, including during a pause and on a 320px handset. */
+body.phone.phone main>.phone-status,
+body.phone.phone main>.phone-status:not(:has(.hostMenu)){
+ order:-20; margin:0 -19px 2px; background:#12111c!important; border:0!important;
+ border-bottom:3px solid #05070c!important; min-height:57px; height:auto; max-height:none;
+ padding:calc(6px + env(safe-area-inset-top)) 12px 6px; box-shadow:none!important;
+ display:grid; grid-template-columns:max-content minmax(0,1fr) max-content max-content;
+ grid-template-rows:auto; align-items:center; gap:4px 6px;
 }
-body.phone.phone main>.phone-status .hostMenu{background:none!important;color:var(--p)!important;border:0!important;box-shadow:none!important;padding:0 6px;font:16px/1.1 approved-bold,Arial,sans-serif;min-height:44px}
+body.phone.phone main>.phone-status>.phone-round{grid-column:1;letter-spacing:0;font-size:17px}
+body.phone.phone main>.phone-status>small{
+ grid-column:2;min-width:0;font:14px/1.17 approved-bold,Arial,sans-serif;
+ text-wrap:balance;text-align:center;white-space:normal;overflow-wrap:normal;
+}
+body.phone.phone main>.phone-status>.hostMenu{
+ grid-area:1/4;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;
+ background:none!important;color:var(--p)!important;border:0!important;box-shadow:none!important;
+ padding:0 3px!important;font:15px/1.1 approved-bold,Arial,sans-serif;min-height:44px;min-width:44px;
+}
 body.phone.phone main>.phone-status .hostMenu .glyph{display:none!important}
-body.phone.phone main>.phone-status .hostMenu::after{content:"☰";color:var(--y);font-size:23px;margin-left:4px}
-body.phone.phone main>.phone-status #timer:not(:empty){
- font:34px/1 approved-head,Oswald,sans-serif!important;color:var(--m)!important;text-shadow:none!important;padding:0!important;
- background:none!important;border:0!important;min-width:0!important;box-shadow:none!important;
+body.phone.phone main>.phone-status .hostMenu::after{
+ content:"";width:21px;height:16px;border-block:3px solid var(--y);box-sizing:border-box;
+ background:linear-gradient(var(--y),var(--y)) center / 100% 3px no-repeat;
 }
-body.phone.phone main>.phone-status #timer img{display:none!important}
-body.phone.phone main>.phone-status #timer .timer-icon{display:none!important}
-body.phone.phone main>.phone-status #timer::before,body.phone.phone main>.phone-status #timer::after{display:none!important;content:none!important}
-body.phone.phone main>.phone-status #timer:empty{display:none!important}
+body.phone.phone main>.phone-status #timer:not(:empty){
+ grid-area:1/3;align-self:center;white-space:nowrap;position:static;width:auto;min-width:0!important;
+ font:clamp(23px,6.6vw,32px)/1.08 approved-head,Oswald,sans-serif!important;
+ font-variant-numeric:tabular-nums;color:var(--m)!important;text-shadow:none!important;padding:0!important;
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+body.phone.phone main>.phone-status #timer :is(img,.timer-icon,.approved-icon,.dial),
+body.phone.phone main>.phone-status #timer::before,body.phone.phone main>.phone-status #timer::after,
+body.phone.phone main>.phone-status #timer:empty{display:none!important;content:none!important}
+body.phone.phone.discussion main>.phone-status #timer:not(:empty){
+ grid-area:2/1/3/-1;font:15px/1.2 approved-bold,Arial,sans-serif!important;text-align:center;
+}
+body.phone.phone main>.phone-status #timer.broadcast-urgent:not(:empty){color:#ff8263!important}
+body.phone.phone main>.phone-status:has(#timer:not(:empty)) .hostMenu>span.menu-label{display:none}
+@media(max-width:370px){
+ body.phone.phone main>.phone-status .hostMenu>span.menu-label{display:none}
+ body.phone.phone main>.phone-status>small{font-size:13px}
+}
 body.phone.phone .approved-phone-footer{
  position:fixed;left:50%;transform:translateX(-50%);bottom:env(safe-area-inset-bottom);
  z-index:20;width:min(100%,520px);display:flex;align-items:center;gap:10px;
@@ -357,8 +384,6 @@ body.phone.phone .phone-vote .approved-compare-link img{display:none!important}
  body.phone.phone .phone-turn-open .phone-revealed-card>.ico,body.phone.phone .approved-focus-card>.ico{width:93px!important;height:93px!important}
  body.phone.phone nav button{font-size:12px!important}
 }
-body.phone.phone main>.phone-status #timer .dial{display:none!important}
-body.phone.phone.discussion main>.phone-status #timer{font:15px/1.1 approved-bold,Arial,sans-serif!important;color:var(--m)!important}
 body.phone.phone .phone-revealed-card .phone-kicker{order:-3!important}
 body.phone.phone .phone-turn-open .phone-revealed-card>.ico{order:0!important}
 body.phone.phone .approved-crew>summary{background:#36364c;border:3px solid var(--i);border-radius:4px;text-decoration:none;box-shadow:1px 5px var(--i);min-height:48px}
@@ -432,7 +457,7 @@ body.phone.phone main :is(button,input,textarea,select,summary){scroll-margin-bl
 body.phone.phone main>nav,body.phone.phone main>.approved-phone-footer{position:fixed;overflow:visible}
 body.phone.phone main>nav{scroll-margin:0}
 body.phone.phone main>.phone-status:has(.hostMenu){position:relative!important;top:auto!important}
-body.phone.phone:is(.vote,.runoff) main>.phone-status{position:sticky!important;top:0!important;z-index:5}
+body.phone.phone:is(.vote,.runoff,.story-vote) main>.phone-status{position:sticky!important;top:0!important;z-index:5}
 body.phone.phone:is(.vote,.runoff) main{scroll-padding-top:80px}
 body.phone.phone dialog{scroll-padding-block:18px}
 body.phone.phone dialog :is(button,input,textarea,select,summary){scroll-margin-block:12px!important}
@@ -503,7 +528,7 @@ body.phone.phone :is(.phone-join .pick,.approved-profile-pick) .approved-portrai
 }
 @media(max-height:650px) and (max-width:390px){
  body.phone.phone.reveal main>.phone-status{min-height:46px;flex-wrap:nowrap!important;padding:4px 8px;gap:3px}
- body.phone.phone.reveal main>.phone-status .hostMenu{font-size:13px!important;min-height:40px!important;padding:0 3px!important;flex:0 0 auto;white-space:nowrap}
+ body.phone.phone.reveal main>.phone-status .hostMenu{font-size:13px!important;min-height:44px!important;padding:0 3px!important;flex:0 0 auto;white-space:nowrap}
  body.phone.phone.reveal .phone-round{font-size:15px!important;white-space:nowrap}
  body.phone.phone.reveal .phone-round b{font-size:22px!important}
  body.phone.phone.reveal .phone-status small{font-size:11px!important;white-space:nowrap}
@@ -641,3 +666,34 @@ body.phone.phone .voice-fx-presets{display:grid;grid-template-columns:1fr 1fr;ga
 body.phone.phone .voice-fx-presets button{font-size:18px!important;min-height:44px;overflow-wrap:anywhere;line-height:1.05}
 body.phone.phone .voice-fx button[data-key="audio-preview"]{background:var(--m)!important;color:var(--i)!important}
 body.phone.phone .voice-fx button[data-key="audio-preview"]:disabled{background:#3a3949!important;color:#aaa9b2!important}
+
+/* The controller is handled at arm's length. Keep paper labels and touch
+   geometry steady while the animated ink parts inside the controls move. */
+body.phone.phone:is(.vote,.runoff,.story-vote) main{scroll-padding-block:74px 16px}
+body.phone.phone .phone-turn .emotes{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+@media(min-width:406px){body.phone.phone .phone-turn .emotes{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:335px){body.phone.phone .phone-turn .emotes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.phone.phone main{grid-template-columns:minmax(0,1fr);align-content:start}
+body.phone.phone main>:is(section,article,.phone-panel,details){min-width:0;max-width:100%}
+body.phone.phone :is(button,input,textarea,select,summary){touch-action:manipulation}
+body.phone.phone :is(button,summary,input,textarea,select):focus-visible{outline:3px solid var(--m)!important;outline-offset:3px}
+body.phone.phone .phone-elimination .phone-verdict-personal{padding:10px 12px;line-height:1.28!important;background:var(--m)!important;color:var(--i)!important;border:3px solid var(--i);box-shadow:3px 4px var(--i);border-radius:4px}
+body.phone.phone .phone-elimination .phone-verdict-personal.expelled{background:#ff8263!important}
+body.phone.phone .phone-turn .emotes button{min-height:51px;display:grid;place-items:center;position:relative;padding:1px!important}
+body.phone.phone .phone-turn .emotes button .approved-icon.reaction{width:46px!important;height:46px!important}
+body.phone.phone :is(.phone-lobby-actions,.approved-profile-editor) .approved-phone-avatar{overflow:visible}
+body.phone.phone .phone-elimination .phone-result-list .row{background:#ffefca!important;color:var(--i)!important}
+body.phone.phone .phone-elimination .phone-result-list .phone-person-name b{color:var(--i)!important}
+body.phone.phone .phone-schedule div small{display:block;color:var(--p)!important;letter-spacing:0;font:12px/1.2 approved-bold,sans-serif}
+body.phone.phone .phone-schedule div{display:grid;justify-items:center;gap:5px;border:2px solid var(--i);padding:7px 2px}
+body.phone.phone .phone-schedule b{color:var(--y)!important}
+body.phone.phone .phone-schedule{grid-template-columns:repeat(auto-fit,minmax(46px,1fr))}
+@media(prefers-reduced-motion:no-preference){
+ body.phone.phone button:not(:disabled){transition:translate .13s ease-out,box-shadow .16s ease,background-color .17s}
+ body.phone.phone button:not(:disabled):active{translate:0 3px;box-shadow:none!important}
+ body.phone.phone .pick button.sel .approved-portrait{animation:sl-pick .36s var(--e) both}
+ body.phone.phone .phone-turn .emotes button:active .reaction{scale:1.18;rotate:-7deg}
+ body.phone.phone .phone-progress span{transition:width .34s cubic-bezier(.15,.83,.3,1)}
+ body.phone.phone .phone-ballot-receipt .approved-icon{animation:sl-pick .42s var(--e) both}
+}
+@keyframes sl-pick{0%{scale:.86;rotate:-12deg}56%{scale:1.12;rotate:7deg}100%{scale:1;rotate:0deg}}
