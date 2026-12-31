@@ -48,6 +48,38 @@ try:
        page.screenshot(path=str(SHOTS/f'{role}-{party["n"]}-{st["tag"]}.jpg'),type='jpeg',quality=84,full_page=role=='phone')
     print(role,w,party['n'],party['winter'],party['audience'],len(checks),flush=True)
    page.close()
+  # Inspect every native drawing at once, with animation frozen at its
+  # resting pose. Use the same shipped script and styles as the controller.
+  proof=browser.new_page(viewport={'width':1500,'height':900},reduced_motion='reduce')
+  proof.add_style_tag(path=str(ROOT/'public/approved-prototype.css'))
+  proof.add_script_tag(path=str(ROOT/'public/approved-prototype.js'))
+  proof.add_style_tag(content="""
+   body {margin:0;background:#201e2e}
+   #sheet{display:grid;grid-template-columns:repeat(10,1fr);padding:20px;gap:4px}
+   #sheet>div{background:#383547;display:grid;place-items:center;position:relative;min-height:145px}
+   #sheet>div:nth-child(3n){background:#423b4b}
+   #sheet b{position:absolute;bottom:4px;left:8px;font:700 13px monospace;color:#ffe9b8}
+  """)
+  count=proof.evaluate("""()=>{
+    const api=window.ShlyuzApproved;
+    document.body.innerHTML='<main id="sheet">'+api.props.map((key,i)=>'<div>'+api.icon(key,125)+'<b>'+String(i+1).padStart(3,'0')+'</b></div>').join('')+'</main>';
+    return [...document.querySelectorAll('.approved-icon')].filter(e=>{
+      const r=e.querySelector('.pic')?.getBoundingClientRect();
+      return r&&r.width>90&&r.height>90&&!e.querySelector('[data-art-fallback],img,svg');
+    }).length
+  }""")
+  assert count==proof.evaluate('()=>window.ShlyuzApproved.props.length') and count>=150,count
+  proof.screenshot(path=str(SHOTS/'props.png'),full_page=True)
+  proof.emulate_media(reduced_motion='no-preference')
+  actors=proof.evaluate("""()=>{
+    const sheet=document.querySelector('#sheet');
+    sheet.style.gridTemplateColumns='repeat(4,1fr)';
+    sheet.innerHTML=Array.from({length:16},(_,i)=>'<div>'+window.ShlyuzApproved.portrait(i+1,206,'speaking')+'<b>'+String(i+1).padStart(2,'0')+'</b></div>').join('');
+    return Array.from(document.querySelectorAll('.sl-actor'),e=>e.getAnimations({subtree:true}).map(a=>a.animationName))
+  }""")
+  assert len(actors)==16 and all('headbob' in a and 'blink' in a and 'gaze' in a and ('sl-talking' in a or 'sl-filter' in a) for a in actors),actors
+  proof.screenshot(path=str(SHOTS/'cast.png'),full_page=True)
+  proof.close()
   browser.close()
 finally:
  srv.shutdown();REPORT.write_text(json.dumps({'checks':checks,'pageErrors':errors},ensure_ascii=False,indent=2))

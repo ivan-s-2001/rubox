@@ -15,7 +15,9 @@ function approvedIconDrawing(key){
   const dossier=()=>folder(100,100,.51,-7,'',0);
   let draw,kind;
   const rxMatch=/^rx(\d{2})$/.exec(k);
-  if(rxMatch&&Number(rxMatch[1])>=1&&Number(rxMatch[1])<=14){
+  const glyph=inkGlyph(k);
+  if(glyph){draw=glyph.html;kind=glyph.key}
+  else if(rxMatch&&Number(rxMatch[1])>=1&&Number(rxMatch[1])<=14){
     draw=approvedReactionInk(Number(rxMatch[1])-1);kind='reaction';
   } else if(/^(?:ok|ready|check|w02|sys15)$/.test(k)){draw=ready();kind='ready'}
   else if(/^(?:wait|pending)$/.test(k)){draw=wait();kind='wait'}

@@ -24,9 +24,9 @@
 @keyframes spring{0%,100%{rotate:0deg}25%{rotate:14deg}75%{rotate:-9deg}}
 @keyframes fire{0%,100%{scale:1.06 1}50%{scale:1 .88}}
 @keyframes micpass{
- 0%{translate:756px 121px;scale:.39;rotate:80deg;opacity:0}
+ 0%{translate:643px 154px;scale:.39;rotate:80deg;opacity:0}
  12%{opacity:1}
- 45%{translate:364px -202px;rotate:-39deg;scale:.92}
+ 45%{translate:310px -172px;rotate:-39deg;scale:.92}
  78%{translate:-12px 9px;rotate:-20deg;scale:1.05}
  92%{translate:3px -6px;rotate:6deg}
  100%{translate:0;scale:1;rotate:0deg}

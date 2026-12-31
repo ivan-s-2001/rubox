@@ -1,5 +1,6 @@
 /*
- * Only drawings from the approved original CSS prototype.
+ * The editor catalogue keeps its stable illustration IDs. Additional native
+ * subject drawings are selected at presentation time in ink-routes.js.
  * An unillustrated card gets a neutral dossier, never a misleading unique prop.
  * Shared identifier means shared artwork; the actual text and card ID are untouched.
  */
@@ -37,6 +38,7 @@ function approvedSexSymbol(female,x=100,y=100,s=1){
     x,y,160,160,s);
 }
 function approvedOriginalCardProp(kind,x,y,s=1){
+  if(Object.hasOwn(inkProps,kind))return inkDrawing(kind,x,y,1.24*s);
   switch(kind){
     case 'alarm':return place(alarm(),x,y,84,66,2.1*s);
     case 'dispatcher':return dj(x,y,.47*s,0,'',0,false);
@@ -65,7 +67,7 @@ function approvedOriginalCardProp(kind,x,y,s=1){
 function approvedCardDrawing(card={}){
   const custom=approvedCustomCard(card);
   if(custom)return div("approved-card-drawing",custom,"position:absolute;inset:0;width:200px;height:200px;","data-css-drawing=\"authored\" aria-hidden=\"true\"");
-  const kind=approvedCardKind(card);
+  const kind=approvedCardSubject(card);
   return div('approved-card-drawing',approvedOriginalCardProp(kind,100,100,.66),
     'position:absolute;inset:0;width:200px;height:200px;',
     'data-css-drawing="'+kind+'" '+(kind==='dossier'?'data-art-fallback="true" ':'')+'aria-hidden="true"');

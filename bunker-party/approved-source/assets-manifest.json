@@ -60,6 +60,13 @@
       "assets/props/welding-mask.js"
     ],
     [
+      "assets/props/ink-kit.js",
+      "assets/props/ink-field.js",
+      "assets/props/ink-care.js",
+      "assets/props/ink-work.js",
+      "assets/props/ink-leisure.js",
+      "assets/props/ink-shelter.js",
+      "assets/props/ink-routes.js",
       "assets/props/icons.js"
     ],
     [

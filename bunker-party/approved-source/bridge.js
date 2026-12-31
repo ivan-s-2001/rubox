@@ -47,4 +47,4 @@ function approvedSpecialIcon(effectKind,params={},size=62,cls="special atlas-ill
  if(!approvedIsNewSpecial(e))return '';
  return approvedGraphic('<span class="approved-icon-drawing" style="display:block;position:relative;width:200px;height:200px;isolation:isolate">'+approvedNewSpecialEmblem({},e,100,100,.66,true)+'</span>',size,cls);
 }
-window.ShlyuzApproved=Object.freeze({render:approvedRender,portrait:approvedPortrait,icon:approvedIcon,specialIcon:approvedSpecialIcon,card:approvedCard,scenario:approvedScenario,setContentArt:approvedSetContentArt,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});
+window.ShlyuzApproved=Object.freeze({render:approvedRender,props:Object.freeze(Object.keys(inkProps)),portrait:approvedPortrait,icon:approvedIcon,specialIcon:approvedSpecialIcon,card:approvedCard,scenario:approvedScenario,setContentArt:approvedSetContentArt,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});

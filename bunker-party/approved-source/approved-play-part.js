@@ -18,7 +18,7 @@ function approvedPlay(v,ctx){
   }
   function cardFace(card){
     const title=String(card?.title||'Карта'), value=String(card?.text||'');
-    const custom=approvedCustomCard(card,260,220);const kind=custom?"authored":approvedCardKind(card);
+    const custom=approvedCustomCard(card,260,220);const kind=custom?"authored":approvedCardSubject(card);
     // Exact original card layout for short titles. Long values get a deliberate
     // lower text area, not clipped or shrunken to the point of illegibility.
     const short=value.length<=13&&approvedTypeSize(value,338,78,54,1,1)>=32;
@@ -116,7 +116,7 @@ function approvedPlay(v,ctx){
       const front=card?cardFace(card):folder(180,249,.95), panel=choose?cardBack():blank?front:read?all(all(cardBack(),'transform:rotateY(180deg);backface-visibility:hidden;')+all(front,'backface-visibility:hidden;'),'transform-style:preserve-3d;animation:flip .83s cubic-bezier(.44,.03,.35,1) .13s both;'):front;
       const mid=place(all(panel,choose?anim('wig 1.87s ease-in-out infinite'):''),1045,440,360,496,.96,8,choose?'woosh':'',.27);
       const beat=choose?dj(1399,583,.66,-15,'zip right',.65,false)+hand('Ну, смелее!',1369,384,52,5,.88,356):
-        read?dj(1381,600,.73,-11,'up',.76):mic(671,464,.98,19,true);
+        read?dj(1381,600,.73,-11,'up',.76):mic(738,427,.83,19,true);
       return room('blue')+hero+top+mid+beat+
         '<div id="emoji" class="scene-reactions" role="status" aria-label="Реакции игроков"></div>'+
         footer(choose?(v.round===1?'Открой профессию на телефоне':'Открой одну карту на телефоне'):read?'Дежурный у микрофона':blank?'Объясни, чем пригодишься':'Слушайте и реагируйте на телефонах',order,id)+
@@ -126,21 +126,21 @@ function approvedPlay(v,ctx){
       const list=ps.filter(p=>p.alive||(v.campVotes&&v.hasVote)), dense=list.length>8;
       return room('green')+tag('Раунд '+String(v.round).padStart(2,'0')+' / '+(v.hasVote?'голосование':'без изгнания'),800,72,35,Y,-3,.12,620)+
         txt(v.hasVote?'Кого оставим?':'Обсудите карты',800,dense?169:202,dense?91:110,P,-3,'zip',.12)+
-        grid(list,dense?304:394,239).map(({p,x,y,scale,step},i)=>{
+        grid(list,dense?298:386,248).map(({p,x,y,scale,step},i)=>{
           const cards=publicCards(p), current=new Set((v.roundCards||[]).filter(x=>x.playerId===p.id).map(x=>x.card?.id)), profession=cards.find(c=>c.categoryId==='profession'), latest=cards.filter(c=>current.has(c.id)).at(-1)||cards.at(-1);
           const shown=[...(list.length<=6&&profession&&latest?.id!==profession.id?[profession]:[]),...(latest?[latest]:[])];
-          const other=cards.length-shown.length, w=step*.91, s=dense?.62:scale, plate=y+65*s;
-          const rows=shown.length>1?2:1, rowH=dense?67:rows===1?101:78;
-          const paperH=rowH*rows+40, dir=i%2?1:-1;
+          const other=cards.length-shown.length, w=step*.91, s=dense?.62:scale, plate=y+72*s;
+          const rows=shown.length>1?2:1, rowH=dense?79:rows===1?111:91;
+          const paperH=rowH*rows+(dense?49:55), dir=i%2?1:-1;
           const content=shown.map((c,k)=>{
-            const value=String(c.text||''), f=approvedTypeSize(value,w-30,rowH-4,dense?23:rows===1?33:27,dense?3:4,dense?16:18);
-            return center((w-10)/2,32+rowH*(k+.5),w-24,rowH,
+            const value=String(c.text||''), f=approvedTypeSize(value,w-42,rowH-4,dense?22:rows===1?32:27,4,dense?16:18);
+            return center((w-10)/2,35+rowH*(k+.5),w-24,rowH,
               'color:var(--i);font-family:head;font-size:'+f+'px;line-height:1.04;',
               '<span class="approved-dossier-text" title="'+label(value)+'">'+label(value)+'</span>',
               'approved-open text','data-card="'+label(c.id)+'" data-current="'+current.has(c.id)+'" data-title="'+label(c.title)+'"');
           }).join('')||copy('Пока нет карт',w/2,32+rowH*.5,w-22,rowH,dense?18:24,'color:var(--i);','');
           const body=center(x,plate+paperH*.5-5,w,paperH,rot(dir*2)+bg(P)+'border:5px solid var(--i);'+sh+dly(.1+i*.016),
-            content+(other?tag('+'+other,w-28,paperH-6,dense?16:20,I,-3,0,dense?44:49,''):''),'up shade')+
+            content+(other?tag('+'+other,w-32,paperH+2,dense?17:20,I,-3,0,dense?43:48,''):''),'up shade')+
             h(p.id,x,y,s,dir*5,'up',.18+i*.016)+n(p.id,x,plate,dense?23:31,-dir*2,.31+i*.015,Y,w-6)+
             compactStatus(p,x+step*.31,y+8*s,.8*s,p.ready?'ready':'pending');
           return div('full approved-dossier',body,'','data-player="'+label(p.id)+'" data-more="'+other+'"');
