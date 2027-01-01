@@ -40,14 +40,17 @@ export function campAction(s,actor,action,now) {
   if(actor.role!=="player"||!p||g.paused||!Number.isFinite(now)||(g.deadline!==null&&now>=g.deadline))
     throw Error("Действие сейчас недоступно");
   const save=patch=>({...s,revision:s.revision+1,camp:{...camp,...patch}});
+  // A receipt still changes the caller's poll validator when no public
+  // value changes. Keep this count cumulative across turns and ballots.
+  const savePrivate=patch=>save({...patch,
+    privateChanges:(camp.privateChanges??0)+1,
+    privateBySeat:{...camp.privateBySeat,[p.id]:(camp.privateBySeat?.[p.id]??0)+1}});
   if(action.type==="forecast"){
     const id=action.targetId;
     if(!canForecast(g,p)||!forecastTargets(g).includes(id))throw Error("Прогноз сейчас недоступен");
     if(camp.picks?.[p.id]===id)return s;
     const voids={...camp.voids};delete voids[p.id];
-    return save({picks:{...camp.picks,[p.id]:id},voids,
-      privateChanges:(camp.privateChanges??0)+1,
-      privateBySeat:{...camp.privateBySeat,[p.id]:(camp.privateBySeat?.[p.id]??0)+1}});
+    return savePrivate({picks:{...camp.picks,[p.id]:id},voids});
   }
 
   if(!onAir(g))throw Error("Вопросы принимаются во время выступления");
@@ -68,7 +71,10 @@ export function campAction(s,actor,action,now) {
   counts[id]+=p.alive?1:2;
   // A tie leaves the question currently being read on screen.
   const top=radio.top===null||counts[id]>counts[radio.top]?id:radio.top;
-  return save({radio:{counts,top,locked:false,votes:{...radio.votes,[p.id]:id}}});
+  // Supporting a trailing question (including a tie) changes no other
+  // screen. Reaching the lead or adding to it always updates the table.
+  const commit=top===id?save:savePrivate;
+  return commit({radio:{counts,top,locked:false,votes:{...radio.votes,[p.id]:id}}});
 }
 
 // Resolve once, after a real elimination. A defense, a repeated empty ballot
@@ -102,10 +108,12 @@ export function addCampView(view,g,camp={}) {
   const me=view.me;
   if(onAir(g)){
     const radio=camp.radio;
-    if(radio)view.floor={id:radio.top,text:prompts(g)[radio.top],
+    const listener=me&&me.id!==g.activeId;
+    const choices=(radio||listener)?prompts(g):null;
+    if(radio)view.floor={id:radio.top,text:choices[radio.top],
       support:radio.counts[radio.top],locked:radio.locked};
-    if(me&&me.id!==g.activeId){
-      me.radio={choices:prompts(g),weight:me.alive?1:2,chosen:radio?.votes[me.id]??null};
+    if(listener){
+      me.radio={choices,weight:me.alive?1:2,chosen:radio?.votes[me.id]??null};
     }
   }
   if(me&&!me.alive){

@@ -173,6 +173,23 @@ try:
         tv.on('pageerror',lambda e:errors.append(str(e)))
         tv.goto(url+'/tv')
         tv.wait_for_function("()=>typeof v!=='undefined'&&v?.speakerStage==='speaking'")
+        assert tv.evaluate("()=>!document.querySelector('[data-live-flip]')"),'replayed an old card on reconnect'
+        fresh.wait_for_function("()=>v.speakerStage==='speaking'&&!!me.radio")
+        reaction=fresh.locator('[data-key="react:🔥"]')
+        pad=reaction.element_handle()
+        face=fresh.locator('.phone-revealed-card').element_handle()
+        reaction.tap()
+        fresh.wait_for_function("()=>document.querySelector('.emotes.is-cooling')!==null")
+        assert pad.evaluate("el=>el.isConnected&&el.getAttribute('aria-disabled')==='true'")
+        fresh.evaluate("""()=>{
+          const box=document.querySelector('#emoji'),first=box.firstElementChild,button=document.querySelector('.emotes button');
+          const y=button.getBoundingClientRect().top;
+          if(!first)throw Error('missing live reaction');
+          clock();clock();
+          if(first!==box.firstElementChild||y!==button.getBoundingClientRect().top)throw Error('reaction reset on clock tick')
+        }""")
+        fresh.wait_for_function("()=>!document.querySelector('.emotes.is-cooling')")
+        assert pad.evaluate("el=>el.isConnected&&!el.hasAttribute('aria-disabled')")
         tap(fresh,'radio-menu')
         fresh.wait_for_function("()=>!document.querySelector('#toast').textContent")
         fresh.wait_for_timeout(350)
@@ -181,6 +198,9 @@ try:
         tap(fresh,'ask:1')
         tv.wait_for_function("()=>v.floor?.support===2")
         assert prompt in tv.locator('.approved-air-question').text_content()
+        fresh.wait_for_function("()=>me.radio.chosen===1")
+        assert pad.evaluate('el=>el.isConnected') and face.evaluate('el=>el.isConnected')
+        assert prompt in fresh.locator('.air-sent').text_content()
         if speaker==0:
             tap(host,'take-question:1')
         else:
@@ -194,12 +214,15 @@ try:
             view=act(0,'advance',confirm=True)
             if view['phase']=='discussion':break
         assert view['phase']=='discussion' and view['hasVote']
+        fresh.wait_for_function("()=>v.phase==='discussion'")
+        forecast_button=fresh.locator('.camp-pick').element_handle()
         tap(fresh,'forecast-menu')
         target=state(3)['mine']
         fresh.wait_for_timeout(350)
         snap(fresh,'forecast-choices-390')
         tap(fresh,'forecast:'+target)
         fresh.wait_for_function('(p)=>me.camp.pick===p',arg=target)
+        assert forecast_button.evaluate("el=>el.isConnected")
         assert 'Сохранено' in fresh.locator('.camp-pick').text_content()
         assert not state(0).get('camp') and not state(0)['me'].get('camp')
         tv.wait_for_function("()=>v.phase==='discussion'")

@@ -392,6 +392,12 @@ function phoneProgress(aria) {
 // pause, voice gate and list of candidates in the comparison. No retained copy.
 function phonePanelState(view) {
   const {revision,clock,stamp,serverNow,submitted,reactions,players,story,floor,...panel}=view;
+  // Only the local receipt may change here. A new menu, weight, list of
+  // eligible targets or shield still goes through a full permission check.
+  if(panel.phase==='reveal'&&view.me?.radio)
+    panel.me={...view.me,radio:{...view.me.radio,chosen:null}};
+  if(panel.phase==='discussion'&&view.me?.camp?.targets?.length)
+    panel.me={...view.me,camp:{...view.me.camp,pick:null,voided:null}};
   if(panel.phase==='discussion')delete panel.deadline;
   panel.players=players.map(({ready,ballotState,ballotTargetId,...p})=>
     p.id===view.mine?{...p,ready,ballotState,ballotTargetId}:p);
@@ -407,10 +413,15 @@ function patchPhoneLive(previous) {
      phonePanelState(previous)!==phonePanelState(v))return false;
   const status=main.querySelector('.phone-status > small');
   if(!status)return false;
-  if(ph==='reveal'&&JSON.stringify(previous.floor)!==JSON.stringify(v.floor)){
+  if(ph==='reveal'&&previous.me?.radio?.chosen!==me.radio?.chosen){
+    const air=main.querySelector('.phone-air');
+    if(!air)return false;
+    air.outerHTML=phoneRadio();
+  }
+  else if(ph==='reveal'&&JSON.stringify(previous.floor)!==JSON.stringify(v.floor)){
     const live=main.querySelector('.phone-air-live');
     if(!live)return false;
-    if(previous.floor?.id===v.floor?.id&&previous.floor?.locked===v.floor?.locked)
+    if(v.floor&&previous.floor?.id===v.floor.id&&previous.floor.text===v.floor.text&&previous.floor.locked===v.floor.locked)
       live.querySelector('.air-support').textContent=String(v.floor.support);
     else live.innerHTML=phoneQuestion();
     if(v.floor?.locked)main.querySelector('[data-key="radio-menu"]')?.remove();
@@ -427,6 +438,11 @@ function patchPhoneLive(previous) {
     }
   }
   if(ph==='discussion'){
+    if(previous.me?.camp?.pick!==me.camp?.pick||previous.me?.camp?.voided!==me.camp?.voided){
+      const button=main.querySelector('.camp-pick>span:last-child');
+      if(!button||!me.camp?.targets?.length)return false;
+      button.innerHTML=phoneForecastLabel(me.camp);
+    }
     const living=ps.filter(p=>p.alive);
     const faces=main.querySelectorAll('.approved-discuss-face');
     const rows=main.querySelectorAll('.phone-summary-entry .phone-roster-status');
@@ -445,6 +461,21 @@ function patchPhoneLive(previous) {
   return true;
 }
 function phoneReadyTick(){return '<i class="approved-ready-tick" aria-label="Готов">✓</i>';}
+function phoneReactionPending(now){
+  const last=v.reactions?.findLast(r=>r.playerId===v.mine);
+  return !!last&&now-last.at<v.reactionCooldownMs;
+}
+function syncPhoneReactions(now){
+  const pad=main.querySelector('.emotes');
+  if(!pad)return;
+  const pending=phoneReactionPending(now);
+  if(pad.classList.contains('is-cooling')===pending)return;
+  pad.classList.toggle('is-cooling',pending);
+  for(const button of pad.querySelectorAll('button')){
+    if(pending)button.setAttribute('aria-disabled','true');
+    else button.removeAttribute('aria-disabled');
+  }
+}
 function phoneQuestion(){
   const f=v.floor;
   if(!f)return '';
@@ -469,8 +500,11 @@ function phoneQuestionMenu(){
 function phoneForecastButton(){
   const c=me?.camp;
   if(!c?.targets?.length)return '';
-  return btn('forecast-menu',art('sys10')+'<span>'+(c.pick?'Мой прогноз · '+nameOf(c.pick):c.voided?'Прогноз отменён · выбрать новый':'Кто вылетит следующим?')+
-    '<small>'+(c.pick?'Сохранено · Изменить':'Прогноз лагеря')+' · '+c.hits+' из '+c.played+'</small></span>','wide air-call camp-pick');
+  return btn('forecast-menu',art('sys10')+'<span>'+phoneForecastLabel(c)+'</span>','wide air-call camp-pick');
+}
+function phoneForecastLabel(c){
+  return (c.pick?'Мой прогноз · '+nameOf(c.pick):c.voided?'Прогноз отменён · выбрать новый':'Кто вылетит следующим?')+
+    '<small>'+(c.pick?'Сохранено · Изменить':'Прогноз лагеря')+' · '+c.hits+' из '+c.played+'</small>';
 }
 function phoneForecastMenu(){
   const c=me.camp;
@@ -561,14 +595,15 @@ function phoneStage() {
       return phonePanel('phone-briefing',phoneHeading('Мест всего '+v.capacity,'Задача группы','prop07')+'<p>В первом раунде раскрой профессию. Затем каждый круг выбирай по одной карте и убеждай группу оставить тебя в бункере.</p><div class="phone-schedule">'+v.schedule.map((n,i)=>'<div><small>Раунд '+(i+1)+'</small><b>'+n+'</b></div>').join('')+'</div><p class="phone-muted">Число изгнаний в каждом раунде.</p>'+btn('hand',art('prop04')+'Изучить свои карты','wide'));
     case 'round': return phonePanel('phone-round-intro',phoneHeading('Раунд '+num(v.round),'Брифинг убежища','prop10')+sheet(currentDiscovery())+(currentDiscoveryEntry()?.description?'<p class="room-detail-note">'+esc(currentDiscoveryEntry().description)+'</p>':'')+phoneTag(v.hasVote?'Изгнаний в раунде '+v.schedule[v.round-1]:'Без изгнаний'));
     case 'reveal': {
-      const mine=v.mine===a, speaking=v.speakerStage==='speaking', announcing=v.speakerStage==='announcing', c=v.lastRevealed?.card;
+      const mine=v.mine===a, speaking=v.speakerStage==='speaking', announcing=v.speakerStage==='announcing',
+        c=v.lastRevealed?.playerId===a&&v.lastRevealed.card?.revealed?v.lastRevealed.card:null;
       const turnTitle=announcing?'Карточка открыта':speaking?(mine?'Убеди группу':'Выступает'):mine?'Выбери карту':'Выбирает карту';
       let body='<div class="phone-turn-person'+(mine?' phone-turn-mine':'')+'">'+avatar(a)+'<div>'+phoneTag(mine?'Твой ход':nameOf(a),'sys03')+'<b>'+turnTitle+'</b>'+phoneOffline(a)+'</div></div>';
       if((speaking||announcing) && c) body+='<div class="phone-revealed-card" data-category="'+esc(c.categoryId||'')+'">'+icon(c)+'<div>'+phoneTag(esc(c.title))+'<h2>'+esc(c.text)+'</h2>'+(cardDescription(c)?'<p class="card-detail-note">'+esc(cardDescription(c))+'</p>':'')+'</div></div>';
       else if(speaking)body+='<p>'+(mine?'Все карты открыты. Объясни, почему тебя стоит оставить.':'Все карты участника открыты. Послушай его аргументы.')+'</p>';
       else body+='<p>'+ (me?.canReveal?(v.round===1?'Открой профессию группе.':'Выбери одну закрытую карту для группы.'):'Ждём, пока участник выберет карту.')+'</p>';
       if(announcing){const gate=v.voiceGate?.phaseId===v.phaseId?v.voiceGate:null;body+='<p class="phone-cue" role="status">'+art('sys15')+(gate?.state==='playing'?(mine?'Диктор читает карту. Затем твоя речь.':'Диктор читает карту. Затем выступит игрок.'):gate?.state==='waiting'?'Подготовка реплики.':gate?.state==='done'?(mine?'Озвучка завершена. Можно выступать.':'Озвучка завершена. Ждём выступления.'):(mine?'Можно начать выступление.':'Ждём начала выступления.'))+'</p>';}
-      body+='<div id="emoji" aria-hidden="true"></div>';
+      if(speaking)body+='<div id="emoji" aria-hidden="true"></div>';
       if(me?.canBeginSpeech){const gate=currentVoiceGate();body+=btn('begin-speech',art('sys15')+(gate?'Пропустить озвучку':'Начать выступление'),gate?'wide phone-secondary':'wide gold phone-primary',Boolean(gate&&!gate.canSkip));}
       else if(me?.canDone) body+=btn('done',art('sys15')+'Завершить речь','wide gold phone-primary')+phoneRadio();
       else if(me&&speaking)body+=phoneRadio()+'<div class="phone-reaction-label">Послушай аргументы и поделись реакцией</div><div class="emotes">'+join(rx.map(x=>btn('react:'+x,reaction(x))))+'</div>';
@@ -629,7 +664,7 @@ function phoneStage() {
 
 // The scene cue is not retriggered by presence polls or other players' taps.
 let phoneMotionKey, phoneProgressKey, phoneProgressValue;
-function phoneSceneMotion() {
+function phoneSceneMotion(previous) {
   if(v.tv)return;
   const key=[v.gameId,ph,v.rulesGuide?.page,v.introBeat,v.round,v.activeId,v.speakerStage,v.result?.eliminatedId,ph==='vote'||ph==='runoff'?v.ballot:null,Boolean(me?.voteTargetId),!!v.plans?.closed,v.story?.ballot?.id,v.story?.result?.id,Boolean(me?.storyChoiceId),v.story?.pending?.contribution?.optionId].join('|');
   const progress=main.querySelector(".phone-progress span");
@@ -651,7 +686,9 @@ function phoneSceneMotion() {
   if(!old||reduce||document.activeElement?.matches('input,textarea,select'))return;
   const panel=document.querySelector('.phone-lobby-actions,.phone-rules,.phone-turn,.phone-elimination,.phone-catastrophe,.phone-shelter,.phone-briefing,.phone-round-intro,.phone-discuss-actions,.phone-vote,.phone-threat,.phone-final,.phone-story');
   let el=panel,frames=[{opacity:.68,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],duration=230;
-  if(ph==='reveal'&&v.speakerStage==='announcing'){
+  const justOpened=previous?.phase==='reveal'&&previous.speakerStage==='choose'&&previous.gameId===v.gameId&&
+    previous.round===v.round&&previous.activeId===v.activeId&&previous.mine===v.mine&&v.lastRevealed?.card?.revealed;
+  if(ph==='reveal'&&(v.speakerStage==='announcing'||(justOpened&&v.speakerStage==='speaking'))){
     el=panel?.querySelector('.phone-revealed-card')||panel;
     frames=[{opacity:.45,transform:'perspective(660px) rotateY(-25deg) translateY(7px)'},{opacity:1,transform:'perspective(660px) rotateY(0) translateY(0) scale(1.015)',offset:.75},{opacity:1,transform:'perspective(660px) rotateY(0) scale(1)'}];duration=380;
   }else if(ph==='reveal'&&v.speakerStage==='choose'&&v.mine===v.activeId){

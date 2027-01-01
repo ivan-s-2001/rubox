@@ -49,4 +49,5 @@ function approvedSpecialIcon(effectKind,params={},size=62,cls="special atlas-ill
 }
 window.ShlyuzApproved=Object.freeze({render:approvedRender,props:Object.freeze(Object.keys(inkProps)),portrait:approvedPortrait,icon:approvedIcon,specialIcon:approvedSpecialIcon,card:approvedCard,scenario:approvedScenario,setContentArt:approvedSetContentArt,
   roomMarkup:color=>roomDrawings.get(color),
+  turnNotice:approvedTurnNotice,
   transition:(kind,continuous)=>({overlay:switcher(kind,continuous),entrance:entrance(kind)})});

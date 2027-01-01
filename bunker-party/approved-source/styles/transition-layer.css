@@ -1,1 +1,14 @@
 .approved-stage .approved-transition{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.approved-stage .approved-departure{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.approved-stage .approved-departure *{animation-play-state:paused!important;transition:none!important}
+.approved-stage .approved-card-hinge.is-open .approved-card-back{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .approved-stage .approved-departure{animation:moveout .6s cubic-bezier(.63,0,.24,1) both}
+ .approved-stage .approved-shot[data-live-flip] .approved-card-hinge.is-open{
+  transform-style:preserve-3d;animation:flip .83s cubic-bezier(.44,.03,.35,1) .13s backwards
+ }
+ .approved-stage .approved-shot[data-live-flip] .approved-card-hinge.is-open>.approved-card-back{
+  display:block;transform:rotateY(180deg);backface-visibility:hidden
+ }
+ .approved-stage .approved-card-front{backface-visibility:hidden}
+}

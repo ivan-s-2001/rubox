@@ -368,6 +368,7 @@ function shuffle<T>(xs: readonly T[], random: () => number): T[] {
   return a;
 }
 const voteDuration: Record<Pace, number> = { standard: 30000, fast: 20000 };
+const reactionCooldownMs = 1500;
 const alive = (g: Game) => g.players.filter((p) => p.alive);
 function phase(g: Game, p: Phase, now: number) {
   g.phase = p;
@@ -1324,7 +1325,7 @@ function reduceAction(
         ].includes(action.value)
       )
         return fail("Недоступная реакция");
-      if (g.reactions.some((e) => e.playerId === p.id && now - e.at < 1500))
+      if (g.reactions.some((e) => e.playerId === p.id && now - e.at < reactionCooldownMs))
         return fail("Слишком часто");
       g.reactions = g.reactions.filter((e) => now - e.at < 4000);
       if (action.value === "👏" && g.activeId)
@@ -1479,6 +1480,7 @@ export function getPublicView(g: Game, roster: Roster) {
     roundCards: structuredClone(g.roundCards),
     results: structuredClone(g.results),
     reactions: structuredClone(g.reactions),
+    ...(g.speakerStage==="speaking"?{reactionCooldownMs}:{}),
     discoveries: g.phase === "intro" ? [] : g.stages.filter((_,i)=>i < g.round || g.extraDiscoveries.includes(i)),
     discoveryEntries: g.phase === "intro" ? [] : g.stages.flatMap((text,i)=>i < g.round || g.extraDiscoveries.includes(i)?[{round:i+1,text,...(g.stageDetails?.[i]?{description:g.stageDetails[i]}:{})}]:[]),
     order: g.order.slice(),

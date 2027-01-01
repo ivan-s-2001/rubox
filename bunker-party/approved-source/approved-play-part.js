@@ -1,4 +1,16 @@
 /* Approved stage compositions, driven exclusively by the public game view. */
+function approvedTurnNotice(v){
+  const f=v.speakerStage==='speaking'&&v.floor;
+  if(f)return box(41,14,668,153,'',
+    tag((f.locked?'Вопрос принят':'Вопрос из зала')+' · ×'+Number(f.support),325,25,26,f.locked?Y:M,-2,0,350,'')+
+    copy(esc(f.text),333,99,648,96,34,'color:#ffefca;font-family:body;line-height:1.13;text-wrap:balance;',''),
+    'approved-air-question'+(f.locked?' is-locked':''),'data-question="'+Number(f.id)+'"');
+  const text=v.speakerStage==='choose'?(v.round===1?'Открой профессию на телефоне':'Открой одну карту на телефоне'):
+    v.speakerStage==='announcing'?'Дежурный у микрофона':
+    v.lastRevealed?.playerId===v.activeId&&v.lastRevealed.card?.revealed?
+      'Задайте вопрос или отправьте реакцию с телефона':'Объясни, чем пригодишься';
+  return copy(text,372,90,660,125,33,'color:#ffebc4;','fade',.18);
+}
 function approvedPlay(v,ctx){
   const ps=ctx.players||v.players||[], find=id=>ps.find(p=>p.id===id), ix=id=>ctx.index(id), nm=id=>ctx.name(id), valid=id=>!!find(id)&&ix(id)>=0,
     label=(s)=>esc(String(s??'')), count=(value)=>Math.max(0,Number(value)||0), size=(s,max,min,w)=>Math.max(min,Math.min(max,w/(Math.max(1,String(s||'').length)*.56))),
@@ -31,15 +43,15 @@ function approvedPlay(v,ctx){
       (short?approvedHeadline(value,180,399,348,85,54,P,-5,'',0,1):
         copy(label(value),180,405,317,147,approvedTypeSize(value,310,145,39,6,16,true),'font-family:head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;line-height:1.05;',''));
   }
-  function footer(text,order=[],active=null){
-    const ids=order.filter(valid), shown=ids.slice(0,16), cells=Math.max(1,shown.length), step=Math.min(125,790/cells);
+  function footer(order,active){
+    const shown=order.slice(0,16), step=Math.min(125,790/Math.max(1,shown.length));
+    const pos=shown.indexOf(active);
     return box(0,704,1600,200,bg('#11101bdd')+'border-top:6px solid var(--i);',
-      (v.floor&&v.speakerStage==='speaking'?
-        box(41,14,668,153,'',tag((v.floor.locked?'Вопрос принят':'Вопрос из зала')+' · ×'+count(v.floor.support),325,25,26,v.floor.locked?Y:M,-2,0,350,'')+
-          copy(label(v.floor.text),333,99,648,96,34,'color:#ffefca;font-family:body;line-height:1.13;text-wrap:balance;',''),
-          'approved-air-question','data-question="'+count(v.floor.id)+'"'):
-        copy(label(text),372,90,660,125,33,'color:#ffebc4;','fade',.48))+
-      shown.map((id,i)=>{const x=785+step*(i+.5);return h(id,x,86,Math.min(.62,step/188),i%2?7:-7,'in',.24+i*.03,'mini')+(active===id?box(x-step*.36,149,step*.72,9,bg(Y)):'');}).join(''));
+      all(approvedTurnNotice(v),'','approved-turn-notice')+
+      shown.map((id,i)=>h(id,785+step*(i+.5),86,Math.min(.62,step/188)*(id===active?1.09:.94),i%2?7:-7,
+        'in approved-queue-seat'+(id===active?' is-current':''),.19+i*.024,'mini')).join('')+
+      (pos<0?'':box(785+step*.14,149,step*.72,9,bg(Y)+'transform:translateX('+pos*step+'px);','','approved-queue-cursor')),
+      'approved-turn-footer','data-queue="'+label(JSON.stringify([v.gameId,v.round,shown]))+'"');
   }
   const abilityCaption=e=>{
     if(!e)return '';
@@ -117,13 +129,19 @@ function approvedPlay(v,ctx){
         txt(choose?'Выбирает карту':read?'Карта открыта':blank?'Все карты открыты':'Слово игроку',911,128,85,P,-3,read?'punch':'zip',read?.55:.13,1160);
       const hero=all('','background:radial-gradient(ellipse at 447px 420px,#ffca4c33,transparent 37%)')+
         disc(447,567,540,95,'#17202a99')+h(id,427,375,2.08,-5,choose?'up':'',.19)+n(id,425,583,57,3,choose?.5:0,Y,460,choose?'punch':'');
-      const front=card?cardFace(card):folder(180,249,.95), panel=choose?cardBack():blank?front:read?all(all(cardBack(),'transform:rotateY(180deg);backface-visibility:hidden;')+all(front,'backface-visibility:hidden;'),'transform-style:preserve-3d;animation:flip .83s cubic-bezier(.44,.03,.35,1) .13s both;'):front;
+      // The reverse already exists during selection. The server alone can
+      // supply a face. Both the announced and silent path use the same hinge.
+      const panel=blank?folder(180,249,.95):all(
+        all(cardBack(),'','approved-card-back')+(card?all(cardFace(card),'','approved-card-front'):''),
+        '','approved-card-hinge'+(card?' is-open':''));
       const mid=place(all(panel,choose?anim('wig 1.87s ease-in-out infinite'):''),1045,440,360,496,.96,8,choose?'woosh':'',.27);
       const beat=choose?dj(1399,583,.66,-15,'zip right',.65,false)+hand('Ну, смелее!',1369,384,52,5,.88,356):
         read?dj(1381,600,.73,-11,'up',.76):mic(738,427,.83,19,true);
-      return room('blue')+hero+top+mid+beat+
-        '<div id="emoji" class="scene-reactions" role="status" aria-label="Реакции игроков"></div>'+
-        footer(choose?(v.round===1?'Открой профессию на телефоне':'Открой одну карту на телефоне'):read?'Дежурный у микрофона':blank?'Объясни, чем пригодишься':'Задайте вопрос или отправьте реакцию с телефона',order,id)+
+      const key=label(JSON.stringify([v.gameId,v.round,id]));
+      return room('blue')+div('full approved-turn',hero+top+mid+all(beat)+
+        '<div id="emoji" class="scene-reactions" role="status" aria-label="Реакции игроков"></div>',
+        '','data-turn="'+key+'" data-step="'+label(v.speakerStage)+'"')+
+        footer(order,id)+
         (ability?abilityCompact(ability,800,683,650):'');
     }
     case 'discussion':{

@@ -82,11 +82,41 @@ try:
    page.route('**/api*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps(state,ensure_ascii=False)) if route.request.method=='GET' else route.fulfill(status=403))
    page.goto(URL+'/tv?motion=full')
    page.wait_for_function("()=>typeof v!=='undefined'&&v?.stamp")
+   # The city must still fill the frame at the start of the descent. A fast
+   # second tap must discard the outgoing layer before the next scene.
+   assert page.evaluate("""states=>{
+     v=states[0];render(false);
+     const city=document.querySelector('.approved-shot');
+     v=states[1];render(false);
+     const next=document.querySelector('.approved-shot');
+     if(!city.matches('.approved-departure[aria-hidden=true]')||!city.inert||!city.isConnected||
+       getComputedStyle(city).animationName!=='moveout'||getComputedStyle(next).animationName!=='slideup')return false;
+     v=states[2];render(false);
+     return !city.isConnected&&!document.querySelector('.approved-departure')&&document.querySelectorAll('.approved-shot').length===1
+   }""",[states[k] for k in ('intro-catastrophe','intro-shelter','intro-briefing')]),'black frame or stale city'
    feed(states['reveal-choose-1']);page.evaluate('d=>{v=d;render(false)}',state)
-   page.evaluate("()=>{window.continuityRoom=document.querySelector('.approved-room-backdrop');window.continuityShot=document.querySelector('.approved-shot')}")
+   page.evaluate("""()=>{
+     window.continuityRoom=document.querySelector('.approved-room-backdrop');window.continuityShot=document.querySelector('.approved-shot');
+     window.hero=document.querySelector('.approved-turn .sl-actor');
+     window.queueHeads=[...document.querySelectorAll('.approved-queue-seat .sl-mini')];
+     window.hinge=document.querySelector('.approved-card-hinge');
+     if(!hero||!hinge||queueHeads.length!==v.order.length||document.querySelector('.approved-card-front'))throw Error('Incorrect closed turn');
+   }""")
    for tag in ['reveal-announce-1','reveal-speak-1']:
     feed(states[tag]);page.evaluate('d=>{v=d;render(false)}',state)
     assert page.evaluate("""()=>{const shot=document.querySelector('.approved-shot');return continuityRoom===document.querySelector('.approved-room-backdrop')&&continuityShot===shot&&!shot.style.animation&&getComputedStyle(shot).opacity==='1'}"""),(party['n'],tag,'continuous set faded or replaced')
+    assert page.evaluate("""()=>hero.isConnected&&hinge.isConnected&&queueHeads.every(n=>n.isConnected)&&
+      hero.dataset.mood===(v.speakerStage==='speaking'?'speaking':'surprised')"""),(party['n'],tag,'turn restarted')
+    if tag=='reveal-announce-1':
+     assert page.evaluate("""()=>{
+       window.flip=hinge.getAnimations().find(a=>a.animationName==='flip');
+       window.faceArt=hinge.querySelector('[data-art=card-face]');
+       if(!flip||!faceArt)return false;
+       flip.pause();flip.currentTime=340;return true
+     }"""),'missing live flip'
+    else:
+     assert page.evaluate("""()=>faceArt.isConnected&&hinge.getAnimations().includes(flip)&&flip.currentTime===340"""),'speech interrupted flip'
+     page.evaluate("()=>flip.finish()")
    assert page.evaluate("""()=>{
     const markup='<div class="approved-shot">'+approvedShotMarkup+'</div>';
     const same=approvedTemplate(continuityShot,markup).content;
@@ -94,6 +124,34 @@ try:
     return !!same.querySelector('[data-retained-room="blue"]:empty')&&!same.querySelector('.approved-room-backdrop')&&
       !!changed.querySelector('[data-art="wall-changed"]')&&!document.querySelector('[data-retained-room]');
    }"""),(party['n'],'background fast path must compare artwork before parsing')
+   assert page.evaluate("""([round,choose,speech])=>{
+     // Replay the other route from the round, without rewinding an opened
+     // card to its back during the very same browser paint.
+     v=round;render(false);v=choose;render(false);
+     const heads=[...document.querySelectorAll('.approved-queue-seat .sl-mini')];
+     v=speech;render(false);
+     const turn=document.querySelector('.approved-turn'),hinge=turn.querySelector('.approved-card-hinge');
+     const flips=hinge.getAnimations().filter(a=>a.animationName==='flip');
+     if(flips.length!==1)throw Error('Expected one silent flip, got '+flips.length);
+     const live=floor=>{const prev=v;v={...v,revision:v.revision+1,floor};render(true,prev)};
+     const first={id:0,text:'Где искать воду?',support:1,locked:false};
+     live(first);
+     const ticket=document.querySelector('.approved-air-question');
+     if(!ticket||!ticket.textContent.includes(first.text))throw Error('Missing first prompt');
+     live({...first,support:3});
+     if(!ticket.isConnected||!ticket.textContent.includes('×3'))throw Error('Missing live support');
+     live({id:1,text:'Кто поможет?',support:4,locked:false});
+     if(ticket.isConnected)throw Error('Old question still on air');
+     live({...v.floor,locked:true});
+     if(!document.querySelector('.approved-air-question.is-locked')?.textContent.includes('Кто поможет?'))throw Error('Missing locked question');
+     if(!turn.isConnected||!hinge.getAnimations().includes(flips[0]))throw Error('Question interrupted turn');
+     const next=v.order.find(id=>id!==v.activeId);
+     v={...choose,phaseId:v.phaseId+'-next',activeId:next};render(false);
+     return !turn.isConnected&&heads.length===v.order.length&&heads.every(n=>n.isConnected)&&
+       !document.querySelector('.approved-card-front,.approved-air-question')&&
+       document.querySelectorAll('.approved-queue-seat.is-current').length===1;
+   }""",[states['round-1'],states['reveal-choose-1'],states['reveal-speak-1']]),'next speaker or stale question'
+   checks.append({'key':['live-turn',party['n']],'metrics':{'stableActor':True,'stableQueue':True,'uninterruptedFlip':True,'changingQuestion':True}})
    print('Static room elements skipped on repeated reveal:',page.evaluate("()=>continuityRoom.querySelectorAll('*').length+1"),flush=True)
    # Exercise two public renderings of one valid cue with the real actor art.
    assert page.evaluate("""()=>{const render=window.ShlyuzApproved.render,stage=document.querySelector('.approved-stage'),data={...v,phase:'discussion',speakerStage:null},cue={id:'continuity-qa',phaseId:v.phaseId,text:'Проверяем непрерывность реплики.',speaking:true};

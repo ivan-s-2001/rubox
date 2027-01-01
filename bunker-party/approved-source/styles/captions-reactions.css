@@ -67,5 +67,8 @@
 @keyframes sl-tally{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:no-preference){
  .approved-stage .approved-air-question{animation:sl-radio .25s cubic-bezier(.15,.83,.3,1) both}
+ .approved-stage .approved-air-question.is-locked .tape{animation:sl-lock-label .32s ease-out both}
+ .approved-stage .approved-queue-cursor{transition:transform .35s cubic-bezier(.21,.76,.26,1.1)}
+ .approved-stage .approved-queue-seat{transition:transform .3s ease-out}
 }
 @keyframes sl-radio{from{translate:-42px 0;opacity:.5}to{translate:0 0;opacity:1}}

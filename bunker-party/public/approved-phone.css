@@ -804,3 +804,20 @@ body.phone.phone .air-options button[data-key^="ask:"]{text-align:left;justify-c
   body.phone.phone .air-ticket{animation:sl-air-ticket .25s ease-out both}
 }
 @keyframes sl-air-ticket{from{transform:translateY(7px) rotate(1deg);opacity:.4}to{transform:none;opacity:1}}
+
+/* A single reserved row keeps incoming reactions from moving the controls
+   under a finger. Four groups and one overflow count fit at 320px. */
+body.phone.phone .phone-turn #emoji{
+ display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;
+ gap:6px;width:100%;height:38px;max-width:100%;margin:0
+}
+body.phone.phone #emoji .broadcast-reaction-group{position:relative;display:grid;place-items:center;min-width:34px}
+body.phone.phone #emoji .approved-icon.reaction{width:32px!important;height:32px!important;--approved-icon-scale:.16}
+body.phone.phone #emoji .broadcast-reaction-count:not(:empty){
+ position:absolute;bottom:0;right:-4px;background:var(--i);color:var(--p);padding:1px 3px;font:14px/1 approved-bold,sans-serif
+}
+body.phone.phone #emoji .broadcast-reaction-more{color:var(--y);font:20px/1 approved-head,sans-serif}
+body.phone.phone .emotes.is-cooling button{opacity:.52}
+@media(prefers-reduced-motion:no-preference){
+ body.phone.phone .emotes button{transition:opacity .15s ease-out}
+}

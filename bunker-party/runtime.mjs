@@ -200,9 +200,8 @@ const withCardAnnouncement=a=>{
   return clean;
 };
 const narratorMode=selector?.label && ["ollama","cloudflare","groq"].includes(selector.label)?selector.label:"script";
-// A private forecast is not a public state update. Hold the TV and other
-// controllers at their existing poll validators; only the forecast owner
-// gets a new private stamp. Public phase/presence/audio changes still update all.
+// Forecasts and support that leaves the on-air question unchanged only
+// invalidate the caller's view. Phase/presence/audio updates reach everyone.
 const stampFor=(tv,isLeader,mine)=>s.id+"-viewer"+(tv?"tv":mine??"guest")+"-gate"+voiceProjection().revision+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-r"+(s.revision-(s.camp?.privateChanges??0))+"-p"+(mine?s.camp?.privateBySeat?.[mine]??0:0);
 
 const leaderTimer = setInterval(() => {

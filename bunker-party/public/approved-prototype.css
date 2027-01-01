@@ -142,11 +142,11 @@ body.tv.approved-ui main{display:block!important;position:absolute!important;ins
 @keyframes spring{0%,100%{rotate:0deg}25%{rotate:14deg}75%{rotate:-9deg}}
 @keyframes fire{0%,100%{scale:1.06 1}50%{scale:1 .88}}
 @keyframes micpass{
- 0%{translate:643px 154px;scale:.39;rotate:80deg;opacity:0}
- 12%{opacity:1}
- 45%{translate:310px -172px;rotate:-39deg;scale:.92}
- 78%{translate:-12px 9px;rotate:-20deg;scale:1.05}
- 92%{translate:3px -6px;rotate:6deg}
+ 0%{translate:-45px 410px;scale:.5;rotate:-65deg;opacity:0}
+ 14%{opacity:1}
+ 53%{translate:-31px -52px;rotate:-36deg;scale:1.04}
+ 78%{translate:4px 9px;rotate:6deg;scale:.97}
+ 92%{translate:-3px -5px;rotate:-3deg}
  100%{translate:0;scale:1;rotate:0deg}
 }
 @keyframes clack{0%,100%{rotate:0}5%,15%{rotate:-8deg}10%,20%{rotate:9deg}}
@@ -178,6 +178,19 @@ body.tv.approved-ui main{display:block!important;position:absolute!important;ins
 .approved-stage[data-motion=light] .approved-room-backdrop .approved-room-rays{animation:none!important}
 .approved-stage[data-motion=light] .approved-room-backdrop .ambient-extra{animation:none!important;opacity:.35!important}
 .approved-stage .approved-transition{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.approved-stage .approved-departure{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.approved-stage .approved-departure *{animation-play-state:paused!important;transition:none!important}
+.approved-stage .approved-card-hinge.is-open .approved-card-back{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .approved-stage .approved-departure{animation:moveout .6s cubic-bezier(.63,0,.24,1) both}
+ .approved-stage .approved-shot[data-live-flip] .approved-card-hinge.is-open{
+  transform-style:preserve-3d;animation:flip .83s cubic-bezier(.44,.03,.35,1) .13s backwards
+ }
+ .approved-stage .approved-shot[data-live-flip] .approved-card-hinge.is-open>.approved-card-back{
+  display:block;transform:rotateY(180deg);backface-visibility:hidden
+ }
+ .approved-stage .approved-card-front{backface-visibility:hidden}
+}
 .approved-stage #emoji.scene-reactions{
  position:absolute!important;left:1252px!important;top:211px!important;width:300px!important;height:443px!important;
  display:flex!important;align-content:center!important;align-items:center!important;justify-content:center!important;
@@ -247,6 +260,9 @@ body.tv.approved-ui main{display:block!important;position:absolute!important;ins
 @keyframes sl-tally{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:no-preference){
  .approved-stage .approved-air-question{animation:sl-radio .25s cubic-bezier(.15,.83,.3,1) both}
+ .approved-stage .approved-air-question.is-locked .tape{animation:sl-lock-label .32s ease-out both}
+ .approved-stage .approved-queue-cursor{transition:transform .35s cubic-bezier(.21,.76,.26,1.1)}
+ .approved-stage .approved-queue-seat{transition:transform .3s ease-out}
 }
 @keyframes sl-radio{from{translate:-42px 0;opacity:.5}to{translate:0 0;opacity:1}}
 /* Shared CSS graphic surfaces; each drawing owns its original coordinate grid. */

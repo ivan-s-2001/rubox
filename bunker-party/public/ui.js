@@ -118,7 +118,7 @@ function syncNarration(data) {
     try{const result=await m.previewVoice?.();if(result===false&&serial===tvPreviewSerial&&v?.phase==="lobby")note("Проба голоса не запустилась. Проверь звук на телевизоре.");}
     catch{if(serial===tvPreviewSerial&&v?.phase==="lobby")note("Не удалось прослушать пробу голоса.");}
   });
-  markTVPublicFields(data);
+  if(!document.body.classList.contains("approved-ui"))markTVPublicFields(data);
   const seq=++narrativeSerial;clearTimeout(narrativeTimer);
   const cue=tvExactCue(data);
   const instruction=main.querySelector(".broadcast-instruction");
@@ -644,7 +644,7 @@ function currentDiscovery(){return currentDiscoveryEntry()?.text||"";}
 /* Latest reaction from each participant, grouped by actual emoji, never by
    inferred opinion or secret vote. Ten to twelve kinds plus an overflow count
    keeps a sixteen-person burst inside the current speaker's shot. */
-function tvReactions(box,now) {
+function renderReactions(box,now) {
   const latest=new Map();
   for(const r of v.reactions||[]) if(now-r.at<3800 && (!latest.has(r.playerId)||latest.get(r.playerId).at<=r.at))latest.set(r.playerId,r);
   const groups=new Map();
@@ -653,7 +653,7 @@ function tvReactions(box,now) {
     g.count++;g.at=Math.max(g.at,r.at);groups.set(r.emoji,g);
   }
   const sorted=[...groups.values()].sort((a,b)=>b.at-a.at||a.emoji.localeCompare(b.emoji));
-  const limit=innerWidth>=1500?12:10,shown=sorted.slice(0,limit), hidden=sorted.slice(limit).reduce((sum,g)=>sum+g.count,0);
+  const limit=v.tv?(innerWidth>=1500?12:10):4,shown=sorted.slice(0,limit), hidden=sorted.slice(limit).reduce((sum,g)=>sum+g.count,0);
   if(hidden)shown.push({emoji:"__more",count:hidden,at:0});
   const old=new Map([...box.children].map(el=>[el.dataset.reaction,el])), wanted=new Set(shown.map(g=>g.emoji));
   for(const el of [...box.children])if(!wanted.has(el.dataset.reaction))el.remove();
@@ -671,7 +671,8 @@ function tvReactions(box,now) {
       if(g.emoji==="__more")el.textContent="+"+g.count;
       else el.querySelector(".broadcast-reaction-count").textContent=g.count>1?"×"+g.count:"";
     }
-    if(box.children[i]!==el)box.insertBefore(el,box.children[i]||null);
+    if(fresh)box.append(el);
+    if(el.style.order!==String(i))el.style.order=String(i);
     if(changed&&g.emoji!=="__more"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
       el.getAnimations().forEach(a=>a.cancel());
       // Each existing reaction artwork enters with its own small, bounded
@@ -852,8 +853,13 @@ function patchTV(parent, incoming) {
       continue;
     }
     if(old.nodeType!==Node.ELEMENT_NODE) continue;
-    if(old.id==="timer" || old.id==="emoji") continue;
+    if((old.id==="timer" || old.id==="emoji") && next.id===old.id) continue;
     if(next.hasAttribute('data-retained-room')&&old.dataset.approvedRoom===next.dataset.retainedRoom)continue;
+    // Let a new winning question enter. More support for the same text
+    // updates its counter in place, even while the ticket is still moving.
+    if(next.dataset.question!==old.dataset.question){
+      old.replaceWith(next.cloneNode(true));continue;
+    }
     // Native equality skips the many unchanged CSS layers of a portrait or
     // room while changed counters and newly cast public slips still update.
     if(old.childElementCount && old.isEqualNode(next))continue;
@@ -894,7 +900,7 @@ function approvedTemplate(old,content){
   temp.innerHTML=content;
   return temp;
 }
-function approvedSwapShot(stage,content){
+function approvedSwapShot(stage,content,descent=false){
   const old=stage.querySelector(":scope > .approved-shot");
   if(!old){stage.innerHTML=content;return false;}
   const temp=approvedTemplate(old,content);
@@ -904,25 +910,58 @@ function approvedSwapShot(stage,content){
   const room=oldScene.firstElementChild,fresh=nextScene.firstElementChild;
   if((oldScene===old)!==(nextScene===next)||!room?.dataset.approvedRoom||
     (room.dataset.approvedRoom!==fresh?.dataset.retainedRoom&&!room.isEqualNode(fresh))){
+    if(descent){
+      // Move the existing city up with the arriving shelter. Only the live
+      // scene owns a caption, audio cue or accessible name during the cut.
+      for(const node of [...stage.childNodes])if(node!==old)node.remove();
+      old.style.removeProperty("animation");
+      old.className="approved-departure";
+      old.setAttribute("aria-hidden","true");
+      old.inert=true;
+      stage.prepend(temp.content);
+      approvedTransitionTimer=setTimeout(()=>old.remove(),700);
+      return false;
+    }
     stage.replaceChildren(temp.content);return false;
   }
-  // The bunker plan and decision cards are the same physical objects during
-  // preparation and voting. Retain only byte-equivalent, explicitly keyed
-  // public artwork, in its existing order; never preserve changed effects.
-  const storyKey=node=>node.nodeType===Node.ELEMENT_NODE?
-    (node.hasAttribute('data-story-field')?'field':node.hasAttribute('data-story-option')?'option:'+node.dataset.storyOption:''):'';
-  const previous=new Map([...oldScene.children].map(node=>[storyKey(node),node]).filter(([key])=>key));
-  const stable=new Map([...nextScene.children].map(node=>[storyKey(node),node]).filter(([key,node])=>key&&previous.get(key)?.isEqualNode(node)));
+  // The order persists across speakers, the actor only within one turn.
+  // Story artwork must be identical. A retained turn is reconciled with
+  // the latest public face, mood, question, permissions and queue position.
+  function layerKey(node){
+    if(node.nodeType!==Node.ELEMENT_NODE)return '';
+    if(node.dataset.turn)return 'turn:'+node.dataset.turn;
+    if(node.dataset.queue)return 'queue:'+node.dataset.queue;
+    if(node.hasAttribute('data-story-field'))return 'field';
+    return node.hasAttribute('data-story-option')?'option:'+node.dataset.storyOption:'';
+  }
+  const keyed=scene=>new Map([...scene.children].map(node=>[layerKey(node),node]).filter(([key])=>key));
+  const previous=keyed(oldScene),stable=keyed(nextScene);
+  for(const [key,node] of stable){
+    const prior=previous.get(key);
+    if(!prior||(!node.dataset.turn&&!node.dataset.queue&&!prior.isEqualNode(node)))stable.delete(key);
+  }
   const before=[...previous.keys()].filter(key=>stable.has(key));
   if(before.join('\0')!==[...stable.keys()].join('\0'))stable.clear();
   const retained=new Set([...stable.keys()].map(key=>previous.get(key)));
   for(const node of [...oldScene.childNodes])if(node!==room&&!retained.has(node))node.remove();
   let anchor=room.nextSibling;
+  let liveFlip=false;
   for(const node of [...nextScene.childNodes])if(node!==fresh){
-    const key=storyKey(node);
-    if(stable.has(key)){anchor=previous.get(key).nextSibling;continue;}
+    const key=layerKey(node);
+    if(stable.has(key)){
+      const prior=previous.get(key);
+      if(node.dataset.turn){
+        liveFlip=node.dataset.step!=="choose" && (prior.dataset.step==="choose"||old.hasAttribute("data-live-flip")) &&
+          !!node.querySelector(".approved-card-front")&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+        prior.dataset.step=node.dataset.step;
+      }
+      if(node.dataset.turn||node.dataset.queue)patchTV(prior,node);
+      anchor=prior.nextSibling;
+      continue;
+    }
     oldScene.insertBefore(node,anchor);
   }
+  old.toggleAttribute("data-live-flip",liveFlip);
   if(oldScene!==old){
     // Keep an unchanged radio cue attached while foreground props change.
     // Replacing its bubble would replay the entrance during the same sentence.
@@ -978,7 +1017,25 @@ function scheduleApprovedFinal(){
   };
   approvedFinalTimer=setTimeout(nextBeat,approvedFinalBeat?7800:8500);
 }
-function renderApprovedTV(){
+// During a speech, reactions are drawn by clock() and only the air ticket
+// follows the vote. Check the rest of the snapshot, including the public card
+// and all roster/art changes, before skipping construction of the stage.
+function patchTVSpeech(previous,api){
+  if(!previous||v.speakerStage!=="speaking"||v.phase!=="reveal"||tvCurrentAbility())return false;
+  const fixed=({revision,stamp,serverNow,clock,reactions,floor,...rest})=>JSON.stringify(rest);
+  if(fixed(previous)!==fixed(v))return false;
+  if(JSON.stringify(previous.floor)===JSON.stringify(v.floor))return true;
+  const notice=main.querySelector(".approved-turn-notice");
+  if(!notice)return false;
+  const temp=document.createElement("template");
+  temp.innerHTML=api.turnNotice(v);
+  patchTV(notice,temp.content);
+  // The full markup no longer describes the live ticket. Reconcile it on
+  // the next non-local render even if the previous question wins again.
+  approvedShotMarkup="";
+  return true;
+}
+function renderApprovedTV(previous){
   const api=window.ShlyuzApproved;
   if(!api)return false;
   const fk=v.phase==="final"?(v.gameId||v.phaseId):"";
@@ -1003,12 +1060,13 @@ function renderApprovedTV(){
   const ctx={players:ps,urls:connect&&!/^http:\/\/127\./.test(connect)?urls:[],qr,currentDiscovery:sc?currentDiscovery():"",discoveryDescription:sc?currentDiscoveryEntry()?.description:"",
     metrics:sc?tvMetrics().map(x=>({label:x[2],value:x[1]})):[],rules:v.rulesGuide,narration:{text:active?cue.text:"",active},narratorEnabled:v.narrator?.enabled===true,narrator:shown?{id:cue.id,phaseId:cue.phaseId,text:presentedNarration.comment,speaking:tvSpeakingCue?.id===cue.id&&tvSpeakingCue.phaseId===cue.phaseId}:null,
     voteConstraintText:voteConstraintText(),ability:tvCurrentAbility(),finalBeat:approvedFinalBeat,finalPage:approvedFinalPage};
-  const html=api.render(v,ctx);
-  if(html==null)return false;
-  if(!document.body.classList.contains("approved-ui"))document.body.classList.add("approved-ui");
   const key=[v.gameId||"lobby",v.phaseId,v.phase,v.introBeat,v.rulesGuide?.page,v.activeId,v.speakerStage,ctx.ability?.id,approvedFinalBeat,approvedFinalPage].join("|");
   const changed=approvedShotKey!==key;
   let stage=main.querySelector(".approved-stage");
+  if(!changed&&stage?.firstElementChild&&patchTVSpeech(previous,api)){clock();return true;}
+  const html=api.render(v,ctx);
+  if(html==null)return false;
+  if(!document.body.classList.contains("approved-ui"))document.body.classList.add("approved-ui");
   if(!stage){main.innerHTML='<section id="approved-stage" class="approved-stage" data-approved-stage role="img"></section>';stage=main.firstElementChild;}
   const stageLabel=labels[v.introBeat||ph]||"Шлюз";
   if(stage.getAttribute("aria-label")!==stageLabel)stage.setAttribute("aria-label",stageLabel);
@@ -1019,14 +1077,16 @@ function renderApprovedTV(){
   if(changed||!stage.firstElementChild){
     clearTimeout(approvedTransitionTimer);
     const prev=approvedShotKey;
-    const continuousSet=approvedSwapShot(stage,content);
+    const animate=!!prev&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const kind=animate?approvedTransitionKind(enteringFinal):"";
+    const descent=kind==="down"&&!!stage.querySelector(".approved-shot :is(.approved-catastrophe-intro,.approved-catastrophe-backdrop)");
+    const continuousSet=approvedSwapShot(stage,content,descent);
     tvShotOpened=performance.now();
     approvedShotKey=key;approvedShotMarkup=html;
-    if(prev&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-      const kind=approvedTransitionKind(enteringFinal);
+    if(animate){
       const f=api.transition(kind,continuousSet);
       const shot=stage.querySelector(".approved-shot");
-      if(f.entrance&&!continuousSet)shot.style.animation=f.entrance+" both";
+      if(f.entrance&&!continuousSet&&(kind!=="down"||descent))shot.style.animation=f.entrance+" both";
       if(f.overlay){const fx=document.createElement("div");fx.className="approved-transition";fx.dataset.kind=kind;fx.innerHTML=f.overlay;stage.append(fx);approvedTransitionTimer=setTimeout(()=>fx.remove(),900);}
     }
   }else if(approvedShotMarkup!==html){
@@ -1053,7 +1113,7 @@ function render(keep = false, previous = null) {
   if(v.tv)syncTVAbilityQueue();
   const layoutClass=(v.tv?"tv":"phone")+" "+ph+(v.tv&&document.body.classList.contains("approved-ui")?" approved-ui":"");
   if(document.body.className!==layoutClass)document.body.className=layoutClass;
-  if(v.tv){if(renderApprovedTV())return;document.body.classList.remove("approved-ui");main.innerHTML="<h1>Шлюз</h1><p>Ожидание обновления игрового состояния.</p>";return;}
+  if(v.tv){if(renderApprovedTV(previous))return;document.body.classList.remove("approved-ui");main.innerHTML="<h1>Шлюз</h1><p>Ожидание обновления игрового состояния.</p>";return;}
   if(keep&&patchPhoneLive(previous))return;
   // The CSS scene owns its backdrop; no raster preload or background image.
   $("#scene").style.backgroundImage = "";
@@ -1135,7 +1195,7 @@ function render(keep = false, previous = null) {
     }
   } else main.innerHTML = header + body;
   labelItems(main);
-  phoneSceneMotion(); animatePhoneAbility(); window.approvedPhoneEnhance?.(main,v);
+  phoneSceneMotion(previous); animatePhoneAbility(); window.approvedPhoneEnhance?.(main,v);
   if (key && !modal.open)
     Array.from(main.querySelectorAll("button"))
       .find((el) => el.dataset.key === key)
@@ -1173,12 +1233,10 @@ function clock() {
       void audioMixer?.then(m=>{if(v===current)m?.countdown(current,seconds);});
     }
   }
-  if ($("#emoji")) {
-    if(v.tv)tvReactions($("#emoji"),now);
-    else {
-      const html=v.reactions.filter(r=>now-r.at<3800).map(r=>reaction(r.emoji)).join(" ");
-      if($("#emoji").innerHTML!==html)$("#emoji").innerHTML=html;
-    }
+  const box=$("#emoji");
+  if(box){
+    renderReactions(box,now);
+    if(!v.tv)syncPhoneReactions(now);
   }
 }
 let unconfirmedAction=false;
@@ -1299,7 +1357,7 @@ async function request(action) {
       }
     }
     const keep =
-      (!action||action.type==="react") &&
+      (!action||["react","ask","take-question","forecast"].includes(action.type)) &&
       v?.mine === data.mine &&
       ((v?.phaseId === data.phaseId && v?.leader === data.leader) ||
         (v?.phase === "lobby" && !data.mine && data.phase === "lobby"));
@@ -1649,6 +1707,7 @@ document.onclick = (e) => {
       if(!me?.camp?.targets?.includes(x))return;
       a.targetId=x;break;
     case "react":
+      if(phoneReactionPending(Date.now()+offset))return;
       a.value = x;
       break;
     case "impression":
