@@ -83,7 +83,17 @@ def run(n, pw):
         if t=='begin-speech' and now['phase']=='reveal' and now.get('speakerStage')=='speaking' and now.get('activeId')==now.get('mine'):return now
         return req(actors[i],{'type':t,'phaseId':now['phaseId'],**({'skipNarration':True} if t in ('advance','rule-next') else {}),**kwargs})
     def sync(p,data):
-        until(p,"(x)=>typeof v!=='undefined'&&v?.phaseId===x.phaseId&&(v?.stamp===x.stamp||(+String(v?.stamp).split('-').at(-1)>=+String(x.stamp).split('-').at(-1)))",arg={'phaseId':data['phaseId'],'stamp':data['stamp']},timeout=5000)
+        # Poll stamps contain separate public and seat-private revisions.
+        # TV receives no private forecast updates, so compare only the public
+        # revision across viewers. For the same seat, require its own revision too.
+        until(p,r"""(x)=>{
+            if(typeof v==='undefined'||v?.phaseId!==x.phaseId)return false;
+            if(v.stamp===x.stamp)return true;
+            const parse=s=>String(s).match(/-r(\d+)-p(\d+)(?:-waiting-\d+)?$/);
+            const current=parse(v.stamp),expected=parse(x.stamp);
+            if(!current||!expected)return false;
+            return +current[1]>=+expected[1]&&(v.mine!==x.mine||+current[2]>=+expected[2]);
+        }""",arg={'phaseId':data['phaseId'],'stamp':data['stamp'],'mine':data.get('mine')},timeout=5000)
         # 2 RAFs and font/images load; no fake motion
         p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
     def capture(p,kind,id,view):
