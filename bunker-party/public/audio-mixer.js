@@ -234,6 +234,8 @@ export function stageAccent(old,v){
   if(v.phase==='reveal'&&old.speakerStage==='announcing'&&v.speakerStage==='speaking'&&
     v.activeId===old.activeId&&v.order?.includes(v.activeId))return 'mic';
   if(old.phaseId!==v.phaseId)return null;
+  if(v.phase==='reveal'&&v.speakerStage==='speaking'&&old.speakerStage==='speaking'&&
+     old.activeId===v.activeId&&!old.floor&&v.floor)return 'radio';
   if(v.phase==='lobby'&&old.roster&&v.roster){
     const locked=roster=>roster.length>=4&&roster.every(p=>p.ready&&p.online!==false);
     if(locked(v.roster)&&!locked(old.roster))return 'interlock';
@@ -253,7 +255,7 @@ export function stageAccent(old,v){
 // damped modes give the housing its size. Delays follow the CSS contact
 // frames (78% of .66 s for the microphone). No timers or downloaded clips.
 export function accentPCM(kind,rate,seed=1){
-  const seconds={interlock:.62,release:.29,replug:.27,join:.34,switch:.16,slip:.47,mic:.65,tick:.105,last:.18}[kind];
+  const seconds={interlock:.62,release:.29,replug:.27,join:.34,switch:.16,radio:.195,slip:.47,mic:.65,tick:.105,last:.18}[kind];
   if(!Number.isFinite(seconds))throw RangeError('Unknown stage accent');
   const pcm=new Float32Array(Math.ceil(seconds*rate)),tau=Math.PI*2;
   const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2147483648-1);
@@ -301,6 +303,10 @@ export function accentPCM(kind,rate,seed=1){
       strike(.077,906,.043,.15);strike(.077,2313,.023,.09);break;
     case 'switch':
       latch(0,.82);latch(.047,.44);break;
+    case 'radio':
+      // One quiet squelch when the first question goes on air, no repeat for support.
+      latch(.004,.54);rub(.011,.096,820,3580,.36);rub(.036,.103,310,1740,.19);
+      strike(.017,1168,.018,.065);latch(.112,.25);break;
     case 'slip':
       rub(.015,.277,500,3700,.19);rub(.15,.16,2200,7100,.12);
       rub(.288,.041,520,2900,.41);strike(.306,172,.029,.28);latch(.31,.53);break;
@@ -467,11 +473,11 @@ export function createAudioMixer({Context=globalThis.AudioContext||globalThis.we
     if(!kind||!ctx?.createBuffer||ctx.state!=='running'||closed||settings.muted||!settings.sfx||
       !manifest.sfxEnabled||scene?.paused||sfxName||deferredAbilities.size||accent||
       (voiceOwner&&!(kind==='mic'&&activeVoice?.inTail))||
-      (scene?.playerSpeaking&&kind!=='mic'))return;
+      (scene?.playerSpeaking&&kind!=='mic'&&kind!=='radio'))return;
     const pcm=accentPCM(kind,ctx.sampleRate,++accentSeed);
     const buffer=ctx.createBuffer(1,pcm.length,ctx.sampleRate);
     buffer.copyToChannel(pcm,0);
-    const gain=kind==='mic'?1:kind==='interlock'?.83:kind==='tick'?.45:.61;
+    const gain=kind==='radio'?.38:kind==='mic'?1:kind==='interlock'?.83:kind==='tick'?.45:.61;
     accent=startBuffer('sfx',buffer,gain,false,entry=>{if(accent===entry)accent=null;});
   }
   // Sample the TV's own corrected clock. Don't schedule a second timer,

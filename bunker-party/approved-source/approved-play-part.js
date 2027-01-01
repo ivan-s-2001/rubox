@@ -34,7 +34,11 @@ function approvedPlay(v,ctx){
   function footer(text,order=[],active=null){
     const ids=order.filter(valid), shown=ids.slice(0,16), cells=Math.max(1,shown.length), step=Math.min(125,790/cells);
     return box(0,704,1600,200,bg('#11101bdd')+'border-top:6px solid var(--i);',
-      copy(label(text),372,90,660,125,33,'color:#ffebc4;','fade',.48)+
+      (v.floor&&v.speakerStage==='speaking'?
+        box(41,14,668,153,'',tag((v.floor.locked?'Вопрос принят':'Вопрос из зала')+' · ×'+count(v.floor.support),325,25,26,v.floor.locked?Y:M,-2,0,350,'')+
+          copy(label(v.floor.text),333,99,648,96,34,'color:#ffefca;font-family:body;line-height:1.13;text-wrap:balance;',''),
+          'approved-air-question','data-question="'+count(v.floor.id)+'"'):
+        copy(label(text),372,90,660,125,33,'color:#ffebc4;','fade',.48))+
       shown.map((id,i)=>{const x=785+step*(i+.5);return h(id,x,86,Math.min(.62,step/188),i%2?7:-7,'in',.24+i*.03,'mini')+(active===id?box(x-step*.36,149,step*.72,9,bg(Y)):'');}).join(''));
   }
   const abilityCaption=e=>{
@@ -212,7 +216,8 @@ function approvedPlay(v,ctx){
         h(id,430,395,2.34,8,'up',.12)+n(id,438,586,61,-4,.58,P,480)+
         center(458,707,622,114,rot(-9)+bg(R)+bk+'box-shadow:inset 0 0 0 6px var(--a),inset 0 0 0 10px var(--i);font-size:64px;color:var(--i);animation:stamp .34s cubic-bezier(.2,.8,.2,1) 1.1s both;','На поверхность','text label')+
         box(809,132,panelW,630,rot(2)+bg(P)+bk+sh+dly(.4),tag('Итоги голосования',panelW/2-6,30,38,Y,-5,.51,450)+
-          rowsArt+copy('Бюллетени: '+count(tally.ballots)+' · учтено: '+pairs.reduce((a,[,c])=>a+count(c),0),panelW/2-6,575,660,55,33,'color:var(--i);','fade',.9),'zip right shade');
+          rowsArt+copy('Бюллетени: '+count(tally.ballots)+' · учтено: '+pairs.reduce((a,[,c])=>a+count(c),0),panelW/2-6,575,660,55,33,'color:var(--i);','fade',.9),'zip right shade')+
+        copy(alive.length>v.capacity?'Лагерь на связи! Вопросы с двойным весом и личный прогноз на изгнание':'Последний совет дают все, даже из лагеря',800,841,1480,67,34,'color:#ffefca;font-family:bold;','fade',1.45);
     }
     case 'threat':{
       const question=String(v.scenario?.finalChallenge||v.scenario?.threat||'');
@@ -237,17 +242,17 @@ function approvedPlay(v,ctx){
       }
       if(ctx.finalBeat==='honours'){
         const data=(v.highlights||[]).filter(g=>valid(g.playerId));
-        const specs=[['firstPicks','Первое впечатление','Голосов доверия',M],['applause','Овации','Аплодисментов',Y],['votesAgainst','Спорная личность','Голосов против',R]];
+        const specs=[['firstPicks','Первое впечатление','Голосов доверия',M],['applause','Овации','Аплодисментов',Y],['votesAgainst','Спорная личность','Голосов против',R],['forecasts','Чутьё лагеря','Точных прогнозов',M]];
         const awards=specs.map(([key,title,unit,color])=>{const max=Math.max(0,...data.map(g=>count(g[key])));return {title,unit,color,max,winners:max?data.filter(g=>count(g[key])===max):[]};}).filter(x=>x.winners.length);
         if(awards.length){
           const step=Math.min(485,1400/awards.length),w=step-30;
           return room('gold')+tag('Итоги партии',800,86,37,Y,-4,.15,375)+txt('Герои этой истории',800,209,111,P,-3,'punch',.32,1430)+
-            awards.map((a,i)=>{const x=800+(i-(awards.length-1)/2)*step,y=495,show=a.winners.slice(0,3),hs=.77;
+            awards.map((a,i)=>{const x=800+(i-(awards.length-1)/2)*step,y=495,show=a.winners.slice(0,3),hs=Math.min(.77,(w-32)/(show.length*178));
               return center(x,y,w,432,bg(P)+bk+sh+rot(i%2?3:-3)+dly(.25+i*.12),
-                pin(w/2,10)+tag(label(a.title),w/2,52,29,a.color,-2,.38,w-28,'punch')+
+                pin(w/2,10)+tag(label(a.title),w/2,52,awards.length===4?24:29,a.color,-2,.38,w-28,'punch')+
                 show.map((g,j)=>h(g.playerId,w/2+(j-(show.length-1)/2)*Math.min(126,(w-40)/show.length),174,show.length===1?.96:hs,0,'up',.43+j*.08)).join('')+
-                copy(show.map(g=>nm(g.playerId)).join(' · ')+(a.winners.length>3?' · ещё '+(a.winners.length-3):''),w/2,278,w-30,106,26,'font-family:head;color:var(--i);overflow-wrap:anywhere;line-height:1.04;','fade',.62)+
-                tag(a.max+' · '+a.unit,w/2,389,28,a.color,2,.8,w-44,'land'),'up shade');
+                copy(show.map(g=>nm(g.playerId)).join(' · ')+(a.winners.length>3?' · ещё '+(a.winners.length-3):''),w/2,278,w-30,106,awards.length===4?21:26,'font-family:head;color:var(--i);overflow-wrap:anywhere;line-height:1.04;','fade',.62)+
+                tag(a.max+' · '+a.unit,w/2,389,awards.length===4?23:28,a.color,2,.8,w-44,'land'),'up shade');
             }).join('')+hand('Вот это была партия!',800,820,49,-3,1.1,900);
         }
       }

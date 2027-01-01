@@ -499,6 +499,7 @@ bunker-party/
 │   ├── active-catalog.mjs
 │   ├── active-catalog.test.mjs
 │   ├── active-extension.json
+│   ├── air-questions.json
 │   ├── build-editor.mjs
 │   ├── card-definitions.json
 │   ├── card-definitions.mjs
@@ -645,6 +646,8 @@ bunker-party/
 ├── bot-controller.test.mjs
 ├── bot-http.test.mjs
 ├── builtin-voice-http.test.mjs
+├── camp.mjs
+├── camp.test.mjs
 ├── caption.test.mjs
 ├── category-narrator.test.mjs
 ├── classic.json

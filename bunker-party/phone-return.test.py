@@ -82,17 +82,48 @@ try:
             assert ('Готов' if value else 'Ждёт') in host.locator('.phone-roster-status').last.text_content()
         print('Readiness changes preserve the portrait, start button and expanded roster.')
         view=act(0,'start',scenarioId='05')
+        discussion_checked=False
         for _ in range(100):
             if view['phase']=='vote': break
+            if view['phase']=='discussion' and not discussion_checked:
+                for i in range(1,5): state(i)
+                host.wait_for_function("()=>v?.phase==='discussion'&&v.submitted===0")
+                host.locator('[data-phone-summary-fold] summary').tap()
+                row=host.locator('.phone-summary-entry').nth(3)
+                row.wait_for()
+                saved_row=row.element_handle()
+                for ready in [True,False]:
+                    act(3,'ready',value=ready)
+                    host.wait_for_function('(n)=>v.submitted===n',arg=int(ready),timeout=5000)
+                    assert saved_row.evaluate("el=>el.isConnected&&el.closest('details').open")
+                    assert ('Готов' if ready else 'Обсуждает') in row.locator('.phone-roster-status').text_content()
+                    assert host.locator('.approved-ready-tick').count()==int(ready)
+                    assert host.locator('.phone-discuss-actions .phone-progress').get_attribute('aria-valuenow')==str(int(ready))
+                discussion_checked=True
             view=act(0,'advance',confirm=True)
-        assert view['phase']=='vote'
+        assert discussion_checked and view['phase']=='vote'
+        for i in range(1,5): state(i)
+        host.wait_for_function("()=>v?.phase==='vote'&&v.submitted===0")
+        button=host.locator('.phone-vote button[data-key^="vote:"]').last
+        button.scroll_into_view_if_needed()
+        button.focus()
+        saved_choice=button.element_handle()
         who=state(1)['mine']
         choice=next(x for x in view['candidates'] if x!=who)
         act(1,'vote',targetId=choice)
+        host.wait_for_function("()=>v.submitted===1")
+        assert saved_choice.evaluate("el=>el.isConnected&&el===document.activeElement")
+        assert '1 / 5' in host.locator('.phone-status > small').text_content()
+        assert host.evaluate("()=>v.players.every(p=>!('ballotTargetId' in p))")
+        button.tap()
+        host.locator('dialog[open] [data-key=action-confirm]').wait_for()
         act(0,'pause')
         before=state(1)
         # No more requests from the lost device until the hand is returned.
         host.wait_for_function("()=>v?.phase==='vote'&&v.paused")
+        assert host.evaluate("()=>!modal.open&&!pendingAction&&!me.canVote")
+        assert not saved_choice.evaluate("el=>el.isConnected")
+        print('Live discussion and ballot retain cards and focused choice. Pause invalidates the open confirmation.')
         fresh.goto(url)
         tap(fresh,'return-code')
         ticket=fresh.locator('.return-ticket')
@@ -120,6 +151,61 @@ try:
         assert state(1)['mine'] is None and not state(1).get('me')
         assert ticket.count()==0
         snap(fresh,'resumed-390')
+        act(0,'resume')
+        fresh.wait_for_function("()=>v?.phase==='vote'&&!v.paused")
+        receipt=fresh.locator('.phone-ballot-receipt').element_handle()
+        act(2,'vote',targetId=who)
+        fresh.wait_for_function("()=>v.submitted===2")
+        assert receipt.evaluate('el=>el.isConnected')
+        assert fresh.locator('.phone-vote .phone-progress').get_attribute('aria-valuenow')=='2'
+        assert fresh.locator('.phone-vote .phone-count').text_content()=='Голоса 2 из 5'
+        assert fresh.evaluate('(id)=>me.voteTargetId===id&&!me.canVote',choice)
+        # The returned seat now leaves the bunker but keeps the same device.
+        for i in [0,3,4]: view=act(i,'vote',targetId=who)
+        assert view['result']['eliminatedId']==who
+        fresh.wait_for_function("()=>v.phase==='elimination'&&!me.alive")
+        for _ in range(20):
+            view=act(0,'advance',confirm=True)
+            if view.get('speakerStage')=='speaking': break
+        assert view.get('speakerStage')=='speaking'
+        speaker=next(i for i in [0,2,3,4] if state(i)['mine']==view['activeId'])
+        tv=browser.new_page(viewport={'width':1280,'height':720})
+        tv.on('pageerror',lambda e:errors.append(str(e)))
+        tv.goto(url+'/tv')
+        tv.wait_for_function("()=>typeof v!=='undefined'&&v?.speakerStage==='speaking'")
+        tap(fresh,'radio-menu')
+        snap(fresh,'radio-choices-390')
+        prompt=fresh.locator('[data-key="ask:1"]').text_content()
+        tap(fresh,'ask:1')
+        tv.wait_for_function("()=>v.floor?.support===2")
+        assert prompt in tv.locator('.approved-air-question').text_content()
+        if speaker==0:
+            tap(host,'take-question:1')
+        else:
+            act(speaker,'take-question',value=1)
+        tv.wait_for_function("()=>v.floor?.locked")
+        fresh.wait_for_function("()=>v.floor?.locked&&me.radio.chosen===1")
+        tv.wait_for_timeout(500)
+        tv.screenshot(path=str(out/'radio-live-tv.png'))
+        assert tv.evaluate('()=>!v.me&&!v.camp&&!v.floor.votes')
+        for _ in range(30):
+            view=act(0,'advance',confirm=True)
+            if view['phase']=='discussion':break
+        assert view['phase']=='discussion' and view['hasVote']
+        tap(fresh,'forecast-menu')
+        target=state(3)['mine']
+        tap(fresh,'forecast:'+target)
+        fresh.wait_for_function('(p)=>me.camp.pick===p',arg=target)
+        assert not state(0).get('camp') and not state(0)['me'].get('camp')
+        tv.wait_for_function("()=>v.phase==='discussion'")
+        assert tv.evaluate('()=>!v.camp&&!v.floor&&!v.picks&&!v.me')
+        act(0,'advance',confirm=True)
+        act(0,'vote',targetId=target)
+        act(0,'advance',confirm=True)
+        fresh.wait_for_function("()=>v.phase==='elimination'&&me.camp.hits===1")
+        assert '+1' in fresh.locator('.camp-outcome').text_content()
+        snap(fresh,'correct-forecast-390')
+        print('Live surface player asks, speaker locks the question on TV and one private forecast scores.')
         assert not errors,errors
         print('Five players, two touch screen sizes, confirmed return, unchanged hand and secret vote.')
         browser.close()

@@ -11,6 +11,7 @@ import {ACTIVE_EXTENSION} from "./content/active-catalog.mjs";
 import {rulesGuidePages} from "./rules-guide.mjs";
 import {sessionCatalogView,prepareSessionContent,studioSpecialProfile} from "./content/studio/runtime-catalog.mjs";
 import {studioAvatarSlots} from "./content/studio/runtime-art.mjs";
+import {addCampView,advanceCamp,campAction} from "./camp.mjs";
 export function lobby(id = randomUUID(), extension=ACTIVE_EXTENSION,studio=null) {
   return {
     id,
@@ -59,7 +60,7 @@ export function view(s, viewer = null) {
     viewer === null
       ? getPublicView(s.game, s.roster)
       : getPlayerView(s.game, viewer, s.roster);
-  return { ...game, ...shared };
+  return addCampView({ ...game, ...shared },s.game,s.camp);
 }
 export function dispatch(s, actor, a, now = Date.now(), randomSource) {
   const host = actor.role === "host",
@@ -96,6 +97,7 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     return {
       ...next,
       game: null,
+      camp: undefined,
       tutorialPage:null,
       serial: s.serial + 1,
       roster: s.roster.map((x) => ({ ...x, ready: false })),
@@ -106,8 +108,9 @@ export function dispatch(s, actor, a, now = Date.now(), randomSource) {
     return {...next,tutorialPage:a.type==="rule-skip"||nextPage>=rulesGuidePages(s.config,s.roster.length,s.studio).length?null:nextPage};
   }
   if (s.game) {
+    if(["ask","take-question","forecast"].includes(a.type))return campAction(s,actor,a,now);
     const game = applyGameAction(s.game, actor, a, now);
-    return game === s.game ? s : { ...next, game };
+    return game === s.game ? s : { ...next, game, camp:advanceCamp(s.camp,s.game,game) };
   }
   if (!host && a.type === "join" && !p) {
     if(a.avatar!==undefined&&(!studioAvatarSlots(s.studio,s.extension??ACTIVE_EXTENSION).includes(a.avatar)||s.roster.some(x=>x.avatar===a.avatar)))throw Error("Выберите свободный портрет");

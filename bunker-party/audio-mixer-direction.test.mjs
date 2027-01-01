@@ -267,7 +267,7 @@ test('Stage accents use only public deltas and never identify a vote or replay a
  }
 });
 test('Mechanical sounds stay short, taper at both ends, vary, and leave peak headroom',()=>{
- for(const rate of [32000,44100,48000])for(const kind of ['interlock','release','replug','join','switch','mic','slip','tick','last']){
+ for(const rate of [32000,44100,48000])for(const kind of ['interlock','release','replug','join','switch','mic','radio','slip','tick','last']){
    const pcm=accentPCM(kind,rate,387);
    assert.equal(pcm[0],0);
    assert.ok(pcm.at(-1)===0);
@@ -332,4 +332,14 @@ test('One speech EQ follows narrator, speaker and discussion only on the music b
  const a=f.mixer.createVoiceElement();await a.play();assert.equal(eq.gain.value,-4);
  a.pause();await sync('vote');await new Promise(r=>setTimeout(r,1100));
  assert.equal(eq.gain.value,0);f.mixer.close();
+});
+
+test('one radio click per speech, no replay on support, change, acceptance or reconnection',()=>{
+ const turn={gameId:'g',phaseId:'g:2',phase:'reveal',speakerStage:'speaking',activeId:'p1'};
+ const live={...turn,floor:{id:0,support:1,locked:false}};
+ assert.equal(stageAccent(turn,live),'radio');
+ assert.equal(stageAccent(null,live),null);
+ assert.equal(stageAccent({...turn,phaseId:'g:1'},live),null);
+ for(const floor of [live.floor,{id:1,support:2,locked:false},{id:1,support:2,locked:true}])
+   assert.equal(stageAccent(live,{...live,floor}),null);
 });

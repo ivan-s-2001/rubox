@@ -74,6 +74,14 @@ try:
    for tag in ['reveal-announce-1','reveal-speak-1']:
     feed(states[tag]);page.evaluate('d=>{v=d;render(false)}',state)
     assert page.evaluate("""()=>{const shot=document.querySelector('.approved-shot');return continuityRoom===document.querySelector('.approved-room-backdrop')&&continuityShot===shot&&!shot.style.animation&&getComputedStyle(shot).opacity==='1'}"""),(party['n'],tag,'continuous set faded or replaced')
+   assert page.evaluate("""()=>{
+    const markup='<div class="approved-shot">'+approvedShotMarkup+'</div>';
+    const same=approvedTemplate(continuityShot,markup).content;
+    const changed=approvedTemplate(continuityShot,markup.replace('wall-blue','wall-changed')).content;
+    return !!same.querySelector('[data-retained-room="blue"]:empty')&&!same.querySelector('.approved-room-backdrop')&&
+      !!changed.querySelector('[data-art="wall-changed"]')&&!document.querySelector('[data-retained-room]');
+   }"""),(party['n'],'background fast path must compare artwork before parsing')
+   print('Static room elements skipped on repeated reveal:',page.evaluate("()=>continuityRoom.querySelectorAll('*').length+1"),flush=True)
    # Exercise two public renderings of one valid cue with the real actor art.
    assert page.evaluate("""()=>{const render=window.ShlyuzApproved.render,stage=document.querySelector('.approved-stage'),data={...v,phase:'discussion',speakerStage:null},cue={id:'continuity-qa',phaseId:v.phaseId,text:'Проверяем непрерывность реплики.',speaking:true};
     const markup=ctx=>'<div class="approved-shot">'+render(data,{players:ps,narratorEnabled:true,narrator:ctx})+'</div>';
@@ -101,6 +109,27 @@ try:
     feed(CONTRIBUTION['story-prepared-vote']);page.evaluate('d=>{v=d;render(false)}',state)
     assert page.evaluate("""()=>{const options=[...document.querySelectorAll('[data-story-option]')];return v.phase==='story-vote'&&storyPlan===document.querySelector('[data-story-field]')&&options.length===storyOptions.length&&options.every((e,i)=>e===storyOptions[i])&&document.querySelectorAll('[data-story-voter]').length===16}"""),'map/options recreated on entering a live story ballot'
     checks.append({'key':['continuous-story',party['n']],'metrics':{'stablePlan':True,'stableOptions':True}})
+   # Close the vote while the goals are on air, then loop the credits. A
+   # repeated snapshot must never restart the plan or replay the steel doors.
+   feed(states['final'])
+   assert page.evaluate("""d=>{v=d;render(false);
+    return !v.plans.closed&&!!document.querySelector('.approved-transition[data-kind="seal"] [data-art="shutter-l"]');
+   }""",state),(party['n'],'missing initial seal')
+   feed(states['final-plans-partial'])
+   assert page.evaluate("""d=>{v=d;approvedFinalBeat='goals';render(true);
+    return !v.plans.closed&&document.querySelector('.approved-shot').textContent.includes('Личные цели');
+   }""",state),(party['n'],'partial ballot disclosed before close')
+   feed(states['final-plans-closed'])
+   assert page.evaluate("""d=>{v=d;render(true);
+    const shot=document.querySelector('.approved-shot'),timer=approvedFinalTimer;
+    if(approvedFinalBeat!=='plan'||!shot.textContent.includes('Лучший план')||!timer)return false;
+    render(true);
+    if(!shot.isConnected||timer!==approvedFinalTimer)return false;
+    approvedFinalBeat='';render(true);
+    return !document.querySelector('.approved-transition [data-art="shutter-l"],[data-retained-room]')&&
+      !!document.querySelector('.approved-shot .approved-room-backdrop');
+   }""",state),(party['n'],'final plan or duplicate seal')
+   checks.append({'key':['final-plan',party['n']],'metrics':{'immediateResult':True,'singleSeal':True}})
    page.close()
   # Inspect every native drawing at once, with animation frozen at its
   # resting pose. Use the same shipped script and styles as the controller.

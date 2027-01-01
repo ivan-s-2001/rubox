@@ -1,6 +1,12 @@
 
 function motes(n=29,lively=12){return many(n,i=>disc(i*97%1600,140+i*241%934,3+i%5,3+i%5,'#ffecb3',i<lively?anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`):'opacity:.35;','',i<6?'ambient-mote':'ambient-mote ambient-extra'))}
+// These four drawings depend only on the palette. They never hold a session,
+// a portrait, a caption or any other live state.
+const roomDrawings=new Map();
 function room(color='blue'){
+if(!roomDrawings.has(color))roomDrawings.set(color,drawRoom(color));
+return roomDrawings.get(color)}
+function drawRoom(color){
 let red=color=='red',teal=color=='green',gol=color=='gold'
 let hi=red?'#ff4331':teal?'#5affc2':gol?'#ffba43':'#85e7f7',low=red?'#671626':teal?'#123e3c':gol?'#743922':'#213950',deep=red?'#230f1b':'#101320'
 let wall=all('',`background:radial-gradient(ellipse at 50% 30%,${low},${deep} 79%);`)+

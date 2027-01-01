@@ -638,7 +638,24 @@ export function plan(n: number) {
 }
 const electorate = (g: Game) => (g.campVotes ? g.players : alive(g));
 const ballotElectorate=(g:Game)=>{const all=electorate(g);if(g.phase!=="vote")return all;const eligible=all.filter(p=>!(g.voteBannedIds??[]).includes(p.id));return eligible.length?eligible:all;};
-const hasVote = (g: Game) => g.schedule[g.round - 1] >= g.ballot;
+// Both immediate resolution and the end of a voice hold use the same electorate.
+// Checking this on a server tick must not construct a public view of every card.
+export function allResponsesIn(g: Game): boolean {
+  switch (g.phase) {
+    case "vote":
+    case "runoff":
+      return ballotElectorate(g).every(p => Object.hasOwn(g.votes, p.id));
+    case "story-vote": {
+      const choices = g.story?.ballot?.choices;
+      return !!choices && electorate(g).every(p => Object.hasOwn(choices, p.id));
+    }
+    case "threat":
+      return g.players.every(p => Object.hasOwn(g.advice, p.id));
+    default:
+      return false;
+  }
+}
+export const hasVote = (g: Game) => g.schedule[g.round - 1] >= g.ballot;
 const quorum = (g: Game) =>
   Math.ceil((hasVote(g) ? electorate(g) : alive(g)).length * 0.75);
 function voteFinished(g: Game, now: number) {
@@ -1218,8 +1235,11 @@ function reduceAction(
     if (action.type === "pause") {
       if (g.phase !== "vote" && g.phase !== "runoff" && g.phase !== "story-vote") return fail("Пауза только во время голосования");
       if (g.paused || g.deadline === null) return state;
+      // The scheduler may still be waiting for the host's line to finish.
+      // Once the last millisecond is gone there is no timer left to freeze.
+      if (now >= g.deadline) return fail("Время голосования вышло");
       g.paused = true;
-      g.remainingMs = Math.max(0, g.deadline - now);
+      g.remainingMs = g.deadline - now;
       g.deadline = null;
       return g;
     }
@@ -1360,7 +1380,7 @@ function reduceAction(
     case "story-vote": {
       if(g.phase!=="story-vote"||!g.story?.ballot||(!p.alive&&!g.campVotes))return fail("Голосование по истории недоступно");
       storyCast(g.story,p.id,action.targetId);
-      return action.holdPresentation!==true&&electorate(g).every(x=>Object.hasOwn(g.story!.ballot!.choices,x.id))?closeStoryVote(g,now):g;
+      return action.holdPresentation!==true && allResponsesIn(g) ? closeStoryVote(g,now) : g;
     }
     case "vote": {
       if (!p.alive && !g.campVotes) return fail("Лагерь не голосует");
@@ -1372,7 +1392,7 @@ function reduceAction(
       if (!target || target === p.id || !g.candidates.includes(target))
         return fail("Нельзя голосовать за этого участника");
       g.votes[p.id] = target;
-      return action.holdPresentation!==true && ballotElectorate(g).every((x) => Object.hasOwn(g.votes, x.id))
+      return action.holdPresentation!==true && allResponsesIn(g)
         ? voteFinished(g, now)
         : g;
     }
@@ -1386,7 +1406,7 @@ function reduceAction(
         g.planCards[p.id]={playerId:owner.id,cardId:card.id};
       }
       g.advice[p.id] = str(action.value, "совет", 240);
-      return action.holdPresentation!==true && g.players.every((x) => Object.hasOwn(g.advice, x.id))
+      return action.holdPresentation!==true && allResponsesIn(g)
         ? advance(g, now)
         : g;
     case "support-plan": {
@@ -1503,7 +1523,7 @@ export function getPublicView(g: Game, roster: Roster) {
         ready: votePhase ? false : ready(p.id),
         // A public readiness indicator is not a ballot. Never expose target,
         // choice, weight or submission order before the aggregate result.
-        ...(votePhase ? {ballotState: !ballotElectorate(g).includes(p) || !g.candidates.some(id=>id!==p.id)
+        ...(votePhase ? {ballotState: !eligible.includes(p) || !g.candidates.some(id=>id!==p.id)
           ? "ineligible" : Object.hasOwn(g.votes,p.id) ? "submitted" : "pending",
           ...(g.anonymousVote===false && Object.hasOwn(g.votes,p.id) && g.candidates.includes(g.votes[p.id])
             ? {ballotTargetId:g.votes[p.id]} : {})} : {}),

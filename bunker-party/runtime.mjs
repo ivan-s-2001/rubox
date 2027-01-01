@@ -4,6 +4,7 @@ import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
 import { readFileSync, lstatSync } from "node:fs";
 import { lobby, view, dispatch, phaseIdFor } from "./session.mjs";
+import {allResponsesIn} from "./rules.ts";
 import {studioAvatarSlots} from "./content/studio/runtime-art.mjs";
 import {studioAudioManifest} from "./content/studio/runtime-narrative.mjs";
 import {createActiveStudioRecord,validateActiveStudioRecord} from "./content/studio/active-record.mjs";
@@ -224,11 +225,8 @@ function releaseHeldPhase(){
  // A complete ballot/answer remains committed while the exact current host
  // cue finishes. Unlike extending a vote deadline, this cannot accept another
  // ballot or change the result. No blocking when audio is missing or skipped.
- if(voiceProjection().active||!s.game||s.game.paused)return;
- const v=view(s,null),p=v.phase;
- const ready=p==="story-vote"?v.story?.ballot:["vote","runoff","threat"].includes(p)?v:null;
- if(!ready||!(ready.eligible>0&&ready.submitted===ready.eligible))return;
- s=dispatch(s,host,{type:"advance",phaseId:v.phaseId,confirm:true},Date.now(),secureRandom);observeNarration();
+ if(!s.game||s.game.paused||!allResponsesIn(s.game)||voiceProjection().active)return;
+ s=dispatch(s,host,{type:"advance",phaseId:s.game.phaseId,confirm:true},Date.now(),secureRandom);observeNarration();
 }
 const phaseTimer = setInterval(() => {
   try{pollVoice();releaseHeldPhase();}catch{voiceGate.clear();}

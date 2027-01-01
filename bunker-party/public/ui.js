@@ -850,6 +850,7 @@ function patchTV(parent, incoming) {
     }
     if(old.nodeType!==Node.ELEMENT_NODE) continue;
     if(old.id==="timer" || old.id==="emoji") continue;
+    if(next.hasAttribute('data-retained-room')&&old.dataset.approvedRoom===next.dataset.retainedRoom)continue;
     // Native equality skips the many unchanged CSS layers of a portrait or
     // room while changed counters and newly cast public slips still update.
     if(old.childElementCount && old.isEqualNode(next))continue;
@@ -870,25 +871,36 @@ function patchTV(parent, incoming) {
 /* The approved illustrated TV view follows server events, never the demo's timeline.
    The original phone controls, sessions, voice gates and server remain authoritative. */
 let approvedShotKey="",approvedShotMarkup="",approvedFinalKey="",approvedFinalBeat="",approvedFinalPage=0,
-    approvedFinalTimer=0,approvedTransitionTimer=0;
+    approvedFinalTimer=0,approvedTransitionTimer=0,approvedPlanClosed=false;
 function approvedFit(stage=main.querySelector(".approved-stage")){
   if(!stage)return;
   const scale=String(Math.min(innerWidth/1600,innerHeight/900));
   if(stage.style.getPropertyValue("--approved-tv-scale")!==scale)stage.style.setProperty("--approved-tv-scale",scale);
 }
-// The room artwork is deterministic and independent of public game facts.
-// Reuse it across cuts only if its full drawing matches, preserving ambient
-// animation phase and avoiding another large background rasterization.
+// Only skip parsing a leading, identical backdrop in the same wrapper. Nested
+// rooms (e.g. the split final), changed art and new sets take the full path.
+function approvedTemplate(old,content){
+  const scene=old.querySelector(":scope > .approved-narrator-scene")||old;
+  const color=scene.firstElementChild?.dataset.approvedRoom;
+  const drawing=color&&window.ShlyuzApproved.roomMarkup?.(color);
+  const prefix='<div class="approved-shot">'+(old===scene?'':'<div class="approved-narrator-scene">');
+  if(drawing&&content.startsWith(prefix)&&content.startsWith(drawing,prefix.length)){
+    content=prefix+'<div data-retained-room="'+esc(color)+'"></div>'+content.slice(prefix.length+drawing.length);
+  }
+  const temp=document.createElement("template");
+  temp.innerHTML=content;
+  return temp;
+}
 function approvedSwapShot(stage,content){
   const old=stage.querySelector(":scope > .approved-shot");
   if(!old){stage.innerHTML=content;return false;}
-  const temp=document.createElement("template");temp.innerHTML=content;
+  const temp=approvedTemplate(old,content);
   const next=temp.content.firstElementChild;
   const oldScene=old.querySelector(":scope > .approved-narrator-scene")||old;
   const nextScene=next.querySelector(":scope > .approved-narrator-scene")||next;
   const room=oldScene.firstElementChild,fresh=nextScene.firstElementChild;
   if((oldScene===old)!==(nextScene===next)||!room?.dataset.approvedRoom||
-    room.dataset.approvedRoom!==fresh?.dataset.approvedRoom||!room.isEqualNode(fresh)){
+    (room.dataset.approvedRoom!==fresh?.dataset.retainedRoom&&!room.isEqualNode(fresh))){
     stage.replaceChildren(temp.content);return false;
   }
   // The bunker plan and decision cards are the same physical objects during
@@ -930,7 +942,7 @@ function approvedSwapShot(stage,content){
   old.style.removeProperty("animation");
   return true;
 }
-function approvedTransitionKind(oldKey){
+function approvedTransitionKind(enteringFinal){
   if(tvCurrentAbility())return "bang";
   if(v.phase==="intro")return ({catastrophe:"light",shelter:"down",briefing:"push"})[v.introBeat]||"cut";
   if(v.phase==="round")return "shutter";
@@ -938,17 +950,18 @@ function approvedTransitionKind(oldKey){
   if(v.phase==="discussion")return "pull";
   if(["vote","runoff","threat"].includes(v.phase))return "alarm";
   if(v.phase==="elimination")return "slam";
-  if(v.phase==="final")return approvedFinalBeat?"cut":"seal";
+  if(v.phase==="story-vote")return "signal";
+  if(v.phase==="final")return enteringFinal?"seal":"page";
   return "cut";
 }
 function scheduleApprovedFinal(){
   if(approvedFinalTimer||v.phase!=="final")return;
-  const game=v.gameId, goals=v.goalResults||[], hasPlan=!!v.plans?.closed, awards=(v.highlights||[]).some(x=>x.firstPicks>0||x.applause>0||x.votesAgainst>0);
+  const game=v.gameId, goals=v.goalResults||[], hasPlan=!!v.plans?.closed, awards=(v.highlights||[]).some(x=>x.firstPicks>0||x.applause>0||x.votesAgainst>0||x.forecasts>0);
   if(!goals.length&&!hasPlan&&!awards)return;
   const nextBeat=()=>{
     approvedFinalTimer=0;
     if(v.phase!=="final"||v.gameId!==game)return;
-    if(v.voiceGate?.active&&v.voiceGate.phaseId===v.phaseId){approvedFinalTimer=setTimeout(nextBeat,400);return;}
+    if(document.hidden||(v.voiceGate?.active&&v.voiceGate.phaseId===v.phaseId)){approvedFinalTimer=setTimeout(nextBeat,400);return;}
     if(!approvedFinalBeat) {
       approvedFinalBeat=goals.length?"goals":awards?"honours":"plan";approvedFinalPage=0;
     }else if(approvedFinalBeat==="goals"&&approvedFinalPage+1<Math.ceil(goals.length/8)){
@@ -966,7 +979,15 @@ function renderApprovedTV(){
   const api=window.ShlyuzApproved;
   if(!api)return false;
   const fk=v.phase==="final"?(v.gameId||v.phaseId):"";
-  if(approvedFinalKey!==fk){clearTimeout(approvedFinalTimer);approvedFinalTimer=0;approvedFinalKey=fk;approvedFinalBeat="";approvedFinalPage=0;}
+  const enteringFinal=!!fk&&approvedFinalKey!==fk;
+  // When the group finishes voting, show the selected plan immediately,
+  // even during a multi-page roll of goals. Never replay the seal on a loop.
+  const showPlan=!!fk&&!enteringFinal&&!approvedPlanClosed&&v.plans?.closed;
+  if(approvedFinalKey!==fk||showPlan){
+    clearTimeout(approvedFinalTimer);approvedFinalTimer=0;
+    approvedFinalKey=fk;approvedFinalBeat=showPlan?"plan":"";approvedFinalPage=0;
+  }
+  approvedPlanClosed=!!fk&&!!v.plans?.closed;
   const usable=(v.urls||[]).map((url,i)=>({url,i})).filter(x=>!/^http:\/\/127\./.test(x.url));
   // Do not rotate invitation URLs while someone is scanning one.
   const selected=usable.find(x=>x.url===networkAddress)||usable[0];
@@ -999,16 +1020,17 @@ function renderApprovedTV(){
     tvShotOpened=performance.now();
     approvedShotKey=key;approvedShotMarkup=html;
     if(prev&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-      const f=api.transition(approvedTransitionKind(prev));
+      const kind=approvedTransitionKind(enteringFinal);
+      const f=api.transition(kind,continuousSet);
       const shot=stage.querySelector(".approved-shot");
       if(f.entrance&&!continuousSet)shot.style.animation=f.entrance+" both";
-      if(f.overlay){const fx=document.createElement("div");fx.className="approved-transition";fx.innerHTML=f.overlay;stage.append(fx);approvedTransitionTimer=setTimeout(()=>fx.remove(),900);}
+      if(f.overlay){const fx=document.createElement("div");fx.className="approved-transition";fx.dataset.kind=kind;fx.innerHTML=f.overlay;stage.append(fx);approvedTransitionTimer=setTimeout(()=>fx.remove(),900);}
     }
   }else if(approvedShotMarkup!==html){
-    const temp=document.createElement("template");temp.innerHTML=content;
+    const shot=stage.querySelector(".approved-shot"),temp=approvedTemplate(shot,content);
     approvedShotMarkup=html;
     // Keep active motion, individually updating public text and status. Transition layer is outside this patch.
-    const shot=stage.querySelector(".approved-shot");patchTV(shot,temp.content.firstElementChild);
+    patchTV(shot,temp.content.firstElementChild);
     // Only sync the live caption via syncNarration; do not restart audio on every poll.
   }
   scheduleApprovedFinal();
@@ -1029,6 +1051,7 @@ function render(keep = false, previous = null) {
   const layoutClass=(v.tv?"tv":"phone")+" "+ph+(v.tv&&document.body.classList.contains("approved-ui")?" approved-ui":"");
   if(document.body.className!==layoutClass)document.body.className=layoutClass;
   if(v.tv){if(renderApprovedTV())return;document.body.classList.remove("approved-ui");main.innerHTML="<h1>Шлюз</h1><p>Ожидание обновления игрового состояния.</p>";return;}
+  if(keep&&patchPhoneLive(previous))return;
   // The CSS scene owns its backdrop; no raster preload or background image.
   $("#scene").style.backgroundImage = "";
   $("#scene").dataset.id="approved-css";
@@ -1058,15 +1081,7 @@ function render(keep = false, previous = null) {
     let stat =
       tag(
         ["discussion", "threat", "vote", "runoff","story-vote"].includes(ph)
-          ? (ph === "discussion"
-              ? "Готовы"
-              : ph === "threat"
-                ? "Советы"
-                : "Голоса") +
-              "　" +
-              (ph==="story-vote"?v.story?.ballot?.submitted||0:v.submitted) +
-              " / " +
-              (ph==="story-vote"?v.story?.ballot?.eligible||0:v.eligible)
+          ? phoneTally().status
           : (ph==="final"?"Внутри　":"В отборе　") + ps.filter((p) => p.alive).length + " / " + ps.length,
       ) + '<b id="timer"></b>';
     body =
@@ -1281,7 +1296,7 @@ async function request(action) {
       }
     }
     const keep =
-      !action &&
+      (!action||action.type==="react") &&
       v?.mine === data.mine &&
       ((v?.phaseId === data.phaseId && v?.leader === data.leader) ||
         (v?.phase === "lobby" && !data.mine && data.phase === "lobby"));
@@ -1301,6 +1316,18 @@ async function request(action) {
     v = data;
     if(v.phase==="lobby"&&chosen&&!v.scenarioOptions?.includes(chosen))chosen="";
     render(keep,previous);
+    if(modal.open&&modal.dataset.menu==='radio'&&(v.floor?.locked||me?.radio?.chosen!==null)){
+      modal.close();
+      if(v.floor?.locked)note('Выступающий уже взял вопрос');
+    }
+    if(modal.open&&modal.dataset.menu==='forecast'&&
+       JSON.stringify(previous?.me?.camp)!==JSON.stringify(me?.camp)){
+      if(me?.camp?.targets?.length){show(phoneForecastMenu());modal.dataset.menu='forecast';}
+      else modal.close();
+    }
+    if(previous?.me?.camp?.pick&&me?.camp?.targets&&!me.camp.pick&&previous.phaseId===v.phaseId)
+      note('Игрок получил защиту. Выбери новый прогноз.');
+    if(action?.type==='forecast')note('Личный прогноз сохранён');
     if(wasWaiting)note("Ты снова в игре");
     if(codeExpired)note("Код больше не действует. Запроси новый.");
     if(action?.type==="return-seat")note("Место возвращено · "+person(action.targetId).name);
@@ -1604,6 +1631,21 @@ document.onclick = (e) => {
       if(!p||!boss||p.phaseId!==v.phaseId||(gate&&(!gate.canSkip||gate.cueId!==p.cueId))){modal.close();note("Этап или реплика изменились. Подтверди переход заново.");void request();return;}
       a.type=p.type;a.phaseId=p.phaseId;a.skipCueId=p.cueId;a.skipNarration=!!gate;a.confirm=true;modal.close();break;
     }
+    case "radio-menu":
+      if(!me?.radio||me.radio.chosen!==null||v.floor?.locked)return;
+      show(phoneQuestionMenu());modal.dataset.menu='radio';return;
+    case "ask":
+      if(!me?.radio||me.radio.chosen!==null||v.floor?.locked||!me.radio.choices[Number(x)])return;
+      a.value=Number(x);break;
+    case "take-question":
+      if(!me?.canDone||v.floor?.locked||v.floor?.id!==Number(x))return;
+      a.value=Number(x);break;
+    case "forecast-menu":
+      if(!me?.camp?.targets?.length)return;
+      show(phoneForecastMenu());modal.dataset.menu='forecast';return;
+    case "forecast":
+      if(!me?.camp?.targets?.includes(x))return;
+      a.targetId=x;break;
     case "react":
       a.value = x;
       break;

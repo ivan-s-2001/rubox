@@ -160,7 +160,13 @@ return place(art('microphone',130,232,box(57,130,17,97,bg(I))+box(4,67,122,108,'
 
 
 function motes(n=29,lively=12){return many(n,i=>disc(i*97%1600,140+i*241%934,3+i%5,3+i%5,'#ffecb3',i<lively?anim(`drift ${4+(i%6)}s linear -${i*.47}s infinite`):'opacity:.35;','',i<6?'ambient-mote':'ambient-mote ambient-extra'))}
+// These four drawings depend only on the palette. They never hold a session,
+// a portrait, a caption or any other live state.
+const roomDrawings=new Map();
 function room(color='blue'){
+if(!roomDrawings.has(color))roomDrawings.set(color,drawRoom(color));
+return roomDrawings.get(color)}
+function drawRoom(color){
 let red=color=='red',teal=color=='green',gol=color=='gold'
 let hi=red?'#ff4331':teal?'#5affc2':gol?'#ffba43':'#85e7f7',low=red?'#671626':teal?'#123e3c':gol?'#743922':'#213950',deep=red?'#230f1b':'#101320'
 let wall=all('',`background:radial-gradient(ellipse at 50% 30%,${low},${deep} 79%);`)+
@@ -1066,7 +1072,11 @@ function approvedPlay(v,ctx){
   function footer(text,order=[],active=null){
     const ids=order.filter(valid), shown=ids.slice(0,16), cells=Math.max(1,shown.length), step=Math.min(125,790/cells);
     return box(0,704,1600,200,bg('#11101bdd')+'border-top:6px solid var(--i);',
-      copy(label(text),372,90,660,125,33,'color:#ffebc4;','fade',.48)+
+      (v.floor&&v.speakerStage==='speaking'?
+        box(41,14,668,153,'',tag((v.floor.locked?'Вопрос принят':'Вопрос из зала')+' · ×'+count(v.floor.support),325,25,26,v.floor.locked?Y:M,-2,0,350,'')+
+          copy(label(v.floor.text),333,99,648,96,34,'color:#ffefca;font-family:approved-body;line-height:1.13;text-wrap:balance;',''),
+          'approved-air-question','data-question="'+count(v.floor.id)+'"'):
+        copy(label(text),372,90,660,125,33,'color:#ffebc4;','fade',.48))+
       shown.map((id,i)=>{const x=785+step*(i+.5);return h(id,x,86,Math.min(.62,step/188),i%2?7:-7,'in',.24+i*.03,'mini')+(active===id?box(x-step*.36,149,step*.72,9,bg(Y)):'');}).join(''));
   }
   const abilityCaption=e=>{
@@ -1244,7 +1254,8 @@ function approvedPlay(v,ctx){
         h(id,430,395,2.34,8,'up',.12)+n(id,438,586,61,-4,.58,P,480)+
         center(458,707,622,114,rot(-9)+bg(R)+bk+'box-shadow:inset 0 0 0 6px var(--a),inset 0 0 0 10px var(--i);font-size:64px;color:var(--i);animation:stamp .34s cubic-bezier(.2,.8,.2,1) 1.1s both;','На поверхность','text label')+
         box(809,132,panelW,630,rot(2)+bg(P)+bk+sh+dly(.4),tag('Итоги голосования',panelW/2-6,30,38,Y,-5,.51,450)+
-          rowsArt+copy('Бюллетени: '+count(tally.ballots)+' · учтено: '+pairs.reduce((a,[,c])=>a+count(c),0),panelW/2-6,575,660,55,33,'color:var(--i);','fade',.9),'zip right shade');
+          rowsArt+copy('Бюллетени: '+count(tally.ballots)+' · учтено: '+pairs.reduce((a,[,c])=>a+count(c),0),panelW/2-6,575,660,55,33,'color:var(--i);','fade',.9),'zip right shade')+
+        copy(alive.length>v.capacity?'Лагерь на связи! Вопросы с двойным весом и личный прогноз на изгнание':'Последний совет дают все, даже из лагеря',800,841,1480,67,34,'color:#ffefca;font-family:approved-bold;','fade',1.45);
     }
     case 'threat':{
       const question=String(v.scenario?.finalChallenge||v.scenario?.threat||'');
@@ -1269,17 +1280,17 @@ function approvedPlay(v,ctx){
       }
       if(ctx.finalBeat==='honours'){
         const data=(v.highlights||[]).filter(g=>valid(g.playerId));
-        const specs=[['firstPicks','Первое впечатление','Голосов доверия',M],['applause','Овации','Аплодисментов',Y],['votesAgainst','Спорная личность','Голосов против',R]];
+        const specs=[['firstPicks','Первое впечатление','Голосов доверия',M],['applause','Овации','Аплодисментов',Y],['votesAgainst','Спорная личность','Голосов против',R],['forecasts','Чутьё лагеря','Точных прогнозов',M]];
         const awards=specs.map(([key,title,unit,color])=>{const max=Math.max(0,...data.map(g=>count(g[key])));return {title,unit,color,max,winners:max?data.filter(g=>count(g[key])===max):[]};}).filter(x=>x.winners.length);
         if(awards.length){
           const step=Math.min(485,1400/awards.length),w=step-30;
           return room('gold')+tag('Итоги партии',800,86,37,Y,-4,.15,375)+txt('Герои этой истории',800,209,111,P,-3,'punch',.32,1430)+
-            awards.map((a,i)=>{const x=800+(i-(awards.length-1)/2)*step,y=495,show=a.winners.slice(0,3),hs=.77;
+            awards.map((a,i)=>{const x=800+(i-(awards.length-1)/2)*step,y=495,show=a.winners.slice(0,3),hs=Math.min(.77,(w-32)/(show.length*178));
               return center(x,y,w,432,bg(P)+bk+sh+rot(i%2?3:-3)+dly(.25+i*.12),
-                pin(w/2,10)+tag(label(a.title),w/2,52,29,a.color,-2,.38,w-28,'punch')+
+                pin(w/2,10)+tag(label(a.title),w/2,52,awards.length===4?24:29,a.color,-2,.38,w-28,'punch')+
                 show.map((g,j)=>h(g.playerId,w/2+(j-(show.length-1)/2)*Math.min(126,(w-40)/show.length),174,show.length===1?.96:hs,0,'up',.43+j*.08)).join('')+
-                copy(show.map(g=>nm(g.playerId)).join(' · ')+(a.winners.length>3?' · ещё '+(a.winners.length-3):''),w/2,278,w-30,106,26,'font-family:approved-head;color:var(--i);overflow-wrap:anywhere;line-height:1.04;','fade',.62)+
-                tag(a.max+' · '+a.unit,w/2,389,28,a.color,2,.8,w-44,'land'),'up shade');
+                copy(show.map(g=>nm(g.playerId)).join(' · ')+(a.winners.length>3?' · ещё '+(a.winners.length-3):''),w/2,278,w-30,106,awards.length===4?21:26,'font-family:approved-head;color:var(--i);overflow-wrap:anywhere;line-height:1.04;','fade',.62)+
+                tag(a.max+' · '+a.unit,w/2,389,awards.length===4?23:28,a.color,2,.8,w-44,'land'),'up shade');
             }).join('')+hand('Вот это была партия!',800,820,49,-3,1.1,900);
         }
       }
@@ -1936,19 +1947,30 @@ function approvedCatastropheIntro(v,c={}){
  return '<section class="approved-catastrophe-intro" data-scene="'+key+'" data-scenario="'+approvedCataEscape(story.id)+'" aria-label="'+approvedCataEscape(title)+'"><div class="acx-art" aria-hidden="true"><div class="acx-sky-cast"></div>'+cloud+'<div class="acx-city acx-rear">'+rear+'</div><div class="acx-city acx-front">'+front+'</div>'+(key==="climate"?'<div class="acx-tower"></div>':'')+wind+water+splash+rain+'<div class="acx-extra">'+approvedCataExtra[key]()+'</div></div><div class="acx-foreground" aria-hidden="true"></div><div class="acx-titlebox" data-short="'+(!line2)+'"><span class="acx-eyebrow">Экстренное сообщение</span><h1 class="acx-heading">'+approvedCataEscape(line1)+(line2?'<span>'+approvedCataEscape(line2)+'</span>':'')+'</h1></div><section class="acx-copy" aria-label="Описание катастрофы"><p>'+approvedCataEscape(description)+'</p></section></section>';
 }
 
-function shutters(){
-return many(2,i=>box(i?798:-34,-12,837,934,`--off:${i?1:-1}00%;animation:door .82s cubic-bezier(.36,0,.24,1) both;`,fullArt(i?'shutter-r':'shutter-l',all('','background:repeating-linear-gradient(90deg,#181925 0 15px,#383b51 15px 122px,#494b59 122px 128px);border:16px solid #10101b;')+box(i?10:750,0,63,940,'','','haz')+
+// A continuing set can close around its actors. Start a new set behind
+// closed steel instead of cutting to a blank frame while the doors travel.
+function shutters(continuous){
+return many(2,i=>box(i?798:-34,-12,837,934,`--off:${i?1:-1}00%;animation:${continuous?'door .82s':'sl-unlock .64s'} cubic-bezier(.36,0,.24,1) both;`,fullArt(i?'shutter-r':'shutter-l',all('','background:repeating-linear-gradient(90deg,#181925 0 15px,#383b51 15px 122px,#494b59 122px 128px);border:16px solid #10101b;')+box(i?10:750,0,63,940,'','','haz')+
 many(2,j=>box(0,113+616*j,855,86,bg('#313545')+bk,many(8,k=>rivet(k*100+57,37,32))))+
 box(i?15:657,388,154,128,bg('#525365')+bk+'border-radius:11px;',rivet(75,58,77)))))}
-function switcher(kind){
-if(['shutter','seal'].includes(kind))return shutters()
-if(['light','bang','slam','finish'].includes(kind))return all('',bg(kind=='light'?'#ffde84':'#ffaf55')+anim(`flashout ${kind=='light'?.77:.29}s ease-out both`))
-if(kind=='alarm')return all('',bg('#f34c24')+anim('flashout .59s ease-out both'))
-if(kind=='cut')return box(0,-110,244,1179,'transform:skew(-20deg);animation:shaft .38s ease-in-out both;','','haz')
-return ''}
+function switcher(kind,continuous){
+  if(['shutter','seal'].includes(kind))return shutters(continuous)
+  // Two short, raking side lights. Leave the speaker, caption and timer clear.
+  const tone=({light:'#ffde84',bang:'#ffaf55',slam:'#ff702b',finish:'#ffbe56',alarm:'#ff4924',signal:'#66edce'})[kind]
+  if(tone){
+    const time=kind==='light'?.62:kind==='alarm'?.52:kind==='signal'?.4:.32
+    return many(2,i=>box(i?1250:0,0,350,900,
+      'background:linear-gradient('+(i?'270':'90')+'deg,'+tone+'a6,'+tone+'30 38%,transparent 100%);'+
+      '--edge:'+(i?1:-1)+'00%;'+anim('sl-edge '+time+'s ease-out both'),
+      box(i?335:0,0,15,900,bg(tone))))
+  }
+  if(kind==='cut')return box(0,-110,138,1179,'transform:skew(-20deg);animation:shaft .34s ease-in-out both;','','haz')
+  return ''}
 function entrance(kind){
-return ({light:'snap .4s linear',push:'push .38s ease-out',pull:'closer .41s ease-out',shutter:'snap .83s linear',seal:'snap .83s linear',down:'slideup .6s cubic-bezier(.63,0,.24,1)',cut:'wipe .33s ease-out',finish:'spread .47s ease-out',alarm:'fade .25s ease',bang:'fade .2s ease',pass:'fade .22s ease',slam:'fade .21s ease'})[kind]||''}
-
+  return ({light:'sl-settle .46s ease-out',push:'push .36s ease-out',pull:'closer .38s ease-out',
+    down:'slideup .6s cubic-bezier(.63,0,.24,1)',cut:'sl-settle .32s ease-out',page:'sl-settle .38s ease-out',
+    finish:'spread .47s ease-out',alarm:'sl-settle .34s ease-out',bang:'sl-settle .25s ease-out',
+    pass:'sl-settle .22s ease-out',slam:'sl-settle .31s ease-out'})[kind]||''}
 
 function approvedRender(v,ctx={}){
   if(!v||!v.tv)return null;
@@ -1999,6 +2021,8 @@ function approvedSpecialIcon(effectKind,params={},size=62,cls="special atlas-ill
  if(!approvedIsNewSpecial(e))return '';
  return approvedGraphic('<span class="approved-icon-drawing" style="display:block;position:relative;width:200px;height:200px;isolation:isolate">'+approvedNewSpecialEmblem({},e,100,100,.66,true)+'</span>',size,cls);
 }
-window.ShlyuzApproved=Object.freeze({render:approvedRender,props:Object.freeze(Object.keys(inkProps)),portrait:approvedPortrait,icon:approvedIcon,specialIcon:approvedSpecialIcon,card:approvedCard,scenario:approvedScenario,setContentArt:approvedSetContentArt,transition:(kind)=>({overlay:switcher(kind),entrance:entrance(kind)})});
+window.ShlyuzApproved=Object.freeze({render:approvedRender,props:Object.freeze(Object.keys(inkProps)),portrait:approvedPortrait,icon:approvedIcon,specialIcon:approvedSpecialIcon,card:approvedCard,scenario:approvedScenario,setContentArt:approvedSetContentArt,
+  roomMarkup:color=>roomDrawings.get(color),
+  transition:(kind,continuous)=>({overlay:switcher(kind,continuous),entrance:entrance(kind)})});
 
 })();

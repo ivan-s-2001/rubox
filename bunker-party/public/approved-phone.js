@@ -135,7 +135,7 @@
           for(const p of living){
             const item=document.createElement("span");item.className="approved-discuss-face";
             item.title=p.name||"Участник";item.append(portrait(Number(p.avatar||people.find(x=>x.id===p.id)?.avatar),size));
-            if(p.ready){const tick=text("i","✓","approved-ready-tick");tick.setAttribute("aria-label","Готов");item.append(tick);}
+            if(p.ready)item.insertAdjacentHTML("beforeend",phoneReadyTick());
             faces.append(item);
           }
           heading.after(faces);
