@@ -1,10 +1,11 @@
 // Optional table activities live outside the game revision. A question or a
 // private forecast must not change the seed of a tie-break or a special card.
 import questions from "./content/air-questions.json" with {type:"json"};
-import {hasVote} from "./rules.ts";
+import {hasVote,hash} from "./rules.ts";
 
 function prompts(g) {
-  const turn = g.speakerIndex + 3 * g.round;
+  // Rotate by public game ID. Using the deal seed here would leak information.
+  const turn = hash(g.gameId) + g.speakerIndex + 3 * g.round;
   const last = g.lastRevealed;
   const key = last?.playerId === g.activeId && last.card?.revealed ? last.card.categoryId : null;
   const cards = Object.hasOwn(questions.cards,key) ? questions.cards[key] : ["Чем удивишь нас без новых карт?"];

@@ -464,7 +464,7 @@ function phoneForecastButton(){
   const c=me?.camp;
   if(!c?.targets?.length)return '';
   return btn('forecast-menu',art('sys10')+'<span>'+(c.pick?'Мой прогноз · '+nameOf(c.pick):'Кто вылетит следующим?')+
-    '<small>Прогноз лагеря · '+c.hits+' из '+c.played+'</small></span>','wide air-call camp-pick');
+    '<small>'+(c.pick?'Сохранено · Изменить':'Прогноз лагеря')+' · '+c.hits+' из '+c.played+'</small></span>','wide air-call camp-pick');
 }
 function phoneForecastMenu(){
   const c=me.camp;

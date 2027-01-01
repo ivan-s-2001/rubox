@@ -522,7 +522,10 @@ function tvBallots(r) {
   if(r?.boostBlocked)parts.push("без усиления");
   if(r?.shield?.playerId)parts.push("защита участника");
   if(r?.bannedIds?.length)parts.push("без голоса: "+r.bannedIds.length);
-  return (r?.ballots||0)+" бюллетеней"+(parts.length?" · "+total+" учтённых голосов · "+parts.join(", "):"");
+  const received=r?.ballots||0, rules=new Intl.PluralRules('ru');
+  const papers={one:'бюллетень',few:'бюллетеня',many:'бюллетеней'};
+  const votes={one:'учтённый голос',few:'учтённых голоса',many:'учтённых голосов'};
+  return received+' '+papers[rules.select(received)]+(parts.length?' · '+total+' '+votes[rules.select(total)]+' · '+parts.join(', '):'');
 }
 /* The public effect never reads private cards. Only a card already published by
    revealOwn/revealOther can become the right-hand illustration. */
@@ -1327,7 +1330,6 @@ async function request(action) {
     }
     if(previous?.me?.camp?.pick&&me?.camp?.targets&&!me.camp.pick&&previous.phaseId===v.phaseId)
       note('Игрок получил защиту. Выбери новый прогноз.');
-    if(action?.type==='forecast')note('Личный прогноз сохранён');
     if(wasWaiting)note("Ты снова в игре");
     if(codeExpired)note("Код больше не действует. Запроси новый.");
     if(action?.type==="return-seat")note("Место возвращено · "+person(action.targetId).name);

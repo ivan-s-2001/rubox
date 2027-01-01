@@ -41,6 +41,8 @@ def party(n,w,h,anonymous,pw):
     info['tally']=tally
    checks.append({'tag':tag,**info});page.screenshot(path=str(OUT/f'{n}-{tag}.jpg'),quality=87)
    print(n,tag,'issues',len(info['issues']),flush=True)
+   if info['issues']:
+    print('TV bounds:',{kind:sum(i['kind']==kind for i in info['issues']) for kind in sorted({i['kind'] for i in info['issues']})},'sample:',info['issues'][0],flush=True)
    assert info['scroll'][0]<=w+2 and info['scroll'][1]<=h+2
   for i in range(n):act(i,'join',avatar=i+1,value=('Александр Александрович '+str(i+1) if i%2 else 'Сверхдлинноепрозвищеучастника'+str(i+1))[:32])
   act(0,'settings',value={'storyMode':False,'rulesGuide':True,'specialMode':'off','anonymousVote':anonymous,'campVotes':n==16})

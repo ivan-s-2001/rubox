@@ -174,6 +174,8 @@ try:
         tv.goto(url+'/tv')
         tv.wait_for_function("()=>typeof v!=='undefined'&&v?.speakerStage==='speaking'")
         tap(fresh,'radio-menu')
+        fresh.wait_for_function("()=>!document.querySelector('#toast').textContent")
+        fresh.wait_for_timeout(350)
         snap(fresh,'radio-choices-390')
         prompt=fresh.locator('[data-key="ask:1"]').text_content()
         tap(fresh,'ask:1')
@@ -194,8 +196,11 @@ try:
         assert view['phase']=='discussion' and view['hasVote']
         tap(fresh,'forecast-menu')
         target=state(3)['mine']
+        fresh.wait_for_timeout(350)
+        snap(fresh,'forecast-choices-390')
         tap(fresh,'forecast:'+target)
         fresh.wait_for_function('(p)=>me.camp.pick===p',arg=target)
+        assert 'Сохранено' in fresh.locator('.camp-pick').text_content()
         assert not state(0).get('camp') and not state(0)['me'].get('camp')
         tv.wait_for_function("()=>v.phase==='discussion'")
         assert tv.evaluate('()=>!v.camp&&!v.floor&&!v.picks&&!v.me')
@@ -204,6 +209,9 @@ try:
         act(0,'advance',confirm=True)
         fresh.wait_for_function("()=>v.phase==='elimination'&&me.camp.hits===1")
         assert '+1' in fresh.locator('.camp-outcome').text_content()
+        assert '1 бюллетень' in fresh.locator('.phone-elimination').text_content()
+        assert not fresh.locator('#toast').text_content()
+        fresh.wait_for_timeout(650)
         snap(fresh,'correct-forecast-390')
         print('Live surface player asks, speaker locks the question on TV and one private forecast scores.')
         assert not errors,errors

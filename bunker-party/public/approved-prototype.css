@@ -199,7 +199,12 @@ body.tv.approved-ui main{display:block!important;position:absolute!important;ins
 
 
 .approved-stage .title.approved-type{white-space:normal;overflow-wrap:anywhere;line-height:1.06;text-wrap:balance}
-.approved-stage .approved-name-text,.approved-stage .approved-dossier-text{text-wrap:balance}
+.approved-stage .approved-name-text,.approved-stage .approved-dossier-text{
+ /* Leave room for Oswald ascenders and descenders outside the tight line box.
+    Keep the label centre and the distance between its lines unchanged. */
+ text-wrap:balance;padding-block:.22em
+}
+.approved-stage .approved-name-text[data-tight]{word-break:break-all;letter-spacing:-.025em}
 .approved-stage .approved-open{overflow:hidden}
 .approved-stage .approved-open+.approved-open{border-top:2px dashed #100f1860}
 .approved-stage .approved-open[data-current=true]::before{content:'';position:absolute;top:13%;bottom:13%;width:5px;left:-1px;background:#269780}

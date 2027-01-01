@@ -144,6 +144,34 @@ test('surface activities cover every party size and never add a required action'
   }
 });
 
+test('all 16 first-round speakers have different questions without reshuffling on refresh',()=>{
+  const t=table(16),seen=new Set();
+  for(let i=0;i<16;i++){
+    until(t,'reveal','speaking');
+    const listeners=t.g.players.filter(p=>p.id!==t.g.activeId);
+    const choices=t.show(listeners[0].id).me.radio.choices;
+    assert.deepEqual(t.show(listeners[1].id).me.radio.choices,choices);
+    assert.ok(questions.cards.profession.includes(choices[0]));
+    for(const q of choices){
+      assert.ok(!seen.has(q),q);
+      seen.add(q);
+    }
+    step(t);
+  }
+  assert.equal(seen.size,48);
+});
+
+test('ballot count and final voting weight use separate Russian word forms',()=>{
+  const ui=readFileSync(new URL('./public/ui.js',import.meta.url),'utf8');
+  const format=runInNewContext('('+ui.match(/function tvBallots\(r\) {[^]*?\n}/)[0]+')');
+  assert.equal(format({ballots:0}),'0 бюллетеней');
+  assert.equal(format({ballots:1}),'1 бюллетень');
+  assert.equal(format({ballots:2}),'2 бюллетеня');
+  assert.equal(format({ballots:11}),'11 бюллетеней');
+  assert.match(format({ballots:1,counts:{x:2},weightBonus:{applied:true}}),/^1 бюллетень · 2 учтённых голоса/);
+  assert.match(format({ballots:2,counts:{x:1},deflection:{applied:true}}),/^2 бюллетеня · 1 учтённый голос/);
+});
+
 test('family prompts fit the TV strip and never use a private card value',()=>{
   const window={};
   runInNewContext(readFileSync(new URL('./public/approved-prototype.js',import.meta.url),'utf8'),{window});

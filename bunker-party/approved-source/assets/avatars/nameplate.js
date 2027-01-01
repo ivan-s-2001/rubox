@@ -7,7 +7,7 @@ if(one>=Math.max(16,sz*.69))return tag(esc(value),x,y,one,col,r,t,width,cl)
 const f=approvedTypeSize(value,width-23,sz*2,sz*.86,2,14)
 const height=Math.max(43,Math.ceil(f*2.15+11))
 return center(x,y,width,height,rot(r)+dly(t)+'font-size:'+f+'px;'+bg(col)+'color:'+(col==I||col==R?P:I)+';border:4px solid var(--i);box-shadow:0 6px var(--i);padding:1px 5px;',
- '<span title="'+esc(value)+'" class="approved-name-text">'+esc(value)+'</span>', 'approved-name text '+cl)
+ '<span title="'+esc(value)+'" class="approved-name-text"'+(f===14?' data-tight':'')+'>'+esc(value)+'</span>', 'approved-name text '+cl)
 }
 function talent(i,x,y,s=1,r=-4,t=.15,ready=null,move='up'){
 return head(i,x,y,s,r,move,t)+nam(i,x,y+87*s,37*s,-r*.63,t+.21,P,Math.max(150,ppl[i].length*23+22)*s)+
