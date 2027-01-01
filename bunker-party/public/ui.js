@@ -644,6 +644,9 @@ function currentDiscovery(){return currentDiscoveryEntry()?.text||"";}
 /* Latest reaction from each participant, grouped by actual emoji, never by
    inferred opinion or secret vote. Ten to twelve kinds plus an overflow count
    keeps a sixteen-person burst inside the current speaker's shot. */
+// Keep only the pulse owned by this renderer. Enumerating animations after
+// each badge write forces a style flush and can cancel unrelated effects.
+const reactionPulses=new WeakMap();
 function renderReactions(box,now) {
   const latest=new Map();
   for(const r of v.reactions||[]) if(now-r.at<3800 && (!latest.has(r.playerId)||latest.get(r.playerId).at<=r.at))latest.set(r.playerId,r);
@@ -656,7 +659,10 @@ function renderReactions(box,now) {
   const limit=v.tv?(innerWidth>=1500?12:10):4,shown=sorted.slice(0,limit), hidden=sorted.slice(limit).reduce((sum,g)=>sum+g.count,0);
   if(hidden)shown.push({emoji:"__more",count:hidden,at:0});
   const old=new Map([...box.children].map(el=>[el.dataset.reaction,el])), wanted=new Set(shown.map(g=>g.emoji));
-  for(const el of [...box.children])if(!wanted.has(el.dataset.reaction))el.remove();
+  for(const [emoji,el] of old)if(!wanted.has(emoji)){
+    reactionPulses.get(el)?.cancel();
+    el.remove();
+  }
   for(let i=0;i<shown.length;i++){
     const g=shown[i];let el=old.get(g.emoji), fresh=!el;
     if(fresh){
@@ -674,12 +680,21 @@ function renderReactions(box,now) {
     if(fresh)box.append(el);
     if(el.style.order!==String(i))el.style.order=String(i);
     if(changed&&g.emoji!=="__more"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-      el.getAnimations().forEach(a=>a.cancel());
+      reactionPulses.get(el)?.cancel();
       // Each existing reaction artwork enters with its own small, bounded
       // arc. More energy, no random collisions and no resize/reflow.
       const lane=Array.from(g.emoji).reduce((n,ch)=>n+ch.codePointAt(0),0)%5-2;
       const turn=lane*5,dx=lane*8;
-      el.animate(fresh?[{opacity:0,transform:"translate("+dx+"px,12px) rotate("+turn+"deg) scale(.48)"},{opacity:1,transform:"translate("+(-dx/3)+"px,-6px) rotate("+(-turn/3)+"deg) scale(1.12)",offset:.65},{opacity:1,transform:"translate(0,0) rotate(0) scale(1)"}]:[{transform:"scale(.94)"},{transform:"rotate("+turn/3+"deg) scale(1.16)",offset:.48},{transform:"rotate(0) scale(1)"}],{duration:420,easing:"cubic-bezier(.16,.76,.25,1)"});
+      const frames=fresh?[
+        {opacity:0,transform:"translate("+dx+"px,12px) rotate("+turn+"deg) scale(.48)"},
+        {opacity:1,transform:"translate("+(-dx/3)+"px,-6px) rotate("+(-turn/3)+"deg) scale(1.12)",offset:.65},
+        {opacity:1,transform:"none"}
+      ]:[
+        {transform:"scale(.94)"},
+        {transform:"rotate("+turn/3+"deg) scale(1.16)",offset:.48},
+        {transform:"none"}
+      ];
+      reactionPulses.set(el,el.animate(frames,{duration:420,easing:"cubic-bezier(.16,.76,.25,1)"}));
     }
   }
 }

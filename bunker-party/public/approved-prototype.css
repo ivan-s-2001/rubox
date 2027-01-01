@@ -198,10 +198,10 @@ body.tv.approved-ui main{display:block!important;position:absolute!important;ins
 }
 .approved-stage #emoji .broadcast-reaction-group{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- position:relative;min-width:76px;min-height:76px;transform:rotate(-7deg);color:var(--p);
+ position:relative;min-width:76px;min-height:76px;rotate:-7deg;color:var(--p);
  background:none!important;box-shadow:none!important;border:0!important;padding:0!important
 }
-.approved-stage #emoji .broadcast-reaction-group:nth-child(even){rotate:9deg}
+.approved-stage #emoji .broadcast-reaction-group:nth-child(even){rotate:2deg}
 .approved-stage #emoji .broadcast-reaction-group .approved-icon.reaction{width:83px!important;height:83px!important;--approved-icon-scale:.415!important}
 .approved-stage #emoji .broadcast-reaction-group:only-child .approved-icon.reaction{width:175px!important;height:175px!important;--approved-icon-scale:.875!important}
 .approved-stage #emoji .broadcast-reaction-count:not(:empty){position:absolute;bottom:-3px;right:-5px;padding:2px 6px;color:var(--p);background:var(--i);font:26px/1 approved-head,sans-serif;rotate:-4deg}

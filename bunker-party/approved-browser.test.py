@@ -145,13 +145,29 @@ try:
      live({...v.floor,locked:true});
      if(!document.querySelector('.approved-air-question.is-locked')?.textContent.includes('Кто поможет?'))throw Error('Missing locked question');
      if(!turn.isConnected||!hinge.getAnimations().includes(flips[0]))throw Error('Question interrupted turn');
+     // Updating one group must not cancel an independent animation,
+     // replay its neighbour or accumulate a new pulse on each clock tick.
+     const now=Date.now()+offset;
+     const react=reactions=>{const prev=v;v={...v,revision:v.revision+1,reactions};render(true,prev)};
+     const firstTwo=[{playerId:'a',at:now-200,emoji:'🔥'},{playerId:'b',at:now-100,emoji:'👏'}];
+     react(firstTwo);
+     const fire=document.querySelector('[data-reaction="🔥"]'),clap=document.querySelector('[data-reaction="👏"]');
+     const oldPulse=fire.getAnimations()[0],otherPulse=clap.getAnimations()[0];
+     if(!oldPulse||!otherPulse)throw Error('Missing first reaction');
+     const independent=fire.animate([{opacity:1},{opacity:.95}],1000);
+     react([...firstTwo,{playerId:'c',at:now,emoji:'🔥'}]);clock();
+     if(!fire.isConnected||!clap.isConnected||fire.dataset.count!=='2'||fire.style.order!=='0'||
+        fire.getAnimations().length!==2||!fire.getAnimations().includes(independent)||
+        fire.getAnimations().includes(oldPulse)||!clap.getAnimations().includes(otherPulse))throw Error('Reaction group restarted');
+     independent.cancel();react([]);
+     if(document.querySelector('#emoji [data-reaction]'))throw Error('Expired reactions on screen');
      const next=v.order.find(id=>id!==v.activeId);
      v={...choose,phaseId:v.phaseId+'-next',activeId:next};render(false);
      return !turn.isConnected&&heads.length===v.order.length&&heads.every(n=>n.isConnected)&&
        !document.querySelector('.approved-card-front,.approved-air-question')&&
        document.querySelectorAll('.approved-queue-seat.is-current').length===1;
    }""",[states['round-1'],states['reveal-choose-1'],states['reveal-speak-1']]),'next speaker or stale question'
-   checks.append({'key':['live-turn',party['n']],'metrics':{'stableActor':True,'stableQueue':True,'uninterruptedFlip':True,'changingQuestion':True}})
+   checks.append({'key':['live-turn',party['n']],'metrics':{'stableActor':True,'stableQueue':True,'uninterruptedFlip':True,'changingQuestion':True,'independentReactions':True}})
    print('Static room elements skipped on repeated reveal:',page.evaluate("()=>continuityRoom.querySelectorAll('*').length+1"),flush=True)
    # Exercise two public renderings of one valid cue with the real actor art.
    assert page.evaluate("""()=>{const render=window.ShlyuzApproved.render,stage=document.querySelector('.approved-stage'),data={...v,phase:'discussion',speakerStage:null},cue={id:'continuity-qa',phaseId:v.phaseId,text:'Проверяем непрерывность реплики.',speaking:true};
