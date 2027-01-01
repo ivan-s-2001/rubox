@@ -34,7 +34,7 @@ test("normal full game 1 human + 3/4/15 bots; no host actions/read private human
     else if(v.submitted===v.eligible)send(host,"advance");
    }else send(host,"advance");
   }
-  assert.equal(view(s).phase,"final",n+" "+audience);assert.equal(view(s).survivors.length,Math.floor(n/2));assert.equal(stale,0);assert.equal(failed,0);assert(botCalls>10);if(n===16)assert(botActions.has("ability"));assert(botActions.has("reveal")&&botActions.has("done")&&botActions.has("vote")&&botActions.has("advice"));b.close();
+  assert.equal(view(s).phase,"final",n+" "+audience);assert.equal(view(s).survivors.length,Math.floor(n/2));assert.equal(stale,0);assert.equal(failed,0);assert(botCalls>10);if(n===16)assert(botActions.has("ability")&&botActions.has("ask")&&botActions.has("forecast"));assert(botActions.has("reveal")&&botActions.has("done")&&botActions.has("vote")&&botActions.has("advice"));b.close();
   console.log(n,"total",audience,botCalls,"bot actions", [...botActions].join(","));
  }
 });
@@ -63,4 +63,17 @@ test("ability reset within same discussion phase re-readies bots",()=>{
  b.tick(inp(0));b.tick(inp(1000));assert.equal(calls,1);
  v.players[0].ready=false; // power clears readiness, but phaseId remains same
  b.tick(inp(2000));b.tick(inp(3000));assert.equal(calls,2);b.close();
+});
+
+test("do not project private hands for host-only scenes, silent listeners or submitted ballots",()=>{
+ const b=createBotController({fast:true});const ids=Array.from({length:15},(_,i)=>'b'+i);
+ const roster=ids.map(id=>({id,bot:true}));let reads=[],sent=[];
+ let v={phase:'intro',phaseId:'intro',roster,players:ids.map(id=>({id,alive:true}))};
+ const tick=now=>b.tick({now,publicView:()=>v,viewFor:id=>{reads.push(id);return {...v,me:{id,canReveal:true,cards:[{id:'p',categoryId:'profession'}]}}},send:(id,a)=>sent.push([id,a])});
+ tick(0);assert.deepEqual(reads,[]);
+ v={...v,phase:'reveal',phaseId:'choose',activeId:ids[3],speakerStage:'choose',round:1};tick(1000);
+ assert.deepEqual(reads,[ids[3]]);tick(2000);assert.deepEqual(sent.map(x=>x[0]),[ids[3]]);
+ reads=[];v={...v,phase:'vote',phaseId:'vote',players:ids.map((id,i)=>({id,alive:true,ballotState:i<14?'submitted':'pending'}))};
+ tick(3000);assert.deepEqual(reads,[ids[14]]);
+ b.close();
 });

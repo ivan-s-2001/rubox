@@ -3,14 +3,30 @@
 import questions from "./content/air-questions.json" with {type:"json"};
 import {hasVote,hash} from "./rules.ts";
 
+// A separate deterministic permutation per prompt pool. It never advances
+// the game RNG or depends on a listener's action, private card, or revision.
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function cycle(pool,seed,slot){
+  const n=pool.length;
+  if(n<=1)return pool[0];
+  let step=1+hash(seed+":step")%(n-1);
+  while(gcd(step,n)!==1)step=step===n-1?1:step+1;
+  return pool[(hash(seed+":start")%n+step*slot)%n];
+}
 function prompts(g) {
-  // Rotate by public game ID. Using the deal seed here would leak information.
-  const turn = hash(g.gameId) + g.speakerIndex + 3 * g.round;
+  // The slot represents a speaking turn, not network/ability revisions.
+  const turn = (g.round-1)*g.players.length+g.speakerIndex;
   const last = g.lastRevealed;
   const key = last?.playerId === g.activeId && last.card?.revealed ? last.card.categoryId : null;
-  const cards = Object.hasOwn(questions.cards,key) ? questions.cards[key] : ["Чем удивишь нас без новых карт?"];
-  return [cards[turn % cards.length], questions.tasks[turn % questions.tasks.length],
-    questions.team[(turn * 3 + g.round) % questions.team.length]];
+  const cards = Object.hasOwn(questions.cards,key) ? questions.cards[key] : questions.fallback;
+  // The private deal seed never influences a public prompt.
+  const seed = String(g.gameId)+":"+g.scenario.id;
+  const local = Object.hasOwn(questions.scenarios,g.scenario.id)?questions.scenarios[g.scenario.id]:null;
+  const specific = Array.isArray(local)&&local.length>0&&(turn+hash(seed))%2===0;
+  // Situations are hypothetical questions, not assertions about unopened rooms.
+  return [cycle(cards,seed+":card:"+key,turn),
+    cycle(specific?local:questions.tasks,seed+(specific?":disaster":":task"),Array.isArray(local)&&local.length?Math.floor(turn/2):turn),
+    cycle(questions.team,seed+":team",turn)];
 }
 
 const onAir = g => g.phase === "reveal" && g.speakerStage === "speaking";
@@ -28,7 +44,10 @@ export function campAction(s,actor,action,now) {
     const id=action.targetId;
     if(!canForecast(g,p)||!forecastTargets(g).includes(id))throw Error("Прогноз сейчас недоступен");
     if(camp.picks?.[p.id]===id)return s;
-    return save({picks:{...camp.picks,[p.id]:id}});
+    const voids={...camp.voids};delete voids[p.id];
+    return save({picks:{...camp.picks,[p.id]:id},voids,
+      privateChanges:(camp.privateChanges??0)+1,
+      privateBySeat:{...camp.privateBySeat,[p.id]:(camp.privateBySeat?.[p.id]??0)+1}});
   }
 
   if(!onAir(g))throw Error("Вопросы принимаются во время выступления");
@@ -58,10 +77,10 @@ export function advanceCamp(camp,previous,g) {
   if(!camp)return camp;
   let next=camp;
   if(camp.radio && previous.phaseId!==g.phaseId)next={...next,radio:null};
-  if(!camp.picks)return next;
+  if(previous.phase==="elimination"&&g.phase!=="elimination"&&camp.voids)next={...next,voids:null};
   if(g.results.length>previous.results.length){
     const scores={...camp.scores};
-    for(const [id,pick] of Object.entries(camp.picks)){
+    for(const [id,pick] of Object.entries(camp.picks??{})){
       const hit=g.result.eliminatedId===pick;
       const before=scores[id];
       scores[id]={hits:(before?.hits??0)+Number(hit),played:(before?.played??0)+1,
@@ -69,8 +88,11 @@ export function advanceCamp(camp,previous,g) {
     }
     return {...next,picks:null,scores};
   }
-  if(g.voteShield&&g.voteShield!==previous.voteShield)
-    return {...next,picks:Object.fromEntries(Object.entries(camp.picks).filter(([,id])=>id!==g.voteShield))};
+  if(camp.picks&&g.voteShield&&g.voteShield!==previous.voteShield){
+    const picks={...camp.picks},voids={...next.voids};
+    for(const [id,pick] of Object.entries(picks))if(pick===g.voteShield){voids[id]=pick;delete picks[id];}
+    return {...next,picks,voids};
+  }
   return next;
 }
 
@@ -91,6 +113,7 @@ export function addCampView(view,g,camp={}) {
     me.camp={hits:score?.hits??0,played:score?.played??0};
     if(canForecast(g,me))me.camp.targets=forecastTargets(g);
     if(camp.picks?.[me.id])me.camp.pick=camp.picks[me.id];
+    if(camp.voids?.[me.id])me.camp.voided=camp.voids[me.id];
     if(g.phase==="elimination"&&score?.last.number===g.results.length)me.camp.last=score.last;
   }
   if(g.phase==="final"&&camp.scores){

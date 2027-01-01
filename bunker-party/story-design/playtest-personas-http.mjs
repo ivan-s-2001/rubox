@@ -17,18 +17,19 @@ const useful=/ремонт|вод|еда|пищ|насос|силов|связ|�
 const coop=/обе|внешн|лагер|совмест|общ|делиться|поделиться/i;
 const cardScore=c=>['profession','skill','inventory','fact','hobby'].includes(c.categoryId)?Number(useful.test(c.text))+0.25:0;
 const stats={matches:0,requests:0,storyVotes:0,storyResults:0,storyEvents:{},storyDecisions:{},secretDiscoveries:0,storyTies:0,storyAbstained:0,storyNoElimination:0,duplicatesRejected:0,staleRejected:0,pausedRejected:0,
- lateRejected:0,abilityRequests:0,abilityDuringStoryRejected:0,abilityDuringStoryAccepted:0,contributionsOffered:0,contributionsResolved:0,spentInventoryCount:0,abilityKinds:{},reconnected:0,offlineVerified:0,expulsionVotes:0,runoffs:0,phases:{},sizes:{},modes:{},reports:[]};
+ lateRejected:0,abilityRequests:0,abilityDuringStoryRejected:0,abilityDuringStoryAccepted:0,contributionsOffered:0,contributionsResolved:0,spentInventoryCount:0,abilityKinds:{},reconnected:0,offlineVerified:0,expulsionVotes:0,runoffs:0,campAsks:0,campLocks:0,campForecasts:0,campScores:0,campRejected:0,privatePolls204:0,phases:{},sizes:{},modes:{},reports:[]};
 async function run(n,mode,id,seed){
  const key=[n,mode,id,seed].join('|'),server=await startServer({port:0,root:fileURLToPath(new URL('../public/',import.meta.url)),voiceBank:null,voiceConfig:null});
  const base='http://127.0.0.1:'+server.port,phone=[];
  function make(screen){
   let cookie='';
-  return async(a,expected=200)=>{
+  return async(a,expected=200,stamp)=>{
    stats.requests++;
    const h={'X-Screen':screen};if(cookie)h.Cookie=cookie;
    if(a){h.Origin=base;h['Content-Type']='application/json'}
-   const r=await fetch(base+'/api',{method:a?'POST':'GET',headers:h,body:a?JSON.stringify(a):undefined});
+   const r=await fetch(base+'/api'+(stamp?'?'+stamp:''),{method:a?'POST':'GET',headers:h,body:a?JSON.stringify(a):undefined});
    if(r.headers.get('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];
+   if(expected===204){assert.equal(r.status,204);return null;}
    const j=await r.json();assert.equal(r.status,expected,JSON.stringify({action:a,result:j.error,expected}));
    if(expected!==200)assert(j.error);
    return j;
@@ -43,7 +44,8 @@ async function run(n,mode,id,seed){
   assert.equal((await tv()).phase,'lobby');
   for(let i=0;i<n;i++){phone.push(make('mobile'));await act(i,'join',{value:'Участник '+(i+1),avatar:i+1})}
   const special=seed%4===0?'off':'mixed',anonymous=seed%2===0;
-  await host('settings',{value:{audience:mode,storyMode:true,specialMode:special,campVotes:true,anonymousVote:anonymous,pace:'fast',rulesGuide:false}});
+  await host('narration',{value:false});
+  await host('settings',{value:{audience:mode,storyMode:true,specialMode:special,campVotes:seed%3!==0,anonymousVote:anonymous,pace:'fast',rulesGuide:false}});
   const map=new Map();
   for(let i=0;i<n;i++){const own=await phone[i]();map.set(own.mine,i);await act(i,'ready',{value:true})}
   const person=id=>types[(map.get(id)+seed)%types.length];
@@ -52,7 +54,7 @@ async function run(n,mode,id,seed){
   let storyRounds=[],secret=0,steps=0,pendingPause=false,disconnected=false,abilitySeen=new Set(),voteChecked=false,storyKind=null,priorAlive=null;
   for(;steps<420;steps++){
    let v=await tv();count(stats.phases,v.phase);
-   assert(!Object.hasOwn(v,'me'));
+   assert(!Object.hasOwn(v,'me')&&!Object.hasOwn(v,'camp')&&!Object.hasOwn(v,'picks'));
    for(const e of v.abilityEvents??[])if(!abilitySeen.has(e.id)){abilitySeen.add(e.id);count(stats.abilityKinds,e.kind)}
    if(v.phase==='intro'&&v.introBeat==='shelter'){
     assert(v.story,'story adapter is not live or built-in scenario missing');
@@ -79,11 +81,45 @@ async function run(n,mode,id,seed){
       assert(!v.players.find(p=>p.id===v.activeId).revealed.some(c=>c.id===chosen.id));
       await act(i,'reveal',{cardId:chosen.id,announceCard:true});
      }else if(v.speakerStage==='announcing')await act(i,'begin-speech');
-     else await act(i,'done');
+     else {
+       // A burst of independent authenticated listeners, including the surface
+       // camp, while the actual speaker owns the stage.
+       const listeners=[];
+       for(const p of v.players.filter(p=>p.id!==v.activeId)){
+         const j=index(p.id),radio=(await phone[j]()).me.radio;
+         if(radio&&radio.chosen===null&&(person(p.id)!=='passive'||!p.alive))listeners.push({p,j,value:(j+steps)%radio.choices.length});
+       }
+       if(listeners.length){
+         const results=await Promise.all(listeners.map(({j,value})=>act(j,'ask',{value},200,v.phaseId)));
+         assert.equal(results.length,listeners.length);stats.campAsks+=listeners.length;
+         const live=await tv();assert(live.floor?.text&&live.floor.support>0&&!live.floor.locked&&!Object.hasOwn(live.floor,'votes'));
+         const {j,value}=listeners[0];await act(j,'ask',{value},200,v.phaseId);
+         await act(j,'ask',{value:(value+1)%3},400,v.phaseId);stats.campRejected++;
+         await act(j,'take-question',{value:live.floor.id},400,v.phaseId);stats.campRejected++;
+         await act(i,'take-question',{value:live.floor.id},200,v.phaseId);stats.campLocks++;
+         assert((await tv()).floor.locked);
+       }
+       await act(i,'done');
+       if(listeners.length){await act(listeners[0].j,'ask',{value:0},400,v.phaseId);stats.campRejected++;}
+     }
      break;
     }
     case 'discussion':{
-     for(const p of v.players){const i=index(p.id),m=(await phone[i]()).me;if(m.canReady&&person(p.id)!=='passive')await act(i,'ready',{value:true})}
+     for(const p of v.players){
+       const i=index(p.id),m=(await phone[i]()).me;
+       if(m.camp?.targets?.length){
+         const target=choose(m.camp.targets,random(key,'forecast'+steps+p.id));
+         const observer=index(v.players.find(x=>x.alive).id),beforeObserver=await phone[observer](),beforeTV=await tv();
+         await act(i,'forecast',{targetId:target});
+         assert.equal((await phone[i]()).me.camp.pick,target);
+         // No full snapshots or repaint on unaffected clients, including the TV.
+         await phone[observer](null,204,beforeObserver.stamp);
+         await tv(null,204,beforeTV.stamp);stats.privatePolls204+=2;
+         assert(!(await phone[observer]()).me.camp);assert(!(await tv()).camp);
+         stats.campForecasts++;
+       }
+       if(m.canReady&&person(p.id)!=='passive')await act(i,'ready',{value:true})
+     }
      await host('advance');break;
     }
     case 'story-prepare':{
@@ -181,7 +217,17 @@ async function run(n,mode,id,seed){
      }
      stats.expulsionVotes++;if((await tv()).phaseId===phase)await host('advance');break;
     }
-    case 'defense':case 'elimination':await host('advance');break;
+    case 'defense':await host('advance');break;
+    case 'elimination':{
+     for(const p of v.players.filter(p=>!p.alive)){
+       const j=index(p.id),m=(await phone[j]()).me.camp;
+       if(m?.last){
+         assert.equal(m.last.hit,m.last.pick===v.result.eliminatedId);
+         assert.deepEqual((await phone[j]()).me.camp,m);stats.campScores++;
+       }
+     }
+     await host('advance');break;
+    }
     case 'threat':{
      assert(v.story.finale?.question,'story finale missing');
      for(const p of v.players){const i=index(p.id),m=(await phone[i]()).me;if(m.canAdvise)await act(i,'advice',{value:'Проверим запасы и распределим общие обязанности.'});}

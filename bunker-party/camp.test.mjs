@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {step, table, run} from './demo.mjs';
 import {dispatch,view} from './session.mjs';
-import {advanceCamp} from './camp.mjs';
+import {advanceCamp,addCampView} from './camp.mjs';
 import questions from './content/air-questions.json' with {type:'json'};
 
 function until(t,phase,speakerStage){
@@ -178,7 +178,7 @@ test('family prompts fit the TV strip and never use a private card value',()=>{
   const t=table(5);
   until(t,'reveal','speaking');
   const v={...t.show(),tv:true};
-  const text=[...Object.values(questions.cards).flat(),...questions.tasks,...questions.team];
+  const text=[...Object.values(questions.cards).flat(),...questions.tasks,...questions.team,...questions.fallback,...Object.values(questions.scenarios).flat()];
   assert.equal(new Set(text).size,text.length);
   for(const [i,q] of text.entries()){
     assert.ok(q.length<=48);
@@ -186,4 +186,166 @@ test('family prompts fit the TV strip and never use a private card value',()=>{
     assert.ok(html.includes(q)&&html.includes('approved-air-question'));
     assert.ok(!html.includes(t.g.players[0].cards.find(c=>!c.revealed).text));
   }
+});
+
+test('first round offers sixteen distinct profession questions, stable choices and different public game IDs without exposing the deal seed',()=>{
+  const collect=(seed,scenario,gameId)=>{
+    const t=table(16,{campVotes:false},seed,scenario,gameId);
+    const turns=[];
+    until(t,'reveal','speaking');
+    while(t.g.round===1&&t.g.phase==='reveal'){
+      if(t.g.speakerStage==='speaking'){
+        const id=t.g.players.find(p=>p.id!==t.g.activeId).id;
+        const before=t.show(id).me.radio.choices;
+        for(const _ of [1,2,3])assert.deepEqual(t.show(id).me.radio.choices,before);
+        t.send(id,'ask',{value:1});
+        assert.deepEqual(t.show(id).me.radio.choices,before);
+        assert.equal(t.show().floor.text,before[1]);
+        assert.equal(t.show().floor.votes,undefined);
+        turns.push(before);
+      }
+      step(t);
+    }
+    assert.equal(turns.length,16);
+    assert.equal(new Set(turns.map(q=>q[0])).size,16);
+    assert.ok(turns.filter(q=>questions.scenarios[scenario].includes(q[1])).length>=7);
+    return turns;
+  };
+  for(const id of Object.keys(questions.scenarios)){
+    const a=collect(42,id,'match-a');
+    assert.deepEqual(a,collect(867,id,'match-a'),'deal seed must never affect public questions');
+    assert.notDeepEqual(a,collect(42,id,'match-b'));
+  }
+});
+
+test('surface activity burst keeps real game state unchanged for 16 players and never leaks picks',()=>{
+  const {t,id}=outside(16,true);
+  until(t,'reveal','speaking');
+  const before=t.g,phaseId=before.phaseId,list=before.players.filter(p=>p.id!==before.activeId);
+  for(const [i,p] of list.entries()){
+    const n=i%3,rev=t.s.revision;
+    t.send(p.id,'ask',{value:n},0);
+    t.send(p.id,'ask',{value:n},0);
+    assert.equal(t.s.revision,rev+1);
+    assert.throws(()=>t.send(p.id,'ask',{value:(n+1)%3},0));
+    assert.equal(t.g,before);
+  }
+  assert.equal(t.show().floor.support,6); // five votes per option, one from the twice-weighted camp
+  const winner=t.show().floor.id;
+  t.send(before.activeId,'take-question',{value:winner},0);
+  assert.throws(()=>t.send(id,'ask',{value:winner===0?1:0},0));
+  t.send(before.activeId,'done');
+  assert.throws(()=>t.send(id,'ask',{value:0,phaseId},0));
+  until(t,'discussion');
+  const beforeForecast=t.g;
+  const [a,b]=t.show(id).me.camp.targets;
+  t.send(id,'forecast',{targetId:a},0);t.send(id,'forecast',{targetId:b},0);
+  const own=t.show(id);
+  assert.equal(own.me.camp.pick,b);
+  assert.equal(t.show().camp,undefined);assert.equal(t.show(a).me.camp,undefined);
+  assert.equal(t.g,beforeForecast);
+  step(t);assert.equal(t.show(id).me.camp.pick,b);
+  assert.throws(()=>t.send(id,'forecast',{targetId:a},0));
+  step(t);assert.equal(t.g.phase,'elimination');
+  assert.equal(t.show(id).me.camp.played,1);
+});
+
+test('immunity cancels a forecast privately, not as a miss, and receipt persists until leaving result',()=>{
+  const {t,id}=outside(5,false);until(t,'discussion');
+  const target=t.show(id).me.camp.targets[0];t.send(id,'forecast',{targetId:target});
+  const g=t.g,shielded={...g,voteShield:target};
+  let camp=advanceCamp(t.s.camp,g,shielded);
+  assert.equal(camp.picks[id],undefined);
+  assert.equal(camp.voids[id],target);
+  const own=addCampView({me:{id,alive:false}},shielded,camp);
+  assert.equal(own.me.camp.voided,target);assert.equal(own.me.camp.played,0);
+  assert.deepEqual(addCampView({},shielded,camp),{});
+  const result={eliminatedId:shielded.players.find(p=>p.alive&&p.id!==target).id};
+  const eliminated={...shielded,phase:"elimination",phaseId:"result",results:[...g.results,result],result};
+  camp=advanceCamp(camp,shielded,eliminated);
+  assert.equal(camp.voids[id],target);assert.equal(camp.scores[id],undefined);
+  const next=advanceCamp(camp,eliminated,{...eliminated,phase:"discussion",phaseId:"next"});
+  assert.equal(next.voids,null);
+});
+
+test('integrated story parties with mixed audience participation, cards, votes and camp predictions',()=>{
+  let games=0,questions=0,forecasts=0,decisions=0,results=0,powers=0;
+  let rng=138021;const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296;};
+  const choose=xs=>xs[Math.floor(random()*xs.length)];
+  const disasters=['05','13','23','26','28'];
+  for(let n=4;n<=16;n++)for(const disaster of process.env.QA_CAMP_STRESS==='all'?disasters:[disasters[n%disasters.length]])
+    for(const adult of process.env.QA_CAMP_STRESS==='all'?[false,true]:[n%2===0]){
+      const t=table(n,{storyMode:true,audience:adult?'adult':'family',campVotes:(n%3!==0),anonymousVote:n%2===0,specialMode:n%4===0?'off':'mixed'},n*200+Math.round(random()*100),disaster);
+      let success=false;
+      for(let turn=0;turn<450;turn++){
+        const g=t.g,v=t.show(),id=g.phaseId;
+        assert.equal(v.camp,undefined);assert.equal(v.me,undefined);
+        if(g.phase==='final'){
+          assert.equal(v.players.filter(p=>p.alive).length,Math.floor(n/2));
+          assert.equal(v.results.length,Math.ceil(n/2));assert.equal(v.story.decisions.length,2);
+          assert.equal(v.highlights.length,n);results+=v.results.length;decisions+=v.story.decisions.length;success=true;games++;break;
+        }
+        if(g.phase==='reveal'){
+          const active=g.activeId;
+          if(g.speakerStage==='speaking'){
+            const order=g.players.filter(p=>p.id!==active);
+            for(const p of order){
+              const {radio}=t.show(p.id).me;
+              if(!radio||radio.chosen!==null||random()>(p.alive?.2:.8))continue;
+              const old=t.g;t.send(p.id,'ask',{value:Math.floor(random()*radio.choices.length)},0);
+              assert.equal(t.g,old);questions++;
+            }
+            const floor=t.show().floor;if(floor&&random()<.7)t.send(active,'take-question',{value:floor.id},0);
+          }
+          if(g.speakerStage==='choose'){
+            const options=t.show(active).me.cards.filter(c=>!c.revealed&&(g.round!==1||c.categoryId==='profession'));
+            assert.ok(options.length);t.send(active,'reveal',{cardId:choose(options).id});
+          }else step(t);
+        }else if(g.phase==='discussion'){
+          if(random()<.7){
+            const actor=choose(g.players.filter(p=>p.alive)),m=t.show(actor.id).me;
+            const power=choose(m.abilities.filter(a=>a.canUse&&!a.used&&!a.pending&&a.options.length));
+            if(power){const o=choose(power.options);t.send(actor.id,'ability',{confirm:true,abilityId:power.kind,targetId:o.targetId,categoryId:o.categoryId,cardId:o.cardId});powers++;}
+          }
+          for(const p of g.players.filter(p=>!p.alive)){
+            const m=t.show(p.id).me;if(!m?.camp?.targets?.length||random()<.15)continue;
+            const old=t.g;const target=choose(m.camp.targets);t.send(p.id,'forecast',{targetId:target},0);
+            assert.equal(t.g,old);assert.equal(t.show(p.id).me.camp.pick,target);forecasts++;
+          }
+          t.send(null,'advance',{confirm:true});
+        }else if(g.phase==='story-prepare'){
+          for(const p of g.players.filter(p=>p.alive)){
+            const m=t.show(p.id).me,o=choose(m.storyContributionOptions);
+            if(o){t.send(p.id,'story-contribute',{targetId:o.optionId,cardId:o.cardId});break;}
+          }
+          t.send(null,'advance',{confirm:true});
+        }else if(g.phase==='story-vote'){
+          for(const p of g.players){
+            if(t.g.phaseId!==id)break;
+            const m=t.show(p.id).me;if(!m.canStoryVote||random()<.15)continue;
+            const options=t.show().story.ballot.options.filter(o=>o.enabled);t.send(p.id,'story-vote',{targetId:choose(options).id});
+          }
+          if(t.g.phaseId===id)t.send(null,'advance',{confirm:true});
+        }else if(g.phase==='vote'||g.phase==='runoff'){
+          let ballots=0;
+          for(const p of g.players){
+            if(t.g.phaseId!==id)break;
+            const m=t.show(p.id).me;if(!m.canVote||ballots&&random()<.25)continue;
+            t.send(p.id,'vote',{targetId:choose(t.g.candidates.filter(x=>x!==p.id))});ballots++;
+          }
+          if(t.g.phaseId===id)t.send(null,'advance',{confirm:true});
+        }else if(g.phase==='elimination'){
+          for(const p of g.players.filter(p=>!p.alive)){
+            const m=t.show(p.id).me.camp;if(m.last)assert.equal(m.last.hit,m.last.pick===g.result.eliminatedId);
+          }
+          t.send(null,'advance',{confirm:true});
+        }else if(g.phase==='threat'){
+          for(const p of g.players){if(t.g.phaseId!==id)break;if(t.show(p.id).me.canAdvise)t.send(p.id,'advice',{value:'Проверим запасы и распределим смены.'});}
+          if(t.g.phaseId===id)t.send(null,'advance',{confirm:true});
+        }else t.send(null,'advance',{confirm:true});
+      }
+      assert.ok(success,'stalled '+n+' '+disaster+' '+adult+' '+t.g.phase);
+    }
+  console.log({games,questions,forecasts,decisions,results,powers});
+  assert.ok(games>=13&&forecasts>0&&questions>0&&decisions===games*2);
 });

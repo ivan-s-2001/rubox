@@ -463,7 +463,7 @@ function phoneQuestionMenu(){
 function phoneForecastButton(){
   const c=me?.camp;
   if(!c?.targets?.length)return '';
-  return btn('forecast-menu',art('sys10')+'<span>'+(c.pick?'Мой прогноз · '+nameOf(c.pick):'Кто вылетит следующим?')+
+  return btn('forecast-menu',art('sys10')+'<span>'+(c.pick?'Мой прогноз · '+nameOf(c.pick):c.voided?'Прогноз отменён · выбрать новый':'Кто вылетит следующим?')+
     '<small>'+(c.pick?'Сохранено · Изменить':'Прогноз лагеря')+' · '+c.hits+' из '+c.played+'</small></span>','wide air-call camp-pick');
 }
 function phoneForecastMenu(){
@@ -472,9 +472,16 @@ function phoneForecastMenu(){
     '<p>На изгнание прогноз не влияет.</p><div class="air-options">'+join(c.targets.map(id=>
       btn('forecast:'+esc(id),miniAvatar(id)+'<span>'+nameOf(id)+'</span>'+(id===c.pick?'✓':''),'wide'+(id===c.pick?' gold':''))))+'</div>';
 }
+function phoneForecastReceipt(){
+  const c=me?.camp;
+  if(!c?.pick&&!c?.voided)return '';
+  if(c.voided)return '<div class="air-ticket camp-outcome" role="status"><small>Личный прогноз</small><b>'+nameOf(c.voided)+' получил защиту</b><span>Прогноз отменён. Это не промах.</span></div>';
+  return '<div class="air-ticket camp-outcome" role="status"><small>Личный прогноз · '+c.hits+' из '+c.played+'</small>'+
+    '<b>'+nameOf(c.pick)+'</b><span>Прогноз принят. Ждём решение группы.</span></div>';
+}
 function phoneForecastResult(){
   const c=me?.camp,last=c?.last;
-  if(!last)return '';
+  if(!last)return c?.voided?phoneForecastReceipt():'';
   return '<div class="air-ticket camp-outcome" role="status"><small>Прогноз лагеря · '+c.hits+' из '+c.played+'</small>'+
     '<b>'+(last.hit?'Точно! +1 очко':'Мимо')+'</b><span>Твой прогноз · '+nameOf(last.pick)+'</span></div>';
 }
@@ -576,10 +583,10 @@ function phoneStage() {
       const hint=defense?'У кандидатов есть последнее слово.':barred?'В этом голосовании твой бюллетень заблокирован спецкартой. Ты можешь наблюдать за результатом.':voted?(openVote?'Твой выбор: '+nameOf(me.voteTargetId)+'. Он виден на общем экране.':'Твой голос сохранён. Другие игроки не увидят твой выбор.'):v.paused?'Голосование на паузе.':me?.canVote?(openVote?'Выбери участника. На общем экране будет видно, за кого ты проголосовал.':'Выбери участника. Никто не узнает, за кого ты проголосовал.'):(openVote?'Ты наблюдаешь. Открытые голоса видны на общем экране.':'Ты наблюдаешь. Результат появится на общем экране.');
       if(voted)return phonePanel('phone-vote phone-vote-submitted',phoneHeading(titleText,mode,'prop01')+
         '<div class="phone-ballot-receipt" role="status">'+art('w07')+'<div><b>'+hint+'</b><p>'+(v.paused?'Голосование на паузе.':'Ждём остальных игроков.')+'</p></div></div>'+
-        phoneProgress('Учтено голосов')+
+        phoneProgress('Учтено голосов')+phoneForecastReceipt()+
         btn('list',art('sys06')+'Сравнить открытые карты','wide'));
       const list=me?.canVote?ids.filter(id=>id!==v.mine).map(id=>phoneRosterRow({id},btn('vote:'+id,art('w01')+'Изгнать','danger'))):ids.map(id=>phoneRosterRow({id},defense?'<span class="phone-roster-status">'+(r.counts[id]??0)+' гол.</span>':''));
-      return phonePanel('phone-vote',phoneHeading(titleText,defense?'Последнее слово':mode,defense?'badge10':'prop01')+'<p class="phone-hint">'+hint+'</p>'+(voteConstraintText()?'<p class="phone-notice">'+voteConstraintText()+'</p>':'')+(me?.canVote?btn('list',art('sys06')+'Сравнить открытые карты','wide'):'')+'<div class="phone-person-list">'+join(list)+'</div>');
+      return phonePanel('phone-vote',phoneHeading(titleText,defense?'Последнее слово':mode,defense?'badge10':'prop01')+'<p class="phone-hint">'+hint+'</p>'+phoneForecastReceipt()+(voteConstraintText()?'<p class="phone-notice">'+voteConstraintText()+'</p>':'')+(me?.canVote?btn('list',art('sys06')+'Сравнить открытые карты','wide'):'')+'<div class="phone-person-list">'+join(list)+'</div>');
     }
     case 'elimination': {
       const mine=e===v.mine;

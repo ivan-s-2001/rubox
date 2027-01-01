@@ -1,7 +1,7 @@
 import { lobby, view, dispatch } from "./session.mjs";
 import { pathToFileURL } from "node:url";
-export function table(n, settings = {}, seed = 42, scenarioId) {
-  let s = lobby("sim"),
+export function table(n, settings = {}, seed = 42, scenarioId, sessionId = "sim") {
+  let s = lobby(sessionId),
     clock = 1000;
   function send(id, type, a = {}, ms = 1) {
     const actor =

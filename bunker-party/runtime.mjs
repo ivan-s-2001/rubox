@@ -1,5 +1,5 @@
 import http from "node:http";
-import {createBotController} from "./bot-controller.mjs";
+import {botPhaseActive,createBotController} from "./bot-controller.mjs";
 import os from "node:os";
 import { randomInt, randomUUID } from "node:crypto";
 import { readFileSync, lstatSync } from "node:fs";
@@ -200,7 +200,10 @@ const withCardAnnouncement=a=>{
   return clean;
 };
 const narratorMode=selector?.label && ["ollama","cloudflare","groq"].includes(selector.label)?selector.label:"script";
-const stampFor=(tv,isLeader,mine)=>s.id+"-viewer"+(tv?"tv":mine??"guest")+"-gate"+voiceProjection().revision+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-"+s.revision;
+// A private forecast is not a public state update. Hold the TV and other
+// controllers at their existing poll validators; only the forecast owner
+// gets a new private stamp. Public phase/presence/audio changes still update all.
+const stampFor=(tv,isLeader,mine)=>s.id+"-viewer"+(tv?"tv":mine??"guest")+"-gate"+voiceProjection().revision+((tv||isLeader)?"-voice"+narrator.snapshot().revision+"-"+tts.status().revision:"")+"-r"+(s.revision-(s.camp?.privateChanges??0))+"-p"+(mine?s.camp?.privateBySeat?.[mine]??0:0);
 
 const leaderTimer = setInterval(() => {
   const now = Date.now();
@@ -230,9 +233,9 @@ function releaseHeldPhase(){
 }
 const phaseTimer = setInterval(() => {
   try{pollVoice();releaseHeldPhase();}catch{voiceGate.clear();}
-  if(s.roster.some(p=>p.bot===true))botController.tick({publicView:()=>({...view(s,null),voiceGate:voiceProjection()}),viewFor:id=>({...view(s,id),voiceGate:voiceProjection()}),send:(id,a,now)=>{
+  if(s.roster.some(p=>p.bot===true)&&!Number.isInteger(s.tutorialPage)&&botPhaseActive(s.game?.phase??"lobby"))botController.tick({publicView:()=>({...view(s,null),voiceGate:voiceProjection()}),viewFor:id=>({...view(s,id),voiceGate:voiceProjection()}),send:(id,a,now)=>{
     if(!s.roster.some(p=>p.id===id&&p.bot===true))throw Error("Бот удалён");
-    s=dispatch(s,{role:"player",id},withCardAnnouncement(a),now);observeNarration();
+    s=dispatch(s,{role:"player",id},withCardAnnouncement(a),now);if(!["forecast","ask","take-question"].includes(a.type))observeNarration();
   },now:Date.now()});
   if (s.game?.deadline && Date.now() >= s.game.deadline && !voiceProjection().active) {
     const revision=s.revision;
@@ -452,7 +455,7 @@ const server = http.createServer(async (req, res) => {
           if(a.type==="kick"&&s.revision!==beforeRevision&&!s.roster.some(p=>p.id===a.targetId)){
             for(const [oldToken,oldId] of sessions)if(oldId===a.targetId){touchGuest(oldToken);break;}
           }
-          if(s.revision!==beforeRevision)observeNarration();
+          if(s.revision!==beforeRevision&&!["forecast","ask","take-question"].includes(a.type))observeNarration();
         }
         const mine = !tv && s.roster.some((p) => p.id === id) ? id : null;
         const pairing = !tv && !mine && s.game ? seatReturn.current(token, s.game.gameId, Date.now()) : null;

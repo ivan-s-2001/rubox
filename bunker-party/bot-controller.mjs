@@ -2,7 +2,9 @@
 // another player's private hand, writes state directly, or calls network/LLM.
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 const pick=(xs,key)=>xs.length?xs[hash(key)%xs.length]:null;
-const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","story-vote","story-contribute","advice","support-plan"]);
+const activePhases=new Set(["lobby","reveal","discussion","story-prepare","story-vote","vote","runoff","threat","final"]);
+export const botPhaseActive=phase=>activePhases.has(phase);
+const allowed=new Set(["reveal","begin-speech","done","react","impression","ability","ready","vote","story-vote","story-contribute","advice","support-plan","ask","forecast"]);
 const safeAbility=(opt)=>({...(typeof opt?.targetId==="string"?{targetId:opt.targetId}:{}),...(typeof opt?.categoryId==="string"?{categoryId:opt.categoryId}:{}),...(typeof opt?.cardId==="string"?{cardId:opt.cardId}:{})});
 function chooseVote(v,me,choices,key){
   const protect=me.goal?.kind==="together"||me.goal?.kind==="sponsor"?me.goal.targetId:null;
@@ -25,9 +27,17 @@ function policy(v,id,used){
       }
       if(me.canBeginSpeech)return v.voiceGate?null:{type:"begin-speech"}; // Server releases actual readout after natural end/fallback.
       if(me.canDone)return {type:"done"};
+      // Only choose from the actual public question menu; no hidden cards.
+      if(me.radio?.chosen===null&&!v.floor?.locked&&me.radio.choices?.length&&hash(key+"|question")%(me.alive?5:2)===0&&!used.has(key+"|ask"))
+        return {type:"ask",value:hash(key+"|option")%me.radio.choices.length};
       if(v.speakerStage==="speaking"&&v.activeId!==id&&hash(key)%7===0&&!used.has(key+"|react"))return {type:"react",value:pick(["👏","💡","❤️","❓"],key+"reaction")};
       return null;
     case "discussion":{
+      // Forecasts remain optional even when the surface camp has no ballot.
+      if(me.camp?.targets?.length&&!me.camp.pick&&!used.has(key+"|forecast")){
+        const targetId=pick(me.camp.targets,key+"|forecast");
+        if(targetId)return {type:"forecast",targetId};
+      }
       if(!me.canReady)return null;
       const self=v.players.find(p=>p.id===id);
       if(v.round===1&&me.alive&&!me.firstPick&&!used.has(key+"|impression")&&hash(id+"first")%3===0){
@@ -80,7 +90,7 @@ export function createBotController({fast=false,seed="ru-box-test",clock=Date.no
   function tick({publicView,viewFor,send,now=clock()}){
     if(closed)return 0;
     let v=publicView();
-    if(v.phase==="rules"||(v.phase==="final"&&!v.plans?.total)||v.plans?.closed||v.paused){reset();return 0;}
+    if(!botPhaseActive(v.phase)||(v.phase==="final"&&!v.plans?.total)||v.plans?.closed||v.paused){reset();return 0;}
     if(v.phaseId!==phase){reset();phase=v.phaseId;}
     const botIds=(v.roster??[]).filter(p=>p.bot===true).map(p=>p.id);
     let count=0;
@@ -89,6 +99,17 @@ export function createBotController({fast=false,seed="ru-box-test",clock=Date.no
       let action;
       if(v.phase==="lobby"){action=v.roster.find(p=>p.id===id&&p.bot===true&&!p.ready)?{type:"ready",value:true}:null;}
       else {
+        // Do not repeatedly build a complete private hand for silent spectators
+        // or a submitted ballot. Unknown fixture fields fall back to policy.
+        const player=v.players?.find(p=>p.id===id), turnKey=phase+"|"+id;
+        if(v.phase==="reveal"&&v.activeId!==undefined&&v.activeId!==id){
+          if(v.speakerStage!=="speaking"){selected.delete(id);continue;}
+          const noQuestion=v.floor?.locked||used.has(turnKey+"|ask")||
+            (player&&hash(turnKey+"|question")%(player.alive?5:2)!==0);
+          const noReaction=used.has(turnKey+"|react")||hash(turnKey)%7!==0;
+          if(noQuestion&&noReaction){selected.delete(id);continue;}
+        }
+        if((v.phase==="vote"||v.phase==="runoff")&&player?.ballotState&&player.ballotState!=="pending"){selected.delete(id);continue;}
         let own;try{own=viewFor(id);}catch{continue;}
         if(own.phaseId!==phase||own.paused||own.me?.id!==id)continue;
         action=policy(own,id,used);
