@@ -257,8 +257,14 @@ function phoneGoalOutcome(g) {
 }
 function phoneRules(){
   const g=v.rulesGuide;
+  // These controls belong to the phone even when the host uses a custom guide.
+  const tip=g.key==='discussion'?
+    {icon:'sys15',title:'Вопрос из зала',text:'Пока говорит другой игрок, нажми «Задать вопрос». Выступающий может взять вопрос с ТВ и ответить вслух.'}:
+    g.key==='vote'?
+    {icon:'sys10',title:'После изгнания',text:'В лагере твой выбор вопроса весит вдвое больше. До голосования угадай, кто выйдет следующим. За попадание получишь очко.'}:null;
+  const items=tip?[...g.items,tip]:g.items;
   return phonePanel('phone-rules',phoneHeading(g.title,'Правила · '+g.page+' / '+g.total,'badge05')+
-    '<p class="phone-rules-lead">'+esc(g.lead)+'</p><div class="phone-rule-list">'+g.items.map(x=>'<div class="phone-rule-item">'+art(g.key==='survival'&&x.icon==='prop04'?'phone':x.icon)+'<div><b>'+esc(x.title)+'</b><p>'+esc(x.text)+'</p></div></div>').join('')+'</div><div class="phone-rules-actions">'+(boss?(currentVoiceGate()?phoneVoiceNotice()+btn('rule-next','Пропустить озвучку','wide phone-secondary',!currentVoiceGate().canSkip):btn('rule-next',g.page===g.total?'Начать катастрофу →':'Дальше →','gold wide phone-primary'))+btn('rule-skip','Пропустить правила','wide phone-secondary',Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip))+btn('host',art('sys11')+'Ведущий','wide hostMenu'):'<p class="phone-hint">Смотри общий экран. Продолжает ведущий.</p>')+'</div>');
+    '<p class="phone-rules-lead">'+esc(g.lead)+'</p><div class="phone-rule-list">'+items.map(x=>'<div class="phone-rule-item">'+art(g.key==='survival'&&x.icon==='prop04'?'phone':x.icon)+'<div><b>'+esc(x.title)+'</b><p>'+esc(x.text)+'</p></div></div>').join('')+'</div><div class="phone-rules-actions">'+(boss?(currentVoiceGate()?phoneVoiceNotice()+btn('rule-next','Пропустить озвучку','wide phone-secondary',!currentVoiceGate().canSkip):btn('rule-next',g.page===g.total?'Начать катастрофу →':'Дальше →','gold wide phone-primary'))+btn('rule-skip','Пропустить правила','wide phone-secondary',Boolean(currentVoiceGate()&&!currentVoiceGate().canSkip))+btn('host',art('sys11')+'Ведущий','wide hostMenu'):'<p class="phone-hint">Смотри общий экран. Продолжает ведущий.</p>')+'</div>');
 }
 let planDraft=null;
 function resourceLabel(ref){

@@ -1,7 +1,7 @@
 """Actual HTTP party, browser TV only: long names, full classic scenes, live votes."""
 import json,os,subprocess,time
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,TimeoutError as BrowserTimeout
 ROOT=Path(__file__).resolve().parent
 OUT=Path(os.environ.get('QA_TV_OUT','/tmp/shlyuz-audit-tv-scenes'));OUT.mkdir(parents=True,exist_ok=True)
 SCRIPT="import {startServer} from './runtime.mjs';const s=await startServer({port:0,root:process.cwd()+'/public',voiceConfig:null,narratorSelector:null});console.log('URL='+s.port);process.on('SIGTERM',()=>s.close());"
@@ -26,8 +26,20 @@ def party(n,w,h,anonymous,pw):
    assert r.status==200 and 'error' not in d,(typ,r.status,d)
    return d
   def sync():
-   d=tv();page.wait_for_function("d=>v.phaseId===d.phaseId&&v.phase===d.phase&&v.stamp===d.stamp",arg=d,timeout=5000)
-   return d
+   # A silent phone can go offline between the GET and the next TV poll.
+   # Re-read the authoritative stamp, keeping the phase and total deadline fixed.
+   d=tv();end=time.monotonic()+5
+   while time.monotonic()<end:
+    try:
+     page.wait_for_function("d=>v.phaseId===d.phaseId&&v.phase===d.phase&&v.stamp===d.stamp",
+                            arg=d,timeout=max(1,min(800,(end-time.monotonic())*1000)))
+     return d
+    except BrowserTimeout:
+     latest=tv()
+     assert (latest['phaseId'],latest['phase'])==(d['phaseId'],d['phase']),'phase changed during capture'
+     if latest['stamp']!=d['stamp']:print('TV snapshot advanced during sync:',d['phase'],flush=True)
+     d=latest
+   raise AssertionError(('TV out of sync',d['phase'],page.evaluate('()=>[v.phase,v.phaseId===undefined]')))
   def capture(tag,repeat=False):
    if tag in seen and not repeat:return
    seen.add(tag);d=sync();page.wait_for_timeout(1900 if tag=='lobby' else 1150)

@@ -53,6 +53,19 @@ try:
        if st['tag']=='reveal-speak-1':
         assert page.evaluate("""()=>{const stage=document.querySelector('.approved-stage'),body=document.body;const observer=new MutationObserver(()=>{});observer.observe(body,{attributes:true});observer.observe(stage,{attributes:true});render(false);const count=observer.takeRecords().length;observer.disconnect();return count===0}"""),(key,'identical public view invalidated body/stage')
 
+        # Regression: the final soft sign must stay on the same line.
+        assert page.evaluate("""()=>{
+          const prior=v;
+          try {
+            const card={...v.lastRevealed.card,text:'Непереносимость никеля',revealed:true};
+            v={...v,lastRevealed:{playerId:v.activeId,card}};render(false);
+            const word=[...document.querySelectorAll('.approved-stage .text span')].find(x=>x.textContent===card.text);
+            if(!word)return false;
+            const r=document.createRange();r.setStart(word.firstChild,0);r.setEnd(word.firstChild,card.text.indexOf(' '));
+            return r.getClientRects().length===1;
+          }finally{v=prior;render(false)}
+        }"""),(key,'card word split despite available space')
+
       checks.append({'key':key,'metrics':m})
       if party['audience']=='family' and not party['winter'] and w in (1280,390) and actual==role and st['tag'] in ('lobby-ready','intro-catastrophe','intro-shelter','round-1','reveal-choose-1','reveal-announce-1','discussion-1','vote-3','final'):
        page.screenshot(path=str(SHOTS/f'{role}-{party["n"]}-{st["tag"]}.jpg'),type='jpeg',quality=84,full_page=role=='phone')

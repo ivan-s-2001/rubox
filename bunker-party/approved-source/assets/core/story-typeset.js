@@ -27,8 +27,11 @@ const approvedAdvances=Object.fromEntries(
  [55,55,59,46,69,45,45,80,53,59,59,57,66,70,61,59,60,57,56,44,55,76,52,68,61,82,89,63,83,56,57,82,61,
  55,59,56,59,45,43,58,61,30,35,57,44,70,56,59,57,59,60,51,44,59,53,70,52,49,43,
  55,38,51,51,52,51,54,44,52,54,26,24,24,28,32,42][i]/100]))
-function approvedTypeSize(value,w,h,max,lines=2,min=16){
+function approvedTypeSize(value,w,h,max,lines=2,min=16,keepWords=false){
  const words=String(value).trim().toUpperCase().split(/\s+/).map(s=>Array.from(s,c=>approvedAdvances[c]??1))
+ // Fit each word before wrapping the paragraph. Names may still use all
+ // available lines, even for one unbroken nickname.
+ if(keepWords)for(const word of words)max=Math.min(max,w/(word.reduce((a,b)=>a+b,0)+.12))
  for(let size=Math.floor(max);size>min;size--){
   let row=1,used=0;
   const limit=w/size-.12;
@@ -46,7 +49,7 @@ function approvedTypeSize(value,w,h,max,lines=2,min=16){
  return min
 }
 function approvedHeadline(value,x,y,w,h,max,color,angle,cl,delay,rows=2){
- const sz=approvedTypeSize(value,w-16,h,max,rows,22);
+ const sz=approvedTypeSize(value,w-16,h,max,rows,22,true);
  return center(x,y,w,h,'font-size:'+sz+'px;color:'+color+';'+rot(angle)+dly(delay),
   '<span>'+esc(String(value))+'</span>','title text approved-type '+cl)
 }

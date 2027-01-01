@@ -29,7 +29,7 @@ function approvedPlay(v,ctx){
       tag(label(title),180,51,size(title,28,17,300),I,1,0,Math.min(320,Math.max(216,title.length*18+28)),'')+
       box(5,short?350:284,350,45,'','','haz')+
       (short?approvedHeadline(value,180,399,348,85,54,P,-5,'',0,1):
-        copy(label(value),180,405,317,147,approvedTypeSize(value,310,145,39,6,16),'font-family:head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;line-height:1.05;',''));
+        copy(label(value),180,405,317,147,approvedTypeSize(value,310,145,39,6,16,true),'font-family:head;color:var(--i);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;line-height:1.05;',''));
   }
   function footer(text,order=[],active=null){
     const ids=order.filter(valid), shown=ids.slice(0,16), cells=Math.max(1,shown.length), step=Math.min(125,790/cells);
@@ -123,7 +123,7 @@ function approvedPlay(v,ctx){
         read?dj(1381,600,.73,-11,'up',.76):mic(738,427,.83,19,true);
       return room('blue')+hero+top+mid+beat+
         '<div id="emoji" class="scene-reactions" role="status" aria-label="Реакции игроков"></div>'+
-        footer(choose?(v.round===1?'Открой профессию на телефоне':'Открой одну карту на телефоне'):read?'Дежурный у микрофона':blank?'Объясни, чем пригодишься':'Слушайте и реагируйте на телефонах',order,id)+
+        footer(choose?(v.round===1?'Открой профессию на телефоне':'Открой одну карту на телефоне'):read?'Дежурный у микрофона':blank?'Объясни, чем пригодишься':'Задайте вопрос или отправьте реакцию с телефона',order,id)+
         (ability?abilityCompact(ability,800,683,650):'');
     }
     case 'discussion':{
@@ -137,7 +137,7 @@ function approvedPlay(v,ctx){
           const rows=shown.length>1?2:1, rowH=dense?79:rows===1?111:91;
           const paperH=rowH*rows+(dense?49:55), dir=i%2?1:-1;
           const content=shown.map((c,k)=>{
-            const value=String(c.text||''), f=approvedTypeSize(value,w-42,rowH-4,dense?22:rows===1?32:27,4,dense?16:18);
+            const value=String(c.text||''), f=approvedTypeSize(value,w-42,rowH-4,dense?22:rows===1?32:27,4,dense?16:18,true);
             return center((w-10)/2,35+rowH*(k+.5),w-24,rowH,
               'color:var(--i);font-family:head;font-size:'+f+'px;line-height:1.04;',
               '<span class="approved-dossier-text" title="'+label(value)+'">'+label(value)+'</span>',
@@ -149,7 +149,7 @@ function approvedPlay(v,ctx){
             compactStatus(p,x+step*.31,y+8*s,.8*s,p.ready?'ready':'pending');
           return div('full approved-dossier',body,'','data-player="'+label(p.id)+'" data-more="'+other+'"');
         }).join('')+
-        hand(v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,808,47,-3,.67,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,802,38,v.submitted>=v.eligible?M:P,3,.72,315);
+        hand(v.hasVote&&alive.length<ps.length?'Лагерь, кто вылетит? Дайте прогноз!':v.round===1?'Первое впечатление — на телефоне':'Карты участников — на телефоне',570,808,47,-3,.67,1000)+tag('Готовы '+count(v.submitted)+' / '+count(v.eligible),1266,802,38,v.submitted>=v.eligible?M:P,3,.72,315);
     }
     case 'vote':case 'runoff':{
       const ids=new Set(v.candidates||[]), open=v.anonymousVote===false, dense=ps.length>8;

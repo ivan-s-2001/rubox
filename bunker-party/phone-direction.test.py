@@ -57,6 +57,8 @@ try:
    if ph=='vote':break
    if ph=='rules':
     sync(0);page=s['rulesGuide']['page'];saw_rules+=1
+    tip={'discussion':'Задать вопрос','vote':'За попадание получишь очко'}.get(s['rulesGuide']['key'])
+    if tip:assert tip in pages[0].locator('.phone-rule-list').text_content()
     assert pages[0].evaluate("window.__phoneAnimations.filter(x=>x.cls.includes('phone-rules')).length")==page
     pages[0].wait_for_timeout(240)
     assert pages[0].evaluate("window.__phoneAnimations.filter(x=>x.cls.includes('phone-rules')).length")==page
